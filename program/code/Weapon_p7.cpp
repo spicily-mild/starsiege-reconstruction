@@ -2,6 +2,7 @@
 // The functions are the exact ones of a contiguous run of Weapon_p1.cpp (read Weapon_p1.cpp for the file bounds and the evidence; all names
 // are GUESSES); neighbours that do not match yet are only there.
 #include "Weapon.h"
+#include "vehicle_p.h"             // Vehicle (W-060: was the stub in Weapon.h)
 #include <string.h>
 #include <stdlib.h>
 

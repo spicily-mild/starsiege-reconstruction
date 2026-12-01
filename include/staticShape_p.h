@@ -10,7 +10,7 @@
 //   0x33c char[8]    idString     passed to the script functions as the first argument (&field, not a pointer: callFn takes its address)
 //   0x344 const char *className   the class name tried second by fnLookup (twin 0x4782a4, 0x45792c: same code in two other classes)
 //   0x348..0x35c  char *fn[6]     structure::onAdd/onAttacked/onEnabled/onDisabled/onDestroyed/onScan names found by fnResolve
-//   0x360..0x363  bool           0x360 team/targetable id byte given to queries; 0x361 and 0x362 gate queries 0x493/0x494; 0x363 unused
+//   0x360..0x363  bool           0x360 team/targetable id byte given to queries; 0x361 and 0x362 gate queries 0x493/0x494; 0x363 flag363 (set by Vehicle 0x4792fc, read by 0x454a78)
 //   0x364 SSRenderImage          0x230 B: ShadowRenderImage + SimShapeImageDet + owner at +0x228 (0x58c); itype (+4 = 0x368) is set from
 //                                the flag at 0x606, transform (+0x58 = 0x3bc) copied from the object's transform, shape (+0x90 = 0x3f4)
 //   0x594 SimCollisionTS3Image   0x68 B (collisionLevel 0x5d8, shapeInst 0x5dc, bbox 0x5e0, collisionDetail 0x5f8): the sizes agree with Tribes
@@ -143,7 +143,8 @@ public:
    char        queryId;                    // +0x360
    char        queryOk1;                   // +0x361
    char        queryOk2;                   // +0x362
-   char        pad363;
+   char        flag363;                    // +0x363 (was pad363; the name of vehicle_p.h's StaticShape view, W-060 2026-11-30: veh4 GUESS 0.2,
+                                           //  set by the vehicle that targets a static shape (0x4792fc); sub_454a78 tests it)
    SSRenderImage image;                    // +0x364
    SimCollisionTS3Image collImage;         // +0x594
    ESShapeInstance     *shapeInst;                  // +0x5fc

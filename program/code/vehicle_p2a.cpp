@@ -35,7 +35,7 @@ void Vehicle::aiFire()
             {
                setCloaked(false);
                setMaskBits(0x80000 << i);
-               weapons->fire(i, this, &mountAI[i].target, unk604, 2);
+               weapons->fire(i, (int)this, &mountAI[i].target, (int)unk604, 2);   // (W-060: Weapon.h's argument types, as turret_p1a)
                if (w->usesCooldown() && unk604->getType().test(0x200))
                   unk604->sub_46963c(controlType, 3);
                w->stampCooldown();

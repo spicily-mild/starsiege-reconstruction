@@ -5,6 +5,7 @@
 // PlayerRep; its +0xbc (playerObj) becomes the event's address (SimAddress::set(obj): +0x10 = obj, +0x14 = -1, +0x18 = 0); then
 // the two ints are read. As the Tribes MainPlayerManager events do (address set from the sender, not sent).
 #include "Weapon.h"
+#include "vehicle_p.h"             // Vehicle (W-060: was the stub in Weapon.h)
 #include "PlayerManager.h"
 #include "bitstream.h"
 

@@ -33,7 +33,7 @@ void Vehicle::clearAmmo(int a, int b)
          if (w)
          {
             w->ammo = 0;
-            w->ammo1a8 = 0;
+            w->charge = 0;   // (was ammo1a8, W-060)
          }
       }
    }

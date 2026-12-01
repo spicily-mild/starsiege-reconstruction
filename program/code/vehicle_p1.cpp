@@ -111,7 +111,7 @@ void Vehicle::updateComponentMask()
    }
    WeaponArray *w = weapons;
    if (w)
-      if (w->sub_4973fc(getAmmoMultiplier()))
+      if (w->setMultiplier(getAmmoMultiplier()))
          setMaskBits(0x100);
 }
 
@@ -156,7 +156,7 @@ bool Vehicle::mountComponent(int slot, int comp)
       initComponentState(c->typeMask, comp, extra);
       WeaponArray *w = weapons;
       if (w)
-         if (w->sub_4973fc(getAmmoMultiplier()))
+         if (w->setMultiplier(getAmmoMultiplier()))
             setMaskBits(0x100);
       return true;
    }
@@ -433,17 +433,17 @@ float Vehicle::weaponMass()
       {
          Weapon *w = weapons->getWeapon(i);
          if (w)
-            total += w->data->mass140;
+            total += w->data->chargeRate;
       }
    }
-   else if (weapons->hasList)
+   else if (weapons->hasSel)
    {
-      WeaponList *l = &weapons->list;
+      WeaponList *l = &weapons->sel;
       unsigned char *p;
       p = l->ids;
       for (i = 0; i < l->count; i++)
       {
-         total += sub_49839c(*p)->mass140;
+         total += sub_49839c(*p)->chargeRate;
          p++;
       }
    }
@@ -705,17 +705,17 @@ void Vehicle::onPreLoad(SimPreLoadManager *plm)
       plm->preLoadTSShape(def->shapeName, 0);
    if (weapons)
    {
-      WeaponList wl = weapons->list;
+      WeaponList wl = weapons->sel;
       unsigned char *p = wl.ids;
       for (int i = 0; i < wl.count; i++, p++)
          if (*p)
          {
             WeaponData *wd = sub_49839c(*p);
-            if (wd->shapeName1)
-               plm->preLoadTSShape(wd->shapeName1, 0);
-            if (wd->shapeName2)
-               plm->preLoadTSShape(wd->shapeName2, 0);
-            FxData *fx = sub_4487dc(wd->effectId);
+            if (wd->muzzleShape)
+               plm->preLoadTSShape(wd->muzzleShape, 0);
+            if (wd->transMuzzleShape)
+               plm->preLoadTSShape(wd->transMuzzleShape, 0);
+            FxData *fx = sub_4487dc(wd->projectileId);
             if (fx->shape1)
                plm->preLoadTSShape(fx->shape1, 0);
             if (fx->shape2)
@@ -799,7 +799,7 @@ void Vehicle::clearAmmo(int a, int b)
          if (w)
          {
             w->ammo = 0;
-            w->ammo1a8 = 0;
+            w->charge = 0;   // (was ammo1a8, W-060)
          }
       }
    }

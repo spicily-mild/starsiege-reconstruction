@@ -438,7 +438,7 @@ const char *StaticShape::sub_454a78(int team)
    {
       BYTE viewer = team;
       BYTE mine = queryId;
-      if (!((viewer == 0 || mine == 0) ? false : (teamMask[teamIndex(viewer)] & mine) == 0) && pad363 == 0)
+      if (!((viewer == 0 || mine == 0) ? false : (teamMask[teamIndex(viewer)] & mine) == 0) && flag363 == 0)
          goto shortName;
    }
    if (tagName2)

@@ -32,6 +32,7 @@ typedef char ESPluginInstance_size_check[sizeof(ESPluginInstance) == 496 ? 1 : -
 class WeaponMount;
 
 class Vehicle;
+struct Obj604;                           // vehicle_p.h (the object at Vehicle +0x604)
 class WeaponEffectList;
 
 // The hard point definition a WeaponMount points to (+0x24 of the mount). Offsets from WeaponMount::aim, getBaseRotation,
@@ -82,8 +83,9 @@ public:
    int   tag;                            // +0x9c
    int   typeId;                         // +0xa0
    int   minLevel;                       // +0xa4
-   int   projectileId;                   // +0xa8
-   char  loadName[0x20];                 // +0xac
+   int   projectileId;                   // +0xa8 (was effectId in vehicle_p.h's copy, veh4 GUESS 0.3: Vehicle::onPreLoad passes it to 0x4487dc;
+                                         //  the weaponAmmo script column names it, DatPlugin cases 0x3d/0x3e; W-060 merge 2026-11-30)
+   char  loadName[0x20];                 // +0xac (veh6: the shape name of the weapon, used for its debris)
    float pad_cc;                         // +0xcc
    float reloadTime;                     // +0xd0 (GUESS)
    char  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0); was bool: retail 0x498420/0x498464/0x498768 read it with movsx, signed char (weaparr report 2026-11-26)
@@ -92,8 +94,8 @@ public:
    bool  flagD7;                         // +0xd7 (weaponGeneral optional fourth argument: false only for 'F')
    bool  hasFlash;                       // +0xd8 (set by weaponMuzzle, case 0x3a)
    // weaponMuzzle(MuzzleShape, Trans MuzzleShape, FaceCamera, FlashColor R, G, B, FlashRange) (case 0x3a; column names, GUESSES 0.4)
-   char  muzzleShape[0x20];              // +0xd9
-   char  transMuzzleShape[0x20];         // +0xf9
+   char  muzzleShape[0x20];              // +0xd9 (was shapeName1 in vehicle_p.h: Vehicle::onPreLoad preloads it, veh4; W-060 merge)
+   char  transMuzzleShape[0x20];         // +0xf9 (was shapeName2 in vehicle_p.h, the same)
    bool  faceCamera;                     // +0x119
    char  pad11a[2];
    Point3F flashColor;                   // +0x11c (each column scaled by the constant at 0x4188a4)
@@ -104,7 +106,8 @@ public:
    int   maxAmmo;                        // +0x134 (was ammoStart: the weapon's +0x1a4 is it times the multiplier)
    int   roundsPerVolley;                // +0x138 (was ammoCost: the ammunition one shot takes)
    float chargeTime;                     // +0x13c (GUESS 0.3)
-   float chargeRate;                     // +0x140 (GUESS 0.3)
+   float chargeRate;                     // +0x140 (GUESS 0.3; was mass140 in vehicle_p.h, veh4 GUESS 0.3: Vehicle::weaponMass sums it;
+                                         //  weaponEnergy writes its Charge_rate column here, DatPlugin case 0x3e; W-060 merge)
    int   shotCount;                      // +0x144 (the number of weaponShot lines, at most 3)
    WeaponShot shots[3];                  // +0x148 (weaponShot(FireOffset X, Y, Z [, FireTime]), case 0x3c: only while shotCount < 3, FireTime
                                          //  only for the second and third shot)
@@ -159,21 +162,9 @@ public:
    int   prev();                         // 0x496ea4
 };
 
-// The vehicle a weapon array belongs to (retail RTTI: Vehicle). A stub with the offsets this file reads (GUESS names):
-// +0x598 a pointer, +0x5d4 a flag byte (bit 5 set: the vehicle is being controlled), +0x5d8 a flag byte (bit 0 set: the owner
-// is told to refresh), and recalcMass (retail name, 0x...).
-class Vehicle : public SimObject
-{
-public:
-   char  pad4c[0x598 - 0x4c];
-   void *unk598;                         // +0x598
-   char  pad59c[0x5d4 - 0x59c];
-   BitSet32 flags5d4;                    // +0x5d4 (retail tests it through an inline bool accessor: setne twice, applyList)
-   BitSet32 flags5d8;                    // +0x5d8 (the same; vehicleOrders.h has isFlagged() = flags5d8.test(1))
-   bool  isFlag20() const { return flags5d4.test(0x20); }   // GUESS name (0.2)
-   bool  isFlagged() const { return flags5d8.test(1); }
-   void  recalcMass();
-};
+// (W-060, 2026-11-30: the Vehicle stub that stood here (unk598, flags5d4, flags5d8, isFlag20, isFlagged, recalcMass) is merged into
+// vehicle_p.h's Vehicle at the same offsets (+0x598 image, +0x5d4/+0x5d8 BitSet32; isFlag20 = flags5d4.test(0x20) from retail applyList
+// 0x495984); Vehicle is forward-declared above, and Weapon_p1.cpp, its one user, includes vehicle_p.h.)
 
 // (was the stand-in class EffectManager, the simulation object 0x15: it is Sfx::Manager of soundFX.h; 2026-11-26, 74th session the
 // drafts use soundFX.h: isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play 0x5af408/0x5af5d0)
@@ -217,8 +208,9 @@ public:
    bool  flag19c;                        // +0x19c
    char  pad19d[3];
    int   ammo;                           // +0x1a0
-   int   maxAmmo;                        // +0x1a4 (WeaponData::maxAmmo times the multiplier; was ammoPerShot)
-   float charge;                         // +0x1a8
+   int   maxAmmo;                        // +0x1a4 (WeaponData::maxAmmo times the multiplier; was ammoPerShot; was ammoMax in vehicle_p.h, veh9:
+                                         //  the trigger event adds a fraction of it)
+   float charge;                         // +0x1a8 (was int ammo1a8 in vehicle_p.h, veh4 GUESS 0.2: cleared together with the ammunition)
    float chargeFraction;                 // +0x1ac
    int   pending1b0;                     // +0x1b0
    Point3F pendingTarget;                // +0x1b4
@@ -251,10 +243,13 @@ public:
    }
    bool  usesCooldown() { return data->hasCooldown; }
    bool  usesReactor() { return data->useAmmo == 0; }
+   // the form of vehicle_p.h's copy (W-060 merge): retail 0x47c6f4 (vehicle_p2a, swapped) shows the test first, the elapsed time after it;
+   // was data->cooldownDone(manager->getCurrentTime() - cooldownTime) here, with no swapped user
    bool  cooldownReady()
    {
-      return data->cooldownDone(manager->getCurrentTime() - cooldownTime);
+      return data->hasCooldown ? (data->cooldownTime <= manager->getCurrentTime() - cooldownTime) : false;
    }
+   void  setNextFireTime(float t) { nextFireTime = t; }   // GUESS name (an inline in retail: the value goes through a stack temporary; vehicle_p2a)
    void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }
    void  setMount(WeaponMount *m);       // 0x497d4c
    void  setNoShape();                   // 0x497d70
@@ -272,6 +267,8 @@ public:
    bool  renderQuery(SimQuery *q);       // 0x497b2c (GUESS name 0.3)
    float getReloadTime();                // 0x499ff4
    TMat3F *getMountTransform();          // 0x49a000
+   bool  sub_499204(Vehicle *v, Obj604 *target, Point3F *out, int zero, int part);   // 0x499204 (veh3 GUESS 0.2: finds an aim point on the target
+                                         //  for the mount; simGuiHudAimRet declares it as aimPoint(Vehicle *, Obj604 *, int, float, Point3F *), GUESS)
 };
 
 // One weapon hard point of a vehicle (0x138 bytes, stride of WeaponArray::mounts). Name is a GUESS (0.4: retail names the
@@ -280,7 +277,7 @@ class WeaponMount
 {
 public:
    char  name[0x20];                     // +0x00 node name copied from MountInfo (or "head0")
-   int   node;                           // +0x20 node index in the vehicle shape (-1: none)
+   int   node;                           // +0x20 node index in the vehicle shape (-1: none; was nodeIdx in vehicle_p.h, veh7)
    MountInfo *info;                      // +0x24
    bool  dirty;                          // +0x28 the transform must be recomputed
    TMat3F fixed;                         // +0x2c (identity, never read in this file)
@@ -373,6 +370,10 @@ struct WeaponSetQuery : public SimQuery
    Weapon  *old;                         // +0xc
 };
 
+typedef char Weapon_size_check[sizeof(Weapon) == 0x260 ? 1 : -1];                             // RTTI 608 B
+typedef char WeaponMount_size_check[sizeof(WeaponMount) == 0x138 ? 1 : -1];                    // the mounts stride
+typedef char WeaponCollisionImage_size_check[sizeof(WeaponCollisionImage) == 104 ? 1 : -1];    // RTTI 104 B
+
 extern bool         weaponFlashesInSet;  // 0x6c785c (GUESS 0.2: the muzzle flash joins set 0xe)
 extern int          weaponDataCount;     // 0x7208c0 (the number of weapon definitions)
 extern WeaponData **weaponDataList;      // 0x7208cc
@@ -402,8 +403,8 @@ public:
    void *reactor;                        // +0xf0
    WeaponEffectList *effects;            // +0xf4
    int   multiplier;                     // +0xf8
-   bool  hasSel;                         // +0xfc
-   WeaponList sel;                       // +0xfd the selection (count and up to 12 weapon ids)
+   bool  hasSel;                         // +0xfc (was char hasList in vehicle_p.h, veh4: a weapon id list is set)
+   WeaponList sel;                       // +0xfd the selection (count and up to 12 weapon ids; was list in vehicle_p.h)
    WeaponArray();                        // 0x496204
    ~WeaponArray();                       // 0x4962a0
    virtual bool processEvent(const SimEvent *);          // 0x496368
@@ -442,7 +443,10 @@ public:
    void  updateAll();                                    // 0x496168
    void  setupClient(TSShapeInstance *shape, void *hud, int owner, void *reactor);   // 0x496190
    void  setSelection(WeaponList *src);               // 0x496284
-   void  configure(Vector<MountInfo> &list);             // 0x4964f4
+   void  configure(void *list);                          // 0x4964f4 (was sub_4964f4(void *) in vehicle_p.h, tank3: the definition's list at +0x128,
+         // a Vector<MountInfo>). void * on purpose (W-060, 131st): BC5 instantiates Vector<MountInfo>'s ctor/dtor in EVERY includer
+         // of a declaration with a Vector<MountInfo>& parameter; vehsys40da9c then placed them at 0x40dcf0 (retail ~Vector<ComponentDefinition>,
+         // DatPlugin_p2 unresolved). Retail shows no such copy in the vehicle files (the nearest, Vector<HardPoint> RTTI, is first at 0x497760).
    Weapon *getCurrentWeapon();                           // 0x4965f8
    void  updateGroupTime();                              // 0x49662c
    void  setCurrentMode(int m);                          // 0x4966fc
@@ -455,13 +459,17 @@ public:
    bool  anyCooldownReady();                             // 0x496ce4
    void  writeFiredMask(BitStream *s);                   // 0x496ef8
    void  readFiredMask(BitStream *s);                    // 0x496f2c
-   void  command(int id, int unused, float arg);         // 0x496f88
+   void  command(int id, float arg);     // 0x496f88 (was (int, int unused, float) here: the retail callers (vehicle_m3)
+                                         //  load no ecx, as vehicle_p.h's copy declared it; W-060 merge 2026-11-30)
    void  removeAt(int i);                   // 0x49720c
-   void  updateEffects(int unused1, int unused2, float arg);   // 0x497230
+   void  updateEffects(float arg);       // 0x497230 (was (int, int, float) here: the retail callers (vehicle_p2h) load no edx/ecx, as
+                                         //  vehicle_p.h's copy declared it; W-060 merge)
    float getMaxRange();                                  // 0x497310
    void  applyMultiplier(int m, Weapon *w);              // 0x49736c
    void  removeMultiplier(Weapon *w);                    // 0x4973b0
-   bool  setMultiplier(int m);                           // 0x4973fc
+   bool  setMultiplier(int m);                           // 0x4973fc (was char sub_4973fc(int mult) in vehicle_p.h, veh4: true when it changed)
 };
+
+typedef char WeaponArray_size_check[sizeof(WeaponArray) == 268 ? 1 : -1];                    // RTTI 268 B
 
 #endif

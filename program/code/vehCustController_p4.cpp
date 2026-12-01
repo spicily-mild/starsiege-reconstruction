@@ -24,7 +24,7 @@ void vehicleLab_prepare()
             if (c)
                labInventory.b[c->id]--;
          }
-         WeaponList list = v->weapons->list;
+         WeaponList list = v->weapons->sel;   // (was ->list, W-060)
          for (int k = 0; k < list.count; k++)
          {
             int id = list.ids[k];

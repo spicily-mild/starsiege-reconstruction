@@ -22,6 +22,7 @@
 // (all close, register or branch order), WeaponGroup::next/prev, command (jump table order), updateEffects, getMaxRange, removeMultiplier,
 // setMultiplier and collide. Not written: the template instances and descriptors come from the compiler.
 #include "Weapon.h"
+#include "vehicle_p.h"             // Vehicle (W-060: was the stub in Weapon.h)
 #include <string.h>
 #include <stdlib.h>
 
@@ -441,7 +442,7 @@ void WeaponArray::applyList(WeaponList *list)
                {
                   Vehicle *v = (Vehicle *)manager->findObject(ownerId);
                   if ((v->getType() & SimVehicleObjectType) && v->isFlag20())
-                     notifyVehicle(v->unk598);
+                     notifyVehicle(v->image);
                }
             }
             if (old && !neww && owner && owner->isFlagged())
@@ -870,8 +871,9 @@ bool WeaponArray::processQuery(SimQuery *q)
 }
 
 // 0x4964f4: makes a mount for every hard point of the definition list and sets the groups up
-void WeaponArray::configure(Vector<MountInfo> &list)
+void WeaponArray::configure(void *p)
 {
+   Vector<MountInfo> &list = *(Vector<MountInfo> *)p;   // Weapon.h: void * (W-060)
    for (int i = 0; i < list.size(); i++)
    {
       while (mounts.size() < list[i].index + 1)
@@ -1296,7 +1298,7 @@ void WeaponArray::readFiredMask(BitStream *s)
 }
 
 // 0x496f88: console commands for the weapon selection; the HUD script variables are kept up to date through evaluatef
-void WeaponArray::command(int id, int unused, float arg)
+void WeaponArray::command(int id, float arg)   // (was (int, int unused, float), W-060: the callers load no ecx)
 {
    switch (id)
    {
@@ -1374,7 +1376,7 @@ void WeaponArray::removeAt(int i)
 }
 
 // 0x497230: the client switches the muzzle effects on or off (an argument near 1 means on)
-void WeaponArray::updateEffects(int unused1, int unused2, float arg)
+void WeaponArray::updateEffects(float arg)   // (was (int, int, float), W-060: the callers load no edx/ecx)
 {
    float d = arg - 1.0f;
    if (d * d < 1e-12f)

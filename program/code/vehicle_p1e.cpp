@@ -1,6 +1,7 @@
 // Reconstruction (part e of the Vehicle file A tail, Starsiege-only; retail 1.000 from 0x4792fc: sub_4792fc .. getDisplayName; a copy of the functions of vehicle_p1.cpp, which holds the
 // file bounds, the evidence and the functions that are not exact; all names are GUESSES, see vehicle_p.h).
 #include "vehicle_p.h"
+#include "staticShape_p.h"          // StaticShape (W-060: was a view struct in vehicle_p.h)
 #include <string.h>
 #include <stdlib.h>
 #include "console.h"
@@ -37,7 +38,7 @@ void Vehicle::sub_4792fc()
    {
       StaticShape *o = (StaticShape *)unk604;   // type bit 0x20: a StaticShape (StaticShape::sub_454a78, staticShape_p1e)
       o->flag363 = 1;
-      unk610 = o->sub_454a78(unk428);
+      unk610 = (int)o->sub_454a78(unk428);   // returns the name (staticShape_p2.cpp; W-060: the view returned int)
    }
 }
 

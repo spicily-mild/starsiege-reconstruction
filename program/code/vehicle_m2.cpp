@@ -488,8 +488,8 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
                rec = 0;
             if (rec)
             {
-               if (rec->nodeIdx >= 0)
-                  obj = si->getNode(rec->nodeIdx);
+               if (rec->node >= 0)
+                  obj = si->getNode(rec->node);
                if (obj)
                {
                   if (obj->fObjectList.size() - 1 > 0)

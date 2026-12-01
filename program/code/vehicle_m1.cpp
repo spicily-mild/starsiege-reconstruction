@@ -396,7 +396,7 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
       hud->sub_509ca4(0xc);
    if (weapons)
    {
-      if (weapons->sub_4973fc(getAmmoMultiplier()))
+      if (weapons->setMultiplier(getAmmoMultiplier()))
          setMaskBits(0x100);
    }
    return dl->size() != 0;

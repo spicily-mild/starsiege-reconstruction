@@ -306,13 +306,13 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
             if (wa && wa->getCount() < wa->mounts.size())
             {
                int i = 0;
-               unsigned char *p = &weapons->list.ids[0];
+               unsigned char *p = &weapons->sel.ids[0];
                for (; i < wa->mounts.size(); i++, p++)
-                  if (wa->getWeapon(i) == 0 && (!weapons->hasList || *p != 0))
+                  if (wa->getWeapon(i) == 0 && (!weapons->hasSel || *p != 0))
                      break;
-               if (i != wa->mounts.size() && weapons && weapons->hasList)
+               if (i != wa->mounts.size() && weapons && weapons->hasSel)
                {
-                  int id = weapons->list.ids[i];
+                  int id = weapons->sel.ids[i];
                   if (sub_49839c(id))
                   {
                      Weapon *w = new Weapon(id);
@@ -345,7 +345,7 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
                Weapon *w = wa->getWeapon(i);
                if (w && w->data->useAmmo)
                {
-                  int max = w->ammoMax;
+                  int max = w->maxAmmo;
                   int n = (int)(max * f);
                   if (n < 1)
                      n = 1;
@@ -364,7 +364,7 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
                Weapon *w = weapons->getWeapon(i);
                if (w && w->data->useAmmo)
                {
-                  int n = (int)(w->ammoMax * f) + w->ammo;
+                  int n = (int)(w->maxAmmo * f) + w->ammo;
                   if (n <= 0)
                      n = 0;
                   w->ammo = n;

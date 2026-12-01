@@ -27,14 +27,11 @@
 #include "mountable_p.h"         // the component definitions and ArmorState (C44), shared with esDamage.h (2026-11-29)
 class BayesNetInstance;   // (BayesNet.h is included by vehicle_p2.cpp only: it emits the ".bay" literal, which file C does not have)
 
-// A count and up to 12 weapon ids (13 bytes), as in Weapon.h
-struct WeaponList
-{
-   unsigned char count;
-   unsigned char ids[12];
-};
-struct Weapon;
-struct WeaponGroup { char pad[0x10]; int mode; /* +0x10 (veh8; Weapon.h) */ bool isMember(int i); void setMember(int i, bool b); int countMembers(); void clear(); void setCurrent(int i); int getCurrent(); };   // + veh5: 0x496dc4, 0x496dec, 0x496dfc, 0x496e14 (Weapon.h)   // 0x496db0, 0x496d88 (Weapon.h)
+#include "Weapon.h"                // WeaponList, WeaponGroup, WeaponData, ProjectileData, Weapon, WeaponMount, WeaponArray (W-060, 2026-11-30:
+                                   //  the copies that stood here are merged into Weapon.h; their names are was-comments there)
+class StaticShape;                 // staticShape_p.h (W-060, 2026-11-30: was a view struct here with flag363 +0x363 and sub_454a78; its members
+                                   //  are staticShape_p.h's, the users include that header; not included here: its local query stand-ins
+                                   //  Query493/494/495 clash with vehicle_m4.h's)
 class SimVolume;
 struct SimDamageEvent;
 class SimPreLoadManager;
@@ -92,101 +89,7 @@ class Vehicle;
 void __cdecl executeVehicleScript(Vehicle *v, int argc, const char *name, const char *a, const char *b);
 const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (veh4: the real form: the name is the address of a script-name slot, then argc-1 string arguments; defined in vehicle_p1.cpp)   // 0x47868c (cdecl; vehicleEvent__executeScript, GUESS signature; as vehicleOrders.h)
 void sub_4bd0d0(SimObject *o, Point3F *out);   // 0x4bd0d0 (GUESS 0.2: the position of an object)
-// the weapon stubs: the same names and offsets as Weapon.h (veh2: the file before the net file reads them; Weapon.h cannot be included here, it declares its own Vehicle)
-class WeaponData
-{
-public:
-   char  pad00[0xa8];
-   int   effectId;                       // +0xa8 (veh4 GUESS 0.3: the id of the weapon's effect record; Weapon.h and the weaponAmmo/weaponEnergy
-                                         //  script column say projectileId, DatPlugin cases 0x3d/0x3e, 2026-11-26)
-   char  loadName[0x20];                // +0xac (veh6: Weapon.h; the shape name of the weapon, used for its debris)
-   char  pad_cc[0xd4 - 0xcc];
-   char  useAmmo;                        // +0xd4 (Weapon.h; char, was bool: retail reads it with movsx, weaparr 2026-11-26)
-   bool  hasCooldown;                    // +0xd5
-   char  padD6[0xd9 - 0xd6];
-   char  shapeName1[0x20];               // +0xd9 (veh4 GUESS 0.3: shape names that Vehicle::onPreLoad preloads)
-   char  shapeName2[0x20];               // +0xf9
-   char  pad119[0x12c - 0x119];
-   float cooldownTime;                   // +0x12c
-   char  pad130[0x140 - 0x130];
-   float mass140;                        // +0x140 (veh4 GUESS 0.3: the weapon's mass, summed by Vehicle::weaponMass; NOTE weaponEnergy writes
-                                         //  its Charge_rate column here (Weapon.h chargeRate), DatPlugin case 0x3e, 2026-11-26: the name is doubtful)
-   bool  cooldownDone(float elapsed) { if (!hasCooldown) return false; return cooldownTime <= elapsed; }   // Weapon.h
-};
-class ProjectileData { public: char pad00[0x6c]; float range; };   // +0x6c (Weapon.h)
-class Weapon : public SimObject
-{
-public:
-   int   typeId;                         // +0x4c
-   char  pad50[0x54 - 0x50];
-   WeaponData *data;                     // +0x54
-   char  pad58[0x64 - 0x58];
-   bool  noShape;                        // +0x64 (veh6: Weapon.h; no shape name: server or shapeless weapon)
-   char  pad65[0x80 - 0x65];
-   float nextFireTime;                   // +0x80
-   float cooldownTime;                   // +0x84
-   char  pad88[0x194 - 0x88];
-   ProjectileData *projData;             // +0x194
-   char  pad198[0x1a0 - 0x198];
-   int   ammo;                           // +0x1a0
-   int   ammoMax;                        // +0x1a4 (veh9 GUESS 0.3: the capacity of the ammunition; the trigger event adds a fraction of it)
-   int   ammo1a8;                        // +0x1a8 (veh4 GUESS 0.2: cleared together with the ammunition)
-   char  pad1ac[0x260 - 0x1ac];          // (veh9: the real class is 0x260 bytes, see Weapon.h; 0x46c4d0 allocates it)
-   Weapon(int id);                       // 0x498188 (Weapon.h)
-   bool  usesCooldown() { return data->hasCooldown; }   // Weapon.h
-   bool  cooldownReady()                 // Weapon.h has data->cooldownDone(time - cooldownTime); retail 0x47c6f4 shows the test first, the elapsed time after it
-   {
-      return data->hasCooldown ? (data->cooldownTime <= manager->getCurrentTime() - cooldownTime) : false;
-   }
-   void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }                                // Weapon.h
-   float getReloadTime();                // 0x499ff4 (Weapon.h)
-   TMat3F *getMountTransform();          // 0x49a000 (veh6; Weapon.h)
-   bool  sub_499204(Vehicle *v, struct Obj604 *target, Point3F *out, int zero, int part);   // 0x499204 (veh3 GUESS 0.2: finds an aim point on the target for the mount)
-   void  setNextFireTime(float t) { nextFireTime = t; }   // GUESS name (an inline in retail: the value goes through a stack temporary)
-};
-struct WeaponMount { char pad00[0x20]; int nodeIdx; /* +0x20 (veh7 GUESS 0.2: the index of the shape node the weapon sits on, -1: none) */ char pad24[0xc8 - 0x24]; Weapon *weapon; char padcc[0x138 - 0xcc]; };   // 0x138-byte element of WeaponArray::mounts (Weapon.h, GUESS names)
-class WeaponArray : public SimSet
-{
-public:
-   Vector<WeaponMount> mounts;           // +0x60 (count at +0x60, array at +0x6c)
-   char   pad70[0xe0 - 0x70];
-   int    curGroup;                      // +0xe0 (veh5: Weapon.h names it; the recorded-controls functions use it)
-   unsigned char firedMask;              // +0xe4
-   char   pade5[0xfc - 0xe5];
-   char   hasList;                       // +0xfc (veh4 GUESS 0.3: a weapon id list is set)
-   WeaponList list;                      // +0xfd (veh4: count and up to 12 weapon ids, as WeaponArray::setSelection takes)
-   char   pad10a[0x10c - 0x10a];
-   WeaponArray();                        // 0x496204
-   void   setSelection(WeaponList *src); // 0x496284
-   int    getCount();                    // 0x495b28 (Weapon.h)
-   void   applyList(WeaponList *list);   // 0x495794 (Weapon.h; veh10)
-   float  getTotalMass();                // 0x495c58 (Weapon.h; veh10)
-   float  getTotalCombatValue();                // 0x495cf0 (Weapon.h; veh10)
-   int    getMaxTechLevel();                  // 0x495d88 (Weapon.h; veh10)
-   void   aimAll(float *angles, TMat3F *base, char force);   // 0x496128 (Weapon.h)
-   void   sub_4964f4(void *list);        // 0x4964f4 (tank3 GUESS 0.2: sets up the weapons from the definition's list at +0x128)
-   WeaponGroup *getGroup(int i);         // 0x4965e8 (Weapon.h)
-   void   writeIds(BitStream *s);        // 0x495f30
-   void   writeFiredMask(BitStream *s);  // 0x496ef8 (veh5; Weapon_p15.cpp)
-   void   readFiredMask(BitStream *s);   // 0x496f2c (veh5; Weapon_p15.cpp)
-   void   updateEffects(float arg);   // 0x497230 (Weapon.h has (int, int, float): the retail callers load no edx/ecx, so this stub declares the float only)
-   void   writeAmmo(BitStream *s);       // 0x495b2c
-   void   readIds(BitStream *s);         // 0x495f6c
-   void   readAmmo(BitStream *s);        // 0x495bac
-   void   readSelection(StreamIO *s);    // 0x495e48
-   void   writeSelection(StreamIO *s);   // 0x495e94
-   void   removeAt(int i);               // 0x49720c (veh6; Weapon_p16.cpp)
-   Weapon *getCurrentWeapon();           // 0x4965f8
-   void   resetCooldowns();              // 0x496c94 (veh8; Weapon.h)
-   bool   anyCooldownReady();            // 0x496ce4 (veh8; Weapon.h)
-   void   command(int id, float arg);    // 0x496f88 (veh8; Weapon.h has (int, int, float): the retail caller loads no ecx, so this stub declares the two arguments)
-   void   nextInGroup();                 // 0x496774
-   void   selectInitial();               // 0x4967e0
-   Weapon *getWeapon(int i) { if (i < mounts.size()) return mounts[i].weapon; return 0; }   // inline (Weapon.h)
-   bool   setWeaponAt(int i, Weapon *w, Weapon **old);   // 0x496000 (Weapon.h; veh9)
-   char   sub_4973fc(int mult);          // 0x4973fc (veh4 GUESS 0.2: the ammunition capacity multiplier; true when it changed)
-   bool   fire(int i, Vehicle *v, void *p, struct Obj604 *c, int b);   // 0x495354 (Weapon.h; the arguments are GUESSES)
-};
+// (W-060: the weapon class copies that stood here are merged into Weapon.h, included above)
 // (was the stand-in class EffectManager, the simulation object 0x15: it is Sfx::Manager of soundFX.h; 2026-11-26, 74th session the
 // drafts use soundFX.h: isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play 0x5af408/0x5af5d0)
 
@@ -610,9 +513,6 @@ struct MountAI                           // one record per weapon mount (0x38 B;
    char   pad31[0x34 - 0x31];
    BayesNetInstance *net;                // +0x34
 };
-// A view of StaticShape for vehicle_p1e (TWO-NAMES fix 2026-11-22; no TU includes staticShape_p.h together with this header):
-// flag363 at +0x363 and the member 0x454a78 (StaticShape::sub_454a78 in staticShape_p1e).
-struct StaticShape { char pad000[0x363]; char flag363; int sub_454a78(int team); };
 struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh2 GUESS 0.2: the controlling/target object: a SimMovement, its position is read, +0x48 type bits)
 {
    char   pad1fc[0x20c - 0x1fc];
@@ -1001,7 +901,9 @@ public:
    void   aiUpdateManeuver();                    // 0x4ad060 (vehicleOrders.h)
    void   popOrder();                            // 0x4ac798 (vehicleOrders.h)
    void   promoteLeader();                       // 0x4ad684 (vehicleOrders.h; GUESS 0.3)
-   bool   isFlag20() const { return flags5d8.test(0x20); }                     // 0x47ba48 (veh3 GUESS 0.3)
+   bool   isFlag20() const { return flags5d4.test(0x20); }   // GUESS name (0.2), from Weapon.h (W-060): retail applyList 0x495794 tests byte
+                                         //  [eax+0x5d4], 0x20 at 0x495984; was flags5d8.test(0x20) here, "0x47ba48 (veh3 GUESS 0.3)": no caller,
+                                         //  and 0x47ba48 reads neither word in its first 0x600 bytes
    bool   sub_479fbc(int id);                    // 0x479fbc (veh3 GUESS 0.2: the id is in the vector at +0x984)
    void   aiFire();                              // 0x47c498 (GUESS name 0.3: the per-step fire AI of the weapon mounts)
    void   aiSetRange();                          // 0x47c638 (GUESS 0.3: the Range inputs of the fire nets)

@@ -1053,7 +1053,7 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                      Vehicle *clone = dynamic_cast<Vehicle *>(loaded);
                      if (clone)
                      {
-                        WeaponList sel = veh->weapons->list;   // the 13-byte selection copied (rep movsd + movsb)
+                        WeaponList sel = veh->weapons->sel;    // the 13-byte selection copied (rep movsd + movsb)
                         clone->weapons->setSelection(&sel);
                         manager->addObject(clone);
                         sprintf(retBuf, "%d", clone->getId());
