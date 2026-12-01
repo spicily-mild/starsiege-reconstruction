@@ -1,0 +1,1018 @@
+  case 0x1a:
+    if (param_5 == 2) {
+      local_1e0 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_1dc = FUN_006a9464();
+      if (local_1dc != 0) {
+        FUN_00479850(local_1dc);
+        FUN_006aad50();
+        return (char *)(param_1 + 0x24);
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x1b:
+    if (param_5 == 3) {
+      local_1e8 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_1e4 = FUN_006a9464();
+      if (local_1e4 != 0) {
+        local_1ec = *(undefined4 *)(param_4 + 8);
+        uVar2 = local_1ec;
+        uVar4 = FUN_006ae17c();
+        FUN_00479898(local_1e4,uVar4,uVar2);
+        FUN_006aad50();
+        return (char *)(param_1 + 0x24);
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x1d:
+    if (param_5 == 3) {
+      local_1d4 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_1d0 = FUN_006a9464();
+      if (local_1d0 != 0) {
+        local_1d8 = *(undefined4 *)(param_4 + 8);
+        uVar2 = local_1d8;
+        uVar4 = FUN_006ae17c();
+        FUN_004797e4(local_1d0,uVar4,uVar2);
+        FUN_006aad50();
+        return (char *)(param_1 + 0x24);
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x1e:
+    if ((DAT_0074d85c == '\0') || (*(char *)(DAT_0074c2fc + 0xfe80) != '\0')) {
+      CMDConsole__printf();
+    }
+    else if (param_5 == 2) {
+      local_1f0 = SaveGame__Campaign__getInventory
+                            (DAT_0074c2fc,*(undefined4 *)(DAT_006e8448 + 0x10));
+      local_1f8 = *(undefined4 *)(param_4 + 4);
+      local_1f4 = FUN_006ae17c();
+      if (local_1f4 != 0) {
+        if (*(int *)(local_1f0 + 0x410 + local_1f4 * 4) == 0) {
+          return s_False_006c85fc;
+        }
+        return &DAT_006c8602;
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x1f:
+    if ((DAT_0074d85c == '\0') || (*(char *)(DAT_0074c2fc + 0xfe80) != '\0')) {
+      CMDConsole__printf();
+    }
+    else if (param_5 == 2) {
+      local_1fc = SaveGame__Campaign__getInventory
+                            (DAT_0074c2fc,*(undefined4 *)(DAT_006e8448 + 0x10));
+      local_204 = *(undefined4 *)(param_4 + 4);
+      local_200 = FUN_006ae17c();
+      if (local_200 != 0) {
+        if (*(int *)(local_1fc + 0x10 + local_200 * 4) == 0) {
+          return s_False_006c86ab;
+        }
+        return &DAT_006c86b1;
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x20:
+    if (param_5 == 3) {
+      local_254 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_250 = FUN_006a9464();
+      if (local_250 == 0) {
+        CMDConsole__printf();
+      }
+      else {
+        bVar12 = true;
+        if (((**(char **)(param_4 + 8) == 'f') || (**(char **)(param_4 + 8) == 'F')) ||
+           (**(char **)(param_4 + 8) == '0')) {
+          bVar12 = false;
+        }
+        if ((*(uint *)(local_250 + 0x48) & 0x200) != 0) {
+          uVar6 = 2;
+          if (!bVar12) {
+            uVar6 = 0;
+          }
+          *(uint *)(local_250 + 0x5d4) = uVar6 | *(uint *)(local_250 + 0x5d4) & 0xfffffffd;
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x21:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 == 5) {
+        local_270 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        local_26c = FUN_006a9464();
+        if (local_26c == 0) {
+          CMDConsole__printf();
+        }
+        else {
+          local_278 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                                (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 8));
+          local_274 = FUN_006a9464();
+          if (local_274 == 0) {
+            CMDConsole__printf();
+          }
+          else {
+            FUN_0040b754(local_400);
+            local_3e0 = 1;
+            local_3dc = local_26c;
+            local_3d8 = local_274;
+            local_3d4 = 0;
+            if ((**(char **)(param_4 + 0xc) == 'r') || (**(char **)(param_4 + 0xc) == 'R')) {
+              local_3d4 = 1;
+            }
+            uVar2 = *(undefined4 *)(param_4 + 0x10);
+            FUN_006ae168();
+            local_3d0 = (float)(in_ST0 * (longdouble)_DAT_004a8ea4);
+            FUN_004a8eb0(*(undefined4 *)(param_1 + 4),local_400,uVar2);
+          }
+        }
+      }
+      else {
+        CMDConsole__printf();
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x22:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 < 3) {
+        CMDConsole__printf();
+      }
+      else {
+        local_280 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        local_27c = FUN_006a9464();
+        if (local_27c == 0) {
+          CMDConsole__printf();
+        }
+        else {
+          local_288 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                                (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 8));
+          local_284 = FUN_006a9464();
+          if (local_284 == 0) {
+            CMDConsole__printf();
+          }
+          else {
+            FUN_0040b754(local_44c);
+            local_42c = 2;
+            local_428 = local_27c;
+            local_424 = local_284;
+            local_418 = 0.0;
+            local_414 = -25.0;
+            local_410 = 12.0;
+            lVar14 = in_ST0;
+            if (3 < param_5) {
+              lVar14 = in_ST1;
+              in_ST1 = in_ST2;
+              FUN_006ae168();
+              local_418 = (float)in_ST0;
+            }
+            iVar3 = param_5;
+            lVar15 = lVar14;
+            if (4 < param_5) {
+              iVar3 = *(int *)(param_4 + 0x10);
+              lVar15 = in_ST1;
+              FUN_006ae168();
+              local_414 = (float)lVar14;
+            }
+            if (5 < param_5) {
+              iVar3 = *(int *)(param_4 + 0x14);
+              FUN_006ae168();
+              local_410 = (float)lVar15;
+            }
+            FUN_004a8eb0(*(undefined4 *)(param_1 + 4),local_44c,iVar3);
+          }
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x23:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 < 2) {
+        CMDConsole__printf();
+      }
+      else {
+        local_290 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        local_28c = FUN_006a9464();
+        if (local_28c == 0) {
+          CMDConsole__printf();
+        }
+        else {
+          FUN_0040b754(local_498);
+          local_478 = 4;
+          local_474 = local_28c;
+          local_458 = -6.0;
+          local_454 = 40.0;
+          local_450 = 2.0;
+          local_464 = 0.0;
+          local_460 = 0.0;
+          local_45c = 5.0;
+          iVar3 = param_5;
+          lVar14 = in_ST0;
+          if (2 < param_5) {
+            iVar3 = *(int *)(param_4 + 8);
+            lVar14 = in_ST1;
+            in_ST1 = in_ST2;
+            in_ST2 = in_ST3;
+            in_ST3 = in_ST4;
+            in_ST4 = in_ST5;
+            FUN_006ae168();
+            local_458 = (float)in_ST0;
+          }
+          lVar15 = lVar14;
+          if (3 < param_5) {
+            iVar3 = *(int *)(param_4 + 0xc);
+            lVar15 = in_ST1;
+            in_ST1 = in_ST2;
+            in_ST2 = in_ST3;
+            in_ST3 = in_ST4;
+            FUN_006ae168();
+            local_454 = (float)lVar14;
+          }
+          lVar14 = lVar15;
+          if (4 < param_5) {
+            lVar14 = in_ST1;
+            in_ST1 = in_ST2;
+            in_ST2 = in_ST3;
+            FUN_006ae168(param_5,*(undefined4 *)(param_4 + 0x10),iVar3);
+            local_450 = (float)lVar15;
+          }
+          iVar3 = param_5;
+          lVar15 = lVar14;
+          if (5 < param_5) {
+            iVar3 = *(int *)(param_4 + 0x14);
+            lVar15 = in_ST1;
+            in_ST1 = in_ST2;
+            FUN_006ae168();
+            local_464 = (float)lVar14;
+          }
+          lVar14 = lVar15;
+          if (6 < param_5) {
+            iVar3 = *(int *)(param_4 + 0x18);
+            lVar14 = in_ST1;
+            FUN_006ae168();
+            local_460 = (float)lVar15;
+          }
+          if (7 < param_5) {
+            iVar9 = *(int *)(param_4 + 0x1c);
+            FUN_006ae168(param_5,*(int *)(param_4 + 0x1c),iVar3);
+            iVar3 = iVar9;
+            local_45c = (float)lVar14;
+          }
+          FUN_004a8eb0(*(undefined4 *)(param_1 + 4),local_498,iVar3);
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x24:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 < 5) {
+        CMDConsole__printf();
+      }
+      else {
+        local_298 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        local_294 = FUN_006a9464();
+        if (local_294 == 0) {
+          CMDConsole__printf();
+        }
+        else {
+          FUN_0040b754(local_4e4);
+          local_4c4 = 5;
+          local_4c0 = local_294;
+          FUN_006ae168();
+          local_29c = (float)in_ST0;
+          uVar2 = *(undefined4 *)(param_4 + 0xc);
+          uVar4 = FUN_006ae168();
+          local_2a0 = (float)in_ST1;
+          FUN_006ae168(uVar4,*(undefined4 *)(param_4 + 0x10),uVar2);
+          local_49c = (float)in_ST2;
+          local_4a4 = local_29c;
+          local_4a0 = local_2a0;
+          local_4b0 = 0.0;
+          local_4ac = 0.0;
+          local_4a8 = 5.0;
+          iVar3 = param_5;
+          lVar14 = in_ST3;
+          local_2a4 = local_49c;
+          if (5 < param_5) {
+            iVar3 = *(int *)(param_4 + 0x14);
+            lVar14 = in_ST4;
+            in_ST4 = in_ST5;
+            FUN_006ae168();
+            local_4b0 = (float)in_ST3;
+          }
+          lVar15 = lVar14;
+          if (6 < param_5) {
+            iVar3 = *(int *)(param_4 + 0x18);
+            lVar15 = in_ST4;
+            FUN_006ae168();
+            local_4ac = (float)lVar14;
+          }
+          if (7 < param_5) {
+            iVar9 = *(int *)(param_4 + 0x1c);
+            FUN_006ae168(param_5,*(int *)(param_4 + 0x1c),iVar3);
+            iVar3 = iVar9;
+            local_4a8 = (float)lVar15;
+          }
+          FUN_004a8eb0(*(undefined4 *)(param_1 + 4),local_4e4,iVar3);
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x25:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      FUN_0040b754(local_530);
+      local_510 = 6;
+      FUN_004a8eb0(*(undefined4 *)(param_1 + 4),local_530);
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x26:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 < 2) {
+        CMDConsole__printf();
+      }
+      else {
+        local_2ac = FUN_00448474();
+        if (local_2ac == 0) {
+          local_2a8 = 0;
+        }
+        else {
+          local_2a8 = FUN_0040726c(local_2ac);
+        }
+        local_2b0 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        uVar2 = FUN_006a9464();
+        *(undefined4 *)(local_2a8 + 0x20) = uVar2;
+        if (*(int *)(local_2a8 + 0x20) == 0) {
+          CMDConsole__printf();
+        }
+        else {
+          if (param_5 < 3) {
+            *(undefined4 *)(local_2a8 + 0x24) = 0x41a00000;
+            iVar3 = local_2a8;
+          }
+          else {
+            iVar3 = *(int *)(param_4 + 8);
+            FUN_006ae168();
+            *(float *)(local_2a8 + 0x24) = (float)in_ST0;
+            in_ST0 = in_ST1;
+            in_ST1 = in_ST2;
+          }
+          if (param_5 < 4) {
+            *(undefined4 *)(local_2a8 + 0x28) = 0x40490fdb;
+          }
+          else {
+            FUN_006ae168(param_5,*(undefined4 *)(param_4 + 0xc),iVar3);
+            *(float *)(local_2a8 + 0x28) = (float)(in_ST0 * (longdouble)_DAT_004a8ea4);
+            in_ST0 = in_ST1;
+          }
+          if (param_5 < 5) {
+            *(undefined4 *)(local_2a8 + 0x2c) = 0x3eb2b8c2;
+          }
+          else {
+            FUN_006ae168();
+            *(float *)(local_2a8 + 0x2c) = (float)(in_ST0 * (longdouble)_DAT_004a8ea4);
+          }
+          local_2b4 = *(int **)(param_1 + 4);
+          uVar2 = (**(code **)(*local_2b4 + 0x68))(local_2b4,0x289);
+          FUN_0040c798(uVar2,*(undefined4 *)(local_2a8 + 0x20));
+          *(float *)(local_2a8 + 0xc) = *(float *)(*(int *)(param_1 + 4) + 0x80) + _DAT_004a8eac;
+          local_2b8 = (undefined4 *)(local_2a8 + 0x10);
+          *local_2b8 = 0;
+          *(undefined4 *)(local_2a8 + 0x14) = 0x273;
+          *(undefined4 *)(local_2a8 + 0x18) = 0;
+          (**(code **)(**(int **)(param_1 + 4) + 0x50))(*(int **)(param_1 + 4),local_2a8,0);
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x27:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 < 2) {
+        CMDConsole__printf();
+      }
+      else {
+        local_2b9 = 1;
+        if (((**(char **)(param_4 + 4) == 'f') || (**(char **)(param_4 + 4) == 'F')) ||
+           (**(char **)(param_4 + 4) == '0')) {
+          local_2b9 = 0;
+        }
+        local_2c4 = *(int **)(param_1 + 4);
+        local_2c8 = (**(code **)(*local_2c4 + 0x68))(local_2c4,0x273);
+        local_2c0 = FUN_006a9464();
+        for (local_2cc = *(undefined4 **)(local_2c0 + 0x474); local_2d0 = (int *)(local_2c0 + 0x468)
+            , (undefined4 *)(*(int *)(local_2c0 + 0x474) + *local_2d0 * 4) != local_2cc;
+            local_2cc = local_2cc + 1) {
+          puVar5 = (undefined4 *)FUN_00448474();
+          if (puVar5 != (undefined4 *)0x0) {
+            *puVar5 = &PTR_Persistent__Base__vfunc_0_006b51bc;
+            *puVar5 = &PTR_Persistent__Base__vfunc_0_006b51e0;
+            local_2d4 = puVar5 + 2;
+            *local_2d4 = 0;
+            puVar5[4] = 0;
+            puVar5[5] = 0xffffffff;
+            puVar5[6] = 0;
+            *puVar5 = &PTR_Persistent__Base__vfunc_0_006bb210;
+            puVar5[1] = 0x475;
+          }
+          *(undefined1 *)(puVar5 + 8) = local_2b9;
+          puVar5[2] = puVar5[2] | 1;
+          puVar5[2] = puVar5[2] | 8;
+          local_2d8 = *(undefined4 *)*local_2cc;
+          puVar5[4] = 0;
+          puVar5[5] = 0x275;
+          puVar5[6] = local_2d8;
+          (**(code **)(**(int **)(param_1 + 4) + 0x54))(*(int **)(param_1 + 4),puVar5);
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x28:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      CMDConsole__printf();
+    }
+    else {
+      local_20c = (**(code **)(**(int **)(param_1 + 4) + 0x68))(*(int **)(param_1 + 4),0x27c);
+      local_208 = *(int *)(local_20c + 0x68);
+      local_210 = 0.5235988;
+      local_214 = 0;
+      if ((1 < param_5) && ((**(char **)(param_4 + 4) == 'r' || (**(char **)(param_4 + 4) == 'R'))))
+      {
+        local_214 = 1;
+      }
+      if (2 < param_5) {
+        FUN_006ae168();
+        local_210 = (float)(in_ST0 * (longdouble)_DAT_004a8ea4);
+      }
+      if (local_208 != 0) {
+        local_218 = *(int *)(local_208 + 0x604);
+        local_21c = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),s_easyCamera_006c86d5);
+        if ((local_218 != 0) && (local_21c != 0)) {
+          FUN_0040b30c(local_21c,local_208,local_218,local_214,local_210);
+          CMDConsole__evaluate(DAT_006fb57c,s_focusCamera__easyCamera____006c86e0,1,0,0);
+        }
+      }
+    }
+    break;
+  case 0x2b:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      CMDConsole__printf();
+      return (char *)0x0;
+    }
+    local_220 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                          (*(int **)(param_1 + 4),s_easyCamera_006c871a);
+    if (local_220 != 0) {
+      FUN_0040a1ac(local_220);
+      CMDConsole__evaluate(DAT_006fb57c,s_focusCamera__easyCamera____006c8725,1,0,0);
+    }
+  case 0x29:
+  case 0x2a:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      CMDConsole__printf();
+    }
+    else {
+      local_228 = (**(code **)(**(int **)(param_1 + 4) + 0x68))(*(int **)(param_1 + 4),0x27c);
+      local_224 = *(int *)(local_228 + 0x68);
+      local_39c = 0;
+      local_398 = -25.0;
+      local_394 = 12.0;
+      lVar14 = in_ST0;
+      if (1 < param_5) {
+        lVar14 = in_ST1;
+        FUN_006ae168();
+        local_398 = (float)in_ST0;
+      }
+      if (2 < param_5) {
+        FUN_006ae168();
+        local_394 = (float)lVar14;
+      }
+      if (local_224 != 0) {
+        local_22c = *(int *)(local_224 + 0x604);
+        local_230 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),s_easyCamera_006c8764);
+        if ((local_22c != 0) && (local_230 != 0)) {
+          if (local_c == 0x29) {
+            FUN_0040b36c(local_230,local_224,local_22c);
+          }
+          else {
+            FUN_0040b3c4(local_230,local_224,local_22c);
+          }
+          CMDConsole__evaluate(DAT_006fb57c,s_focusCamera__easyCamera____006c876f,1,0,0);
+        }
+      }
+    }
+    break;
+  case 0x2c:
+  case 0x2d:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      CMDConsole__printf();
+    }
+    else {
+      local_238 = (**(code **)(**(int **)(param_1 + 4) + 0x68))(*(int **)(param_1 + 4),0x27c);
+      local_234 = *(int *)(local_238 + 0x68);
+      local_3a8 = 0;
+      local_3a4 = 0;
+      local_3a0 = 5.0;
+      local_3b4 = -6.0;
+      local_3b0 = 40.0;
+      local_3ac = 2.0;
+      iVar3 = param_5 + -1;
+      lVar14 = in_ST0;
+      if (iVar3 != 0 && 0 < param_5) {
+        iVar3 = *(int *)(param_4 + 4);
+        lVar14 = in_ST1;
+        in_ST1 = in_ST2;
+        in_ST2 = in_ST3;
+        FUN_006ae168();
+        local_3a0 = (float)in_ST0;
+      }
+      lVar15 = lVar14;
+      if (2 < param_5) {
+        iVar3 = *(int *)(param_4 + 8);
+        lVar15 = in_ST1;
+        in_ST1 = in_ST2;
+        FUN_006ae168();
+        local_3b4 = (float)lVar14;
+      }
+      lVar14 = lVar15;
+      if (3 < param_5) {
+        lVar14 = in_ST1;
+        FUN_006ae168(param_5,*(undefined4 *)(param_4 + 0xc),iVar3);
+        local_3b0 = (float)lVar15;
+      }
+      if (4 < param_5) {
+        FUN_006ae168();
+        local_3ac = (float)lVar14;
+      }
+      local_23c = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),s_easyCamera_006c87a6);
+      if ((local_234 != 0) && (local_23c != 0)) {
+        if (local_c == 0x2c) {
+          FUN_0040b41c(local_23c,local_234,&local_3a8);
+        }
+        else {
+          FUN_0040b4c4(local_23c,local_234,&local_3a8);
+        }
+        CMDConsole__evaluate(DAT_006fb57c,s_focusCamera__easyCamera____006c87b1,1,0,0);
+      }
+    }
+    break;
+  case 0x2e:
+    if (param_5 != 4) {
+      CMDConsole__printf();
+      return (char *)0x0;
+    }
+    local_1bc = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                          (*(int **)(param_1 + 4),s_orbitCamera_006c83fc);
+    if (local_1bc == 0) {
+      CMDConsole__printf();
+      return (char *)0x0;
+    }
+    local_1c0 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                          (*(int **)(param_1 + 4),s_player_006c841f);
+    if (((local_1c0 == 0) &&
+        (local_1c4 = (int *)(**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                                      (*(int **)(param_1 + 4),s_GhostGroup_006c8426),
+        local_1c4 != (int *)0x0)) &&
+       (local_1c0 = (**(code **)(*local_1c4 + 0x6c))(local_1c4,s_player_006c8431), local_1c0 == 0))
+    {
+      CMDConsole__printf();
+      return (char *)0x0;
+    }
+    FUN_006ae168();
+    fVar17 = (float)in_ST0;
+    FUN_006ae168();
+    lVar14 = (longdouble)_DAT_004a8ea4;
+    FUN_004793e0(local_1c0 + 0x94);
+    uVar16 = CONCAT44(fVar17,(float)(in_ST2 + (longdouble)(double)(in_ST1 * lVar14)));
+    uVar2 = *(undefined4 *)(param_4 + 0xc);
+    FUN_006ae168();
+    FUN_00404cc0(local_1bc,local_1c0,uVar2,(float)(in_ST3 * (longdouble)_DAT_004a8ea4),uVar16);
+    CMDConsole__evaluate(DAT_006fb57c,s_focusCamera__orbitCamera____006c844a,1,0,0);
+  case 0x1c:
+    if (param_5 == 2) {
+      local_1cc = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_1c8 = FUN_006a9464();
+      if (local_1c8 != 0) {
+        FUN_004797c4(local_1c8);
+        FUN_006aad50();
+        return (char *)(param_1 + 0x24);
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x30:
+    if (param_5 < 2) {
+      CMDConsole__printf();
+    }
+    else {
+      local_244 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_240 = FUN_006a9464();
+      if (local_240 == 0) {
+        CMDConsole__printf();
+      }
+      else if (param_5 < 3) {
+        local_24c = *(int **)(param_1 + 4);
+        uVar2 = (**(code **)(*local_24c + 0x68))(local_24c,0x289);
+        FUN_0040c798(uVar2,local_240);
+      }
+      else {
+        FUN_006ae168();
+        local_248 = *(int **)(param_1 + 4);
+        uVar2 = (**(code **)(*local_248 + 0x68))(local_248,0x289);
+        FUN_0040c798(uVar2,local_240);
+      }
+    }
+    break;
+  case 0x31:
+    if (param_5 == 2) {
+      local_2f8 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_2ec = local_2f8;
+      if (local_2f8 != 0) {
+        local_2f0 = (uint *)(local_2f8 + 0x48);
+        local_2f4 = *local_2f0;
+        if ((local_2f4 & 0x200) != 0) {
+          if (*(int *)(local_2f8 + 0x604) == 0) {
+            *(undefined1 *)(param_1 + 0x24) = 0;
+          }
+          else {
+            FUN_006aad50();
+          }
+          return (char *)(param_1 + 0x24);
+        }
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x32:
+    if (param_5 == 2) {
+      local_2dc = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      if (local_2dc != 0) {
+        local_2e0 = (uint *)(local_2dc + 0x48);
+        local_2e4 = *local_2e0;
+        if ((local_2e4 & 0x200) != 0) {
+          local_2e8 = DAT_006fb57c;
+          FUN_00463648(local_2dc + 0x234,DAT_006fb57c,*(undefined4 *)(local_2dc + 0x44));
+          return (char *)0x0;
+        }
+      }
+      CMDConsole__printf();
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x33:
+    FUN_006aad50();
+    if (param_5 == 3) {
+      local_2fc = (**(code **)(**(int **)(param_1 + 4) + 0x68))(*(int **)(param_1 + 4),8);
+      FUN_006ae168();
+      local_308 = (float)in_ST0;
+      FUN_006ae168();
+      local_30c = (float)in_ST1;
+      local_304 = local_308;
+      if (local_2fc != 0) {
+        local_300 = local_30c;
+        cVar1 = SimTerrain__getSurfaceInfo(local_2fc,&local_304,local_55c);
+        if (cVar1 != '\0') {
+          FUN_006aad50();
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    return (char *)(param_1 + 0x24);
+  case 0x34:
+    if (DAT_0074d85c != '\0') {
+      uVar2 = SimGame__get();
+      local_310 = SimGame__getManager(uVar2,2);
+      local_314 = FUN_00478cc4(local_310);
+      if (local_314 != 0) {
+        FUN_0058a358(local_594);
+        local_574 = 0x7a18e;
+        FUN_0046b6f8(local_314,local_594);
+        FUN_0058a44c(local_594,2);
+      }
+    }
+    break;
+  case 0x35:
+    if (param_5 < 2) {
+      pcVar8 = s_dataDump_txt_006c8dae;
+      pcVar11 = local_644;
+      for (iVar3 = 3; iVar3 != 0; iVar3 = iVar3 + -1) {
+        *(undefined4 *)pcVar11 = *(undefined4 *)pcVar8;
+        pcVar8 = pcVar8 + ((uint)bVar13 * -2 + 1) * 4;
+        pcVar11 = pcVar11 + ((uint)bVar13 * -2 + 1) * 4;
+      }
+      *pcVar11 = *pcVar8;
+    }
+    else {
+      uVar6 = 0xffffffff;
+      pcVar8 = *(char **)(param_4 + 4);
+      do {
+        pcVar11 = pcVar8;
+        if (uVar6 == 0) break;
+        uVar6 = uVar6 - 1;
+        pcVar11 = pcVar8 + (uint)bVar13 * -2 + 1;
+        cVar1 = *pcVar8;
+        pcVar8 = pcVar11;
+      } while (cVar1 != '\0');
+      uVar6 = ~uVar6;
+      pcVar8 = pcVar11 + -uVar6;
+      pcVar11 = local_644;
+      for (uVar7 = uVar6 >> 2; uVar7 != 0; uVar7 = uVar7 - 1) {
+        *(undefined4 *)pcVar11 = *(undefined4 *)pcVar8;
+        pcVar8 = pcVar8 + ((uint)bVar13 * -2 + 1) * 4;
+        pcVar11 = pcVar11 + ((uint)bVar13 * -2 + 1) * 4;
+      }
+      for (uVar6 = uVar6 & 3; uVar6 != 0; uVar6 = uVar6 - 1) {
+        *pcVar11 = *pcVar8;
+        pcVar8 = pcVar8 + (uint)bVar13 * -2 + 1;
+        pcVar11 = pcVar11 + (uint)bVar13 * -2 + 1;
+      }
+    }
+    FUN_0055ee54(local_658,local_644,1);
+    iVar3 = (*(code *)*local_658[0])(local_658);
+    if (iVar3 == 0) {
+      local_32c = (int *)&DAT_0071f860;
+      FUN_006aad50();
+      uVar2 = FUN_006a6894();
+      FileWStream__write(local_658,uVar2,local_858);
+      for (iVar3 = 0; iVar3 < *local_32c; iVar3 = iVar3 + 1) {
+        local_338 = iVar3;
+        local_334 = iVar3;
+        SimTagDictionary__getString
+                  (*(undefined4 *)(param_1 + 4),
+                   *(undefined4 *)(*(int *)(local_32c[3] + iVar3 * 4) + 0x10));
+        local_330 = iVar3;
+        FUN_006aad50();
+        uVar2 = FUN_006a6894();
+        FileWStream__write(local_658,uVar2,local_858);
+      }
+      local_33c = (int *)&DAT_007208c0;
+      for (iVar3 = 0; iVar3 < *local_33c; iVar3 = iVar3 + 1) {
+        local_348 = iVar3;
+        local_344 = iVar3;
+        SimTagDictionary__getString
+                  (*(undefined4 *)(param_1 + 4),
+                   *(undefined4 *)(*(int *)(local_33c[3] + iVar3 * 4) + 0xa0));
+        local_340 = iVar3;
+        FUN_006aad50();
+        uVar2 = FUN_006a6894();
+        FileWStream__write(local_658,uVar2,local_858);
+      }
+      local_34c = (int *)&DAT_0071e064;
+      for (iVar3 = 0; iVar3 < *local_34c; iVar3 = iVar3 + 1) {
+        local_358 = iVar3;
+        local_354 = iVar3;
+        SimTagDictionary__getString
+                  (*(undefined4 *)(param_1 + 4),
+                   *(undefined4 *)(*(int *)(local_34c[3] + iVar3 * 4) + 0xac));
+        local_350 = iVar3;
+        FUN_006aad50();
+        uVar2 = FUN_006a6894();
+        FileWStream__write(local_658,uVar2,local_858);
+      }
+      CMDConsole__printf();
+      FUN_0055ee8c(local_658,2);
+    }
+    else {
+      CMDConsole__printf();
+      FUN_0055ee8c(local_658,2);
+    }
+    break;
+  case 0x36:
+    if (param_5 == 2) {
+      local_31c = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_318 = FUN_006a9464();
+      if (local_318 == 0) {
+        CMDConsole__printf();
+      }
+      else {
+        pcVar8 = s_temp_temp_veh_006c8d32;
+        puVar5 = local_5b4;
+        for (iVar3 = 3; iVar3 != 0; iVar3 = iVar3 + -1) {
+          *puVar5 = *(undefined4 *)pcVar8;
+          pcVar8 = pcVar8 + ((uint)bVar13 * -2 + 1) * 4;
+          puVar5 = puVar5 + (uint)bVar13 * -2 + 1;
+        }
+        *(undefined2 *)puVar5 = *(undefined2 *)pcVar8;
+        local_320 = FUN_00564f78(local_318,local_5b4,0);
+        if (local_320 == 0) {
+          local_324 = FUN_00564f04(local_5b4,&local_320);
+          if (local_320 == 0) {
+            local_328 = FUN_006a9464();
+            if (local_328 != 0) {
+              puVar5 = (undefined4 *)(*(int *)(local_318 + 0x318) + 0xfd);
+              puVar10 = local_5c4;
+              for (iVar3 = 3; iVar3 != 0; iVar3 = iVar3 + -1) {
+                *puVar10 = *puVar5;
+                puVar5 = puVar5 + (uint)bVar13 * -2 + 1;
+                puVar10 = puVar10 + (uint)bVar13 * -2 + 1;
+              }
+              *(undefined1 *)puVar10 = *(undefined1 *)puVar5;
+              FUN_00496284(*(undefined4 *)(local_328 + 0x318),local_5c4);
+              (**(code **)(**(int **)(param_1 + 4) + 0x5c))(*(int **)(param_1 + 4),local_328);
+              FUN_006aad50();
+              return (char *)(param_1 + 0x24);
+            }
+            CMDConsole__printf();
+          }
+          else {
+            CMDConsole__printf();
+          }
+        }
+        else {
+          CMDConsole__printf();
+        }
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x37:
+    if (DAT_0074d85c == '\0') {
+      CMDConsole__printf();
+    }
+    else if (param_5 == 2) {
+      local_35c = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      if (local_35c == 0) {
+        CMDConsole__printf();
+      }
+      else {
+        FUN_0042d880(local_35c);
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x38:
+    if (DAT_0074d85c == '\0') {
+      CMDConsole__printf();
+    }
+    else if (param_5 == 3) {
+      local_368 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_370 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      local_36c = FUN_006a9464();
+      if (local_36c == 0) {
+        CMDConsole__printf();
+      }
+      else if (*(int *)(local_36c + 0x2f4) != 0) {
+        local_371 = **(char **)(param_4 + 8);
+        if (((local_371 == 'f') || (local_371 == 'F')) || (local_371 == '0')) {
+          *(undefined1 *)(*(int *)(local_36c + 0x2f4) + 8) = 0;
+        }
+        else {
+          *(undefined1 *)(*(int *)(local_36c + 0x2f4) + 8) = 1;
+        }
+        FUN_0042d880(local_368);
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+    break;
+  case 0x3a:
+    if (param_5 == 2) {
+      local_364 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                            (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+      iVar3 = FUN_006a9464();
+      *(undefined1 *)(param_1 + 0x24) = 0x4f;
+      *(undefined1 *)(param_1 + 0x25) = 0;
+      if ((iVar3 != 0) && (*(int *)(iVar3 + 0x204) != 0)) {
+        iVar3 = *(int *)(*(int *)(iVar3 + 0x204) + 8);
+        if (iVar3 == 1) {
+          *(undefined1 *)(param_1 + 0x24) = 0x43;
+        }
+        else if (iVar3 == 2) {
+          *(undefined1 *)(param_1 + 0x24) = 0x48;
+        }
+        else if (iVar3 == 4) {
+          *(undefined1 *)(param_1 + 0x24) = 0x4d;
+        }
+        else if (iVar3 == 7) {
+          *(undefined1 *)(param_1 + 0x24) = 0x41;
+        }
+      }
+      return (char *)(param_1 + 0x24);
+    }
+    CMDConsole__printf();
+    break;
+  case 0x3b:
+    uVar2 = SimGame__get();
+    iVar3 = SimGame__getManager(uVar2,1);
+    if (iVar3 == *(int *)(param_1 + 4)) {
+      if (param_5 == 2) {
+        local_378 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        local_380 = (**(code **)(**(int **)(param_1 + 4) + 0x6c))
+                              (*(int **)(param_1 + 4),*(undefined4 *)(param_4 + 4));
+        local_37c = FUN_006a9464();
+        if (local_37c == 0) {
+          CMDConsole__printf();
+        }
+        else {
+          FUN_0047a090(local_37c);
+        }
+      }
+      else {
+        CMDConsole__printf();
+      }
+    }
+    else {
+      CMDConsole__printf();
+    }
+  }
+  return (char *)0x0;
+}
+```
+
+### 0x4a8eb0 ? (428 B)
