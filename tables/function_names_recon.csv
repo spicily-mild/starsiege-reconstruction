@@ -2501,3 +2501,19 @@ addr,name,confidence,evidence
 0x4d5d8c,SimGui::GuiPopUpMenu::onRender,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
 0x4d6288,SimGui::PopUpMenuEntry::PopUpMenuEntry,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
 0x4d6298,SimGui::PopUpMenuEntry::~PopUpMenuEntry,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
+0x4ee184,SimGui::GuiPlayerInfoController::GuiPlayerInfoController,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee1b4,SimGui::GuiPlayerInfoController::onAdd,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee1cc,SimGui::GuiPlayerInfoController::onRemove,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee1e0,SimGui::GuiPlayerInfoController::onWake,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee214,SimGui::GuiPlayerInfoController::exportPrefs,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee250,SimGui::GuiPlayerInfoController::storeFields,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee2f0,SimGui::GuiPlayerInfoController::fillTeamCombo,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee3c0,SimGui::GuiPlayerInfoController::loadFields,20,"draft, not exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use"
+0x4ee510,SimGui::GuiPlayerInfoController::onMessage,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee5a4,SimGui::GuiPlayerInfoController::applyPending,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee5d4,SimGui::GuiPlayerInfoController::onPreRender,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee5d8,SimGui::GuiPlayerInfoController::getInfo,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee64c,SimGui::GuiPlayerInfoController::inspectRead,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee654,SimGui::GuiPlayerInfoController::inspectWrite,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee65c,SimGui::GuiPlayerInfoController::checkName,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
+0x4ee6b4,SimGui::GuiPlayerInfoController::setEditable,20,"draft, not exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use"

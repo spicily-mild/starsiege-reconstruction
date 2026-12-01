@@ -6165,3 +6165,5 @@ two header writes of the 126th session (verbatim), now refused; no other command
   does; 0x4740c8 stays DIFF 80.4% (not a name problem), 0x4792fc SAME-SHAPE. vehicle_p.h was-comment, placeholder_names row.
 - hercplugin2: consoleCallback draft 16 of 47 cases, compiles, not matched; case order and console variants found; report hercplugin2_2026-11-30.md
 - hercplugin3: consoleCallback all 47 cases written (31 new), compiles 13,400 of 15,432 B, 56% funcdiff, not matched; report hercplugin3_2026-11-30.md
+- playerinfoctrl 2026-11-30: GuiPlayerInfoController 17 of 18 functions drafted, 13 exact in two parts; Ghidra's inspectRead/inspectWrite labels are
+  swapped against the callee names (0x4ee64c calls Control::inspectRead)

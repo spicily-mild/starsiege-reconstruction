@@ -490,6 +490,8 @@ recon/program/code/simGuiShapeView_p3.cpp,simGuiShapeView_p3.obj,0x4ed094,0x4ed8
 recon/program/code/simGuiShapeView_p4.cpp,simGuiShapeView_p4.obj,0x4edbb8,0x4edbc0,,,1
 recon/program/code/helperSet_4edcbc.cpp,helperSet_4edcbc.obj,0x4edcbc,0x4eddb0,,,1
 recon/program/code/helperSet_4ee090.cpp,helperSet_4ee090.obj,0x4ee090,0x4ee184,,,1
+recon/program/code/simGuiPlayerInfoController_p1.cpp,simGuiPlayerInfoController_p1.obj,0x4ee1b4,0x4ee3c0,0x6d8da4,0x6d8e0c,1
+recon/program/code/simGuiPlayerInfoController_p2.cpp,simGuiPlayerInfoController_p2.obj,0x4ee510,0x4ee6b4,0x6d8e5c,0x6d8f70,1
 recon/program/code/helperSet_4ee888.cpp,helperSet_4ee888.obj,0x4ee888,0x4ee97c,,,1
 recon/program/code/vehCustController_p1.cpp,vehCustController_p1.obj,0x4eea24,0x4eeb04,,,1
 recon/program/code/vehCustController_p2.cpp,vehCustController_p2.obj,0x4eebb8,0x4eed6c,,,1

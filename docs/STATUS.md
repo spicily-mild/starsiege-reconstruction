@@ -6,13 +6,13 @@ Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1072 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 20:56, 1073 swapped files): PASS, identical outside .reloc
-- from source: 1073 files: 1761636 B = 63.50% of game code, 242719 B = 57.95% of game data from source
-- status table: functions: functional 69, lib 701, matching 11224, unstarted 4055
-- status table: BYTES matching: 1762904 of 2774280 reconstructable (63.545%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1074 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 21:22, 1075 swapped files): PASS, identical outside .reloc
+- from source: 1075 files: 1762575 B = 63.53% of game code, 243099 B = 58.04% of game data from source
+- status table: functions: functional 69, lib 701, matching 11237, unstarted 4042
+- status table: BYTES matching: 1763848 of 2774280 reconstructable (63.579%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 159 functions, 42641 B; twins (same shape) 24 functions, 1359 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 39667 B; twins (same shape) 23 functions, 1340 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Next S1 (129th):** HercPlugin consoleCallback 0x4a5268: runs hercplugin2+3 wrote all 47 cases in `hercPlugin_p3.cpp` (not in swaps; 13,400 of 15,432 B, 24.2% port_file; frame -0x6c4 vs -0x85c; W-060, W-061 stand-ins). One more round later (cases 0x18/0x17 from `recon/program/tools_hercplugin3/full.dis`, the frame), then the stop rule. Now: GuiPlayerInfoController (brief made; S1 run). 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv).
+B. **Next S1 (129th):** HercPlugin consoleCallback 0x4a5268: runs hercplugin2+3 wrote all 47 cases in `hercPlugin_p3.cpp` (not in swaps; 13,400 of 15,432 B, 24.2% port_file; frame -0x6c4 vs -0x85c; W-060, W-061 stand-ins). One more round later (cases 0x18/0x17 from `recon/program/tools_hercplugin3/full.dis`, the frame), then the stop rule. W-060 fix FIRST (multiplier; plan: `recon/notes/w060_header_clash_2026-11-30.md`). GuiPlayerInfoController: 13 in (ctor waits C30; selectPlayer TWO-NAMES, waitRoomDelegate_p5). Next: SSIRCClient. 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv).
 C. **Stand-in sweep, now low value (129th: 0x6c3b9c one name `versionString`; Obj604::sub_46fca4 -> Vehicle::; `standin_sweep.py` block rule fixed; `--second` 0 rows: no function-exact code is held back by a name, so a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

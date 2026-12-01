@@ -234,6 +234,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `funcdiff_norm_gate.py`: Gate for the funcdiff.py -1 immediate normalisation (2026-11-30)
+- `header_clash.py`: header_clash.py: compile each pair of recon headers in one probe TU and print the "Multiple declaration" pairs.
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
 - `inline_emit.py`: Which header-inline forms does bcc32 5.02 emit as an out-of-line copy when NOTHING in the file calls them? (W-054, the helper sets) Retail opens 114+ game files with the same block of out-of-line inline helpers that nothing calls,
 - `lib_extern_check.py`: Probe (2026-11-27): externals of swapped objects that reach library code under a name the passing relink does not hold there.
