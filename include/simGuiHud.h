@@ -58,17 +58,7 @@ struct HudWeaponInfo { char pad118[0x118]; int mountCount; };               // +
 struct HudSystemInfo { char pad60[0x60]; int weaponCount; };                // +0x60
 struct HudStatusList { int a, b, c, d; };   // opaque (0x234 of the vehicle, 16 bytes assumed)
 void copyStatusIds(HudStatusList *src, Vector<Int32> *dst);   // 0x4622f8 (GUESS 0.2)
-// One row of the vehicle's system status list (0x462398 finds it by id); +8 name, +0x14 tag, +0x18 maximum, +0x1c current (GUESSES 0.2).
-struct HudSystemEntry
-{
-   char pad0[8];
-   const char *name;        // +8
-   char padc[0x14 - 0xc];
-   int tag;                 // +0x14 (-1: none)
-   float maximum;           // +0x18
-   float current;           // +0x1c
-};
-HudSystemEntry *findSystemEntry(HudStatusList *list, int id);       // 0x462398 (GUESS 0.2)
+// was HudSystemEntry / findSystemEntry (GUESS 0.2 stand-ins, H-020): 0x462398 is Damage::getPart(int) and the row is Damage::Component (esDamage.h; +8 field8, +0x14 tag, +0x18 maxHealth, +0x1c health).
 struct HudVehicle
 {
    virtual void vslot0();
@@ -80,7 +70,7 @@ struct HudVehicle
    virtual void vslot6();
    virtual void vslot7();
    virtual void vslot8();
-   void announce(int tag, int arg);                                         // 0x474d98 (GUESS 0.2: the damaged-system message/sound)
+   // announce(int,int) 0x474d98 was a stand-in here: it is Vehicle::announce(int, const char *) of vehicle_p.h (vehicle_m1b/m5c); callers cast to Vehicle (H-020)
    virtual bool hasProperty(int *id);                                       // slot 9 (+0x24): the query the meters ask (ids 0x495, 0x496)
    char pad0[0x204 - 4];
    HudWeaponInfo *weapons;                                                    // +0x204

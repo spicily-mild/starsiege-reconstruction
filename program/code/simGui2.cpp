@@ -12,6 +12,9 @@
 #include <stdio.h>
 #include "simTagDictionary.h"
 #include "esDamage.h"
+// Vehicle::announce 0x474d98 (H-020: the HudVehicle::announce stand-in is folded into it). vehicle_p.h cannot be included here (its Damage/ESDamage
+// stand-ins clash with esDamage.h), so only the member that is called is declared (same signature as vehicle_p.h:971).
+class Vehicle { public: void announce(int msg, const char *text); };
 
 namespace SimGui
 {
@@ -34,7 +37,7 @@ void HudMtrIntDamage::updateLines(HudStatusList *list)
          if (!ann)
          {
             target->statusFlags |= 0x400;
-            target->announce(0x72c17, 0);
+            reinterpret_cast<Vehicle *>(target)->announce(0x72c17, 0);
          }
          any = true;
          tw = nextLine(&it, y);

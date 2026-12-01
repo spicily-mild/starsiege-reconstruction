@@ -16,6 +16,8 @@
 #include <string.h>
 #include <stdio.h>
 #include "simTagDictionary.h"
+#include "esDamage.h"
+class Vehicle { public: void announce(int msg, const char *text); };   // vehicle_p.h:971 (H-020; vehicle_p.h clashes with esDamage.h)
 
 namespace SimGui
 {
@@ -720,25 +722,25 @@ void HudMtrIntDamage::updateLines(HudStatusList *list)
    bool any = false;
    for (int i = 0; i < sysIds.size(); i++)
    {
-      HudSystemEntry *e = findSystemEntry(list, sysIds[i]);
-      if (e->current < 0.9999f * e->maximum)
+      Damage::Component *e = reinterpret_cast<Damage *>(list)->getPart(sysIds[i]);   // was findSystemEntry (H-020)
+      if (e->health < 0.9999f * e->maxHealth)
       {
          if (!target->wasAnnounced())
          {
             target->statusFlags |= 0x400;
-            target->announce(0x72c17, 0);
+            reinterpret_cast<Vehicle *>(target)->announce(0x72c17, 0);
          }
          any = true;
          tw = nextLine(&it, y);
          const char *name;
-         if (e->name)
-            name = e->name;
+         if (e->field8)
+            name = reinterpret_cast<const char *>(e->field8);
          else if (e->tag != -1)
             name = SimTagDictionary::getString(manager, e->tag);
          else
             name = SimTagDictionary::getString(manager, 0x1fc77);
          char buf[128];
-         sprintf(buf, "%s: %i%", name, (int)(e->current / e->maximum * 100.0f));
+         sprintf(buf, "%s: %i%", name, (int)(e->health / e->maxHealth * 100.0f));
          tw->setText(buf);
          tw->extent.y = tw->getMinYExtent();
          y += tw->extent.y;
