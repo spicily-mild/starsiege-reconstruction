@@ -26,6 +26,7 @@
 #include "simGuiSimpleText.h"
 #include "simGuiTextWrap.h"
 #include "simGuiTextFormat.h"
+#include "simGuiBulletSimpleText.h"
 #include "simTagDictionary.h"
 #include "stringTable.h"
 #include "soundFX.h"
@@ -53,15 +54,8 @@ namespace SimGui
 {
 // the controls of other 1999 files that this screen creates: GuiTextWrap / GuiTextFormat from fearGuiTextFormat_p.h (included above; it declares the
 // out-of-line GuiTextWrap constructor 0x4ff88c since 2026-11-28; before, a local copy of both classes stood here with declared-only virtual dtors).
-// RTTI 0x4be7b4 (740 B = 0x2e4), base SimpleText@0 (0x2e0): one dword more, cleared by the constructor 0x4be558 (out of line, another file). Tribes'
-// simGuiBulletSimpleText.h has three members (0x2ec B): retail 1.000 differs, so the class is declared here (sources.py BulletSimpleText).
-class BulletSimpleText : public SimpleText
-{
-public:
-   Int32 bulletSize;                                 // +0x2e0 (GUESS 0.3: the first of Tribes' iBulletSize/iBulletSpacing/iBulletType; set to 0 by the constructor)
-   BulletSimpleText();                               // 0x4be558
-   virtual ~BulletSimpleText();                      // declared only
-};
+// BulletSimpleText (RTTI 0x4be7b4, 740 B): declared in recon/include/simGuiBulletSimpleText.h (included above) since 2026-12-01; its one
+// member at +0x2e0 is a Resource<GFXBitmap> (was `Int32 bulletSize`, a GUESS: tables/placeholder_names.csv).
 
 class DebriefDelegate : public Delegate
 {

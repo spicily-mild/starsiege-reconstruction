@@ -1,4 +1,4 @@
-// Reconstruction (Starsiege-only; draft of the SimCameraEasy source, retail 1.000 0x408800-0x40c06c; every name is a GUESS, see simCameraEasy_p.h).
+// Reconstruction (Starsiege-only; draft of the SimCameraEasy source, retail 1.000 0x408800-0x40c06c, communal tail to 0x40c6a0 (renderimage run 2026-12-01); every name is a GUESS, see simCameraEasy_p.h).
 // Exact parts that can be swapped are in simCameraEasy_pN.cpp; this file holds the rest (not swapped).
 //
 // File bounds (camEasy, 2026-11-26). Start 0x408800: the same helper set as the orbit file (CamAxis::get 0x408800 = refresh + load of +0x44, then the small inline probes

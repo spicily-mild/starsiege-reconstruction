@@ -1,0 +1,5 @@
+start _sideClear_qqrip9SimObject4boolf_0x4bd2a4: exact False, same size False, -S 99.4%, raw 78.9%
+round 1: 33 candidates
+round 2: 102 candidates
+round 3: 109 candidates
+best: (none) -> exact False same size False -S 99.4 raw 78.9 (start -S 99.4 raw 78.9); body in -
