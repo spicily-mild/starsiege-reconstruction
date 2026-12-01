@@ -575,7 +575,7 @@ float Vehicle::sumComponentMass()
       {
          CompRec *c = findComponent(*p);
          if (c)
-            total += c->b24 ? c->f1c * d->massLimit5c : c->f1c;
+            total += c->f24 ? c->mass * d->massLimit5c : c->mass;
       }
    }
    return total;
@@ -595,7 +595,7 @@ float Vehicle::sumComponentF18()
       if (*p)
       {
          CompRec *c = findComponent(*p);
-         total += c ? c->f18 : 0.0f;
+         total += c ? c->combatValue : 0.0f;
       }
    }
    return total;
@@ -615,9 +615,9 @@ int Vehicle::maxComponentSize()
       if (*p)
       {
          CompRec *c = findComponent(*p);
-         int v = c ? c->i10 : 0;
+         int v = c ? c->techLevel : 0;
          if (v >= best)
-            best = c ? c->i10 : 0;
+            best = c ? c->techLevel : 0;
       }
    }
    return best;

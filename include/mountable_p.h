@@ -12,17 +12,39 @@
 #ifndef _MOUNTABLE_P_H_
 #define _MOUNTABLE_P_H_
 
+// Fields +0x4..+0xac (headers, 2026-11-30, requests H-001/H-002): the writers are the data-script commands of DatPlugin::consoleCallback
+// 0x41092c (sources.py MountableDefinition/CompRec: no Tribes, fork or debug-build class; the 1.004 RTTI name only). new<Type>(id, ...)
+// stores +0 id and +4 the component type mask (case 0x49 newEngine: `rec[1] = 4`); <type>Info1 (cases 0x47/0x4a/0x4d/0x51/0x54/0x5c/0x62/
+// 0x66: 7 or 8 arguments) stores +0xa8, +0xac, the four bitmap names at +0x25/+0x45/+0x65/+0x85 and, with 8 arguments, +0x20; <type>Info2
+// (cases 0x48/0x4b/0x4e/0x52/0x55/0x5d/0x63/0x67: 7 arguments) stores +0x10, +0x14 (C 1, H 2, X 4, A 7), +0x18, +0x1c, +8 (S 0, M 1,
+// L 2, X 3, else 4 and a message) and +0xc. Member names = the column names of the 1999 data scripts (datEngine.cs: "ShortName_tag
+// LongName_tag SmallBmp SmallDisBmp LargeBmp LargeDisBMP" / "Tech Level, Tech Base, Combat Value, Mass, Mountpoint Size, Damage"),
+// spelled as C++ members: confidence 0.6 for those. vehicle_p.h CompRec (veh4 view of the record that findComponent 0x4192a8 returns:
+// +4 typeMask, +8 size, +0x10 i10, +0x18 f18, +0x1c f1c, +0x24 b24, +0xac f0ac) is this class (one list 0x71e064 holds both; now a typedef).
 struct MountableDefinition                 // 0xb4 B in retail (188 - 8; 1.004 RTTI name)
 {
    int id;                               // +0 (what the lists are searched by)
-   char pad04[0x0c - 4];
-   float f0c;                            // +0xc (ArmorDefinition: 0x40d7ec uses it when the id is not in the limits)
-   char pad10[0x14 - 0x10];
-   int kind;                             // +0x14 (was TeamRec::kind, veh6 GUESS 0.2: 1 or 2 for the record at Vehicle +0xafc, shifts the message ids by 200)
-   char pad18[0x24 - 0x18];
-   char f24;                             // +0x24 (the constructor stores 0)
-   char pad25[0xb0 - 0x25];
-   char fb0;                             // +0xb0 (the constructor stores 1)
+   unsigned type;                        // +4 the component type mask of compType's table (0x4192dc replaces a record of the same id only when
+                                         //    this matches; vehicle mountComponent 0x478128 tests it against the slot's mask). GUESS name 0.4 (no
+                                         //    1999 name: the table's literal "Mountable type %s not found"); was CompRec::typeMask
+   int mountSize;                        // +8 "Mountpoint Size" (0 S .. 3 X; mountComponent: <= the slot's limit; was CompRec::size)
+   float damage;                         // +0xc "Damage" (the hit points of the part, Damage::addPart's health; was f0c)
+   int techLevel;                        // +0x10 "Tech Level" (was CompRec::i10)
+   int techBase;                         // +0x14 "Tech Base" (C 1, H 2, X 4, A 7; was kind, TeamRec::kind (veh6): 1 or 2 for the computer at
+                                         //    Vehicle +0xafc shifts the message ids by 200)
+   float combatValue;                    // +0x18 "Combat Value" (was CompRec::f18)
+   float mass;                           // +0x1c "Mass" (was CompRec::f1c)
+   int specTag;                          // +0x20 the 8th argument of <type>Info1 (datEngine.cs: IDCSPEC_ENG_*; no column name; GUESS name 0.4), else 0
+   char f24;                             // +0x24 (the constructor stores 0; vehicle_p0.cpp: when set, the mass is a fraction of the chassis'
+                                         //    limit; was CompRec::b24)
+   char smallBmp[32];                    // +0x25 "SmallBmp"
+   char smallDisBmp[32];                 // +0x45 "SmallDisBmp"
+   char largeBmp[32];                    // +0x65 "LargeBmp"
+   char largeDisBmp[32];                 // +0x85 "LargeDisBMP"
+   char pada5[0xa8 - 0xa5];
+   int shortNameTag;                     // +0xa8 "ShortName_tag"
+   int longNameTag;                      // +0xac "LongName_tag" (mountComponent passes it to Damage::addPart as the tag; was CompRec::f0ac)
+   char fb0;                             // +0xb0 (the constructor stores 1; esCSDelegate.cpp calls it `allowed`)
    char padb1[0xb4 - 0xb1];
    MountableDefinition() { f24 = 0; fb0 = 1; }
 };

@@ -38,6 +38,8 @@
 #include "streamio.h"
 #include "persist.h"
 #include "inspect.h"
+#include "vehicle_p.h"                 // Vehicle (sub_46fca4 0x46fca4), hostileMask, sub_4194c4
+#include "hudManager_p.h"              // SimGui::HudManager (+0x270 player)
 
 // inspector descriptors (GUESS names; ids from the code: 0x61ab0, 0x61aa3, 0x61aa4, 0x61ad5)
 enum NavInspectIds { IDNAV_TAG = 400048, IDNAV_KIND = 400035, IDNAV_TEAM = 400036, IDNAV_ENABLED = 400085 };
@@ -55,30 +57,14 @@ extern unsigned char sub_419514(int index);             // 0x419514 (GUESS 0.3: 
 extern char sub_419534(char kind);                      // 0x419534 (side code -> side bit)
 extern unsigned char sub_4194f0(unsigned char team);    // 0x4194f0 (old marker kind -> side code)
 
-#ifndef _VEHICLE_P_H_   // stand-in skipped where the real Vehicle (vehicle_p.h) is in scope (vehicle_m5f.cpp, 2026-11-30; W-058)
-class Vehicle : public SimNetObject                    // only the call 0x46fca4 (PlayerManager.cpp: GUESS 0.2); retail Vehicle is a SimNetObject (0x68 B base)
-{
-public:
-   int  sub_46fca4(int viewerTeam);                     // 0x46fca4 (named as vehicle_p.h does; returns a name string, GUESS 0.2)
-};
-#endif
+// Vehicle and SimGui::HudManager: the real classes of vehicle_p.h and hudManager_p.h (included above; was a stand-in Vehicle : SimNetObject
+// with only sub_46fca4 and a stand-in HudManager with only `void *f270`, skipped by include guards: W-058, headers H-004 2026-11-30)
 class PlayerPacketStreamClient : public SimObject      // retail RTTI name (class of the object with id 0x27c); only the pointer at +0x68 is used (GUESS 0.3: the vehicle it controls)
 {
 public:
    char pad[0x68 - sizeof(SimObject)];
    Vehicle *vehicle;
 };
-#ifndef _HUDMANAGER_P_H_   // as above: the real one is hudManager_p.h (W-058)
-namespace SimGui
-{
-class HudManager : public SimObject                    // retail RTTI name (object id 0x28b, 648 B); only the pointer at +0x270 is tested
-{
-public:
-   char pad[0x270 - sizeof(SimObject)];
-   void *f270;
-};
-}
-#endif
 
 class ESNavMarker : public SimMarker
 {

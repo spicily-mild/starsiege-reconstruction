@@ -2,24 +2,14 @@
  "date": "2026-11-30",
  "items": [
   {
-   "name": "hercplugin",
-   "what": "the class HercPlugin and its file",
-   "range": "0x4a4e6c-0x4abc30",
-   "limits": "0x4a4e6c-0x4a99b4",
-   "brief": "work/briefs/HercPlugin.md",
-   "header": "hercPlugin_p.h",
-   "stem": "hercPlugin",
-   "facts": "Swapped files lie inside the file range (helperSet_4a99b4.cpp 0x4a99b4-0x4a9aa8, chatHelpers_4a9ae4.cpp 0x4a9ae4-0x4a9b58): your limits are the free stretch with the most open code; other free stretches, NOT yours: 0x4a9b58-0x4abbe0 8328 B. Nearest swapped file before your limits: recon/program/code/helperSet_4a4d78.cpp 0x4a4d78-0x4a4e6c (not yours). Nearest swapped file after them: recon/program/code/helperSet_4a99b4.cpp 0x4a99b4-0x4a9aa8 (not yours)."
-  },
-  {
-   "name": "esshapeinst",
-   "what": "the three open ESShapeInstance-labelled functions 0x464c44-0x46545c (2,072 B) and the 1999 file they belong to. NOT the class's own file: ESShapeInstance's file is already swapped as esShapeInstance_p1/_p2 at 0x4bbed8 (read them, never edit).",
-   "range": "0x464c44-0x46545c",
-   "limits": "0x464c44-0x46545c",
-   "brief": "work/briefs/ESShapeInstance.md",
-   "header": "esShapeInstance_p.h",
-   "stem": "esShapeInstance2",
-   "facts": "Lead (2026-11-30): the brief work/briefs/ESShapeInstance.md describes the class's own file at 0x4bbed8 (swapped); its File extent is NOT this item's range. This stretch: 0x464c44 (104 B) is ESShapeInstance vtable slot 0, the deleting dtor (MaterialList dtors at +0x168/+0x138/+0x108, FUN_004bce1c at +0x198, ShapeInstance dtor 0x61e340, operator delete); 0x464cac (1,216 B) is Damage vtable slot 1; 0x46516c (752 B, blockmap shows more starts at 0x465170..0x46521c: check the function bounds first). The header comment of recon/program/code/esDamage_p1.cpp (swapped, not yours) says esDamage.cpp ends with the static ctor 0x46492c/dtor 0x464958 and the Vector<Damage::CollisionImageProfile> triple 0x464b60-0x464bac, and that the type descriptors 0x464974-0x464b60 belong to the next file; decide from evidence whether 0x464c44-0x46545c is that next file, communal copies emitted in it, or the tail of esDamage.cpp (a Damage vtable slot in it argues for Damage), and record the decision with evidence. Existing: esDamage_p1.cpp, esDamage_p2.cpp, esShapeInstance*.cpp, recon/include/esShapeInstance.h, esDamage.h (sources.py first; include, never edit shared headers: request changes). Nearest swapped file after: recon/program/code/helperSet_46545c.cpp 0x46545c-0x465474 (not yours). Small item: if the three functions are generated or communal code that only a whole file can place, say so and stop early."
+   "name": "guicomplist",
+   "what": "the class SimGui::GuiCompList and its file (Starsiege-only; no Tribes file, no Tribes strings: tribes_relatives none)",
+   "range": "0x4e80bc-0x4ead94",
+   "limits": "0x4e80bc-0x4eab3c",
+   "brief": "work/briefs/SimGui_GuiCompList_SimGui.md",
+   "header": "guiCompList_p.h",
+   "stem": "guiCompList",
+   "facts": "Swapped twin inside your limits: recon/twins/int/code/GuiCompList_4e99d8.cpp (0x4e99d8-0x4e9a48): copy its code into your part and report the twin line to drop; never edit it. Headers in recon/include with a like name (scripts/sources.py first; include, never edit): simGuiCanvas.h, simGuiCtrl.h, simGuiFancyList.h, simGuiHud.h. Nearest swapped file before your limits: recon/program/code/helperSet_4e7fc8.cpp 0x4e7fc8-0x4e80bc (not yours). Nearest swapped file after them: recon/program/code/helperSet_4eab3c.cpp 0x4eab3c-0x4eac30 (not yours). Concurrent work (2026-11-30): a headers agent edits recon/include (mountable_p.h, vehicle_p.h, esNavMarker_p.h) and another agent works in ghidra/; neither touches GUI code."
   }
  ]
 }

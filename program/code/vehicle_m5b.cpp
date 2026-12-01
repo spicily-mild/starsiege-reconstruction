@@ -37,7 +37,7 @@
 #include "persist.h"
 #include "resManager.h"
 
-void sub_489610(SimManager *m, NavMarker *n, PlayerManager::PlayerRep *client, int a);   // 0x489610 (veh10 GUESS 0.2: sends the marker to a client: an ESNavMarkerEvent)
+// 0x489610 is ESNavMarkerEvent::post (esNavMarker_p.h; the free stand-in sub_489610 declared here was dropped, headers H-004 2026-11-30)
 
 inline ResourceManager *getResourceManager(SimManager *m)
 {

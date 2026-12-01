@@ -34,7 +34,7 @@ float ArmorState::sub_40d7ec(float *amount, int id, float f, float e, float d, f
    if (found)
       div = a * rec->limits[i].b + div;
    else
-      div = a * rec->f0c + div;
+      div = a * rec->damage + div;
    if (div < 0.1f)
       div = 0.1f;
    float num = d * rec->f0b4 + c * rec->f0cc + b * rec->f0c0;

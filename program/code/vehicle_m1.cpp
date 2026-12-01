@@ -417,9 +417,9 @@ void Vehicle::announce(int msg, const char *text)
 {
    if (mode == 0)
    {
-      if (obj0af8.rec->kind == 1 && msg > 470000 && msg < 0x72cb7)
+      if (obj0af8.rec->techBase == 1 && msg > 470000 && msg < 0x72cb7)
          msg += 200;
-      else if (obj0af8.rec->kind == 2 && msg > 0x72cb8 && msg < 0x72d1b)
+      else if (obj0af8.rec->techBase == 2 && msg > 0x72cb8 && msg < 0x72d1b)
          msg -= 200;
       if (manager->isServer())
       {

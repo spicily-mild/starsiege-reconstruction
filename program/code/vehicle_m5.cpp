@@ -39,8 +39,7 @@
 #include <m_mat3.h>
 #include "persist.h"
 #include "resManager.h"
-
-void sub_489610(SimManager *m, NavMarker *n, PlayerManager::PlayerRep *client, int a);   // 0x489610 (veh10 GUESS 0.2: sends the marker to a client: an ESNavMarkerEvent)
+#include "esNavMarker_p.h"   // ESNavMarker::setEnabled 0x488e48, ESNavMarkerEvent::post 0x489610 (headers H-004 2026-11-30; was the free stand-ins sub_488e48 / sub_489610)
 
 inline ResourceManager *getResourceManager(SimManager *m)
 {
@@ -339,7 +338,7 @@ void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
       deleteNotify((SimObject *)markerB1c);
    }
    sub_4692dc();
-   sub_488e48(markerB1c, true);
+   ((ESNavMarker *)markerB1c)->setEnabled(true);   // 0x488e48 (as vehicle_m5f.cpp)
    SimObjectTransformEvent ev;
    ev.tmat = getTransform();
    if (!exact)
@@ -355,7 +354,7 @@ void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
    ((SimObject *)markerB1c)->processEvent(&ev);
    if (announce)
    {
-      sub_489610(manager, markerB1c, findPM(manager)->findClient(this), 1);
+      ESNavMarkerEvent::post(manager, (ESNavMarker *)markerB1c, &findPM(manager)->findClient(this)->id, true);   // 0x489610 (as vehicle_m5f.cpp)
    }
 }
 

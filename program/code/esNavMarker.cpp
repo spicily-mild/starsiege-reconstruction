@@ -129,7 +129,7 @@ bool ESNavMarker::onSimRenderQueryImage(SimRenderQueryImage *query)
       if (!enabled || navNear(inst->getThread(0)->getPosition(), 0.0f))
          return false;
       SimGui::HudManager *hm = dynamic_cast<SimGui::HudManager *>(manager->findObject(HudManagerId));
-      if (!hm || !hm->f270)
+      if (!hm || !hm->player)
          return false;
    }
    if (dirty)

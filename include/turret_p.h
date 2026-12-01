@@ -94,6 +94,11 @@ public:
    BitSet32      orderFlags;                     // +0x103c: 0x4 autoFire, 0x100 active, 0x400 flagA, 0x800 flagB (GUESS names 0.2)
 
    void  setTarget(int id);                // 0x445480 (GUESS name 0.4: stores the object with this id in target (+0xf98) and sets or clears flag bits; strings/callees: clearNotify, deleteNotify, setTarget, setMaskBits)
+   // setTurretOwner (HercPlugin consoleCallback case 0x17): retail 0x446ee4 searches the owner-id Vector<int> at +0x1014 (data +0x1020) for
+   // the id, appends it when absent, clears the vector for id 0; 0x446ff8 is the argc == 4 form. GUESS names 0.3 (sources.py: no 1999 name;
+   // moved here 2026-11-30 from hercPlugin_p3.cpp's stub Turret, W-061).
+   void  addOwnerId(int id);                    // 0x446ee4 (224 B)
+   void  removeOwnerId(int id);                 // 0x446ff8
    void  shapeFlagsChanged();                   // 0x442ee8 (slot 56, retail name Turret::SimShape_vfunc_56)
    void  detachMount(int i, int arg);           // 0x445c9c (GUESS name; delinked)
    void  sendMount(int i, int id);              // 0x443bb4 (GUESS name; a WeaponArrayMountEvent send; delinked)

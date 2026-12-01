@@ -21,7 +21,7 @@ void sub_488e58(NavMarker *n, char *text);                        // 0x488e58 (v
 void sub_488ed0(NavMarker *n, unsigned char v);                   // 0x488ed0 (veh10 GUESS 0.1)
 void sub_488ee0(NavMarker *n, unsigned char team);                // 0x488ee0 (veh10 GUESS 0.1: sets the team)
 unsigned char sub_4194f0(unsigned char team);                     // 0x4194f0 (veh10 GUESS 0.3: the side code 0xf0.. of a team number)
-void sub_488e48(NavMarker *n, bool on);                           // 0x488e48 (veh10 GUESS 0.2: retail name onESNavMarkerEvent in the old table; called with 1 after the marker got its label)
+// 0x488e48 is ESNavMarker::setEnabled (esNavMarker_p.h; was the free stand-in void sub_488e48(NavMarker *n, bool on) here, veh10 GUESS 0.2; dropped by headers H-004 2026-11-30)
 // Obj604 is a Vehicle seen through its type bits (0x46963c is declared as Obj604::sub_46963c, called by vehicle_m3.cpp on a vehicle): a plain cast, no local variable (a local pointer is spilled)
 inline Vehicle *asVehicle(Obj604 *o) { return (Vehicle *)o; }
 #endif

@@ -106,7 +106,7 @@ void labAddInventory(SaveGame::Inventory *inv, int level)
       {
          CompRec *rec = findComponent(i);
          if (rec)
-            if (rec->i10 <= level)
+            if (rec->techLevel <= level)
                labInventory.b[i] += n;
       }
    }

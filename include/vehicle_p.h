@@ -262,7 +262,7 @@ struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of th
 struct Damage { struct Component { char pad00[0x18]; float maxHealth; float health; bool destroyed; };   /* the part (esDamage.h Damage::Component, 80 B; only the members the
       vehicle subsystems read: the `extra` of initComponentState and ProbeA::r14 are this, +0x18 / +0x1c / +0x20, headers 2026-11-29) */ char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58];
    char hasPart(int a); char sub_462e44(int a, float v); /* 0x462e44 adjustAll (veh9 GUESS 0.2) */ float getHealthFraction(int a); void removePart(int a);
-   int sub_463538(int a, int b, int c); /* 0x463538 addPart */ unsigned char *getPart(int a); void sub_462f20(int a, ESShapeInstance *o); /* 0x462f20 addProfile */
+   int sub_463538(int a, int b, const char *label, float f8, float health, int tag); /* 0x463538 addPart (esDamage.h addPart(id, kind, field8, armorOf, health, tag); 4 stack arguments: retail mountComponent 0x478128 pushes longNameTag, damage, the slot's +8, then the componentTypeLabel result; headers H-003 2026-11-30) */ unsigned char *getPart(int a); void sub_462f20(int a, ESShapeInstance *o); /* 0x462f20 addProfile */
    void collectIds(int lo, int hi, Vector<int> *out); };
 struct ESDamage : Damage { int computeStates();   /* return type as the callers were matched with */ void sub_463b08(bool a, bool b, void *l1, void *l2); /* 0x463b08 build */ void packUpdate(BitStream *s);
    void writeStates(BitStream *s); void unpackUpdate(BitStream *s); void readStates(BitStream *s); };   // +0xc0
@@ -286,7 +286,7 @@ FxData *sub_4487dc(int id);               // 0x4487dc (veh4 GUESS 0.3)
 struct PairA { int id; TS::ShapeInstance::Thread *p; };   // list5a0 element (8 B): a sequence index and the thread that plays it
 struct SlotDef { int id; int maxSize; float f8; int mask; float getF8() { return f8; } };   // veh4 GUESS 0.3: a 0x10-byte mount slot of the vehicle definition (+4 the largest size, +0xc the type mask)
 struct PairB { union { int a; SlotDef *slot; }; int b; };   // list718 element (8 B; veh4: the slot definition and the component id mounted in it)
-struct CompRec { int id; int typeMask; int size; float f0c; int i10; char pad14[0x18 - 0x14]; float f18; float f1c; char pad20[0x24 - 0x20]; char b24; char pad25[0xac - 0x25]; float f0ac; float getF0ac() { return f0ac; } };   // veh4 GUESS 0.2: a component record (found by id, 0x4192a8; +4 = the initComponentState type)
+typedef MountableDefinition CompRec;   // was struct CompRec { id; typeMask; size; f0c; i10; pad; f18; f1c; pad; b24; pad; f0ac } (veh4 GUESS 0.2): the record findComponent 0x4192a8 returns is MountableDefinition of mountable_p.h, the same offsets (+4 type, +8 mountSize, +0xc damage, +0x10 techLevel, +0x18 combatValue, +0x1c mass, +0x24 f24, +0xac longNameTag; headers H-002 2026-11-30)
 // ProbeA / ToggledSystem: full layout from the constructors 0x40e5ac / 0x40eabc and setActive 0x40e5d0 / 0x40eae0 (inputconfigp run 2026-11-27,
 // ecm_p1.cpp / thermalDiffuser_p1.cpp): +0 on, +1 ready (set by the registry add, then 1), +4 drain (the registry key), +8 timer (the tick adds
 // the time step), +0xc team (compared with a vehicle's team), +0x10 the 0xc4-byte record found by id (setData), +0x14 setData's second argument.

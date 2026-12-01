@@ -41,7 +41,7 @@
 #define tenth(x) ((int)(((x) + 0.05f) * 10.0f) * 0.1L)
 WeaponData *sub_49839c(int id);            // 0x49839c (GUESS 0.3: the weapon data of a weapon id)
 CompRec *findComponent(int id);            // 0x4192a8 (GUESS name 0.3: the component record of an id, 0 when unknown)
-int sub_419278(int mask, float a, float b, float c);   // 0x419278 (GUESS 0.1; the stack arguments of a fastcall are pushed left to right, so the order is the reverse of the decompilation)
+const char *componentTypeLabel(unsigned mask);   // 0x419278 (compType_p1.cpp; was int sub_419278(int mask, float a, float b, float c): retail reads only eax, the three floats are the stack arguments of Damage::addPart; headers H-003 2026-11-30)
 
 // 0x477cc0 (GUESS name Vehicle::sub_477cc0, from tank3): sizes the mount list to the definition's slot count, points each entry at its slot definition and mounts
 // the components that the copy at +0x728 names
@@ -107,7 +107,7 @@ void Vehicle::updateComponentMask()
    for (int i = 0; i < list718.size(); i++)
    {
       if (list718[i].b)
-         flags714 |= findComponent(list718[i].b)->typeMask;
+         flags714 |= findComponent(list718[i].b)->type;
    }
    WeaponArray *w = weapons;
    if (w)
@@ -121,7 +121,7 @@ void Vehicle::unmountComponent(int slot)
    if (list718[slot].b)
    {
       CompRec *c = findComponent(list718[slot].b);
-      initComponentState(c->typeMask, 0, 0);
+      initComponentState(c->type, 0, 0);
       obj234.removePart(slot + 0x46);
       list718[slot].b = 0;
       slotCopy[slot] = 0;
@@ -144,7 +144,7 @@ bool Vehicle::mountComponent(int slot, int comp)
    CompRec *c = findComponent(comp);
    if (!c)
       return false;
-   if ((c->typeMask & list718[slot].slot->mask) && c->size <= list718[slot].slot->maxSize)
+   if ((c->type & list718[slot].slot->mask) && c->mountSize <= list718[slot].slot->maxSize)
    {
       unmountComponent(slot);
       list718[slot].b = comp;
@@ -152,8 +152,8 @@ bool Vehicle::mountComponent(int slot, int comp)
       updateComponentMask();
       int extra = 0;
       if (isFlagged() || SimGame::get()->getManager(SimGame::SERVER) == manager)
-         extra = obj234.sub_463538(slot + 0x46, 0x45, sub_419278(c->typeMask, c->getF0ac(), c->f0c, list718[slot].slot->getF8()));
-      initComponentState(c->typeMask, comp, extra);
+         extra = obj234.sub_463538(slot + 0x46, 0x45, componentTypeLabel(c->type), list718[slot].slot->getF8(), c->damage, c->longNameTag);
+      initComponentState(c->type, comp, extra);
       WeaponArray *w = weapons;
       if (w)
          if (w->setMultiplier(getAmmoMultiplier()))

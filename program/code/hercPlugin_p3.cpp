@@ -6,6 +6,8 @@
 // MissionEditor object), getManager(1) = the server's (object names are looked up there).
 #include "hercPlugin_p.h"
 #include "vehicle_p.h"
+#include "turret_p.h"
+#include "PlayerManager.h"
 #include "simSetIterator.h"
 #include <simCameraEvents_p.h>
 #include "simCameraOrbit.h"
@@ -20,18 +22,7 @@
 #include <string.h>
 #include <stdio.h>
 
-// PlayerManager.h cannot be included together with vehicle_p.h (both declare Weapon, Vehicle ...): the event is declared here with the
-// layout of PlayerManager.h's VehicleCreateRequestEvent (40 B, vtable 0x6b8e04, type 0x44c, inline ctor at 0x41cac8).
-class VehicleCreateRequestEvent : public SimEvent
-{
-public:
-   int vehicleId;                        // +0x20
-   int sourceId;                         // +0x24
-   VehicleCreateRequestEvent(int id = 0) { type = 0x44c; vehicleId = -2; sourceId = id; }
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   DECLARE_PERSISTENT(VehicleCreateRequestEvent);
-};
+// VehicleCreateRequestEvent: PlayerManager.h (W-060 resolved 2026-11-30; until then a local copy stood here).
 
 // stub for the dead cast of the prologue (retail RTTI: MissionEditor 2512 B, base SimTreeView; the real class is in no recon header). HEADER REQUEST.
 class MissionEditor : public SimObject { public: char padME[2512 - sizeof(SimObject)]; };
@@ -40,43 +31,17 @@ class MissionEditor : public SimObject { public: char padME[2512 - sizeof(SimObj
 // this reconstruction: their real class is unknown, so they are declared here by address). GUESS names, 0.3.
 void parseOrder(CMDConsole *con, int argc, const char *argv[], int flag);       // 0x4a9c2c (HercPlugin::parseOrder in the retail table, size 8116)
 void parseTurretOrder(CMDConsole *con, int argc, const char *argv[]);          // 0x446a84 (HercPlugin::parseTurretOrder, 524 B)
-// turret_p.h (the real Turret, via StaticShape and Weapon.h) cannot be included together with vehicle_p.h (both declare Weapon, Vehicle, ...):
-// a stub class Turret (retail RTTI: Turret 0x1040 B, base StaticShape 0x768 B, descriptor 0x4472f8) stands in as the dynamic_cast target. HEADER REQUEST.
-class Turret : public SimNetObject
-{
-public:
-   char padTurret[0x1040 - sizeof(SimNetObject)];
-   void addOwnerId(int id);       // 0x446ee4 (GUESS 0.3: setTurretOwner with the slave id, argc != 4)
-   void removeOwnerId(int id);    // 0x446ff8 (GUESS 0.3: the same with argc == 4)
-};
-struct TurretOwnerView_unused
-{
-   void addOwnerId(int id);       // 0x446ee4 (GUESS 0.3: setTurretOwner with the slave id, argc != 4)
-   void removeOwnerId(int id);    // 0x446ff8 (GUESS 0.3: the same with argc == 4)
-};
+// Turret: turret_p.h (W-061 resolved 2026-11-30; until then a stub class Turret : SimNetObject with the two methods below stood here).
+// Turret::addOwnerId 0x446ee4 / removeOwnerId 0x446ff8 are declared in turret_p.h (GUESS 0.3 names).
 void sub_46cdc0(Vehicle *v);      // 0x46cdc0 (768 B, called by redrop after the id is reset to -2; GUESS)
 void sub_47170c(int a);           // 0x47170c (40 B, fov: called with the squad object's +0x58; GUESS)
 bool g_boundingBoxOn;             // 0x6c7d70 (case 8's toggle; the file's data starts at 0x6c7d80, so this byte belongs to the file before: GUESS)
 
 // ---- added by hercplugin3 (2026-11-30) ----
 // Retail strings and cast descriptors of the cases below were read from the disassembly (recon/program/tools_hercplugin3/strs.py, full.dis).
-// case 0x15's shape: vehicle_p.h only has a non-polymorphic StaticShape view, so a local polymorphic stand-in (retail RTTI StaticShape, descriptor
-// 0x447380) takes the dynamic_cast. HEADER REQUEST: the real class. GUESS names 0.3.
-class StaticShapeCast : public SimNetObject
-{
-public:
-   char padSS[0x362 - sizeof(SimNetObject)];
-   bool visible;                      // +0x362 (setShapeVisibility)
-   char padSS2[0x768 - 0x363];
-};
-// case 0x27: the PlayerManager's client list (+0x468) and the event it posts to each (retail vtable 0x6bb210, type 0x475, bool at +0x20; GUESS name 0.1)
-struct PlayerRep { int id; };
-class PlayerManager : public SimObject
-{
-public:
-   char padPM[0x468 - sizeof(SimObject)];
-   Vector<PlayerRep *> clients;       // +0x468 (PlayerManager.h)
-};
+// case 0x15's shape: staticShape_p.h's StaticShape (retail RTTI StaticShape, descriptor 0x447380); the bool at +0x362 is the one
+// setShapeVisibility writes (until 2026-11-30 a local stand-in class StaticShapeCast held it as `visible`).
+// case 0x27: PlayerManager.h's client list (+0x468) and the event it posts to each (retail vtable 0x6bb210, type 0x475, bool at +0x20; GUESS name 0.1)
 class CameraLockEvent : public SimEvent
 {
 public:
@@ -479,7 +444,7 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
             console->printf("setShapeVisibility id t/f");
          else
          {
-            StaticShapeCast *shape = dynamic_cast<StaticShapeCast *>(manager->findObject(atoi(argv[1])));
+            StaticShape *shape = dynamic_cast<StaticShape *>(manager->findObject(atoi(argv[1])));
             if (!shape)
                console->printf("setShapeVisibility: %s not found", argv[1]);
             else
@@ -487,12 +452,12 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                char c = argv[2][0];
                if (c == 'f' || c == 'F' || c == '0')
                {
-                  shape->visible = false;
+                  shape->queryOk2 = false;
                   shape->setMaskBits(0x80);
                }
                else
                {
-                  shape->visible = true;
+                  shape->queryOk2 = true;
                   shape->setMaskBits(0x80);
                }
             }
@@ -958,7 +923,7 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                if (argv[1][0] == 'f' || argv[1][0] == 'F' || argv[1][0] == '0')
                   on = false;
                PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
-               for (PlayerRep **it = pm->clients.begin(); it != pm->clients.end(); it++)
+               for (PlayerManager::PlayerRep **it = pm->clients.begin(); it != pm->clients.end(); it++)
                {
                   CameraLockEvent *ev = new CameraLockEvent;
                   ev->lockOn = on;
