@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1088 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 09:49, 1089 swapped files): PASS, identical outside .reloc
+- last relink (2026-12-01 10:00, 1089 swapped files): PASS, identical outside .reloc
 - from source: 1089 files: 1774152 B = 63.95% of game code, 244803 B = 58.45% of game data from source
 - status table: functions: functional 70, lib 701, matching 11346, unstarted 3932
 - status table: BYTES matching: 1775440 of 2774280 reconstructable (63.996%); libraries (linked from the original .lib) 54008 B excluded
@@ -23,8 +23,8 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Multipliers (rows: WORK_PACKAGES 4a):** W-060/W-061, H-001..H-004 DONE 134th (PROGRESS_LOG; sub_4885a8 waits on 0x4885a8 swapped). H-005 open (Weapon.h WeaponData members, guicomplist). P9 closed. work_coverage CUT SHORT 7 -> 1 (mislabelled `tu`, N-069). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next; 0x71e074 has four names (teamHostility/hostileMask/teamMask/mapKindMask): one name after a retail check.
-C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, sub_479fbc. 0x71e074 = per-team HOSTILE mask (retail 0x4195d4/0x4195f4, PROGRESS_LOG 136th): rename teamHostility/teamMask/mapKindMask to `hostileMask`, fix the "allied" comments. 4a C108 DONE 137th (`inline_helpers.py`; on a draft: `--file DRAFT --all`): rename beamDist -> Tribes `m_distf` (esBeamRenderImage_p18, swapped; with the hostileMask rename, after the TrainingDelegate run). Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
+B. **Multipliers (rows: WORK_PACKAGES 4a):** W-060/W-061, H-001..H-004 DONE 134th (PROGRESS_LOG; sub_4885a8 waits on 0x4885a8 swapped). H-005 open (Weapon.h WeaponData members, guicomplist). P9 closed. work_coverage CUT SHORT 7 -> 1 (mislabelled `tu`, N-069). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next; 0x71e074 one name DONE 137th.
+C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, sub_479fbc. 0x71e074 = `hostileMask` everywhere (unsigned char; 137th) and beamDist = Tribes m_distf DONE. On a draft: `inline_helpers.py --file DRAFT --all` (C108). Do them alongside class runs. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

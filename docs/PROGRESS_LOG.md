@@ -6207,3 +6207,8 @@ two header writes of the 126th session (verbatim), now refused; no other command
   `int selected` before indexing. Lead added `DatRegistry::deleteAll()` to SaveGame.h (H-007, half: lists[9] open). check_state --full: ALL CHECKS
   PASSED, 1089 files, 63.996%.
 - **C108 multiplier DONE:** `scripts/inline_helpers.py` (gate 2 of 2). Whole tree: 8 helpers with non-exact callers; beamDist = Tribes m_distf (name only).
+- **0x71e074 one name:** teamHostility / teamMask[] / mapKindMask -> `hostileMask` in 6 headers and 7 .cpp files; type made one (`unsigned char`;
+  vehicle_p.h, missionBrief_p2.h, esNavMarker_p.h had `char[]`, which clashed with PlayerManager_p.h's BYTE[4] in PlayerManager_p0b/p0c once
+  the names met): no byte moved. The inline `teamMask()` (allowed teams) is another thing and keeps its name. placeholder_names.csv 3 rows.
+- **beamDist -> Tribes `m_distf`** (esBeamRenderImage_p18.cpp, first use of inline_helpers.py): still exact (swap_preflight 1 of 1), the helper is gone.
+  Both: check_state --full ALL CHECKS PASSED, 1089 files, 63.996%.
