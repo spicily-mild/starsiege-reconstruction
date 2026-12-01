@@ -6253,3 +6253,12 @@ two header writes of the 126th session (verbatim), now refused; no other command
   register choice, 84.7%, stop rule). Name settled from retail RTTI: 0x50bdd0 is HudPalModCtrl, so simGuiHud.h's HudPopList/HudPopItem are wrong
   (H-014). sstimersetfu: 0x464974-0x464b60 type descriptors, 0x464b60-0x464c44 the Vector<Damage::CollisionImageProfile> communal triple of
   esDamage_p2 (pins when that file swaps). Lead: GuiLoadDisplay ctor 0x4f456c exact, swap line moved to 4f456c (whole file).
+
+## 2026-12-01 (143rd): headers batch H-005..H-014; WeaponData names from datWeapon.cs
+- Three headers agents: H-005..H-012, H-014 done, H-013 open (light views of waitRoomDelegate_p.h). hudMeterCheckBox_p1 swapped (+32 B).
+  Nine stuck `pgrep -f` wait loops of the agents stopped; the wait rule is now in every `.claude/agents/*.md`.
+- WeaponData members renamed from the datWeapon.cs column comments, each checked against the retail parser (0x4137d8..0x413b40;
+  GUESS 0.6, names from the 1999 data file's comments, not from code): +0x98 soundTag (Sound_Tag; was effectId), +0x9c shortNameTag
+  (weaponInfo1 ShortName_tag; was tag), +0xa0 longNameTag (Longname_tag; was typeId), +0xa4 size (Size S/M/L -> 1/2/3; was minLevel),
+  +0xcc damage (Damage, float; was pad_cc). The uses agree: the fire-chain HUD draws the short name, "Can't mount %s" prints the long
+  name. header_change.py Weapon.h: 211 same, 0 changed. Rows in tables/placeholder_names.csv.
