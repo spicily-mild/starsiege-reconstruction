@@ -242,12 +242,15 @@ struct DatEntry
 };
 struct DatRegistry
 {
-   int a, b;
-   Vector<DatEntry> lists[6];
+   int a, b;                             // +0 cached object, +4 its name (datRegistry_p.h: cached, cachedId)
+   // reconstruction (retail 1.000): NINE lists (H-007; was [6]). sources.py DatRegistry: no Tribes/fork/debug-build class; retail
+   // ctor 0x551a44 builds 9 Vector<DatEntry> at +8 and 0x551b5c loops 0..8 (datRegistry_p.h); global 0x74c064, next 0x74c0fc = 0x98 B.
+   Vector<DatEntry> lists[9];
    void deleteList(int i);               // 0x551aac
    void forgetList(int i);               // 0x551b0c
    void deleteAll();                     // 0x551b5c (datRegistry_p.h, datRegistry.cpp:52; called by TrainingDelegate::fillList 0x54a7bc)
 };
 extern DatRegistry datRegistry;           // retail 0x74c064
+typedef char DatRegistry_size_check[sizeof(DatRegistry) == 0x98 ? 1 : -1];   // 0x74c064..0x74c0fc
 
 #endif

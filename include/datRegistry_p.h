@@ -1,6 +1,6 @@
 // Reconstruction (private header of datRegistry.cpp and its parts; nothing else includes it). Retail 1.000 0x551a44-0x551f98.
-// WORKAROUND (record in tables/workarounds.csv): SaveGame.h (shared; not edited in this run) declares DatRegistry with lists[6] and
-// only deleteList/forgetList. Retail shows NINE lists (0x551b5c loops 0..8; 0x551a44 builds an array of 9 Vector<DatEntry>, element
+// WORKAROUND: SaveGame.h declares DatRegistry too (since H-007, 2026-12-01: lists[9] and deleteAll, the same size 0x98; members
+// +0/+4 still named a, b there). Retail shows NINE lists (0x551b5c loops 0..8; 0x551a44 builds an array of 9 Vector<DatEntry>, element
 // size 0x10, at +8) and the members below. This header therefore holds the complete struct and does not include SaveGame.h.
 // Resolution: SaveGame.h's DatRegistry takes this definition; then this header includes SaveGame.h and drops the struct.
 // Pilot and Campaign are used here only through their constructors (0x553718, 0x554bc4, in the swapped SaveGame parts); the
