@@ -13,13 +13,17 @@ class BitStream;
 
 struct PosCode
 {
-   Point3F lastSent;                  // +0x00
+   // reconstruction (retail 1.000): three ints, not a Point3F (H-008, 2026-12-01; sources.py PosCode: recon only). The ctor 0x490884 zeroes
+   // them as ints, 0x49045c copies a local int triple into +0/+4/+8 and compares them as ints. An unnamed type, because tank_p.h,
+   // herc_p.h, vehicle_p.h and simCameraWaypoint2.cpp each declare their own Int3 (GUESS 0.3: the 1999 file had a small int triple type).
+   struct { int x, y, z; } lastSent;  // +0x00 (x, y: (v + 24576) * 64; z: (z - ground) * 64 + 0x8000)
    Point3F decoded;                   // +0x0c (ESBeam unpackUpdate takes the position from here after 0x49061c)
    SimObject *terrain;                // +0x18 (GUESS 0.4: set from manager->findObject(8) by the callers; Vehicle::onDeleteNotify clears it, veh10)
    PosCode();                         // 0x490884 (not defined here)
    void sub_49045c(Point3F *pos, char *moved, char *zoneChanged);   // 0x49045c
    void sub_490564(BitStream *stream, bool full);                   // 0x490564
    void sub_49061c(BitStream *stream);                              // 0x49061c (reads what 0x490564 wrote)
+   float terrainHeight(const Point3F *pos);                         // 0x4908ac (GUESS name 0.3: the terrain +0x18 height at pos, 0 without; H-008)
 };
 typedef char PosCode_size_check[sizeof(PosCode) == 0x1c ? 1 : -1];
 #endif

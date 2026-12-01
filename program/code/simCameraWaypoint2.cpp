@@ -31,13 +31,8 @@ PosCode::PosCode()   // 0x490884
 }
 
 // 0x4908ac (GUESS name 0.3): terrain height at pos (0 without terrain or surface)
-// stand-in for the missing PosCode member (HEADER REQUEST: float PosCode::terrainHeight(const Point3F *pos) // 0x4908ac)
-struct PosCodeH : PosCode
-{
-   float terrainHeight(const Point3F *pos);
-};
-
-float PosCodeH::terrainHeight(const Point3F *pos)
+// (was: a PosCodeH stand-in derived from PosCode until H-008 declared the member in posCode_p.h, 2026-12-01)
+float PosCode::terrainHeight(const Point3F *pos)
 {
    if (terrain)
    {
@@ -60,7 +55,7 @@ void PosCode::sub_49045c(Point3F *pos, char *moved, char *zoneChanged)
    *zoneChanged = 0;
    q.x = (int)((pos->x + 24576.0f) * 64.0f);
    q.y = (int)((pos->y + 24576.0f) * 64.0f);
-   q.z = (int)((pos->z - ((PosCodeH *)this)->terrainHeight(pos)) * 64.0f) + 0x8000;
+   q.z = (int)((pos->z - terrainHeight(pos)) * 64.0f) + 0x8000;
    bool same = *last == q;
    if (same)
       *moved = 0;
@@ -149,5 +144,5 @@ void PosCode::sub_49061c(BitStream *stream)
       else
          ((Int3 *)this)->z = stream->readInt(0x20);
    }
-   decoded.z = ((PosCodeH *)this)->terrainHeight(&decoded) + (float)(((Int3 *)this)->z - 0x8000) * 0.015625f;
+   decoded.z = terrainHeight(&decoded) + (float)(((Int3 *)this)->z - 0x8000) * 0.015625f;
 }
