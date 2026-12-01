@@ -149,7 +149,7 @@ class HudTitleWin : public HudSimpleText
 public:
    DECLARE_PERSISTENT(HudTitleWin);   // getClass 0x4c5c7c (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    Int32 spacing[2];                 // 0x278
-   HudTitleWin();                    // retail 0x50ad94 (vtable 0x6dcbe4; spacing 2, 3; byte 0x1bc = 0); defined in the HudButton file, not written
+   HudTitleWin();                    // retail 0x50ad94 (vtable 0x6dcbe4; spacing 2, 3; byte 0x1bc = 0); first function of its own file simGuiHudTitleWin.cpp (the 8-byte thunks before it end the HudButton file)
    // overrides in vtable 0x6dcbe4 that differ from HudSimpleText's 0x6dd61c (2026-11-26; without them the relink gave the base names
    // to these addresses): bodies not written
    virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x50b298
@@ -162,7 +162,8 @@ public:
    virtual bool hudSlot62(Point2I);              // slot 62, 0x50aee4
    // onAdd: 0x50ca4c is HudSimpleText::onAdd (slot 13 of 0x6dd61c; removed here 66th, the dialogs call it through HudTitleWin::)
    virtual void hudSlot65(int);      // retail 0x50ae00
-   int titleHeight(int mode);        // 0x50b230 (bitmap height of set `mode` plus twice spacing[mode]; 0 without one)
+   int titleHeight(int mode);        // 0x50b230 (font height of set `mode` plus twice spacing[mode]; 0 without one; GUESS 0.3)
+   bool hasDescendant(Control *parent, Control *target);   // 0x50b154 (recursive search of the control tree; GUESS 0.3)
 };
 // the score list the scoreboard creates (0x2f8 B, constructor 0x4feff0; Control based: position/extent at 0x19c/0x1a4); names GUESSES
 // it is SimGui::GuiScoreBoardController (score 2026-11-23, guiScoreList.cpp; the real base is SimpleText, this view keeps the stand-in base)

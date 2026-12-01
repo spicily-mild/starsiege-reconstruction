@@ -1,18 +1,18 @@
 // Reconstruction (Starsiege-only; the second half of the SimCameraSpline code, retail 1.000 0x48f388-0x49045c; the first half, 0x48ef14-0x48f388, is the swapped part
-// simCameraWaypoint_p2.cpp, see its first comment for the file bounds). All names are GUESSES, see simCameraSpline_p.h. NOT swapped: none of the four functions
-// is exact. Status (camwp, 2026-11-22):
-//  * onSimCameraQuery 0x48f388: 90.0% (retail 564 B, ours 556): the inline orientationMatrix() (quaternion + position into a TMat3F) is expanded with other
-//    registers (retail keeps the addresses of rot and pos in [esp]/[esp+4] and loads the position through ecx; ours stores them in other registers);
-//    the tail keeps `manager` in ebx in retail (as Herc::onSimCameraQuery, which is at 98.8% for the same reason). Parameter order, pointer/reference forms
-//    and the order of the two stores in the helper tried (two rounds).
-//  * onSimObjectTransformQuery 0x48f5bc: 95.2%, same size: the third coordinate store of m.p is scheduled after the argument set-up in retail.
-//  * buildSegments 0x48f5f0: functional, 99.8% (3020 of 3020 B; lead 2026-11-22): `float len = (d -= np).len();` gives retail's `fst; fstp st(0)`
-//    (the value of the compound assignment is used); left: retail loads the two zeros of seg.clear(); pathLen = 0 into edx/ecx before both stores
-//    (tried: setSize(0), the other order, a comma expression; the agent tried pathLen = 0.0f). Stop rule.
-//  * advance 0x4901bc: 85.6% (440 of 444 B, one fewer instruction group): retail keeps the segment pointer in ecx and cur+1 in esi/eax with other copies in the
-//    inline lerpPoint(); permuter (swap_decls) moves it 84.6 -> 85.4 only, kept the s1-only form (85.6).
-//  * processQuery 0x48f368 is in simCameraWaypoint_p2.cpp (it replaces the twin job11 line of tools/swaps.txt).
-// The file ends with the Vector<CamSegment> destructor/constructor/resize triple 0x490378/0x4903a8/0x4903c4 (generated; the part would need all four functions).
+// simCameraWaypoint_p2.cpp, see its first comment for the file bounds). All names are GUESSES, see simCameraSpline_p.h. NOT swapped as a whole: buildSegments is
+// `functional`. Status (camwp 2026-11-22; lead 2026-12-01, strict try_func.py):
+//  * onSimCameraQuery 0x48f388: EXACT (was 90.0%) and onSimObjectTransformQuery 0x48f5bc: EXACT (was 95.2%) once the stand-in helper orientationMatrix()
+//    became Tribes' inline TMat3F::set(rot, pos) (m_mat3.h).
+//  * buildSegments 0x48f5f0: functional, 99.8% strict (was 98.3% strict / 99.8% lenient): `float len;` declared first in the if block puts it below the two
+//    seg.last() temporaries as retail does (slots 0xd4/0xd8/0xdc). `float len = (d -= np).len();` gives retail's `fst; fstp st(0)` (lead 2026-11-22). Left:
+//    retail loads the two zeros of seg.clear(); pathLen = 0 into edx/ecx before both stores. Tried (two rounds, 2026-11-22 and 2026-12-01): setSize(0), the
+//    other order, a comma expression, pathLen = 0.0f, both in the for-init, pathLen in the for-init, t = 0 as its own statement, QuatF::dot for the sign test
+//    (no change). Stop rule.
+//  * advance 0x4901bc: EXACT (was 85.6%) once the stand-in lerpPoint() became Tribes' inline Point3F::interpolate (m_point.h); the named s1 = cur + 1 stays
+//    (cur[1] gives 84.1%).
+//  * processQuery 0x48f368 is in simCameraWaypoint_p2.cpp (it replaces the twin job11 line of tools/swaps.txt). p2's timer event still uses its own copy of
+//    orientationMatrix() (exact there; TMat3F::set is the likely 1999 form, untested because p2 is swapped).
+// The file ends with the Vector<CamSegment> destructor/constructor/resize triple 0x490378/0x4903a8/0x4903c4 (generated).
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simCameraSpline_p.h"
@@ -21,13 +21,8 @@
 #include <string.h>
 #include <m_mul.h>
 
-// inline in the 1999 source (GUESS name): the matrix of an orientation quaternion with a position (used by the timer event and the two queries)
-static inline void orientationMatrix(const QuatF &q, const Point3F &p, TMat3F &m)
-{
-   m.p = p;
-   q.makeMatrix(&m);
-   m.flags |= RMat3F::Matrix_HasTranslation;
-}
+// was the stand-in orientationMatrix(q, p, m) (2026-11-22): the 1999 source calls Tribes' inline TMat3F::set(QuatF const &, Point3F const &)
+// (darkstar/Ml/Inc/m_mat3.h: p = t; RMat3F::set(q); flags |= Matrix_HasTranslation), which gives retail's store order (lead, 2026-12-01).
 
 // 0x48f388: the eye of the camera: the spline position and orientation (made orthonormal), the field of view, the scene state
 bool SimCameraSpline::onSimCameraQuery(SimCameraQuery *query)
@@ -36,7 +31,7 @@ bool SimCameraSpline::onSimCameraQuery(SimCameraQuery *query)
    query->cameraInfo.fov = fov;
    query->cameraInfo.nearPlane = 0.4f;
    query->cameraInfo.farPlane = SimTerrain::CurrentScopeDistance > 0.0f ? SimTerrain::CurrentScopeDistance : 1e7f;
-   orientationMatrix(rot, pos, query->cameraInfo.tmat);
+   query->cameraInfo.tmat.set(rot, pos);
    query->cameraInfo.tmat.flags |= RMat3F::Matrix_HasRotation | RMat3F::Matrix_HasTranslation;
    query->cameraInfo.tmat.normalize();
    ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
@@ -49,7 +44,7 @@ bool SimCameraSpline::onSimCameraQuery(SimCameraQuery *query)
 // 0x48f5bc
 bool SimCameraSpline::onSimObjectTransformQuery(SimObjectTransformQuery *query)
 {
-   orientationMatrix(rot, pos, query->tmat);
+   query->tmat.set(rot, pos);
    query->tmat.flags |= RMat3F::Matrix_HasRotation | RMat3F::Matrix_HasTranslation;
    return true;
 }
@@ -102,8 +97,9 @@ void SimCameraSpline::buildSegments(CamWaypoint *start)
       nq.normalize();
       if (seg.size() > 0)
       {
+         float len;
          Point3F d = seg.last().pos;
-         float len = (d -= np).len();
+         len = (d -= np).len();
          seg.last().length = len;
          pathLen += len;
       }
@@ -122,14 +118,8 @@ void SimCameraSpline::buildSegments(CamWaypoint *start)
    manager->postCurrentEvent(ev);
 }
 
-// inline in the 1999 source (GUESS names): linear interpolation of a point and of a float
-static inline void lerpPoint(const Point3F &a, const Point3F &b, float t, Point3F &out)
-{
-   float u = 1.0f - t;
-   out.x = a.x * u + b.x * t;
-   out.y = a.y * u + b.y * t;
-   out.z = a.z * u + b.z * t;
-}
+// was the stand-in lerpPoint(a, b, t, out) (2026-11-22): the 1999 source calls Tribes' inline Point3F::interpolate(p1, p2, t) (m_point.h; the same
+// form Transform::interpolate uses for fTranslate beside fRotate.interpolate), lead 2026-12-01.
 
 // 0x4901bc (GUESS name 0.3): moves the camera along the sampled path by the time since the last call (scaled by the speed factor); at the end of the
 // last segment the next pair of waypoints is sampled
@@ -156,7 +146,7 @@ void SimCameraSpline::advance()
          }
          CamSegment *s1 = cur + 1;
          float t = segPos / cur->length;
-         lerpPoint(cur->pos, s1->pos, t, pos);
+         pos.interpolate(cur->pos, s1->pos, t);
          rot.interpolate(cur->rot, s1->rot, t);
          t = pathPos / pathLen;
          fov = (1.0f - t) * wpA->fov + wpB->fov * t;

@@ -1,0 +1,5 @@
+start _SimGui_HudTitleWin_onRender_qqrp10GFXSu_0x50af64: exact False, same size True, -S 96.5%, raw 93.5%
+round 1: 19 candidates
+  better: inline_var  exact True same size True -S 100.0 raw 100.0
+EXACT after inline_var
+best: inline_var -> exact True same size True -S 100.0 raw 100.0 (start -S 96.5 raw 93.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudTitleWin_onRender_qqrp10GFXSu_0x50af64/best.cpp.txt

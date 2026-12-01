@@ -1,0 +1,33 @@
+{
+   GFXFont *font = sets[hudMode].font;
+   if (!font)
+      return;
+   sfc->setHazeSource(GFX_HAZE_NONE);
+   sfc->setShadeSource(GFX_SHADE_NONE);
+   sfc->setFillMode(GFX_FILL_CONSTANT);
+   if (root->getNumDialogs() > 1 && hasDescendant(root->getTopDialog(), this))
+      sfc->setAlphaSource(GFX_ALPHA_NONE);
+   else
+   {
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+   }
+
+   RectI r(offset.x, offset.y, offset.x + extent.x - 1, (offset.y + extent.y - 1));
+
+   sfc->drawRect2d_f(&r, 0xf7);
+   sfc->setAlphaSource(GFX_ALPHA_NONE);
+   sfc->drawRect2d(&r, 0xf1);
+   Int32 th = titleHeight(hudMode);
+   Point2I a(0, th);
+   Point2I b(extent.x - 1, a.y);
+   a += offset;
+   b += offset;
+   sfc->drawLine2d(&a, &b, 0xf1);
+   const char *str = text;
+   Point2I at(extent.x - font->getStrWidth(str) >> 1, spacing[hudMode] + sets[hudMode].setInt);
+   at += offset;
+   if (str)
+      sfc->drawText_p(font, &at, str);
+   renderChildControls(sfc, offset, updateRect);
+}
