@@ -39,7 +39,7 @@ void PlayerManager::onPlayerReady(const PlayerReadyEvent *ev)
          }
          else
          {
-            VehicleDefinition *def = findVehicleDefinition(vehicle->definitionId);
+            VehicleDefinition *def = (VehicleDefinition *) findVehicleDefinition(vehicle->vehicleId);   // vehicle_p.h returns VehicleDef * (W-060 step 4)
             if (!def || !def->allowed)
             {
                reason = 4;
@@ -56,8 +56,8 @@ void PlayerManager::onPlayerReady(const PlayerReadyEvent *ev)
                      Vehicle *other = loadVehicleFromMemory(clients[i]->vehicleDataSize, clients[i]->vehicleData);
                      if (other)
                      {
-                        teamCombat += other->combatValue;
-                        teamMass += other->mass;
+                        teamCombat += other->combat418;
+                        teamMass += other->mass414;
                         delete other;
                      }
                   }
@@ -82,7 +82,7 @@ void PlayerManager::onPlayerReady(const PlayerReadyEvent *ev)
             if (clients[i]->ready)   // retail reuses the value just stored (and keeps a dead reload of `clients`)
             {
                startNow = !missionStartRun;
-               if (clients[i]->playerObj && clients[i]->playerObj->canResume())
+               if (clients[i]->playerObj && clients[i]->playerObj->isPlayable())
                {
                   PlayerResumeEvent *resume = new PlayerResumeEvent(clients[i]->id);
                   manager->postCurrentEvent(resume);
@@ -93,7 +93,7 @@ void PlayerManager::onPlayerReady(const PlayerReadyEvent *ev)
          }
          else if (clients[i]->ready && missionStartRun)
          {
-            if (clients[i]->playerObj && clients[i]->playerObj->canResume())
+            if (clients[i]->playerObj && clients[i]->playerObj->isPlayable())
             {
                PlayerResumeEvent *resume = new PlayerResumeEvent(clients[i]->id);
                manager->postCurrentEvent(resume);

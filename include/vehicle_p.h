@@ -991,6 +991,11 @@ public:
    bool   isFlag4() const { return flags5d8.test(4); }       // inline in retail (tank3, GUESS name: the packUpdate tests show a bool-returning helper)
    bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
    bool   isPlayable() { return mode == 0 && !disabled; }   // inline in retail (the 0x49afbc test)
+   // PlayerManager.cpp inlines (W-060 step 4, 2026-11-30; were members of the Vehicle stub in PlayerManager_p.h, names GUESS 0.3):
+   void   setOwner(int id) { controlType = id; }       // was ownerManagerId (+0x314): vehicle_p.h's callers use it as a manager id too (findObject(controlType), getId() == controlType)
+   void   setTeam(BYTE t) { unk428 = t; setMaskBits(2); }   // was team (+0x428, "written as a dword, read as a byte")
+   void   setUnknown42c(int v) { unk42c = v; }
+   void   clearAIUnknown() { nav->unkA4 = 0; }          // was ai->unknownA4: the stub's VehicleAI (+0xa4) is the Navigator (unkA4)
    bool   isRemote() { return (flags5d8 & 1) != 0; }      // GUESS name 0.2 (W-049): inline in retail (the orbit camera 0x406cc0/0x406f38 tests bit 1 as a bool: test byte, setne)
    // ---- veh8 (0x46d6c4-0x4701c4; names GUESSES 0.1-0.3) ----
    void   sub_46f0ac();                              // 0x46f0ac (veh8 GUESS 0.2: the weapons' cooldowns are reset and the locked target becomes the current one)

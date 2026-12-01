@@ -1,0 +1,102 @@
+names: 117 addCommand calls of recon/program/code/DatPlugin_p1.cpp (1.000 ids)
+retail 0x41092c (DatPlugin::consoleCallback): 32680 B, table 0x410950, 121 entries, bias 0, default 0x418881; head (before the first case) 520 B
+values       command                  size   total  callees named / strings (first)
+1            newHerc                   833     833  0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5
+2            hercBase                  226    1059  0x6ae17c, 0x6ae168
+3            hercPos                   164    1223  printf, 0x6ae168 | "must do newHerc first"
+4            hercRot                    89    1312  0x6ae168
+5            hercAnim                   87    1399  0x6ae168
+6            hercFootprint              36    1435  0x6ae17c
+7            hercCpit                   53    1488  0x6ae168
+8            hercColl                   69    1557  0x6ae168
+9            hercAI                    255    1812  
+10           newTank                   846    2658  0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5
+11,22        TankBase                  213    2871  0x6ae17c, 0x6ae168
+12,23        TankPos                   160    3031  printf, 0x6ae168 | "must do newTank first"
+13,24        TankRot                   114    3145  0x6ae168
+14           TankCpit                   53    3198  0x6ae168
+15,25        TankColl                   69    3267  0x6ae168
+16,26        tankAnim                   43    3310  0x6ae168
+17,27        tankSound                  99    3409  0x6ae17c
+18,28        tankSlide                  24    3433  0x6ae168
+19           tankAI                    256    3689  
+20           vehicleArtillery           15    3704  
+21           newDrone                  757    4461  0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5
+29           droneExplosion            134    4595  printf, 0x6ae168 | "no vehicle defined", "droneExplosion allwaysFieryD"
+30           newFlyer                  787    5382  0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5
+31           FlyerBase                 213    5595  0x6ae17c, 0x6ae168
+32           FlyerPos                  160    5755  printf, 0x6ae168 | "must do newFlyer first"
+33           FlyerRot                   80    5835  0x6ae168
+34           FlyerCpit                  53    5888  0x6ae168
+35           FlyerColl                  72    5960  0x6ae168
+36           FlyerExhaust              299    6259  printf, 0x6ae17c, 0x6a6714 | "flyerExhaust(shapeT,shapeNT,"
+37           FlyerExhaustOffset        147    6406  0x6ae17c, 0x6ae168
+38           FlyerAI                   255    6661  
+39           FlyerNav                  159    6820  printf, 0x6ae168 | "flyerNav: maxlean maxBank", "must do new flyer first"
+40           FlyerSound                188    7008  printf, 0x6ae17c | "flyerSound: startup shutdown", "must do new flyer first"
+41           translucentCockpit         15    7023  
+42           defaultWeapons             61    7084  0x6ae17c
+43           defaultMountables          62    7146  0x6ae17c
+44           newTurret                 276    7422  printf, 0x6ae17c, 0x443020, 0x448474 +2 | "newTurret: baseId"
+45           turretBase                503    7925  printf, 0x6ae17c, 0x6a6894, 0x4484b8 +1 | "Must use 'newTurret turretId", "turretBase: idTag shapeName "
+46           turretAI                  157    8082  printf, 0x6a6894, 0x4484b8 | "Must use 'newTurret turretId", "turretAI: fireBayesNetName"
+47           vehiclePilotable          107    8189  printf | "no vehicle defined"
+48           newHardPoint              708    8897  damagePartId, 0x6ae17c, 0x418e48, 0x6a6714 +1
+49           newMountPoint             439    9336  printf, 0x6ae17c, 0x418f30, 0x6a6714 +2 | "newMountPoint: vehicle alrea"
+50           hardPointSpecial           33    9369  0x6ae17c
+51           hardPointDamage            21    9390  0x6ae168
+52           newHardPointExt           761   10151  damagePartId, 0x6ae17c, 0x418e48, 0x6a6714 +2 | "none"
+53           newComponent              288   10439  damagePartId, 0x40dd3c, 0x6ae168, 0x6ae17c +1 | "NewComponent:: no id tag on "
+54           newConfiguration          235   10674  damagePartId, 0x40de24, 0x6ae168
+55           newWeapon                 712   11386  0x6ae17c, findWeaponData, 0x448474, 0x6b01ec +3 | "internal"
+56           weaponInfo1               302   11688  printf, 0x6ae17c | "Give me all arguments dave.", "must do newWeapon first"
+57           weaponInfo2               124   11812  printf, 0x6ae17c, 0x6ae168 | "Give me all arguments dave.", "must do newWeapon first"
+58           weaponMuzzle              387   12199  printf, 0x671af8, 0x6ae168 | "must do newWeapon first", "none"
+59           weaponGeneral             203   12402  printf, 0x6ae168 | "must do newWeapon first"
+60           weaponShot                252   12654  printf, 0x6ae168 | "must do newWeapon first", "no room for more shots on th"
+61           weaponAmmo                139   12793  0x6ae17c
+62           weaponEnergy               84   12877  0x6ae17c, 0x6ae168
+63           newMissile               2010   14887  0x6ae17c, 0x4108a0, 0x6ae168, m_sqrt_RealF +1 | "none"
+64           newBullet                 971   15858  0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8 | "none"
+65           newEnergy                1005   16863  0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8 | "none"
+66           newBeam                  1215   18078  0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8 | "none"
+67           newMine                  1153   19231  0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8 | "none"
+68           newBomb                   848   20079  0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8 | "none"
+69           newMountable              157   20236  0x6ae17c, 0x448474, componentTypeFromName, 0x4192dc
+71,74,77,81, mountInfo1                360   20596  printf, 0x6ae17c | "mountableInfo1 shortNameTag ", "must do newWeapon first"
+72,75,78,82, mountInfo2                388   20984  printf, 0x6ae17c, 0x6ae168, getString | "mountableInfo2 techLevel tec", "must do newMountable first"
+73           newEngine                 172   21156  0x6ae17c, 0x40fc84, 0x6ae168, 0x4192dc
+76           newSensor                 110   21266  0x6ae17c, 0x54df08, 0x6ae168, 0x4192dc
+79           sensorMode                280   21546  0x6ae168
+80           newReactor                231   21777  0x6ae17c, 0x54d0e0, 0x6ae168, 0x4192dc
+83           newShield                 203   21980  0x6ae17c, findShieldDefinition, 0x6ae168, 0x4192dc
+86           newModulator              128   22108  0x6ae17c, findShieldModulatorDefinition, 0x6ae168, 0x4192dc
+87           newAmplifier              128   22236  0x6ae17c, findShieldAmplifierDefinition, 0x6ae168, 0x4192dc
+88           newCapacitor              176   22412  0x6ae17c, 0x40e420, componentTypeFromName, 0x6ae168 +1
+89           newBooster                198   22610  0x6ae17c, 0x40dc44, componentTypeFromName, 0x6ae168 +1
+90           newRepair                 150   22760  0x6ae17c, 0x40f0a0, 0x6ae168, 0x4192dc
+91           newCloak                  224   22984  0x6ae17c, 0x40fa04, 0x6ae168, 0x4192dc
+94           newECM                    194   23178  0x6ae17c, 0x40e8e4, 0x6ae168, 0x4192dc
+95           newThermal                194   23372  0x6ae17c, 0x40edf4, 0x6ae168, 0x4192dc
+96           newBattery                128   23500  0x6ae17c, 0x54d1a8, 0x6ae168, 0x4192dc
+97           newArmor                  337   23837  0x6ae17c, 0x40d9d8, 0x6ae168, 0x4192dc
+100          armorInfoSpecial          125   23962  0x6ae17c, 0x6ae168
+101          newComputer               588   24550  0x6ae17c, 0x40e0f8, componentTypeFromName, 0x6ae168 +2
+104          newFormation              413   24963  0x6b01ec, 0x6a6894, printf, 0x6ae168 +1 | "newFormation: formation name", "newFormation: formation "%s""
+105          inventoryComponentSet     218   25181  printf, 0x40fe7c, 0x6ae17c, getInventory +1 | "inventoryComponentSet: no sa", "inventoryComponentSet(planet"
+106          inventoryComponentAdju    218   25399  printf, 0x40fe7c, 0x6ae17c, getInventory +1 | "inventoryComponentAdjust: no", "inventoryComponentAdjust(pla"
+107          inventoryWeaponSet        218   25617  printf, 0x40fe7c, 0x6ae17c, getInventory +1 | "inventoryWeaponSet: no save ", "inventoryWeaponSet(planet, w"
+108          inventoryWeaponAdjust     218   25835  printf, 0x40fe7c, 0x6ae17c, getInventory +1 | "inventoryWeaponAdjust: no sa", "inventoryWeaponAdjust(planet"
+109          inventoryVehicleSet       218   26053  printf, 0x40fe7c, 0x6ae17c, getInventory +1 | "inventoryVehicleSet: no save", "inventoryVehicleSet(planet, "
+110          inventoryVehicleAdjust    224   26277  printf, 0x40fe7c, 0x6ae17c, getInventory +1 | "inventoryVehicleAdjust: no s", "inventoryVehicleAdjust(plane"
+111          inventoryPilotSet         348   26625  printf, 0x40fe7c, getInventory, 0x6ae17c +3 | "inventoryPilotSet: no save g", "inventoryPilotSet(planet, pi"
+112          inventoryList             441   27066  printf, 0x6ae17c, getInventory | "inventoryList: no save game ", "inventoryList(planet, compon"
+113          getPlanet                  27   27093  
+114          addComponentToPlanetSa    141   27234  printf, 0x40fe7c, 0x6ae17c, addB | "AddComponentToPlanetSalvage:", "AddComponentToSalvage(compon"
+115          addWeaponToPlanetSalva    142   27376  printf, 0x40fe7c, 0x6ae17c, addA | "AddWeaponToSalvage: no save ", "AddWeaponToPlanetSalvage(wea"
+116          addComponentToStashSal    141   27517  printf, 0x40fe7c, 0x6ae17c, addB | "AddComponentToStashSalvage: ", "AddComponentToStashSalvage(c"
+117          addWeaponToStashSalvag    141   27658  printf, 0x40fe7c, 0x6ae17c, addA | "AddWeaponToStashSalvage: no ", "AddWeaponToStashSalvage(weap"
+118          allowVehicle             1202   28860  printf, 0x671af8, 0x6ae17c, 0x4670c0 +1 | "allowVehicle(<short name or ", "  keywords:"
+119          allowComponent           1341   30201  printf, 0x671af8, 0x6ae17c, 0x4192a8 +1 | "allowComponent(<short name o", "  keywords:"
+120          allowWeapon              1876   32077  printf, 0x671af8, 0x6ae17c, findWeaponData +1 | "allowWeapon(<short name or k", "  keywords:"
+cases 98 (distinct bodies, default aside), 32077 B in case bodies of 32680 B

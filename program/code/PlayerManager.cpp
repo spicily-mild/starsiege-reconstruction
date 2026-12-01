@@ -758,7 +758,7 @@ void PlayerManager::removeClient(int id)
          }
          if ((*i)->playerObj)
          {
-            (*i)->playerObj->unlink();
+            (*i)->playerObj->sub_477ac8();
             (*i)->playerObj->deleteObject();
          }
          delete *i;
@@ -898,7 +898,7 @@ void PlayerManager::missionEnd()
       ev->address.set(0x273, cl->id);
       manager->postCurrentEvent(ev);
       if (cl->playerObj)
-         cl->playerObj->missionEnded = true;
+         cl->playerObj->disabled = true;
    }
    cycleToNextMission();
 }
@@ -923,7 +923,7 @@ void PlayerManager::enterWaitRoom()
    {
       Vehicle *vehicle = dynamic_cast<Vehicle *>(*i);
       if (vehicle)
-         vehicle->missionEnded = true;
+         vehicle->disabled = true;
    }
    Object28e *obj = Object28e::find(manager);
    if (obj)
@@ -1180,7 +1180,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                if (stricmp(ev->name, rep->name) || !ev->name || !ev->name[0])
                   makeUniqueName(ev->name, rep->name);
                if (rep->playerObj)
-                  rep->playerObj->update4692dc();
+                  rep->playerObj->sub_4692dc();
                for (int i = 0; i < clients.size(); i++)
                {
                   PlayerRep *cl = clients[i];
@@ -1235,7 +1235,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
          for (int i = 0; i < clients.size(); i++)
             if (clients[i]->id == ev->playerId && clients[i]->playerObj)
             {
-               clients[i]->playerObj->unlink();
+               clients[i]->playerObj->sub_477ac8();
                clearNotify(clients[i]->playerObj);
                manager->unregisterObject(clients[i]->playerObj);
                delete clients[i]->playerObj;
@@ -1269,7 +1269,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             PlayerRep *rep = findClient(ev->sourceId);
             if (rep->playerObj)
             {
-               rep->playerObj->unlink();
+               rep->playerObj->sub_477ac8();
                clearNotify(rep->playerObj);
                manager->unregisterObject(rep->playerObj);
                delete rep->playerObj;
@@ -1289,7 +1289,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                {
                   vehicle->setOwner(ev->sourceId);
                   vehicle->setTeam(rep->team);
-                  vehicle->update4692dc();
+                  vehicle->sub_4692dc();
                   vehicle->setUnknown42c(!gFlag_74d85c ? ev->vehicleId : 0);
                   rep->playerObj = vehicle;
                   manager->addObject(vehicle);
@@ -1319,11 +1319,11 @@ bool PlayerManager::processEvent(const SimEvent *event)
                            manager->addObject(mate);
                            squad->addObject(mate);
                            mate->setTeam(rep->team);
-                           mate->update4692dc();
+                           mate->sub_4692dc();
                            mate->setUnknown42c(0);
                            mate->setPilotId(squadDefs[i]->aiData);
                            mate->assignName(names[i]);
-                           mate->unknown20d = true;
+                           mate->flag20d = true;
                            squadmates.push_back(mate);
                            Object289::find(manager)->addSquadMember(mate);
                         }
@@ -1332,7 +1332,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                      Console->evaluate("order(\"PlayerSquad\", Formation, delta);", false);
                      for (int j = 0; j < squadmates.size(); j++)
                      {
-                        squadmates[j]->fn4793c4();
+                        squadmates[j]->sub_4793c4();
                         squadmates[j]->clearAIUnknown();
                      }
                   }
@@ -1507,7 +1507,7 @@ void PlayerManager::refreshSquad()
          Vehicle *vehicle = dynamic_cast<Vehicle *>(serverManager->findObject(names[i]));
          if (vehicle)
          {
-            vehicle->squad_47826c();
+            vehicle->sub_47826c();
             gSquadTable.set(i, vehicle);
          }
          else
@@ -1662,7 +1662,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
    Vehicle *victimVehicle = dynamic_cast<Vehicle *>(manager->findObject(victimId));
    if (victimVehicle)
    {
-      victimTeam = victimVehicle->team;
+      victimTeam = victimVehicle->unk428;
       PlayerRep *victim = findClient(victimVehicle);
       if (victim)
       {
@@ -1676,7 +1676,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
    Vehicle *killerVehicle = dynamic_cast<Vehicle *>(manager->findObject(killerId));
    if (killerVehicle)
    {
-      killerName = killerVehicle->getName(-1);
+      killerName = (const char *) killerVehicle->sub_46fca4(-1);
       killer = findClient(killerVehicle);
    }
    if (killer)

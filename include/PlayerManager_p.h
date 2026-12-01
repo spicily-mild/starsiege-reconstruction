@@ -22,6 +22,7 @@
 #include "netCSDelegate.h"
 #include "netGhostManager.h"
 #include "PlayerManager.h"
+#include "vehicle_p.h"          // class Vehicle (W-060 step 4; was a stub of 15 members here)
 
 // string and object tags (tables/tag_refs_retail.csv)
 #define IDSTR_UNKNOWN                   0x1fc77
@@ -90,61 +91,25 @@ public:
 };
 class HercDefinition : public VehicleDefinition {};   // retail RTTI: 424 B
 class TankDefinition : public VehicleDefinition {};   // retail RTTI: 424 B
-extern VehicleDefinition *findVehicleDefinition(int id);   // 0x4670c0 (GUESS 0.4)
+// findVehicleDefinition(int): 0x4670c0, declared once in vehicle_p.h (returns VehicleDef *, GUESS 0.4)
 
-class VehicleAI { public: char pad[0xa4]; int unknownA4; };
-
-class Vehicle : public SimNetObject      // retail RTTI: Vehicle (stub; dynamic_cast target, descriptor 0x40764c)
-{
-public:
-   char pad[0x200 - sizeof(SimNetObject)];
-   int definitionId;                     // +0x200
-   char pad204[0x20d - 0x204];
-   bool unknown20d;                      // +0x20d
-   char pad20e[0x210 - 0x20e];
-   int unknown210;                       // +0x210
-   char pad214[0x2f4 - 0x214];
-   VehicleAI *ai;                        // +0x2f4
-   char pad2f8[0x314 - 0x2f8];
-   int ownerManagerId;                   // +0x314
-   char pad318[0x414 - 0x318];
-   float mass;                           // +0x414 (summed against $server::TeamMassLimit; GUESS 0.5)
-   float combatValue;                    // +0x418 (summed against $server::TeamCombatValueLimit; GUESS 0.5)
-   char pad41c[0x428 - 0x41c];
-   int team;                             // +0x428 (written as a dword, read as a byte)
-   int unknown42c;                       // +0x42c
-   bool missionEnded;                    // +0x430
-   char pad431[0x9b8 - 0x431];
-   bool unknown9b8;                      // +0x9b8
-
-   void setOwner(int id) { ownerManagerId = id; }
-   void setTeam(BYTE t) { team = t; setMaskBits(2); }
-   void setUnknown42c(int v) { unknown42c = v; }
-   void clearAIUnknown() { ai->unknownA4 = 0; }
-   // retail inlines this test twice in 0x41fbd8 (the value is built in a register, 0 or 1). Name and form GUESS (0.3).
-   bool canResume() { return !unknown210 && !missionEnded; }
-   void unlink();                        // 0x477ac8
-   void update4692dc();                  // 0x4692dc
-   void setPilotId(int id);               // 0x47b0a8 (vehicle_p.h, vehicle_p2h.cpp; was unknown47b0a8)
-   void fn4793c4();                      // 0x4793c4
-   void squad_47826c();                  // 0x47826c
-   const char *getName(int viewerTeam);  // 0x46fca4 (GUESS 0.2)
-   void saveToMemory(char **data, int *size);   // 0x479468 (retail name)
-   bool withinLimits(float techLevel, float massLimit, float combatLimit);                               // 0x4786fc
-   bool withinTeamLimits(float teamMassLimit, float teamMass, float teamCombatLimit, float teamCombat);  // 0x4788c4
-};
+// W-060 step 4 (2026-11-30): the VehicleAI and Vehicle stubs that stood here are merged into vehicle_p.h's Vehicle (offsets and
+// members agree; names there kept, the stub's names are was-comments in tables/placeholder_names.csv). Retail 0x4670c0 returns what
+// vehicle_p.h calls VehicleDef (no vtable view); the callers here that dynamic_cast it cast it to the polymorphic stub first.
 class Herc : public Vehicle              // retail RTTI: Herc 3360 B (stub)
 {
 public:
-   char padHerc[3360 - 0x9bc];
+   char padHerc[3360 - 2864];            // Vehicle is 2864 B (retail RTTI), Herc 3360 B
    Herc(int definitionId, int unknown);  // 0x49adf4
 };
 class Tank : public Vehicle              // retail RTTI: Tank 3312 B (stub)
 {
 public:
-   char padTank[3312 - 0x9bc];
+   char padTank[3312 - 2864];            // Tank 3312 B
    Tank(int definitionId, int unknown);  // 0x42edd4
 };
+typedef char PM_Herc_size_check[sizeof(Herc) == 3360 ? 1 : -1];   // retail RTTI Herc 3360 B
+typedef char PM_Tank_size_check[sizeof(Tank) == 3312 ? 1 : -1];   // retail RTTI Tank 3312 B
 extern Vehicle *loadVehicleFromMemory(int size, const void *data);           // 0x467da0 (retail name)
 namespace SimGui { void labUnsuitable(SimManager *manager, Vehicle *v, bool silent); }   // 0x4eedb4 (vehCustController_p.h; was configureVehicle, GUESS 0.2)
 

@@ -18,12 +18,12 @@ void PlayerManager::setPlayerVehicle(const void *data, int size, int playerId)
       Vehicle *vehicle = loadVehicleFromMemory(size, data);
       if (vehicle)
       {
-         pr->vehicleDefinition = vehicle->definitionId;
+         pr->vehicleDefinition = vehicle->vehicleId;
          delete vehicle;
          vehicle = NULL;
          if (manager->isServer() && factoryVehOnly)
          {
-            VehicleDefinition *def = findVehicleDefinition(pr->vehicleDefinition);
+            VehicleDefinition *def = (VehicleDefinition *) findVehicleDefinition(pr->vehicleDefinition);   // vehicle_p.h returns VehicleDef * (W-060 step 4)
             HercDefinition *herc = dynamic_cast<HercDefinition *>(def);
             TankDefinition *tank = dynamic_cast<TankDefinition *>(def);
             if (herc)
@@ -33,8 +33,8 @@ void PlayerManager::setPlayerVehicle(const void *data, int size, int playerId)
             if (vehicle)
             {
                int newSize;
-               vehicle->missionEnded = true;
-               vehicle->unknown9b8 = true;
+               vehicle->disabled = true;
+               vehicle->unk9b8 = true;
                vehicle->setPilotId(-1);
                vehicle->setOwner(manager->getId());
                manager->addObject(vehicle);
