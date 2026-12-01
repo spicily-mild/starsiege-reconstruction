@@ -58,7 +58,7 @@ extern void broadcastSound(SimManager *manager, int channel, int a, const char *
 extern void flushMapView();              // 0x512b94 (in the HudMapView file; GUESS 0.2)
 extern void censorString(char *text);    // 0x5596a4 ($pref::ChatCensor; in the chat file; GUESS 0.3)
 extern void setGuiFlags(bool a, bool b); // 0x509350 (GUESS 0.1)
-extern void fn55ac80();                  // 0x55ac80
+// 0x55ac80 is stopShellMusic() of cdAudio_p.h (was the stand-in fn55ac80 here; H-006, 2026-12-01)
 extern void exitToShell(bool abortCampaign);   // 0x53b7ec (playDelegate_p.h; was the stand-in closeDialog53b7ec)
 
 // 0x74c2cc / 0x74c2dc: the squad of the campaign player, slot 0 the player (GUESS 0.2)
@@ -163,14 +163,10 @@ public:
    void fn5af408(int arg);               // 0x5af408
 };
 
-class CDAudio : public SimObject         // retail RTTI: CDAudio 136 B
-{
-public:
-   void play(int count, const int *tracks);   // 0x55a69c
-   virtual void stop();                  // vtable +0x64
-   void fn55a7d4();                      // 0x55a7d4
-   void fn55a7bc();                      // 0x55a7bc
-};
+// CDAudio: the stand-in here (base SimObject; play 0x55a69c, stop slot 25, fn55a7d4, fn55a7bc) was replaced by cdAudio_p.h (H-006, 2026-12-01;
+// sources.py CDAudio stopShellMusic: no Tribes, fork or June 1999 debug build name; retail RTTI CDAudio 136 B, base Redbook; cdAudio.cpp swapped whole):
+// play -> playTracks, fn55a7d4 -> stopFaded, fn55a7bc -> clearPlaylist (names GUESSES 0.3, placeholder_names.csv).
+#include "cdAudio_p.h"
 
 namespace SimGui
 {

@@ -31,6 +31,7 @@
 #include "console.h"
 #include "SaveGame.h"
 #include "missionBriefInfo_p.h"
+#include "guiVehicleSummaryCtrl_p.h"     // SimGui::GuiVehicleSummaryCtrl, used as it is (H-012; was a stand-in below)
 
 class Vehicle;
 
@@ -44,11 +45,8 @@ class GuiPilotSummaryCtrl : public Control           // RTTI 432 B, vtable 0x6d6
 public:
    void showPilot(const char *name);                 // 0x4d9cd0 (GUESS 0.3: called with Pilot::name)
 };
-class GuiVehicleSummaryCtrl : public Control         // table class GuiVehicleSummaryCtrl, only the call 0x4daa30 is seen here (no cast)
-{
-public:
-   void showVehicle(int slot);                       // 0x4daa30 (GUESS 0.3: the saved vehicle of blob `slot`)
-};
+// SimGui::GuiVehicleSummaryCtrl: the stand-in here (showVehicle 0x4daa30 only) was replaced by guiVehicleSummaryCtrl_p.h (H-012, 2026-12-01;
+// sources.py GuiVehicleSummaryCtrl: no Tribes, fork or June 1999 debug build name; retail RTTI 444 B, simGuiVehicleSummaryCtrl.cpp swapped whole).
 class GuiTextWrap : public TextWrap                  // RTTI 0x4c94a8, 540 B (as inputConfigDelegate_p.h)
 {
 public:

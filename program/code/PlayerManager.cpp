@@ -1002,7 +1002,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                char path[256];
                setGuiFlags(true, false);
                SimResource::get(manager)->getFullPath(gMissionBriefInfo->debriefCinematic, path);
-               fn55ac80();
+               stopShellMusic();
                Console->setVariable("$temp", path);
                Console->setBoolVariable("$Gui::playingPreDebriefCin", true);
                Console->evaluate("playDemo($temp);", true);
@@ -1433,10 +1433,10 @@ bool PlayerManager::processEvent(const SimEvent *event)
             if (cd)
                switch (ev->command)
                {
-                  case 0: cd->play(ev->count, ev->ids); break;
+                  case 0: cd->playTracks(ev->count, (const UInt32 *) ev->ids); break;
                   case 1: cd->stop(); break;
-                  case 2: cd->fn55a7d4(); break;
-                  case 3: cd->fn55a7bc(); break;
+                  case 2: cd->stopFaded(); break;
+                  case 3: cd->clearPlaylist(); break;
                }
          }
          break;
