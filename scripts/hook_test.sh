@@ -2,7 +2,8 @@
 # Test of .claude/hooks/guard_check_state.sh (WORK_PACKAGES D2). usage: sh scripts/hook_test.sh [HOOK]   (repo root)
 # Holds work/.check_state.lock with this shell's PID, feeds the hook JSON tool calls, and prints "N of 10" for the gate set
 # (5 that must be blocked, 5 that must pass), a second line for the extended set and a third for the recon tree set
-# (git stash/checkout/reset in recon, 2026-11-26). Refuses to run while check_state runs.
+# (git stash/checkout/reset in recon, 2026-11-26) and a fourth for Python code that names a header relative to recon/ (2026-11-30).
+# Refuses to run while check_state runs.
 cd "$(dirname "$0")/.." || exit 1
 HOOK=${1:-.claude/hooks/guard_check_state.sh}
 lock=work/.check_state.lock
@@ -74,6 +75,21 @@ TREE = [
  ('pass',  'echo of the command into a doc',      bash("echo 'git -C recon stash is blocked' >> docs/notes.md")),
  ('pass',  'git status, shell folder is recon',   bash_in("git status --short && git log -1 --oneline", root + '/recon')),
 ]
+# 2026-11-30 (review of the 126th session; the owner's word for the change): Python code that writes a header by its path RELATIVE to
+# recon/ (`include/x.h`), with the shell folder inside recon/ or after `cd recon`, passed while an agent's check ran (23:15:22 and
+# 23:18:23). The first two cases are those two commands in their path handling (the texts they replaced are left out).
+PYREL = [
+ ('block', 'the 23:15:22 command: list, sorted, loop', bash_in("python3 -I - <<'EOF'\nimport re,glob\nfiles=['include/simCameraOrbit.h','include/simCameraSpline_p.h','program/code/herc_p1.cpp']+[f for f in glob.glob('program/code/*.cpp') if 'worldFarPlane' in open(f).read()]\nfiles=sorted(set(files))\nfor f in files:\n    s=open(f).read()\n    s=re.sub(r'a','b',s)\n    open(f,'w').write(s); print(f)\nEOF\ngrep -rn worldFarPlane program/code | head", root + '/recon')),
+ ('block', 'the 23:18:23 command: loop over tuples',   bash_in("python3 -I - <<'EOF'\nimport re\nfor h,old in [('include/tank_p.h','   float  x();\\n'),('include/herc_p.h','   float  x();\\n')]:\n    s=open(h).read()\n    assert s.count(old)==1,h\n    s=s.replace(old,'')\n    open(h,'w').write(s)\nEOF\ngrep -n -A3 'class Vehicle' include/herc_p.h | head", root + '/recon')),
+ ('block', 'literal include/ path, shell in recon/',   bash_in("python3 -I - <<'EOF'\nopen('include/tank_p.h','w').write('x')\nEOF", root + '/recon')),
+ ('block', 'literal include/ path after cd recon',     bash("cd recon && python3 -I - <<'EOF'\nopen('include/tank_p.h','w').write('x')\nEOF")),
+ ('block', 'python -c, shell in recon/',               bash_in("python3 -I -c \"open('include/tank_p.h','a').write('x')\"", root + '/recon')),
+ ('block', 'full path: list variable, then a loop',    bash("python3 -I - <<'EOF'\nfiles=['recon/include/a.h','recon/include/b.h']\nfor f in files:\n    open(f,'w').write('x')\nEOF")),
+ ('pass',  'reads a header, writes docs (in recon/)',  bash_in("python3 -I - <<'EOF'\ns=open('include/tank_p.h').read()\nopen('../docs/x.md','w').write(s)\nEOF", root + '/recon')),
+ ('pass',  'loop reads headers, writes work/',         bash_in("python3 -I - <<'EOF'\nimport glob\nfor f in glob.glob('include/*.h'):\n    n=len(open(f).read())\n    open('../work/sizes.txt','a').write('%s %d\\n' % (f, n))\nEOF", root + '/recon')),
+ ('pass',  'writes a recon .cpp (in recon/)',          bash_in("python3 -I - <<'EOF'\nfor f in ['program/code/tank_p1.cpp']:\n    open(f,'w').write(open(f).read())\nEOF", root + '/recon')),
+ ('pass',  'include/ from the project folder',         bash("python3 -I - <<'EOF'\nopen('work/include/x.h','w').write('x')\nEOF")),
+]
 def run(cases, label):
     ok = 0
     for want, name, js in cases:
@@ -85,4 +101,5 @@ def run(cases, label):
 run(GATE, 'gate set')
 run(EXT, 'extended set')
 run(TREE, 'recon tree set (2026-11-26)')
+run(PYREL, 'python relative to recon set (2026-11-30)')
 EOF_CASES

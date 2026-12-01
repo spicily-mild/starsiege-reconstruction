@@ -5,7 +5,8 @@ Called by guard_check_state.sh only while tools/check_state runs.
 Blocked (the protected path is the TARGET): a redirection (>, >>, tee) into it; sed -i / perl -i on it; cp, install, ln, dd with it
 as destination; mv, rm, rmdir, unlink, truncate, touch, chmod, patch with it as an argument (rm and mv also on a parent folder);
 git checkout/restore/reset/stash/clean/apply/mv/rm naming it; Python code (heredoc or -c) that opens it for writing, or removes,
-renames or copies onto it, also through a variable that was assigned its name; Edit/Write tools on it.
+renames or copies onto it, also through a variable that was assigned its name or a loop over such a variable, and (2026-11-30) by its
+path relative to recon/ (`include/x.h`) when the code runs inside the recon repo; Edit/Write tools on it.
 Also blocked (2026-11-26, the owner's word): `git stash`, `git checkout` and `git reset` anywhere in the recon repo (`git -C recon ...`,
 after `cd recon`, or when the session's shell folder is inside recon/), with or without a path; `git stash list/show` pass.
 Not blocked: reading it (grep, cat, cp FROM it, running the delinker), and text that merely names it (a heredoc into docs/, a
@@ -53,10 +54,15 @@ def split_heredocs(cmd):
     return '\n'.join(out), docs
 
 
-def python_writes(code):
-    """reason or None. Path-like literal naming a protected path that is opened for writing / removed / renamed, directly or via a name."""
+def python_writes(code, in_recon=False):
+    """reason or None. Path-like literal naming a protected path that is opened for writing / removed / renamed, directly or via a name.
+    in_recon (2026-11-30, the owner's word): the code runs with recon/ as its folder (the shell is inside the recon repo, the command
+    has a `cd` into it, or the code itself calls chdir on it), so a literal `include/x.h` is recon/include. Before that day only the
+    full `recon/include/...` counted in Python code: two heredocs wrote four headers while an agent's check ran (126th session)."""
+    in_recon = in_recon or re.search(r'chdir\(\s*[\x27\x22][^\x27\x22]*\brecon/?[\x27\x22]', code) is not None
+    rel = RECON_REL and in_recon and re.search(r'[\x27\x22](\./)?include/', code) is not None
     try: toks = [t for t in tokenize.generate_tokens(io.StringIO(code).readline) if t.type not in (tokenize.COMMENT, tokenize.NL, tokenize.INDENT, tokenize.DEDENT)]
-    except Exception: return 'unparsed' if PROT.search(code) and OLD.search(code) else None
+    except Exception: return 'unparsed' if (PROT.search(code) or rel) and OLD.search(code) else None
     lines, cur = [], []
     for t in toks:
         if t.type == tokenize.NEWLINE or (t.type == tokenize.OP and t.string == ';'):
@@ -68,7 +74,7 @@ def python_writes(code):
         try: v = eval(t.string) if not t.string.lstrip('rRbBuU').startswith(('f', 'F')) else t.string
         except Exception: v = t.string
         if isinstance(v, bytes): v = v.decode('latin1')
-        return isinstance(v, str) and len(v) < 300 and not re.search(r'\s', v) and PROT.search(v) is not None
+        return isinstance(v, str) and len(v) < 300 and not re.search(r'\s', v) and prot(v, in_recon)
     OPENERS, CLOSERS = ('(', '[', '{'), (')', ']', '}')
     def mode_writes(t):
         v = t.string.lstrip('rRbBuUfF').strip('\'"')
@@ -131,6 +137,10 @@ def python_writes(code):
         if any(pathlit(t) for t in line):
             if len(line) >= 2 and line[0].type == tokenize.NAME and s[1] == '=': names.add(s[0])
             if s[0] == 'for' and len(line) >= 2 and line[1].type == tokenize.NAME: names.add(s[1])
+        if s[0] == 'for' and 'in' in s:                  # 2026-11-30: `for f in files:` where `files` holds a protected path binds f (and every loop name)
+            k = s.index('in')
+            if any(pathlit(t) or (t.type == tokenize.NAME and t.string in names) for t in line[k + 1:]):
+                names.update(t.string for t in line[1:k] if t.type == tokenize.NAME)
         if writes(line, names): return 'Python code that writes to a protected path'
     return None
 
@@ -164,7 +174,9 @@ def shell_writes(cmd, depth=0, in0=False, tree0=False):
     for word, body in docs:
         w = word.rsplit('/', 1)[-1]
         if w.startswith('python'):
-            r = python_writes(body)
+            # a heredoc is read before the words of the command: recon/ counts as its folder when the shell is anywhere inside the
+            # recon repo or the command has a `cd` that names recon (broad on purpose: a refused call only waits for the check)
+            r = python_writes(body, in0 or tree0 or re.search(r'\bcd\s+[^\s;&|]*\brecon\b', text) is not None)
             if r: return r
         elif w in ('sh', 'bash', 'dash') and depth < 3:
             r = shell_writes(body, depth + 1, in0, tree0)
@@ -228,7 +240,7 @@ def shell_writes(cmd, depth=0, in0=False, tree0=False):
                 return 'git %s in recon/ changes the files the running check compiles' % rest[j]
             if j < len(rest) and rest[j] in GIT_WRITE | {'commit', 'add', 'push'} and cdir and prot(cdir): return 'git -C a protected path: %s' % rest[j]   # 2026-11-22: the -C folder itself
         if w.startswith('python') and '-c' in rest and rest.index('-c') + 1 < len(rest):
-            r = python_writes(rest[rest.index('-c') + 1])
+            r = python_writes(rest[rest.index('-c') + 1], in_recon or tree)
             if r: return r
         if w in ('sh', 'bash', 'dash') and '-c' in rest and rest.index('-c') + 1 < len(rest) and depth < 3:
             r = shell_writes(rest[rest.index('-c') + 1], depth + 1, in_recon, tree)

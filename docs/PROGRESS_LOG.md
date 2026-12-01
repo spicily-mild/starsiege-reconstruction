@@ -6098,3 +6098,17 @@ largest context 134k, 746k units. What was wasteful or wrong, and what changed:
    0x48f388 keep older differences (Waypoint: the orientationMatrix copy before the listener call); the raw ids 0x27c, 0x28b, 0x273 have
    names in our headers (PlayerPacketStreamClientId, HudManagerId, ServerManagerId), their rows are large unstarted functions.
 Not built, listed in WORK_PACKAGES 4a: `record_run.py --not-run`, `part_move.py` (multiplier).
+
+**Guard hook changed on the owner's word (2026-11-30, same review).** Correction of point 2 above: the cause was not the Python
+variables. Probes through the hook's decision code: with the full path `recon/include/...` a literal, a variable, a loop and a glob
+were all refused; with the path relative to recon/ (`include/x.h`), shell folder recon/ or after `cd recon &&`, Python code passed
+(`sed -i` on the same path was refused). A second, smaller gap found in the code: a loop over a list VARIABLE that holds a
+protected path (`files=[...]`, `for f in files: open(f,'w')`) passed with the full path too. Change in
+`.claude/hooks/guard_check_state.py`: `python_writes(code, in_recon)` reads `include/...` as recon/include when the shell is anywhere
+inside the recon repo, the command has a `cd` that names recon, or the code calls chdir on it; `for X in <a bound name>` binds X.
+`guard_other_projects.py` (RECON_REL False) is not affected. Tests: `scripts/hook_test.sh` has a fourth set of 10 (6 to refuse, among
+them the two commands of 23:15:22 and 23:18:23 in their path handling; 4 to pass): 4 of 10 before the change, then gate set 10 of
+10, extended 24 of 24, recon tree 18 of 18, python relative to recon 10 of 10; `scripts/hook_test_projects.py`: all 41 as expected.
+Replay of the 392 Bash commands of the last six sessions through the old and the new decision code: the verdict changed for 2, the
+two header writes of the 126th session (verbatim), now refused; no other command changed.
+**Next session (owner): tools first** (STATUS T1 to T3; rows in WORK_PACKAGES 4a).
