@@ -2510,7 +2510,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4903a8,,class:SimCameraWaypoint+SimCameraSpline,28,unstarted,,0,,,0
 0x4903c4,,class:SimCameraWaypoint+SimCameraSpline,152,unstarted,,0,,,0
 0x49045c,,class:SimCameraWaypoint+SimCameraSpline,264,unstarted,,0,,,0
-0x490564,,class:SimCameraWaypoint+SimCameraSpline,184,unstarted,,0,,,0
+0x490564,,class:SimCameraWaypoint+SimCameraSpline,184,matching,100.0,0,,integration-relink,0
 0x49061c,,class:SimCameraWaypoint+SimCameraSpline,616,unstarted,,0,,,0
 0x490884,,class:SimCameraWaypoint+SimCameraSpline,40,unstarted,,0,,,0
 0x4908ac,,class:SimCameraWaypoint+SimCameraSpline,88,unstarted,,0,,,0

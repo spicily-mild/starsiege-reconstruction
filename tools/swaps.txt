@@ -497,6 +497,7 @@ recon/program/code/simCameraWaypoint.cpp 48d53c 6c7034
 recon/program/code/simCameraWaypoint_p2.cpp 48ef14 6c74a4
 recon/program/code/simCameraWaypoint_p4.cpp 48f388
 recon/program/code/simCameraWaypoint_p5.cpp 4901bc
+recon/program/code/simCameraWaypoint2_p1.cpp 490564
 recon/program/code/esNavMarker_p1.cpp 4884c4
 recon/program/code/esNavMarker_p1b.cpp 48861c
 recon/program/code/esNavMarker_p2.cpp 488a80
