@@ -325,3 +325,8 @@ WeaponData::typeId,WeaponData::longNameTag,member,Weapon.h,+0xa0,Weapon_p1.cpp; 
 WeaponData::minLevel,WeaponData::size,member,Weapon.h,+0xa4,Weapon_p1.cpp,"a minimum level; newWeapon column Size (S/M/L -> 1/2/3, 0x413900..0x413962), compared with the hard point size",2026-12-01,
 WeaponData::pad_cc,WeaponData::damage,member,Weapon.h,+0xcc,Weapon_p1.cpp; Weapon_p5.cpp,"padding; newWeapon column Damage (argv[5] as float, 0x41399e)",2026-12-01,
 GuiIRCActiveTextEdit,SimGui::GuiActiveTextEdit,class,include/ircJoin_p.h,associateList 0x4bdbe8,fearGuiIRCJoinControl.cpp (typedef kept),"stand-in for the Tribes FGIRCActiveTextEdit (base TextEdit; retail base is GuiTextEdit)",2026-12-01 (144th),
+flagD6,converge,member,WeaponData (Weapon.h),+0xd6,Weapon.h only,bare flag at +0xd6,2026-12-01,H-015 GUESS 0.6
+flag7a,burnFuelWhileUnarmed,member,ProjectileData (Weapon.h),+0x7a,Weapon.h only,bare flag at +0x7a,2026-12-01,H-015 GUESS 0.6
+f0b4/f0b8/f0bc/f0c0,chargeLimit/chargeRate/decayTime/constant,member,ShieldDefinition (shieldState.h),+0xb4/b8/bc/c0,"shieldState.cpp, _p2,_p3,_p5,_p6",offset-named floats,2026-12-01,H-017 GUESS 0.6
+f0b4/f0b8/f0c0,output/battery/meltdown,member,ReactorDefinition (mountable_p.h),+0xb4/b8/c0,ScopeOwner_40f84c.cpp,offset-named floats,2026-12-01,H-016 GUESS 0.6
+f,rating,member,ThermalDiffuserDefinition (mountable_p.h),+0xc0,none,unnamed float,2026-12-01,H-016 GUESS 0.6
