@@ -1104,3 +1104,5 @@ recon/program/code/guiCompList_p4.cpp 4e8698
 recon/program/code/guiCompList_p5.cpp 4e9350
 recon/program/code/guiCompList_p6.cpp 4e9a48
 recon/program/code/smokePuff.cpp 44f340 6b9ed0
+recon/program/code/turret_x4.cpp 445c2c   # Turret::distanceTo, lead 2026-12-01 (C54 inline helper; preflight PASS)
+recon/program/code/cdAudio.cpp 55a65c 6e9008   # shellmusic class run 2026-12-01 (CDAudio + ShellMusic; caller netStats_p3 renamed shutdownA -> stopShellMusic)

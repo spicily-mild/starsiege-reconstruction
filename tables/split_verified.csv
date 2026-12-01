@@ -158,6 +158,7 @@ recon/twins/int/code/Turret_443a4c.cpp,Turret_443a4c.obj,0x443a4c,0x443a88,,,1
 recon/program/code/turret_x2.cpp,turret_x2.obj,0x443b38,0x443b78,,,1
 recon/program/code/turret_p2a.cpp,turret_p2a.obj,0x444da4,0x444dd8,,,1
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
+recon/program/code/turret_x4.cpp,turret_x4.obj,0x445c2c,0x445c9c,,,1
 recon/program/code/turret_p1a.cpp,turret_p1a.obj,0x446414,0x4465e4,,,1
 recon/program/code/turret_p8.cpp,turret_p8.obj,0x446690,0x446814,,,1
 recon/program/code/turret_p7.cpp,turret_p7.obj,0x446974,0x446a50,,,1
@@ -753,6 +754,7 @@ recon/program/code/chatScheduler_p7.cpp,chatScheduler_p7.obj,0x558b08,0x558b9c,,
 recon/program/code/chatScheduler_p8.cpp,chatScheduler_p8.obj,0x559328,0x5596a4,,,1
 recon/program/code/chatHelpers_559f34.cpp,chatHelpers_559f34.obj,0x559f34,0x559fe4,,,1
 recon/program/code/ssircClient.cpp,ssircClient.obj,0x559fe4,0x55a65c,0x6e8e88,0x6e9008,2
+recon/program/code/cdAudio.cpp,cdAudio.obj,0x55a65c,0x55b1fc,0x6e9008,0x6e91e4,6
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/bitstream.cpp,bitstream.obj,0x55b7b8,0x55c710,0x6e928c,0x6e968c,3

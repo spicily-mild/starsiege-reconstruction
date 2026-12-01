@@ -2515,3 +2515,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x55a65c,recon_reported,0.8,"CDAudio::Redbook ctor, first user of vtable 0x6e9170, after ssircClient type descriptors; CDAudio::CDAudio"
