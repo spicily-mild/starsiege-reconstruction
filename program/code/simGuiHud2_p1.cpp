@@ -15,10 +15,10 @@ void HudMtrSelectPopUp::setItems(Vector<Hud::MeterType> items)
       return;
    for (int i = 0; i < items.size(); i++)
    {
-      HudPopItem *it = new HudPopItem;
-      it->sizeA = dims[0];
-      it->sizeB = dims[1];
-      it->setItemTag(items[i]);
+      HudMeterCheckBox *it = new HudMeterCheckBox;
+      it->sets[0].size = dims[0];
+      it->sets[1].size = dims[1];
+      it->setMeterType(items[i]);
       manager->addObject(it);
       addObject(it);
    }

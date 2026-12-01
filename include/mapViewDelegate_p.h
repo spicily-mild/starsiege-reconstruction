@@ -60,15 +60,8 @@ public:
    void clearSelection();                        // 0x50e410
    void resetView();                             // 0x512078
 };
-// the palette-mode object (0x27c B, constructor 0x50bdd0; playDelegate_p1.cpp has the same view, GUESS 0.2)
-class HudPalModCtrl : public SimObject
-{
-public:
-   char pad[0x278 - sizeof(SimObject)];
-   int palMode;                                  // +0x278
-   HudPalModCtrl();                              // 0x50bdd0
-   void setPalMode(int mode);                    // 0x50be7c
-};
+// SimGui::HudPalModCtrl (the palette-mode object, 0x27c B, ctor 0x50bdd0): the stand-in here (base SimObject, palMode +0x278,
+// setPalMode 0x50be7c) was replaced by the full class of simGuiHud.h, which mapViewDelegate.cpp already reaches (H-014, 2026-12-01).
 
 class MapViewDelegate : public Delegate
 {

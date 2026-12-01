@@ -408,19 +408,48 @@ public:
    HudPopTitle();
    void setTextTag(Int32 tag);
 };
-class HudPopList : public HudPopWidget       // 0x27c B (constructor 0x50bdd0)
+// SimGui::HudMeterCheckBox and SimGui::HudPalModCtrl (class names verified by retail RTTI; H-014, 143rd session, 2026-12-01). They were the
+// stand-ins HudPopItem (0x284 B, ctor 0x50ba2c, setItemTag 0x50ba94) and HudPopList (0x27c B, ctor 0x50bdd0), both GUESSES 0.2, now
+// placeholder_names.csv rows. sources.py HudMeterCheckBox HudPalModCtrl: no Tribes, fork or June 1999 debug build name; retail RTTI
+// SimGui::HudMeterCheckBox 644 B (vtable 0x6dd02c, 67 slots), SimGui::HudPalModCtrl 636 B (vtable 0x6dd358, 67 slots), both based on
+// HudSimpleText (632 B); the stand-ins' sizeA/sizeB (0x1e8/0x204) are HudSimpleText::sets[0..1].size. Moved here from hudMeterCheckBox_p.h
+// (which keeps the layout evidence and includes this header through hudManager_p.h) so HudMtrSelectPopUp names the real classes.
+// Member and function names are GUESSES (0.2-0.3).
+class HudMeterCheckBox : public HudSimpleText
 {
+private:
+   typedef HudSimpleText Parent;
 public:
-   char padL[0x27c - 0x20c];
-   HudPopList();
+   DECLARE_PERSISTENT(HudMeterCheckBox);   // getClass: a TaggedClass stub (retail slot 5 0x4c5c9c)
+   Int32 boxW;                          // 0x278 (40)
+   Int32 boxH;                          // 0x27c (60)
+   Int32 meterType;                     // 0x280 (a row of hudMeterTable)
+   HudMeterCheckBox();                  // 0x50ba2c
+   void setMeterType(Int32 type);       // 0x50ba94 (GUESS 0.3; was HudPopItem::setItemTag)
+   virtual void onAction();             // slot 52, 0x50bab4 (GUESS 0.4: steps the meter's set id to the next one of its list)
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x50bb84
+   virtual bool becomeFirstResponder() { return false; }   // slot 61, 0x50bd74
+   virtual void hudSlot63(Point2F) {}                       // slot 63, 0x50bd78
 };
-class HudPopItem : public HudPopWidget       // 0x284 B (constructor 0x50ba2c)
+
+class HudPalModCtrl : public HudSimpleText
 {
+private:
+   typedef HudSimpleText Parent;
 public:
-   char padI[0x284 - 0x20c];
-   HudPopItem();
-   void setItemTag(Int32 tag);      // 0x50ba94
+   DECLARE_PERSISTENT(HudPalModCtrl);   // getClass: a TaggedClass stub (retail slot 5 0x4c5ca4)
+   Int32 palMode;                       // 0x278 (0..7)
+   HudPalModCtrl();                     // 0x50bdd0
+   virtual bool onAdd();                // slot 13, 0x50be2c
+   void setPalMode(int mode);           // 0x50be7c (name as mapViewDelegate_p.h had it, GUESS 0.2)
+   void sub_50bf9c();                   // 0x50bf9c (GUESS 0.2: a grey ramp into palette entries 0xec-0xfb; no caller found)
+   virtual void onAction();             // slot 52, 0x50c040
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x50c050
+   virtual bool becomeFirstResponder() { return false; }   // slot 61, 0x50c0bc
+   virtual void hudSlot63(Point2F) {}                       // slot 63, 0x50c0c0
 };
+typedef char HudMeterCheckBox_size_check[sizeof(HudMeterCheckBox) == 0x284 ? 1 : -1];
+typedef char HudPalModCtrl_size_check[sizeof(HudPalModCtrl) == 0x27c ? 1 : -1];
 
 // retail: HudMtrSelectPopUp 704 B (0x2c0), base HudMtrCtrl, 82 slots; ctor 0x525354.
 class HudMtrSelectPopUp : public HudMtrCtrl
@@ -433,7 +462,7 @@ public:
    Int32 padY[2];                   // 0x2a0 (1, 2)
    Point2I dims[2];                 // 0x2a8 (0x78,0xb) (0xa5,0xe)
    HudPopTitle *titleCtrl;          // 0x2b8
-   HudPopList *listCtrl;            // 0x2bc
+   HudPalModCtrl *listCtrl;         // 0x2bc (was HudPopList *, H-014)
 
    HudMtrSelectPopUp();
    virtual bool onAdd();

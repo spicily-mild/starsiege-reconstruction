@@ -30,16 +30,7 @@ class ESPalette : public SimObject
 public:
    void setInGame();                             // 0x4bd6e4 (if the palette resource is loaded, SimWorld::setPalette)
 };
-namespace SimGui
-{
-class HudPalModCtrl : public SimObject
-{
-public:
-   char pad[0x278 - sizeof(SimObject)];
-   int palMode;                                  // +0x278 (GUESS 0.2: 0..7)
-   void setPalMode(int mode);                    // 0x50be7c (GUESS 0.2)
-};
-};
+// SimGui::HudPalModCtrl: the stand-in that stood here was replaced by the full class in simGuiHud.h (H-014, 2026-12-01).
 
 namespace SimGui
 {
