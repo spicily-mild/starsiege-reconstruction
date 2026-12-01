@@ -387,6 +387,7 @@ recon/program/code/hercPlugin_p1.cpp,hercPlugin_p1.obj,0x4a4e6c,0x4a5268,0x6c7d8
 recon/program/code/hercPlugin_p2.cpp,hercPlugin_p2.obj,0x4a8eb0,0x4a8fb4,,,1
 recon/program/code/helperSet_4a99b4.cpp,helperSet_4a99b4.obj,0x4a99b4,0x4a9aa8,,,1
 recon/program/code/chatHelpers_4a9ae4.cpp,chatHelpers_4a9ae4.obj,0x4a9ae4,0x4a9b58,,,1
+recon/program/code/hercPlugin2_p1.cpp,hercPlugin2_p1.obj,0x4a9b58,0x4a9c2c,0x6c924c,0x6c9394,1
 recon/program/code/vehicleOrders_p1.cpp,vehicleOrders_p1.obj,0x4abbe0,0x4abe70,,,2
 recon/program/code/vehicleOrders_p2.cpp,vehicleOrders_p2.obj,0x4abe70,0x4abe9c,,,1
 recon/program/code/vehicleOrders_p7.cpp,vehicleOrders_p7.obj,0x4ac1d4,0x4ac1f4,,,1
@@ -403,7 +404,11 @@ recon/program/code/fearPlugin_p2.cpp,fearPlugin_p2.obj,0x4bb840,0x4bb864,,,1
 recon/program/code/esShapeInstance_p1.cpp,esShapeInstance_p1.obj,0x4bbed8,0x4bc158,0x6ccb04,0x6ccb10,2
 recon/program/code/esShapeInstance_p2.cpp,esShapeInstance_p2.obj,0x4bc7c4,0x4bcae8,,,1
 recon/program/code/helperSet_4bcf00.cpp,helperSet_4bcf00.obj,0x4bcf00,0x4bcff4,,,1
+recon/program/code/esShapeInstance2_p1.cpp,esShapeInstance2_p1.obj,0x4bcff4,0x4bd0d0,,,1
+recon/program/code/esShapeInstance2_p2.cpp,esShapeInstance2_p2.obj,0x4bd1e4,0x4bd2a4,,,1
+recon/program/code/esShapeInstance2_p3.cpp,esShapeInstance2_p3.obj,0x4bd5bc,0x4bd620,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
+recon/simgui/code/simGuiBulletSimpleText.cpp,simGuiBulletSimpleText.obj,0x4be558,0x4be868,0x6ccf8c,0x6cd0ec,2
 recon/program/code/helperSet_4be868.cpp,helperSet_4be868.obj,0x4be868,0x4be95c,,,1
 recon/program/code/guiCanvas.cpp,guiCanvas.obj,0x4be95c,0x4bee64,0x6cd0ec,0x6cd474,2
 recon/program/code/guiEnterTextEdit_p1.cpp,guiEnterTextEdit_p1.obj,0x4bee64,0x4bf000,,,1
@@ -586,6 +591,8 @@ recon/program/code/helperSet_50a454.cpp,helperSet_50a454.obj,0x50a454,0x50a548,,
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1
 recon/simgui/code/simGuiHudTitleWin.cpp,simGuiHudTitleWin.obj,0x50ad94,0x50b31c,0x6dcbd8,0x6dcd3c,2
+recon/program/code/hudBitmapCtrl_p1.cpp,hudBitmapCtrl_p1.obj,0x50b36c,0x50b38c,,,1
+recon/program/code/hudBitmapCtrl_p2.cpp,hudBitmapCtrl_p2.obj,0x50b4c4,0x50b858,0x6dcd3c,0x6dcd5c,1
 recon/program/code/simGuiHudBase_p1.cpp,simGuiHudBase_p1.obj,0x50c174,0x50c378,,,1
 recon/program/code/simGuiHudBase_p2.cpp,simGuiHudBase_p2.obj,0x50c484,0x50c4e8,,,1
 recon/program/code/simGuiHudBase_p3.cpp,simGuiHudBase_p3.obj,0x50c4e8,0x50c528,,,1
@@ -900,6 +907,7 @@ recon/terrain/code/grdEdgeTable.cpp,grdEdgeTable.obj,0x5df4b0,0x5e0754,,,1
 recon/terrain/code/grdFile.cpp,grdFile.obj,0x5e0754,0x5e1e44,0x6fd800,0x6fd940,6
 recon/terrain/code/grdHeight.cpp,grdHeight.obj,0x5e1e44,0x5e2498,,,1
 recon/terrain/code/grdHRLM.cpp,grdHRLM.obj,0x5e2498,0x5e3df0,0x6fd940,0x6fd96c,1
+recon/terrain/code/grdMipMake.cpp,grdMipMake.obj,0x5e3df0,0x5e4034,,,1
 recon/terrain/code/grdRender.cpp,grdRender.obj,0x5e4034,0x5e9380,0x6fd96c,0x6fe0e8,3
 recon/terrain/code/mipBlit.asm,mipBlit.obj,0x5e9380,0x5e93f8,,,2
 recon/terrain/code/viewcone.cpp,viewcone.obj,0x5e93f8,0x5ea0bc,,,1

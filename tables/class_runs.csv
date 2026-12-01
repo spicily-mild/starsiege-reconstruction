@@ -162,3 +162,7 @@ cdAudio.cpp (CDAudio + ShellMusic),0x55a65c-0x55b1fc,"shellmusic 2026-12-01 (74 
 simGuiHudTitleWin.cpp,0x50ad94-0x50b31c,"1 (48 requests, 5.4M read, 31k out)",12,12,0,0,0,none (thunks 0x50b2cc-0x50b314 compiler generated),recon/notes/reports/hudtitlewin_2026-12-01.md
 recon/program/code/trainingDelegate.cpp,0x54a408-0x54aa48,1,8,8,0,0,0,0,recon/notes/reports/trainingdelegate_2026-12-01.md
 guiEnterTextEdit.cpp (p1 + p2),0x4bee64-0x4bf698,"lead 2026-12-01 (138th, no agent)",10,9,0,0,1,"drawFrame 0x4bf000 (stop rule, blockers.csv)",docs/PROGRESS_LOG.md 2026-12-01 138th
+"esShapeInstance2.cpp (0x4bcff4-0x4bd620, object helpers after ESShapeInstance)",0x4bcff4-0x4bd620,"1 (72 requests, 8.5M read, 64k out)",6,4,0,0,2,"sub_4bd0d0, sideClear",recon/notes/reports/shapeinstanc_2026-12-01.md
+hercPlugin2.cpp,0x4a9b58-0x4abbe0,"1 (85 requests, 11.3M read, 72k out)",3,2,0,0,1,parseOrder 0x4a9c2c,recon/notes/reports/hercplugin4_2026-12-01.md
+recon/program/code/simCameraWaypoint2.cpp,0x49045c-0x490904,"1 (36 requests, 3.2M read, 29k out)",5,0,1,0,4,0,recon/notes/reports/camerawaypoi_2026-12-01.md
+hudBitmapCtrl.cpp (SimGui::HudBitmapCtrl),0x50b31c-0x50b8a0,1 (2026-12-01 wave),10,7,2,0,1,loadBitmaps 0x50b39c; ctor 0x50b31c and setBitmapTag 0x50b38c wait on hudManager_p.h HudHintWin = HudBitmapCtrl,recon/notes/reports/bitmapctrl_2026-12-01.md

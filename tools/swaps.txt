@@ -1112,3 +1112,11 @@ recon/program/code/turret_x4.cpp 445c2c   # Turret::distanceTo, lead 2026-12-01 
 recon/program/code/cdAudio.cpp 55a65c 6e9008   # shellmusic class run 2026-12-01 (CDAudio + ShellMusic; caller netStats_p3 renamed shutdownA -> stopShellMusic)
 recon/simgui/code/simGuiHudTitleWin.cpp 50ad94 6dcbd8
 recon/program/code/trainingDelegate.cpp 54a408 6e6c50
+recon/simgui/code/simGuiBulletSimpleText.cpp 4be558 6ccf8c
+recon/terrain/code/grdMipMake.cpp 5e3df0
+recon/program/code/esShapeInstance2_p1.cpp 4bcff4
+recon/program/code/esShapeInstance2_p2.cpp 4bd1e4
+recon/program/code/esShapeInstance2_p3.cpp 4bd5bc
+recon/program/code/hudBitmapCtrl_p1.cpp 50b36c
+recon/program/code/hudBitmapCtrl_p2.cpp 50b4c4 6dcd3c
+recon/program/code/hercPlugin2_p1.cpp 4a9b58 6c924c

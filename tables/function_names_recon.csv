@@ -2665,3 +2665,26 @@ addr,name,confidence,evidence
 0x4bf498,SimGui::GuiEnterTextEdit::onAdd,80,exact recon (guiEnterTextEdit_p2.cpp); vtable slot 13 = onAdd
 0x4bf4b8,SimGui::GuiEnterTextEdit::onKeyDown,80,exact recon (guiEnterTextEdit_p2.cpp); vtable slot 59 = onKeyDown
 0x4e278c,SimGui::GuiTextEdit::onKeyUp,70,exact recon (simGuiTextEdit_p0a.cpp); slot 58 = TextEdit::onKeyUp (was vfunc_58)
+0x4a9b58,orderFromName,30,exact recon (recon/program/code/hercPlugin2.cpp); guess from retail use
+0x4a9b8c,findSquadMateVehicle,30,exact recon (recon/program/code/hercPlugin2.cpp); guess from retail use
+0x4a9c2c,parseOrder,20,"draft, not exact recon (recon/program/code/hercPlugin2.cpp); guess from retail use"
+0x4bcff4,zoneClassOf,30,exact recon (recon/program/code/esShapeInstance2.cpp); guess from retail use
+0x4bd058,targetWeapons,30,exact recon (recon/program/code/esShapeInstance2.cpp); guess from retail use
+0x4bd1e4,targetHealth,30,exact recon (recon/program/code/esShapeInstance2.cpp); guess from retail use
+0x4bd2a4,sideClear,20,"draft, not exact recon (recon/program/code/esShapeInstance2.cpp); guess from retail use"
+0x4bd5bc,Vehicle::getZoneClass,30,exact recon (recon/program/code/esShapeInstance2.cpp); guess from retail use
+0x4be558,SimGui::BulletSimpleText::BulletSimpleText,30,exact recon (recon/simgui/code/simGuiBulletSimpleText.cpp); guess from retail use
+0x4be580,SimGui::BulletSimpleText::~BulletSimpleText,30,exact recon (recon/simgui/code/simGuiBulletSimpleText.cpp); guess from retail use
+0x4be62c,SimGui::BulletSimpleText::onAdd,30,exact recon (recon/simgui/code/simGuiBulletSimpleText.cpp); guess from retail use
+0x4be694,SimGui::BulletSimpleText::onRender,30,exact recon (recon/simgui/code/simGuiBulletSimpleText.cpp); guess from retail use
+0x4be784,SimGui::BulletSimpleText::resize,30,exact recon (recon/simgui/code/simGuiBulletSimpleText.cpp); guess from retail use
+0x50b31c,SimGui::HudBitmapCtrl::HudBitmapCtrl,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b36c,SimGui::HudBitmapCtrl::onAdd,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b38c,SimGui::HudBitmapCtrl::setBitmapTag,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b39c,SimGui::HudBitmapCtrl::loadBitmaps,20,"draft, not exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use"
+0x50b524,SimGui::HudBitmapCtrl::onRender,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b5d8,SimGui::HudBitmapCtrl::inspectWrite,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b6b8,SimGui::HudBitmapCtrl::inspectRead,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b754,SimGui::HudBitmapCtrl::write,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x50b7e0,SimGui::HudBitmapCtrl::read,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
+0x5e3df0,gridCreateMipMap,30,exact recon (recon/terrain/code/grdMipMake.cpp); guess from retail use

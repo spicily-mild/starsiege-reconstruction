@@ -3096,7 +3096,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4bcff4,100,,,,,,
 0x4bd058,120,,,,,,
 0x4bd0d0,276,,,,,,
-0x4bd1e4,984,,,,,,
+0x4bd1e4,192,,,,,,
+0x4bd2a4,792,,start:status,,,,
 0x4bd5bc,100,,,,,,
 0x4bd620,8,ESPalette::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4c1acc,vtable ESPalette#5 [same-size],ESPalette#5
 0x4bd628,60,ESPalette::onAdd,carried:vtable-override,80,0x4c1ad4,vtable ESPalette#13 [same-size],ESPalette#13
@@ -3202,7 +3203,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4bee58,12,,,,,,
 0x4bee64,292,,start:status,,,,
 0x4bef88,120,,,,,,
-0x4bf000,676,,,,,,
+0x4bf000,520,,,,,,
+0x4bf208,156,,start:status,,,,
 0x4bf2a4,124,,,,,,
 0x4bf320,128,,,,,,
 0x4bf3a0,220,validateSaveName,carried:code-analysis,55,0x4c384c,strings,

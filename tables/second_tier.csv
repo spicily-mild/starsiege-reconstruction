@@ -95,7 +95,6 @@ addr,size,source,file,symbol
 0x501e34,168,recon,simGuiHeadAnimate,@SimGui@GuiHeadAnimate@$bctr$qqrv
 0x5029bc,210,recon,simGuiHeadAnimate,@SimGui@GuiHeadAnimate@inspectWrite$qqrp7Inspect
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
-0x50b36c,29,twin,job08,BitmapCtrl_g::onAdd
 0x50b8a0,52,twin,left2,FileRStream::FileRStream
 0x50d6a4,18,twin,job04,SimLight::processEvent
 0x5134c0,67,twin,left1,ProgressCtrl::ProgressCtrl

@@ -6226,3 +6226,17 @@ two header writes of the 126th session (verbatim), now refused; no other command
   vtable built on GuiTextEdit had a 70th slot (vtable_check: retail 69); GuiEnterTextEdit's vtable could not place. Renamed to
   `onKeyUp(const Event &)` (placeholder_names.csv); simGuiTextEdit_p0a.cpp still exact. The literal "\\/:*?\"<>|" ends with two zero bytes in
   retail: an explicit `\0` in the string reproduces it (GUESS).
+
+## 2026-12-01 (139th session: a wave of five Sonnet class runs, and two Tribes files by the lead)
+- **Wave (starsiege-classruns, 5 agents, 24 min, 761k subagent tokens, 281 tool calls):** shapeinstanc 0x4bcff4-0x4bd620 is a file of object helpers
+  (not ESShapeInstance): p1 0x4bcff4, p2 0x4bd1e4, p3 0x4bd5bc (4 fns, 510 B); sideClear 0x4bd2a4 and sub_4bd0d0 DIFF (report). bitmapctrl: SimGui::HudBitmapCtrl
+  file 0x50b31c-0x50b8a0, p1 0x50b36c, p2 0x50b4c4 6dcd3c (7 fns, 943 B); hudManager_p.h's HudHintWin is this class (request). hercplugin4: hercPlugin2_p1
+  0x4a9b58 6c924c (orderFromName, findSquadMateVehicle, 211 B); parseOrder 8116 B DIFF 74%. renderimage: 0x40c0d0-0x40c6a0 is simCameraEasy.cpp's
+  communal tail (not_class_runs.csv). camerawaypoi: 0x49045c-0x490904 is the PosCode coder; 0x490564 exact, not cut (two posCode_p.h requests).
+  Every agent's gate failed on the lead's simGuiBulletSimpleText (below), not on their parts.
+- **simGuiBulletSimpleText.cpp (Tribes file, lead):** retail 1.000's class is a bitmap bullet: one Resource<GFXBitmap> at +0x2e0 (IDBMP_PING_GREEN
+  0x2718d, BMA_TRANSPARENT), onAdd/onRender/resize/dtor only; Tribes' circle/square, sizes, getExtent, inspect and persist read/write are absent.
+  5 of 5 exact; the first relink failed 3 bytes at 0x6ccfac = vtable slot 5: the class needs DECLARE_PERSISTENT (getClass 0x4c5b84 in the getClass
+  block). Header recon/include/simGuiBulletSimpleText.h (retail form); debriefDelegate_p.h now includes it (its `Int32 bulletSize` GUESS replaced).
+  Forms: `Point2I at(offset.x, offset.y)` (not `= offset`) and `hFont->fi.fontHeight` (unscaled, not getHeight()).
+- **grdMipMake.cpp (Tribes file, lead):** 1 of 1 exact at 0x5e3df0 with the older signature recon grdRender.cpp declares (dest GFXBitmap*, void).
