@@ -175,3 +175,7 @@ simGuiVehicleSummaryCtrl.cpp,0x4da8fc-0x4dacc8,"1 (67 requests, 7.0M read, 41k o
 recon/program/code/mapViewDelegate.cpp,0x5471dc-0x547b64,"1 (75 requests, 9.2M read, 58k out)",10,10,0,0,0,none,recon/notes/reports/mapviewdeleg_2026-12-01.md
 "GuiLoadDisplay file (4 of 5 pieces: onAdd, setWaiting, onPreRender, onRender)",0x4f456c-0x4f4954,"loaddisplay 2026-12-01 (41 requests, 3.6M read, 30k out)",4 of 14,4,0,0,0,constructor 0x4f456c (emits vtable 0x6d9768/0x6d9878 and the nine Responder thunks 0x4f4914-0x4f4954),recon/notes/reports/loaddisplay_2026-12-01.md
 simGuiPreviewWin.cpp,0x4e081c-0x4e12e4,"1 (49 requests, 5.0M read, 37k out)",5,2,0,0,2,"onPreRender thunk (identical, waits for onRender), onRender 89% -S, loadFrame 89% -S",recon/notes/reports/previewwin_2026-12-01.md
+hudPalModCtrl.cpp + hudMeterCheckBox.cpp,0x50ba2c-0x50c118,"1 (87 requests, 12.6M read, 80k out)",11,3,3,0,3,"onAction 0x50bab4, onRender 0x50bb84, setPalMode 0x50be7c",recon/notes/reports/metercheckbo_2026-12-01.md
+recon/program/code/simGui.cpp,0x5380ac-0x538444,"1 (62 requests, 6.0M read, 35k out)",3,3,0,0,0,"0x537ea8-0x5380ac (earlier part of the splash file, not in this brief)",recon/notes/reports/simgui_2026-12-01.md
+shapeGroupRep.cpp,0x44fa30-0x44fe80,"1 (63 requests, 6.1M read, 39k out)",10,8,1,1,1,0,recon/notes/reports/shapegroupre_2026-12-01.md
+recon/program/code/simSoundCockpit.cpp,0x54ee10-0x54f165,"1 (22 requests, 1.7M read, 12k out)",8,8,0,0,0,none,recon/notes/reports/soundcockpit_2026-12-01.md

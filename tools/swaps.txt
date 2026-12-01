@@ -330,7 +330,6 @@ recon/twins/int/code/J11A419a58_419a58.cpp 419a58
 recon/program/code/dustManager_p2.cpp 45c1dc
 recon/program/code/dustManager_p1c.cpp 45bd48 6bb238
 # superseded by glidesfc_p1: recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
-recon/twins/int/code/ShapeGroupRep_44fb18.cpp 44fb18
 recon/twins/int/code/CMDConsole_g_49a5f0.cpp 49a5f0
 recon/program/code/SaveGame_p1.cpp 553718
 recon/program/code/SaveGame_p2.cpp 554bc4
@@ -1127,5 +1126,11 @@ recon/program/code/simGuiAdminPlayerList_p1.cpp 506920 6dbc77
 recon/program/code/gwTreeView_p1.cpp 4a9978
 recon/program/code/simGuiVehicleSummaryCtrl.cpp 4da8fc 6d63a0
 recon/program/code/mapViewDelegate.cpp 5471dc 6e6708
-recon/program/code/simGuiLoadDisplay.cpp 4f45c8
+recon/program/code/simGuiLoadDisplay.cpp         4f456c
 recon/program/code/simGuiPreviewWin_p2.cpp 4e101c 6d736d
+recon/program/code/hudPalModCtrl_p1.cpp 50be2c
+recon/program/code/hudPalModCtrl_p2.cpp 50bf9c
+recon/program/code/simGui.cpp 5380ac 6e3b76
+recon/program/code/shapeGroupRep_p1.cpp 44fa84
+recon/program/code/shapeGroupRep_p2.cpp 44fb88 6b9fd0
+recon/program/code/simSoundCockpit.cpp 54ee10 6e73b8

@@ -2731,3 +2731,33 @@ addr,name,confidence,evidence
 0x547428,SimGui::MapViewDelegate::onKeyRepeat,30,exact recon (recon/program/code/mapViewDelegate.cpp); guess from retail use
 0x547438,SimGui::MapViewDelegate::onKeyDown,30,exact recon (recon/program/code/mapViewDelegate.cpp); guess from retail use
 0x547698,SimGui::MapViewDelegate::layout,30,exact recon (recon/program/code/mapViewDelegate.cpp); guess from retail use
+0x44fa30,ShapeGroupRep::ShapeGroupRep,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fa4c,ShapeGroupRep::onAdd,20,"draft, not exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use"
+0x44fa84,ShapeGroupRep::processQuery,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fabc,ShapeGroupRep::resetUpdateRegions,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fb18,ShapeGroupRep::_addObject,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fb2c,ShapeGroupRep::_removeObject,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fb40,ShapeGroupRep::bestMember,20,"draft, not exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use"
+0x44fb88,ShapeGroupRep::getClass,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fb90,ShapeGroupRep::read,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x44fbb4,ShapeGroupRep::write,30,exact recon (recon/program/code/shapeGroupRep.cpp); guess from retail use
+0x4f456c,SimGui::GuiLoadDisplay::GuiLoadDisplay,30,exact recon (recon/program/code/simGuiLoadDisplay.cpp); guess from retail use
+0x50ba2c,SimGui::HudMeterCheckBox::HudMeterCheckBox,30,exact recon (recon/program/code/hudMeterCheckBox.cpp); guess from retail use
+0x50ba94,SimGui::HudMeterCheckBox::setMeterType,30,exact recon (recon/program/code/hudMeterCheckBox.cpp); guess from retail use
+0x50bab4,SimGui::HudMeterCheckBox::onAction,20,"draft, not exact recon (recon/program/code/hudMeterCheckBox.cpp); guess from retail use"
+0x50bdd0,SimGui::HudPalModCtrl::HudPalModCtrl,30,exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use
+0x50be2c,SimGui::HudPalModCtrl::onAdd,30,exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use
+0x50be7c,SimGui::HudPalModCtrl::setPalMode,20,"draft, not exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use"
+0x50c040,SimGui::HudPalModCtrl::onAction,30,exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use
+0x50c050,SimGui::HudPalModCtrl::onRender,30,exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use
+0x5380ac,SimGui::SplashDelegate::onKeyDown,30,exact recon (recon/program/code/simGui.cpp); guess from retail use
+0x5380cc,SimGui::SplashDelegate::onNewContentControl,30,exact recon (recon/program/code/simGui.cpp); guess from retail use
+0x5383d8,SimGui::SplashDelegate::onAdd,30,exact recon (recon/program/code/simGui.cpp); guess from retail use
+0x54ee10,SimSoundCockpit::SimSoundCockpit,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54ee30,SimSoundCockpit::processEvent,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54ee44,SimSoundCockpit::inspectRead,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54eeb4,SimSoundCockpit::inspectWrite,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54ef0c,SimSoundCockpit::onFrameEnd,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54ef10,SimSoundCockpit::getClass,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54ef18,SimSoundCockpit::read,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
+0x54ef60,SimSoundCockpit::write,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use

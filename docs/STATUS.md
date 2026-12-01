@@ -1,18 +1,18 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 142nd): wave of five (Sonnet, 50 min, 718k tokens): +5,028 B, 1108 files, 64.407%. Swapped: mapViewDelegate (whole, 2,416 B), simGuiVehicleSummaryCtrl (whole, 972 B), simGuiLoadDisplay (843 B; ctor 0x4f456c waits, C30), simGuiPreviewWin_p2 (710 B; onRender/loadFrame ~89%), gwTreeView_p1 (~GWTreeList 43 B; ~GWTreeView 80%). Header requests (reports in recon/notes/reports, PROGRESS_LOG 142nd): scrollByRegion public, two stand-ins, 0x50bdd0 name, inspect.h. Next: next wave (item 1).**
+**State (2026-12-01, 142nd): two waves of five (Sonnet) + lead: +8,244 B, 1103 -> 1113 files, 64.226% -> 64.523%. Whole files: mapViewDelegate, simGuiVehicleSummaryCtrl, simSoundCockpit, simGuiLoadDisplay (lead added ctor 0x4f456c, C30). Parts: simGuiPreviewWin_p2, gwTreeView_p1, hudPalModCtrl_p1/p2, simGui (SplashDelegate), shapeGroupRep_p1/p2. Header batch next: H-005..H-014 (tables/header_requests.csv; H-014 frees hudMeterCheckBox_p1). Next: headers batch, then next wave (item 1).**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1107 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 13:13, 1108 swapped files): PASS, identical outside .reloc
-- from source: 1108 files: 1785519 B = 64.36% of game code, 247099 B = 59.00% of game data from source
-- status table: functions: functional 70, lib 701, matching 11443, unstarted 3839
-- status table: BYTES matching: 1786832 of 2774280 reconstructable (64.407%); libraries (linked from the original .lib) 54008 B excluded
-- tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 21 functions, 1289 B
+- swaps.txt: 1112 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-01 13:54, 1113 swapped files): PASS, identical outside .reloc
+- from source: 1113 files: 1788723 B = 64.47% of game code, 248031 B = 59.22% of game data from source
+- status table: functions: functional 70, lib 701, matching 11489, unstarted 3794
+- status table: BYTES matching: 1790048 of 2774280 reconstructable (64.523%); libraries (linked from the original .lib) 54008 B excluded
+- tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 20 functions, 1269 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 170, same order as retail: 166
 <!-- figures:end -->

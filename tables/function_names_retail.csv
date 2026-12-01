@@ -5999,7 +5999,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x50bdc8,8,,,,,,
 0x50bdd0,92,,,,0x510580,callee of 0x54c124 [same-size],
 0x50be2c,80,,,,,,SimGui::HudPalModCtrl#13
-0x50be7c,452,,,,,,
+0x50be7c,288,,,,,,
+0x50bf9c,164,,start:status,,,,
 0x50c040,16,,,,,,SimGui::HudPalModCtrl#52
 0x50c050,108,,,,,,SimGui::HudPalModCtrl#30
 0x50c0bc,4,,,,,,SimGui::HudPalModCtrl#61

@@ -113,7 +113,6 @@ addr,size,source,file,symbol
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b7c8,264,recon,snowfall,@Snowfall@processArguments$qqrippxc
 0x54c2d0,6,recon,snowfall,@Snowfall@getClass$qqrv
-0x54ee30,20,twin,left2,SimSoundCockpit::processEvent
 0x553650,197,recon,SaveGame,@makeFileName$qqripc
 0x555574,192,recon,SaveGame,@SaveGame@$bctr$qqrv
 0x557178,181,recon,SaveGame,@SaveGame@compactSlots$qqrv

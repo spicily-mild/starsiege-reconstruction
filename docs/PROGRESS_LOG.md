@@ -6247,3 +6247,9 @@ two header writes of the 126th session (verbatim), now refused; no other command
   emits the vtable and 9 thunks: next pass); simGuiPreviewWin_p2 (onAdd, setBitmap; onRender 0x4e0824 and loadFrame 0x4e0f5c at ~89%, stop rule).
   Guessed names: MapViewDelegate::layout 0x547698 (GUESS 0.4), HudMapView::zoom(bool) 0x50e154 (GUESS 0.3). Open name question: 0x50bdd0 is
   HudPalModCtrl::HudPalModCtrl in mapViewDelegate/playDelegate_p1 but HudPopList's ctor in simGuiHud.h (one is wrong).
+- **142nd, second wave (Sonnet, 27 min) and lead:** +3,216 B (1108 -> 1113 files, 64.523%). simSoundCockpit.cpp whole (8/8); simGui.cpp
+  (SplashDelegate onKeyDown/onNewContentControl/onAdd, guessed names loadDefaultPrefs/proceed for the earlier part 0x537ea8-0x5380ac);
+  shapeGroupRep_p1/p2 (twin ShapeGroupRep_44fb18 dropped; ctor C30, onAdd DIFF, bestMember functional); hudPalModCtrl_p1/p2 (setPalMode 0x50be7c
+  register choice, 84.7%, stop rule). Name settled from retail RTTI: 0x50bdd0 is HudPalModCtrl, so simGuiHud.h's HudPopList/HudPopItem are wrong
+  (H-014). sstimersetfu: 0x464974-0x464b60 type descriptors, 0x464b60-0x464c44 the Vector<Damage::CollisionImageProfile> communal triple of
+  esDamage_p2 (pins when that file swaps). Lead: GuiLoadDisplay ctor 0x4f456c exact, swap line moved to 4f456c (whole file).
