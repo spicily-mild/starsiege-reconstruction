@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1072 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 20:00, 1073 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-30 20:03, 1073 swapped files): PASS, identical outside .reloc
 - from source: 1073 files: 1761636 B = 63.50% of game code, 242719 B = 57.95% of game data from source
 - status table: functions: functional 69, lib 701, matching 11224, unstarted 4055
 - status table: BYTES matching: 1762904 of 2774280 reconstructable (63.545%); libraries (linked from the original .lib) 54008 B excluded
@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 T. **Tools of 2026-11-30 (127th), done:** `part_move.py DRAFT 0xADDR PART` (one exact function into a part; part, draft and swaps line in one call, only on a preflight PASS; HARNESS "Part move"), `record_run.py --not-run`, `standin_sweep.py --named --second`.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
 B. **Next S1:** `class_queue.py` top HercPlugin consoleCallback 0x4a5268 (15 KB): a fresh agent; 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv). Next queue row: GuiPlayerInfoController (`make_brief.py` prints its Tribes relatives: back-port or class run).
-C. **Stand-in sweep (128th: onPlayerReady 0x41fbd8 and setPlayerVehicle 0x420778 in, as parts PlayerManager_p0b/p0c; the draft's head is now `PlayerManager_p.h`; onPlayerKilled, chooseTeam wait for E1b: array templates at the data head).** Next by open bytes: versionString 0x6c3b9c = recordingVersion (12 functions), playHudSound = Sfx::Manager::play, stopDemo = DustManager::clearPools. `--named`: retail decides which name is right; `--second` misreads PlayerManager now (4a blocker row). Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
+C. **Stand-in sweep (129th: 0x6c3b9c one name `versionString`; `standin_sweep.py` block rule fixed, 85 rows, `--second` now 0 rows: no second-tier function is held back by a name; onPlayerKilled, chooseTeam wait for E1b).** Next by open bytes: `sub_46fca4` as a class Obj604 member = Vehicle::sub_46fca4 (4 functions, 6,196 B, vehicle_p.h), `sub_4885a8` in class ESNavMarker = the free function (2, 5,372 B), teamMask 0x71e074 = hostileMask (7). `--named`: retail decides which name is right. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

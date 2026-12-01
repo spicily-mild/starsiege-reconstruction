@@ -50,6 +50,13 @@ teamCombatValueLimit 1 (onPlayerReady 0x41fbd8), teamMask 0 (the one second-tier
 has a PARAMETER of that name: left out and printed). Gate met. Whole tree that day: 4 second-tier functions (3,169 B), all in
 PlayerManager.cpp, use a stand-in of the list, in 5 rows (teamCombatValueLimit, teamMassLimit, teamIndex, broadcastMessage,
 configureVehicle); the other 94 rows have none. Not scored: locals of the same name (a word match), uses through a header inline.
+Fix of the block rule (2026-11-30, 129th session; WORK_PACKAGES 4a blocker; two rounds, the stop): round 1, a block ends at the next
+`// 0xADDR` line OR the first column-0 `}` line: the 5 false PlayerManager rows of 0x41ccc0 (teamMask, broadcastSound, fn55ac80,
+gHostilitiesChanged, setGuiFlags; checked by hand: chooseTeam uses none of them) are gone, one left (sub_4194c4 in "class StaticShape").
+Round 2, a class written on ONE line (`class StaticShape {...};` in missionBrief_p2.h) no longer turns the following file-scope
+declarations into its members: that row and 17 more class rows were file-scope functions (checked by hand: vehicle_m5.h, shieldState.cpp,
+playerPacketStream.cpp); 7 of them come back as file-scope rows. Tree of recon c1408da: 96 -> 85 rows, --second 0 rows (was 6, all false).
+The three hand rows of the 127th were fixed by renames in the 128th, so they no longer exist to re-score.
 """
 import csv, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
@@ -62,7 +69,7 @@ files = files or sorted(glob.glob('recon/*/code/*.cpp'))
 st = {}
 with open('tables/match_status.csv', newline='') as f:
     for r in csv.DictReader(f): st[int(r['addr'], 16)] = r
-RAW = re.compile(r'findObject\((0x[0-9a-fA-F]+|\d+)\)'); BLK = re.compile(r'^// (0x[0-9a-fA-F]{6})\b', re.M)
+RAW = re.compile(r'findObject\((0x[0-9a-fA-F]+|\d+)\)'); BLK = re.compile(r'^// (0x[0-9a-fA-F]{6})\b', re.M); END = re.compile(r'^\}', re.M)
 
 
 def named(root):
@@ -113,10 +120,11 @@ def named(root):
             byaddr.setdefault(ad, {}).setdefault(name, set()).add(fn)
             o = other(name, '', ad, s[:m.start()])
             if o: hits.setdefault((name, ad, o, 'file scope'), set()).add(fn)
-        cur = ''
+        cur = ''; one = False
         for l in s.split('\n'):
+            if one: cur = ''; one = False                  # a class written on one line ends with it (129th: missionBrief_p2.h `class StaticShape {...};`)
             c = CLS.match(l)
-            if c: cur = c.group(1)
+            if c: cur = c.group(1); one = '};' in l[c.end():]
             elif l.startswith('};'): cur = ''
             m = SUB.match(l)
             if not m or l.lstrip().startswith('extern') or (not cur and m.group(1)): continue
@@ -126,7 +134,11 @@ def named(root):
     blocks = []
     for p in sorted(glob.glob(root + '/*/code/*.cpp')):
         s = open(p, errors='replace').read(); cuts = [(m.start(), int(m.group(1), 16)) for m in BLK.finditer(s)]
-        blocks += [(ad, s[pos:cuts[k + 1][0] if k + 1 < len(cuts) else len(s)], os.path.basename(p).rsplit('.', 1)[0]) for k, (pos, ad) in enumerate(cuts)]
+        # a block ends at the next `// 0xADDR` line or at the first column-0 `}` line after it, whichever comes first (2026-11-30, 129th: a
+        # draft with few address lines, PlayerManager.cpp since part_move.py, made the block of 0x41ccc0 run over lines 568-1488)
+        for k, (pos, ad) in enumerate(cuts):
+            end = cuts[k + 1][0] if k + 1 < len(cuts) else len(s); e = END.search(s, pos, end)
+            blocks.append((ad, s[pos:e.end() if e else end], os.path.basename(p).rsplit('.', 1)[0]))
     # the second tier (2026-11-30, STATUS T3): functions that are function-exact in a recon file outside the relink (tables/second_tier.csv,
     # source `recon`). One that uses a stand-in of this list is kept out of the relink by the NAME alone: the cheapest rows to work.
     tier = {}; t2 = 'tables/second_tier.csv'
