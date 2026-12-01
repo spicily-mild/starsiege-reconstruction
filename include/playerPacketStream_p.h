@@ -31,8 +31,10 @@
 #include "console.h"
 #include "tVector.h"
 
-// the recording format version text (retail 0x6c3b9c, another file's data; GUESS name 0.3): written by beginRecording, compared by processRecorderStream
-extern char recordingVersion[];
+// the game version text "V 001.000r" (retail 0x6c3b9c, esCSDelegate.cpp data; GUESS name 0.4, was recordingVersion: the same string is the net handshake
+// version and the console variable Version, so one name for both; Tribes keeps it as FearVersion in version.cpp): written by beginRecording,
+// compared by processRecorderStream
+extern char versionString[];
 
 // the includes the scope function and the other parts need are in the .cpp files (the parts keep their template instances to what retail has:
 // vehicle_p.h for the Vehicle virtuals, vehicle_m.h for ChatEvent, oneShotScoper_p.h / simContainer.h / m_dot.h / simPreLoadManager.h for the scope code)

@@ -20,7 +20,7 @@ void PlayerPacketStreamClient::beginRecording()
       {
          unsigned char b = 1;
          s->write(1, &b);
-         const char *version = recordingVersion;
+         const char *version = versionString;
          unsigned char len = strlen(version);
          s->write(1, &len);
          s->write(strlen(version), version);

@@ -86,9 +86,9 @@ void PlayerPacketStreamClient::processRecorderStream(StreamIO *sio, DWORD time)
          sio->read(len, version);
          version[len] = 0;
          bool playOld = Console->getBoolVariable("$playOldRecording");
-         if (strcmp(version, recordingVersion) && !playOld)
+         if (strcmp(version, versionString) && !playOld)
          {
-            Console->printf("obsolete recording (%s, current is %s)", version, recordingVersion);
+            Console->printf("obsolete recording (%s, current is %s)", version, versionString);
             owner->endPlayback();
          }
          else
