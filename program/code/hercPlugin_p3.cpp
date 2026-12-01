@@ -106,6 +106,15 @@ extern Vector<DumpRowB *> gDumpB;       // 0x7208c0
 extern Vector<DumpRowC *> gDumpC;       // 0x71e064
 extern bool gFlag_74d85c;               // 0x74d85c (the campaign flag, as PlayerManager_p.h)
 
+// GUESS 0.3 (HercPlugin round 3, 131st; no such class in recon, Tribes, forks or the debug build): an inline set iterator of a lost 1999 header; retail re-tests the end at every `*i` (0x4a554e)
+struct SetIter
+{
+   SimSet *set;
+   SimObject **ptr;
+   SetIter(SimSet *s) : set(s), ptr(s->begin()) {}
+   SimObject *operator*() { return ptr == set->end() ? 0 : *ptr; }
+   void operator++(int) { ptr++; }
+};
 const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const char *argv[])
 {
    SimManager *clientManager = SimGame::get()->getManager(SimGame::CLIENT);
@@ -148,15 +157,13 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
          if (argc >= 3)
          {
             SimObject *slaveObj = serverManager->findObject(argv[1]);
-            if (!slaveObj)
-               console->printf(avar("SetHercOwner: Herc not found %s", argv[1]));
-            else
+            if (slaveObj)
             {
                SimSet *slaveSet = dynamic_cast<SimSet *>(slaveObj);
                Vehicle *slave = dynamic_cast<Vehicle *>(slaveObj);
                SimSet *ownerSet = 0;
                Vehicle *owner = 0;
-               bool add = argc != 4;
+               bool remove = argc == 4;   // retail sete (0x4a55db, 0x4a5b9c): the flag is argc == 4, tested positive first
                SimObject *ownerObj = 0;
                if (stricmp(argv[2], "0"))
                   ownerObj = serverManager->findObject(argv[2]);
@@ -165,63 +172,63 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                   ownerSet = dynamic_cast<SimSet *>(ownerObj);
                   owner = dynamic_cast<Vehicle *>(ownerObj);
                }
-               if (!slaveSet)
+               if (slaveSet)
                {
-                  if (!ownerSet)
+                  for (SetIter s(slaveSet); *s; s++)
                   {
-                     if (!owner)
-                        slave->addIgnoredId(0);
-                     else if (add)
-                        slave->addIgnoredId(owner->getId());
-                     else
-                        slave->removeIgnoredId(owner->getId());
-                  }
-                  else
-                  {
-                     for (SimSet::iterator i = ownerSet->begin(); i != ownerSet->end(); i++)
-                        if (add)
-                           slave->addIgnoredId((*i)->getId());
-                        else
-                           slave->removeIgnoredId((*i)->getId());
-                  }
-               }
-               else
-               {
-                  for (SimSet::iterator s = slaveSet->begin(); s != slaveSet->end(); s++)
-                  {
-                     if (!ownerSet)
+                     if (ownerSet)
                      {
-                        Vehicle *sv = dynamic_cast<Vehicle *>(*s);
-                        if (!owner)
-                        {
-                           if (sv)
-                              sv->addIgnoredId(0);
-                        }
-                        else if (sv)
-                        {
-                           if (add)
-                              sv->addIgnoredId(owner->getId());
-                           else
-                              sv->removeIgnoredId(owner->getId());
-                        }
-                     }
-                     else
-                     {
-                        for (SimSet::iterator o = ownerSet->begin(); o != ownerSet->end(); o++)
+                        for (SetIter o(ownerSet); *o; o++)
                         {
                            Vehicle *sv = dynamic_cast<Vehicle *>(*s);
                            if (sv)
                            {
-                              if (add)
-                                 sv->addIgnoredId((*o)->getId());
-                              else
+                              if (remove)
                                  sv->removeIgnoredId((*o)->getId());
+                              else
+                                 sv->addIgnoredId((*o)->getId());
                            }
                         }
                      }
+                     else if (owner)
+                     {
+                        Vehicle *sv = dynamic_cast<Vehicle *>(*s);
+                        if (sv)
+                        {
+                           if (remove)
+                              sv->removeIgnoredId(owner->getId());
+                           else
+                              sv->addIgnoredId(owner->getId());
+                        }
+                     }
+                     else
+                     {
+                        Vehicle *sv = dynamic_cast<Vehicle *>(*s);
+                        if (sv)
+                           sv->addIgnoredId(0);
+                     }
                   }
                }
+               else if (ownerSet)
+               {
+                  for (SetIter o(ownerSet); *o; o++)
+                     if (remove)
+                        slave->removeIgnoredId((*o)->getId());
+                     else
+                        slave->addIgnoredId((*o)->getId());
+               }
+               else if (owner)
+               {
+                  if (remove)
+                     slave->removeIgnoredId(owner->getId());
+                  else
+                     slave->addIgnoredId(owner->getId());
+               }
+               else
+                  slave->addIgnoredId(0);
             }
+            else
+               console->printf(avar("SetHercOwner: Herc not found %s", argv[1]));
          }
          else
             console->printf("SetHercOwner(%%slaveId, %%ownerId); // id's may be group's");
@@ -230,15 +237,13 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
          if (argc >= 3)
          {
             SimObject *slaveObj = serverManager->findObject(argv[1]);
-            if (!slaveObj)
-               console->printf(avar("SetTurretOwner: Herc not found %s", argv[1]));
-            else
+            if (slaveObj)
             {
                SimSet *slaveSet = dynamic_cast<SimSet *>(slaveObj);
                Turret *slave = dynamic_cast<Turret *>(slaveObj);
                SimSet *ownerSet = 0;
                Vehicle *owner = 0;
-               bool add = argc != 4;
+               bool remove = argc == 4;   // retail sete (0x4a55db, 0x4a5b9c): the flag is argc == 4, tested positive first
                SimObject *ownerObj = 0;
                if (stricmp(argv[2], "0"))
                   ownerObj = serverManager->findObject(argv[2]);
@@ -247,41 +252,30 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                   ownerSet = dynamic_cast<SimSet *>(ownerObj);
                   owner = dynamic_cast<Vehicle *>(ownerObj);
                }
-               if (!slaveSet)
+               if (slaveSet)
                {
-                  if (!ownerSet)
+                  for (SetIter s(slaveSet); *s; s++)
                   {
-                     if (!owner)
-                        slave->addOwnerId(0);
-                     else if (add)
-                        slave->addOwnerId(owner->getId());
-                     else
-                        slave->removeOwnerId(owner->getId());
-                  }
-                  else
-                  {
-                     for (SimSet::iterator i = ownerSet->begin(); i != ownerSet->end(); i++)
-                        if (add)
-                           slave->addOwnerId((*i)->getId());
-                        else
-                           slave->removeOwnerId((*i)->getId());
-                  }
-               }
-               else
-               {
-                  for (SimSet::iterator s = slaveSet->begin(); s != slaveSet->end(); s++)
-                  {
-                     if (!ownerSet)
+                     if (ownerSet)
+                     {
+                        for (SetIter o(ownerSet); *o; o++)
+                        {
+                           Turret *sv = dynamic_cast<Turret *>(*s);
+                           if (sv)
+                           {
+                              if (remove)
+                                 sv->addOwnerId((*o)->getId());
+                              else
+                                 sv->removeOwnerId((*o)->getId());
+                           }
+                        }
+                     }
+                     else if (owner)
                      {
                         Turret *sv = dynamic_cast<Turret *>(*s);
-                        if (!owner)
+                        if (sv)
                         {
-                           if (sv)
-                              sv->addOwnerId(0);
-                        }
-                        else if (sv)
-                        {
-                           if (add)
+                           if (remove)
                               sv->addOwnerId(owner->getId());
                            else
                               sv->removeOwnerId(owner->getId());
@@ -289,21 +283,32 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                      }
                      else
                      {
-                        for (SimSet::iterator o = ownerSet->begin(); o != ownerSet->end(); o++)
-                        {
-                           Turret *sv = dynamic_cast<Turret *>(*s);
-                           if (sv)
-                           {
-                              if (add)
-                                 sv->addOwnerId((*o)->getId());
-                              else
-                                 sv->removeOwnerId((*o)->getId());
-                           }
-                        }
+                        Turret *sv = dynamic_cast<Turret *>(*s);
+                        if (sv)
+                           sv->addOwnerId(0);
                      }
                   }
                }
+               else if (ownerSet)
+               {
+                  for (SetIter o(ownerSet); *o; o++)
+                     if (remove)
+                        slave->addOwnerId((*o)->getId());
+                     else
+                        slave->removeOwnerId((*o)->getId());
+               }
+               else if (owner)
+               {
+                  if (remove)
+                     slave->addOwnerId(owner->getId());
+                  else
+                     slave->removeOwnerId(owner->getId());
+               }
+               else
+                  slave->addOwnerId(0);
             }
+            else
+               console->printf(avar("SetTurretOwner: Herc not found %s", argv[1]));
          }
          else
             console->printf("SetTurretOwner(%slaveId,%ownerId); // id's may be group's");

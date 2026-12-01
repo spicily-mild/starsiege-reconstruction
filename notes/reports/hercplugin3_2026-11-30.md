@@ -83,3 +83,14 @@ log
   session: hercplugin3
   text: consoleCallback all 47 cases written (31 new), compiles 13,400 of 15,432 B, 56% funcdiff, not matched; report hercplugin3_2026-11-30.md
 ```
+
+## Round 3 (lead, 131st session, 2026-11-30): cases 0x17 setTurretOwner / 0x18 setHercOwner
+Retail form read from 0x4a5aeb (0x17) and 0x4a554e (0x18): (a) an inline two-word set iterator {set, ptr} whose `*i` re-tests the end
+(`ptr == set->end() ? 0 : *ptr`) at every use; written as `struct SetIter` (GUESS 0.3, no such class in recon/Tribes/forks/debug build);
+(b) the flag is `argc == 4` (sete, 0x4a55db/0x4a5b9c), every test positive-first (slaveSet, ownerSet, owner, flag). Case 0x18: flag ->
+removeIgnoredId. Case 0x17: flag -> 0x446ee4 (our `addOwnerId`), else 0x446ff8 (`removeOwnerId`), no owner -> 0x446ee4(0): the two Turret
+names (GUESS 0.3) look swapped; calls kept by address, names left for the Turret run.
+Result (try_func strict, whole function): 25.7% -> 49.8%; switch_cases --frame --regs: case 23 21.0% -> 81.5% (1621 of 1780 B), case 24
+21.0% -> 79.8% (1229 of 1437 B); EXACT cases 3 -> 4 of 44. Remaining first hunk of case 24 (`switch_cases.py ... --case 24`): a zeroed
+local (`xor; mov [ebp-F]`) placed before rather than after the first dynamic_cast pair, then the outer loop's end test retail keeps
+in a stack temp (`&set->objectList` stored) where ours does not. Stop rule: this was round 3; one more round on these hunks at most.
