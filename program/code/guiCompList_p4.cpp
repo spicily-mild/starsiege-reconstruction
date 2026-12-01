@@ -24,7 +24,7 @@ int GuiCompList::getComponentStock(CompRec *c)
 }
 
 // 0x4e86e4 (script name getVehicleStock: the weapons by id)
-int GuiCompList::getVehicleStock(WeaponRecView *w)
+int GuiCompList::getVehicleStock(WeaponData *w)
 {
    if (inventory)
    {

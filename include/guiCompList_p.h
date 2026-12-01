@@ -26,29 +26,9 @@
 #include "stringTable.h"
 #include <windows.h>
 
-// the 0x7208c0 weapon definition seen through the offsets this file reads (WeaponData of Weapon.h names only some; GUESS names 0.3).
-// A header request: these belong into WeaponData.
-struct WeaponRecView
-{
-   int id;                        // +0
-   int techLevel;                 // +4
-   float combatValue;             // +8
-   float mass;                    // +0xc
-   char name10[0x20];             // +0x10 small bitmap name
-   char name30[0x20];             // +0x30 small disabled bitmap name
-   char name50[0x20];             // +0x50 large bitmap name
-   char name70[0x20];             // +0x70 large disabled bitmap name
-   int f90;                       // +0x90
-   unsigned flags94;              // +0x94
-   char pad98[0x9c - 0x98];
-   int shortNameTag;              // +0x9c
-   int longNameTag;               // +0xa0
-   int minLevel;                  // +0xa4
-   char pada8[0xac - 0xa8];
-   bool allowedAc;                // +0xac
-   char padad[0x178 - 0xad];
-   bool allowed;                  // +0x178
-};
+// The 0x7208c0 weapon definitions are WeaponData (Weapon.h, via vehicle_p.h); the stand-in WeaponRecView went into it (H-005, 2026-12-01):
+// name10..name70 -> smallBmp..lgDisabledBmp, f90 -> descriptionTag, flags94 -> techBase, shortNameTag/longNameTag -> tag/typeId,
+// allowedAc -> loadName[0], allowed -> allowed.
 
 CompRec *findComponent(int id);               // 0x4192a8 (component record by id; as vehCustController_p.h)
 
@@ -121,7 +101,7 @@ public:
       return &vehicle->list718[i];
    }
    int getComponentStock(CompRec *c);                                  // 0x4e8698
-   int getVehicleStock(WeaponRecView *w);                              // 0x4e86e4 (weapons by id)
+   int getVehicleStock(WeaponData *w);                                 // 0x4e86e4 (weapons by id)
    bool swapComponentStock(int oldId, int newId);                      // 0x4e872c
    bool swapWeaponStock(int oldId, int newId);                         // 0x4e8780
    int buildSkinList();                                                // 0x4e87c8

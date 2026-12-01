@@ -78,7 +78,14 @@ public:
    int   techLevel;                      // +0x04 (0x495d88 takes the maximum over the mounted weapons; was size)
    float combatValue;                    // +0x08 (0x495cf0 sums it into Vehicle +0x418; was mass)
    float mass;                           // +0x0c (0x495c58 sums it into the vehicle mass +0x414 in Vehicle::recalcMass 0x467ef8; was cost)
-   char  pad10[0x98 - 0x10];
+   // +0x10..+0x8f: weaponInfo1(SmallBmp, SmDisabledBmp, LargeBmp, LgDisabledBmp, ...) bitmap names (H-005, 2026-12-01; names from the
+   //  datWeapon.cs column comments, GUESS 0.5; read by GuiCompList 0x4e8c84 / 0x4e83ac; was name10..name70 of guiCompList_p.h WeaponRecView)
+   char  smallBmp[0x20];                 // +0x10
+   char  smDisabledBmp[0x20];            // +0x30
+   char  largeBmp[0x20];                 // +0x50
+   char  lgDisabledBmp[0x20];            // +0x70
+   int   descriptionTag;                 // +0x90 (GUESS 0.4; was f90 of WeaponRecView)
+   unsigned techBase;                    // +0x94 (mask: 7 default/A, 1 C, 2 H, 4 X; 0x4139b2..0x413a20; GUESS 0.4; was flags94 of WeaponRecView)
    int   effectId;                       // +0x98 (-1: none)
    int   tag;                            // +0x9c
    int   typeId;                         // +0xa0
@@ -111,8 +118,12 @@ public:
    int   shotCount;                      // +0x144 (the number of weaponShot lines, at most 3)
    WeaponShot shots[3];                  // +0x148 (weaponShot(FireOffset X, Y, Z [, FireTime]), case 0x3c: only while shotCount < 3, FireTime
                                          //  only for the second and third shot)
+   bool  allowed;                        // +0x178 (newWeapon 0x4137d8 sets it to 1 after the memset, 0x41382d; allowWeapon 0x41838a/0x418448;
+                                         //  GUESS 0.5, H-005; +0xac, which WeaponRecView called allowedAc, is loadName[0])
    bool  cooldownDone(float elapsed) { if (!hasCooldown) return false; return cooldownTime <= elapsed; }
 };
+// retail: newWeapon 0x4137d8 allocates and clears 0x17c bytes (H-005)
+typedef char WeaponData_size_check[sizeof(WeaponData) == 0x17c ? 1 : -1];
 
 // The projectile definition a Weapon points to (+0x194 of the weapon). Offsets read by the weapon code only (GUESSES 0.3).
 class ProjectileData
