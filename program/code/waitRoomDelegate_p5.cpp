@@ -19,7 +19,7 @@ void WaitRoomDelegate::setTabA(int v)
    if (b)
       b->onClientChanged(v);
    ((VehicleLab_g *) content->findControlWithTag(0x2259c))->refresh();
-   PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
+   GuiAdminController *c = (GuiAdminController *) content->findControlWithTag(0x229e9);
    if (c)
       c->playerChanged(v);
 }
@@ -36,7 +36,7 @@ void WaitRoomDelegate::setTabB(int v)
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
       b->onClientAdded(v);
-   PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
+   GuiAdminController *c = (GuiAdminController *) content->findControlWithTag(0x229e9);
    if (c)
       c->playerAdded(v);
 }
@@ -50,7 +50,7 @@ void WaitRoomDelegate::setTabC(int v)
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
       b->onClientRemoved(v);
-   PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
+   GuiAdminController *c = (GuiAdminController *) content->findControlWithTag(0x229e9);
    if (c)
       c->playerRemoved(v);
 }

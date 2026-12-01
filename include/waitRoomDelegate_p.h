@@ -175,7 +175,11 @@ public:
    virtual ~GuiAdminController();                         // declared only (the destructor is out of line in retail)
    void playerChanged(int v); void playerAdded(int v); void playerRemoved(int v);   // 0x506ccc 0x506c94 0x506cb0 (was m506ccc m506c94 m506cb0; GUESS names 0.3)
 };
-typedef GuiAdminController PageC_g;
+// (typedef PageC_g removed 2026-12-01, H-009: the callers name GuiAdminController. sources.py GuiAdminController: the full class is
+// guiAdminPlayerList_p.h with the same three members and signatures (int), so the names link as they are; including it here waits on the
+// light views of Control/ActiveCtrl/SimpleText above, which clash with simGuiCtrl.h / simGuiActiveCtrl.h / simGuiSimpleText.h, W-063.)
+// H-013 (2026-12-01): the full class is guiLoadDisplay_p.h (sources.py GuiLoadDisplay; same setWaiting(bool) 0x4f462c, so the names link as
+// they are); header_clash.py waitRoomDelegate_p.h guiLoadDisplay_p.h: Control, ActiveCtrl, SimpleText, GuiLoadDisplay clash, so it stays a light view (W-063).
 class GuiLoadDisplay : public SimpleText            // RTTI 756 B (the loading-progress display; GUESS use here: shows the ghosting state)
 {
 public:
