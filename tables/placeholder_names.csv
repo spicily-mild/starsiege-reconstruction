@@ -330,3 +330,4 @@ flag7a,burnFuelWhileUnarmed,member,ProjectileData (Weapon.h),+0x7a,Weapon.h only
 f0b4/f0b8/f0bc/f0c0,chargeLimit/chargeRate/decayTime/constant,member,ShieldDefinition (shieldState.h),+0xb4/b8/bc/c0,"shieldState.cpp, _p2,_p3,_p5,_p6",offset-named floats,2026-12-01,H-017 GUESS 0.6
 f0b4/f0b8/f0c0,output/battery/meltdown,member,ReactorDefinition (mountable_p.h),+0xb4/b8/c0,ScopeOwner_40f84c.cpp,offset-named floats,2026-12-01,H-016 GUESS 0.6
 f,rating,member,ThermalDiffuserDefinition (mountable_p.h),+0xc0,none,unnamed float,2026-12-01,H-016 GUESS 0.6
+Object289,ForceScopeHandler,class,include/PlayerManager_p.h -> forceScopeHandler_p.h,id 0x289; addSquadMember 0x40c798,PlayerManager.cpp; PlayerManager_wpmp.cpp; hercPlugin_p2.cpp; hercPlugin_p3.cpp; forceScopeHandler.cpp,object found by id 0x289 (squad holder; RTTI name is ForceScopeHandler),2026-12-01,H-018
