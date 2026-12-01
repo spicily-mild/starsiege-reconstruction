@@ -289,6 +289,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `trigger_gate.py`: Gate of mis_tool.py SimTrigger decode (L-016, 2026-11-26)
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
+- `vtable_store_labels.py`: Queue labels checked by vtable stores
 - `wave_items_gate.py`: Gate (d) of scripts/wave_items.py (2026-11-27)
 - `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)
 

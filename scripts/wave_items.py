@@ -23,6 +23,9 @@ usage (repo root): .venv/bin/python -I scripts/wave_items.py [N] [--date YYYY-MM
   `facts`). name, header and stem are proposed so that nothing of that name exists; every path named is checked.
   Output: one table, one line per skipped row, the self-check, and the draft recon/notes/classruns_<date>_args.json in the workflow's
   format (an existing file is never overwritten: the draft goes beside it as ..._args_draft.json; --out PATH writes elsewhere).
+  facts also get (W-063, 144th) the vtable-store check of probes/vtable_store_labels.py: an unstarted function between the swapped
+  neighbours that stores the item's own vtable outside its limits (its ctor/dtor, labelled with the file before), and one inside the limits
+  that stores another class's vtable (a file boundary?). Tested on vehicleview (ctor 0x4eddb0 found) and the GuiPaletteCtrl lead (0x4e1454).
   The lead still reads each brief's File extent section and edits `facts` and `what`: the limits are a tool's cut, not a file bound.
 
 GATE (2026-11-27, two rounds; details in docs/PROGRESS_LOG.md, 77th session):
@@ -93,6 +96,8 @@ def main():
     briefs = '--no-briefs' not in a; a = [x for x in a if not x.startswith('--')]
     N = int(a[0]) if a else 5
     import class_queue as CQ, gap_owner as G, tribes_relatives as TR
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'probes'))
+    MS = list(csv.DictReader(open('tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
     ver = verified(); solid = [v for v in ver if not v[2].startswith('recon/twins/')]
     rtti = {r['name']: r for r in csv.DictReader(open('tables/rtti_classes_retail.csv', newline='', encoding='utf-8', errors='replace'))}
     blk = []
@@ -260,6 +265,19 @@ def main():
         if pv: facts.append('Nearest swapped file before your limits: %s %s (not yours).' % (pv[2], hx(pv[0], pv[1])))
         if nx: facts.append('Nearest swapped file after them: %s %s (not yours).' % (nx[2], hx(nx[0], nx[1])))
         if lead: facts.append(lead.strip())
+        try:            # W-062/W-063 (144th): a ctor/dtor carries the class whose vtable it stores; queue labels put a file's ctor in the file before
+            import vtable_store_labels as VS
+            shorts = {re.sub(r'^.*::', '', re.sub(r'<.*>', '', c)) for c in names}
+            wlo = pv[1] if pv else L - 0x200; whi = nx[0] if nx else H + 0x200
+            for r in MS:
+                a = int(r['addr'], 16)
+                if not (wlo <= a < whi) or r['status'] != 'unstarted': continue
+                c = VS.last_store(a, int(r['size']))
+                if not c or c.endswith('Event'): continue
+                mine = re.sub(r'^.*::', '', c) in shorts
+                if mine and not (L <= a < H): facts.append('VTABLE STORE OUTSIDE YOUR LIMITS: 0x%x (%s B, unstarted) stores the vtable of %s, your class: probably your ctor/dtor; the lead decides whether your limits take it (report it).' % (a, r['size'], c))
+                elif not mine and L <= a < H and '::' not in c: facts.append('Inside your limits 0x%x (%s B) stores the vtable of %s (not your class): a ctor of another file? A file boundary may sit there.' % (a, r['size'], c))
+        except Exception as e: facts.append('(vtable store check failed: %s)' % e)
         if bp: what = 'BACK-PORT of the Tribes file%s %s to the retail 1.000 form%s' % ('s' if len(tribes) > 1 else '', ', '.join(tribes), '' if kind == 'backport' else ' (queue row %s)' % label[:60])
         elif is_class: what = 'the class%s %s and %s file' % ('es' if len(names) > 1 else '', ', '.join(names[:5]) + (' and %d more' % (len(names) - 5) if len(names) > 5 else ''), 'their' if len(names) > 1 else 'its')
         else: what = 'the %s' % label
