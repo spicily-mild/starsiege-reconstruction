@@ -158,6 +158,9 @@ written went in on the first pass, the rest waits in `tables/blockers.csv` and t
    and the agent's method names, keeps `typedef Real Stand_in;`, fixes the call sites (a signature change: cast the argument, it
    makes no code), then adds the lines by hand and lets `check_state --full` decide (accept_run.py docstring). Ask every agent to
    list its UNRESOLVED-AFTER-SWAP callers in the report.
+1a. A `static inline` helper of ours in the function (C108): `python3 -I scripts/inline_helpers.py --file DRAFT --all`: a Tribes inline
+   scoring 0.9 or more (TMat3F::set, Point3F::interpolate, m_distf) is called instead, then strict `try_func.py` (three
+   simCameraWaypoint functions went to exact this way, one try each).
 2. `funcdiff --slots` (frame layout, declared sizes, C28) and `-S` (100% = register choice only: record `functional`, stop).
 3. `scripts/cpp_permuter.py` (no agent, compile time only; gate 4 of 4): condition shapes, branch order, chained assignments,
    declaration order, a named local against an inline expression. Results in `recon/notes/permuter/`; apply only sensible changes.
