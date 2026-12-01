@@ -30,7 +30,14 @@ workaround:                 fields: kind / files / what / what_it_may_mean / evi
 quirk:                      fields: text (the whole cell, starting with **Title.**) / files
 log:                        fields: session (e.g. 53rd) / text (one line; wrapped here)
 not_run:                    fields: range (0xLO-0xHI) / name / why     <- the run was no class and no file of its own
+header_request:             fields: header / change / evidence         <- a change a recon/include header needs (the run did not make it)
 ```
+HEADER REQUESTS (P7, 2026-11-30, 132nd): a `header_request` record writes one row of tables/header_requests.csv (id H-NNN, state open,
+header, change, evidence, asking_run = NAME, report, found, resolution); the `headers` agent works the open rows in one batch and sets
+state done/refused with the resolution. Key: header + change; same evidence = skipped, other evidence = contradiction. GATE, one round
+(known truth: the three requests of comptype_2026-11-29.md line 45 and W-058): scripts/probes/record_run_fixture_hreq_comptype.md and
+..._w058.md wrote H-001..H-004 on the real table, a second call skipped 3 of 3, table_lint 0 bad. Limit: the report cell takes the
+--report path (the fixture), set by hand to the real report for these four rows.
 NOT A RUN (2026-11-30, WORK_PACKAGES 4a; esshapeinst = the tail of esDamage.cpp cost 3 requests by hand): a `not_run` record, or the option
 `--not-run 0xLO-0xHI NAME WHY` when the report has none (the lead's decision after reading it; a report without any ```records block is
 then taken too), writes one row lo,hi,name,why of tables/not_class_runs.csv (read by class_queue.py and work_coverage.py: the block leaves
@@ -59,7 +66,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
 TODAY = datetime.date.today().isoformat()
 T = {'starts': 'tables/function_starts_extra.csv', 'blockers': 'tables/blockers.csv', 'runs': 'tables/class_runs.csv',
-     'work': 'tables/workarounds.csv', 'notruns': 'tables/not_class_runs.csv'}
+     'work': 'tables/workarounds.csv', 'notruns': 'tables/not_class_runs.csv',
+     'hreq': 'tables/header_requests.csv'}
 QUIRKS, LOG = 'docs/BORLAND_QUIRKS.md', 'docs/PROGRESS_LOG.md'
 FIELDS = {
     'start': ['addr', 'evidence'],
@@ -69,6 +77,7 @@ FIELDS = {
     'quirk': ['text', 'files'],
     'log': ['session', 'text'],
     'not_run': ['range', 'name', 'why'],
+    'header_request': ['header', 'change', 'evidence'],
 }
 
 
@@ -139,12 +148,13 @@ DATE_END = re.compile(r'\.? \d{4}-\d\d-\d\d$')
 def build(recs, name, rep=''):
     """-> (rows per table, quirk row text, log text, contradictions, skipped). Rows are lists of cells; ids are the next free ones.
     A record whose row exists already with the same cells is skipped; one whose key exists with other cells is a contradiction."""
-    new = {'starts': [], 'blockers': [], 'runs': [], 'work': [], 'notruns': []}; quirk = log = None; bad = []; skip = []
+    new = {'starts': [], 'blockers': [], 'runs': [], 'work': [], 'notruns': [], 'hreq': []}; quirk = log = None; bad = []; skip = []
     old = {k: rows_of(p) for k, p in T.items()}
     same = lambda a, b: [x.strip() for x in a] == [x.strip() for x in b]
     nextw = max([int(r[0][2:]) for r in old['work'][1:] if re.fullmatch(r'W-\d+', r[0])] + [0]) + 1
     qtxt = open(QUIRKS, encoding='utf-8').read(); qids = [int(x) for x in re.findall(r'^\| C(\d+) \|', qtxt, re.M)]
     nextc = max(qids + [0]) + 1
+    nexth = max([int(r[0][2:]) for r in old['hreq'][1:] if r and re.fullmatch(r'H-\d+', r[0])] + [0]) + 1
     for key, d, n in recs:
         if key == 'start':
             if not re.fullmatch(r'0x[0-9a-fA-F]+', d['addr']): sys.exit('record at line %d: start addr %r is not 0xHEX' % (n, d['addr']))
@@ -195,6 +205,12 @@ def build(recs, name, rep=''):
                 over = [r for r in old['notruns'][1:] + new['notruns'] if len(r) >= 4 and int(r[0], 16) < int(row[1], 16) and int(row[0], 16) < int(r[1], 16)]
                 if over: bad.append(both('not_run %s-%s overlaps another block of the table' % (row[0], row[1]), row, over[0]))
                 else: new['notruns'].append(row)
+        elif key == 'header_request':
+            # P7 (2026-11-30, 132nd): key = header + change; the `headers` agent works the open rows in one batch
+            ex = [r for r in old['hreq'][1:] + new['hreq'] if len(r) >= 5 and r[2].strip() == d['header'].strip() and r[3].strip() == d['change'].strip()]
+            if ex and ex[0][4].strip() == d['evidence'].strip(): skip.append('header_request %s %s %r: the same row exists' % (ex[0][0], ex[0][2], d['change'][:40]))
+            elif ex: bad.append(both('header_request %s %r (key: header + change)' % (d['header'], d['change'][:40]), [d['header'], d['change'], d['evidence']], ex[0]))
+            else: new['hreq'].append(['H-%03d' % (nexth + len(new['hreq'])), 'open', d['header'], d['change'], d['evidence'], name, rep, TODAY, ''])
         elif key == 'log':
             mine = '- %s: %s' % (d['session'], d['text'])
             flat = re.sub(r'\n\s+', ' ', open(LOG, encoding='utf-8').read())

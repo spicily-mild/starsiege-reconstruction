@@ -260,6 +260,8 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
 - `ra_tests`: compile $1.cpp and disassemble function f
 - `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
+- `record_run_fixture_hreq_comptype.md`: Gate fixture of record_run.py `header_request` (P7, 2026-11-30)
+- `record_run_fixture_hreq_w058.md`: Gate fixture of record_run.py `header_request` (P7, 2026-11-30)
 - `record_run_fixture_shields.md`: Fixture: the records block of the shields run, transcribed from the hand-written rows of 2026-11-25 (gate of scripts/record_run.py).
 - `record_run_gate.py`: Gate of scripts/record_run.py, on scripts/probes/record_run_fixture_shields.md (the shields run's records block, transcribed from the hand-written rows of 2026-11-25).
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).

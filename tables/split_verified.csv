@@ -745,6 +745,7 @@ recon/program/code/chatScheduler_p6.cpp,chatScheduler_p6.obj,0x5589cc,0x5589e0,,
 recon/program/code/chatScheduler_p7.cpp,chatScheduler_p7.obj,0x558b08,0x558b9c,,,1
 recon/program/code/chatScheduler_p8.cpp,chatScheduler_p8.obj,0x559328,0x5596a4,,,1
 recon/program/code/chatHelpers_559f34.cpp,chatHelpers_559f34.obj,0x559f34,0x559fe4,,,1
+recon/program/code/ssircClient.cpp,ssircClient.obj,0x559fe4,0x55a65c,0x6e8e88,0x6e9008,2
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/bitstream.cpp,bitstream.obj,0x55b7b8,0x55c710,0x6e928c,0x6e968c,3

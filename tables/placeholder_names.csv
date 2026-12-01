@@ -266,3 +266,14 @@ PlayerInfo_g::m4ee5a4,GuiPlayerInfoController::applyPending,member function,wait
 PlayerInfo_g::checkValid,GuiPlayerInfoController::checkName,member function,waitRoomDelegate_p.h,0x4ee65c,waitRoomDelegate.cpp (draft),returns 0 or the text of what is wrong (both guesses),2026-11-30,recon 129th
 PlayerInfo_g::setEnabled,GuiPlayerInfoController::setEditable,member function,waitRoomDelegate_p.h,0x4ee6b4,waitRoomDelegate.cpp (draft),"the wait room passes `enabled`, the class file calls the parameter `locked`: meaning open",2026-11-30,recon 129th
 "PlayerInfoRec_g (name2, value)","PlayerInfoRecord (squad, team)",struct,waitRoomDelegate_p.h,,waitRoomDelegate.cpp (draft); typedef kept,47-byte record sent by PlayerManager::sendPlayerInfo,2026-11-30,recon 129th
+Vehicle::ownerManagerId,Vehicle::controlType,member,PlayerManager_p.h stub Vehicle -> vehicle_p.h,+0x314,"PlayerManager.cpp (setOwner), PlayerManager_p0c.cpp","the id of the manager (player) that owns the vehicle; vehicle_p.h's callers also use it as a manager id (findObject(controlType), getId()==controlType); vehicle_p.h name kept (more callers)",2026-11-30,recon w060s4
+Vehicle::definitionId,Vehicle::vehicleId,member,same,+0x200,"PlayerManager_p0b.cpp, PlayerManager_p0c.cpp",same value (the id findVehicleDefinition looks up),2026-11-30,recon w060s4
+Vehicle::unknown20d,Vehicle::flag20d,member,same,+0x20d,PlayerManager.cpp,same byte,2026-11-30,recon w060s4
+Vehicle::unknown210 / canResume(),Vehicle::mode / isPlayable(),member,same,+0x210,PlayerManager_p0b.cpp,!unknown210 && !missionEnded is isPlayable() (mode==0 && !disabled) at the same offsets,2026-11-30,recon w060s4
+"Vehicle::ai (VehicleAI *, unknownA4)","Vehicle::nav (Navigator *, unkA4)",member+type,same,+0x2f4 / +0xa4,PlayerManager.cpp (clearAIUnknown),the pointer's object is the Navigator (vehicle_p.h: 0xa4 unkA4),2026-11-30,recon w060s4
+Vehicle::mass / combatValue,Vehicle::mass414 / combat418,member,same,+0x414 / +0x418,PlayerManager_p0b.cpp,same floats (lab limit checks),2026-11-30,recon w060s4
+Vehicle::team,Vehicle::unk428,member,same,+0x428,PlayerManager.cpp,same dword; setTeam() inline moved to vehicle_p.h,2026-11-30,recon w060s4
+Vehicle::unknown42c,Vehicle::unk42c,member,same,+0x42c,PlayerManager.cpp,same,2026-11-30,recon w060s4
+Vehicle::missionEnded,Vehicle::disabled,member,same,+0x430,"PlayerManager.cpp, PlayerManager_p0c.cpp",same byte,2026-11-30,recon w060s4
+Vehicle::unknown9b8,Vehicle::unk9b8,member,same,+0x9b8,PlayerManager_p0c.cpp,same,2026-11-30,recon w060s4
+Vehicle::unlink / update4692dc / fn4793c4 / squad_47826c / getName,Vehicle::sub_477ac8 / sub_4692dc / sub_4793c4 / sub_47826c / sub_46fca4 (int),member function,same,0x477ac8 / 0x4692dc / 0x4793c4 / 0x47826c / 0x46fca4,PlayerManager.cpp,the swapped Vehicle files define the sub_ names; callers renamed (getName result cast to const char *),2026-11-30,recon w060s4

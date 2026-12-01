@@ -957,3 +957,17 @@ it now prints how each function was found and which were not.
   by 8 in the first output (if you used it: rerun); jumps out of a case read `OUT`; new `--regs`. `commit_both.py --main-only` (ours).
   HercPlugin's 47 ids in `command_handlers_retail.csv` equal the retail init's addCommand calls; the switch has bodies for ids 8-59, and
   id 53 (838 B) has no registered command in 1.000.
+
+## N-066 (2026-11-30) For all three: a correction to N-065 (command ids), one name moved, two tool changes, one new table
+- **CORRECTION to N-065:** `switch_cases.py --names` reads `command_handlers_retail.csv`, whose `command_id` is the **1.004** id (known
+  since SCRIPT_FACTS §23, not marked in the table). Measured against our swapped 1.000 inits: DatPlugin 117 of 117 ids equal, HercPlugin
+  47 of 47, **ESBasePlugin 9 of 165 (154 one too high, 2 two too high)**. Any ESBasePlugin case named through that column is shifted
+  (e.g. 1.000 id 20 is `dropPod`, the table says `damageDetail`). New `--ids SRC` takes the ids from a source's `addCommand(N, "name"`
+  calls; `--names` now prints a warning. A 1.000 id column in the table is proposed to our owner, not made yet.
+- NEW `switch_cases.py --retail-only 0xADDR [--ids SRC]`: the case map of retail's switch alone (value, command, size, running total,
+  callees, strings), no compiled object needed. Gate: HercPlugin 0x4a5268, 44 of 44 retail sizes equal to the paired mode. DatPlugin
+  0x41092c: 98 bodies, 32,077 of 32,680 B; ESBasePlugin 0x4afd38: 159 bodies, 46,596 of 47,668 B (one-level tables, bias 0).
+- NAME MOVED: `function_names_retail.csv` 0x4afd38 read `collectObjects`; it is `ESBasePlugin::consoleCallback` (vtable slot, the 167-entry
+  command switch). `collectObjects` (guess 0.3) is the helper at 0x4bb76c. Cause: our name harvester placed a non-exact function by its
+  position in our object; 16 more such rows disagree with our address comments and are being checked (not changed yet).
+- `record_run.py`: a `header_request` record -> new table `tables/header_requests.csv` (ours; H-001..H-004). Not exported.

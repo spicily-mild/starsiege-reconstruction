@@ -1652,7 +1652,8 @@ addr,name,confidence,evidence
 0x4aedd0,ESBasePlugin::init,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
 0x4afbb0,ESBasePlugin::startFrame,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
 0x4afc14,ESBasePlugin::endFrame,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
-0x4afd38,collectObjects,20,"draft, not exact recon (recon/program/code/fearPlugin.cpp); guess from retail use"
+0x4bb76c,collectObjects,20,"draft, not exact recon (recon/program/code/fearPlugin_p2.cpp; the row read 0x4afd38 until 2026-11-30, 132nd: that is consoleCallback); guess from retail use"
+0x4afd38,ESBasePlugin::consoleCallback,75,"vtable slot consoleCallback of ESBasePlugin; a 167-entry command switch whose case values are init's addCommand ids (fearPlugin.cpp; switch_cases.py --retail-only --ids, 2026-11-30, 132nd)"
 0x4bb840,stripBlanks,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
 0x4dc020,SimGui::GuiComboTextList::onAdd,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
 0x4dc040,SimGui::GuiComboTextList::vfunc_68,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
@@ -2517,3 +2518,70 @@ addr,name,confidence,evidence
 0x4ee654,SimGui::GuiPlayerInfoController::inspectWrite,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
 0x4ee65c,SimGui::GuiPlayerInfoController::checkName,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
 0x4ee6b4,SimGui::GuiPlayerInfoController::setEditable,20,"draft, not exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use"
+0x41b64c,ScoreRep::alloc,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b68c,ScoreRep::free,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b6cc,PlayerManager::PlayerManager,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b79c,PlayerManager::~PlayerManager,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b8a8,PlayerManager::scheduleMessage,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b940,PlayerManager::queueMessage,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b9a0,PlayerManager::dequeueMessage,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41b9e8,PlayerManager::setMapViewOffset,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41bb3c,PlayerManager::sendPriorityMessage,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41bc94,PlayerManager::showPriorityMessage,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41bd1c,PlayerManager::removeAllClients,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41bdb0,PlayerManager::onAdd,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41bec4,PlayerManager::onRemove,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41cac8,PlayerManager::missionStart,20,"draft, not exact recon (recon/program/code/PlayerManager.cpp); guess from retail use"
+0x41ccc0,PlayerManager::chooseTeam,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41d9c0,PlayerManager::startTimeLimit,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41dcdc,PlayerManager::enterWaitRoom,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41de4c,PlayerManager::cycleToNextMission,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41e00c,PlayerManager::processEvent,20,"draft, not exact recon (recon/program/code/PlayerManager.cpp); guess from retail use"
+0x41fa10,PlayerManager::showPriorityMessageDialog,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x41fb34,PlayerManager::onPriorityMessageClosed,20,"draft, not exact recon (recon/program/code/PlayerManager.cpp); guess from retail use"
+0x41fbd8,PlayerManager::onPlayerReady,30,exact recon (recon/program/code/PlayerManager_p0b.cpp); guess from retail use
+0x4202b0,PlayerManager::sendSelectVehicle,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x420778,PlayerManager::setPlayerVehicle,30,exact recon (recon/program/code/PlayerManager_p0c.cpp); guess from retail use
+0x4209e4,PlayerManager::onDeleteNotify,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x420a18,PlayerManager::onPlayerKilled,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x420fa8,ServerPriorityMessageEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x420ffc,ServerPriorityMessageEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421110,MissionEndNotifyEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421180,MissionEndNotifyEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4211f0,VehicleCreateRequestEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421230,VehicleCreateRequestEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421254,PlayerSuicideEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421288,PlayerSuicideEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4212c8,PlayerSelectVehicleEvent::PlayerSelectVehicleEvent,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4213b8,PlayerSelectVehicleEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x42145c,PlayerSelectVehicleEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421550,MissionInfoEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4215a4,MissionInfoEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4216c0,PlayerInfoEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421764,PlayerInfoEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421928,PlayerAddEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421a00,PlayerAddEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421b3c,PlayerRemoveEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421b60,PlayerRemoveEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421bf8,PlayerReadyEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421c64,PlayerReadyEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421ec4,ScoreColumnInfoEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x421f5c,ScoreColumnInfoEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4221b0,ScoreRowInfoEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x42221c,ScoreRowInfoEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4222b8,ScoreInfoRequestEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x422310,ScoreInfoRequestEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4223ec,HostilitiesChangedEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4223fc,HostilitiesChangedEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x42242c,HudMapViewOffsetEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x422470,HudMapViewOffsetEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4224c0,GameInfoEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x42251c,GameInfoEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x422764,CDAudioCommandEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4227e4,CDAudioCommandEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x422874,PreLoadEvent::pack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x4228f0,PreLoadEvent::unpack,30,exact recon (recon/program/code/PlayerManager.cpp); guess from retail use
+0x559fe4,SSIRCClient::getClass,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use
+0x559fec,SSIRCClient::SSIRCClient,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use
+0x55a008,SSIRCClient::newMessage,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use
+0x55a058,SSIRCClient::statusMessage,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use

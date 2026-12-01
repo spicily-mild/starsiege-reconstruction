@@ -145,11 +145,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x404fd0,192,SimCameraOrbit::onAdd,recon:exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use,30,0x405488,vtable SimCameraOrbit#13 [same-strings],SimCameraOrbit#13
 0x405090,52,SimCameraOrbit::onSimActionEvent,recon:draft; not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use,20,0x405548,vtable SimCameraOrbit#14 [same-size],SimCameraOrbit#14
 0x4050c4,176,SimCameraOrbit::onDeleteNotify,recon:exact recon (recon/program/code/simCameraOrbit_p2.cpp); guess from retail use,30,0x40557c,vtable SimCameraOrbit#18 [same-size],SimCameraOrbit#18
-0x405174,608,,,,0x40562c,callee of 0x4052a4 [same-size],
+0x405174,608,SimCameraOrbit::onSimActionEvent,recon:exact recon (recon/program/code/simCameraOrbit_p9.cpp); guess from retail use,30,0x40562c,callee of 0x4052a4 [same-size],
 0x4053d4,68,,,,,,
 0x405418,148,SimCameraOrbit::initAxes,recon:exact recon (recon/program/code/simCameraOrbit_p3.cpp); guess from retail use,30,,,
 0x4054ac,108,,start:status,,,,
-0x405518,176,,,,,,
+0x405518,176,SimCameraOrbit::onSimCameraQuery,recon:exact recon (recon/program/code/simCameraOrbit_p3b.cpp); guess from retail use,30,,,
 0x4055c8,24,SimCameraOrbit::onSimObjectTransformQuery,recon:exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use,30,,,
 0x4055e0,0,clampSymmetric,recon:exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use,30,,,
 0x405610,76,,,,,,
@@ -305,22 +305,22 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40d494,28,,,,0x40e8c8,gap [size 28/28],
 0x40d4b0,152,,,,0x40e8e4,callee of 0x40de70 [same-size],
 0x40d548,24,,start:status,,,,
-0x40d560,16,,,,,,
+0x40d560,16,ArmorMem::ArmorMem,recon:exact recon (recon/program/code/vehsys40d560.cpp); guess from retail use,30,,,
 0x40d570,636,,,,,,
 0x40d7ec,360,,,,,,
 0x40d954,132,,,,,,
-0x40d9d8,140,,start:status,,,,
+0x40d9d8,140,findArmorRec,recon:exact recon (recon/program/code/vehsys40d560.cpp); guess from retail use,30,,,
 0x40da64,16,,,,,,
 0x40da74,16,,,,,,
 0x40da84,24,,start:status,,,,
-0x40da9c,20,,,,,,
-0x40dab0,0,,start:extra,,,,
+0x40da9c,20,ToggleBMem::ToggleBMem,recon:exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use,30,,,
+0x40dab0,0,ToggleBMem::toggle,recon:exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use,30,,,
 0x40dacc,44,,,,,,
-0x40daf8,52,,,,,,
-0x40db2c,48,,start:status,,,,
-0x40db5c,68,,,,,,
+0x40daf8,52,ToggleBMem::getFactor,recon:exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use,30,,,
+0x40db2c,48,ToggleBMem::getFraction,recon:exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use,30,,,
+0x40db5c,68,ToggleBMem::tick,recon:exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use,30,,,
 0x40dba0,164,,start:status,,,,
-0x40dc44,0,,start:extra,,,,
+0x40dc44,0,findToggleRec,recon:exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use,30,,,
 0x40dcd0,16,,,,,,
 0x40dce0,16,,,,,,
 0x40dcf0,48,,,,,,
@@ -330,7 +330,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40de08,28,,,,,,
 0x40de24,156,,,,,,
 0x40dec0,24,,start:status,,,,
-0x40ded8,12,,,,,,
+0x40ded8,12,C0af8Mem::C0af8Mem,recon:exact recon (recon/program/code/vehsys40ded8.cpp); guess from retail use,30,,,
 0x40dee4,68,,,,,,
 0x40df28,68,,,,,,
 0x40df6c,68,,,,0x40f698,callee of 0x521208 [same-size],
@@ -338,16 +338,16 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40dff4,52,,,,,,
 0x40e028,92,,start:status,,,,
 0x40e084,116,,start:status,,,,
-0x40e0f8,0,,start:extra,,,,
+0x40e0f8,0,findC0Rec,recon:exact recon (recon/program/code/vehsys40ded8.cpp); guess from retail use,30,,,
 0x40e184,16,,,,,,
 0x40e194,16,,,,,,
 0x40e1a4,24,,start:status,,,,
-0x40e1bc,24,,,,,,
-0x40e1d4,48,,,,,,
+0x40e1bc,24,PartBCMem::PartBCMem,recon:exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use,30,,,
+0x40e1d4,48,PartBCMem::limit,recon:exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use,30,,,
 0x40e204,308,,,,,,
 0x40e338,68,,start:status,,,,
 0x40e37c,164,,,,,,
-0x40e420,0,,start:extra,,,,
+0x40e420,0,findPartRec,recon:exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use,30,,,
 0x40e4ac,32,,,,,,
 0x40e4cc,16,,,,,,
 0x40e4dc,88,,,,,,
@@ -355,11 +355,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40e550,24,,start:status,,,,
 0x40e568,0,,start:extra,,,,
 0x40e590,0,,start:extra,,,,
-0x40e5ac,36,,start:status,,,,
+0x40e5ac,36,ProbeA::ProbeA,recon:exact recon (recon/program/code/ecm_p1.cpp); guess from retail use,30,,,
 0x40e5d0,96,,,,0x40f754,callee of 0x46e784 [same-size],
-0x40e630,616,,,,,,
+0x40e630,616,ecmTick,recon:exact recon (recon/program/code/ecm_p2.cpp); guess from retail use,30,,,
 0x40e898,76,,start:status,,,,
-0x40e8e4,140,,,,,,
+0x40e8e4,140,findEcmRecord,recon:exact recon (recon/program/code/ecm_p2.cpp); guess from retail use,30,,,
 0x40e970,32,,,,,,
 0x40e990,16,,,,,,
 0x40e9a0,40,,,,0x41041c,callee of 0x58c11c [same-size],
@@ -369,30 +369,30 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40ea60,24,,start:status,,,,
 0x40ea78,0,,start:extra,,,,
 0x40eaa0,0,,start:extra,,,,
-0x40eabc,36,,start:status,,,,
-0x40eae0,96,ToggledSystem::setActive,carried:code-analysis,45,0x410034,callee of 0x46e784 [same-size],
-0x40eb40,616,,,,,,
+0x40eabc,36,ToggledSystem::ToggledSystem,recon:exact recon (recon/program/code/thermalDiffuser_p1.cpp); guess from retail use,30,,,
+0x40eae0,96,ToggledSystem::setActive,recon:exact recon (recon/program/code/thermalDiffuser_p1.cpp); guess from retail use,30,0x410034,callee of 0x46e784 [same-size],
+0x40eb40,616,toggledTick,recon:exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use,30,,,
 0x40eda8,76,,start:status,,,,
-0x40edf4,140,,,,,,
+0x40edf4,140,findToggledRecord,recon:exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use,30,,,
 0x40ee80,32,,,,,,
 0x40eea0,16,,,,,,
 0x40eeb0,24,,start:status,,,,
-0x40eec8,20,,,,,,
+0x40eec8,20,C0ae4Mem::C0ae4Mem,recon:exact recon (recon/program/code/filec40eec8.cpp); guess from retail use,30,,,
 0x40eedc,292,,,,,,
 0x40f000,160,,,,,,
-0x40f0a0,0,,start:extra,,,,
+0x40f0a0,0,findAeRec,recon:exact recon (recon/program/code/filec40eec8b.cpp); guess from retail use,30,,,
 0x40f12c,16,,,,,,
 0x40f13c,16,,,,,,
 0x40f14c,12,,,,0x410fb0,callee of 0x411380 [same-size],
-0x40f158,48,,,,0x410fbc,gap [size 48/48],
-0x40f188,96,Database::~Database,carried:vtable-override,80,0x410fec,vtable Database#7 [same-size],Database#7
-0x40f1e8,80,,,,0x41104c,callee of 0x41109c [same-size],
-0x40f238,364,,,,0x41109c,callee of 0x411380 [same-size],
-0x40f3a4,172,,,,0x411208,callee of 0x411380 [same-size],
-0x40f450,100,Database::onDeleteNotify,carried:vtable-sibling,75,0x4112b4,vtable Database#18 [same-size],Database#18
-0x40f4b4,20,,,,0x411318,callee of 0x411380 [same-size],
-0x40f4c8,84,DatabasePlugin::init,carried:vtable-sibling,75,0x41132c,vtable DatabasePlugin#3 [same-strings],DatabasePlugin#3
-0x40f51c,208,DatabasePlugin::consoleCallback,carried:vtable-sibling,75,0x411380,vtable DatabasePlugin#0 [same-strings],DatabasePlugin#0
+0x40f158,48,Database::Database,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x410fbc,gap [size 48/48],
+0x40f188,96,Database::~Database,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x410fec,vtable Database#7 [same-size],Database#7
+0x40f1e8,80,Database::find,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x41104c,callee of 0x41109c [same-size],
+0x40f238,364,Database::store,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x41109c,callee of 0x411380 [same-size],
+0x40f3a4,172,Database::release,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x411208,callee of 0x411380 [same-size],
+0x40f450,100,Database::onDeleteNotify,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x4112b4,vtable Database#18 [same-size],Database#18
+0x40f4b4,20,Database::retrieve,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x411318,callee of 0x411380 [same-size],
+0x40f4c8,84,DatabasePlugin::init,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x41132c,vtable DatabasePlugin#3 [same-strings],DatabasePlugin#3
+0x40f51c,208,DatabasePlugin::consoleCallback,recon:exact recon (recon/program/code/database.cpp); guess from retail use,30,0x411380,vtable DatabasePlugin#0 [same-strings],DatabasePlugin#0
 0x40f5ec,84,,,,,,
 0x40f640,24,,start:status,,,,
 0x40f658,0,,start:extra,,,,
@@ -405,22 +405,22 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40f70c,0,,start:extra,,,,
 0x40f718,0,,start:extra,,,,
 0x40f734,48,,,,,,
-0x40f764,176,,,,,,
+0x40f764,176,CloakMem::tick,recon:exact recon (recon/program/code/cloak_p1.cpp); guess from retail use,30,,,
 0x40f814,56,,start:status,,,,
 0x40f84c,136,,,,,,
 0x40f8d4,28,,,,,,
-0x40f8f0,32,,,,,,
+0x40f8f0,32,CloakMem::CloakMem,recon:exact recon (recon/program/code/cloak_p2.cpp); guess from retail use,30,,,
 0x40f910,20,,,,,,
 0x40f924,224,,,,,,
-0x40fa04,140,,,,,,
+0x40fa04,140,findCloakRec,recon:exact recon (recon/program/code/cloak_p2.cpp); guess from retail use,30,,,
 0x40fa90,16,,,,,,
 0x40faa0,16,,,,,,
 0x40fab0,24,,start:status,,,,
-0x40fac8,32,,,,,,
+0x40fac8,32,EngineMem::EngineMem,recon:exact recon (recon/program/code/engine_p1.cpp); guess from retail use,30,,,
 0x40fae8,28,,,,,,
-0x40fb04,260,,,,,,
+0x40fb04,260,EngineMem::recompute,recon:exact recon (recon/program/code/engine_p1.cpp); guess from retail use,30,,,
 0x40fc08,124,,start:status,,,,
-0x40fc84,0,,start:extra,,,,
+0x40fc84,0,findEngineRec,recon:exact recon (recon/program/code/engine_p1.cpp); guess from retail use,30,,,
 0x40fd10,16,,,,,,
 0x40fd20,16,,,,,,
 0x40fd30,24,,start:status,,,,
@@ -434,12 +434,12 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40fdfc,0,,start:extra,,,,
 0x40fe08,0,,start:extra,,,,
 0x40fe24,88,,,,,,
-0x40fe7c,132,,,,0x411fd0,strings,
-0x40ff00,2464,DatPlugin::init,carried:vtable-sibling,75,0x412054,vtable DatPlugin#3 [same-strings],DatPlugin#3
+0x40fe7c,132,DatPlugin::echoCall,recon:exact recon (recon/program/code/DatPlugin_p1.cpp); guess from retail use,30,0x411fd0,strings,
+0x40ff00,2464,DatPlugin::init,recon:exact recon (recon/program/code/DatPlugin_p1.cpp); guess from retail use,30,0x412054,vtable DatPlugin#3 [same-strings],DatPlugin#3
 0x4108a0,140,,,,0x4129f4,gap [size 140/140],
 0x41092c,32680,DatPlugin::consoleCallback,carried:vtable-sibling,75,0x412a80,vtable DatPlugin#0 [changed?],DatPlugin#0
-0x4188d4,680,DatPlugin::SimConsolePlugin_vfunc_1,carried:vtable-slot,70,0x41af74,vtable DatPlugin#1 [same-size],DatPlugin#1
-0x418b7c,256,VehicleDefinition::vfunc_0,carried:vtable-slot,70,0x41b21c,vtable VehicleDefinition#0 [same-size],VehicleDefinition#0
+0x4188d4,680,DatPlugin::~DatPlugin,recon:exact recon (recon/program/code/DatPlugin_p2.cpp); guess from retail use; carried name was DatPlugin::SimConsolePlugin_vfunc_1,30,0x41af74,vtable DatPlugin#1 [same-size],DatPlugin#1
+0x418b7c,256,VehicleDefinition::~VehicleDefinition,recon:exact recon (recon/program/code/DatPlugin_p2.cpp); guess from retail use; carried name was VehicleDefinition::vfunc_0,30,0x41b21c,vtable VehicleDefinition#0 [same-size],VehicleDefinition#0
 0x418c7c,8,,start:status,,,,
 0x418c84,112,,,,,,
 0x418cf4,176,,,,,,
@@ -455,30 +455,30 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x419018,484,HercDefinition::VehicleDefinition_vfunc_0,carried:vtable-slot,70,0x41b6b8,vtable HercDefinition#0 [same-size],HercDefinition#0
 0x4191fc,4,,start:status,,,,
 0x419200,4,,,,0x41b8a0,vtable DatPlugin#5 [same-size],DatPlugin#5
-0x419204,40,,start:status,,,,
-0x41922c,76,componentTypeFromName,carried:code-analysis,75,0x41b8cc,strings,
-0x419278,48,,,,0x41b918,callee of 0x479ea0 [same-size],
-0x4192a8,52,,,,0x41b948,callee of 0x47081c [same-size],
+0x419204,40,componentTypeName,recon:exact recon (recon/program/code/compType_p1.cpp); guess from retail use,30,,,
+0x41922c,76,componentTypeFromName,recon:exact recon (recon/program/code/compType_p1.cpp); guess from retail use,30,0x41b8cc,strings,
+0x419278,48,componentTypeLabel,recon:exact recon (recon/program/code/compType_p1.cpp); guess from retail use,30,0x41b918,callee of 0x479ea0 [same-size],
+0x4192a8,52,findComponentDefinition,recon:exact recon (recon/program/code/compType_p1.cpp); guess from retail use,30,0x41b948,callee of 0x47081c [same-size],
 0x4192dc,120,,,,0x41b980,gap [size 120/120],
 0x419354,92,,,,0x41b9f8,callee of 0x4f4010 [same-size],
 0x4193b0,16,,,,0x41ba54,gap [size 16/16],
 0x4193c0,16,,,,0x41ba64,gap [size 16/16],
-0x4193d0,68,,,,0x41ba74,callee of 0x55d944 [same-size],
+0x4193d0,68,getTeamName,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41ba74,callee of 0x55d944 [same-size],
 0x419414,176,,,,0x41bab8,callee of 0x4f282c [same-size],
 0x4194c4,44,,,,0x41bb68,callee of 0x4712cc [same-size],
 0x4194f0,36,,,,0x41bb94,callee of 0x49046c [same-size],
 0x419514,32,,,,0x41bbb8,callee of 0x490148 [same-size],
 0x419534,36,,,,0x41bbd8,callee of 0x490268 [same-size],
-0x419558,124,,,,0x41bbfc,gap [size 124/124],
-0x4195d4,32,,,,0x41bc78,gap [size 32/32],
-0x4195f4,20,,,,0x41bc98,gap [size 20/20],
-0x419608,52,,,,0x41bcac,gap [size 52/52],
-0x41963c,88,,,,0x41bce0,gap [size 88/88],
-0x419694,40,,,,0x41bd38,callee of 0x424c24 [same-size],
-0x4196bc,40,,,,0x41bd60,callee of 0x424c34 [same-size],
+0x419558,124,teamColor,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bbfc,gap [size 124/124],
+0x4195d4,32,setHostilityTeamPlay,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bc78,gap [size 32/32],
+0x4195f4,20,setHostilityAll,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bc98,gap [size 20/20],
+0x419608,52,clearHostility,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bcac,gap [size 52/52],
+0x41963c,88,setHostility,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bce0,gap [size 88/88],
+0x419694,40,packHostilities,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bd38,callee of 0x424c24 [same-size],
+0x4196bc,40,unpackHostilities,recon:exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use,30,0x41bd60,callee of 0x424c34 [same-size],
 0x4196e4,100,,,,0x41bd88,callee of 0x470c2c [same-size],
 0x419748,52,,,,0x41bdec,callee of 0x454f98 [same-size],
-0x41977c,196,,,,,,
+0x41977c,196,printHostilities,recon:exact recon (recon/program/code/teamHost_p3.cpp); guess from retail use,30,,,
 0x419840,24,,start:status,,,,
 0x419858,0,,start:extra,,,,
 0x419860,0,,start:extra,,,,
@@ -881,8 +881,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x42d698,360,,start:status,,,,
 0x42d800,52,,,,,,
 0x42d834,76,,,,0x43006c,callee of 0x4285ec [same-size],
-0x42d880,56,,,,,,
-0x42d8b8,8,,,,,,
+0x42d880,56,aiIntPush,recon:exact recon (recon/program/code/aiManeuver_p11.cpp); guess from retail use,30,,,
+0x42d8b8,8,aiIntClear,recon:exact recon (recon/program/code/aiManeuver_p11.cpp); guess from retail use,30,,,
 0x42d8c0,32,,,,,,
 0x42d8e0,16,,,,,,
 0x42d8f0,20,,,,,,
@@ -1258,7 +1258,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x443a4c,60,Turret::processQuery,carried:vtable-override,80,0x44629c,vtable Turret#9 [same-size],Turret#9
 0x443a88,56,,,,0x4462d8,gap [size 56/56],
 0x443ac0,120,,,,0x446310,gap [size 120/120],
-0x443b38,64,,,,0x446388,gap [size 64/64],
+0x443b38,64,Turret::showNotice,recon:exact recon (recon/program/code/turret_x2.cpp); guess from retail use,30,0x446388,gap [size 64/64],
 0x443b78,60,,,,0x4463c8,gap [size 60/60],
 0x443bb4,132,,,,0x446404,gap [size 132/132],
 0x443c38,60,,,,0x446488,gap [size 60/60],
@@ -1804,14 +1804,14 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x460ca8,0,,start:extra,,,,
 0x460cc4,198,,,,,,
 0x460d8a,134,,,,,,
-0x460e10,152,,,,0x463a24,strings,
+0x460e10,152,flushSearchPath,recon:exact recon (recon/program/code/csDelegate.cpp); guess from retail use,30,0x463a24,strings,
 0x460ea8,44,,,,0x463abc,callee of 0x463ae8 [same-size],
-0x460ed4,212,,,,0x463ae8,callee of 0x557f30 [same-strings],
-0x460fa8,272,,,,0x463bbc,callee of 0x557f30 [same-strings],
+0x460ed4,212,isVolumeOpen,recon:exact recon (recon/program/code/csDelegate.cpp); guess from retail use,30,0x463ae8,callee of 0x557f30 [same-strings],
+0x460fa8,272,closeNetVolume,recon:draft; not exact recon (recon/program/code/csDelegate.cpp); guess from retail use,20,0x463bbc,callee of 0x557f30 [same-strings],
 0x4610b8,204,,,,0x463ccc,gap [size 204/204],
 0x461184,48,,,,,,
 0x4611b4,820,,,,,,
-0x4614e8,8,,start:status,,,,
+0x4614e8,8,SplineUpdateEvent::getClass,recon:exact recon (recon/program/code/csDelegate_p9.cpp); guess from retail use,30,,,
 0x4614f0,72,,,,0x4641a0,gap [size 72/72],
 0x461538,16,,,,,,
 0x461548,92,SplineUpdateEvent::SimEvent_vfunc_9,carried:vtable-slot,70,0x464254,gap [size 144/120],
@@ -2229,27 +2229,27 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x481f18,0,,start:extra,,,,
 0x481f34,140,,,,0x485774,callee of 0x432434 [same-size],
 0x481fc0,184,,,,,,
-0x482078,48,,,,,,VehicleRenderImage#4
+0x482078,48,VehicleRenderImage::setShadowDetailsA,recon:exact recon (recon/program/code/vehicleRenderImage_p1b.cpp); guess from retail use,30,,,VehicleRenderImage#4
 0x4820a8,2080,,start:status,,,,
-0x4828c8,664,,,,,,
-0x482b60,8,,,,,,
+0x4828c8,664,vriDrawBox,recon:exact recon (recon/program/code/vehicleRenderImage_p2.cpp); guess from retail use,30,,,
+0x482b60,8,VehicleRenderImage::clearSkinned,recon:exact recon (recon/program/code/vehicleRenderImage_p2.cpp); guess from retail use,30,,,
 0x482b68,680,,,,,,
 0x482e10,824,,,,,,
-0x483148,116,,,,,,
-0x4831bc,28,,,,,,
-0x4831d8,24,VehicleRenderImage::BaseShadowRenderImage_vfunc_2,carried:vtable-slot,70,0x486a1c,vtable VehicleRenderImage#2 [same-size],VehicleRenderImage#2
+0x483148,116,VehicleRenderImage::setSkin,recon:exact recon (recon/program/code/vehicleRenderImage_p4.cpp); guess from retail use,30,,,
+0x4831bc,28,VehicleRenderImage::clearSkin,recon:exact recon (recon/program/code/vehicleRenderImage_p4.cpp); guess from retail use,30,,,
+0x4831d8,24,VehicleRenderImage::getUnknownPolys,recon:exact recon (recon/program/code/vehicleRenderImage_p4.cpp); guess from retail use; carried name was VehicleRenderImage::BaseShadowRenderImage_vfunc_2,30,0x486a1c,vtable VehicleRenderImage#2 [same-size],VehicleRenderImage#2
 0x4831f0,16,,,,,,
 0x483200,48,,,,,,
 0x483230,28,,,,,,
 0x48324c,156,,,,,,
 0x4832e8,116,,,,,,
 0x48335c,172,,start:status,,,,
-0x483408,8,,start:status,,,,
-0x483410,220,ESDestroyEvent::unpack,carried:vtable-override,80,0x486c54,vtable ESDestroyEvent#7 [same-size],ESDestroyEvent#7
-0x4834ec,460,ESDestroyEvent::pack,carried:vtable-override,80,0x486d30,vtable ESDestroyEvent#6 [same-size],ESDestroyEvent#6
-0x4836b8,8,,start:status,,,,
-0x4836c0,48,ESRegenEvent::unpack,carried:vtable-override,80,0x486f04,vtable ESRegenEvent#7 [same-size],ESRegenEvent#7
-0x4836f0,52,ESRegenEvent::pack,carried:vtable-override,80,0x486f34,vtable ESRegenEvent#6 [same-size],ESRegenEvent#6
+0x483408,8,ESDestroyEvent::getClass,recon:exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use,30,,,
+0x483410,220,ESDestroyEvent::unpack,recon:exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use,30,0x486c54,vtable ESDestroyEvent#7 [same-size],ESDestroyEvent#7
+0x4834ec,460,ESDestroyEvent::pack,recon:exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use,30,0x486d30,vtable ESDestroyEvent#6 [same-size],ESDestroyEvent#6
+0x4836b8,8,ESRegenEvent::getClass,recon:exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use,30,,,
+0x4836c0,48,ESRegenEvent::unpack,recon:exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use,30,0x486f04,vtable ESRegenEvent#7 [same-size],ESRegenEvent#7
+0x4836f0,52,ESRegenEvent::pack,recon:exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use,30,0x486f34,vtable ESRegenEvent#6 [same-size],ESRegenEvent#6
 0x483724,140,,,,0x486f68,gap [size 140/140],
 0x4837b0,28,,,,,,
 0x4837cc,112,,,,,,
@@ -2260,18 +2260,18 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x483920,80,,start:status,,,,
 0x483970,28,Persistent::TaggedClass<ESDestroyEvent>::Persistent::AbstractClass_vfunc_1,carried:vtable-slot,70,0x4871b4,vtable Persistent::TaggedClass<ESDestroyEvent>#1 [same-strings],Persistent::TaggedClass<ESDestroyEvent>#1
 0x48398c,88,,,,,,Persistent::TaggedClass<ESDestroyEvent>#2
-0x4839e4,8,,start:status,,,,
-0x4839ec,0,,start:extra,,,,
-0x4839fc,144,,,,,,
+0x4839e4,8,CamAxis::clear,recon:exact recon (recon/program/code/taggedClassESDestroyEvent.cpp); guess from retail use,30,,,
+0x4839ec,0,CamAxis::get,recon:exact recon (recon/program/code/taggedClassESDestroyEvent.cpp); guess from retail use,30,,,
+0x4839fc,144,CamAxis::CamAxis,recon:exact recon (recon/program/code/taggedClassESDestroyEvent.cpp); guess from retail use,30,,,
 0x483a8c,120,,,,0x4872d0,callee of 0x43a750 [same-size],
 0x483b04,204,,,,0x487348,callee of 0x43a750 [same-size],
 0x483bd0,204,,,,0x487414,callee of 0x43a750 [same-size],
 0x483c9c,204,,,,0x4874e0,callee of 0x43a750 [same-size],
-0x483d68,160,,,,0x4875ac,callee of 0x4096d8 [same-size],
+0x483d68,160,axisSet,recon:exact recon (recon/program/code/taggedClassESDestroyEvent.cpp); guess from retail use,30,0x4875ac,callee of 0x4096d8 [same-size],
 0x483e08,244,,,,0x4877e8,strings,
 0x483efc,168,,start:status,,,,
 0x483fa4,108,,start:status,,,,
-0x484010,928,,start:status,,,,
+0x484010,928,CamAxis::refresh,recon:exact recon (recon/program/code/taggedClassESDestroyEvent.cpp); guess from retail use,30,,,
 0x4843b0,48,,,,0x487bf4,callee of 0x40562c [same-size],
 0x4843e0,72,,,,0x487c24,gap [size 72/72],
 0x484428,60,,,,0x487c6c,gap [size 60/60],
@@ -2524,34 +2524,34 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4909bc,0,,start:extra,,,,
 0x4909d0,0,,start:extra,,,,
 0x4909dc,0,,start:extra,,,,
-0x4909f8,2460,ESBeamRenderImage::render,carried:vtable-sibling,75,0x48b634,vtable ESBeamRenderImage#1 [same-size],ESBeamRenderImage#1
-0x491394,20,,start:status,,,,
-0x4913a8,200,,,,,,
-0x491470,60,,,,,,
-0x4914ac,88,ESBeam::~ESBeam,carried:vtable-override,80,0x48c0e8,vtable ESBeam#7 [same-size],ESBeam#7
-0x491504,348,,,,0x48c140,gap [size 348/348],
-0x491660,96,,,,0x48c29c,callee of 0x48de88 [same-size],
+0x4909f8,2460,ESBeamRenderImage::render,recon:exact recon (recon/program/code/esBeamRenderImage_p17.cpp); guess from retail use,30,0x48b634,vtable ESBeamRenderImage#1 [same-size],ESBeamRenderImage#1
+0x491394,20,BeamSwitch::update,recon:exact recon (recon/program/code/esBeamRenderImage_p10.cpp); guess from retail use,30,,,
+0x4913a8,200,ESBeam::ESBeam,recon:exact recon (recon/program/code/esBeamRenderImage_p13.cpp); guess from retail use,30,,,
+0x491470,60,ESBeam::ESBeam,recon:exact recon (recon/program/code/esBeamRenderImage_p13.cpp); guess from retail use,30,,,
+0x4914ac,88,ESBeam::~ESBeam,recon:exact recon (recon/program/code/esBeamRenderImage_p13.cpp); guess from retail use,30,0x48c0e8,vtable ESBeam#7 [same-size],ESBeam#7
+0x491504,348,ESBeam::resetState,recon:exact recon (recon/program/code/esBeamRenderImage_p1.cpp); guess from retail use,30,0x48c140,gap [size 348/348],
+0x491660,96,ESBeam::pickMode,recon:exact recon (recon/program/code/esBeamRenderImage_p1.cpp); guess from retail use,30,0x48c29c,callee of 0x48de88 [same-size],
 0x4916c0,1700,,,,,,
 0x491d64,1512,,start:status,,,,
-0x49234c,24,,start:status,,,,
-0x492364,1632,,,,,,
-0x4929c4,264,,start:status,,,,
-0x492acc,296,,,,,,
-0x492bf4,260,,,,,,
+0x49234c,24,ESBeam::advanceNode,recon:exact recon (recon/program/code/esBeamRenderImage_p5.cpp); guess from retail use,30,,,
+0x492364,1632,ESBeam::step,recon:exact recon (recon/program/code/esBeamRenderImage_p18.cpp); guess from retail use,30,,,
+0x4929c4,264,ESBeam::stepA,recon:exact recon (recon/program/code/esBeamRenderImage_p2.cpp); guess from retail use,30,,,
+0x492acc,296,ESBeam::stepB,recon:exact recon (recon/program/code/esBeamRenderImage_p2.cpp); guess from retail use,30,,,
+0x492bf4,260,ESBeam::setupNode,recon:exact recon (recon/program/code/esBeamRenderImage_p2.cpp); guess from retail use,30,,,
 0x492cf8,608,,start:status,,,,
 0x492f58,536,,start:status,,,,
-0x493170,36,ESBeam::processEvent,carried:vtable-override,80,0x48ddac,vtable ESBeam#8 [same-size],ESBeam#8
-0x493194,60,ESBeam::onAdd,carried:vtable-override,80,0x48ddd0,vtable ESBeam#13 [same-size],ESBeam#13
-0x4931d0,48,ESBeam::onRemove,carried:vtable-sibling,75,0x48de0c,vtable ESBeam#14 [same-size],ESBeam#14
-0x493200,76,ESBeam::onDeleteNotify,carried:vtable-sibling,75,0x48de3c,vtable ESBeam#18 [same-size],ESBeam#18
+0x493170,36,ESBeam::processEvent,recon:exact recon (recon/program/code/esBeamRenderImage_p3.cpp); guess from retail use,30,0x48ddac,vtable ESBeam#8 [same-size],ESBeam#8
+0x493194,60,ESBeam::onAdd,recon:exact recon (recon/program/code/esBeamRenderImage_p3.cpp); guess from retail use,30,0x48ddd0,vtable ESBeam#13 [same-size],ESBeam#13
+0x4931d0,48,ESBeam::onRemove,recon:exact recon (recon/program/code/esBeamRenderImage_p3.cpp); guess from retail use,30,0x48de0c,vtable ESBeam#14 [same-size],ESBeam#14
+0x493200,76,ESBeam::onDeleteNotify,recon:exact recon (recon/program/code/esBeamRenderImage_p3.cpp); guess from retail use,30,0x48de3c,vtable ESBeam#18 [same-size],ESBeam#18
 0x49324c,64,,,,0x48de88,callee of 0x48ddd0 [same-size],
 0x49328c,212,,,,,,
-0x493360,80,,start:status,,,,
-0x4933b0,24,ESBeam::processQuery,carried:vtable-override,80,0x48dfec,vtable ESBeam#9 [same-size],ESBeam#9
+0x493360,80,ESBeam::onTimeEvent,recon:exact recon (recon/program/code/esBeamRenderImage_p4.cpp); guess from retail use,30,,,
+0x4933b0,24,ESBeam::processQuery,recon:exact recon (recon/program/code/esBeamRenderImage_p4.cpp); guess from retail use,30,0x48dfec,vtable ESBeam#9 [same-size],ESBeam#9
 0x4933c8,1744,,,,0x48e004,callee of 0x48dfec [same-size],
 0x493a98,8,ESBeam::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x48e6d4,vtable ESBeam#5 [same-size],ESBeam#5
-0x493aa0,648,ESBeam::packUpdate,carried:vtable-sibling,75,0x48e6dc,vtable ESBeam#25 [same-size],ESBeam#25
-0x493d28,704,ESBeam::unpackUpdate,carried:vtable-sibling,75,0x48e964,vtable ESBeam#26 [same-size],ESBeam#26
+0x493aa0,648,ESBeam::packUpdate,recon:exact recon (recon/program/code/esBeamRenderImage_p8.cpp); guess from retail use,30,0x48e6dc,vtable ESBeam#25 [same-size],ESBeam#25
+0x493d28,704,ESBeam::unpackUpdate,recon:draft; not exact recon (recon/program/code/esBeamRenderImage_p9.cpp); guess from retail use,20,0x48e964,vtable ESBeam#26 [same-size],ESBeam#26
 0x493fe8,88,ESBeam::SimNetObject_vfunc_23,carried:vtable-slot,70,0x48ec24,gap [size 248/248],ESBeam#23
 0x494040,160,,start:status,,,,
 0x4940e0,16,,,,0x48ed1c,gap [size 16/16],
@@ -2702,17 +2702,17 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x499b0c,1256,,start:status,,,,
 0x499ff4,12,Weapon::getReloadTime,recon:exact recon (Weapon_c); guess from retail use,30,,,
 0x49a000,12,Weapon::getMountTransform,recon:exact recon (Weapon_c); guess from retail use,30,,,
-0x49a00c,8,WeaponArrayMountEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x49d9e8,vtable WeaponArrayMountEvent#5 [same-size],WeaponArrayMountEvent#5
-0x49a014,92,WeaponArrayMountEvent::read,carried:vtable-sibling,75,0x49d9f0,vtable WeaponArrayMountEvent#0 [same-size],WeaponArrayMountEvent#0
-0x49a070,104,WeaponArrayMountEvent::write,carried:vtable-sibling,75,0x49da4c,vtable WeaponArrayMountEvent#1 [same-size],WeaponArrayMountEvent#1
-0x49a0d8,152,WeaponArrayMountEvent::unpack,carried:vtable-override,80,0x49dab4,vtable WeaponArrayMountEvent#7 [same-size],WeaponArrayMountEvent#7
+0x49a00c,8,WeaponArrayMountEvent::getClass,recon:exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use; carried name was WeaponArrayMountEvent::Persistent::Base_vfunc_5,30,0x49d9e8,vtable WeaponArrayMountEvent#5 [same-size],WeaponArrayMountEvent#5
+0x49a014,92,WeaponArrayMountEvent::read,recon:exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use,30,0x49d9f0,vtable WeaponArrayMountEvent#0 [same-size],WeaponArrayMountEvent#0
+0x49a070,104,WeaponArrayMountEvent::write,recon:exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use,30,0x49da4c,vtable WeaponArrayMountEvent#1 [same-size],WeaponArrayMountEvent#1
+0x49a0d8,152,WeaponArrayMountEvent::unpack,recon:exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use,30,0x49dab4,vtable WeaponArrayMountEvent#7 [same-size],WeaponArrayMountEvent#7
 0x49a170,68,WeaponArrayMountEvent::pack,carried:vtable-override,80,0x49db4c,vtable WeaponArrayMountEvent#6 [same-size],WeaponArrayMountEvent#6
-0x49a1b4,48,,,,0x49db90,callee of 0x49e04c [same-size],
-0x49a1e4,300,,,,0x49dbc0,gap [size 300/300],
+0x49a1b4,48,Weapon::setEffectList,recon:exact recon (recon/program/code/Weapon_p25.cpp); guess from retail use,30,0x49db90,callee of 0x49e04c [same-size],
+0x49a1e4,300,WeaponEffectList::init,recon:exact recon (recon/program/code/Weapon_p25.cpp); guess from retail use,30,0x49dbc0,gap [size 300/300],
 0x49a310,736,,,,0x49dcec,gap [size 736/736],
 0x49a5f0,40,,,,0x49dfcc,callee of 0x49db90 [same-size],
-0x49a618,88,,,,0x49dff4,callee of 0x49ba5c [same-size],
-0x49a670,72,,,,0x49e04c,callee of 0x499c7c [same-size],
+0x49a618,88,WeaponEffectList::remove,recon:exact recon (recon/program/code/Weapon_p26.cpp); guess from retail use,30,0x49dff4,callee of 0x49ba5c [same-size],
+0x49a670,72,WeaponEffectList::~WeaponEffectList,recon:exact recon (recon/program/code/Weapon_p26.cpp); guess from retail use,30,0x49e04c,callee of 0x499c7c [same-size],
 0x49a6b8,104,,,,0x49e094,gap [size 104/104],
 0x49a720,28,,,,,,
 0x49a73c,120,,,,,,
@@ -2905,10 +2905,10 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4a4e30,0,,start:extra,,,,
 0x4a4e44,0,,start:extra,,,,
 0x4a4e50,0,,start:extra,,,,
-0x4a4e6c,1016,HercPlugin::init,carried:vtable-sibling,75,0x4a8858,vtable HercPlugin#3 [same-strings],HercPlugin#3
-0x4a5264,4,HercPlugin::endFrame,carried:vtable-sibling,75,0x4a8c50,vtable HercPlugin#5 [same-size],HercPlugin#5
+0x4a4e6c,1016,HercPlugin::init,recon:exact recon (recon/program/code/hercPlugin_p1.cpp); guess from retail use,30,0x4a8858,vtable HercPlugin#3 [same-strings],HercPlugin#3
+0x4a5264,4,HercPlugin::endFrame,recon:exact recon (recon/program/code/hercPlugin_p1.cpp); guess from retail use,30,0x4a8c50,vtable HercPlugin#5 [same-size],HercPlugin#5
 0x4a5268,15432,HercPlugin::consoleCallback,carried:vtable-sibling,75,0x4a8e04,vtable HercPlugin#0 [changed?],HercPlugin#0
-0x4a8eb0,260,,start:status,,,,
+0x4a8eb0,260,postCameraEasyEvent,recon:exact recon (recon/program/code/hercPlugin_p2.cpp); guess from retail use,30,,,
 0x4a8fb4,168,,start:status,,,,
 0x4a905c,260,,,,,,
 0x4a9160,664,,,,,,
@@ -2966,8 +2966,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4aca6c,48,Vehicle::OrderGuard::accept,recon:exact recon (vehicleOrders); guess from retail use,30,0x4b0688,vtable Vehicle::OrderGuard#0 [same-size],Vehicle::OrderGuard#0
 0x4aca9c,768,Vehicle::OrderGuard::update,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b06b8,vtable Vehicle::OrderGuard#1 [same-size],Vehicle::OrderGuard#1
 0x4acd9c,232,Vehicle::OrderAttack::accept,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b09b8,vtable Vehicle::OrderAttack#0 [same-size],Vehicle::OrderAttack#0
-0x4ace84,476,Vehicle::OrderAttack::process,"prerelease text: 0249 slot 1 of Vehicle::OrderAttack (0x49af10) prints ""Attack::process %s:%i, form %i, slot %i, angle %f"" (scripts/prerelease_names.py); was Vehicle::OrderAttack::update",60,0x4b0aa0,vtable Vehicle::OrderAttack#1 [same-strings],Vehicle::OrderAttack#1
-0x4ad060,104,Vehicle::maneuverEvaluation,"prerelease text: 0249 0x49b0fc (called from OrderAttack slot 1, placed after it as in retail) prints ""ManeuverEvaluation %s:%i, maneuver %s""; label, not Class::method form; was Vehicle::aiUpdateManeuver",40,0x4b0c7c,gap [size 104/104],
+0x4ace84,476,Vehicle::OrderAttack::process,recon:prerelease text (scripts/prerelease_names.py; 2026-11-30): build 0249 slot 1 of Vehicle::OrderAttack (0x49af10) prints 'Attack::process %s:%i; form %i; slot %i; angle %f'; was update (20),60,0x4b0aa0,vtable Vehicle::OrderAttack#1 [same-strings],Vehicle::OrderAttack#1
+0x4ad060,104,Vehicle::maneuverEvaluation,recon:prerelease text (2026-11-30): build 0249 0x49b0fc; called from OrderAttack slot 1 and placed after it as in retail; prints 'ManeuverEvaluation %s:%i; maneuver %s' (a label; not Class::method); was aiUpdateManeuver (20),40,0x4b0c7c,gap [size 104/104],
 0x4ad0c8,280,Vehicle::nearestGroupMember,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b0ce4,callee of 0x4b06b8 [same-size],
 0x4ad1e0,88,Vehicle::nextLiveMember,recon:exact recon (vehicleOrders); guess from retail use,30,,,
 0x4ad238,180,Vehicle::OrderRetreat::accept,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b0e54,vtable Vehicle::OrderRetreat#0 [same-size],Vehicle::OrderRetreat#0
@@ -3035,8 +3035,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4aedd0,3552,ESBasePlugin::init,recon:exact recon (recon/program/code/fearPlugin.cpp); guess from retail use,30,0x4b2a9c,vtable ESBasePlugin#3 [changed?],ESBasePlugin#3
 0x4afbb0,100,ESBasePlugin::startFrame,recon:exact recon (recon/program/code/fearPlugin.cpp); guess from retail use,30,0x4b38fc,vtable ESBasePlugin#4 [same-strings],ESBasePlugin#4
 0x4afc14,292,ESBasePlugin::endFrame,recon:exact recon (recon/program/code/fearPlugin.cpp); guess from retail use,30,0x4b3960,vtable ESBasePlugin#5 [same-strings],ESBasePlugin#5
-0x4afd38,47668,collectObjects,recon:draft; not exact recon (recon/program/code/fearPlugin.cpp); guess from retail use,20,0x4b3a84,vtable ESBasePlugin#0 [changed?],ESBasePlugin#0
-0x4bb76c,212,,,,,,
+0x4afd38,47668,ESBasePlugin::consoleCallback,recon:vtable slot consoleCallback of ESBasePlugin; a 167-entry command switch whose case values are init's addCommand ids (fearPlugin.cpp; switch_cases.py --retail-only --ids; 2026-11-30; 132nd); carried name was collectObjects,75,0x4b3a84,vtable ESBasePlugin#0 [changed?],ESBasePlugin#0
+0x4bb76c,212,collectObjects,recon:draft; not exact recon (recon/program/code/fearPlugin_p2.cpp; the row read 0x4afd38 until 2026-11-30; 132nd: that is consoleCallback); guess from retail use,20,,,
 0x4bb840,36,stripBlanks,recon:exact recon (recon/program/code/fearPlugin.cpp); guess from retail use,30,,,
 0x4bb864,188,,,,,,
 0x4bb920,168,,,,,,
@@ -3182,12 +3182,12 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4be920,0,,start:extra,,,,
 0x4be934,0,,start:extra,,,,
 0x4be940,0,,start:extra,,,,
-0x4be95c,40,,,,,,
+0x4be95c,40,SimGui::GuiCanvas::GuiCanvas,recon:exact recon (recon/program/code/guiCanvas.cpp); RTTI class name; stores vtable 0x6cd160,90,,,
 0x4be984,64,SimGui::GuiCanvas::~GuiCanvas,carried:vtable-override,80,0x4c2e30,vtable SimGui::GuiCanvas#0 [same-size],SimGui::GuiCanvas#0
 0x4be9c4,8,SimGui::GuiCanvas::render,carried:vtable-override,80,0x4c2e70,vtable SimGui::GuiCanvas#140 [same-size],SimGui::GuiCanvas#140
 0x4be9cc,692,SimGui::GuiCanvas::onDeviceChange,carried:vtable-override,80,0x4c2e78,vtable SimGui::GuiCanvas#130 [same-strings],SimGui::GuiCanvas#130
 0x4bec80,20,SimGui::GuiCanvas::onActivate,carried:vtable-override,80,0x4c312c,vtable SimGui::GuiCanvas#50 [same-size],SimGui::GuiCanvas#50
-0x4bec94,144,,,,,,SimGui::GuiCanvas#51
+0x4bec94,144,SimGui::GuiCanvas::onActivateApp,recon:exact recon (recon/program/code/guiCanvas.cpp); GWWindow slot 51 (Tribes gwBase.h order); calls Canvas::onActivateApp,80,,,SimGui::GuiCanvas#51
 0x4bed24,96,,,,,,
 0x4bed84,40,,start:status,,,,
 0x4bedac,92,,,,,,
@@ -3231,9 +3231,9 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4bf958,28,SimGui::GuiIRCBanControl::GuiIRCBanControl,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use,30,,,
 0x4bf974,52,SimGui::GuiIRCBanControl::~GuiIRCBanControl,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use,30,,,SimGui::GuiIRCBanControl#7
 0x4bf9a8,296,SimGui::GuiIRCBanControl::onWake,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use,30,0x4c3e54,strings,SimGui::GuiIRCBanControl#44
-0x4bfad0,372,SimGui::GuiIRCBanControl::onSimMessageEvent,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use; carried name was FGIRCBanControl::onSimMessageEvent,30,0x4c3f7c,strings,
+0x4bfad0,372,SimGui::GuiIRCBanControl::onSimMessageEvent,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use,30,0x4c3f7c,strings,
 0x4bfc44,24,SimGui::GuiIRCBanControl::processEvent,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use,30,0x4c40f0,gap [size 24/24],SimGui::GuiIRCBanControl#8
-0x4bfc5c,604,SimGui::GuiIRCBanControl::onMessage,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use; carried name was FGIRCBanControl::onMessage,30,0x4c4108,strings,SimGui::GuiIRCBanControl#51
+0x4bfc5c,604,SimGui::GuiIRCBanControl::onMessage,recon:exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use,30,0x4c4108,strings,SimGui::GuiIRCBanControl#51
 0x4bfeb8,100,,,,,,
 0x4bff1c,8,,start:status,,,,
 0x4bff24,120,,start:status,,,,
@@ -3269,7 +3269,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4c0c7c,52,SimGui::GuiIRCChannelPropsControl::GuiIRCChannelPropsControl,recon:exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use,30,,,
 0x4c0cb0,52,SimGui::GuiIRCChannelPropsControl::~GuiIRCChannelPropsControl,recon:exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use,30,,,SimGui::GuiIRCChannelPropsControl#7
 0x4c0ce4,1052,SimGui::GuiIRCChannelPropsControl::onWake,recon:exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use,30,,,SimGui::GuiIRCChannelPropsControl#44
-0x4c1100,1656,SimGui::GuiIRCChannelPropsControl::onMessage,recon:exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use; carried name was FGIRCChannelPropertiesControl::onMessage,30,0x4c559c,strings,SimGui::GuiIRCChannelPropsControl#51
+0x4c1100,1656,SimGui::GuiIRCChannelPropsControl::onMessage,recon:exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use,30,0x4c559c,strings,SimGui::GuiIRCChannelPropsControl#51
 0x4c1778,108,,,,,,
 0x4c17e4,8,,,,,,
 0x4c17ec,28,SimGui::GuiIRCConnectControl::GuiIRCConnectControl,recon:exact recon (recon/program/code/fearGuiIRCConnect.cpp); guess from retail use,30,,,
@@ -3287,7 +3287,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4c24f0,52,SimGui::GuiIRCJoinControl::~GuiIRCJoinControl,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use,30,,,SimGui::GuiIRCJoinControl#7
 0x4c2524,92,SimGui::GuiIRCJoinControl::onWake,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use,30,,,SimGui::GuiIRCJoinControl#44
 0x4c2580,140,SimGui::GuiIRCJoinControl::getDefaultChannelList,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use,30,,,
-0x4c260c,376,SimGui::GuiIRCJoinControl::onMessage,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use; carried name was SimGui::GuiIRCJoinControl::vfunc_53,30,0x4c6aa8,strings,SimGui::GuiIRCJoinControl#51
+0x4c260c,376,SimGui::GuiIRCJoinControl::onMessage,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use,30,0x4c6aa8,strings,SimGui::GuiIRCJoinControl#51
 0x4c2784,216,SimGui::GuiIRCJoinControl::onSimMessageEvent,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use,30,,,
 0x4c285c,24,SimGui::GuiIRCJoinControl::processEvent,recon:exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use,30,,,SimGui::GuiIRCJoinControl#8
 0x4c2874,100,,,,,,
@@ -3322,23 +3322,23 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4c2d08,8,,,,,,
 0x4c2d10,8,,,,,,
 0x4c2d18,152,,,,,,
-0x4c2db0,180,,,,,,
-0x4c2e64,328,,,,,,SimGui::GuiIRCServerFancyList#7
-0x4c2fac,508,SimGui::GuiIRCServerFancyList::onAdd,carried:vtable-override,80,0x4c7450,strings,SimGui::GuiIRCServerFancyList#13
-0x4c31a8,92,,carried:file-boundary,25,0x4c764c,gap [size 92/92],
-0x4c3204,40,SimGui::GuiIRCServerFancyList::onRemove,carried:vtable-override,80,0x4c76a8,gap [size 40/40],SimGui::GuiIRCServerFancyList#14
-0x4c322c,124,SimGui::GuiIRCServerFancyList::SimGui::GuiFancyList_vfunc_68,carried:vtable-slot,70,0x4c76d0,gap [size 124/124],SimGui::GuiIRCServerFancyList#66
-0x4c32a8,320,,carried:file-boundary,25,0x4c774c,callee of 0x53ef04 [same-size],
+0x4c2db0,180,SimGui::GuiIRCServerFancyList::GuiIRCServerFancyList,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,,,
+0x4c2e64,328,SimGui::GuiIRCServerFancyList::~GuiIRCServerFancyList,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,,,SimGui::GuiIRCServerFancyList#7
+0x4c2fac,508,SimGui::GuiIRCServerFancyList::onAdd,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,0x4c7450,strings,SimGui::GuiIRCServerFancyList#13
+0x4c31a8,92,SimGui::GuiIRCServerFancyList::clearServers,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,0x4c764c,gap [size 92/92],
+0x4c3204,40,SimGui::GuiIRCServerFancyList::onRemove,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,0x4c76a8,gap [size 40/40],SimGui::GuiIRCServerFancyList#14
+0x4c322c,124,SimGui::GuiIRCServerFancyList::sort,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use; carried name was SimGui::GuiIRCServerFancyList::SimGui::GuiFancyList_vfunc_68,30,0x4c76d0,gap [size 124/124],SimGui::GuiIRCServerFancyList#66
+0x4c32a8,320,SimGui::GuiIRCServerFancyList::addServer,recon:draft; not exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,20,0x4c774c,callee of 0x53ef04 [same-size],
 0x4c33e8,72,SimGui::GuiIRCServerFancyList::selectServer,recon:exact recon (recon/program/code/fearGuiIRCServerList.cpp); guess from retail use,30,0x4c788c,callee of 0x53ef04 [same-size],
 0x4c3430,32,SimGui::GuiIRCServerFancyList::getSelected,recon:draft; not exact recon (recon/program/code/fearGuiIRCServerList.cpp); guess from retail use,20,0x4c78d4,gap [size 32/32],
-0x4c3450,8,,carried:file-boundary,25,0x4c78f4,gap [size 8/8],
-0x4c3458,36,,carried:file-boundary,25,0x4c78fc,gap [size 36/36],
+0x4c3450,8,SimGui::GuiIRCServerFancyList::getSelectedIndex,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,0x4c78f4,gap [size 8/8],
+0x4c3458,36,SimGui::GuiIRCServerFancyList::selectRow,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,0x4c78fc,gap [size 36/36],
 0x4c347c,28,SimGui::GuiIRCServerFancyList::getServer,recon:exact recon (recon/program/code/fearGuiIRCServerList.cpp); guess from retail use,30,0x4c7920,gap [size 28/28],
 0x4c3498,528,SimGui::GuiIRCServerFancyList::clearServers,recon:draft; not exact recon (recon/program/code/fearGuiIRCServerList.cpp); guess from retail use,20,0x4c793c,gap [size 528/528],SimGui::GuiIRCServerFancyList#72
-0x4c36a8,8,,carried:file-boundary,25,0x4c7b4c,gap [size 8/8],
+0x4c36a8,8,SimGui::GuiIRCServerFancyList::getCount,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,0x4c7b4c,gap [size 8/8],
 0x4c36b0,180,SimGui::GuiIRCServerFancyList::deleteSelected,recon:exact recon (recon/program/code/fearGuiIRCServerList.cpp); guess from retail use,30,0x4c7b54,callee of 0x53ef04 [same-size],
 0x4c3764,24,SimGui::GuiIRCServerFancyList::onRemove,recon:draft; not exact recon (recon/program/code/fearGuiIRCServerList.cpp); guess from retail use,20,,,SimGui::GuiIRCServerFancyList#59
-0x4c377c,104,,,,,,SimGui::GuiIRCServerScrollList#44
+0x4c377c,104,SimGui::GuiIRCServerScrollList::onWake,recon:exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use,30,,,SimGui::GuiIRCServerScrollList#44
 0x4c37e4,48,,,,,,
 0x4c3814,28,,,,,,
 0x4c3830,152,,,,,,
@@ -4242,20 +4242,20 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4d5758,8,,,,,,
 0x4d5760,8,,,,,,
 0x4d5768,8,,,,,,
-0x4d5770,140,,,,,,
-0x4d57fc,284,,,,,,SimGui::GuiPopUpMenu#7
-0x4d5918,412,,,,,,
-0x4d5ab4,24,,,,,,
-0x4d5acc,268,,,,,,SimGui::GuiPopUpMenu#44
-0x4d5bd8,72,,,,,,
-0x4d5c20,12,,,,,,SimGui::GuiPopUpMenu#55
-0x4d5c2c,120,,,,,,SimGui::GuiPopUpMenu#54
-0x4d5ca4,12,,,,,,SimGui::GuiPopUpMenu#53
-0x4d5cb0,12,,,,,,SimGui::GuiPopUpMenu#52
-0x4d5cbc,208,,,,,,SimGui::GuiPopUpMenu#51
-0x4d5d8c,1276,,,,,,SimGui::GuiPopUpMenu#30
-0x4d6288,16,,,,,,
-0x4d6298,48,,,,,,
+0x4d5770,140,SimGui::GuiPopUpMenu::GuiPopUpMenu,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d57fc,284,SimGui::GuiPopUpMenu::~GuiPopUpMenu,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#7
+0x4d5918,412,SimGui::GuiPopUpMenu::appendMenu,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d5ab4,24,SimGui::GuiPopUpMenu::setPos,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d5acc,268,SimGui::GuiPopUpMenu::onWake,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#44
+0x4d5bd8,72,SimGui::GuiPopUpMenu::inHitArea,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d5c20,12,SimGui::GuiPopUpMenu::onRightMouseUp,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#55
+0x4d5c2c,120,SimGui::GuiPopUpMenu::onMouseUp,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#54
+0x4d5ca4,12,SimGui::GuiPopUpMenu::onRightMouseDragged,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#53
+0x4d5cb0,12,SimGui::GuiPopUpMenu::onMouseDragged,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#52
+0x4d5cbc,208,SimGui::GuiPopUpMenu::onMouseMove,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#51
+0x4d5d8c,1276,SimGui::GuiPopUpMenu::onRender,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#30
+0x4d6288,16,SimGui::PopUpMenuEntry::PopUpMenuEntry,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d6298,48,SimGui::PopUpMenuEntry::~PopUpMenuEntry,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
 0x4d62c8,48,,,,,,
 0x4d62f8,28,,,,,,
 0x4d6314,152,,,,,,
@@ -4265,23 +4265,23 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4d63c4,8,,,,,,
 0x4d63cc,8,,,,,,
 0x4d63d4,32,,,,,,
-0x4d63f4,80,,,,,,
-0x4d6444,100,,,,,,SimGui::GuiProfilePack#7
-0x4d64a8,168,,,,,,SimGui::GuiProfilePack#13
-0x4d6550,20,,,,,,SimGui::GuiProfilePack#14
-0x4d6564,84,,,,0x4daa64,callee of 0x4daab8 [same-size],
-0x4d65b8,532,,,,0x4daab8,strings,
-0x4d67cc,148,,,,0x4daccc,callee of 0x534f24 [same-size],
-0x4d6860,40,SimGui::GuiProfilePack::onMouseMove,carried:vtable-override,80,0x4dad60,gap [size 40/40],SimGui::GuiProfilePack#53
-0x4d6888,96,,,,0x4dad88,callee of 0x534f24 [same-size],
-0x4d68e8,64,,,,0x4dade8,callee of 0x534f24 [same-size],
-0x4d6928,80,SimGui::GuiProfilePack::cellSelected,carried:vtable-override,80,0x4dae28,gap [size 80/80],SimGui::GuiProfilePack#62
-0x4d6978,8,SimGui::GuiProfilePack::onPreRender,carried:vtable-override,80,0x4dae78,gap [size 8/8],SimGui::GuiProfilePack#43
-0x4d6980,732,SimGui::GuiProfilePack::onRenderCell,carried:vtable-override,80,0x4dae80,gap [size 732/732],SimGui::GuiProfilePack#66
-0x4d6c5c,64,SimGui::GuiProfilePack::inspectWrite,carried:vtable-override,80,0x4db15c,gap [size 64/64],SimGui::GuiProfilePack#12
-0x4d6c9c,76,SimGui::GuiProfilePack::inspectRead,carried:vtable-override,80,0x4db19c,gap [size 76/76],SimGui::GuiProfilePack#11
-0x4d6ce8,188,SimGui::GuiProfilePack::read,carried:vtable-override,80,0x4db1e8,gap [size 188/188],SimGui::GuiProfilePack#0
-0x4d6da4,216,SimGui::GuiProfilePack::write,carried:vtable-override,80,0x4db2a4,gap [size 216/216],SimGui::GuiProfilePack#1
+0x4d63f4,80,SimGui::GuiProfilePack::GuiProfilePack,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,,,
+0x4d6444,100,SimGui::GuiProfilePack::~GuiProfilePack,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,,,SimGui::GuiProfilePack#7
+0x4d64a8,168,SimGui::GuiProfilePack::onAdd,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,,,SimGui::GuiProfilePack#13
+0x4d6550,20,SimGui::GuiProfilePack::onRemove,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,,,SimGui::GuiProfilePack#14
+0x4d6564,84,SimGui::GuiProfilePack::clearEntries,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4daa64,callee of 0x4daab8 [same-size],
+0x4d65b8,532,SimGui::GuiProfilePack::loadProfiles,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4daab8,strings,
+0x4d67cc,148,SimGui::GuiProfilePack::setAscending,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4daccc,callee of 0x534f24 [same-size],
+0x4d6860,40,SimGui::GuiProfilePack::onMouseMove,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4dad60,gap [size 40/40],SimGui::GuiProfilePack#53
+0x4d6888,96,SimGui::GuiProfilePack::setSelected,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4dad88,callee of 0x534f24 [same-size],
+0x4d68e8,64,SimGui::GuiProfilePack::getSelected,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4dade8,callee of 0x534f24 [same-size],
+0x4d6928,80,SimGui::GuiProfilePack::cellSelected,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4dae28,gap [size 80/80],SimGui::GuiProfilePack#62
+0x4d6978,8,SimGui::GuiProfilePack::onPreRender,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4dae78,gap [size 8/8],SimGui::GuiProfilePack#43
+0x4d6980,732,SimGui::GuiProfilePack::onRenderCell,recon:draft; not exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,20,0x4dae80,gap [size 732/732],SimGui::GuiProfilePack#66
+0x4d6c5c,64,SimGui::GuiProfilePack::inspectWrite,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4db15c,gap [size 64/64],SimGui::GuiProfilePack#12
+0x4d6c9c,76,SimGui::GuiProfilePack::inspectRead,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4db19c,gap [size 76/76],SimGui::GuiProfilePack#11
+0x4d6ce8,188,SimGui::GuiProfilePack::read,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4db1e8,gap [size 188/188],SimGui::GuiProfilePack#0
+0x4d6da4,216,SimGui::GuiProfilePack::write,recon:exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use,30,0x4db2a4,gap [size 216/216],SimGui::GuiProfilePack#1
 0x4d6e7c,48,,,,0x4db37c,gap [size 48/48],
 0x4d6eac,28,,,,0x4db3ac,gap [size 28/28],
 0x4d6ec8,152,,,,0x4db3c8,callee of 0x4daab8 [same-size],
@@ -4298,7 +4298,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4d6fb0,8,,,,,,
 0x4d6fb8,412,,,,0x4db4b8,callee of 0x5372f0 [same-size],
 0x4d7154,80,SimGui::GuiButton::onAction,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4db654,gap [size 80/80],SimGui::GuiButton#52
-0x4d71a4,52,SimGui::GuiButton::onMessage,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use; carried name was SimGui::GuiButton::vfunc_69,30,0x4db6a4,gap [size 52/52],SimGui::GuiButton#67
+0x4d71a4,52,SimGui::GuiButton::onMessage,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4db6a4,gap [size 52/52],SimGui::GuiButton#67
 0x4d71d8,152,SimGui::GuiButton::setBitmap,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4db6d8,callee of 0x534f24 [same-size],
 0x4d7270,96,SimGui::GuiButton::setBack,recon:draft; not exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,20,0x4db770,gap [size 96/96],
 0x4d72d0,160,SimGui::GuiButton::setBitmapTag,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4db7d0,callee of 0x4dcd78 [same-size],
@@ -4312,7 +4312,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4d74fc,52,SimGui::GuiButton::setKeyFontDis,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4db9fc,gap [size 68/68],
 0x4d7530,0,SimGui::GuiButton::setKeyTextTag,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,,,
 0x4d7540,112,SimGui::GuiButton::setKeyText,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4dba40,callee of 0x4f4010 [same-strings],
-0x4d75b0,56,SimGui::GuiButton::onMouseEnter,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use; carried name was SimGui::GuiButton::vfunc_68,30,0x4dbab0,gap [size 56/56],SimGui::GuiButton#66
+0x4d75b0,56,SimGui::GuiButton::onMouseEnter,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4dbab0,gap [size 56/56],SimGui::GuiButton#66
 0x4d75e8,8,SimGui::GuiButton::onMouseLeave,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4dbae8,gap [size 8/8],SimGui::GuiButton#57
 0x4d75f0,28,SimGui::GuiButton::onPreRender,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4dbaf0,gap [size 28/28],SimGui::GuiButton#43
 0x4d760c,204,SimGui::GuiButton::onRender,recon:exact recon (recon/program/code/simGuiButton.cpp); guess from retail use,30,0x4dbb0c,gap [size 204/204],SimGui::GuiButton#30
@@ -4413,20 +4413,20 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4db108,28,,,,,,
 0x4db124,52,,,,,,SimGui::GuiSquadMissionHistoryCtrl#7
 0x4db158,492,,,,,,SimGui::GuiSquadMissionHistoryCtrl#44
-0x4db344,80,,,,,,
-0x4db394,48,,,,,,SimGui::GuiYNButton#52
-0x4db3c4,56,,,,,,SimGui::GuiYNButton#66
-0x4db3fc,104,,,,,,SimGui::GuiYNButton#54
-0x4db464,68,,,,,,SimGui::GuiYNButton#59
-0x4db4a8,132,,,,,,SimGui::GuiYNButton#30
-0x4db52c,960,,,,,,
-0x4db8ec,1000,,,,,,
-0x4dbcd4,108,,,,,,SimGui::GuiYNButton#11
-0x4dbd40,176,,,,,,SimGui::GuiYNButton#12
-0x4dbdf0,64,,,,,,SimGui::GuiYNButton#13
-0x4dbe30,244,,,,,,
-0x4dbf24,92,,,,,,SimGui::GuiYNButton#1
-0x4dbf80,80,,,,,,SimGui::GuiYNButton#0
+0x4db344,80,SimGui::GuiYNButton::GuiYNButton,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,
+0x4db394,48,SimGui::GuiYNButton::onAction,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#52
+0x4db3c4,56,SimGui::GuiYNButton::onMouseEnter,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#66
+0x4db3fc,104,SimGui::GuiYNButton::onMouseDown,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#54
+0x4db464,68,SimGui::GuiYNButton::onKeyDown,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#59
+0x4db4a8,132,SimGui::GuiYNButton::onRender,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#30
+0x4db52c,960,SimGui::GuiYNButton::renderYes,recon:draft; not exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,20,,,
+0x4db8ec,1000,SimGui::GuiYNButton::renderNo,recon:draft; not exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,20,,,
+0x4dbcd4,108,SimGui::GuiYNButton::inspectRead,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#11
+0x4dbd40,176,SimGui::GuiYNButton::inspectWrite,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#12
+0x4dbdf0,64,SimGui::GuiYNButton::onAdd,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#13
+0x4dbe30,244,SimGui::GuiYNButton::loadBitmaps,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,
+0x4dbf24,92,SimGui::GuiYNButton::write,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#1
+0x4dbf80,80,SimGui::GuiYNButton::read,recon:exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use,30,,,SimGui::GuiYNButton#0
 0x4dbfd0,8,,,,,,
 0x4dbfd8,8,,,,,,
 0x4dbfe0,8,,,,,,
@@ -4730,16 +4730,16 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e3b84,8,,,,,,
 0x4e3b8c,8,,,,,,
 0x4e3b94,8,,,,,,
-0x4e3b9c,36,,,,,,SimGui::GuiAddrList#66
-0x4e3bc0,84,,,,,,
-0x4e3c14,68,,,,,,SimGui::GuiAddrList#44
-0x4e3c58,848,,,,,,SimGui::GuiAddrList#30
-0x4e3fa8,164,,,,,,
-0x4e404c,36,,,,,,SimGui::GuiAddrList#13
+0x4e3b9c,36,SimGui::GuiAddrList::vfunc_68,recon:exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,30,,,SimGui::GuiAddrList#66
+0x4e3bc0,84,SimGui::GuiAddrList::GuiAddrList,recon:exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,30,,,
+0x4e3c14,68,SimGui::GuiAddrList::onWake,recon:draft; not exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,20,,,SimGui::GuiAddrList#44
+0x4e3c58,848,SimGui::GuiAddrList::onRender,recon:draft; not exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,20,,,SimGui::GuiAddrList#30
+0x4e3fa8,164,SimGui::GuiAddrList::setBitmapArray,recon:exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,30,,,
+0x4e404c,36,SimGui::GuiAddrList::addAddress,recon:draft; not exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,20,,,SimGui::GuiAddrList#13
 0x4e4070,164,,start:status,,,,
-0x4e4114,272,,start:status,,,,
-0x4e4224,0,,start:extra,,,,
-0x4e4238,40,,,,,,
+0x4e4114,272,SimGui::GuiAddrList::setSelectedAddress,recon:exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,30,,,
+0x4e4224,0,SimGui::GuiAddrList::selectAddress,recon:exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,30,,,
+0x4e4238,40,SimGui::GuiAddrList::selectName,recon:exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use,30,,,
 0x4e4260,8,,,,,,
 0x4e4268,8,,,,,,
 0x4e4270,8,,,,,,
@@ -4761,13 +4761,13 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e437c,0,,start:extra,,,,
 0x4e4388,0,,start:extra,,,,
 0x4e43a4,348,,start:status,,,,
-0x4e4500,120,,,,,,
-0x4e4578,556,SimGui::GuiPlayerList::onAdd,carried:vtable-override,80,0x4e8a94,strings,SimGui::GuiPlayerList#13
-0x4e47a4,44,,,,0x4e8cc0,callee of 0x4e8a94 [same-size],
-0x4e47d0,80,,,,,,SimGui::GuiPlayerList#66
-0x4e4820,4,,,,,,SimGui::GuiPlayerList#43
-0x4e4824,416,,,,,,SimGui::GuiPlayerList#72
-0x4e49c4,80,,,,,,SimGui::GuiPlayerScrollList#44
+0x4e4500,120,SimGui::GuiPlayerList::GuiPlayerList,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,,,
+0x4e4578,556,SimGui::GuiPlayerList::onAdd,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,0x4e8a94,strings,SimGui::GuiPlayerList#13
+0x4e47a4,44,SimGui::GuiPlayerList::setInfo,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,0x4e8cc0,callee of 0x4e8a94 [same-size],
+0x4e47d0,80,SimGui::GuiPlayerList::sort,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,,,SimGui::GuiPlayerList#66
+0x4e4820,4,SimGui::GuiPlayerList::onPreRender,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,,,SimGui::GuiPlayerList#43
+0x4e4824,416,SimGui::GuiPlayerList::onRenderCell,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,,,SimGui::GuiPlayerList#72
+0x4e49c4,80,SimGui::GuiPlayerScrollList::onWake,recon:exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use,30,,,SimGui::GuiPlayerScrollList#44
 0x4e4a14,8,,,,,,
 0x4e4a1c,8,,,,,,
 0x4e4a24,8,,,,,,
@@ -4778,18 +4778,18 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e4a4c,8,,,,,,
 0x4e4a54,8,,,,,,
 0x4e4a5c,8,,,,,,
-0x4e4a64,1080,,,,,,
-0x4e4e9c,212,,,,,,
-0x4e4f70,1924,SimGui::GuiServerList::onAdd,carried:vtable-override,80,0x4e94e0,strings,SimGui::GuiServerList#13
-0x4e56f4,64,SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_71,carried:vtable-slot,70,0x4e9c64,gap [size 64/64],SimGui::GuiServerList#69
-0x4e5734,132,SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_69,carried:vtable-slot,70,0x4e9ca4,gap [size 132/132],SimGui::GuiServerList#67
-0x4e57b8,132,,,,0x4e9d28,gap [size 132/132],
-0x4e583c,312,,,,0x4e9dac,callee of 0x53c4d4 [same-size],
-0x4e5974,756,,,,0x4e9ee4,gap [size 756/756],
-0x4e5c68,212,,,,0x4ea1d8,gap [size 212/212],
-0x4e5d3c,100,,,,0x4ea2ac,callee of 0x53abd4 [same-size],
-0x4e5da0,92,SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_68,carried:vtable-slot,70,0x4ea310,gap [size 92/92],SimGui::GuiServerList#66
-0x4e5dfc,1808,SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_74,carried:vtable-slot,70,0x4ea36c,strings,SimGui::GuiServerList#72
+0x4e4a64,1080,SimGui::compareServers,recon:exact recon (recon/program/code/simGuiServerList_p3.cpp); guess from retail use,30,,,
+0x4e4e9c,212,SimGui::GuiServerList::GuiServerList,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,30,,,
+0x4e4f70,1924,SimGui::GuiServerList::onAdd,recon:draft; not exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,20,0x4e94e0,strings,SimGui::GuiServerList#13
+0x4e56f4,64,SimGui::GuiServerList::onCellSelect,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use; carried name was SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_71,30,0x4e9c64,gap [size 64/64],SimGui::GuiServerList#69
+0x4e5734,132,SimGui::GuiServerList::setSelectedRow,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use; carried name was SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_69,30,0x4e9ca4,gap [size 132/132],SimGui::GuiServerList#67
+0x4e57b8,132,SimGui::GuiServerList::findSelectedAddress,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,30,0x4e9d28,gap [size 132/132],
+0x4e583c,312,SimGui::GuiServerList::addAddress,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,30,0x4e9dac,callee of 0x53c4d4 [same-size],
+0x4e5974,756,SimGui::GuiServerList::addServer,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,30,0x4e9ee4,gap [size 756/756],
+0x4e5c68,212,SimGui::GuiServerList::removeAddress,recon:draft; not exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,20,0x4ea1d8,gap [size 212/212],
+0x4e5d3c,100,SimGui::GuiServerList::clear,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use,30,0x4ea2ac,callee of 0x53abd4 [same-size],
+0x4e5da0,92,SimGui::GuiServerList::sort,recon:exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use; carried name was SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_68,30,0x4ea310,gap [size 92/92],SimGui::GuiServerList#66
+0x4e5dfc,1808,SimGui::GuiServerList::onRenderCell,recon:draft; not exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use; carried name was SimGui::GuiServerList::SimGui::GuiFancyList_vfunc_74,20,0x4ea36c,strings,SimGui::GuiServerList#72
 0x4e650c,56,,,,,,SimGui::GuiServerScrollList#44
 0x4e6544,48,,,,,,
 0x4e6574,28,,,,,,
@@ -4804,18 +4804,18 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e6660,8,,,,,,
 0x4e6668,8,,,,,,
 0x4e6670,8,,,,,,
-0x4e6678,188,,,,,,
-0x4e6734,144,,,,,,
-0x4e67c4,448,SimGui::GuiPhoneList::onAdd,carried:vtable-override,80,0x4eada8,strings,SimGui::GuiPhoneList#13
-0x4e6984,132,SimGui::GuiPhoneList::SimGui::GuiFancyList_vfunc_69,carried:vtable-slot,70,0x4eaf68,gap [size 132/132],SimGui::GuiPhoneList#67
-0x4e6a08,128,,,,0x4eafec,callee of 0x4eb06c [same-size],
-0x4e6a88,108,,,,0x4eb06c,callee of 0x53c4d4 [same-size],
-0x4e6af4,512,,,,0x4eb0d8,callee of 0x53c4d4 [same-size],
-0x4e6cf4,200,,,,0x4eb2d8,callee of 0x53c4d4 [same-size],
-0x4e6dbc,92,,,,0x4eb3a0,callee of 0x53abd4 [same-size],
-0x4e6e18,92,SimGui::GuiPhoneList::SimGui::GuiFancyList_vfunc_68,carried:vtable-slot,70,0x4eb3fc,gap [size 92/92],SimGui::GuiPhoneList#66
-0x4e6e74,340,SimGui::GuiPhoneList::SimGui::GuiFancyList_vfunc_74,carried:vtable-slot,70,0x4eb458,gap [size 340/340],SimGui::GuiPhoneList#72
-0x4e6fc8,56,SimGui::GuiPhoneScrollList::onWake,carried:vtable-override,80,0x4eb5ac,gap [size 56/56],SimGui::GuiPhoneScrollList#44
+0x4e6678,188,SimGui::comparePhones,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,,,
+0x4e6734,144,SimGui::GuiPhoneList::GuiPhoneList,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,,,
+0x4e67c4,448,SimGui::GuiPhoneList::onAdd,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,0x4eada8,strings,SimGui::GuiPhoneList#13
+0x4e6984,132,SimGui::GuiPhoneList::setSelectedRow,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use; carried name was SimGui::GuiPhoneList::SimGui::GuiFancyList_vfunc_69,30,0x4eaf68,gap [size 132/132],SimGui::GuiPhoneList#67
+0x4e6a08,128,SimGui::GuiPhoneList::findSelected,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,0x4eafec,callee of 0x4eb06c [same-size],
+0x4e6a88,108,SimGui::GuiPhoneList::setSelected,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,0x4eb06c,callee of 0x53c4d4 [same-size],
+0x4e6af4,512,SimGui::GuiPhoneList::addEntry,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,0x4eb0d8,callee of 0x53c4d4 [same-size],
+0x4e6cf4,200,SimGui::GuiPhoneList::removeEntry,recon:draft; not exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,20,0x4eb2d8,callee of 0x53c4d4 [same-size],
+0x4e6dbc,92,SimGui::GuiPhoneList::clear,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,0x4eb3a0,callee of 0x53abd4 [same-size],
+0x4e6e18,92,SimGui::GuiPhoneList::sort,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use; carried name was SimGui::GuiPhoneList::SimGui::GuiFancyList_vfunc_68,30,0x4eb3fc,gap [size 92/92],SimGui::GuiPhoneList#66
+0x4e6e74,340,SimGui::GuiPhoneList::onRenderCell,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use; carried name was SimGui::GuiPhoneList::SimGui::GuiFancyList_vfunc_74,30,0x4eb458,gap [size 340/340],SimGui::GuiPhoneList#72
+0x4e6fc8,56,SimGui::GuiPhoneScrollList::onWake,recon:exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use,30,0x4eb5ac,gap [size 56/56],SimGui::GuiPhoneScrollList#44
 0x4e7000,48,,,,0x4eb5e4,gap [size 48/48],
 0x4e7030,28,,,,0x4eb614,gap [size 28/28],
 0x4e704c,152,,,,0x4eb630,callee of 0x4eb0d8 [same-size],
@@ -4830,7 +4830,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e7124,8,,,,,,
 0x4e712c,8,,,,,,
 0x4e7134,100,SimGui::GuiCellList::GuiCellList,recon:exact recon (recon/program/code/guiCellList.cpp); guess from retail use,30,,,
-0x4e7198,36,SimGui::GuiCellList::setSelected,recon:exact recon (recon/program/code/guiCellList.cpp); guess from retail use; carried name was SimGui::GuiCellList::vfunc_68,30,0x4eb77c,callee of 0x4ee0f8 [same-size],SimGui::GuiCellList#66
+0x4e7198,36,SimGui::GuiCellList::setSelected,recon:exact recon (recon/program/code/guiCellList.cpp); guess from retail use,30,0x4eb77c,callee of 0x4ee0f8 [same-size],SimGui::GuiCellList#66
 0x4e71bc,64,SimGui::GuiCellList::onMouseDown,recon:exact recon (recon/program/code/guiCellList.cpp); guess from retail use,30,,,SimGui::GuiCellList#54
 0x4e71fc,32,SimGui::GuiCellList::onKeyRepeat,recon:exact recon (recon/program/code/guiCellList.cpp); guess from retail use,30,,,SimGui::GuiCellList#68
 0x4e721c,104,SimGui::GuiCellList::onKeyDown,recon:exact recon (recon/program/code/guiCellList.cpp); guess from retail use,30,,,SimGui::GuiCellList#59
@@ -5009,22 +5009,22 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4ee148,0,,start:extra,,,,
 0x4ee15c,0,,start:extra,,,,
 0x4ee168,0,,start:extra,,,,
-0x4ee184,48,,,,,,
-0x4ee1b4,24,,,,,,SimGui::GuiPlayerInfoController#13
-0x4ee1cc,20,,,,,,SimGui::GuiPlayerInfoController#14
-0x4ee1e0,52,,,,,,SimGui::GuiPlayerInfoController#44
-0x4ee214,60,,,,,,
-0x4ee250,160,,,,0x4f282c,strings,
-0x4ee2f0,208,,,,0x4f28cc,gap [size 208/208],
-0x4ee3c0,336,,,,0x4f299c,strings,
-0x4ee510,148,SimGui::GuiPlayerInfoController::vfunc_53,carried:vtable-slot,70,0x4f2aec,strings,SimGui::GuiPlayerInfoController#51
-0x4ee5a4,48,,,,0x4f2b80,callee of 0x54323c [same-size],
-0x4ee5d4,4,SimGui::GuiPlayerInfoController::onPreRender,carried:vtable-override,80,0x4f2bb0,gap [size 4/4],SimGui::GuiPlayerInfoController#43
-0x4ee5d8,116,,,,0x4f2bb4,strings,
-0x4ee64c,8,SimGui::GuiPlayerInfoController::inspectRead,carried:vtable-override,80,0x4f2c28,gap [size 8/8],SimGui::GuiPlayerInfoController#11
-0x4ee654,8,SimGui::GuiPlayerInfoController::inspectWrite,carried:vtable-override,80,0x4f2c30,gap [size 8/8],SimGui::GuiPlayerInfoController#12
-0x4ee65c,88,,,,0x4f2c38,callee of 0x540848 [same-size],
-0x4ee6b4,152,,,,0x4f2c90,callee of 0x542ac4 [same-size],
+0x4ee184,48,SimGui::GuiPlayerInfoController::GuiPlayerInfoController,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,,,
+0x4ee1b4,24,SimGui::GuiPlayerInfoController::onAdd,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,,,SimGui::GuiPlayerInfoController#13
+0x4ee1cc,20,SimGui::GuiPlayerInfoController::onRemove,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,,,SimGui::GuiPlayerInfoController#14
+0x4ee1e0,52,SimGui::GuiPlayerInfoController::onWake,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,,,SimGui::GuiPlayerInfoController#44
+0x4ee214,60,SimGui::GuiPlayerInfoController::exportPrefs,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,,,
+0x4ee250,160,SimGui::GuiPlayerInfoController::storeFields,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f282c,strings,
+0x4ee2f0,208,SimGui::GuiPlayerInfoController::fillTeamCombo,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f28cc,gap [size 208/208],
+0x4ee3c0,336,SimGui::GuiPlayerInfoController::loadFields,recon:draft; not exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,20,0x4f299c,strings,
+0x4ee510,148,SimGui::GuiPlayerInfoController::onMessage,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use; carried name was SimGui::GuiPlayerInfoController::vfunc_53,30,0x4f2aec,strings,SimGui::GuiPlayerInfoController#51
+0x4ee5a4,48,SimGui::GuiPlayerInfoController::applyPending,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f2b80,callee of 0x54323c [same-size],
+0x4ee5d4,4,SimGui::GuiPlayerInfoController::onPreRender,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f2bb0,gap [size 4/4],SimGui::GuiPlayerInfoController#43
+0x4ee5d8,116,SimGui::GuiPlayerInfoController::getInfo,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f2bb4,strings,
+0x4ee64c,8,SimGui::GuiPlayerInfoController::inspectRead,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f2c28,gap [size 8/8],SimGui::GuiPlayerInfoController#11
+0x4ee654,8,SimGui::GuiPlayerInfoController::inspectWrite,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f2c30,gap [size 8/8],SimGui::GuiPlayerInfoController#12
+0x4ee65c,88,SimGui::GuiPlayerInfoController::checkName,recon:exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,30,0x4f2c38,callee of 0x540848 [same-size],
+0x4ee6b4,152,SimGui::GuiPlayerInfoController::setEditable,recon:draft; not exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use,20,0x4f2c90,callee of 0x542ac4 [same-size],
 0x4ee74c,308,,,,0x4f2d28,callee of 0x4f2b80 [same-size],
 0x4ee880,8,,,,,,
 0x4ee888,24,,start:status,,,,
@@ -5097,18 +5097,18 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4f2790,0,,start:extra,,,,
 0x4f27a4,0,,start:extra,,,,
 0x4f27b0,0,,start:extra,,,,
-0x4f27cc,108,,,,,,
-0x4f2838,36,,,,,,SimGui::GuiStatusDisp#13
-0x4f285c,28,,,,,,SimGui::GuiStatusDisp#14
-0x4f2878,36,,,,0x4f6e64,callee of 0x4ee0f8 [same-size],
-0x4f289c,132,,,,0x4f6e88,callee of 0x4ee0f8 [same-size],
-0x4f2920,116,,,,,,
-0x4f2994,76,,,,,,
-0x4f29e0,728,,,,,,SimGui::GuiStatusDisp#30
-0x4f2cb8,140,,start:status,,,,
-0x4f2d44,152,,,,,,SimGui::GuiStatusDisp#12
-0x4f2ddc,144,,,,,,SimGui::GuiStatusDisp#0
-0x4f2e6c,164,,,,,,SimGui::GuiStatusDisp#1
+0x4f27cc,108,SimGui::GuiStatusDisp::GuiStatusDisp,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,
+0x4f2838,36,SimGui::GuiStatusDisp::onAdd,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,SimGui::GuiStatusDisp#13
+0x4f285c,28,SimGui::GuiStatusDisp::onRemove,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,SimGui::GuiStatusDisp#14
+0x4f2878,36,SimGui::GuiStatusDisp::setIntValue,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,0x4f6e64,callee of 0x4ee0f8 [same-size],
+0x4f289c,132,SimGui::GuiStatusDisp::setValue,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,0x4f6e88,callee of 0x4ee0f8 [same-size],
+0x4f2920,116,SimGui::GuiStatusDisp::setLabel,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,
+0x4f2994,76,SimGui::GuiStatusDisp::formatTenths,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,
+0x4f29e0,728,SimGui::GuiStatusDisp::onRender,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,SimGui::GuiStatusDisp#30
+0x4f2cb8,140,SimGui::GuiStatusDisp::inspectRead,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,
+0x4f2d44,152,SimGui::GuiStatusDisp::inspectWrite,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,SimGui::GuiStatusDisp#12
+0x4f2ddc,144,SimGui::GuiStatusDisp::read,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,SimGui::GuiStatusDisp#0
+0x4f2e6c,164,SimGui::GuiStatusDisp::write,recon:exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use,30,,,SimGui::GuiStatusDisp#1
 0x4f2f10,8,,,,,,
 0x4f2f18,8,,,,,,
 0x4f2f20,8,,,,,,
@@ -5162,17 +5162,17 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4f4944,8,,,,,,
 0x4f494c,8,,,,,,
 0x4f4954,8,,,,,,
-0x4f495c,96,,,,,,
-0x4f49bc,16,,,,,,
-0x4f49cc,0,,start:extra,,,,
-0x4f49dc,68,,,,,,SimGui::GuiBmaAnimate#13
-0x4f4a20,300,,,,,,
-0x4f4b4c,224,,,,,,SimGui::GuiBmaAnimate#43
-0x4f4c2c,208,,,,,,SimGui::GuiBmaAnimate#30
-0x4f4cfc,164,,,,,,SimGui::GuiBmaAnimate#11
-0x4f4da0,208,,,,,,SimGui::GuiBmaAnimate#12
-0x4f4e70,308,,,,,,SimGui::GuiBmaAnimate#1
-0x4f4fa4,256,,,,,,SimGui::GuiBmaAnimate#0
+0x4f495c,96,SimGui::GuiBmaAnimate::GuiBmaAnimate,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,
+0x4f49bc,16,SimGui::GuiBmaAnimate::doNotLoop,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,
+0x4f49cc,0,SimGui::GuiBmaAnimate::startAnim,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,
+0x4f49dc,68,SimGui::GuiBmaAnimate::onAdd,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#13
+0x4f4a20,300,AnimateBMA_g::loadBma,recon:exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use,30,,,
+0x4f4b4c,224,AnimateBMA_g::onPreRender,recon:exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#43
+0x4f4c2c,208,AnimateBMA_g::onRender,recon:exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#30
+0x4f4cfc,164,SimGui::GuiBmaAnimate::inspectRead,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#11
+0x4f4da0,208,SimGui::GuiBmaAnimate::inspectWrite,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#12
+0x4f4e70,308,SimGui::GuiBmaAnimate::write,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#1
+0x4f4fa4,256,SimGui::GuiBmaAnimate::read,recon:exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use,30,,,SimGui::GuiBmaAnimate#0
 0x4f50a4,8,,,,,,
 0x4f50ac,8,,,,,,
 0x4f50b4,8,,,,,,
@@ -5381,17 +5381,17 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4fc3d0,0,,start:extra,,,,
 0x4fc3e4,0,,start:extra,,,,
 0x4fc3f0,0,,start:extra,,,,
-0x4fc40c,72,,,,,,
-0x4fc454,360,,,,,,SimGui::GuiFireChainController#13
-0x4fc5bc,40,,,,,,SimGui::GuiFireChainController#14
-0x4fc5e4,24,,,,,,SimGui::GuiFireChainController#18
-0x4fc5fc,376,,,,0x500be8,callee of 0x4f56cc [same-size],
-0x4fc774,200,,,,0x500d60,callee of 0x4f56cc [same-size],
-0x4fc83c,1000,,,,,,SimGui::GuiFireChainController#30
-0x4fcc24,192,,,,,,SimGui::GuiFireChainController#1
-0x4fcce4,164,,,,,,SimGui::GuiFireChainController#0
-0x4fcd88,8,,,,,,SimGui::GuiFireChainController#12
-0x4fcd90,8,,,,,,SimGui::GuiFireChainController#11
+0x4fc40c,72,SimGui::GuiFireChainController::GuiFireChainController,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,
+0x4fc454,360,SimGui::GuiFireChainController::onAdd,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#13
+0x4fc5bc,40,SimGui::GuiFireChainController::onRemove,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#14
+0x4fc5e4,24,SimGui::GuiFireChainController::onDeleteNotify,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#18
+0x4fc5fc,376,SimGui::GuiFireChainController::setVehicle,recon:draft; not exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,20,0x500be8,callee of 0x4f56cc [same-size],
+0x4fc774,200,SimGui::GuiFireChainController::applyGroups,recon:draft; not exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,20,0x500d60,callee of 0x4f56cc [same-size],
+0x4fc83c,1000,SimGui::GuiFireChainController::onRender,recon:draft; not exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,20,,,SimGui::GuiFireChainController#30
+0x4fcc24,192,SimGui::GuiFireChainController::write,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#1
+0x4fcce4,164,SimGui::GuiFireChainController::read,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#0
+0x4fcd88,8,SimGui::GuiFireChainController::inspectWrite,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#12
+0x4fcd90,8,SimGui::GuiFireChainController::inspectRead,recon:exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use,30,,,SimGui::GuiFireChainController#11
 0x4fcd98,8,,,,,,
 0x4fcda0,24,,start:status,,,,
 0x4fcdb8,0,,start:extra,,,,
@@ -5403,21 +5403,21 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4fce58,0,,start:extra,,,,
 0x4fce6c,0,,start:extra,,,,
 0x4fce78,0,,start:extra,,,,
-0x4fce94,36,,,,,,
-0x4fceb8,24,,,,,,SimGui::GuiMisBriefController#13
-0x4fced0,72,,,,,,SimGui::GuiMisBriefController#14
-0x4fcf18,136,,,,,,SimGui::GuiMisBriefController#39
-0x4fcfa0,52,SimGui::GuiMisBriefController::onWake,carried:vtable-override,80,0x50158c,strings,SimGui::GuiMisBriefController#44
-0x4fcfd4,704,,,,,,
-0x4fd294,2024,,,,0x5019e8,callee of 0x50158c [same-strings],
-0x4fda7c,400,,,,0x5021d0,strings,
-0x4fdc0c,260,,,,0x502360,gap [size 260/260],
-0x4fdd10,96,,,,0x502464,gap [size 96/96],
-0x4fdd70,264,SimGui::GuiMisBriefController::vfunc_53,carried:vtable-slot,70,0x5024c4,gap [size 264/264],SimGui::GuiMisBriefController#51
-0x4fde78,96,,,,0x5025cc,strings,
-0x4fded8,144,,,,0x50262c,callee of 0x50158c [same-size],
-0x4fdf68,228,SimGui::GuiMisBriefController::write,carried:vtable-override,80,0x5026bc,gap [size 228/228],SimGui::GuiMisBriefController#1
-0x4fe04c,192,SimGui::GuiMisBriefController::read,carried:vtable-override,80,0x5027a0,gap [size 192/192],SimGui::GuiMisBriefController#0
+0x4fce94,36,SimGui::GuiMisBriefController::GuiMisBriefController,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,,,
+0x4fceb8,24,SimGui::GuiMisBriefController::onAdd,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,,,SimGui::GuiMisBriefController#13
+0x4fced0,72,SimGui::GuiMisBriefController::onRemove,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,,,SimGui::GuiMisBriefController#14
+0x4fcf18,136,SimGui::GuiMisBriefController::setVisible,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,,,SimGui::GuiMisBriefController#39
+0x4fcfa0,52,SimGui::GuiMisBriefController::onWake,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x50158c,strings,SimGui::GuiMisBriefController#44
+0x4fcfd4,704,SimGui::GuiMisBriefController::fillTexts,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,,,
+0x4fd294,2024,SimGui::GuiMisBriefController::buildLists,recon:draft; not exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,20,0x5019e8,callee of 0x50158c [same-strings],
+0x4fda7c,400,SimGui::GuiMisBriefController::startBriefing,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x5021d0,strings,
+0x4fdc0c,260,SimGui::GuiMisBriefController::stopBriefing,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x502360,gap [size 260/260],
+0x4fdd10,96,SimGui::GuiMisBriefController::showObjective,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x502464,gap [size 96/96],
+0x4fdd70,264,SimGui::GuiMisBriefController::onMessage,recon:draft; not exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use; carried name was SimGui::GuiMisBriefController::vfunc_53,20,0x5024c4,gap [size 264/264],SimGui::GuiMisBriefController#51
+0x4fde78,96,SimGui::GuiMisBriefController::selectDropPoint,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x5025cc,strings,
+0x4fded8,144,SimGui::GuiMisBriefController::focusDropPoint,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x50262c,callee of 0x50158c [same-size],
+0x4fdf68,228,SimGui::GuiMisBriefController::write,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x5026bc,gap [size 228/228],SimGui::GuiMisBriefController#1
+0x4fe04c,192,SimGui::GuiMisBriefController::read,recon:exact recon (recon/program/code/simGuiMisBriefController.cpp); guess from retail use,30,0x5027a0,gap [size 192/192],SimGui::GuiMisBriefController#0
 0x4fe10c,8,,,,0x502860,gap [size 8/8],
 0x4fe114,244,compareScoreRows,recon:exact recon (recon/program/code/guiScoreList.cpp); guess from retail use,30,0x502868,gap [size 244/244],
 0x4fe208,108,SimGui::GuiScoreList::GuiScoreList,recon:exact recon (recon/program/code/guiScoreList.cpp); guess from retail use,30,0x50295c,gap [size 108/108],
@@ -5461,14 +5461,14 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4ff87c,8,,,,,,
 0x4ff884,8,,,,,,
 0x4ff88c,116,,,,0x503fe0,callee of 0x5019e8 [same-size],
-0x4ff900,68,,,,,,SimGui::GuiTextWrap#13
+0x4ff900,68,SimGui::GuiTextWrap::onAdd,recon:exact recon (recon/program/code/fearGuiTextFormat_p1.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#13
 0x4ff944,688,,,,,,SimGui::GuiTextWrap#30
-0x4ffbf4,60,,,,,,SimGui::GuiTextWrap#11
-0x4ffc30,64,,,,,,SimGui::GuiTextWrap#12
-0x4ffc70,236,,,,,,SimGui::GuiTextWrap#1
-0x4ffd5c,196,,,,,,SimGui::GuiTextWrap#0
-0x4ffe20,80,,,,,,SimGui::GuiTextWrap#54
-0x4ffe70,132,,,,,,SimGui::GuiTextWrap#55
+0x4ffbf4,60,SimGui::GuiTextWrap::inspectRead,recon:exact recon (recon/program/code/fearGuiTextFormat_p3.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#11
+0x4ffc30,64,SimGui::GuiTextWrap::inspectWrite,recon:exact recon (recon/program/code/fearGuiTextFormat_p3.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#12
+0x4ffc70,236,SimGui::GuiTextWrap::write,recon:exact recon (recon/program/code/fearGuiTextFormat_p3.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#1
+0x4ffd5c,196,SimGui::GuiTextWrap::read,recon:exact recon (recon/program/code/fearGuiTextFormat_p3.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#0
+0x4ffe20,80,SimGui::GuiTextWrap::onMouseDown,recon:exact recon (recon/program/code/fearGuiTextFormat_p3.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#54
+0x4ffe70,132,SimGui::GuiTextWrap::onMouseUp,recon:exact recon (recon/program/code/fearGuiTextFormat_p3.cpp); guess from retail use,30,,,SimGui::GuiTextWrap#55
 0x4ffef4,8,,,,,,
 0x4ffefc,8,,,,,,
 0x4fff04,8,,,,,,
@@ -5478,11 +5478,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4fff24,8,,,,,,
 0x4fff2c,8,,,,,,
 0x4fff34,8,,,,,,
-0x4fff3c,224,,,,,,SimGui::GuiTextFormat#30
-0x50001c,104,,,,,,SimGui::GuiTextFormat#11
-0x500084,96,,,,,,SimGui::GuiTextFormat#12
+0x4fff3c,224,SimGui::GuiTextFormat::onRender,recon:exact recon (recon/program/code/fearGuiTextFormat_p2.cpp); guess from retail use,30,,,SimGui::GuiTextFormat#30
+0x50001c,104,SimGui::GuiTextFormat::inspectRead,recon:exact recon (recon/program/code/fearGuiTextFormat_p2.cpp); guess from retail use,30,,,SimGui::GuiTextFormat#11
+0x500084,96,SimGui::GuiTextFormat::inspectWrite,recon:exact recon (recon/program/code/fearGuiTextFormat_p2.cpp); guess from retail use,30,,,SimGui::GuiTextFormat#12
 0x5000e4,344,,,,,,SimGui::GuiTextFormat#1
-0x50023c,324,,,,,,SimGui::GuiTextFormat#0
+0x50023c,324,SimGui::GuiTextFormat::read,recon:exact recon (recon/program/code/fearGuiTextFormat_p4.cpp); guess from retail use,30,,,SimGui::GuiTextFormat#0
 0x500380,100,,,,,,SimGui::GuiPriorityDlgCtrl#51
 0x5003e4,24,,,,,,SimGui::GuiHiddenButton#52
 0x5003fc,128,,,,,,SimGui::GuiHiddenButton#1
@@ -5499,24 +5499,24 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x500628,0,,start:extra,,,,
 0x50063c,0,,start:extra,,,,
 0x500648,0,,start:extra,,,,
-0x500664,224,,,,,,
-0x500744,20,,start:status,,,,
-0x500758,200,,,,,,
-0x500820,20,,,,,,SimGui::GuiEncyEntry#31
-0x500834,64,,,,,,
-0x500874,20,,,,,,SimGui::GuiEncyEntry#32
-0x500888,40,,,,,,SimGui::GuiEncyEntry#62
-0x5008b0,64,,,,,,SimGui::GuiEncyEntry#30
-0x5008f0,280,,,,,,
-0x500a08,172,,,,,,
-0x500ab4,296,,,,,,
-0x500bdc,728,,,,,,
-0x500eb4,80,,,,,,SimGui::GuiEncyEntry#13
-0x500f04,32,,,,,,SimGui::GuiEncyEntry#52
-0x500f24,112,,,,,,SimGui::GuiEncyEntry#11
-0x500f94,120,,,,,,SimGui::GuiEncyEntry#12
-0x50100c,92,,,,,,SimGui::GuiEncyEntry#1
-0x501068,80,,,,,,SimGui::GuiEncyEntry#0
+0x500664,224,SimGui::GuiEncyEntry::GuiEncyEntry,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500744,20,SimGui::GuiEncyEntry::setEntry,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500758,200,SimGui::GuiEncyEntry::layoutText,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500820,20,SimGui::GuiEncyEntry::editResized,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#31
+0x500834,64,SimGui::GuiEncyEntry::setFont,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500874,20,SimGui::GuiEncyEntry::resize,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#32
+0x500888,40,SimGui::GuiEncyEntry::onMessage,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#62
+0x5008b0,64,SimGui::GuiEncyEntry::onRender,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#30
+0x5008f0,280,SimGui::GuiEncyEntry::drawBox,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500a08,172,SimGui::GuiEncyEntry::drawTitle,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500ab4,296,SimGui::GuiEncyEntry::drawLines,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,
+0x500bdc,728,SimGui::GuiEncyEntry::drawFrame,recon:draft; not exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,20,,,
+0x500eb4,80,SimGui::GuiEncyEntry::onAdd,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#13
+0x500f04,32,SimGui::GuiEncyEntry::onAction,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#52
+0x500f24,112,SimGui::GuiEncyEntry::inspectRead,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#11
+0x500f94,120,SimGui::GuiEncyEntry::inspectWrite,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#12
+0x50100c,92,SimGui::GuiEncyEntry::write,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#1
+0x501068,80,SimGui::GuiEncyEntry::read,recon:exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use,30,,,SimGui::GuiEncyEntry#0
 0x5010b8,8,,,,,,
 0x5010c0,8,,,,,,
 0x5010c8,8,,,,,,
@@ -5538,24 +5538,24 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5011d4,0,,start:extra,,,,
 0x5011e0,0,,start:extra,,,,
 0x5011fc,232,,,,,,
-0x5012e4,288,,,,,,
-0x501404,92,,,,,,
-0x501460,20,,,,,,SimGui::GuiScanxEntry#31
-0x501474,64,,,,,,
-0x5014b4,20,,,,,,SimGui::GuiScanxEntry#32
-0x5014c8,40,,,,,,SimGui::GuiScanxEntry#62
-0x5014f0,156,,,,,,
-0x50158c,64,,,,,,SimGui::GuiScanxEntry#30
-0x5015cc,108,,,,,,
-0x501638,184,,,,,,
-0x5016f0,292,,,,,,
-0x501814,728,,,,,,
-0x501aec,80,,,,,,SimGui::GuiScanxEntry#13
-0x501b3c,32,,,,,,SimGui::GuiScanxEntry#52
-0x501b5c,112,,,,,,SimGui::GuiScanxEntry#11
-0x501bcc,120,,,,,,SimGui::GuiScanxEntry#12
-0x501c44,92,,,,,,SimGui::GuiScanxEntry#1
-0x501ca0,80,,,,,,SimGui::GuiScanxEntry#0
+0x5012e4,288,SimGui::GuiScanxEntry::setEntry,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,
+0x501404,92,SimGui::GuiScanxEntry::layoutText,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,
+0x501460,20,SimGui::GuiScanxEntry::editResized,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#31
+0x501474,64,SimGui::GuiScanxEntry::setFont,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,
+0x5014b4,20,SimGui::GuiScanxEntry::resize,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#32
+0x5014c8,40,SimGui::GuiScanxEntry::onMessage,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#62
+0x5014f0,156,SimGui::GuiScanxEntry::measureHeight,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,
+0x50158c,64,SimGui::GuiScanxEntry::onRender,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#30
+0x5015cc,108,SimGui::GuiScanxEntry::drawIcon,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,
+0x501638,184,SimGui::GuiScanxEntry::drawTitle,recon:draft; not exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,20,,,
+0x5016f0,292,SimGui::GuiScanxEntry::drawLines,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,
+0x501814,728,SimGui::GuiScanxEntry::drawFrame,recon:draft; not exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,20,,,
+0x501aec,80,SimGui::GuiScanxEntry::onAdd,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#13
+0x501b3c,32,SimGui::GuiScanxEntry::onAction,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#52
+0x501b5c,112,SimGui::GuiScanxEntry::inspectRead,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#11
+0x501bcc,120,SimGui::GuiScanxEntry::inspectWrite,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#12
+0x501c44,92,SimGui::GuiScanxEntry::write,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#1
+0x501ca0,80,SimGui::GuiScanxEntry::read,recon:exact recon (recon/program/code/simGuiScanxEntry.cpp); guess from retail use,30,,,SimGui::GuiScanxEntry#0
 0x501cf0,8,,,,,,
 0x501cf8,8,,,,,,
 0x501d00,8,,,,,,
@@ -5576,24 +5576,24 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x501df8,0,,start:extra,,,,
 0x501e0c,0,,start:extra,,,,
 0x501e18,0,,start:extra,,,,
-0x501e34,168,,,,,,
-0x501edc,156,,,,,,
-0x501f78,200,,,,0x5066cc,callee of 0x5084d0 [same-size],
-0x502040,284,SimGui::GuiHeadAnimate::onAdd,carried:vtable-override,80,0x506794,strings,SimGui::GuiHeadAnimate#13
-0x50215c,52,SimGui::GuiHeadAnimate::onMouseDown,carried:vtable-override,80,0x5068b0,gap [size 52/52],SimGui::GuiHeadAnimate#54
-0x502190,32,SimGui::GuiHeadAnimate::onAction,carried:vtable-override,80,0x5068e4,gap [size 32/32],SimGui::GuiHeadAnimate#52
-0x5021b0,24,SimGui::GuiHeadAnimate::vfunc_65,carried:vtable-slot,70,0x506904,gap [size 24/24],SimGui::GuiHeadAnimate#63
-0x5021c8,188,,,,0x50691c,gap [size 188/188],
-0x502284,76,SimGui::GuiHeadAnimate::setVisible,carried:vtable-override,80,0x5069d8,gap [size 76/76],SimGui::GuiHeadAnimate#39
-0x5022d0,328,SimGui::GuiHeadAnimate::onPreRender,carried:vtable-override,80,0x506a24,gap [size 328/328],SimGui::GuiHeadAnimate#43
-0x502418,524,SimGui::GuiHeadAnimate::onRender,carried:vtable-override,80,0x506b6c,gap [size 524/524],SimGui::GuiHeadAnimate#30
-0x502624,8,,,,0x506d78,gap [size 8/8],
-0x50262c,664,,,,0x506d80,gap [size 664/664],
-0x5028c4,56,SimGui::GuiHeadAnimate::vfunc_64,carried:vtable-slot,70,0x507018,gap [size 56/56],SimGui::GuiHeadAnimate#62
-0x5028fc,192,SimGui::GuiHeadAnimate::inspectRead,carried:vtable-override,80,0x507050,gap [size 192/192],SimGui::GuiHeadAnimate#11
-0x5029bc,212,SimGui::GuiHeadAnimate::inspectWrite,carried:vtable-override,80,0x507110,strings,SimGui::GuiHeadAnimate#12
-0x502a90,244,,,,,,SimGui::GuiHeadAnimate#1
-0x502b84,208,,,,,,SimGui::GuiHeadAnimate#0
+0x501e34,168,SimGui::GuiHeadAnimate::GuiHeadAnimate,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,,,
+0x501edc,156,SimGui::GuiHeadAnimate::open,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,,,
+0x501f78,200,SimGui::GuiHeadAnimate::open,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x5066cc,callee of 0x5084d0 [same-size],
+0x502040,284,SimGui::GuiHeadAnimate::onAdd,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x506794,strings,SimGui::GuiHeadAnimate#13
+0x50215c,52,SimGui::GuiHeadAnimate::onMouseDown,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x5068b0,gap [size 52/52],SimGui::GuiHeadAnimate#54
+0x502190,32,SimGui::GuiHeadAnimate::onAction,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x5068e4,gap [size 32/32],SimGui::GuiHeadAnimate#52
+0x5021b0,24,SimGui::GuiHeadAnimate::onMessage,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use; carried name was SimGui::GuiHeadAnimate::vfunc_65,30,0x506904,gap [size 24/24],SimGui::GuiHeadAnimate#63
+0x5021c8,188,SimGui::GuiHeadAnimate::loadPalette,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x50691c,gap [size 188/188],
+0x502284,76,SimGui::GuiHeadAnimate::setVisible,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x5069d8,gap [size 76/76],SimGui::GuiHeadAnimate#39
+0x5022d0,328,SimGui::GuiHeadAnimate::onPreRender,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x506a24,gap [size 328/328],SimGui::GuiHeadAnimate#43
+0x502418,524,SimGui::GuiHeadAnimate::onRender,recon:draft; not exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,20,0x506b6c,gap [size 524/524],SimGui::GuiHeadAnimate#30
+0x502624,8,SimGui::GuiHeadAnimate::setForceEnd,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x506d78,gap [size 8/8],
+0x50262c,664,SimGui::GuiHeadAnimate::drawFrame,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x506d80,gap [size 664/664],
+0x5028c4,56,SimGui::GuiHeadAnimate::onMouseEnter,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use; carried name was SimGui::GuiHeadAnimate::vfunc_64,30,0x507018,gap [size 56/56],SimGui::GuiHeadAnimate#62
+0x5028fc,192,SimGui::GuiHeadAnimate::inspectRead,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x507050,gap [size 192/192],SimGui::GuiHeadAnimate#11
+0x5029bc,212,SimGui::GuiHeadAnimate::inspectWrite,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,0x507110,strings,SimGui::GuiHeadAnimate#12
+0x502a90,244,SimGui::GuiHeadAnimate::write,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,,,SimGui::GuiHeadAnimate#1
+0x502b84,208,SimGui::GuiHeadAnimate::read,recon:exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use,30,,,SimGui::GuiHeadAnimate#0
 0x502c54,16,,,,,,
 0x502c64,8,,,,,,
 0x502c6c,8,,,,,,
@@ -5616,20 +5616,20 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x502d74,0,,start:extra,,,,
 0x502d88,0,,start:extra,,,,
 0x502d94,0,,start:extra,,,,
-0x502db0,380,SimGui::GuiVehIcon::onAdd,carried:vtable-override,80,0x507504,strings,SimGui::GuiVehIcon#13
-0x502f2c,196,SimGui::GuiVehIcon::onRender,carried:vtable-override,80,0x507680,gap [size 196/196],SimGui::GuiVehIcon#30
-0x502ff0,56,SimGui::GuiVehIcon::vfunc_65,carried:vtable-slot,70,0x507744,gap [size 56/56],SimGui::GuiVehIcon#63
-0x503028,52,SimGui::GuiVehIcon::onMouseDown,carried:vtable-override,80,0x50777c,gap [size 52/52],SimGui::GuiVehIcon#54
-0x50305c,32,SimGui::GuiVehIcon::onAction,carried:vtable-override,80,0x5077b0,gap [size 32/32],SimGui::GuiVehIcon#52
-0x50307c,24,SimGui::GuiVehIcon::vfunc_66,carried:vtable-slot,70,0x5077d0,gap [size 24/24],SimGui::GuiVehIcon#64
-0x503094,664,,,,0x5077e8,gap [size 664/664],
-0x50332c,148,SimGui::GuiVehIcon::inspectRead,carried:vtable-override,80,0x507a80,gap [size 148/148],SimGui::GuiVehIcon#11
-0x5033c0,136,SimGui::GuiVehIcon::inspectWrite,carried:vtable-override,80,0x507b14,gap [size 136/136],SimGui::GuiVehIcon#12
-0x503448,252,SimGui::GuiVehIcon::write,carried:vtable-override,80,0x507b9c,gap [size 252/252],SimGui::GuiVehIcon#1
-0x503544,24,,,,0x507c98,callee of 0x508564 [same-size],
-0x50355c,24,,,,,,
-0x503574,0,,start:extra,,,,
-0x50358c,240,,,,,,SimGui::GuiVehIcon#0
+0x502db0,380,SimGui::GuiVehIcon::onAdd,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x507504,strings,SimGui::GuiVehIcon#13
+0x502f2c,196,SimGui::GuiVehIcon::onRender,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x507680,gap [size 196/196],SimGui::GuiVehIcon#30
+0x502ff0,56,SimGui::GuiVehIcon::onMouseEnter,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use; carried name was SimGui::GuiVehIcon::vfunc_65,30,0x507744,gap [size 56/56],SimGui::GuiVehIcon#63
+0x503028,52,SimGui::GuiVehIcon::onMouseDown,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x50777c,gap [size 52/52],SimGui::GuiVehIcon#54
+0x50305c,32,SimGui::GuiVehIcon::onAction,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x5077b0,gap [size 32/32],SimGui::GuiVehIcon#52
+0x50307c,24,SimGui::GuiVehIcon::onMessage,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use; carried name was SimGui::GuiVehIcon::vfunc_66,30,0x5077d0,gap [size 24/24],SimGui::GuiVehIcon#64
+0x503094,664,SimGui::GuiVehIcon::drawFrame,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x5077e8,gap [size 664/664],
+0x50332c,148,SimGui::GuiVehIcon::inspectRead,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x507a80,gap [size 148/148],SimGui::GuiVehIcon#11
+0x5033c0,136,SimGui::GuiVehIcon::inspectWrite,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x507b14,gap [size 136/136],SimGui::GuiVehIcon#12
+0x503448,252,SimGui::GuiVehIcon::write,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x507b9c,gap [size 252/252],SimGui::GuiVehIcon#1
+0x503544,24,SimGui::GuiVehIcon::setVehicle,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,0x507c98,callee of 0x508564 [same-size],
+0x50355c,24,SimGui::GuiVehIcon::loadVehicle,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,,,
+0x503574,0,SimGui::GuiVehIcon::showFile,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,,,
+0x50358c,240,SimGui::GuiVehIcon::read,recon:exact recon (recon/program/code/simGuiVehIcon.cpp); guess from retail use,30,,,SimGui::GuiVehIcon#0
 0x50367c,16,,start:status,,,,
 0x50368c,24,,start:status,,,,
 0x5036a4,0,,start:extra,,,,
@@ -5641,24 +5641,24 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x503744,0,,start:extra,,,,
 0x503758,0,,start:extra,,,,
 0x503764,0,,start:extra,,,,
-0x503780,52,,,,,,
-0x5037b4,24,,,,,,SimGui::GuiSquadController#13
-0x5037cc,8,,,,,,SimGui::GuiSquadController#14
-0x5037d4,436,,,,,,SimGui::GuiSquadController#44
-0x503988,172,,,,0x5080dc,callee of 0x508564 [same-strings],
-0x503a34,256,,,,0x508188,callee of 0x508708 [same-strings],
-0x503b34,84,,,,0x508288,callee of 0x508708 [same-size],
-0x503b88,64,,,,0x5082dc,callee of 0x508708 [same-size],
-0x503bc8,376,,,,0x50831c,callee of 0x508288 [same-size],
-0x503d40,60,,,,0x508494,callee of 0x508708 [same-size],
-0x503d7c,148,,,,0x5084d0,callee of 0x508494 [same-size],
-0x503e10,160,,,,0x508564,callee of 0x508708 [same-size],
-0x503eb0,260,,,,0x508604,callee of 0x508708 [same-size],
-0x503fb4,656,SimGui::GuiSquadController::vfunc_53,carried:vtable-slot,70,0x508708,strings,SimGui::GuiSquadController#51
-0x504244,64,SimGui::GuiSquadController::setVisible,carried:vtable-override,80,0x508998,gap [size 64/64],SimGui::GuiSquadController#39
-0x504284,4,SimGui::GuiSquadController::onPreRender,carried:vtable-override,80,0x5089d8,gap [size 4/4],SimGui::GuiSquadController#43
-0x504288,8,SimGui::GuiSquadController::inspectRead,carried:vtable-override,80,0x5089dc,gap [size 8/8],SimGui::GuiSquadController#11
-0x504290,8,SimGui::GuiSquadController::inspectWrite,carried:vtable-override,80,0x5089e4,gap [size 8/8],SimGui::GuiSquadController#12
+0x503780,52,SimGui::GuiSquadController::GuiSquadController,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,,,
+0x5037b4,24,SimGui::GuiSquadController::onAdd,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,,,SimGui::GuiSquadController#13
+0x5037cc,8,SimGui::GuiSquadController::onRemove,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,,,SimGui::GuiSquadController#14
+0x5037d4,436,SimGui::GuiSquadController::onWake,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,,,SimGui::GuiSquadController#44
+0x503988,172,SimGui::GuiSquadController::countVehicles,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x5080dc,callee of 0x508564 [same-strings],
+0x503a34,256,SimGui::GuiSquadController::countPilots,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x508188,callee of 0x508708 [same-strings],
+0x503b34,84,SimGui::GuiSquadController::showPilotPanel,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x508288,callee of 0x508708 [same-size],
+0x503b88,64,SimGui::GuiSquadController::showVehiclePanel,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x5082dc,callee of 0x508708 [same-size],
+0x503bc8,376,SimGui::GuiSquadController::updateButtons,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x50831c,callee of 0x508288 [same-size],
+0x503d40,60,SimGui::GuiSquadController::clearSlot,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x508494,callee of 0x508708 [same-size],
+0x503d7c,148,SimGui::GuiSquadController::updatePilots,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x5084d0,callee of 0x508494 [same-size],
+0x503e10,160,SimGui::GuiSquadController::updateVehicles,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x508564,callee of 0x508708 [same-size],
+0x503eb0,260,SimGui::GuiSquadController::updateLaunch,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x508604,callee of 0x508708 [same-size],
+0x503fb4,656,SimGui::GuiSquadController::onMessage,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use; carried name was SimGui::GuiSquadController::vfunc_53,30,0x508708,strings,SimGui::GuiSquadController#51
+0x504244,64,SimGui::GuiSquadController::setVisible,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x508998,gap [size 64/64],SimGui::GuiSquadController#39
+0x504284,4,SimGui::GuiSquadController::onPreRender,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x5089d8,gap [size 4/4],SimGui::GuiSquadController#43
+0x504288,8,SimGui::GuiSquadController::inspectRead,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x5089dc,gap [size 8/8],SimGui::GuiSquadController#11
+0x504290,8,SimGui::GuiSquadController::inspectWrite,recon:exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use,30,0x5089e4,gap [size 8/8],SimGui::GuiSquadController#12
 0x504298,8,,,,0x5089ec,gap [size 8/8],
 0x5042a0,1100,compareRows,recon:exact recon (recon/program/code/guiActionList.cpp); guess from retail use,30,0x5089f4,gap [size 1100/1100],
 0x5046ec,152,SimGui::GuiActionList::GuiActionList,recon:exact recon (recon/program/code/guiActionList.cpp); guess from retail use,30,0x508e40,gap [size 152/152],
@@ -5785,20 +5785,20 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x507ee4,0,,start:extra,,,,
 0x507ef8,0,,start:extra,,,,
 0x507f04,0,,start:extra,,,,
-0x507f20,64,,,,,,
-0x507f60,36,,,,,,SimGui::GuiEncyList#13
-0x507f84,96,,,,,,
-0x507fe4,40,,,,0x50c774,callee of 0x546508 [same-size],
-0x50800c,248,,,,,,SimGui::GuiEncyList#44
-0x508104,744,,,,,,SimGui::GuiEncyList#30
-0x5083ec,204,,,,,,
-0x5084b8,536,,,,,,
-0x5086d0,176,,,,,,SimGui::GuiEncyList#54
-0x508780,52,,,,,,SimGui::GuiEncyList#55
-0x5087b4,144,,,,,,SimGui::GuiEncyList#59
-0x508844,148,,,,,,
-0x5088d8,176,,,,,,SimGui::GuiEncyList#0
-0x508988,208,,,,,,SimGui::GuiEncyList#1
+0x507f20,64,SimGui::GuiEncyList::GuiEncyList,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,
+0x507f60,36,SimGui::GuiEncyList::onAdd,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#13
+0x507f84,96,SimGui::GuiEncyList::loadResources,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,
+0x507fe4,40,SimGui::GuiEncyList::selectedText,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,0x50c774,callee of 0x546508 [same-size],
+0x50800c,248,SimGui::GuiEncyList::onWake,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#44
+0x508104,744,SimGui::GuiEncyList::onRender,recon:draft; not exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,20,,,SimGui::GuiEncyList#30
+0x5083ec,204,SimGui::GuiEncyList::drawRowBox,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,
+0x5084b8,536,SimGui::GuiEncyList::drawSelection,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,
+0x5086d0,176,SimGui::GuiEncyList::onMouseDown,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#54
+0x508780,52,SimGui::GuiEncyList::onMouseUp,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#55
+0x5087b4,144,SimGui::GuiEncyList::onKeyDown,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#59
+0x508844,148,SimGui::GuiEncyList::scrollToSelection,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,
+0x5088d8,176,SimGui::GuiEncyList::read,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#0
+0x508988,208,SimGui::GuiEncyList::write,recon:exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use,30,,,SimGui::GuiEncyList#1
 0x508a58,8,,,,,,
 0x508a60,8,,,,,,
 0x508a68,8,,,,,,
@@ -6613,11 +6613,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x528130,60,,,,,,
 0x52816c,56,,,,,,
 0x5281a4,60,,,,,,
-0x5281e0,236,,,,,,
-0x5282cc,240,,,,,,SimGui::HudDlgChat#13
+0x5281e0,236,SimGui::HudDlgChat::HudDlgChat,recon:exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use,30,,,
+0x5282cc,240,SimGui::HudDlgChat::onAdd,recon:exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use,30,,,SimGui::HudDlgChat#13
 0x5283bc,140,,,,,,SimGui::HudDlgChat#65
-0x528448,116,SimGui::HudDlgChat::onWake,carried:vtable-override,80,0x52ccec,strings,SimGui::HudDlgChat#44
-0x5284bc,308,,,,,,SimGui::HudDlgChat#59
+0x528448,116,SimGui::HudDlgChat::onWake,recon:exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use,30,0x52ccec,strings,SimGui::HudDlgChat#44
+0x5284bc,308,SimGui::HudDlgChat::onKeyDown,recon:draft; not exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use,20,,,SimGui::HudDlgChat#59
 0x5285f0,8,,,,,,
 0x5285f8,8,,,,,,
 0x528600,8,,,,,,
@@ -6651,11 +6651,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x528948,0,,start:extra,,,,
 0x52895c,0,,start:extra,,,,
 0x528968,0,,start:extra,,,,
-0x528984,328,,,,,,
-0x528acc,940,,,,,,SimGui::HudDlgPrefPopUp#13
+0x528984,328,SimGui::HudDlgPrefPopUp::HudDlgPrefPopUp,recon:exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use,30,,,
+0x528acc,940,SimGui::HudDlgPrefPopUp::onWake,recon:draft; not exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use,20,,,SimGui::HudDlgPrefPopUp#13
 0x528e78,20,,,,,,SimGui::HudDlgPrefPopUp#44
 0x528e8c,324,SimGui::HudDlgPrefPopUp::vfunc_69,carried:vtable-slot,70,0x52d730,strings,SimGui::HudDlgPrefPopUp#67
-0x528fd0,68,SimGui::HudDlgPrefPopUp::onRemove,carried:vtable-override,80,0x52d874,strings,SimGui::HudDlgPrefPopUp#14
+0x528fd0,68,SimGui::HudDlgPrefPopUp::onRemove,recon:exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use,30,0x52d874,strings,SimGui::HudDlgPrefPopUp#14
 0x529014,1400,SimGui::HudDlgPrefPopUp::SimGui::HudBaseCtrl_vfunc_67,carried:vtable-slot,70,0x52d8b8,gap [size 1400/1400],SimGui::HudDlgPrefPopUp#65
 0x52958c,160,,,,0x52de30,gap [size 164/160],
 0x52962c,8,,,,,,
@@ -6669,12 +6669,12 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x52966c,8,,,,0x52df10,gap [size 8/8],
 0x529674,8,,,,0x52df18,gap [size 8/8],
 0x52967c,8,,,,,,
-0x529684,304,,,,0x52df30,gap [size 304/304],
-0x5297b4,392,SimGui::HudDlgObjectives::onAdd,carried:vtable-override,80,0x52e060,gap [size 392/392],SimGui::HudDlgObjectives#13
-0x52993c,912,,,,0x52e1e8,gap [size 912/912],
-0x529ccc,176,,,,0x52e578,gap [size 176/176],
-0x529d7c,72,SimGui::HudDlgObjectives::onRemove,carried:vtable-override,80,0x52e628,gap [size 72/72],SimGui::HudDlgObjectives#14
-0x529dc4,244,SimGui::HudDlgObjectives::onPreRender,carried:vtable-override,80,0x52e670,gap [size 244/244],SimGui::HudDlgObjectives#43
+0x529684,304,SimGui::HudDlgObjectives::HudDlgObjectives,recon:exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use,30,0x52df30,gap [size 304/304],
+0x5297b4,392,SimGui::HudDlgObjectives::onAdd,recon:exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use,30,0x52e060,gap [size 392/392],SimGui::HudDlgObjectives#13
+0x52993c,912,SimGui::HudDlgObjectives::fillList,recon:exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use,30,0x52e1e8,gap [size 912/912],
+0x529ccc,176,SimGui::HudDlgObjectives::rebuild,recon:exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use,30,0x52e578,gap [size 176/176],
+0x529d7c,72,SimGui::HudDlgObjectives::onRemove,recon:exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use,30,0x52e628,gap [size 72/72],SimGui::HudDlgObjectives#14
+0x529dc4,244,SimGui::HudDlgObjectives::onPreRender,recon:exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use,30,0x52e670,gap [size 244/244],SimGui::HudDlgObjectives#43
 0x529eb8,2724,SimGui::HudDlgObjectives::SimGui::HudBaseCtrl_vfunc_67,carried:vtable-slot,70,0x52e764,gap [size 2720/2724],SimGui::HudDlgObjectives#65
 0x52a95c,48,,,,,,
 0x52a98c,28,,,,,,
@@ -6711,13 +6711,13 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x52c480,8,SimGui::Delegate::vfunc_31,carried:vtable-slot,70,0x530dc4,vtable SimGui::IntroDelegate#31 [same-size],SimGui::Delegate#31
 0x52c488,8,,,,0x530dcc,gap [size 8/8],
 0x52c490,8,,,,0x530dd4,gap [size 8/8],
-0x52c498,48,,,,0x530ddc,gap [size 48/48],
-0x52c4c8,60,,,,0x530e0c,callee of 0x530e94 [same-size],
-0x52c504,76,,,,0x530e48,callee of 0x53148c [same-size],
-0x52c550,796,,,,0x530e94,strings,
-0x52c86c,732,,,,0x5311b0,strings,
-0x52cb48,68,,,,0x53148c,callee of 0x5311b0 [same-size],
-0x52cb8c,124,,,,0x5314d0,strings,
+0x52c498,48,scanXCompare,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),30,0x530ddc,gap [size 48/48],
+0x52c4c8,60,ScanXEntry::ScanXEntry,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),30,0x530e0c,callee of 0x530e94 [same-size],
+0x52c504,76,ScanXEntry::~ScanXEntry,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),30,0x530e48,callee of 0x53148c [same-size],
+0x52c550,796,scanXLoad,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),50,0x530e94,strings,
+0x52c86c,732,scanXWrite,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),50,0x5311b0,strings,
+0x52cb48,68,scanXFlush,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),50,0x53148c,callee of 0x5311b0 [same-size],
+0x52cb8c,124,scanXEcho,recon:exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file),50,0x5314d0,strings,
 0x52cc08,16,,,,,,
 0x52cc18,16,,,,,,
 0x52cc28,48,,,,,,
@@ -6733,33 +6733,33 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x52cdc4,0,,start:extra,,,,
 0x52cdd8,0,,start:extra,,,,
 0x52cde4,0,,start:extra,,,,
-0x52ce00,8,SimGui::HostDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531744,vtable SimGui::HostDelegate#5 [same-size],SimGui::HostDelegate#5
-0x52ce08,8,SimGui::JoinDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53174c,vtable SimGui::JoinDelegate#5 [same-size],SimGui::JoinDelegate#5
-0x52ce10,8,SimGui::SplashDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531754,vtable SimGui::SplashDelegate#5 [same-size],SimGui::SplashDelegate#5
-0x52ce18,8,SimGui::OptionsDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53175c,vtable SimGui::OptionsDelegate#5 [same-size],SimGui::OptionsDelegate#5
-0x52ce20,8,SimGui::MainMenuDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531764,vtable SimGui::MainMenuDelegate#5 [same-size],SimGui::MainMenuDelegate#5
-0x52ce28,8,SimGui::PlayDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53176c,gap [size 8/8],SimGui::PlayDelegate#5
-0x52ce30,8,SimGui::DedicatedDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531774,vtable SimGui::DedicatedDelegate#5 [same-size],SimGui::DedicatedDelegate#5
-0x52ce38,8,SimGui::WaitRoomDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53177c,vtable SimGui::WaitRoomDelegate#5 [same-size],SimGui::WaitRoomDelegate#5
-0x52ce40,8,SimGui::RecPlayerDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531784,vtable SimGui::RecPlayerDelegate#5 [same-size],SimGui::RecPlayerDelegate#5
-0x52ce48,8,SimGui::SPMainDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53178c,vtable SimGui::SPMainDelegate#5 [same-size],SimGui::SPMainDelegate#5
-0x52ce50,8,SimGui::IntroDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531794,vtable SimGui::IntroDelegate#5 [same-size],SimGui::IntroDelegate#5
-0x52ce58,8,SimGui::LoadingDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53179c,vtable SimGui::LoadingDelegate#5 [same-size],SimGui::LoadingDelegate#5
-0x52ce60,8,SimGui::VehLabDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317a4,vtable SimGui::VehLabDelegate#5 [same-size],SimGui::VehLabDelegate#5
-0x52ce68,8,SimGui::VehDepotDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317ac,vtable SimGui::VehDepotDelegate#5 [same-size],SimGui::VehDepotDelegate#5
-0x52ce70,8,SimGui::OmniwebDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317b4,vtable SimGui::OmniwebDelegate#5 [same-size],SimGui::OmniwebDelegate#5
-0x52ce78,8,SimGui::ProfileDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317bc,vtable SimGui::ProfileDelegate#5 [same-size],SimGui::ProfileDelegate#5
-0x52ce80,8,SimGui::SaveLoadDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317c4,vtable SimGui::SaveLoadDelegate#5 [same-size],SimGui::SaveLoadDelegate#5
-0x52ce88,8,SimGui::RecruitDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317cc,vtable SimGui::RecruitDelegate#5 [same-size],SimGui::RecruitDelegate#5
-0x52ce90,8,SimGui::DebriefDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317d4,vtable SimGui::DebriefDelegate#5 [same-size],SimGui::DebriefDelegate#5
-0x52ce98,8,SimGui::SmkCinDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317dc,vtable SimGui::SmkCinDelegate#5 [same-size],SimGui::SmkCinDelegate#5
-0x52cea0,8,SimGui::MapViewDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317e4,vtable SimGui::MapViewDelegate#5 [same-size],SimGui::MapViewDelegate#5
-0x52cea8,8,SimGui::InputConfigDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317ec,vtable SimGui::InputConfigDelegate#5 [same-size],SimGui::InputConfigDelegate#5
-0x52ceb0,8,SimGui::TrainingDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317f4,vtable SimGui::TrainingDelegate#5 [same-size],SimGui::TrainingDelegate#5
-0x52ceb8,8,SimGui::IRCDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x5317fc,vtable SimGui::IRCDelegate#5 [same-size],SimGui::IRCDelegate#5
-0x52cec0,8,SimGui::ScrambleDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531804,vtable SimGui::ScrambleDelegate#5 [same-size],SimGui::ScrambleDelegate#5
-0x52cec8,8,SimGui::TheTeamDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53180c,vtable SimGui::TheTeamDelegate#5 [same-size],SimGui::TheTeamDelegate#5
-0x52ced0,8,SimGui::TutorialDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531814,vtable SimGui::TutorialDelegate#5 [same-size],SimGui::TutorialDelegate#5
+0x52ce00,8,SimGui::HostDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::HostDelegate::Persistent::Base_vfunc_5,30,0x531744,vtable SimGui::HostDelegate#5 [same-size],SimGui::HostDelegate#5
+0x52ce08,8,SimGui::JoinDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::JoinDelegate::Persistent::Base_vfunc_5,30,0x53174c,vtable SimGui::JoinDelegate#5 [same-size],SimGui::JoinDelegate#5
+0x52ce10,8,SimGui::SplashDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::SplashDelegate::Persistent::Base_vfunc_5,30,0x531754,vtable SimGui::SplashDelegate#5 [same-size],SimGui::SplashDelegate#5
+0x52ce18,8,SimGui::OptionsDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::OptionsDelegate::Persistent::Base_vfunc_5,30,0x53175c,vtable SimGui::OptionsDelegate#5 [same-size],SimGui::OptionsDelegate#5
+0x52ce20,8,SimGui::MainMenuDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::MainMenuDelegate::Persistent::Base_vfunc_5,30,0x531764,vtable SimGui::MainMenuDelegate#5 [same-size],SimGui::MainMenuDelegate#5
+0x52ce28,8,SimGui::PlayDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::PlayDelegate::Persistent::Base_vfunc_5,30,0x53176c,gap [size 8/8],SimGui::PlayDelegate#5
+0x52ce30,8,SimGui::DedicatedDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::DedicatedDelegate::Persistent::Base_vfunc_5,30,0x531774,vtable SimGui::DedicatedDelegate#5 [same-size],SimGui::DedicatedDelegate#5
+0x52ce38,8,SimGui::WaitRoomDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::WaitRoomDelegate::Persistent::Base_vfunc_5,30,0x53177c,vtable SimGui::WaitRoomDelegate#5 [same-size],SimGui::WaitRoomDelegate#5
+0x52ce40,8,SimGui::RecPlayerDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::RecPlayerDelegate::Persistent::Base_vfunc_5,30,0x531784,vtable SimGui::RecPlayerDelegate#5 [same-size],SimGui::RecPlayerDelegate#5
+0x52ce48,8,SimGui::SPMainDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::Persistent::Base_vfunc_5,30,0x53178c,vtable SimGui::SPMainDelegate#5 [same-size],SimGui::SPMainDelegate#5
+0x52ce50,8,SimGui::IntroDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::IntroDelegate::Persistent::Base_vfunc_5,30,0x531794,vtable SimGui::IntroDelegate#5 [same-size],SimGui::IntroDelegate#5
+0x52ce58,8,SimGui::LoadingDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::LoadingDelegate::Persistent::Base_vfunc_5,30,0x53179c,vtable SimGui::LoadingDelegate#5 [same-size],SimGui::LoadingDelegate#5
+0x52ce60,8,SimGui::VehLabDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::VehLabDelegate::Persistent::Base_vfunc_5,30,0x5317a4,vtable SimGui::VehLabDelegate#5 [same-size],SimGui::VehLabDelegate#5
+0x52ce68,8,SimGui::VehDepotDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::VehDepotDelegate::Persistent::Base_vfunc_5,30,0x5317ac,vtable SimGui::VehDepotDelegate#5 [same-size],SimGui::VehDepotDelegate#5
+0x52ce70,8,SimGui::OmniwebDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::OmniwebDelegate::Persistent::Base_vfunc_5,30,0x5317b4,vtable SimGui::OmniwebDelegate#5 [same-size],SimGui::OmniwebDelegate#5
+0x52ce78,8,SimGui::ProfileDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::ProfileDelegate::Persistent::Base_vfunc_5,30,0x5317bc,vtable SimGui::ProfileDelegate#5 [same-size],SimGui::ProfileDelegate#5
+0x52ce80,8,SimGui::SaveLoadDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::SaveLoadDelegate::Persistent::Base_vfunc_5,30,0x5317c4,vtable SimGui::SaveLoadDelegate#5 [same-size],SimGui::SaveLoadDelegate#5
+0x52ce88,8,SimGui::RecruitDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::RecruitDelegate::Persistent::Base_vfunc_5,30,0x5317cc,vtable SimGui::RecruitDelegate#5 [same-size],SimGui::RecruitDelegate#5
+0x52ce90,8,SimGui::DebriefDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::DebriefDelegate::Persistent::Base_vfunc_5,30,0x5317d4,vtable SimGui::DebriefDelegate#5 [same-size],SimGui::DebriefDelegate#5
+0x52ce98,8,SimGui::SmkCinDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::SmkCinDelegate::Persistent::Base_vfunc_5,30,0x5317dc,vtable SimGui::SmkCinDelegate#5 [same-size],SimGui::SmkCinDelegate#5
+0x52cea0,8,SimGui::MapViewDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::MapViewDelegate::Persistent::Base_vfunc_5,30,0x5317e4,vtable SimGui::MapViewDelegate#5 [same-size],SimGui::MapViewDelegate#5
+0x52cea8,8,SimGui::InputConfigDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::InputConfigDelegate::Persistent::Base_vfunc_5,30,0x5317ec,vtable SimGui::InputConfigDelegate#5 [same-size],SimGui::InputConfigDelegate#5
+0x52ceb0,8,SimGui::TrainingDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::TrainingDelegate::Persistent::Base_vfunc_5,30,0x5317f4,vtable SimGui::TrainingDelegate#5 [same-size],SimGui::TrainingDelegate#5
+0x52ceb8,8,SimGui::IRCDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::IRCDelegate::Persistent::Base_vfunc_5,30,0x5317fc,vtable SimGui::IRCDelegate#5 [same-size],SimGui::IRCDelegate#5
+0x52cec0,8,SimGui::ScrambleDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::ScrambleDelegate::Persistent::Base_vfunc_5,30,0x531804,vtable SimGui::ScrambleDelegate#5 [same-size],SimGui::ScrambleDelegate#5
+0x52cec8,8,SimGui::TheTeamDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::TheTeamDelegate::Persistent::Base_vfunc_5,30,0x53180c,vtable SimGui::TheTeamDelegate#5 [same-size],SimGui::TheTeamDelegate#5
+0x52ced0,8,SimGui::TutorialDelegate::getClass,recon:exact recon (recon/program/code/persistent.cpp); guess from retail use; carried name was SimGui::TutorialDelegate::Persistent::Base_vfunc_5,30,0x531814,vtable SimGui::TutorialDelegate#5 [same-size],SimGui::TutorialDelegate#5
 0x52ced8,1864,,,,,,
 0x52d620,328,,,,,,
 0x52d768,96,,,,,,
@@ -7072,16 +7072,16 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x53a6e4,84,SimGui::OptionsDelegate::clearOptionTabs,recon:exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use,30,0x53f21c,gap [size 84/84],
 0x53a738,236,apply3DCard,recon:exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use,30,0x53f270,gap [size 256/236],
 0x53a824,8,,,,0x53f370,gap [size 8/8],
-0x53a82c,504,SimGui::MainMenuDelegate::vfunc_32,carried:vtable-slot,70,0x53f378,vtable SimGui::MainMenuDelegate#32 [changed?],SimGui::MainMenuDelegate#32
-0x53aa24,164,,,,0x53f5d8,gap [size 164/164],
-0x53aac8,256,SimGui::MainMenuDelegate::onAdd,carried:vtable-sibling,75,0x53f67c,vtable SimGui::MainMenuDelegate#13 [same-strings],SimGui::MainMenuDelegate#13
-0x53abc8,448,,,,,,SimGui::MainMenuDelegate#23
-0x53ad88,556,,start:status,,,,
+0x53a82c,504,SimGui::MainMenuDelegate::onMessage,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use; carried name was SimGui::MainMenuDelegate::vfunc_32,30,0x53f378,vtable SimGui::MainMenuDelegate#32 [changed?],SimGui::MainMenuDelegate#32
+0x53aa24,164,SimGui::MainMenuDelegate::selectTab,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,30,0x53f5d8,gap [size 164/164],
+0x53aac8,256,SimGui::MainMenuDelegate::onAdd,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,30,0x53f67c,vtable SimGui::MainMenuDelegate#13 [same-strings],SimGui::MainMenuDelegate#13
+0x53abc8,448,SimGui::MainMenuDelegate::preRender,recon:draft; not exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,20,,,SimGui::MainMenuDelegate#23
+0x53ad88,556,SimGui::MainMenuDelegate::onNewContentControl,recon:draft; not exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,20,,,
 0x53afb4,392,,start:status,,,,
-0x53b13c,24,,,,0x53fd7c,strings,
-0x53b154,52,,,,0x53fd94,strings,
-0x53b188,32,SimGui::MainMenuDelegate::processEvent,carried:vtable-override,80,0x53fdc8,vtable SimGui::MainMenuDelegate#8 [same-size],SimGui::MainMenuDelegate#8
-0x53b1a8,144,,,,,,
+0x53b13c,24,SimGui::MainMenuDelegate::onSimMessageEvent,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,30,0x53fd7c,strings,
+0x53b154,52,SimGui::MainMenuDelegate::onSimTimeEvent,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,30,0x53fd94,strings,
+0x53b188,32,SimGui::MainMenuDelegate::processEvent,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,30,0x53fdc8,vtable SimGui::MainMenuDelegate#8 [same-size],SimGui::MainMenuDelegate#8
+0x53b1a8,144,SimGui::MainMenuDelegate::beginLaunch,recon:exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use,30,,,
 0x53b238,24,,start:status,,,,
 0x53b250,0,,start:extra,,,,
 0x53b258,0,,start:extra,,,,
@@ -7092,17 +7092,17 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x53b2f0,0,,start:extra,,,,
 0x53b304,0,,start:extra,,,,
 0x53b310,0,,start:extra,,,,
-0x53b32c,56,,,,,,
-0x53b364,12,,,,,,
-0x53b370,252,,,,,,SimGui::PlayDelegate#13
-0x53b46c,148,SimGui::PlayDelegate::SimGui::Delegate_vfunc_23,carried:vtable-slot,70,0x5400ac,strings,
-0x53b500,16,SimGui::PlayDelegate::onRemove,carried:vtable-sibling,75,0x540140,gap [size 16/16],SimGui::PlayDelegate#14
-0x53b510,8,SimGui::PlayDelegate::processEvent,carried:vtable-override,80,0x540150,gap [size 8/8],SimGui::PlayDelegate#8
-0x53b518,336,,,,0x540158,strings,
-0x53b668,208,SimGui::PlayDelegate::vfunc_32,carried:vtable-slot,70,0x5402a8,gap [size 208/208],
-0x53b738,92,SimGui::PlayDelegate::SimGui::Delegate_vfunc_27,carried:vtable-slot,70,0x540378,gap [size 92/92],
-0x53b794,88,SimGui::PlayDelegate::SimGui::Delegate_vfunc_28,carried:vtable-slot,70,0x5403d4,strings,
-0x53b7ec,272,,,,0x54042c,strings,
+0x53b32c,56,SimGui::PlayDelegate::PlayDelegate,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,,,
+0x53b364,12,SimGui::PlayDelegate::onMessage,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,,,
+0x53b370,252,SimGui::PlayDelegate::onAdd,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,,,SimGui::PlayDelegate#13
+0x53b46c,148,SimGui::PlayDelegate::preRender,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use; carried name was SimGui::PlayDelegate::SimGui::Delegate_vfunc_23,30,0x5400ac,strings,
+0x53b500,16,SimGui::PlayDelegate::onRemove,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,0x540140,gap [size 16/16],SimGui::PlayDelegate#14
+0x53b510,8,SimGui::PlayDelegate::processEvent,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,0x540150,gap [size 8/8],SimGui::PlayDelegate#8
+0x53b518,336,SimGui::PlayDelegate::onEscape,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,0x540158,strings,
+0x53b668,208,SimGui::PlayDelegate::onKeyDown,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use; carried name was SimGui::PlayDelegate::vfunc_32,30,0x5402a8,gap [size 208/208],
+0x53b738,92,SimGui::PlayDelegate::onDialogPush,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use; carried name was SimGui::PlayDelegate::SimGui::Delegate_vfunc_27,30,0x540378,gap [size 92/92],
+0x53b794,88,SimGui::PlayDelegate::onDialogPop,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use; carried name was SimGui::PlayDelegate::SimGui::Delegate_vfunc_28,30,0x5403d4,strings,
+0x53b7ec,272,exitToShell,recon:exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use,30,0x54042c,strings,
 0x53b8fc,104,SimGui::PlayDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x54053c,gap [size 104/104],
 0x53b964,8,,,,0x5405a4,gap [size 8/8],
 0x53b96c,8,,,,0x5405ac,gap [size 8/8],
@@ -7174,22 +7174,22 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x53f2b0,0,,start:extra,,,,
 0x53f2c4,0,,start:extra,,,,
 0x53f2d0,0,,start:extra,,,,
-0x53f2ec,76,,,,,,
-0x53f338,88,SimGui::SPMainDelegate::onAdd,carried:vtable-sibling,75,0x5440a4,vtable SimGui::SPMainDelegate#13 [same-strings],SimGui::SPMainDelegate#13
-0x53f390,208,,,,,,SimGui::SPMainDelegate#23
-0x53f460,192,,start:status,,,,
-0x53f520,776,,,,0x54428c,strings,
-0x53f828,788,SimGui::SPMainDelegate::vfunc_32,carried:vtable-slot,70,0x544594,vtable SimGui::SPMainDelegate#32 [same-strings],SimGui::SPMainDelegate#32
-0x53fb3c,300,,,,0x5448a8,strings,
-0x53fc68,384,SimGui::SPMainDelegate::SimGui::Delegate_vfunc_25,carried:vtable-slot,70,0x5449d4,vtable SimGui::SPMainDelegate#25 [same-strings],SimGui::SPMainDelegate#25
-0x53fde8,12,SimGui::SPMainDelegate::SimGui::Delegate_vfunc_24,carried:vtable-slot,70,0x544b54,vtable SimGui::SPMainDelegate#24 [same-size],SimGui::SPMainDelegate#24
-0x53fdf4,136,,,,0x544b60,callee of 0x5449d4 [same-size],
-0x53fe7c,56,,,,0x544be8,callee of 0x5449d4 [same-size],
-0x53feb4,492,,,,0x544c20,callee of 0x544be8 [same-size],
-0x5400a0,1428,SimGui::SPMainDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x544e10,vtable SimGui::SPMainDelegate#29 [same-strings],SimGui::SPMainDelegate#29
-0x540634,292,SimGui::SPMainDelegate::SimGui::Delegate_vfunc_27,carried:vtable-slot,70,0x5453a4,vtable SimGui::SPMainDelegate#27 [same-size],SimGui::SPMainDelegate#27
-0x540758,136,SimGui::SPMainDelegate::SimGui::Delegate_vfunc_28,carried:vtable-slot,70,0x5454c8,vtable SimGui::SPMainDelegate#28 [same-strings],SimGui::SPMainDelegate#28
-0x5407e0,60,,,,0x545550,strings,
+0x53f2ec,76,SimGui::SPMainDelegate::SPMainDelegate,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,,,
+0x53f338,88,SimGui::SPMainDelegate::onAdd,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,0x5440a4,vtable SimGui::SPMainDelegate#13 [same-strings],SimGui::SPMainDelegate#13
+0x53f390,208,SimGui::SPMainDelegate::preRender,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,,,SimGui::SPMainDelegate#23
+0x53f460,192,SimGui::SPMainDelegate::selectTab,recon:draft; not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,20,,,
+0x53f520,776,SimGui::startSingleGame,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,0x54428c,strings,
+0x53f828,788,SimGui::SPMainDelegate::onMessage,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::vfunc_32,30,0x544594,vtable SimGui::SPMainDelegate#32 [same-strings],SimGui::SPMainDelegate#32
+0x53fb3c,300,SimGui::playIntroCinematic,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,0x5448a8,strings,
+0x53fc68,384,SimGui::SPMainDelegate::onGainDelegation,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::SimGui::Delegate_vfunc_25,30,0x5449d4,vtable SimGui::SPMainDelegate#25 [same-strings],SimGui::SPMainDelegate#25
+0x53fde8,12,SimGui::SPMainDelegate::onLoseDelegation,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::SimGui::Delegate_vfunc_24,30,0x544b54,vtable SimGui::SPMainDelegate#24 [same-size],SimGui::SPMainDelegate#24
+0x53fdf4,136,SimGui::SPMainDelegate::registerMissionName,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,0x544b60,callee of 0x5449d4 [same-size],
+0x53fe7c,56,SimGui::SPMainDelegate::noteMissionPlanet,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,0x544be8,callee of 0x5449d4 [same-size],
+0x53feb4,492,SimGui::SPMainDelegate::tallyPilotVehicles,recon:draft; not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,20,0x544c20,callee of 0x544be8 [same-size],
+0x5400a0,1428,SimGui::SPMainDelegate::onNewContentControl,recon:draft; not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::SimGui::Delegate_vfunc_29,20,0x544e10,vtable SimGui::SPMainDelegate#29 [same-strings],SimGui::SPMainDelegate#29
+0x540634,292,SimGui::SPMainDelegate::onDialogPush,recon:draft; not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::SimGui::Delegate_vfunc_27,20,0x5453a4,vtable SimGui::SPMainDelegate#27 [same-size],SimGui::SPMainDelegate#27
+0x540758,136,SimGui::SPMainDelegate::onDialogPop,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use; carried name was SimGui::SPMainDelegate::SimGui::Delegate_vfunc_28,30,0x5454c8,vtable SimGui::SPMainDelegate#28 [same-strings],SimGui::SPMainDelegate#28
+0x5407e0,60,SimGui::SPMainDelegate::leave,recon:exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use,30,0x545550,strings,
 0x54081c,8,,,,0x54558c,gap [size 8/8],
 0x540824,56,SimGui::IntroDelegate::vfunc_32,carried:vtable-slot,70,0x545594,vtable SimGui::IntroDelegate#32 [same-size],SimGui::IntroDelegate#32
 0x54085c,24,,,,0x5455cc,callee of 0x545594 [same-size],
@@ -7256,15 +7256,15 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x541520,0,,start:extra,,,,
 0x541534,0,,start:extra,,,,
 0x541540,0,,start:extra,,,,
-0x54155c,56,,,,,,
-0x541594,4,,,,0x546304,vtable SimGui::OmniwebDelegate#25 [same-size],SimGui::OmniwebDelegate#25
-0x541598,24,SimGui::OmniwebDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x546308,vtable SimGui::OmniwebDelegate#29 [same-size],SimGui::OmniwebDelegate#29
-0x5415b0,60,SimGui::OmniwebDelegate::onAdd,carried:vtable-sibling,75,0x546320,vtable SimGui::OmniwebDelegate#13 [same-strings],SimGui::OmniwebDelegate#13
-0x5415ec,8,SimGui::OmniwebDelegate::onRemove,carried:vtable-sibling,75,0x54635c,vtable SimGui::OmniwebDelegate#14 [same-size],SimGui::OmniwebDelegate#14
-0x5415f4,132,,,,0x546364,callee of 0x546308 [same-size],
-0x541678,152,SimGui::OmniwebDelegate::vfunc_32,carried:vtable-slot,70,0x5463e8,vtable SimGui::OmniwebDelegate#32 [same-size],SimGui::OmniwebDelegate#32
-0x541710,136,,,,0x546480,callee of 0x546308 [same-size],
-0x541798,188,,,,0x546508,callee of 0x5463e8 [same-size],
+0x54155c,56,SimGui::OmniwebDelegate::OmniwebDelegate,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,30,,,
+0x541594,4,SimGui::OmniwebDelegate::onGainDelegation,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,30,0x546304,vtable SimGui::OmniwebDelegate#25 [same-size],SimGui::OmniwebDelegate#25
+0x541598,24,SimGui::OmniwebDelegate::onNewContentControl,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use; carried name was SimGui::OmniwebDelegate::SimGui::Delegate_vfunc_29,30,0x546308,vtable SimGui::OmniwebDelegate#29 [same-size],SimGui::OmniwebDelegate#29
+0x5415b0,60,SimGui::OmniwebDelegate::onAdd,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,30,0x546320,vtable SimGui::OmniwebDelegate#13 [same-strings],SimGui::OmniwebDelegate#13
+0x5415ec,8,SimGui::OmniwebDelegate::onRemove,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,30,0x54635c,vtable SimGui::OmniwebDelegate#14 [same-size],SimGui::OmniwebDelegate#14
+0x5415f4,132,SimGui::OmniwebDelegate::setMode,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,30,0x546364,callee of 0x546308 [same-size],
+0x541678,152,SimGui::OmniwebDelegate::onMessage,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use; carried name was SimGui::OmniwebDelegate::vfunc_32,30,0x5463e8,vtable SimGui::OmniwebDelegate#32 [same-size],SimGui::OmniwebDelegate#32
+0x541710,136,SimGui::OmniwebDelegate::updateVideo,recon:draft; not exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,20,0x546480,callee of 0x546308 [same-size],
+0x541798,188,SimGui::OmniwebDelegate::updateText,recon:exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use,30,0x546508,callee of 0x5463e8 [same-size],
 0x541854,8,,,,,,
 0x54185c,24,,start:status,,,,
 0x541874,0,,start:extra,,,,
@@ -7276,23 +7276,23 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x541914,0,,start:extra,,,,
 0x541928,0,,start:extra,,,,
 0x541934,0,,start:extra,,,,
-0x541950,56,,,,,,
-0x541988,220,SimGui::SaveLoadDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x5466f8,vtable SimGui::SaveLoadDelegate#29 [same-strings],SimGui::SaveLoadDelegate#29
-0x541a64,60,SimGui::SaveLoadDelegate::onAdd,carried:vtable-sibling,75,0x5467d4,vtable SimGui::SaveLoadDelegate#13 [same-strings],SimGui::SaveLoadDelegate#13
-0x541aa0,240,,,,0x546810,callee of 0x5466f8 [same-size],
-0x541b90,164,,,,0x546900,strings,
-0x541c34,160,,,,0x5469a4,callee of 0x5470a0 [same-size],
-0x541cd4,400,,,,0x546a44,callee of 0x5466f8 [same-strings],
-0x541e64,84,SaveLoadDelegate::doSave,carried:code-analysis,60,0x546bd4,callee of 0x547124 [same-size],
-0x541eb8,516,,,,0x546c28,callee of 0x5466f8 [same-size],
-0x5420bc,184,SaveLoadDelegate::onSave,carried:code-analysis,55,0x546e2c,strings,
-0x542174,112,,,,0x546ee4,gap [size 112/112],
-0x5421e4,84,,,,0x546f54,strings,
-0x542238,40,,,,0x546fa8,strings,
-0x542260,44,,,,0x546fd0,gap [size 44/44],
-0x54228c,164,SimGui::SaveLoadDelegate::vfunc_32,carried:vtable-slot,70,0x546ffc,vtable SimGui::SaveLoadDelegate#32 [same-size],SimGui::SaveLoadDelegate#32
-0x542330,132,SimGui::SaveLoadDelegate::SimGui::Delegate_vfunc_28,carried:vtable-slot,70,0x5470a0,vtable SimGui::SaveLoadDelegate#28 [same-strings],SimGui::SaveLoadDelegate#28
-0x5423b4,52,SimGui::SaveLoadDelegate::SimGui::Delegate_vfunc_23,carried:vtable-slot,70,0x547124,vtable SimGui::SaveLoadDelegate#23 [same-strings],SimGui::SaveLoadDelegate#23
+0x541950,56,SimGui::SaveLoadDelegate::SaveLoadDelegate,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,,,
+0x541988,220,SimGui::SaveLoadDelegate::onNewContentControl,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use; carried name was SimGui::SaveLoadDelegate::SimGui::Delegate_vfunc_29,30,0x5466f8,vtable SimGui::SaveLoadDelegate#29 [same-strings],SimGui::SaveLoadDelegate#29
+0x541a64,60,SimGui::SaveLoadDelegate::onAdd,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x5467d4,vtable SimGui::SaveLoadDelegate#13 [same-strings],SimGui::SaveLoadDelegate#13
+0x541aa0,240,SimGui::SaveLoadDelegate::setPage,recon:draft; not exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,20,0x546810,callee of 0x5466f8 [same-size],
+0x541b90,164,SimGui::SaveLoadDelegate::refreshFileList,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546900,strings,
+0x541c34,160,SimGui::SaveLoadDelegate::getFileName,recon:draft; not exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,20,0x5469a4,callee of 0x5470a0 [same-size],
+0x541cd4,400,SimGui::SaveLoadDelegate::showInfo,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546a44,callee of 0x5466f8 [same-strings],
+0x541e64,84,SimGui::SaveLoadDelegate::doSave,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use; carried name was SaveLoadDelegate::doSave,30,0x546bd4,callee of 0x547124 [same-size],
+0x541eb8,516,SimGui::SaveLoadDelegate::selectionChanged,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546c28,callee of 0x5466f8 [same-size],
+0x5420bc,184,SimGui::SaveLoadDelegate::onSave,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use; carried name was SaveLoadDelegate::onSave,30,0x546e2c,strings,
+0x542174,112,SimGui::SaveLoadDelegate::onLoad,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546ee4,gap [size 112/112],
+0x5421e4,84,SimGui::SaveLoadDelegate::onDelete,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546f54,strings,
+0x542238,40,SimGui::SaveLoadDelegate::leave,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546fa8,strings,
+0x542260,44,SimGui::SaveLoadDelegate::onCancel,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use,30,0x546fd0,gap [size 44/44],
+0x54228c,164,SimGui::SaveLoadDelegate::onMessage,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use; carried name was SimGui::SaveLoadDelegate::vfunc_32,30,0x546ffc,vtable SimGui::SaveLoadDelegate#32 [same-size],SimGui::SaveLoadDelegate#32
+0x542330,132,SimGui::SaveLoadDelegate::onDialogPop,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use; carried name was SimGui::SaveLoadDelegate::SimGui::Delegate_vfunc_28,30,0x5470a0,vtable SimGui::SaveLoadDelegate#28 [same-strings],SimGui::SaveLoadDelegate#28
+0x5423b4,52,SimGui::SaveLoadDelegate::preRender,recon:exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use; carried name was SimGui::SaveLoadDelegate::SimGui::Delegate_vfunc_23,30,0x547124,vtable SimGui::SaveLoadDelegate#23 [same-strings],SimGui::SaveLoadDelegate#23
 0x5423e8,8,,,,,,
 0x5423f0,24,,start:status,,,,
 0x542408,0,,start:extra,,,,
@@ -7304,17 +7304,17 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5424a8,0,,start:extra,,,,
 0x5424bc,0,,start:extra,,,,
 0x5424c8,0,,start:extra,,,,
-0x5424e4,112,,,,,,
-0x542554,100,SimGui::DebriefDelegate::SimGui::Delegate_vfunc_23,carried:vtable-slot,70,0x5472c4,vtable SimGui::DebriefDelegate#23 [same-strings],SimGui::DebriefDelegate#23
-0x5425b8,72,SimGui::DebriefDelegate::onRemove,carried:vtable-sibling,75,0x547328,vtable SimGui::DebriefDelegate#14 [same-size],SimGui::DebriefDelegate#14
-0x542600,312,SimGui::DebriefDelegate::vfunc_32,carried:vtable-slot,70,0x547370,vtable SimGui::DebriefDelegate#32 [same-size],SimGui::DebriefDelegate#32
+0x5424e4,112,SimGui::DebriefDelegate::DebriefDelegate,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,,,
+0x542554,100,SimGui::DebriefDelegate::preRender,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use; carried name was SimGui::DebriefDelegate::SimGui::Delegate_vfunc_23,30,0x5472c4,vtable SimGui::DebriefDelegate#23 [same-strings],SimGui::DebriefDelegate#23
+0x5425b8,72,SimGui::DebriefDelegate::onRemove,recon:draft; not exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,20,0x547328,vtable SimGui::DebriefDelegate#14 [same-size],SimGui::DebriefDelegate#14
+0x542600,312,SimGui::DebriefDelegate::onMessage,recon:draft; not exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use; carried name was SimGui::DebriefDelegate::vfunc_32,20,0x547370,vtable SimGui::DebriefDelegate#32 [same-size],SimGui::DebriefDelegate#32
 0x542738,1796,,,,0x5474a8,gap [size 1796/1796],
-0x542e3c,624,SimGui::DebriefDelegate::onAdd,carried:vtable-sibling,75,0x547bac,vtable SimGui::DebriefDelegate#13 [same-strings],SimGui::DebriefDelegate#13
-0x5430ac,296,,,,0x547e1c,gap [size 296/296],
-0x5431d4,180,,,,0x547f44,gap [size 180/180],
-0x543288,108,,,,0x547ff8,gap [size 108/108],
-0x5432f4,220,,,,0x548064,gap [size 220/220],
-0x5433d0,168,,,,0x548140,gap [size 168/168],
+0x542e3c,624,SimGui::DebriefDelegate::onAdd,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,0x547bac,vtable SimGui::DebriefDelegate#13 [same-strings],SimGui::DebriefDelegate#13
+0x5430ac,296,SimGui::DebriefDelegate::addTextWrap,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,0x547e1c,gap [size 296/296],
+0x5431d4,180,SimGui::DebriefDelegate::addSimpleText,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,0x547f44,gap [size 180/180],
+0x543288,108,SimGui::DebriefDelegate::addPanel,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,0x547ff8,gap [size 108/108],
+0x5432f4,220,SimGui::DebriefDelegate::addTextFormat,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,0x548064,gap [size 220/220],
+0x5433d0,168,SimGui::DebriefDelegate::addBulletText,recon:exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use,30,0x548140,gap [size 168/168],
 0x543478,14764,SimGui::DebriefDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x5481e8,vtable SimGui::DebriefDelegate#29 [same-strings],SimGui::DebriefDelegate#29
 0x546e24,8,,,,,,
 0x546e2c,24,,start:status,,,,
@@ -7634,8 +7634,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x552c48,816,missionBriefEcho,recon:exact recon (recon/program/code/missionBrief_p1.cpp); guess from retail use,30,0x5582c0,strings,
 0x552f78,88,,,,0x5585f0,callee of 0x5586a4 [same-size],
 0x552fd0,92,,,,0x558648,callee of 0x5586a4 [same-size],
-0x55302c,452,,,,0x5586a4,callee of 0x479840 [same-size],
-0x5531f0,12,,,,0x558868,callee of 0x558074 [same-size],
+0x55302c,452,Reporter::report,recon:exact recon (recon/program/code/missionBrief_p2.cpp); guess from retail use,30,0x5586a4,callee of 0x479840 [same-size],
+0x5531f0,12,Reporter::reset,recon:exact recon (recon/program/code/missionBrief_p2.cpp); guess from retail use,30,0x558868,callee of 0x558074 [same-size],
 0x5531fc,88,,,,0x558874,gap [size 88/88],
 0x553254,92,,,,0x5588cc,gap [size 92/92],
 0x5532b0,48,,,,0x558928,gap [size 48/48],
@@ -7752,7 +7752,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5589cc,20,ChatScheduler::onRemove,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,0x55e134,vtable ChatScheduler#14 [same-size],ChatScheduler#14
 0x5589e0,296,,,,0x55e148,callee of 0x55e134 [same-size],
 0x558b08,148,ChatScheduler::onGroupAdd,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,,,ChatScheduler#15
-0x558b9c,912,ChatScheduler::updateChannel,"prerelease text: 0230 0x52e78c prints ""ChatScheduler::updateChannel: %i/%s""; same call shape as retail (retail larger: censor code; $pref::ChatCensor anchor); was ChatScheduler::playQueued",40,,,
+0x558b9c,912,ChatScheduler::updateChannel,recon:prerelease text (2026-11-30): build 0230 0x52e78c prints 'ChatScheduler::updateChannel: %i/%s'; same call shape (retail larger: censor code); was playQueued (20),40,,,
 0x558f2c,1020,,start:status,,,,
 0x559328,404,ChatScheduler::onChannelEvent,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,,,
 0x5594bc,224,ChatScheduler::onTimer,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,,,
@@ -8268,18 +8268,18 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x564e88,72,Persistent::Base::openDictionary,tribes:relinked,85,0x57687c,callee of 0x6c0238 [same-size],
 0x564ed0,52,Persistent::Base::closeDictionary,tribes:relinked,85,0x5768c4,callee of 0x6c0238 [same-size],
 0x564f04,88,Persistent::Base::fileLoad,tribes:relinked,85,0x5768f8,callee of 0x6c0238 [same-size],
-0x564f5c,12,Persistent::Base::read,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::Base::vfunc_0,75,0x576950,vtable PlayerSelectVehicleEvent#0 [same-size],Persistent::Base#0
-0x564f68,12,Persistent::Base::write,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::Base::vfunc_1,75,0x57695c,vtable PlayerSelectVehicleEvent#1 [same-size],Persistent::Base#1
+0x564f5c,12,Persistent::Base::read,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,75,0x576950,vtable PlayerSelectVehicleEvent#0 [same-size],Persistent::Base#0
+0x564f68,12,Persistent::Base::write,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,75,0x57695c,vtable PlayerSelectVehicleEvent#1 [same-size],Persistent::Base#1
 0x564f74,4,Persistent::Base::initPersistFields,tribes:relinked,85,0x576968,callee of 0x5c248c [same-size],
 0x564f78,92,Persistent::Base::fileStore,tribes:relinked,85,0x57696c,callee of 0x6c0238 [same-size],
 0x564fd4,564,Persistent::Base::load,tribes:relinked,85,0x5769c8,callee of 0x5921c4 [same-size],
 0x565208,4,Persistent::Base::vfunc_5,carried:vtable-slot,70,0x576bfc,vtable SimCameraOrbit#5 [same-size],Persistent::Base#5
 0x56520c,692,Persistent::Base::store,tribes:relinked,85,,,
-0x5654c0,8,Persistent::Base::readVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::Base::vfunc_3,85,0x576ee0,vtable WeaponArrayMountEvent#3 [same-size],Persistent::Base#3
-0x5654c8,4,Persistent::Base::writeVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::Base::vfunc_4,85,0x576ee8,vtable WeaponArrayMountEvent#4 [same-size],Persistent::Base#4
-0x5654cc,4,Persistent::Base::version,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::Base::vfunc_2,85,0x576eec,vtable WeaponArrayMountEvent#2 [same-size],Persistent::Base#2
-0x5654d0,44,Persistent::VersionedBase::readVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::VersionedBase::Persistent::Base_vfunc_3,85,0x576ef0,vtable GridBlock#3 [same-size],Persistent::VersionedBase#3
-0x5654fc,48,Persistent::VersionedBase::writeVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Persistent::VersionedBase::Persistent::Base_vfunc_4,85,0x576f1c,vtable GridBlock#4 [same-size],Persistent::VersionedBase#4
+0x5654c0,8,Persistent::Base::readVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x576ee0,vtable WeaponArrayMountEvent#3 [same-size],Persistent::Base#3
+0x5654c8,4,Persistent::Base::writeVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x576ee8,vtable WeaponArrayMountEvent#4 [same-size],Persistent::Base#4
+0x5654cc,4,Persistent::Base::version,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x576eec,vtable WeaponArrayMountEvent#2 [same-size],Persistent::Base#2
+0x5654d0,44,Persistent::VersionedBase::readVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x576ef0,vtable GridBlock#3 [same-size],Persistent::VersionedBase#3
+0x5654fc,48,Persistent::VersionedBase::writeVersion,recon:GUESS from the June 1999 MSVC debug build: persist.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x576f1c,vtable GridBlock#4 [same-size],Persistent::VersionedBase#4
 0x56552c,32,DataFieldManager::registerType,tribes:relinked,85,0x576f4c,callee of 0x554998 [same-size],
 0x56554c,40,DataFieldManager::setData,tribes:relinked,85,0x576f6c,callee of 0x556200 [same-size],
 0x565574,32,DataFieldManager::getData,tribes:relinked,85,0x576f94,callee of 0x556058 [same-size],
@@ -11819,22 +11819,22 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5fdfc8,1044,ITRRender::renderSurfacesOGL,tribes:relinked,85,,,
 0x5fe3dc,44,,,,,,
 0x5fe408,40,,,,,,
-0x5fe430,100,,,,,,
-0x5fe494,56,,,,0x61dd04,callee of 0x6b70cc [same-size],
-0x5fe4cc,668,,,,,,
-0x5fe768,1112,,start:status,,,,
-0x5febc0,124,,,,,,
-0x5fec3c,1308,,,,,,
-0x5ff158,280,,start:status,,,,
-0x5ff270,256,,,,,,
-0x5ff370,468,,,,,,
-0x5ff544,536,,,,,,
-0x5ff75c,636,,start:status,,,,
-0x5ff9d8,344,,,,,,
-0x5ffb30,516,,,,,,
-0x5ffd34,524,,,,,,
-0x5fff40,1124,,start:status,,,,
-0x6003a4,0,,start:extra,,,,
+0x5fe430,100,ITRCollision::ITRCollision,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5fe494,56,ITRCollision::~ITRCollision,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,0x61dd04,callee of 0x6b70cc [same-size],
+0x5fe4cc,668,ITRCollision::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5fe768,1112,ITRCollision::collideTube,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5febc0,124,ITRCollision::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5fec3c,1308,ITRCollision::collideLine,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ff158,280,ITRCollision::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ff270,256,ITRCollision::collideSphere,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ff370,468,ITRCollision::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ff544,536,ITRCollision::collideBox,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ff75c,636,ITRCollision::ITRPolyBSPClip::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ff9d8,344,ITRCollision::pickSurface,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ffb30,516,ITRCollision::collideLeaf,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5ffd34,524,ITRCollision::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x5fff40,1124,ITRCollision::collide,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
+0x6003a4,0,ITRCollision::findSurface,recon:exact recon (recon/interior/code/itrcollision.cpp); guess from retail use,30,,,
 0x6004f8,24,,,,,,
 0x600510,72,,,,,,
 0x600558,48,,,,0x61fdf4,callee of 0x61dd04 [same-size],
@@ -12485,17 +12485,17 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x625d7c,120,GFXDevice::prevRes,tribes:relinked,85,0x6456a0,vtable GFXGlideDevice#6 [same-size],GFXDevice#6
 0x625df4,216,GFXDevice::closestRes,tribes:relinked,85,0x645718,vtable GFXGlideDevice#2 [same-size],GFXDevice#2
 0x625ecc,544,GFXGlideDevice::GFXGlideDevice,tribes:relinked,85,0x6457f0,callee of 0x645b08 [same-size],
-0x6260ec,60,GFXGlideDevice::~GFXGlideDevice,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was GFXGlideDevice::GFXDevice_vfunc_1,85,0x645a10,vtable GFXGlideDevice#1 [same-size],GFXGlideDevice#1
-0x626128,28,GFXGlideDevice::lock,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was GFXGlideDevice::GFXDevice_vfunc_11,85,0x645a4c,vtable GFXGlideDevice#11 [same-size],GFXGlideDevice#11
+0x6260ec,60,GFXGlideDevice::~GFXGlideDevice,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x645a10,vtable GFXGlideDevice#1 [same-size],GFXGlideDevice#1
+0x626128,28,GFXGlideDevice::lock,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x645a4c,vtable GFXGlideDevice#11 [same-size],GFXGlideDevice#11
 0x626144,4,GFXGlideDevice::unlock,tribes:relinked,85,0x645a68,vtable GFXGlideDevice#12 [same-size],GFXGlideDevice#12
 0x626148,8,GFXGlideDevice::modeSwitch,carried:vtable-sibling,75,0x645a6c,vtable GFXGlideDevice#9 [same-size],GFXGlideDevice#9
 0x626150,108,GFXGlideDevice::enumerateModes,tribes:relinked,85,0x645a74,strings,
 0x6261bc,40,GFXGlideDevice::create,tribes:relinked,85,0x645b08,callee of 0x64542c [same-size],
-0x6261e4,16,GFXGlideDevice::flip,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was GFXGlideDevice::GFXDevice_vfunc_10,85,0x645b30,vtable GFXGlideDevice#10 [same-size],GFXGlideDevice#10
+0x6261e4,16,GFXGlideDevice::flip,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x645b30,vtable GFXGlideDevice#10 [same-size],GFXGlideDevice#10
 0x6261f4,44,GFXGlideDevice::enable,carried:vtable-sibling,75,0x645b40,vtable GFXGlideDevice#7 [same-size],GFXGlideDevice#7
 0x626220,32,GFXGlideDevice::disable,carried:vtable-sibling,75,0x645b6c,vtable GFXGlideDevice#8 [same-size],GFXGlideDevice#8
 0x626240,48,GFXGlideDevice::setResolution,carried:vtable-sibling,75,0x645b8c,vtable GFXGlideDevice#4 [same-size],GFXGlideDevice#4
-0x626270,4,GFXGlideDevice::getSurface,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was GFXGlideDevice::GFXDevice_vfunc_13,85,0x645bbc,vtable GFXGlideDevice#13 [same-size],GFXGlideDevice#13
+0x626270,4,GFXGlideDevice::getSurface,recon:GUESS from the June 1999 MSVC debug build: gglidedev.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x645bbc,vtable GFXGlideDevice#13 [same-size],GFXGlideDevice#13
 0x626274,320,GFXGlideDevice::setResolution,tribes:relinked,85,0x645bc0,callee of 0x645b8c [same-size],
 0x6263b4,12,GFXGlideDevice::messageSurface,carried:vtable-sibling,75,0x645d00,vtable GFXGlideDevice#14 [same-size],GFXGlideDevice#14
 0x6263c0,4,GFXGlideDevice::isVirtualFS,carried:vtable-sibling,75,0x645d0c,vtable GFXGlideDevice#3 [same-size],GFXGlideDevice#3
@@ -12519,7 +12519,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x626b80,700,Surface::create,carried:verified,95,0x6464cc,gap [size 700/700],
 0x626e3c,40,Surface::setSurfaceAlphaBlend,carried:verified,68,0x646788,vtable Glide::Surface#15 [same-size],Glide::Surface#15
 0x626e64,12,Surface::_setGamma,carried:verified,68,0x6467b0,vtable Glide::Surface#1 [same-size],Glide::Surface#1
-0x626e70,116,Glide::Surface::~Surface,recon:GUESS from the June 1999 MSVC debug build: glidesfc.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Glide::Surface::GFXSurface_vfunc_4,85,0x6467bc,vtable Glide::Surface#4 [same-size],Glide::Surface#4
+0x626e70,116,Glide::Surface::~Surface,recon:GUESS from the June 1999 MSVC debug build: glidesfc.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x6467bc,vtable Glide::Surface#4 [same-size],Glide::Surface#4
 0x626ee4,88,Glide::SetZTest,tribes:relinked,85,,,
 0x626f3c,52,Glide::ClearZBuffer,tribes:relinked,85,,,
 0x626f70,0,Glide::fxSetShadeNone,tribes:relinked,85,,,
@@ -12563,7 +12563,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x6282ec,128,Glide::SetTextureMap,tribes:relinked,85,,,
 0x62836c,76,,start:status,,,,
 0x6283b8,16,Glide::numPendingFlips,tribes:relinked,85,0x647d00,callee of 0x647d10 [same-size],
-0x6283c8,380,Glide::Surface::flip,recon:GUESS from the June 1999 MSVC debug build: glidesfc.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26; carried name was Glide::Surface::GFXSurface_vfunc_8,85,0x647d10,vtable Glide::Surface#8 [same-size],Glide::Surface#8
+0x6283c8,380,Glide::Surface::flip,recon:GUESS from the June 1999 MSVC debug build: glidesfc.obj; alignment tier A (scripts/june_names_retail.py; tables/msvc1999_names_retail.csv); lead checked 2026-11-26,85,0x647d10,vtable Glide::Surface#8 [same-size],Glide::Surface#8
 0x628544,64,Glide::ClearScreen,recon:Tribes Dgfx/code/glidesfc.cpp ClearScreen(GFXSurface*; DWORD) compiles to these exact 61 bytes (port_file glidesfc; 2026-11-23); it calls grBufferClear = glidein.cpp _DATA+0x30 = retail 0x701ab4; the twin name GFXGlideDevice::clearToIndex was a wrong guess,95,,,
 0x628584,24,Glide::SetTextureHandle,tribes:relinked,85,,,
 0x62859c,32,Glide::validateLightMapSize,tribes:relinked,85,,,
@@ -13855,46 +13855,46 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x65d3ec,44,,,,,,
 0x65d418,216,,,,,,
 0x65d4f0,176,,,,,,
-0x65d5a0,3172,,start:status,,,,
-0x65e204,400,,start:status,,,,
-0x65e394,644,,,,,,
-0x65e618,3072,,,,,,
-0x65f218,956,,start:status,,,,
-0x65f5d4,188,,,,,,
-0x65f690,84,SimVolumetric::BoxRenderDmlImage::BoxRenderDmlImage,carried:verified,68,0x681908,vtable SimVolumetric::BoxRenderDmlImage#0 [same-size],SimVolumetric::BoxRenderDmlImage#0
-0x65f6e4,244,SimVolumetric::SimVolumetric,carried:verified,77,0x68195c,gap [size 244/244],
-0x65f7d8,36,SimVolumetric::getAlphaBlend,carried:verified,68,0x681a50,vtable SimVolumetric#42 [same-size],SimVolumetric#42
-0x65f7fc,92,SimVolumetric::SimVolumetric,carried:verified,41,0x681a74,gap [size 92/92],SimVolumetric#7
-0x65f858,252,SimVolumetric::get_display_box,carried:verified,50,0x681ad0,callee of 0x681bcc [same-size],
-0x65f954,124,SimVolumetric::set_bounding_box,carried:verified,77,0x681bcc,callee of 0x681cb8 [same-size],
-0x65f9d0,112,SimVolumetric::initTransform,carried:verified,50,0x681c48,callee of 0x683090 [same-size],
-0x65fa40,8,SimVolumetric::syncBoxes,carried:verified,77,0x681cb8,callee of 0x682718 [same-size],
-0x65fa48,124,SimVolumetric::setFileName,carried:verified,77,0x681cc0,callee of 0x682da4 [same-size],
-0x65fac4,244,SimVolumetric::loadDml,carried:verified,77,0x681d3c,callee of 0x682718 [same-size],
-0x65fbb8,24,SimVolumetric::enable_editing,carried:verified,50,0x681e30,callee of 0x682774 [same-size],
-0x65fbd0,28,SimVolumetric::enable_playing,carried:verified,50,0x681e48,callee of 0x682774 [same-size],
-0x65fbec,12,SimVolumetric::fetchTagString,carried:verified,77,0x681e64,callee of 0x681f58 [same-size],
-0x65fbf8,92,SimVolumetric::string_to_bits,carried:verified,77,0x681e70,gap [size 92/92],
-0x65fc54,140,SimVolumetric::bits_to_string,carried:verified,77,0x681ecc,callee of 0x681f58 [same-size],
-0x65fce0,960,SimVolumetric::inspectWrite,carried:verified,95,0x681f58,vtable SimVolumetric#12 [same-size],SimVolumetric#12
-0x6600a0,824,SimVolumetric::inspectRead,carried:verified,95,0x682300,vtable SimVolumetric#11 [same-size],SimVolumetric#11
-0x6603d8,4,,start:status,,,,
-0x6603dc,24,,,,,,
-0x6603f4,144,,,,,,
-0x660484,24,,start:status,,,,
-0x66049c,44,SimVolumetric::onSimObjectTransformEvent,carried:verified,77,0x6826ec,callee of 0x6827d4 [same-size],
-0x6604c8,92,SimVolumetric::onAdd,carried:verified,95,0x682718,vtable SimVolumetric#13 [same-size],SimVolumetric#13
-0x660524,52,SimVolumetric::onSimEditEvent,carried:verified,77,0x682774,callee of 0x6827d4 [same-size],
-0x660558,44,SimVolumetric::processQuery,carried:verified,68,0x6827a8,vtable SimVolumetric#9 [same-size],SimVolumetric#9
-0x660584,36,SimVolumetric::processEvent,carried:verified,68,0x6827d4,vtable SimVolumetric#8 [same-size],SimVolumetric#8
-0x6605a8,808,SimVolumetric::applyInfluence,carried:verified,77,0x6827f8,callee of 0x682bb4 [same-size],
-0x6608d0,76,,start:status,,,,
-0x66091c,72,SimVolumetric::leaveContainer,carried:verified,68,0x682b6c,vtable SimVolumetric#29 [same-size],SimVolumetric#29
-0x660964,68,SimVolumetric::updateObject,carried:verified,95,0x682bb4,vtable SimVolumetric#32 [same-size],SimVolumetric#32
-0x6609a8,432,SimVolumetric::packUpdate,carried:verified,68,0x682bf8,vtable SimVolumetric#25 [same-size],SimVolumetric#25
-0x660b58,376,SimVolumetric::unpackUpdate,carried:verified,95,0x682da4,vtable SimVolumetric#26 [same-size],SimVolumetric#26
-0x660cd0,384,SimVolumetric::write,carried:verified,68,0x682f1c,vtable SimVolumetric#1 [same-size],SimVolumetric#1
-0x660e50,384,SimVolumetric::read,carried:verified,95,0x683090,vtable SimVolumetric#0 [same-size],SimVolumetric#0
+0x65d5a0,3172,SimVolumetric::BoxRenderDmlImage::drawSquare,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x65e204,400,SimVolumetric::BoxRenderDmlImage::set_text_coords,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x65e394,644,SimVolumetric::BoxRenderDmlImage::buildTopView,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x65e618,3072,SimVolumetric::BoxRenderDmlImage::drawCube,recon:draft; not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,20,,,
+0x65f218,956,SimVolumetric::BoxRenderDmlImage::render,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x65f5d4,188,SimVolumetric::BoxRenderDmlImage::BoxRenderDmlImage,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x65f690,84,SimVolumetric::BoxRenderDmlImage::~BoxRenderDmlImage,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use; carried name was SimVolumetric::BoxRenderDmlImage::BoxRenderDmlImage,30,0x681908,vtable SimVolumetric::BoxRenderDmlImage#0 [same-size],SimVolumetric::BoxRenderDmlImage#0
+0x65f6e4,244,SimVolumetric::SimVolumetric,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x68195c,gap [size 244/244],
+0x65f7d8,36,SimVolumetric::getAlphaBlend,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681a50,vtable SimVolumetric#42 [same-size],SimVolumetric#42
+0x65f7fc,92,SimVolumetric::~SimVolumetric,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use; carried name was SimVolumetric::SimVolumetric,30,0x681a74,gap [size 92/92],SimVolumetric#7
+0x65f858,252,SimVolumetric::get_display_box,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681ad0,callee of 0x681bcc [same-size],
+0x65f954,124,SimVolumetric::set_bounding_box,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681bcc,callee of 0x681cb8 [same-size],
+0x65f9d0,112,SimVolumetric::initTransform,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681c48,callee of 0x683090 [same-size],
+0x65fa40,8,SimVolumetric::syncBoxes,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681cb8,callee of 0x682718 [same-size],
+0x65fa48,124,SimVolumetric::setFileName,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681cc0,callee of 0x682da4 [same-size],
+0x65fac4,244,SimVolumetric::loadDml,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681d3c,callee of 0x682718 [same-size],
+0x65fbb8,24,SimVolumetric::enable_editing,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681e30,callee of 0x682774 [same-size],
+0x65fbd0,28,SimVolumetric::enable_playing,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681e48,callee of 0x682774 [same-size],
+0x65fbec,12,SimVolumetric::fetchTagString,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681e64,callee of 0x681f58 [same-size],
+0x65fbf8,92,SimVolumetric::string_to_bits,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681e70,gap [size 92/92],
+0x65fc54,140,SimVolumetric::bits_to_string,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x681ecc,callee of 0x681f58 [same-size],
+0x65fce0,960,SimVolumetric::inspectWrite,recon:draft; not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,20,0x681f58,vtable SimVolumetric#12 [same-size],SimVolumetric#12
+0x6600a0,824,SimVolumetric::inspectRead,recon:draft; not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,20,0x682300,vtable SimVolumetric#11 [same-size],SimVolumetric#11
+0x6603d8,4,SimVolumetric::onSimCollisionImageQuery,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x6603dc,24,SimVolumetric::onSimObjectTransformQuery,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x6603f4,144,SimVolumetric::onSimRenderQueryImage,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x660484,24,SimVolumetric::onSimImageTransformQuery,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x66049c,44,SimVolumetric::onSimObjectTransformEvent,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x6826ec,callee of 0x6827d4 [same-size],
+0x6604c8,92,SimVolumetric::onAdd,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x682718,vtable SimVolumetric#13 [same-size],SimVolumetric#13
+0x660524,52,SimVolumetric::onSimEditEvent,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x682774,callee of 0x6827d4 [same-size],
+0x660558,44,SimVolumetric::processQuery,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x6827a8,vtable SimVolumetric#9 [same-size],SimVolumetric#9
+0x660584,36,SimVolumetric::processEvent,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x6827d4,vtable SimVolumetric#8 [same-size],SimVolumetric#8
+0x6605a8,808,SimVolumetric::applyInfluence,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x6827f8,callee of 0x682bb4 [same-size],
+0x6608d0,76,SimVolumetric::enterContainer,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,,,
+0x66091c,72,SimVolumetric::leaveContainer,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x682b6c,vtable SimVolumetric#29 [same-size],SimVolumetric#29
+0x660964,68,SimVolumetric::updateObject,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x682bb4,vtable SimVolumetric#32 [same-size],SimVolumetric#32
+0x6609a8,432,SimVolumetric::packUpdate,recon:draft; not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,20,0x682bf8,vtable SimVolumetric#25 [same-size],SimVolumetric#25
+0x660b58,376,SimVolumetric::unpackUpdate,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x682da4,vtable SimVolumetric#26 [same-size],SimVolumetric#26
+0x660cd0,384,SimVolumetric::write,recon:draft; not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,20,0x682f1c,vtable SimVolumetric#1 [same-size],SimVolumetric#1
+0x660e50,384,SimVolumetric::read,recon:exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use,30,0x683090,vtable SimVolumetric#0 [same-size],SimVolumetric#0
 0x660fd0,88,,,,,,
 0x661028,4,,start:status,,,,
 0x66102c,104,,,,,,
