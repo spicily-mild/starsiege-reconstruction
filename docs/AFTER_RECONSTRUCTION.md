@@ -184,3 +184,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-11-29 (the lab, LN-027): on retail 1.000, after `missionEndConditionMet()` the next mission's sim clock restarts at 0 and runs
   about 2.5 times faster than the wall clock until a player drops (a `schedule(..., 120)` from `onMissionLoad` ran after 47 s).
   Cause not looked at here (second load, wait room, or empty world); two runs, one map.
+- 2026-12-01 (143rd): `newReactor`'s Meltdown column is read with `atoi` and then converted to float (DatPlugin 0x416f3a..0x416f52,
+  record +0xc0), so the fractional values in the 1999 datReactor.cs (337.5, 382.5, 491.25) lose their fraction. Found by
+  `scripts/datcs_columns.py` (row kind `float(int)`); not checked whether the game uses the value.
