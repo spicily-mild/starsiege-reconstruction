@@ -61,6 +61,13 @@ public:
    void suicide();                                  // 0x420354
 };
 
+struct PlayerInfoRecord                             // 47 B filled by GuiPlayerInfoController::getInfo 0x4ee5d8, sent by PlayerManager::sendPlayerInfo
+{                                                  // (copy of simGuiPlayerInfoController_p.h; was PlayerInfoRec_g name/name2/value)
+   char name[0x17];
+   char squad[0x17];
+   BYTE team;
+};
+
 namespace SimGui
 {
 
@@ -230,25 +237,28 @@ public:
    bool field430;                                   // +0x430 (GUESS)
    const char *getDisplayName();                    // 0x47951c
 };
-struct PlayerInfoRec_g                              // 47 B filled by PlayerInfo_g::getInfo and sent by PlayerManager::sendPlayerInfo
-{
-   char name[23];
-   char name2[23];
-   BYTE value;
-};
-class PlayerInfo_g : public Control                 // the player / vehicle info page (tag 0x226c9; GUESS)
+// (was the stand-in struct PlayerInfoRec_g: it is ::PlayerInfoRecord of simGuiPlayerInfoController_p.h, the playerinfoctrl run 2026-11-30;
+// fields there: name, squad, team. That header cannot be included here (this header's own Control/Canvas views clash), so a copy.)
+typedef ::PlayerInfoRecord PlayerInfoRec_g;
+// (was the stand-in class PlayerInfo_g: it is SimGui::GuiPlayerInfoController, retail RTTI, file simGuiPlayerInfoController.cpp
+// (playerinfoctrl run 2026-11-30); a view of it here because simGuiPlayerInfoController_p.h clashes with this header's Control view.
+// Method names follow that file (was checkValid, setEnabled, m4ee74c, m4ee5a4; placeholder_names.csv).)
+class GuiPlayerInfoController : public Control      // the player / vehicle info page (tag 0x226c9)
 {
 public:
-   virtual ~PlayerInfo_g();                                    // declared only (the destructor is out of line in retail)
-   bool changed;                                    // +0x1ac: the player edited something (cleared when sent)
-   bool field1ad;                                   // +0x1ad (GUESS: an edit is waiting to be sent; moved to `changed` by Ready)
-   bool takeChanged() { bool c = changed; changed = false; return c; }   // inline in retail (GUESS)
-   void getInfo(PlayerInfoRec_g *rec);              // 0x4ee5d8
-   const char *checkValid();                        // 0x4ee65c: 0 or the text of what is wrong with the entered player info (GUESS)
-   void setEnabled(bool enabled);                   // 0x4ee6b4
-   void m4ee74c(int v);
-   void m4ee5a4(bool v);
+   virtual ~GuiPlayerInfoController();                         // declared only (the destructor is out of line in retail)
+   bool dirty;                                      // +0x1ac: the player edited something (cleared when sent; was `changed`)
+   bool b1ad;                                       // +0x1ad (wait room: an edit is waiting to be sent, moved to `dirty` by Ready; was field1ad;
+                                                    //  the class's own file never reads it)
+   bool takeChanged() { bool c = dirty; dirty = false; return c; }   // inline in retail (GUESS)
+   void getInfo(PlayerInfoRecord *rec);             // 0x4ee5d8
+   const char *checkName();                         // 0x4ee65c: 0 or the text of what is wrong with the entered player info (was checkValid)
+   void setEditable(bool locked);                   // 0x4ee6b4 (was setEnabled(bool enabled): the wait room passes its `enabled`; the class file
+                                                    //  reads it as `locked`; meaning open, GUESS both)
+   void selectPlayer(int clientId);                 // 0x4ee74c (was m4ee74c)
+   void applyPending(bool apply);                   // 0x4ee5a4 (was m4ee5a4)
 };
+typedef GuiPlayerInfoController PlayerInfo_g;      // the old stand-in name, kept for the draft
 class VehicleLab_g : public Control
 {
 public:

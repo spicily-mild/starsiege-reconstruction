@@ -87,7 +87,7 @@ DWORD WaitRoomDelegate::onMessage(SimObject *sender, DWORD msg)
       {
          setButtonsEnabled(true);
          PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
-         error = info->checkValid();
+         error = info->checkName();
          if (error)
          {
             setButtonsEnabled(false);
@@ -117,10 +117,10 @@ DWORD WaitRoomDelegate::onMessage(SimObject *sender, DWORD msg)
          if (lab->getName())
             Console->setVariable("$client::Vehicle", lab->getName());
          ready = true;
-         if (info->field1ad)
+         if (info->b1ad)
          {
-            info->field1ad = false;
-            info->changed = true;
+            info->b1ad = false;
+            info->dirty = true;
          }
          preRender();
          Console->setBoolVariable("$Gui::LoadedSavedVehicle", lab->isSaved());
@@ -320,7 +320,7 @@ void WaitRoomDelegate::preRender()
       {
          PlayerInfoRec_g rec;
          info->getInfo(&rec);
-         findPlayerManager(manager)->sendPlayerInfo(rec.name, rec.name2, rec.value);
+         findPlayerManager(manager)->sendPlayerInfo(rec.name, rec.squad, rec.team);
       }
    }
 }
@@ -681,7 +681,7 @@ void WaitRoomDelegate::setButtonsEnabled(bool enabled)
    GuiButton *button = (GuiButton *) content->findControlWithTag(0x1fcdb);
    button->disabled = enabled;
    button->setUpdate();
-   ((PlayerInfo_g *) content->findControlWithTag(0x226c9))->setEnabled(enabled);
+   ((PlayerInfo_g *) content->findControlWithTag(0x226c9))->setEditable(enabled);
    button = (GuiButton *) content->findControlWithTag(0x1fcd3);
    button->disabled = enabled;
    button->setUpdate();
@@ -739,7 +739,7 @@ void WaitRoomDelegate::setTabA(int v)
       a->onClientChanged(v);
    PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
    if (info)
-      info->m4ee74c(v);
+      info->selectPlayer(v);
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
       b->onClientChanged(v);
@@ -757,7 +757,7 @@ void WaitRoomDelegate::setTabB(int v)
       a->onClientAdded(v);
    PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
    if (info)
-      info->m4ee74c(v);
+      info->selectPlayer(v);
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
       b->onClientAdded(v);
@@ -918,12 +918,12 @@ Int32 WaitRoomDelegate::onDialogPop(Control *dialogGui, Int32 message)
             if (dialogReturns)
                showTab(0x2259c);
             else if (info)
-               info->m4ee5a4(true);
+               info->applyPending(true);
          }
          else if (dialogReturns)
             focusControl(getVisibleTabMessage());
          else if (info)
-            info->m4ee5a4(false);
+            info->applyPending(false);
          dialogReturns = false;
       }
       break;
