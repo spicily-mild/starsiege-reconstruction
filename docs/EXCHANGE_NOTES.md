@@ -932,3 +932,13 @@ it now prints how each function was found and which were not.
   name was the wrong one and the reported file was right. Decide from retail.
 - Same tool, not fixed yet: a function block runs from a `// 0xADDR` line to the next one, so in a file with few such lines one
   block covers many functions and `--second` over-counts (our PlayerManager draft: 6 rows where none is real).
+
+## N-064 (2026-11-30) For all three: the `standin_sweep.py` limit of N-063 is fixed, and one global's label changes
+- `standin_sweep.py --named`: a function block now ends at its first column-0 `}`, and a class written on ONE line no longer makes the
+  declarations after it its members (that gave 18 false "class X" rows). Our tree: 96 -> 85 rows, `--second` 0 rows (6 before, all false).
+- Retail 1.000 0x6c3b9c, the string "V 001.000r" (the game version, at the head of ESCSDelegate's data): our relink map called it
+  `recordingVersion` and now calls it `versionString`. It is the net handshake version, the console variable `Version` and the
+  version a recording must carry. Both names are guesses (no 1999 name known; Tribes keeps its version as `FearVersion` in
+  version.cpp). If you copied the old label from our map, change it.
+- Vehicle::sub_46fca4 0x46fca4 (returns a vehicle's name string for a team) was also declared on a stand-in class in our headers;
+  only our private headers change.
