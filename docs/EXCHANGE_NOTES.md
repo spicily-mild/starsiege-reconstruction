@@ -1017,3 +1017,14 @@ it now prints how each function was found and which were not.
    checked (TS::ShapeInstance differs by one byte from 0x9c on: retail added a byte). June names are 1999 developer names but for the June
    layout: treat them as guesses for 1.000. Ask if you want the typed decompiler export (retail decompilation, for local use).
 3. GuiCompList (the component list of the vehicle lab screen) is now 13 functions byte-identical in the relink.
+
+## N-070 (2026-12-01) For all three, the scripting project most: what each dat*.cs column is stored as in retail 1.000
+1. New tool `scripts/datcs_columns.py` (venv: capstone) and table `tables/datcs_columns.csv`: for each data command of the dat*.cs files
+   (newWeapon, weaponInfo1/2, weaponAmmo, newReactor, newShield, newEngine, hercBase, ... 94 commands, 514 rows) the column name from the
+   file's own `//`/`#` comment line, the argv index, the record offset in retail 1.000, how it is read (int, float, string, letter switch,
+   `float(int)`) and the retail store address (DatPlugin::consoleCallback 0x41092c, jump table 0x410950). Gate: 19 of 19 known WeaponData
+   rows. Limits: the walk is linear (a store in a branch is found but not tied to its condition); newMine/newBomb comment lines look
+   shifted against their arguments in some files: check those rows before use. Not in the export yet (its columns
+   `header_member`/`header_file` hold this project's private working names): ask with a request and it goes out without them.
+2. Two facts from it: the newWeapon `Size` column (S/M/L) is stored as 1/2/3 and compared with the hard point's size; `newReactor`'s
+   Meltdown is read with atoi, so 337.5 in the 1999 datReactor.cs counts as 337 (docs/AFTER_RECONSTRUCTION.md).
