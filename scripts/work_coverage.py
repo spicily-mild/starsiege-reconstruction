@@ -180,12 +180,16 @@ def reports_without_row(table=None):
     the row only from a `class_run:` record, and 15 of 16 reports had none). `table` = another copy of the table (the gate).
     GATE (2026-11-26, one round): on the committed table before the rows were written (git show 213ebcb:tables/class_runs.csv) it names the
     same 14 reports a shell loop found (datreg actev camEasy hudbase intdmg ircconn camfly chatsch fearplug flyer weaparr combo ticker
-    textedit); on the table with the rows: none. 14 of 14, no false name."""
+    textedit); on the table with the rows: none. 14 of 14, no false name.
+    2026-12-01 (140th): reports with only a `not_run` record are left out (renderimage_2026-12-01.md was a false flag; it is in
+    tables/not_class_runs.csv). Check: 1 flagged before, 0 after; the 14-report gate is unchanged (each of those has a class_run record)."""
     import glob
     t = open(table or ROOT + '/tables/class_runs.csv', errors='replace').read()
     out = []
     for p in sorted(glob.glob(ROOT + '/recon/notes/reports/*.md')):
-        if os.path.basename(p) not in t and re.search(r'^```records', open(p, errors='replace').read(), re.M): out.append(os.path.basename(p))
+        txt = open(p, errors='replace').read()
+        # a report whose records hold no `class_run` (only `not_run`, which record_run.py writes to tables/not_class_runs.csv) needs no row
+        if os.path.basename(p) not in t and re.search(r'^```records', txt, re.M) and re.search(r'^class_run\s*$', txt, re.M): out.append(os.path.basename(p))
     return out
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 140th): hudManager_p.h HudHintWin -> HudBitmapCtrl (include), setBitmapTag 0x50b38c swapped in hudBitmapCtrl_p1; ctor 0x50b31c waits for the whole class (C30). Open header requests of the 139th wave: 0x490564 swapped as simCameraWaypoint2_p1 (posCode_p.h Int3 request left: Int3 clashes with tank/vehicle/herc_p.h's own); vehicleOrders.h Vehicle::sub_46fc80; hercPlugin_p3 parseOrder `bool flag`.**
+**State (2026-12-01, 140th): hudManager_p.h HudHintWin -> HudBitmapCtrl (include), setBitmapTag 0x50b38c swapped in hudBitmapCtrl_p1; ctor 0x50b31c waits for the whole class (C30). Open header requests of the 139th wave: 0x490564 swapped as simCameraWaypoint2_p1 (posCode_p.h Int3 request left: Int3 clashes with tank/vehicle/herc_p.h's own); vehicleOrders.h Vehicle::sub_46fc80 and hercPlugin_p3 parseOrder `bool flag` left (no bytes: parseOrder DIFF, the view works). Next: a class-run wave (item 1).**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1099 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 11:22, 1100 swapped files): PASS, identical outside .reloc
+- last relink (2026-12-01 11:24, 1100 swapped files): PASS, identical outside .reloc
 - from source: 1100 files: 1778953 B = 64.12% of game code, 245919 B = 58.71% of game data from source
 - status table: functions: functional 70, lib 701, matching 11399, unstarted 3881
 - status table: BYTES matching: 1780256 of 2774280 reconstructable (64.170%); libraries (linked from the original .lib) 54008 B excluded
