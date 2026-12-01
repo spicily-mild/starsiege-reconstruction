@@ -179,3 +179,8 @@ hudPalModCtrl.cpp + hudMeterCheckBox.cpp,0x50ba2c-0x50c118,"1 (87 requests, 12.6
 recon/program/code/simGui.cpp,0x5380ac-0x538444,"1 (62 requests, 6.0M read, 35k out)",3,3,0,0,0,"0x537ea8-0x5380ac (earlier part of the splash file, not in this brief)",recon/notes/reports/simgui_2026-12-01.md
 shapeGroupRep.cpp,0x44fa30-0x44fe80,"1 (63 requests, 6.1M read, 39k out)",10,8,1,1,1,0,recon/notes/reports/shapegroupre_2026-12-01.md
 recon/program/code/simSoundCockpit.cpp,0x54ee10-0x54f165,"1 (22 requests, 1.7M read, 12k out)",8,8,0,0,0,none,recon/notes/reports/soundcockpit_2026-12-01.md
+esPalette.cpp,0x4bd620-0x4bd928,"1 (66 requests, 5.8M read, 29k out)",12,12,0,0,0,0,recon/notes/reports/palette_2026-12-01.md
+"SimGui::GuiVehicleView file (onRemove, onDeleteNotify, showFile, loadVehicle, setVehicle)",0x4edddc-0x4ee03f,"vehicleview 2026-12-01 (39 requests, 3.8M read, 26k out)",5 of 6,5,0,0,0,constructor 0x4eddb0 and thunks 0x4ee040-0x4ee08f,recon/notes/reports/vehicleview_2026-12-01.md
+FearGuiScrollCtrl.cpp,0x4deb00-0x4ded94,"1 (17 requests, 1.2M read, 15k out)",4,4,0,0,0,"0 (the lead swapped the whole file 4deb00 in place of the p1 part, 144th)",recon/notes/reports/scrollctrl2_2026-12-01.md
+recon/program/code/fearGuiIRCActiveTextEdit.cpp,0x4bdadc-0x4be084,"1 (13 requests, 0.9M read, 11k out)",6,6,0,0,0,"0 (in after the lead renamed the ircJoin_p.h stand-in, W-065)",recon/notes/reports/activetextedit_2026-12-01.md
+simGuiSquadSummaryCtrl2.cpp,0x4db108-0x4db344,"1 (2026-12-01 wave) (51 requests, 4.5M read, 24k out)",3,3,0,0,0,none,recon/notes/reports/squadsummary2_2026-12-01.md

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which rows of the Starsiege-only class queue are really Tribes files? (W-062 follow-up, 144th, 2026-12-01)
+"""Which rows of the Starsiege-only class queue are really Tribes files? (WI-1 follow-up, 144th, 2026-12-01)
 Why: back-ports make about 5x the bytes per 1,000 cost units of a class run (skill parallel-run section 7), and wave_items.py checks
 the Tribes name only for the rows it takes. This runs tribes_relatives.same_name_files over EVERY open queue row (each class of a
 '+' label) and prints the rows with a hit, the Tribes file, whether a recon file of that base name exists and whether it is swapped.

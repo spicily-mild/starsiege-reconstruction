@@ -23,7 +23,7 @@ usage (repo root): .venv/bin/python -I scripts/wave_items.py [N] [--date YYYY-MM
   `facts`). name, header and stem are proposed so that nothing of that name exists; every path named is checked.
   Output: one table, one line per skipped row, the self-check, and the draft recon/notes/classruns_<date>_args.json in the workflow's
   format (an existing file is never overwritten: the draft goes beside it as ..._args_draft.json; --out PATH writes elsewhere).
-  facts also get (W-063, 144th) the vtable-store check of probes/vtable_store_labels.py: an unstarted function between the swapped
+  facts also get (WI-2, 144th) the vtable-store check of probes/vtable_store_labels.py: an unstarted function between the swapped
   neighbours that stores the item's own vtable outside its limits (its ctor/dtor, labelled with the file before), and one inside the limits
   that stores another class's vtable (a file boundary?). Tested on vehicleview (ctor 0x4eddb0 found) and the GuiPaletteCtrl lead (0x4e1454).
   The lead still reads each brief's File extent section and edits `facts` and `what`: the limits are a tool's cut, not a file bound.
@@ -265,7 +265,7 @@ def main():
         if pv: facts.append('Nearest swapped file before your limits: %s %s (not yours).' % (pv[2], hx(pv[0], pv[1])))
         if nx: facts.append('Nearest swapped file after them: %s %s (not yours).' % (nx[2], hx(nx[0], nx[1])))
         if lead: facts.append(lead.strip())
-        try:            # W-062/W-063 (144th): a ctor/dtor carries the class whose vtable it stores; queue labels put a file's ctor in the file before
+        try:            # WI-1/WI-2 (144th): a ctor/dtor carries the class whose vtable it stores; queue labels put a file's ctor in the file before
             import vtable_store_labels as VS
             shorts = {re.sub(r'^.*::', '', re.sub(r'<.*>', '', c)) for c in names}
             wlo = pv[1] if pv else L - 0x200; whi = nx[0] if nx else H + 0x200

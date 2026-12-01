@@ -410,6 +410,8 @@ recon/program/code/helperSet_4bcf00.cpp,helperSet_4bcf00.obj,0x4bcf00,0x4bcff4,,
 recon/program/code/esShapeInstance2_p1.cpp,esShapeInstance2_p1.obj,0x4bcff4,0x4bd0d0,,,1
 recon/program/code/esShapeInstance2_p2.cpp,esShapeInstance2_p2.obj,0x4bd1e4,0x4bd2a4,,,1
 recon/program/code/esShapeInstance2_p3.cpp,esShapeInstance2_p3.obj,0x4bd5bc,0x4bd620,,,1
+recon/program/code/esPalette.cpp,esPalette.obj,0x4bd620,0x4bd928,0x6ccb88,0x6cccd0,4
+recon/program/code/fearGuiIRCActiveTextEdit.cpp,fearGuiIRCActiveTextEdit.obj,0x4bdadc,0x4be084,0x6cccd0,0x6cce3c,5
 recon/program/code/FearGuiBitmapCtrl_p1.cpp,FearGuiBitmapCtrl_p1.obj,0x4be0e8,0x4be2c8,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
 recon/program/code/FearGuiBitmapCtrl_p2.cpp,FearGuiBitmapCtrl_p2.obj,0x4be3f0,0x4be44c,,,1
@@ -448,6 +450,7 @@ recon/program/code/helperSet_4da808.cpp,helperSet_4da808.obj,0x4da808,0x4da8fc,,
 recon/program/code/simGuiVehicleSummaryCtrl.cpp,simGuiVehicleSummaryCtrl.obj,0x4da8fc,0x4dacc8,0x6d63a0,0x6d64e8,2
 recon/program/code/helperSet_4dacc8.cpp,helperSet_4dacc8.obj,0x4dacc8,0x4dadbc,,,1
 recon/program/code/helperSet_4db014.cpp,helperSet_4db014.obj,0x4db014,0x4db108,,,1
+recon/program/code/simGuiSquadSummaryCtrl2.cpp,simGuiSquadSummaryCtrl2.obj,0x4db108,0x4db344,0x6d6620,0x6d675c,1
 recon/program/code/simGuiYNButton_p1.cpp,simGuiYNButton_p1.obj,0x4db394,0x4db52c,,,1
 recon/program/code/simGuiYNButton_p2.cpp,simGuiYNButton_p2.obj,0x4dbcd4,0x4dbfd0,0x6d675c,0x6d6768,1
 recon/program/code/simGuiCombo_p1.cpp,simGuiCombo_p1.obj,0x4dc020,0x4dc090,,,1
@@ -461,6 +464,7 @@ recon/twins/int/code/ComboBox_4dd49c.cpp,ComboBox_4dd49c.obj,0x4dd49c,0x4dd4ec,,
 recon/program/code/simGuiCombo_p6.cpp,simGuiCombo_p6.obj,0x4dd4ec,0x4dd568,,,1
 recon/program/code/guiSlider_p1.cpp,guiSlider_p1.obj,0x4dd854,0x4de48c,0x6d6ce8,0x6d6dac,1
 recon/program/code/guiSlider_p2.cpp,guiSlider_p2.obj,0x4de7b4,0x4deaa0,,,1
+recon/program/code/FearGuiScrollCtrl.cpp,FearGuiScrollCtrl.obj,0x4deb00,0x4ded94,,,2
 recon/program/code/helperSet_4ded94.cpp,helperSet_4ded94.obj,0x4ded94,0x4dee88,,,1
 recon/program/code/simGuiTicker_p2.cpp,simGuiTicker_p2.obj,0x4def94,0x4df01c,,,1
 recon/program/code/simGuiTicker_p6.cpp,simGuiTicker_p6.obj,0x4df370,0x4df568,,,1
@@ -513,6 +517,7 @@ recon/program/code/simGuiShapeView_p2.cpp,simGuiShapeView_p2.obj,0x4eb7b0,0x4ebd
 recon/program/code/simGuiShapeView_p3.cpp,simGuiShapeView_p3.obj,0x4ed094,0x4ed8e0,,,1
 recon/program/code/simGuiShapeView_p4.cpp,simGuiShapeView_p4.obj,0x4edbb8,0x4edbc0,,,1
 recon/program/code/helperSet_4edcbc.cpp,helperSet_4edcbc.obj,0x4edcbc,0x4eddb0,,,1
+recon/program/code/simGuiVehicleView_p1.cpp,simGuiVehicleView_p1.obj,0x4edddc,0x4ee040,,,1
 recon/program/code/helperSet_4ee090.cpp,helperSet_4ee090.obj,0x4ee090,0x4ee184,,,1
 recon/program/code/simGuiPlayerInfoController_p1.cpp,simGuiPlayerInfoController_p1.obj,0x4ee1b4,0x4ee3c0,0x6d8da4,0x6d8e0c,1
 recon/program/code/simGuiPlayerInfoController_p2.cpp,simGuiPlayerInfoController_p2.obj,0x4ee510,0x4ee6b4,0x6d8e5c,0x6d8f70,1

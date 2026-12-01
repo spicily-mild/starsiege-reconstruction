@@ -1135,3 +1135,8 @@ recon/program/code/shapeGroupRep_p1.cpp 44fa84
 recon/program/code/shapeGroupRep_p2.cpp 44fb88 6b9fd0
 recon/program/code/simSoundCockpit.cpp 54ee10 6e73b8
 recon/program/code/hudMeterCheckBox_p1.cpp 50ba94
+recon/program/code/esPalette.cpp 4bd620 6ccb88
+recon/program/code/simGuiVehicleView_p1.cpp 4edddc
+recon/program/code/FearGuiScrollCtrl.cpp 4deb00
+recon/program/code/simGuiSquadSummaryCtrl2.cpp 4db108 6d6620
+recon/program/code/fearGuiIRCActiveTextEdit.cpp 4bdadc 6cccd0

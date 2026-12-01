@@ -324,3 +324,4 @@ WeaponData::tag,WeaponData::shortNameTag,member,Weapon.h,+0x9c,Weapon_c.cpp; wea
 WeaponData::typeId,WeaponData::longNameTag,member,Weapon.h,+0xa0,Weapon_p1.cpp; Weapon_p5.cpp,"a type id; weaponInfo1 column Longname_tag (argv[2], 0x413ad8); printed by ""Can't mount %s""",2026-12-01,
 WeaponData::minLevel,WeaponData::size,member,Weapon.h,+0xa4,Weapon_p1.cpp,"a minimum level; newWeapon column Size (S/M/L -> 1/2/3, 0x413900..0x413962), compared with the hard point size",2026-12-01,
 WeaponData::pad_cc,WeaponData::damage,member,Weapon.h,+0xcc,Weapon_p1.cpp; Weapon_p5.cpp,"padding; newWeapon column Damage (argv[5] as float, 0x41399e)",2026-12-01,
+GuiIRCActiveTextEdit,SimGui::GuiActiveTextEdit,class,include/ircJoin_p.h,associateList 0x4bdbe8,fearGuiIRCJoinControl.cpp (typedef kept),"stand-in for the Tribes FGIRCActiveTextEdit (base TextEdit; retail base is GuiTextEdit)",2026-12-01 (144th),

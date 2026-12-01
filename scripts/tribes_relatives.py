@@ -39,7 +39,7 @@ def name_core(s):
     s = re.sub(r'\.(cpp|c)$', '', s.split('::')[-1].lower())
     for p in ('feargui', 'simgui', 'fear', 'gui'):
         if s.startswith(p) and len(s) - len(p) >= 4: s = s[len(p):]; break
-    if s.startswith('irc') and len(s) >= 7: s = s[3:]      # W-062 (2026-12-01): GuiActiveTextEdit lives in fearGuiIRCActiveTextEdit.cpp
+    if s.startswith('irc') and len(s) >= 7: s = s[3:]      # WI-1 (2026-12-01): GuiActiveTextEdit lives in fearGuiIRCActiveTextEdit.cpp
     return s.replace('control', 'ctrl')
 
 def same_name_files(cls):
@@ -49,7 +49,7 @@ def same_name_files(cls):
     Score (scripts/probes/same_name_gate.py, 2026-11-27, one round; truth = 213 classes with 3+ named functions in a swapped Tribes-named
     file): the name finds the true file for 88 (41%), another file for 1; nothing for 124 (classes named unlike their file). So a hit is
     right 88 times of 89, and no hit says nothing.
-    W-062 (2026-12-01, the round's second change): an 'irc' prefix is dropped too (GuiActiveTextEdit -> fearGuiIRCActiveTextEdit.cpp);
+    WI-1 (2026-12-01, the round's second change): an 'irc' prefix is dropped too (GuiActiveTextEdit -> fearGuiIRCActiveTextEdit.cpp);
     gate after it: 214 classes, true file 89, another file 1, nothing 124 (the same as before it)."""
     global _FILES
     if _FILES is None:

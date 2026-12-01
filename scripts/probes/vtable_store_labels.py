@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue labels checked by vtable stores: an unstarted function that stores class X's vtable address while its label says Y (W-063, 144th).
+"""Queue labels checked by vtable stores: an unstarted function that stores class X's vtable address while its label says Y (WI-2, 144th).
 Why: the class labels of tables/match_status.csv (`class:X`, split_gaps.py) come from names and vtable SLOTS, then runs between them; a
 constructor or destructor is in no slot, so it takes its neighbours' label (0x4bdadc, the ctor of FGIRCActiveTextEdit, was labelled
 "TaggedClass<ESPalette>"; a wave item was drawn from that). A ctor/dtor writes its own class's vtable pointer: `mov dword [reg(+disp8)], imm32`
@@ -12,7 +12,7 @@ Run (same day): 91 unstarted functions, 15,564 B, whose store names no class of 
 the previous file's label, so queue ranges start one function late (0x4eddb0 GuiVehicleView ctor labelled GuiShapeView; 0x4e1454 GuiListLabel
 ctor labelled GuiPaletteCtrl; 0x4bdadc GuiActiveTextEdit labelled TaggedClass<ESPalette>; the SimGui ctors 0x4d63f4..0x530b24, about 45 rows);
 24 `Persistent::TaggedClass<X>` create() rows are labelled with the class one before the one they construct (PlayerManager's event list
-0x4242d0..0x4253dc). wave_items.py uses last_store() for its facts (W-063).
+0x4242d0..0x4253dc). wave_items.py uses last_store() for its facts (WI-2).
 usage (repo root): python3 -I scripts/probes/vtable_store_labels.py [--gate] [--all]
   --gate: score on matching functions named X::X / X::~X (truth: the name).  default: unstarted functions whose store disagrees with the label.
 """
