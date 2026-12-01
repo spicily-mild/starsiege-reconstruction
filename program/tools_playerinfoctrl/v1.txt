@@ -1,0 +1,41 @@
+@@ old
+   const char *name = Console->getVariable("$client::Name");
+   if (name && *name)
+      edit->setText(name);
+   else
+   {
+      const char *unknown = SimTagDictionary::getString(manager, 0x1fc77);
+      edit->setText(unknown);
+      dirty = true;
+   }
+@@ a
+   const char *name = Console->getVariable("$client::Name");
+   if (name && *name)
+      edit->setText(name);
+   else
+   {
+      edit->setText(SimTagDictionary::getString(manager, 0x1fc77));
+      dirty = true;
+   }
+@@ b
+   const char *name = Console->getVariable("$client::Name");
+   if (name && *name)
+      edit->setText(name);
+   else
+   {
+      dirty = true;
+      const char *unknown = SimTagDictionary::getString(manager, 0x1fc77);
+      edit->setText(unknown);
+   }
+@@ c
+   const char *name = Console->getVariable("$client::Name");
+   const char *unknown = 0;
+   if (!name || !*name)
+      unknown = SimTagDictionary::getString(manager, 0x1fc77);
+   if (name && *name)
+      edit->setText(name);
+   else
+   {
+      edit->setText(unknown);
+      dirty = true;
+   }

@@ -1,0 +1,3 @@
+start _SimGui_GuiPlayerInfoController_loadFiel_0x4ee3c0: exact False, same size True, -S 98.0%, raw 98.0%
+round 1: 32 candidates
+round 2: 102 candidates

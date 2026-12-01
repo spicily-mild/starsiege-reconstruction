@@ -1,0 +1,22 @@
+@@ old
+   if (manager->getId() == clientId)
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+@@ a
+   if (clientId != manager->getId())
+      return;
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+@@ b
+   if (clientId == manager->getId())
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+@@ c
+   if (clientId == manager->getId())
+   {
+      SimObject *pmo = manager->findObject(0x273);
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(pmo);
+@@ d
+   if (clientId == this->manager->getId())
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(this->manager->findObject(0x273));
