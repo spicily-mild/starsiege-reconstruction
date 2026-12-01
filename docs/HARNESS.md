@@ -653,3 +653,38 @@ Gate and score: the docstring (`scripts/probes/part_move_gate.py`: the four hand
 `record_run.py --not-run 0xLO-0xHI NAME WHY` (same session): the `tables/not_class_runs.csv` row of a run that was no class and no file of
 its own; agents write a `not_run` record instead. `standin_sweep.py --named`: column `2nd tier` and `--second` (function-exact functions
 outside the relink that use a named stand-in: the rows where the name alone keeps code out).
+
+## msvc1999 types in Ghidra (`tools/ghidra_typed`, 2026-11-30, STATUS 1a multiplier)
+The June 1999 MSVC debug build's class layouts as Ghidra data types in a COPY of the retail project, and a typed decompiler export.
+- `python3 -I scripts/msvc1999_ghidra_types.py` writes `ghidra/msvc1999_types.tsv`: for each of the 205 classes of
+  `tables/msvc1999_class_sizes.csv` with a PDB version of exactly the retail 1.000 RTTI size, that version (offsets from the PDB,
+  read with `scripts/probes/msvc1999_check.py`'s reader), plus 33 "helper" types they hold by value (Point3F, Point2I, RectI, TMat3F,
+  enums ...; their size is pinned by the slot). Pointers to anything not emitted are void*; bit fields become their container
+  (names joined with `|`, shown as `a_b` in Ghidra); bases are members `base_<Name>`, the MSVC vfptr `_vptr`. Skip rules (virtual base,
+  vfptr before a non-polymorphic base, empty base sharing an offset): none of the 205 hit one. F rows: 1,315 functions named
+  `Class::method` of those classes (72 more are static in the PDB and left alone; 249 of the 1,315 have a table confidence below 70).
+- `tools/ghidra_typed [LIST]` (3 min 40 s for all 13,918 functions): on `ghidra/proj_retail_typed` (verified copy of proj_retail made
+  2026-11-30; a second untouched copy `ghidra/proj_retail.bak_20261130`) runs `scripts/SSApplyTypes.java` (category `/msvc1999_june`;
+  decompiler parameters committed, then parameter 0 in EAX retyped `Class *this`) and `SSExport.java` into
+  `data/ghidra_export_retail_typed/` (15 MB, same format: `scripts/gfn.py data/ghidra_export_retail_typed 0xADDR`).
+  `ghidra/proj_retail` and `data/ghidra_export_retail` are never touched. Run twice: idempotent (types replaced, `this` re-typed).
+- Gate (`scripts/msvc1999_types_gate.py`):
+  (a) (`.venv/bin/python -I scripts/msvc1999_types_gate.py a --tribes --csv
+  tables/msvc1999_types_gate_a.csv`, ~20 min of bcc32 runs) own data members, PDB offset vs our toolchain's layout of our header, by
+  name. Headers in recon/include reached from swapped files: 25 classes: 10 agree (144 members), 7 have no own data member (bases
+  only; sizes equal), 6 do not compile alone (StreamIO, Glide::Surface, Persistent::AbstractClass/TaggedClass/UntaggedClass,
+  TS::Material: need `--pre` headers), 2 disagree: **TS::ShapeInstance** (real: retail 1.000 has one more byte at 0x9c, so
+  fUseAnimation/fUseDetails/fUseOverride are 0x9d-0x9f in retail and 0x9c-0x9e in June 1999; recon's ts_shapeInst.h records it, the
+  PDB confirms the June form; in the typed export these three names are ONE BYTE off) and TS::ShapeInstance::ShapeObjectInstance
+  (tool artifact: fObject is a reference, offsetof gives 0). Unchanged Tribes headers the swapped files include (`--tribes`): 113
+  classes: 77 agree (395 members), 0 disagree, 30 no own member, 6 do not compile alone. Names only on the PDB side (6 classes, e.g.
+  GridBlock::materialList, TS::Camera::fptrTransformProject*) are members our headers lack or name otherwise: no offset conflict.
+  (b) 1,247 typed-`this` functions in both exports: raw `+ 0x..)` offsets 5,496 -> 1,801, `->member` accesses 1 -> 7,395; 881
+  functions gained member names, 350 lost every raw offset, 2 got more raw offsets. Whole export: 72,770 -> 67,652 raw offsets.
+  (c) by hand: BitStream::readSignedInt (bitNum/maxReadBitNum/error/dataPtr, as recon's bitstream.h), GWCanvas::setEnforceCanvasSize
+  (GWWindow minSize/maxSize at 0x11c-0x128), GridBlock ctor 0x5d88d0 (members zeroed in declaration order, heightRange fMin/fMax),
+  TS::Camera::transformProject2Inverse (fVc/fVs), VolumeRStream::~VolumeRStream (paths Vector loop, fileRStream dtor): 5 of 5 read right.
+- How to read it: the typed export is a READING aid next to the untyped one, not a replacement. Member names are June 1999 MSVC
+  names (guesses for retail unless a recon header agrees, gate a); a class whose retail layout differs from June's (gate a disagree
+  list) shows wrong names past the first moved member. `this` of a function whose table name has confidence below 70 rests on that
+  guess. Other functions see the types only through the callees' signatures.

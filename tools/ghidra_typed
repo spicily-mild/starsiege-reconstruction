@@ -1,0 +1,22 @@
+#!/bin/sh
+# Headless Ghidra on the COPY project ghidra/proj_retail_typed: the June 1999 MSVC PDB class layouts as data types (category
+# /msvc1999_june), `this` typed Class* on their methods, then decompiled C with retail 1.000 addresses (same format as ghidra_export).
+# usage: tools/ghidra_typed [ADDRESS-LIST-FILE]   (no argument: every function, ~1 h: run it in the background with a log)
+#   out: data/ghidra_export_retail_typed/ (with a list file: data/ghidra_export_retail_typed_focus/); read with scripts/gfn.py
+#   types: ghidra/msvc1999_types.tsv (scripts/msvc1999_ghidra_types.py); log of the type step: work/ghidra_typed_types.log
+# Never runs on ghidra/proj_retail (other readers use it and its export). Make the copy once, verified (skill verified-copy):
+#   cp -a ghidra/proj_retail ghidra/proj_retail_typed  and compare sha256 of every file.
+# Gate and use: docs/HARNESS.md "msvc1999 types in Ghidra".
+cd "$(dirname "$0")/.." || exit 1
+G=$(ls -d ghidra/ghidra_*/ 2>/dev/null | head -1); [ -n "$G" ] || { echo "no ghidra/ghidra_* folder"; exit 1; }
+[ -d ghidra/proj_retail_typed/StarsiegeRetail.rep ] || { echo "no ghidra/proj_retail_typed: copy ghidra/proj_retail first (verified)"; exit 1; }
+[ -f ghidra/ss_names_retail.tsv ] || { echo "no ghidra/ss_names_retail.tsv: run tools/ghidra_export once"; exit 1; }
+ROOT=$(pwd); OUT=$ROOT/data/ghidra_export_retail_typed; ONLY=
+[ -n "$1" ] && { OUT=${OUT}_focus; ONLY=$(realpath "$1"); }
+mkdir -p "$OUT" work
+python3 -I scripts/msvc1999_ghidra_types.py --out ghidra/msvc1999_types.tsv | head -1
+"$G/support/analyzeHeadless" "$ROOT/ghidra/proj_retail_typed" StarsiegeRetail -process Starsiege_1000_retail.exe -noanalysis \
+  -scriptPath "$ROOT/scripts" -postScript SSApplyTypes.java "$ROOT/ghidra/msvc1999_types.tsv" "$ROOT/work/ghidra_typed_types.log" \
+  -postScript SSExport.java "$ROOT/ghidra/ss_names_retail.tsv" "$OUT" $ONLY -log "$ROOT/work/ghidra_typed_headless.log"
+grep -E '^(types|this):' work/ghidra_typed_types.log
+echo "done: $(ls "$OUT" | wc -l) files in $OUT; logs work/ghidra_typed_*.log"

@@ -28,6 +28,8 @@ usage (repo root): python3 -I scripts/work_coverage.py [--sizes] [--blind N] [--
 GATE (2026-11-24): Part 1 is bookkeeping: the bucket sum equals the unstarted total (asserted on every run). Part 2 (--gate, on the
 swapped files that have an estimate; truth = functions in the file's split_verified range): 45 truly cut short (named under half of
 verified), 34 flagged (76%), 11 missed (files with many inline/template functions the source count does not see); false flags 2 of 93.
+Round 2 (2026-11-30, 134th): a not-swapped file whose named functions all lie in swapped files' split_verified ranges is not flagged
+(mislabelled `tu` in match_status.csv): --gate output byte-identical before/after; not-swapped flags 7 -> 1 (main.cpp, a real case).
 A hint list to look at, not a size."""
 import csv, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -127,9 +129,14 @@ def blind_ranges(blind, rows, sw):
 
 def sizes(only_flag=False, swapped=False):
     rows, _ = G.load(); sw = {G.norm(n) for n in G.swapped_names()}
-    named = collections.Counter()
+    named = collections.Counter(); at = collections.defaultdict(list)
     for r in csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')):
-        if not r['tu'].startswith(('class:', '?')) and r['tu']: named[r['tu']] += 1
+        if not r['tu'].startswith(('class:', '?')) and r['tu']: named[r['tu']] += 1; at[r['tu']].append(int(r['addr'], 16))
+    # 2026-11-30 (134th): a not-swapped file whose named functions ALL lie inside swapped files' verified ranges is not cut short: its
+    # functions were labelled with this Tribes file by a same-named function and live elsewhere (6 of the 7 flags of 2026-11-30:
+    # FearGuiIRCView -> guiIRCView, f_base -> base, zedSParse -> itrinstance, obs/gRSfc -> gOGLSfc, session.OLD -> DNet, esfTrail -> simMarker).
+    vr = [(int(r['text_start'], 16), int(r['text_end'], 16)) for r in csv.DictReader(open(ROOT + '/tables/split_verified.csv')) if r['text_start']]
+    inside = lambda a: any(lo <= a < hi for lo, hi in vr)
     out = []; seen = set()
     for r in rows:
         tu = r['tu']
@@ -137,7 +144,7 @@ def sizes(only_flag=False, swapped=False):
         seen.add(tu)
         if (G.base(tu) in sw) != swapped: continue
         sd, md = src_defs(tu), msvc_defs(tu); est = [x for x in (sd, md) if x]
-        flag = bool(est) and named[tu] * 2 < min(est)
+        flag = bool(est) and named[tu] * 2 < min(est) and not (not swapped and at[tu] and all(inside(x) for x in at[tu]))
         if only_flag and not flag: continue
         out.append((tu, named[tu], sd, md, flag))
     return out
@@ -197,7 +204,8 @@ if __name__ == '__main__':
         sys.exit()
     print('== unstarted code by the work list that shows it (%d functions, %d B; the buckets add up to it)' % tuple(tot))
     for k, v in B.items(): print('  %-52s %5d %9d B  %5.1f%%' % (k, v[0], v[1], 100.0 * v[1] / max(tot[1], 1)))
-    n = int(sys.argv[sys.argv.index('--blind') + 1]) if '--blind' in sys.argv else 12
+    _bi = sys.argv.index('--blind') + 1 if '--blind' in sys.argv else 0   # 2026-11-30: a bare --blind (no number) crashed; it now means 12
+    n = int(sys.argv[_bi]) if _bi and _bi < len(sys.argv) and sys.argv[_bi].isdigit() else 12
     print('== BLIND ranges, largest first (bytes, functions, of them named in blockers.csv, where)')
     for b, c, ib, k in br[:n]: print('  %6d B %3d fn %2d blk  0x%x-0x%x  %s' % (b, c, ib, k[1], k[2], k[3]))
     if len(br) > n: print('  ... %d more ranges, %d B' % (len(br) - n, sum(x[0] for x in br[n:])))

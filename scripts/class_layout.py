@@ -2,7 +2,7 @@
 
 usage: .venv/bin/python -I scripts/class_layout.py HEADER CLASS [--pre H1,H2,...] [--members a,b,c] [--range 0xLO-0xHI]
   HEADER     path of the header that defines CLASS (recon/include/... for a 1999 version, tribes/... for the Tribes one)
-  CLASS      class name (nested: Outer::Inner is not supported; give the outer class)
+  CLASS      class name; TS::Camera and Outer::Inner work (the body is found by the last name: it must be unique in HEADER)
   --pre      headers to include first, as a source file would (default: simBase.h). Find them in the recon file that uses the class.
   --members  only these data members (default: every non-static data member declared at the class's own level, in order)
   --range    only print members whose offset is in this range (the full size is always printed)
@@ -22,7 +22,7 @@ import calibrate as c
 def class_body(text, cls):
     # a `// ...` comment between the name and `{` may hold a ';' (2026-11-28: `struct ScanXEntry   // 0x2c B (reader ...); names ...`
     # was "not found"): a line comment is skipped as a whole
-    m = re.search(r'\b(class|struct)\s+%s\b(?:[^;{/]|/(?!/)|//[^\n]*)*\{' % re.escape(cls), text)
+    m = re.search(r'\b(class|struct)\s+(?:DLLAPI\s+)?%s\b(?:[^;{/]|/(?!/)|//[^\n]*)*\{' % re.escape(cls), text)
     if not m: sys.exit('class %s not found' % cls)
     i = m.end(); depth = 1; j = i
     while depth and j < len(text):
@@ -69,9 +69,11 @@ def main():
     if '--range' in a: k = a.index('--range'); lo, hi = (int(x, 16) for x in a[k + 1].split('-')); rng = (lo, hi); del a[k:k + 2]
     header, cls = a[0], a[1]
     text = open(header, encoding='latin-1').read()
-    mem = only or members(class_body(text, cls))
+    mem = only or members(class_body(text, cls.split('::')[-1]))   # TS::Camera / Outer::Inner: the body is found by its own name
     work = ROOT + '/work/layout'; os.makedirs(work + '/code', exist_ok=True)
     pub = re.sub(r'\b(private|protected)\s*:', 'public:', text)
+    # a `class` body opens private: make that public too (2026-11-30: BitStream's first members were "not accessible")
+    pub = re.sub(r'(\bclass\s+(?:DLLAPI\s+)?\w+\b(?:[^;{/(]|/(?!/)|//[^\n]*)*\{)', r'\1 public:', pub)
     hname = 'L_' + os.path.basename(header)
     open(work + '/code/' + hname, 'w', encoding='latin-1').write(pub)
     src = '#include <stddef.h>\n' + ''.join('#include "%s"\n' % h for h in pre) + '#include "code\\\\%s"\n' % hname

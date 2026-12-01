@@ -273,7 +273,8 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
      recon/include, unnamed callees): AimReticle cost two agents for 1.9 KB because its large functions wait on Vehicle/Weapon headers.
   P7 `tables/header_requests.csv` filled from the reports, so the `headers` agent works them in one batch before the classes that need them.
   P8 session_start: the "must act" lines (open requests, a failed check, dirty repos) first, under 30 lines; the rest to the log.
-  P9 (from P5's first figures: the three matcher agents 11,797k units against the lead's 2,381k; contexts to 405k): cap an agent job at about
+  ~~P9~~ DONE (closed 2026-11-30, 134th: the cap is in matcher.md/headers.md since 2026-11-28 (about 50 requests or 120k), the quiet loop is
+     `try_func.py`; measured: the 134th headers agent at 42 requests, largest context 106k, against contexts to 405k before) P9 (from P5's first figures: the three matcher agents 11,797k units against the lead's 2,381k; contexts to 405k): cap an agent job at about
      60 requests (matcher.md: report and stop at N requests; the lead starts a fresh one with the report), and make the per-function loop
      quiet (one command that compiles, diffs and prints 5 lines). **multiplier**: the largest saving on the list.
   Skills: a short lead checklist split off `starsiege-only` (it is 9.5k characters at every load); the review of a session as a skill.

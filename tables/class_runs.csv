@@ -155,3 +155,4 @@ hercPlugin,0x4a5268-0x4a8eb0,2,0,0,0,0,0,1,recon/notes/reports/hercplugin2_2026-
 hercPlugin,0x4a5268-0x4a8eb0,3,0,0,0,0,1,0,recon/notes/reports/hercplugin3_2026-11-30.md
 simGuiPlayerInfoController.cpp,0x4ee184-0x4ee888,1,17,13,1,0,3,"0x4ee880 thunk, loadFields 0x4ee3c0, setEditable 0x4ee6b4, selectPlayer 0x4ee74c",recon/notes/reports/playerinfoctrl_2026-11-30.md
 recon/program/code/ssircClient.cpp,0x559fe4-0x55a65c,1,17,17,0,0,0,none,recon/notes/reports/ssirc_2026-11-30.md
+guiCompList.cpp (SimGui::GuiCompList),0x4e80bc-0x4eab34,"guicomplist 2026-11-30 (about 60 requests) (54 requests, 7.1M read, 50k out)",15,13,1,0,2,"0x4e83ac buildComponentList, 0x4e87c8, 0x4e8c84, 0x4e9374, 0x4e9b0c, Vector instances 0x4ea9f8-0x4eaa44, thunks 0x4eaadc-0x4eab34",recon/notes/reports/guicomplist_2026-11-30.md

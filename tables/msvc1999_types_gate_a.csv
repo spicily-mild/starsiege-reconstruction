@@ -1,0 +1,139 @@
+class,header_from,header,pdb,size_retail,size_ours,verdict,members_agree,disagree,only_ours|only_pdb
+ASTNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,8,8,agree,1,, | 
+AssertException,tribes,tribes/darkstar/Core/inc/base.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,404,404,agree,3,, | 
+StmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,8,8,no common member,0,, | 
+ExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,8,8,no common member,0,, | 
+AssignExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,agree,3,, | 
+AssignOpExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,28,28,agree,5,, | 
+BinaryExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,agree,3,, | 
+StreamIO,recon,recon/include/streamio.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,12,,compile failed,,,
+BitStream,recon,recon/include/bitstream.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,36,36,agree,6,, | 
+BitVector,tribes,tribes/darkstar/Core/inc/tBitVector.h,darkstar/Dgfx/dmgfx.pdb,16,16,no common member,0,, | 
+BlockStream,tribes,tribes/darkstar/Core/inc/blkstrm.h,darkstar/Core/dmcore.pdb,32,,compile failed,,,
+BlockRStream,tribes,tribes/darkstar/Core/inc/blkstrm.h,darkstar/Core/dmcore.pdb,32,32,no common member,0,, | 
+BlockRWStream,tribes,tribes/darkstar/Core/inc/blkstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,32,32,no common member,0,, | 
+BreakStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,8,8,no common member,0,, | 
+CMDCallback,tribes,tribes/darkstar/console/inc/console.h,darkstar/DNet/dmdnet.pdb,4,4,no common member,0,, | 
+CMDDataManager,tribes,tribes/darkstar/console/inc/console.h,darkstar/DNet/dmdnet.pdb,4,4,no common member,0,, | 
+CMDConsole,tribes,tribes/darkstar/console/inc/console.h,darkstar/DNet/dmdnet.pdb,40,40,agree,6,, | 
+CMDConsumer,tribes,tribes/darkstar/console/inc/console.h,darkstar/DNet/dmdnet.pdb,4,4,no common member,0,, | 
+CollisionSurfaceList,tribes,tribes/darkstar/Ml/Inc/m_collision.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,136,,compile failed,,,
+CommaCatExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,no common member,0,, | 
+ConstantNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,12,12,agree,1,, | 
+ContinueStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,8,8,no common member,0,, | 
+DNet::Transport,tribes,tribes/darkstar/DNet/inc/dnet.h,darkstar/DNet/dmdnet.pdb,36,36,agree,3,, | 
+DNet::IPXTransport,tribes,tribes/darkstar/DNet/inc/IPXNet.h,darkstar/DNet/dmdnet.pdb,48,48,agree,3,, | 
+DNet::VC,tribes,tribes/darkstar/DNet/inc/dnet.h,darkstar/DNet/dmdnet.pdb,156,156,agree,7,, | 
+DNet::IPXVC,tribes,tribes/darkstar/DNet/inc/IPXNet.h,darkstar/DNet/dmdnet.pdb,1700,1700,agree,2,, | protocol
+DNet::LOOPTransport,tribes,tribes/darkstar/DNet/inc/LOOPNet.h,darkstar/DNet/dmdnet.pdb,36,36,no common member,0,, | 
+DNet::LOOPVC,tribes,tribes/darkstar/DNet/inc/LOOPNet.h,darkstar/DNet/dmdnet.pdb,1708,1708,agree,3,, | start end node connected protocol
+DNet::Session,tribes,tribes/darkstar/DNet/inc/dnet.h,darkstar/DNet/dmdnet.pdb,32,32,agree,4,, | 
+DNet::UDPTransport,tribes,tribes/darkstar/DNet/inc/UDPNet.h,darkstar/DNet/dmdnet.pdb,44,44,agree,2,, | 
+DNet::UDPVC,tribes,tribes/darkstar/DNet/inc/UDPNet.h,darkstar/DNet/dmdnet.pdb,1700,1700,agree,1,, | remoteAddress protocol
+DataChunker,tribes,tribes/darkstar/Core/inc/stringTable.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,8,8,agree,2,, | 
+FileRStream,tribes,tribes/darkstar/Core/inc/filstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,2080,2080,agree,6,, | 
+FileRWStream,tribes,tribes/darkstar/Core/inc/filstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20,20,agree,3,, | 
+FileWStream,tribes,tribes/darkstar/Core/inc/filstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20,20,agree,4,, | 
+FloatBinaryExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,no common member,0,, | 
+FloatNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,agree,1,, | 
+UnaryExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,agree,2,, | 
+FloatUnaryExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,no common member,0,, | 
+FuncCallExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,agree,2,, | 
+FunctionDeclStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,12,12,agree,1,, | 
+GFXBitmapArray,tribes,tribes/darkstar/Dgfx/inc/g_barray.h,darkstar/Dgfx/dmgfx.pdb,20,20,agree,5,, | 
+GFXSurface,tribes,tribes/darkstar/Dgfx/inc/g_surfac.h,darkstar/Dgfx/dmgfx.pdb,108,108,agree,20,, | 
+GFXCDSSurface,tribes,tribes/darkstar/Dgfx/inc/g_cds.h,darkstar/Dgfx/dmgfx.pdb,180,180,agree,13,, | 
+GFXDDSurface,tribes,tribes/darkstar/Dgfx/inc/g_ddraw.h,darkstar/Dgfx/dmgfx.pdb,176,176,agree,15,, | 
+GFXDevice,tribes,tribes/darkstar/Dgfx/inc/gdevice.h,darkstar/Dgfx/dmgfx.pdb,60,60,agree,8,, | 
+GFXDeviceManager,tribes,tribes/darkstar/Dgfx/inc/gdmanag.h,darkstar/Dgfx/dmgfx.pdb,4,4,no common member,0,, | 
+Persistent::Base,recon,recon/include/optionsDelegate_p.h,darkstar/Dgfx/dmgfx.pdb,4,4,no common member,0,, | 
+Persistent::VersionedBase,recon,recon/include/persist.h,darkstar/Dgfx/dmgfx.pdb,4,4,no common member,0,, | 
+GFXFont,tribes,tribes/darkstar/Dgfx/inc/g_font.h,darkstar/Dgfx/dmgfx.pdb,88,88,agree,8,, | 
+GFXGlideDevice,tribes,tribes/darkstar/Dgfx/inc/gglidedev.h,darkstar/Dgfx/dmgfx.pdb,64,64,agree,1,, | 
+GFXMemSurface,tribes,tribes/darkstar/Dgfx/inc/g_mem.h,darkstar/Dgfx/dmgfx.pdb,116,116,agree,2,, | 
+GFXSoftwareDevice,tribes,tribes/darkstar/Dgfx/inc/gsdevice.h,darkstar/Dgfx/dmgfx.pdb,68,68,agree,2,, | 
+GWWindow,tribes,tribes/darkstar/Window/Inc/gwBase.h,darkstar/Window/dmgw.pdb,300,300,agree,13,, | 
+GWCanvas,recon,recon/include/gwCanvas.h,darkstar/Window/dmgw.pdb,336,336,agree,8,, | 
+GWDialog,tribes,tribes/darkstar/Window/Inc/gwDialog.h,darkstar/Window/dmgw.pdb,300,300,no common member,0,, | 
+GWEditBox,tribes,tribes/darkstar/Window/Inc/gwEditBox.h,darkstar/Window/dmgw.pdb,300,300,no common member,0,, | 
+GWMain,tribes,tribes/darkstar/Window/Inc/gwMain.h,darkstar/Window/dmgw.pdb,12,12,agree,2,, | 
+GWMenu,tribes,tribes/darkstar/Window/Inc/gwMenu.h,darkstar/Window/dmgw.pdb,4,,compile failed,,,
+GWToolWin,tribes,tribes/darkstar/Window/Inc/gwTool.h,darkstar/Window/dmgw.pdb,312,312,agree,3,, | 
+GWTreeList,tribes,tribes/darkstar/Window/Inc/GWTreeView.h,darkstar/Window/dmgw.pdb,304,304,agree,1,, | 
+GWTreeView,tribes,tribes/darkstar/Window/Inc/GWTreeView.h,darkstar/Window/dmgw.pdb,628,628,agree,4,, | 
+Glide::Surface,recon,recon/include/gOGLSfc.h,darkstar/Dgfx/dmgfx.pdb,144,,compile failed,,,
+GridHrlmList,tribes,tribes/darkstar/Terrain/Inc/grdHRLM.h,darkstar/Terrain2/dmterr.pdb,104,104,agree,10,, | 
+GridBlock,recon,recon/include/grdBlock.h,darkstar/Terrain2/dmterr.pdb,268,268,agree,22,, | materialList
+Lock,tribes,tribes/darkstar/Core/inc/lock.h,darkstar/Terrain/dmgrd.pdb,24,24,agree,1,, | 
+GridBlockList,recon,recon/include/grdBlock.h,darkstar/Terrain/dmgrd.pdb,56,56,agree,5,, | 
+GridEdgeTable::Table,tribes,tribes/darkstar/Terrain/Inc/grdEdgeTable.h,darkstar/Terrain/dmgrd.pdb,20,20,agree,2,, | 
+GridEdgeTable::DetailData,tribes,tribes/darkstar/Terrain/Inc/grdEdgeTable.h,darkstar/Terrain/dmgrd.pdb,44,44,agree,3,, | 
+GridEdgeTable,tribes,tribes/darkstar/Terrain/Inc/grdEdgeTable.h,darkstar/Terrain/dmgrd.pdb,460,460,agree,5,, | 
+GridFile,tribes,tribes/darkstar/Terrain/Inc/grdFile.h,darkstar/Terrain/dmgrd.pdb,152,152,agree,16,, | 
+GridRender,tribes,tribes/darkstar/Terrain/Inc/grdRender.h,darkstar/Terrain/dmgrd.pdb,1232,1232,agree,37,, | isOrtho
+IfStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,agree,3,, | 
+IntBinaryExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,no common member,0,, | 
+IntNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,12,12,agree,1,, | 
+IntUnaryExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,no common member,0,, | 
+LZHRStream,tribes,tribes/darkstar/Core/inc/lzhstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,44,44,agree,8,, | 
+LZHWStream,tribes,tribes/darkstar/Core/inc/lzhstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,76,76,agree,16,, | 
+LoopStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,24,24,agree,4,, | 
+MemRWStream,tribes,tribes/darkstar/Core/inc/memstrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,28,,compile failed,,,
+OGLDevice,tribes,tribes/darkstar/Dgfx/inc/gOGLDev.h,darkstar/Dgfx/dmgfx.pdb,64,64,agree,1,, | 
+ObjectDeclNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,24,24,agree,4,, | 
+Persistent::AbstractClass,recon,recon/include/persist.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,132,,compile failed,,,
+Persistent::AbstractTaggedClass,recon,recon/include/persist.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,152,,compile failed,,,
+Persistent::AbstractUntaggedClass,recon,recon/include/persist.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,144,,compile failed,,,
+RLERStream,tribes,tribes/darkstar/Core/inc/rlestrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,150,150,agree,6,, | 
+RLEWStream,tribes,tribes/darkstar/Core/inc/rlestrm.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,150,150,agree,6,, | 
+ResourceType,tribes,tribes/darkstar/Core/inc/resManager.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16,16,agree,3,, | 
+ResourceTypeGFXBitmap,tribes,tribes/darkstar/Dgfx/inc/gfxRes.h,darkstar/Dgfx/dmgfxio.pdb,16,16,no common member,0,, | 
+ResourceTypeGFXBitmapArray,tribes,tribes/darkstar/Dgfx/inc/gfxRes.h,darkstar/Dgfx/dmgfxio.pdb,16,16,no common member,0,, | 
+ResourceTypeGFXFont,tribes,tribes/darkstar/Dgfx/inc/gfxRes.h,darkstar/Dgfx/dmgfxio.pdb,16,16,no common member,0,, | 
+ResourceTypeGFXPalette,tribes,tribes/darkstar/Dgfx/inc/gfxRes.h,darkstar/Dgfx/dmgfxio.pdb,16,16,no common member,0,, | 
+ResourceTypeGridBlock,recon,recon/include/grdBlock.h,darkstar/Terrain/dmgrd.pdb,16,16,no common member,0,, | 
+ResourceTypeGridFile,tribes,tribes/darkstar/Terrain/Inc/grdFile.h,darkstar/Terrain/dmgrd.pdb,16,16,no common member,0,, | 
+ResourceTypeRawData,tribes,tribes/darkstar/Core/inc/coreRes.h,darkstar/Core/dmcore.pdb,16,,compile failed,,,
+ResourceTypeStaticRawData,tribes,tribes/darkstar/Core/inc/coreRes.h,darkstar/Core/dmcore.pdb,16,,compile failed,,,
+ReturnStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,12,12,agree,1,, | 
+SlotAccessNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,24,24,agree,4,, | 
+SlotAssignListNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,24,24,agree,4,, | 
+SlotAssignNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,28,28,agree,5,, | 
+SlotAssignOpNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,36,36,agree,7,, | 
+StrConstNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,12,12,agree,1,, | 
+StrcatExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,no common member,0,, | 
+String,tribes,tribes/darkstar/Core/inc/tString.h,darkstar/Core/dmcore.pdb,4,4,agree,1,, | 
+StructDeclNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,agree,3,, | 
+TS::BoundingBox,tribes,tribes/darkstar/Ts3/Inc/ts_BoundingBox.h,darkstar/Ts3/dmts3.pdb,44,44,agree,2,, | 
+TS::TransformStack,recon,recon/include/ts_transform.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20,20,no common member,0,, | 
+TS::Camera,recon,recon/include/ts_camera.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,444,444,agree,33,, | fptrTransformProject fptrTransformProjectPrepare
+TS::Shape::Mesh,tribes,tribes/darkstar/Ts3/Inc/ts_shape.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4,4,no common member,0,, | 
+TS::CelAnimMesh,tribes,tribes/darkstar/Ts3/Inc/ts_CelAnimMesh.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,96,96,agree,8,, | 
+TS::Material,recon,recon/include/grdBlock.h,darkstar/3DMax/DTSExporter/Obj/DMObj/vc50.pdb,76,,compile failed,,,
+TS::MaterialList,recon,recon/include/ts_material.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,48,48,agree,8,, | 
+TS::ObjectInstance,tribes,tribes/darkstar/Ts3/Inc/ts_shape.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4,4,no common member,0,, | 
+TS::OrthographicCamera,recon,recon/include/ts_camera.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,444,444,no common member,0,, | 
+TS::RenderItem,tribes,tribes/darkstar/Ts3/Inc/ts_RenderItem.h,darkstar/Ts3/dmts3.pdb,4,4,no common member,0,, | 
+TS::ShapeInstance::ThreadList,recon,recon/include/ts_shapeInst.h,darkstar/Ts3/dmts3.pdb,20,20,agree,1,, | 
+TS::ShapeInstance,recon,recon/include/ts_shapeInst.h,darkstar/Ts3/dmts3.pdb,264,264,disagree,22,fUseAnimation pdb 0x9c ours 0x9d; fUseDetails pdb 0x9d ours 0x9e; fUseOverride pdb 0x9e ours 0x9f,fTranslucentZTest | 
+TS::PartInstance,tribes,tribes/darkstar/Ts3/Inc/ts_partInstance.h,darkstar/Ts3/dmts3.pdb,348,348,agree,5,, | 
+TS::PartInstance::BoundsObject,tribes,tribes/darkstar/Ts3/Inc/ts_partInstance.h,darkstar/Ts3/dmts3.pdb,32,32,agree,2,, | 
+TS::PerspectiveCamera,recon,recon/include/ts_camera.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,444,444,no common member,0,, | 
+TS::PolyList,recon,recon/include/ts_shadow.h,darkstar/Terrain/dmgrd.pdb,16,16,no common member,0,, | 
+TS::RenderContext,tribes,tribes/darkstar/Ts3/Inc/ts_RenderContext.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20,20,agree,6,, | 
+TS::ResourceTypeTSMaterialList,tribes,tribes/darkstar/Ts3/Inc/ts_Res.h,darkstar/Ts3/dmts3.pdb,16,16,no common member,0,, | 
+TS::ResourceTypeTSShape,tribes,tribes/darkstar/Ts3/Inc/ts_Res.h,darkstar/Ts3/dmts3.pdb,16,16,no common member,0,, | 
+TS::SceneLighting,tribes,tribes/darkstar/Ts3/Inc/ts_light.h,darkstar/Terrain/dmgrd.pdb,32,32,agree,3,, | 
+TS::Shadow::Cache,recon,recon/include/ts_shadow.h,darkstar/Terrain/dmgrd.pdb,48,48,agree,3,, | 
+TS::Shadow,recon,recon/include/ts_shadow.h,darkstar/Terrain/dmgrd.pdb,368,368,agree,28,, | 
+TS::Shape,tribes,tribes/darkstar/Ts3/Inc/ts_shape.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,232,232,agree,17,, | 
+TS::ShapeInstance::PluginObjectInstance,recon,recon/include/ts_shapeInst.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,60,60,agree,2,, | 
+TS::ShapeInstance::ShapeObjectInstance,recon,recon/include/ts_shapeInst.h,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,28,28,disagree,6,fObject pdb 0xc ours 0x0, | 
+TTagDerefNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,12,12,agree,1,, | 
+TTagExprNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,agree,2,, | 
+TTagSetStmtNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,20,20,agree,3,, | 
+ThreadBase,tribes,tribes/darkstar/Core/inc/threadBase.h,darkstar/Core/dmcore.pdb,20,20,agree,4,, | 
+VarNode,tribes,tribes/darkstar/console/inc/ast.h,darkstar/console/dmconsole.pdb,16,16,agree,2,, | 
+VolumeStream,tribes,tribes/darkstar/Core/inc/volstrm.h,darkstar/Core/dmcore.pdb,352,352,agree,16,, | 
+VolumeRStream,tribes,tribes/darkstar/Core/inc/volstrm.h,darkstar/Core/dmcore.pdb,2448,2448,agree,2,, | 
+VolumeRWStream,tribes,tribes/darkstar/Core/inc/volstrm.h,darkstar/Core/dmcore.pdb,608,608,agree,5,, | 

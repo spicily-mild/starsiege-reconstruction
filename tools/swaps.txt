@@ -1097,3 +1097,9 @@ recon/program/code/PlayerManager_p0c.cpp 420778
 recon/program/code/simGuiPlayerInfoController_p1.cpp 4ee1b4 6d8da4
 recon/program/code/simGuiPlayerInfoController_p2.cpp 4ee510 6d8e5c
 recon/program/code/ssircClient.cpp 559fe4 6e8e88
+recon/program/code/guiCompList_p1.cpp 4e8140
+recon/program/code/guiCompList_p2.cpp 4e82b4
+recon/program/code/guiCompList_p3.cpp 4e85b8
+recon/program/code/guiCompList_p4.cpp 4e8698
+recon/program/code/guiCompList_p5.cpp 4e9350
+recon/program/code/guiCompList_p6.cpp 4e9a48

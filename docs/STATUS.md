@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 133rd: asks 1-2 done, N-067; 132nd: multipliers P7 done, 5.3 check closed, W-060 step 4 by agent; 131st: W-060 steps 1-3; W-060 header merge by agent; 129th: GuiPlayerInfoController 13 in; ALL CHECKS PASSED.)**
+**State (2026-11-30, 134th: four parallel jobs: header batch H-001..H-004 done, GuiCompList 13 in, June 1999 types in Ghidra (typed export), lab intake (R-064 answered, N-068); W-060 closed; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1075 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 23:07, 1076 swapped files): PASS, identical outside .reloc
-- from source: 1076 files: 1764228 B = 63.59% of game code, 243483 B = 58.13% of game data from source
-- status table: functions: functional 69, lib 701, matching 11253, unstarted 4026
-- status table: BYTES matching: 1765504 of 2774280 reconstructable (63.638%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1081 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 23:44, 1082 swapped files): PASS, identical outside .reloc
+- from source: 1082 files: 1765240 B = 63.63% of game code, 243483 B = 58.13% of game data from source
+- status table: functions: functional 69, lib 701, matching 11266, unstarted 4013
+- status table: BYTES matching: 1766524 of 2774280 reconstructable (63.675%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 39667 B; twins (same shape) 23 functions, 1340 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Multipliers (owner 2026-11-30, "good"; rows: WORK_PACKAGES 4a):** (1) W-060 step 4 DONE 132nd (w060s4: PlayerManager_p.h includes vehicle_p.h, all pairs OK); next: hercPlugin_p3 drops StaticShapeCast/Turret/VehicleCreateRequestEvent stand-ins; (2) P7 DONE (`header_request` record, `tables/header_requests.csv` H-001..H-004: one `headers` batch); (3) 5.3 check CLOSED (no second oracle for Herc/Vehicle); (4) case maps DONE (`switch_cases.py --retail-only --ids`, recon/notes/switch_maps_2026-11-30). **Owner's 132nd asks DONE (133rd, N-067):** 1 column `command_id_retail` (`command_ids_retail.py`, 595 of 652, gate 191/191; switch_cases/make_brief read it); 2 `names_from_recon.py` takes the draft's `// 0x` comment (`--audit --settle`): 13 names moved, 3 duplicates dropped. SSIRCClient 17 of 17 in (132nd). Waiting: GuiPlayerInfoController ctor (C30), esDamage whole
+B. **Multipliers (rows: WORK_PACKAGES 4a):** W-060/W-061 CLOSED 134th (hercPlugin_p3 uses turret_p.h/PlayerManager.h; 23.6% unchanged). H-001..H-004 DONE (CompRec = MountableDefinition, componentTypeLabel, NavMarker stand-ins gone, W-058 resolved; sub_4885a8 waits on 0x4885a8 swapped). H-005 open (Weapon.h WeaponData members, guicomplist). P9 closed. work_coverage CUT SHORT 7 -> 1 (mislabelled `tu`, N-069). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next; 0x71e074 has four names (teamHostility/hostileMask/teamMask/mapKindMask): one name after a retail check.
 C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
@@ -31,7 +31,7 @@ C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, 
    L-007 comes with the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
-   retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). To do: its types into Ghidra (980 names: 17 placed, N-025).
+   retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Types in Ghidra DONE 134th: `tools/ghidra_typed`, read `gfn.py data/ghidra_export_retail_typed` beside the untyped one (June names = guesses; TS::ShapeInstance past 0x9b one byte off; HARNESS section).
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Tribes files open: `next_targets.py` hides none now (simVolumetric, main.cpp; `port_file.py --init` finds only darkstar files: copy program/ files by hand); unplaced: `probes/makefile_holes.py`. At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`; the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed; cost: `swarm_cost.py`).

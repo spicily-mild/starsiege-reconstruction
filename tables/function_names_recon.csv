@@ -2582,3 +2582,21 @@ addr,name,confidence,evidence
 0x559fec,SSIRCClient::SSIRCClient,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use
 0x55a008,SSIRCClient::newMessage,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use
 0x55a058,SSIRCClient::statusMessage,30,exact recon (recon/program/code/ssircClient.cpp); guess from retail use
+0x468690,Vehicle::setCloaked,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
+0x4a5268,HercPlugin::consoleCallback,20,"draft, not exact recon (recon/program/code/hercPlugin_p3.cpp); guess from retail use"
+0x4e80bc,SimGui::GuiCompList::GuiCompList,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e8140,SimGui::GuiCompList::onAdd,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e816c,SimGui::GuiCompList::setVehicle,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e81a0,SimGui::GuiCompList::onRemove,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e81d0,SimGui::GuiCompList::onDeleteNotify,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e81f4,SimGui::GuiCompList::loadFrame,20,"draft, not exact recon (recon/program/code/guiCompList.cpp); guess from retail use"
+0x4e82b4,SimGui::GuiCompList::clearList,20,"draft, not exact recon (recon/program/code/guiCompList.cpp); guess from retail use"
+0x4e85b8,SimGui::GuiCompList::selectId,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e85f0,SimGui::GuiCompList::allowedTypes,20,"draft, not exact recon (recon/program/code/guiCompList.cpp); guess from retail use"
+0x4e8698,SimGui::GuiCompList::getComponentStock,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e86e4,SimGui::GuiCompList::getVehicleStock,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e872c,SimGui::GuiCompList::swapComponentStock,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e8780,SimGui::GuiCompList::swapWeaponStock,20,"draft, not exact recon (recon/program/code/guiCompList.cpp); guess from retail use"
+0x4e9350,SimGui::GuiCompList::getSelectedId,20,"draft, not exact recon (recon/program/code/guiCompList.cpp); guess from retail use"
+0x4e9a48,SimGui::GuiCompList::inspectWrite,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x4e9aac,SimGui::GuiCompList::inspectRead,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use

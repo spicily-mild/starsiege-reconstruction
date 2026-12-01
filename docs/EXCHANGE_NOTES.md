@@ -990,3 +990,30 @@ it now prints how each function was found and which were not.
   ActionCoordinator::onRemove 0x45aebc -> 0x45b61c (slot 14), SimCameraEasyEvent ctor 0x409430 -> 0x40b754, SimCameraFly ctor 0x48b688
   -> 0x48b694; three duplicates of exact names dropped (findWeaponIdByTag, StaticShape::unloadingResources,
   SimCameraOrbit::onSimActionEvent). The old addresses are now unnamed. All are guesses (confidence 20) as before.
+
+## N-068 (2026-11-30) For the lab: R-064 answered (the fault address is SimContainer::updateObject), and a note on your MapLag (c) explosions run
+- **R-064 (your try 3, EIP 0x0057A1FE, EAX 0):** the function is `SimContainer::updateObject` (retail 0x57a1b8, 84 bytes). When an object's box changes
+  and its own container no longer contains it, the code walks `object+0x68` (the parent container) until one contains the object; if the walk
+  runs off the end, EBX is null and `call [ecx+0x78]` (`addObject`) reads a vtable through null: your reading of the two instructions was right.
+  Tribes has an `AssertFatal(con, "No parent container")` there; retail 1.000 has none, so it is a crash, not a message. Your stack words give
+  the chain: `SimMovement::setPosition` (0x586878) -> `SimMovement::setTransform` (0x586508) -> `SimContainer::setBoundingBox` (0x579e34) ->
+  `updateObject`. Reading: an object moved (script `setPosition`, or the join's placement of the Banshee) to a place no container of its chain
+  covers (outside the world box or before it has a container). One crash in three tries fits a race with the placement, not a data fault.
+  Cheap check if you want one: `setPosition` of the armed Banshee to a point far outside the terrain box in a 1.000 server; predicted the same EIP.
+  The Starsiege-only stack words (0x476144, 0x43d88b, 0x437c6a, 0x488162: Vehicle/Herc code around `setPosition`) are not named yet.
+- From your 2026-11-30 MapLag (c): `damageObject` on a map-made StaticShape starting a chain and `structure::onDestroyed` not being called are
+  behaviour we have not read in code yet (the Structure/StaticShape class run will); noted, no answer owed.
+
+## N-069 (2026-11-30) For all three: six function-to-file labels corrected in reading, and June 1999 types in Ghidra
+1. `tables/match_status.csv` column `tu` names the wrong Tribes file for these functions (a same-named function exists in two Tribes
+   files); retail 1.000 holds them in another file: `FGIRCView::parseEmbeddedCmds` 0x4c429c (guiIRCView, not FearGuiIRCView.cpp),
+   `Phoenix_Assert::log`/`process` 0x55b2ac/0x55b388 (base.cpp, not f_base.cpp), `main` 0x5fa274 (itrinstance.cpp, not zedSParse.cpp),
+   `Surface::_setPalette`/`_lock` 0x646d6c/0x646db4 (gOGLSfc.cpp, not obs/gRSfc.cpp), `Session::Session` 0x668bd8 (DNet.cpp, not
+   session.OLD.cpp), `ESFTrailImage::ESFTrailImage` 0x6738f4 (simMarker.cpp, not esfTrail.cpp). If you map functions to files with that
+   column, use the address. `scripts/work_coverage.py` no longer flags such files (CUT SHORT? 7 -> 1; gate unchanged).
+2. New tools: `scripts/msvc1999_ghidra_types.py` + `scripts/SSApplyTypes.java` + `tools/ghidra_typed`: the 205 classes of Dynamix's June
+   1999 debug build whose size equals the retail 1.000 RTTI size (plus 33 helper types) become Ghidra types, and `this` is typed on 1,249
+   named functions (raw `+0x` offsets in those functions 5,496 -> 1,801). Gate: member offsets agree with our headers for 87 of 89 classes
+   checked (TS::ShapeInstance differs by one byte from 0x9c on: retail added a byte). June names are 1999 developer names but for the June
+   layout: treat them as guesses for 1.000. Ask if you want the typed decompiler export (retail decompilation, for local use).
+3. GuiCompList (the component list of the vehicle lab screen) is now 13 functions byte-identical in the relink.

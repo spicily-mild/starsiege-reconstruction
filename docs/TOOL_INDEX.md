@@ -31,7 +31,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `class_vtable.py`: Retail vtable of a class, slot by slot, beside its first base class (or any other class)
 - `clickteam_im.py`: Read an older Clickteam installer (Install Maker / early Install Creator) that cicdec 3.0.1 cannot read; stdlib, read-only.
 - `comdat_order.py`: Order of the communal (virtual segment) functions of a Borland OMF object
-- `command_ids_retail.py`: Read the retail 1.000 console-command id at every addCommand call site and add it as a column. [venv]
+- `command_ids_retail.py`: Read the retail 1.000 console-command id of every addCommand call and add it as a column (command_id_retail). [venv]
 - `commit_both.py`: One commit command for a finished result (WORK_PACKAGES 4a, P4; written 2026-11-26, 70th session)
 - `compile_coverage.py`: Compile-coverage probe (plan §9 step 3)
 - `contact_scan.py`: Count lines that look like a phone number or a street address in text files, without printing the text itself.
@@ -107,6 +107,8 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
 - `mission_class_table.py`: Build mission_classes.csv
 - `msvc1999.py`: msvc1999.py - reader for Dynamix's June 1999 MSVC 5.0 debug build of the Darkstar libraries (data/tribes_initial_80988cf).
+- `msvc1999_ghidra_types.py`: msvc1999_ghidra_types.py - the June 1999 MSVC debug build's class layouts as Ghidra data types (STATUS 1a multiplier, 2026-11-30).
+- `msvc1999_types_gate.py`: msvc1999_types_gate.py - gate of the June 1999 PDB types in Ghidra (scripts/msvc1999_ghidra_types.py + tools/ghidra_typed).
 - `name_conflicts.py`: One name per retail address (cheap-list multiplier, 2026-11-22; idea from rea's verify-ghidra-prototype-conflicts) [venv]
 - `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
 - `names_export.py`: Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as one plain HTML page in the form of the IDA function list we started from (Function name, Start, Length in h
@@ -296,6 +298,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `check_state`: Verify the matching-build state in one command (docs/HANDOFF_MATCHING.md).
 - `check_target`: Verify the matching-build setup.
 - `ghidra_export`: Headless Ghidra: import + analyse the RETAIL 1.000 exe (first run), apply the retail names, export decompiled C with retail addresses.
+- `ghidra_typed`: Headless Ghidra on the COPY project ghidra/proj_retail_typed
 - `ilink32`: Borland ILINK32 (the linker named in darkstar/makes/BORLAND.MAK; it reproduces the retail PE layout) under Wine.
 - `make_transfer_bundle.sh`: Pack everything needed to continue the project on another machine (Windows PC with WSL2
 - `setup_linux.sh`: One-time setup on Debian/Ubuntu.
