@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 140th): HudHintWin -> HudBitmapCtrl (setBitmapTag swapped; ctor waits, C30); PosCode 0x490564 swapped (simCameraWaypoint2_p1). Left, no bytes: posCode_p.h Int3 (clashes with tank/vehicle/herc_p.h), vehicleOrders.h sub_46fc80, hercPlugin_p3 `bool flag`. Next: a class-run wave (item 1).**
+**State (2026-12-01, 141st): wave of five (Sonnet, 13 min): +1,548 B. bitmapctrl2 (FearGuiBitmapCtrl p1+p2, 572 B) and adminplayerl p1 (976 B, after the lead fixed its blocker: waitRoomDelegate PageC_g -> GuiAdminController view (W-063), cast GuiButton, DECLARE_PERSISTENT). No bytes: squadsummary (onWake registers only), mtrctrl (onAdd DIFF), hercplugin5 (its limits are not HercPlugin's). Header request: inspect.h _read/_write access for GuiBitmapCtrl inspectRead. Next: next wave (item 1).**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1099 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 11:24, 1100 swapped files): PASS, identical outside .reloc
-- from source: 1100 files: 1778953 B = 64.12% of game code, 245919 B = 58.71% of game data from source
-- status table: functions: functional 70, lib 701, matching 11399, unstarted 3881
-- status table: BYTES matching: 1780256 of 2774280 reconstructable (64.170%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1102 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-01 12:00, 1103 swapped files): PASS, identical outside .reloc
+- from source: 1103 files: 1780497 B = 64.18% of game code, 246279 B = 58.80% of game data from source
+- status table: functions: functional 70, lib 701, matching 11418, unstarted 3863
+- status table: BYTES matching: 1781804 of 2774280 reconstructable (64.226%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 21 functions, 1289 B
 - compile coverage: 307 of 372 Tribes files compile

@@ -34,3 +34,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-01,wf_fa969228-5d9,shapeinstanc,claude-sonnet-5-5,178108,72,64121,8546895,325024,1825,72,18.9,4,512,3 of 3,512,failed,
 2026-12-01,wf_fa969228-5d9,hercplugin4,claude-sonnet-5-5,211070,85,72377,11291318,367011,2225,85,23.8,2,211,1 of 1,212,failed,
 2026-12-01,wf_fa969228-5d9,bitmapctrl,claude-sonnet-5-5,144775,53,32947,5652570,118616,967,55,24.4,9,948,2 of 2,948,failed,
+2026-12-01,wf_816927a2-0bc,squadsummary,claude-sonnet-5-5,111820,42,24459,3598384,85661,654,42,9.0,2,0,0 of 0,0,failed,
+2026-12-01,wf_816927a2-0bc,bitmapctrl2,claude-sonnet-5-5,112447,31,23711,2615267,86288,553,33,8.0,7,572,2 of 2,572,passed,
+2026-12-01,wf_816927a2-0bc,adminplayerl,claude-sonnet-5-5,145113,56,38306,5724759,145111,1054,57,9.3,15,976,1 of 1,976,failed,
+2026-12-01,wf_816927a2-0bc,hercplugin5,claude-sonnet-5-5,58671,7,3582,334082,32512,116,8,0.8,0,0,0 of 0,0,failed,
+2026-12-01,wf_816927a2-0bc,mtrctrl,claude-sonnet-5-5,71749,15,7959,823775,88130,298,15,12.9,0,0,0 of 0,0,failed,

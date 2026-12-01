@@ -2688,3 +2688,26 @@ addr,name,confidence,evidence
 0x50b754,SimGui::HudBitmapCtrl::write,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
 0x50b7e0,SimGui::HudBitmapCtrl::read,30,exact recon (recon/program/code/hudBitmapCtrl.cpp); guess from retail use
 0x5e3df0,gridCreateMipMap,30,exact recon (recon/terrain/code/grdMipMake.cpp); guess from retail use
+0x4be084,SimGui::GuiBitmapCtrl::GuiBitmapCtrl,30,exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use
+0x4be0b4,SimGui::GuiBitmapCtrl::~GuiBitmapCtrl,30,exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use
+0x4be0e8,SimGui::GuiBitmapCtrl::remapPalette,30,exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use
+0x4be1f0,SimGui::GuiBitmapCtrl::setBitmap,30,exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use
+0x4be240,SimGui::GuiBitmapCtrl::setBitmap,30,exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use
+0x4be2c8,SimGui::GuiBitmapCtrl::read,20,"draft, not exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use"
+0x4be3f0,SimGui::GuiBitmapCtrl::write,30,exact recon (recon/program/code/FearGuiBitmapCtrl.cpp); guess from retail use
+0x506888,SimGui::GuiAdminPlayerList::GuiAdminPlayerList,30,exact recon (recon/program/code/simGuiAdminPlayerList.cpp); guess from retail use
+0x5068ac,SimGui::GuiAdminPlayerList::onWake,20,"draft, not exact recon (recon/program/code/simGuiAdminPlayerList.cpp); guess from retail use"
+0x506920,SimGui::GuiAdminPlayerList::addPlayer,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x5069b0,SimGui::GuiAdminPlayerList::getSelectedPlayer,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x5069d0,SimGui::GuiAdminPlayerList::selectPlayer,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506a08,SimGui::GuiAdminPlayerList::removePlayer,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506a74,SimGui::GuiAdminPlayerList::refreshPlayer,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506aac,SimGui::GuiAdminPlayerList::findPlayer,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506ae0,SimGui::GuiAdminController::GuiAdminController,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506b04,SimGui::GuiAdminController::updateButtons,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506bb4,SimGui::GuiAdminController::onPreRender,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506bbc,SimGui::GuiAdminController::onWake,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506bf8,SimGui::GuiAdminController::onMessage,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506c94,SimGui::GuiAdminController::playerAdded,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506cb0,SimGui::GuiAdminController::playerRemoved,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use
+0x506ccc,SimGui::GuiAdminController::playerChanged,30,exact recon (recon/program/code/simGuiAdminPlayerList_p1.cpp); guess from retail use

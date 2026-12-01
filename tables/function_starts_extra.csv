@@ -846,6 +846,7 @@ addr,kind,confidence,evidence
 0x4bd8b8,data_ref,0.9,referenced from .data 0x6ccc44
 0x4bdcc4,data_ref,0.9,referenced from .data 0x6ccee8
 0x4bdf00,data_ref,0.9,referenced from .data 0x6f6a2c
+0x4be1f0,confirmed,1.0,@SimGui@GuiBitmapCtrl@setBitmap$qqrv
 0x4be4ac,data_ref,0.9,referenced from .data 0x6ccf88
 0x4be4b4,data_ref,0.9,referenced from .data 0x6ccf84
 0x4be4bc,data_ref,0.9,referenced from .data 0x6ccf7c

@@ -3142,7 +3142,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4bdffc,136,,,,,,SimGui::SimpleText#7
 0x4be084,48,,,,,,
 0x4be0b4,52,,,,,,SimGui::GuiBitmapCtrl#7
-0x4be0e8,344,,,,0x4c2594,callee of 0x4c26ec [same-size],
+0x4be0e8,264,,,,0x4c2594,callee of 0x4c26ec [same-size],
+0x4be1f0,0,,start:extra,,,,
 0x4be240,136,,,,0x4c26ec,callee of 0x54f2fc [same-size],
 0x4be2c8,112,,,,,,SimGui::GuiBitmapCtrl#11
 0x4be338,104,,,,,,SimGui::GuiBitmapCtrl#12

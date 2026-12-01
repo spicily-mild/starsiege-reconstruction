@@ -295,3 +295,7 @@ bulletSize,bullet,member,SimGui::BulletSimpleText (debriefDelegate_p.h),+0x2e0,d
 HudHintWin,HudBitmapCtrl,class,hudManager_p.h and callers (hudManager.cpp; hudManager_p4.cpp; actionCoordinator.cpp),ctor 0x50b31c (object id 0x276),"hudManager_p.h, hudManager.cpp, hudManager_p4.cpp, actionCoordinator.cpp",first met as the HUD window the manager creates (guessed a hint/lag text window from ActionCoordinator setting its byte +0x1f8 when the server lags),2026-12-01,140th
 HudHintWin::flag1f8,HudBitmapCtrl::shown,member,hudManager_p.h,+0x1f8,"hudManager.cpp, hudManager_p4.cpp",raw offset,2026-12-01,140th
 HudHintWin::addEntry,HudBitmapCtrl::setBitmapTag,method,hudManager_p.h,0x50b38c,"hudManager.cpp, hudManager_p4.cpp",an entry added to the window (the two calls with 0x2712d/0x2712e and 0/1),2026-12-01,140th
+PageC_g,SimGui::GuiAdminController,class,waitRoomDelegate_p.h,tag 0x229e9 control,"waitRoomDelegate_p.h (typedef kept), waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp","the third page of the wait room found by tag, its class not yet known",2026-12-01,
+m506c94,playerAdded,method,SimGui::GuiAdminController,0x506c94,"waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp",retail address only,2026-12-01,
+m506cb0,playerRemoved,method,SimGui::GuiAdminController,0x506cb0,"waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp",retail address only,2026-12-01,
+m506ccc,playerChanged,method,SimGui::GuiAdminController,0x506ccc,"waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp",retail address only,2026-12-01,
