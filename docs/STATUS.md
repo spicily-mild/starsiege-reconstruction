@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1113 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 14:13, 1114 swapped files): PASS, identical outside .reloc
+- last relink (2026-12-01 14:25, 1114 swapped files): PASS, identical outside .reloc
 - from source: 1114 files: 1788752 B = 64.47% of game code, 248031 B = 59.22% of game data from source
 - status table: functions: functional 70, lib 701, matching 11490, unstarted 3793
 - status table: BYTES matching: 1790080 of 2774280 reconstructable (64.524%); libraries (linked from the original .lib) 54008 B excluded

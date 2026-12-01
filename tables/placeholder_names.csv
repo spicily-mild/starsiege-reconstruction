@@ -302,3 +302,7 @@ m506ccc,playerChanged,method,SimGui::GuiAdminController,0x506ccc,"waitRoomDelega
 HudPopItem,SimGui::HudMeterCheckBox,class,simGuiHud.h,ctor 0x50ba2c,"simGuiHud2.cpp, simGuiHud2_p1.cpp, simGuiHudChat.cpp, simGuiHudIntDamage.cpp",an item widget of the HUD meter pop-up list,2026-12-01,
 HudPopList,SimGui::HudPalModCtrl,class,simGuiHud.h,ctor 0x50bdd0,"simGuiHud2.cpp, simGuiHudChat.cpp, simGuiHudIntDamage.cpp (HudMtrSelectPopUp::listCtrl)",the list widget of the HUD meter pop-up,2026-12-01,
 setItemTag,setMeterType,method,SimGui::HudMeterCheckBox,0x50ba94,"simGuiHud2_p1.cpp, simGuiHud2.cpp, simGuiHudChat.cpp, simGuiHudIntDamage.cpp",sets the item's text tag (the setter also stores the meter type),2026-12-01,
+fn55ac80,stopShellMusic,function,PlayerManager_p.h,0x55ac80,PlayerManager.cpp (PlayerManager_wpmp.cpp keeps its own copy),retail address only,2026-12-01,
+CDAudio::play,CDAudio::playTracks,method,PlayerManager_p.h stand-in CDAudio,0x55a69c,PlayerManager.cpp,plays the track list of a CDAudioCommandEvent (command 0),2026-12-01,
+CDAudio::fn55a7d4,CDAudio::stopFaded,method,PlayerManager_p.h stand-in CDAudio,0x55a7d4,PlayerManager.cpp,retail address only (command 2),2026-12-01,
+CDAudio::fn55a7bc,CDAudio::clearPlaylist,method,PlayerManager_p.h stand-in CDAudio,0x55a7bc,PlayerManager.cpp,retail address only (command 3),2026-12-01,
