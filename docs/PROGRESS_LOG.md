@@ -6146,3 +6146,10 @@ two header writes of the 126th session (verbatim), now refused; no other command
   templates at the file's data head (0x6b7710 `{1,1,1,1}`, 0x6b76e0 `{0}`; E1B_PLAYERMANAGER_MAP.md), while their literals lie at
   0x6b8847 and later. A part's _DATA must be one run, so they come in only with the whole file (E1b). chooseTeam also uses
   gFlag_74d85c, a name no swapped file defines.
+- After the check (same session): the relink map now reads 0x6b76b0 `_teamCombatValueLimit`, 0x6b76b4 `_teamMassLimit`, so the
+  label did follow the swapped file's names. `standin_sweep.py --named`: 97 rows (99 before). **Its `--second` view is wrong for
+  PlayerManager.cpp since this session:** a block runs from a `// 0xADDR` line to the NEXT such line, and the draft has only the
+  lines `part_move.py` needs (568 `// 0x41ccc0`, 1488, 1640, 1657), so the block of chooseTeam covers lines 568-1488 and the tool
+  prints 6 rows for 2 functions (1,049 B). chooseTeam's body (lines 568-592) uses none of teamMask, broadcastSound, fn55ac80,
+  gHostilitiesChanged, setGuiFlags (grep), and the sub_4194c4 row is a word match on another file's StaticShape member declaration.
+  Both functions wait on data (above), not on a name. Before the session the tool found these functions by symbol. WORK_PACKAGES 4a row.

@@ -921,3 +921,14 @@ class of their own). `scripts/standin_sweep.py --named`: column `2nd tier` (func
 stand-in name the relink already names otherwise). A lesson for any tool of yours that finds functions by an address comment: 119 of
 our 159 such functions sit in files without address comments, and the first version read 0 without saying what it had not found;
 it now prints how each function was found and which were not.
+
+## N-063 (2026-11-30) For all three: one data-name correction, and two limits of `standin_sweep.py` (N-062)
+- Retail 1.000: ESCSDelegate::onAdd 0x45e57c stores `$server::TeamCombatValueLimit` at 0x6b76b0 (fstp at 0x45e731) and
+  `$server::TeamMassLimit` at 0x6b76b4 (0x45e772). The server-info display 0x4fa8f0 shows 0x6b76b4 at tag 0x2298c
+  IDSIC_MAX_MASS_PER_TEAM and 0x6b76b0 at 0x2298a IDSIC_MAX_COMBAT_VALUE_PER_TEAM. Our relink map had the two labels crossed until
+  today (it takes a data label from the names our swapped code uses, and one file had them crossed). No table of ours held the
+  names, so no table of yours changes; if you copied the labels from our map: 0x6b76b0 teamCombatValueLimit, 0x6b76b4 teamMassLimit.
+- `standin_sweep.py --named`: a row says that two names for one address DISAGREE. It does not say which is right: here the map's
+  name was the wrong one and the reported file was right. Decide from retail.
+- Same tool, not fixed yet: a function block runs from a `// 0xADDR` line to the next one, so in a file with few such lines one
+  block covers many functions and `--second` over-counts (our PlayerManager draft: 6 rows where none is real).
