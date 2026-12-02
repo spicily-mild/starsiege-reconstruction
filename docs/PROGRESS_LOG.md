@@ -6575,3 +6575,28 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   before the vtable placeholder of 2026-11-28 under which three vtable pins have passed since: a retry candidate, noted in the row)
   and esCSDelegate_p2 (932 B; pins for StreamIO and BitStream, classes whose own files are swapped: the PacketStreamClient case, not
   this one). The GUI constructors waiting under C30 are another mechanism (the class's own file and its Responder thunks).
+- aiman7 2026-12-02: AI pilot run 3: 0x42752c exact (1052 B, p36) after one relink-only miss (len vs lenf); 0x4270b8 99.7%; 0x427948 93.7% (registers
+  of obj/ray swapped); long double 1.0L / 1.3089969f; RMat3F temporary in m_mul call
+- **Run 3 accepted (`accept_run.py aiman7 --all`, `record_run.py aiman7`):** `aiManeuver_p36.cpp` 0x42752c (1,052 B) in the relink: gate
+  `1140 recon files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1805428 of 2774280 (65.077%).
+  It is the first large x87 function of this file without a Tribes source to match. **Checkpoint of the plan: PASSED** (one of the three
+  exact, 0x4270b8 at 99.7% strict): runs 4-7 stay matching runs. 0x427948 (p37) 93.7% strict, 99.6% -S: the two parameters' registers.
+- **Lead look while run 3 ran (the owner asked what can be worked beside the agent): the turn-rate expression of 0x426ca4 and 0x426e54
+  is ONE inline of the 1999 Vehicle header, at 21 retail sites** (`python3 -I scripts/probes/double_loads.py 0x204`, a new probe, gate 2 of 2:
+  AI file 0x426d80, 0x426f6c, 0x4272d8; Tank file C 0x4337d2, 0x433998, 0x433a7b, 0x433b8f, 0x433c37; Herc float file 0x49d2cc ... 0x4a194e,
+  thirteen). Every site is `fld |speed504|; mov r1,[veh+0x204]; mov r2,[veh+0x204]; fdiv [r1+0x7c]; fmul [r2+0x8c]; fadd [r2+0x88];
+  fmul [veh+0x388]; fstp tmp; fld tmp; fcomp 1.7453293`: the clamp to 100 degrees belongs to the inline. What it computes, with the
+  developers' data-script column names (`tables/datcs_columns.csv` hercPos, hercRot; loader retail 0x4144a7-0x41454d, which stores
+  maxRVFast - maxRVSlow at +0x8c, both times the degree constant 0x4188cc): the turn limit = (maxRVSlow + |speed| / maxForPosVel *
+  (maxRVFast - maxRVSlow)) * the factor at +0x388, at most 100 degrees. `tables/code_analysis_names_retail.csv` held the formula already
+  (Herc::updateTurnRate, an earlier reading); the recon header did not use the names: `aiManeuver_p.h` now spells +0x78..+0x8c minPosVel,
+  maxForPosVel, maxRevPosVel, minRotVel, maxRVSlow, maxRVDelta (GUESS 0.6, the last 0.3; six rows in `tables/placeholder_names.csv`).
+- **The double load itself is NOT solved: stop rule** (44 spellings in four rounds, `recon/program/tools_aiman5/turnlimit/` gen.py, run.sh,
+  results.txt; with the morning's 22 and aiman7's 3: 66+). Best stays 99.3% (432 B, two loads, the temporary before the |speed| test). What
+  the rounds showed is quirk C113 and one `tables/blockers.csv` row (2,182 B in this file: p35, p17, p29; the same site in two Tank and
+  four Herc functions). Matched code with the same back-to-back double load, read for its source form: 0x42624d (p20: `zone98->spot[i].y -
+  zone98->spot[a].y`), 0x4d5d09 (Tribes fearGuiPopUpMenu: `Point2I &cpos = menuItems[i]->offset; Point2I &cext = menuItems[i]->extent;`),
+  0x5b4a07 (Canvas::render: a virtual call on a member of a pointed-to object). None of these forms fits a float expression yet.
+- Pre-release strings on the maneuvers, for runs 6-7 (all in `tables/prerelease_only_strings.csv` already): `LocalNavigationEvent` (Jul-Aug
+  1998, one event class), `maneuver %s` (Sep-Oct), `maneuver %s, %i : %s` (Oct-Nov), `ManeuverEvaluation %s:%i, maneuver %s` (Dec 1998, in
+  0x49b0fc of that build: no retail partner in `tables/prerelease_names.csv` yet).

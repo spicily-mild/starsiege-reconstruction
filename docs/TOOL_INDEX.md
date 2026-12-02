@@ -234,6 +234,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `compiler_compare.py`: Probe: which Borland compiler made which Dynamix build? Compiles recon files with each installed compiler and counts how many of their functions are found whole in each reference binary (tool_compare.py's search
 - `darkstar_accounting.py`: Probe (2026-11-28): account for EVERY Tribes darkstar source (.cpp/.c/.asm, the obs/Unused folders included; Tools and 3DMax are separate programs and only counted) against retail 1.000, and print the files nothing accounts for.
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
+- `double_loads.py`: Probe: back-to-back double loads of one member in retail 1.000 (`mov r1,[rb+D]` directly followed by `mov r2,[rb+D]`, r1 != r2)
 - `drawframe_variants.py`: Round of spellings for drawFrame 0x4bf000 (guiEnterTextEdit.cpp, 2026-12-01)
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `exchange_check_race.py`: Gate of exchange_check.py's WAIT case
