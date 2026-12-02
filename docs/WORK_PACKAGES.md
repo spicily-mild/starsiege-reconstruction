@@ -306,6 +306,10 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
 - **Preflight messages** (147th): `swap_preflight.py` reads the objects of the last check, so a part whose callee changed its signature in the same command prints `unresolved external` (aiManeuver_p18 after p7; the full check passed); an address written `0x4260ec` prints the usage text with no reason. Cheap: say both in the message.
 - **Pins by bytes** (147th): `find_pins.py` locates a communal by its bytes, so of two byte-identical inline destructors (0x42d96c, 0x42d9ec) it names the first, and a run report carried the wrong one; the relink would not have shown it (HANDOFF_MATCHING trap 18). Cheap: for a destructor or inline virtual print the address in the class's retail vtable slot, and run `vtable_check.py` on the part. Also: `blockmap.py` and `retdis.py` run from the repo root without `-I` (from `work/` they stop on `import calibrate` or the tables path).
 
+- (2026-12-02, friction) A variant round on an inline of a private header: bcc32 takes `#include "x.h"` from the include path, not from the
+  source's folder, so a scratch copy of the header is ignored (16 variants came out equal before it was seen). Until `variant_sim.py` can vary a
+  header, paste the header into each variant (`recon/program/tools_aiman5/turnlimit/gen.py` does it).
+
 ## 4. Noted, not packaged
 | item | what | when |
 |---|---|---|

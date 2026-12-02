@@ -652,3 +652,10 @@ The function names are our guesses (0.3); the command names and ids are retail's
 - Objects with type bit 0x2 never start avoidance. For the others (type bits 0x3000, or while already avoiding) the pilot goes to
   avoidance state 1; the third meeting less than 5.0 s after the one before gives state 7 and stores the vehicle's forward direction.
 - A pilot on the Ram maneuver (id 3) that meets its own target does not avoid it (0x42b44c instead).
+
+## 27. The turn-rate limit of a vehicle: from `hercRot` and `hercPos`, capped at 100 degrees (2026-12-02; read in retail 1.000, not run in the game)
+- Turn limit = (maxRVSlow + |speed| / maxForPosVel * (maxRVFast - maxRVSlow)) * a per-vehicle factor, and never more than 100 degrees
+  (1.7453293 rad). The same expression stands at 21 places: the AI pilot (3), Tank (5), Herc (13).
+- `hercRot(minRotVel, maxRVSlow, maxRVFast)`, `TankRot`, `droneRot`: values in degrees, stored in radians; the third is stored as the
+  difference maxRVFast - maxRVSlow. `hercPos` column 3 (maxForPosVel) is the speed at which the limit reaches maxRVFast.
+- Not checked: the per-vehicle factor (Vehicle +0x388), and whether stock data ever asks for more than 100 degrees (EXCHANGE_NOTES N-076).

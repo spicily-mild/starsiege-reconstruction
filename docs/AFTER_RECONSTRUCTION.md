@@ -187,3 +187,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-12-01 (143rd): `newReactor`'s Meltdown column is read with `atoi` and then converted to float (DatPlugin 0x416f3a..0x416f52,
   record +0xc0), so the fractional values in the 1999 datReactor.cs (337.5, 382.5, 491.25) lose their fraction. Found by
   `scripts/datcs_columns.py` (row kind `float(int)`); not checked whether the game uses the value.
+- **A limit: a vehicle's turn rate is capped at 100 degrees (1.7453293 rad)** at all 21 places that compute it (AI pilot, Tank, Herc; retail
+  1.000, the nine literals listed in EXCHANGE_NOTES N-076), whatever `hercRot` / `TankRot` / `droneRot` ask for. Found 2026-12-02 by
+  `scripts/probes/double_loads.py 0x204`; not checked whether stock data reaches the cap.

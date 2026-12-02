@@ -1131,3 +1131,15 @@ it now prints how each function was found and which were not.
    0x42d6c8 (292 B). Its caller is still not checked.
 7. **Lab, if a run is cheap (no request row yet):** does `localNavIgnoreObject` on a building let an AI Herc walk into it in 1.000, and
    does the effect end when any vehicle is removed (item 1)? Prediction from the code: yes to both.
+
+## N-076 (2026-12-02) For scripting and lab (vehicle data, `hercRot` / `hercPos`) and all: the turn-rate limit of every vehicle in retail 1.000, and its cap of 100 degrees
+1. **One expression, 21 places** (AI pilot file 3, Tank 5, Herc 13; read in retail 1.000, not run in the game): turn limit =
+   (maxRVSlow + |speed| / maxForPosVel * (maxRVFast - maxRVSlow)) * a per-vehicle factor (the float at Vehicle +0x388, inside the object
+   your tables call EngineState), **and the result is never more than 1.7453293 rad = 100 degrees** (the constant is the same at all nine
+   literal sites: 0x426e48, 0x427090, 0x427510, 0x4338c4, 0x433d7c, 0x49d600, 0x4a02c0, 0x4a1620, 0x4a1b04).
+2. **How the data script reaches it:** `hercRot(minRotVel, maxRVSlow, maxRVFast)` (and `TankRot`, `droneRot`) is stored in radians (times
+   pi/180, the double at 0x4188cc); the third value is stored as maxRVFast - maxRVSlow (loader 0x414531-0x41454d). `hercPos` column 3,
+   maxForPosVel, is the divisor: the limit runs from maxRVSlow at rest to maxRVFast at the top forward speed, and beyond it above that speed.
+3. **Limit of this note:** what the factor at +0x388 is, and whether a script value above 100 degrees is ever reached in the stock data, is
+   not checked. Your `code_analysis_names` row `Herc::updateTurnRate` held the formula already; new here are the cap, the 21 sites and the
+   stored difference. A find tool for such sites on our side: `scripts/probes/double_loads.py` (reads the exe; not exported).

@@ -6577,6 +6577,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   this one). The GUI constructors waiting under C30 are another mechanism (the class's own file and its Responder thunks).
 - aiman7 2026-12-02: AI pilot run 3: 0x42752c exact (1052 B, p36) after one relink-only miss (len vs lenf); 0x4270b8 99.7%; 0x427948 93.7% (registers
   of obj/ray swapped); long double 1.0L / 1.3089969f; RMat3F temporary in m_mul call
+
+## 2026-12-02 (147th, fifth context): AI pilot run 3 accepted (p36 in the relink), the checkpoint passed; the turn-rate inline at 21 retail sites; run 4 started
 - **Run 3 accepted (`accept_run.py aiman7 --all`, `record_run.py aiman7`):** `aiManeuver_p36.cpp` 0x42752c (1,052 B) in the relink: gate
   `1140 recon files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1805428 of 2774280 (65.077%).
   It is the first large x87 function of this file without a Tribes source to match. **Checkpoint of the plan: PASSED** (one of the three
@@ -6600,3 +6602,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Pre-release strings on the maneuvers, for runs 6-7 (all in `tables/prerelease_only_strings.csv` already): `LocalNavigationEvent` (Jul-Aug
   1998, one event class), `maneuver %s` (Sep-Oct), `maneuver %s, %i : %s` (Oct-Nov), `ManeuverEvaluation %s:%i, maneuver %s` (Dec 1998, in
   0x49b0fc of that build: no retail partner in `tables/prerelease_names.csv` yet).
+- The clamp constant is 1.7453293 at all nine literal sites of the 21 (read from the exe: 0x426e48, 0x427090, 0x427510, 0x4338c4, 0x433d7c,
+  0x49d600, 0x4a02c0, 0x4a1620, 0x4a1b04), and 0x4188cc is pi/180: note N-076, SCRIPT_FACTS section 27, one line in AFTER_RECONSTRUCTION (a limit).
+- **Run 4 started: agent `aiman8`** (sonnet matcher; 0x427d30, 0x428d34, 0x427fb8, 0x428668 as parts p38-p41; told to write the turn-rate
+  expression as p35 does and spend no variants on it; brief regenerated with `make_brief.py Redbook 0x425c98 0x42dafc`).
