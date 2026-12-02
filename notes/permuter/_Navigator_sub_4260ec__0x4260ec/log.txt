@@ -1,0 +1,6 @@
+start _Navigator_sub_4260ec__0x4260ec: exact False, same size False, -S 83.9%, raw 50.5%
+round 1: 45 candidates
+  better: swap_decls  exact False same size False -S 84.9 raw 52.7
+  better: inline_var  exact False same size False -S 85.6 raw 50.3
+round 2: 126 candidates
+  better: inline_var+swap_decls  exact False same size False -S 86.6 raw 52.4

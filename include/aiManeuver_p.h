@@ -6,6 +6,9 @@
 // No RTTI of its own and no virtual function: no vtable. The constructor 0x425c98 clears it in ten memset runs (sizes 0x38 @0xc, 0x34 @0x44,
 // 0x28 @0x78, 0x44 @0xa0, 0x70 @0x100, 0x1c @0xe4, 0xc @0x170, 0x18 @0x17c, 4 @0x194, 2 @0x198): the class is 0x19c bytes -- GUESS:
 // nested structs with inline constructors in the original (retail keeps the member addresses in registers); flat members here.
+// aiman5 (2026-12-02) tried it: ten nested members whose inline constructors memset(this, 0, N) in offset order give 52.9% (try_func.py strict; the
+// flat draft 88%): retail stores [0x100]=0 FIRST and hoists the lea of +0xa0/+0x78/+0x44/+0x17c/+0xc into ebp/edi/esi/ecx before the first memset, and
+// clears +0x100 (0x70 B) BEFORE +0xe4 (0x1c B): an order no member declaration order gives (offsets ascend). Not decided; flat members stay (stop rule).
 // Vehicle is a reduced copy (as in vehicleOrders.h): only the members this file reads, at their retail offsets (base SimMovement 0x1fc B).
 // The member names of Navigator's callers (vehicleOrders.h, vehicle_p.h) are kept where they exist (clear, attack, followObject, moveToObject,
 // moveToPoint, goTo, aimAt, sub_42a4b4, sub_42d834, sub_429e54); parameter orders were read from retail (Borland fastcall pushes the stack
@@ -44,7 +47,7 @@ struct ManeuverZone
 };
 // (was VehicleDef; renamed so the dynamic_cast descriptor is the retail @$xt$17VehicleDefinition) object at Vehicle+0x204 (as vehicleOrders.h), now polymorphic as in retail (0x42a0f4 dynamic_casts it; RTTI VehicleDefinition 392 B = 0x188, HercDefinition 424 B,
 // PlayerManager.cpp): the vtable pointer sits at +0, the swapped parts only use the members at their old offsets (aiman4: pad4 + virtual dtor added, offsets unchanged)
-class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float f78; float f7c; char pad80[0x88 - 0x80]; float f88, f8c; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
+class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float f78; float f7c; float f80, f84; float f88, f8c; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
 class HercDefinition : public VehicleDefinition { public: int pad188; float f18c, f190; char pad194[0x1a8 - 0x194]; };   // retail RTTI 424 B; +0x18c/+0x190 read by 0x42a0f4 (GUESS names)
 
 struct Obj3cView { char pad[0x3c]; unsigned char f3c; };   // aiman4 GUESS: the byte at +0x3c of a Vehicle (inherited from the SimMovement/SimContainer/SimNetObject chain; member unknown, bit 1 read by 0x42a018)
@@ -63,7 +66,7 @@ public:
    struct Part374
    {
       CompA *c;             // +0x374
-      int    i4;
+      float  f4;            // (was int i4; retail 0x42d6c8 multiplies it as a float)
       float  f8;            // +0x37c
       int    ic;
       float  f10;           // +0x384
@@ -79,11 +82,37 @@ public:
          float w = (1.0f - v) + v * c->f;
          return (b->f * f28 + 1.0f) * w * 0.5f * f10;
       }
+      // retail 0x42d6c8 inlines this twice (GUESS 0.2 name: the vehicle's top-speed-like value; reads +0x374, +0x398, +0x39c, +0x378)
+      float accel()
+      {
+         if (c == 0)
+            return 0.0f;
+         return b == 0 ? 0.0 : (b->f * f28 + 1.0f) * f4 * 0.5f;
+      }
    } part374;
    char pad3a0[0x504 - 0x3a0];
    float speed504;           // +0x504 (read by 0x426ca4; GUESS 0.2)
+   // inline in retail 0x426e54 (GUESS name 0.2: the turn rate limit of the vehicle at its current speed; 0x426ca4 spells it out the same way)
+   float turnLimit() { return ((speed504 > 0.0f ? speed504 : -speed504) / def->f7c * def->f8c + def->f88) * part374.f14; }
    char pad508[0x750 - 0x508];
    BitSet32 orderFlags;      // +0x750 (vehicleOrders.h: bit 0x200 = ZigZag order, tested by 0x42d834)
+};
+
+// aiman5 GUESS 0.2: the object moveToObject (0x426310) measures: Vehicle (type 0x200) holds a node at +0x594, a StaticShape-like object (0x801000) one at
+// +0x5fc; both nodes read through +0x70 -> a record whose float at +4 is added to 25.0 (a radius; esShapeInstance_p.h's Node5fc/Pos70 read the same
+// chain, there named pos: its pad[8] vs +4 here is a view difference only)
+struct NavSize { char pad00[4]; float radius; };
+struct NavNode { char pad00[0x70]; NavSize *size; };
+struct NavShapeObj : public SimMovement
+{
+   char pad1fc[0x4f0 - sizeof(SimMovement)];
+   float f4f0;                      // +0x4f0 (read by 0x42a30c as a float, squared: GUESS 0.2)
+   char pad4f4[0x594 - 0x4f4];
+   NavNode *node594;
+   char pad598[0x5fc - 0x598];
+   NavNode *node5fc;
+   char pad600[0xc88 - 0x600];
+   float angleC88;                  // +0xc88 (type 0x200000 objects: an angle added to the heading, read by 0x42a574: GUESS 0.2)
 };
 
 class Navigator
@@ -188,7 +217,13 @@ public:
    bool  sub_426b60(float *t, float *turn, float v, float lim, float *angle);   // 0x426b60 (GUESS 0.2)
    float sub_42a77c();                // 0x42a77c (GUESS 0.2)
    bool  sub_42a30c();                // 0x42a30c (GUESS 0.2)
+   bool  sub_42a574();                // 0x42a574 (GUESS 0.2)
+   void  sub_426e54(float v);         // 0x426e54 (GUESS 0.2; sibling of sub_426ca4)
    void  sub_426ca4(bool b, int unusedCx, float v);   // 0x426ca4 (GUESS 0.2)
+   float targetSpeed() { Vehicle *v = vehicle; return v->part374.accel() > v->def->f7c ? v->def->f7c : v->part374.accel(); }   // inlined twice-evaluated min of retail 0x42d6c8 (GUESS 0.2)
+   const char *maneuverName();        // 0x42d078 (GUESS 0.4: the strings StraightIn/Snipe/Ram/Strafe/Flank/Circle/Formation; ids at +0xe4)
+   const char *speedModeName();       // 0x42d698 (GUESS 0.3: +0x54 -> Low/Medium/High/Custom/?; the Absolute-line printf of 0x42d6c8 passes it first)
+   void  debugDump();                 // 0x42d6c8 (GUESS 0.3: console dump by +0xac: 1 = throttle/target Speed/actual Speed line, 2 = maneuver/target-name/state line)
    void  sub_42d800(TMat3F *out, Point3F *res);   // 0x42d800 (GUESS 0.2)
    void  setManeuver(int m);          // 0x425f7c (as vehicleOrders.h)
    void  attack(SimObject *obj, int id, float unk, float range);   // 0x425eb0 (as vehicleOrders.h)

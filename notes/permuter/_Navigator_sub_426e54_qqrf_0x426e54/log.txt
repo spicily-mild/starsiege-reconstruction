@@ -1,0 +1,2 @@
+start _Navigator_sub_426e54_qqrf_0x426e54: exact False, same size False, -S 98.8%, raw 98.3%
+round 1: 35 candidates
