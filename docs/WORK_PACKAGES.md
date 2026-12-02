@@ -301,6 +301,7 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
   4 B earlier (0x430df4, 0x4070d0: the recon addresses were wrong, fixed in function_names_recon.csv and tank_p2g.cpp; a stale draft row
   of 0x430df4 dropped); 0x458864 is a real start the split missed (row 0x458824 covered both 64 B constructors): `function_starts_extra.csv`
   row (recon_reported). Now 1391 of 1391 applied.
+- **Recon names sat unapplied** (147th): `apply_recon_names.py` runs only at the end of `carry_names_retail.py`; 232 rows of earlier sessions were applied by chance on 2026-12-02. Cheap: one call in `commit_both.py` after the lint. Also: `tables/notes_acknowledged.csv` has CRLF line ends, so a rewrite with `\n` changes every line (write it with the csv default).
 
 ## 4. Noted, not packaged
 | item | what | when |
