@@ -1,19 +1,19 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-02, 147th): exchange read and answered (N-073: the R-064 fault is on the drop-point placement 0x487df0; N-068's check withdrawn). ONE agent `delegrow` (Sonnet) works the delegate row 0x540824-0x54155c (Intro, Loading, VehLab, VehDepot): report `recon/notes/reports/delegrow_2026-12-02.md`; when it is back: `accept_run.py delegrow --all`, `record_run.py delegrow`, a fresh agent for the files it did not reach. 146th: hudComboBox.cpp whole in, splashDelegate.cpp one file; NO "Responder thunk model" gap (`@Class@3$vsn` IS the thunk block). Left of wave d: shutdownnoti (544 B) waits on GuiAdminPlayerList::onWake 0x5068ac (stop rule). A plain STATUS waits for the owner's approval: `docs/STATUS_DRAFT.md`.**
-**Skill to load:** `starsiege-only` (accept the `delegrow` run, then ONE fresh class-run agent).
+**State (2026-12-02, 147th): the delegate row is in (agent `delegrow`, accepted: introDelegate.cpp 540824, loadingDelegate.cpp 540af4, vehLabDelegate.cpp 540d68 whole, vehDepotDelegate_p2 541260; 21 functions, 1128 files). Left: vehDepotDelegate_p1 (ctor exact; onMessage 0x541190 functional, `setne dl`/`al`; H-022 open; blockers.csv). Exchange read and answered (N-073: the R-064 fault is on the drop-point placement 0x487df0; N-068's check withdrawn). Left of wave d: shutdownnoti (544 B) waits on GuiAdminPlayerList::onWake 0x5068ac (stop rule). A plain STATUS waits for the owner's approval: `docs/STATUS_DRAFT.md`.**
+**Skill to load:** `starsiege-only` for ONE class-run agent (next: SmkCinDelegate 0x546f20-0x5471dc).
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1123 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-02 00:20, 1124 swapped files): PASS, identical outside .reloc
-- from source: 1124 files: 1796058 B = 64.74% of game code, 250211 B = 59.74% of game data from source
-- status table: functions: functional 70, lib 701, matching 11587, unstarted 3696
-- status table: BYTES matching: 1797396 of 2774280 reconstructable (64.788%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1127 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-02 09:43, 1128 swapped files): PASS, identical outside .reloc
+- from source: 1128 files: 1798200 B = 64.81% of game code, 250747 B = 59.87% of game data from source
+- status table: functions: functional 70, lib 701, matching 11609, unstarted 3674
+- status table: BYTES matching: 1799540 of 2774280 reconstructable (64.865%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 20 functions, 1269 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-02): recon files 153 functions, 39876 B; twins (same shape) 19 functions, 1202 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 170, same order as retail: 166
 <!-- figures:end -->

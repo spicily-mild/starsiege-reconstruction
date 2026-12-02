@@ -738,9 +738,13 @@ recon/program/code/waitRoomDelegate_p6.cpp,waitRoomDelegate_p6.obj,0x53e3bc,0x53
 recon/program/code/helperSet_53f1f8.cpp,helperSet_53f1f8.obj,0x53f1f8,0x53f2ec,,,1
 recon/program/code/spMainDelegate_p2.cpp,spMainDelegate_p2.obj,0x53f520,0x53feb4,0x6e5934,0x6e5d44,2
 recon/program/code/spMainDelegate_p3.cpp,spMainDelegate_p3.obj,0x540758,0x54081c,0x6e5d58,0x6e5dc4,1
+recon/program/code/introDelegate.cpp,introDelegate.obj,0x540824,0x540a00,0x6e5ea0,0x6e5ec4,3
 recon/program/code/helperSet_540a00.cpp,helperSet_540a00.obj,0x540a00,0x540af4,,,1
+recon/program/code/loadingDelegate.cpp,loadingDelegate.obj,0x540af4,0x540c74,0x6e5ec4,0x6e5f08,2
 recon/program/code/helperSet_540c74.cpp,helperSet_540c74.obj,0x540c74,0x540d68,,,1
+recon/program/code/vehLabDelegate.cpp,vehLabDelegate.obj,0x540d68,0x54106c,0x6e5f08,0x6e609c,3
 recon/program/code/helperSet_54106c.cpp,helperSet_54106c.obj,0x54106c,0x541160,,,1
+recon/program/code/vehDepotDelegate_p2.cpp,vehDepotDelegate_p2.obj,0x541260,0x541460,0x6e60c8,0x6e60e4,3
 recon/program/code/helperSet_541468.cpp,helperSet_541468.obj,0x541468,0x54155c,,,1
 recon/program/code/omniwebDelegate_p1.cpp,omniwebDelegate_p1.obj,0x54155c,0x541710,0x6e61c0,0x6e62b8,4
 recon/program/code/omniwebDelegate_p2.cpp,omniwebDelegate_p2.obj,0x541798,0x541854,,,1

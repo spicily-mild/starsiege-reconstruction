@@ -92,15 +92,14 @@ addr,size,source,file,symbol
 0x4f437c,383,recon,guiTabCtrl,@SimGui@GuiTabList@renderTab$qqrp14SimGui@Controlp10GFXSurfa
 0x4f44fc,32,recon,guiTabCtrl,@SimGui@GuiTabList@onMessage$qqrp9SimObjectul
 0x4fc40c,72,twin,left2,SimCollisionTS3Image::SimCollisionTS3Image
-0x501e34,168,recon,simGuiHeadAnimate,@SimGui@GuiHeadAnimate@$bctr$qqrv
-0x5029bc,210,recon,simGuiHeadAnimate,@SimGui@GuiHeadAnimate@inspectWrite$qqrp7Inspect
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
 0x50b8a0,52,twin,left2,FileRStream::FileRStream
 0x50d6a4,18,twin,job04,SimLight::processEvent
-0x5134c0,67,twin,left1,ProgressCtrl::ProgressCtrl
 0x519350,645,recon,simGuiHudShields,@SimGui@HudMtrShields@$bctr$qqrv
 0x51a4e8,924,recon,simGuiHudShields,@SimGui@HudMtrShields@makeLabels$qqrff
+0x51fab4,345,recon,simGuiHud,@SimGui@HudMtrWeapDisplay@$bctr$qqrv
 0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv
+0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
 0x53e8ac,29,twin,job11,J11P53e8ac::step
 0x5424e4,109,recon,debriefDelegate,@SimGui@DebriefDelegate@$bctr$qqrv

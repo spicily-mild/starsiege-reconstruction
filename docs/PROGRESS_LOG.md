@@ -6426,3 +6426,14 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   first differences written into the draft's comment (the cast's source type is SimSet; the ESDropPointGroup branch first; frame 0x1f0
   against 0x170; the unused test of processQuery's answer). Not worked further: a 916 B function for a class-run agent.
 - Friction: one line in WORK_PACKAGES §4a (recon names sat unapplied; a CRLF table). `docs/SCRIPT_FACTS_FROM_RECON.md` §25 (drop points).
+- delegrow 2026-12-02: four delegate files 0x540824-0x541468: 23 of 24 functions exact; Borland threads the jump of a strcmp tail to the epilogue
+  unless the switch case ends with break (VehLab onDialogPop)
+- **Accepted (`accept_run.py delegrow --all`): 4 lines, 21 functions, 2,133 B compared at their swaps addresses, all 100%; full check ALL
+  CHECKS PASSED with 1,128 files; bytes matching 64.788% -> 64.865% (1,797,396 -> 1,799,540 B).** In: `introDelegate.cpp 540824 6e5ea0`
+  (7 functions), `loadingDelegate.cpp 540af4 6e5ec4` (4), `vehLabDelegate.cpp 540d68 6e5f08` (6, the 48 B function at 0x540d68 is its
+  constructor and begins the file), `vehDepotDelegate_p2.cpp 541260 6e60c8` (4). File names are guesses (0.4). Out: `vehDepotDelegate_p1`
+  (constructor 0x541160 exact; onMessage 0x541190 functional, `setne dl` against `setne al`, at the stop rule: blockers.csv row; H-022
+  open). The agent: 70 requests, 7.5M read. `record_run.py` wrote the four class_runs rows with exact_swapped 0 (the report was written
+  before the accept); corrected by hand to 7 / 4 / 6 / 4.
+- **So a delegate file here is [constructor][functions][helper set]** (VehLab, VehDepot: the 48 B function after the previous file's
+  helper set is the next file's constructor), which corrects the lead's reading in the brief ("[functions][helper set]").

@@ -1147,3 +1147,7 @@ recon/program/code/simGui3_p1.cpp 530304 6e20bc
 recon/program/code/forceScopeHandler.cpp 40c6a0
 recon/program/code/simGuiHiddenButton.cpp 5003e4
 recon/program/code/hudComboBox.cpp 5134c0 6ddcd0
+recon/program/code/introDelegate.cpp 540824 6e5ea0
+recon/program/code/loadingDelegate.cpp 540af4 6e5ec4
+recon/program/code/vehLabDelegate.cpp 540d68 6e5f08
+recon/program/code/vehDepotDelegate_p2.cpp 541260 6e60c8

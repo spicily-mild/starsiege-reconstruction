@@ -2816,3 +2816,24 @@ addr,name,confidence,evidence
 0x437b6c,Flyer::processEvent,80,vtable Flyer#8 (slot 8 is processEvent in every named class); on the R-064 chain (N-073)
 0x43d630,Flyer::onSimObjectTransformEvent,40,GUESS: called by Flyer::processEvent (0x437c65); copies the event TMat3F (+0x20) to +0x478 and calls SimMovement::setPosition; Tribes handler naming for event 0x405 (N-073)
 0x487df0,placeAtDropPoint,30,"GUESS (recon/program/code/navigation.cpp draft, not exact): asks each member of a drop-point group for its transform (query 0x401) and posts it to the object (event 0x405); one caller 0x46cdc0"
+0x540824,SimGui::IntroDelegate::onMessage,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x54085c,SimGui::IntroDelegate::skipIntro,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x540874,SimGui::IntroDelegate::playMovie,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x5408dc,SimGui::IntroDelegate::onKeyDown,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x5408fc,SimGui::IntroDelegate::preRender,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x54091c,SimGui::IntroDelegate::onAdd,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x540958,SimGui::IntroDelegate::onNewContentControl,30,exact recon (recon/program/code/introDelegate.cpp); guess from retail use
+0x540af4,SimGui::LoadingDelegate::onMessage,30,exact recon (recon/program/code/loadingDelegate.cpp); guess from retail use
+0x540b44,SimGui::LoadingDelegate::onAdd,30,exact recon (recon/program/code/loadingDelegate.cpp); guess from retail use
+0x540b80,SimGui::LoadingDelegate::preRender,30,exact recon (recon/program/code/loadingDelegate.cpp); guess from retail use
+0x540b8c,SimGui::LoadingDelegate::onNewContentControl,30,exact recon (recon/program/code/loadingDelegate.cpp); guess from retail use
+0x540d68,SimGui::VehLabDelegate::VehLabDelegate,30,exact recon (recon/program/code/vehLabDelegate.cpp); guess from retail use
+0x540d98,SimGui::VehLabDelegate::onMessage,30,exact recon (recon/program/code/vehLabDelegate.cpp); guess from retail use
+0x540e2c,SimGui::VehLabDelegate::leave,30,exact recon (recon/program/code/vehLabDelegate.cpp); guess from retail use
+0x540eb4,SimGui::VehLabDelegate::onAdd,30,exact recon (recon/program/code/vehLabDelegate.cpp); guess from retail use
+0x540ef0,SimGui::VehLabDelegate::onNewContentControl,30,exact recon (recon/program/code/vehLabDelegate.cpp); guess from retail use
+0x540f50,SimGui::VehLabDelegate::onDialogPop,30,exact recon (recon/program/code/vehLabDelegate.cpp); guess from retail use
+0x541260,SimGui::VehDepotDelegate::preRender,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
+0x541318,SimGui::VehDepotDelegate::onAdd,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
+0x541354,SimGui::VehDepotDelegate::onNewContentControl,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
+0x5413b8,SimGui::VehDepotDelegate::onDialogPop,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
