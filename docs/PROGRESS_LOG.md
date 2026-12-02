@@ -6445,3 +6445,14 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   The draft took the 147th's State and Skill lines and the current figures; item S1 gained the wait of vehDepotDelegate_p1 and the
   delegate file form. Two texts named "STATUS item 1" (the starsiege-only skill, `accept_run.py`'s last line): now "Next item S1".
   `docs/STATUS_DRAFT.md` removed (git history); `docs/RULES_HISTORY.md` says it is in force.
+- **A plan for closing the AI pilot maneuver file (owner: "Make a plan for finishing the AI pilot functions"; after a `/clear`).** Read
+  as the file 0x425c98-0x42dafc (`Navigator`, GUESS; the queue's "AI pilot maneuver file"): 37 functions, 3,864 B in; 40 functions, 28,492 B
+  left (`range_state.py 0x425c98 0x42dafc`), 20,160 B of it in twelve functions over 1 KB. The plan (private, it names recon code):
+  `recon/notes/aiman_plan_2026-12-02.md`: a lead step, seven agent runs of 2-5 KB, a lead close; nothing started, three questions to the owner.
+  **Measured for it (a base rate, kept here):** over the 181 ranges of `tables/class_runs.csv` against `tables/match_status.csv`, bytes in
+  the relink by function size: under 128 B 70% (98,874 of 140,819), 128-511 B 55% (173,028 of 315,542), 512-1023 B 33% (72,032 of
+  217,661), 1-2 KB 22% (39,468 of 180,224), over 2 KB 9% (20,794 of 234,998); never-worked functions count as left. Applied to this file:
+  about 5-7 KB more in, the rest written for reading. **Seen on the way:** nine of its functions (11.5 KB) load one global that in
+  0x425f7c is `new` + three vtable stores (0x6b51bc, 0x6b51e0, 0x6b5544) + a virtual call +0x54 = an inline event constructor (C49);
+  the RTTI events `LocalNavigationArrivedEvent`/`TimedOutEvent` make `LocalNavigation` a candidate 1999 name for the class (GUESS; no
+  source holds it: `sources.py LocalNavigation`). No tool written (an inline filter; WORK_PACKAGES P6 is the forecast tool's line).
