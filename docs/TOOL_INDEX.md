@@ -145,6 +145,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `port_file.py`: One command for the back-port inner loop (HANDOFF_MATCHING.md §6)
 - `prerelease_names.py`: Names carried over from pre-release texts (WORK_PACKAGES 4a, 2026-11-24 item; made 2026-11-30, 123rd session).
 - `propose_sub_names.py`: Propose names for unnamed sub_XXXXXX functions from source-order layout.
+- `publish_scan.py`: Scan THIS repository (every blob of its whole history, and its commit messages) before the owner pushes it to a private GitHub repository.
 - `range_state.py`: What a retail code range holds now, in one screen
 - `read_i64.py`: Minimal reader for IDA 7+ .i64 databases (no IDA needed), stdlib only.
 - `rec_people.py`: People and words in Starsiege recordings (.rec)

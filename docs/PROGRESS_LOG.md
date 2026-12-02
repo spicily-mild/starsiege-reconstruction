@@ -6663,3 +6663,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Proposed replacement runs (not built: each needs a card and hints by hand, then `--update`, Owner's steps F):** `GuiTabCtrl::loadTabBitmaps`
   0x4f3a20 (294 B, register choice only, 5,248 B waiting) and snowfall `renderSnow` 0x54bf24 (ours 4 B longer, 3,768 B waiting); a third kind: the
   turn-rate inline (one expression, 21 retail sites, 2,182 B waiting in the AI file alone).
+- **Owner, 2026-12-02, after the package: "Also do 1b"** = the main repository (docs, tables, scripts, tools, `.claude`, `outside`) goes to GitHub
+  too: private, pushed by him, no licence written (points 2-4 of "All" apply). `recon/` and `tribes/` stay local (1c was not asked).
+- **The scan before that push: new `scripts/publish_scan.py`** (every blob of the whole history and the commit messages; patterns from
+  `contact_scan.py`, `check_clean.py` and the exporter, read from their one definition; gate `--selftest` 12 of 12, clean text unflagged).
+  Result on 6,799 blobs, 1,089 commits (`work/publish_scan.log`, figures in the tool's text): **0** paths under recon/ tribes/ data/ work/
+  ghidra/ in any commit, **0** token or key forms, **0** phone numbers, **0** files with the owner's name, e-mail or account string, 0 listing
+  lines, no file over 9 MB. Found: a `.venv` committed once and removed (540 binary blobs, history only, 16.6 MB: pip and capstone, where all
+  24 `password` hits are); the home path in 23 files of HEAD (1,699 blobs); 192.168 addresses in 3 files; byte runs in two lab tables; the
+  street and postal candidates are numbers and code (samples of the HEAD files read). No Tribes or recon source file is in the repository (13
+  C++-like lines in HEAD, all our own test snippets); docs quote single lines as evidence. Every commit carries the owner's git name and e-mail.
+- **For the owner to push (nothing here pushes):** a new PRIVATE repository on github.com with nothing added; in WSL, in this folder,
+  `python3 -I scripts/publish_scan.py` (the rows forbidden path, secret, owner e-mail, account string and phone read 0), then
+  `git remote add origin URL` and `git push -u origin main`. If GitHub refuses the push for exposing a private e-mail (its setting "Block
+  command line pushes that expose my email"), that setting is the cause: all 1,089 commits carry the address. Not for a public repository as
+  it is: the history cannot be cleaned without rewriting it.
