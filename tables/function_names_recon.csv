@@ -1544,7 +1544,6 @@ addr,name,confidence,evidence
 0x4e270c,SimGui::GuiTextEdit::loseFirstResponder,30,exact recon (recon/program/code/simGuiTextEdit_p0a.cpp); guess from retail use
 0x4e2734,SimGui::GuiTextEdit::setColours,30,exact recon (recon/program/code/simGuiTextEdit_p0a.cpp); guess from retail use
 0x4e275c,SimGui::GuiTextEdit::onMouseEnter,30,exact recon (recon/program/code/simGuiTextEdit_p0a.cpp); guess from retail use
-0x4e278c,SimGui::GuiTextEdit::vfunc_58,30,exact recon (recon/program/code/simGuiTextEdit_p0a.cpp); guess from retail use
 0x4e2798,SimGui::GuiTextEdit::onKeyDown,30,exact recon (recon/program/code/simGuiTextEdit_p0a.cpp); guess from retail use
 0x4e2ae0,SimGui::GuiTextEdit::onAdd,30,exact recon (recon/program/code/simGuiTextEdit_p0b.cpp); guess from retail use
 0x4e2b44,SimGui::GuiTextEdit::loadBitmaps,30,exact recon (recon/program/code/simGuiTextEdit_p0b.cpp); guess from retail use
@@ -2814,3 +2813,6 @@ addr,name,confidence,evidence
 0x537f68,SimGui::SplashDelegate::onMessage,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
 0x537fb4,SimGui::SplashDelegate::proceed,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
 0x537fe4,SimGui::SplashDelegate::restoreSoundSystem,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
+0x437b6c,Flyer::processEvent,80,vtable Flyer#8 (slot 8 is processEvent in every named class); on the R-064 chain (N-073)
+0x43d630,Flyer::onSimObjectTransformEvent,40,GUESS: called by Flyer::processEvent (0x437c65); copies the event TMat3F (+0x20) to +0x478 and calls SimMovement::setPosition; Tribes handler naming for event 0x405 (N-073)
+0x487df0,placeAtDropPoint,30,"GUESS (recon/program/code/navigation.cpp draft, not exact): asks each member of a drop-point group for its transform (query 0x401) and posts it to the object (event 0x405); one caller 0x46cdc0"

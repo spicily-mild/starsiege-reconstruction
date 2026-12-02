@@ -1,6 +1,6 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-12-02, 146th): hudComboBox.cpp whole in; the splash file is one swapped file (splashDelegate.cpp 0x537ea8-0x538444; was simGui.cpp). There is NO "Responder thunk model" gap: `@Class@3$vsn` IS the thunk block; the combobox run failed on a declaration order (C88), a missing DECLARE_PERSISTENT and a twin under a stand-in name. Left of wave d: shutdownnoti (544 B) waits on GuiAdminPlayerList::onWake 0x5068ac (stop rule). Owner 2026-12-02 "All": proposals 1-4 of the 145th review accepted (`CLAUDE.md`, RULES_HISTORY); a plain STATUS waits for his approval: `docs/STATUS_DRAFT.md`.**
-**Skill to load:** `inbox-intake` (19 files of the others unread), then `starsiege-only` for ONE class-run agent.
+**Skill to load:** `starsiege-only` for ONE class-run agent (exchange read 2026-12-02, 147th; N-073 answers LN-028).
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.

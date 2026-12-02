@@ -6393,3 +6393,26 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   at most two changes, each naming what it removes); 2 STATUS back to a plain status with one Next numbering (a draft the owner approves);
   3 the session edges mechanical (`session_start.py` prints the skill to load; the handoff skill cut to what `commit_both.py` does not do, run
   before every /clear); 4 pause class-run waves, one agent on items whose pairing is known. The lead recommended all; none is decided.
+
+## 2026-12-02 (147th): exchange intake (22 files); N-073: the R-064 fault is on the drop-point placement, N-068's check withdrawn
+- **Intake:** 22 new or changed files (archive 3 tables, lab 8 files and 11 MapLag test maps), `exchange_import.py` clean (0 missing, 0 wrong
+  sha256): `tables/build_provenance.csv` (+104 rows), `from_lab_engine_facts.csv` (+14), `from_lab_ingame_results.csv`. No open request to us.
+  Export 2,577 files, refused 0; `--mark` 22 files, `RESULT: OK`. The lab's MapLag (d) (script chains against a loop) is for scripting.
+- **LN-028 (the lab asked whether N-068's "far off the map" check is still wanted): no, and N-068 was wrong.** `simContainer.cpp` (swapped,
+  0x579cdc): `setBoundingBox` calls `updateObject` only when the object has a container, and `SimDefaultOpenContainer` gives itself a box of
+  +-1.0E30, so every finite place is inside the root. The null walk at 0x57a1fe needs a NaN (or a value beyond 1.0E30) in the box, or a
+  chain cut before the root.
+- **The chain from the lab's stack words** (`retdis.py` at each return address): 0x487df0 (draft name `placeAtDropPoint`, navigation.cpp, not
+  matched; one caller 0x46cdc0, strings `MissionGroup\DropPointGroup%d`) -> `call [vtable+0x20]` -> 0x437b6c `Flyer::processEvent` (vtable
+  slot 8) -> 0x43d630 (GUESS 0.4 `Flyer::onSimObjectTransformEvent`: copies the event's TMat3F to +0x478, on the server lifts z above the
+  ground and out of whatever a box query finds, at most 100 steps) -> `SimMovement::setPosition`. 0x476144 is a stale word.
+- **What retail shows at 0x487f25-0x487f2e:** `call [ecx+0x24]` (processQuery of the drop-point group's member, query type 0x401),
+  `test al, al`, then `mov eax,[esp+0x14]` / `test eax, eax`: the answer is tested and nothing uses the test. The 1999 source had a check
+  whose body is not in the release build; the draft in navigation.cpp has a bare call there (a spelling to try when the function is worked:
+  an `if` with an empty or assert-only body). The query's transform is set by nothing else (Ghidra: `auStack_190` is only read), so a
+  member that does not answer hands the vehicle the stack's contents. Reading, no run: `docs/EXCHANGE_NOTES.md` N-073;
+  `docs/AFTER_RECONSTRUCTION.md` row corrected.
+- **Names (guesses, `tables/function_names_recon.csv`):** 0x437b6c `Flyer::processEvent` (80, the slot), 0x43d630
+  `Flyer::onSimObjectTransformEvent` (40), 0x487df0 `placeAtDropPoint` (30). `apply_recon_names.py` applied 2,817 rows: 232 rows of earlier
+  sessions had not been applied to `function_names_retail.csv` (its diff, 235 lines); the stale second row for 0x4e278c (`vfunc_58`, kept
+  as "was vfunc_58" in the other row) removed.

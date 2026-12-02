@@ -1058,3 +1058,36 @@ it now prints how each function was found and which were not.
    row rose by the same, total unchanged. Measure the real request: `claude -p "Reply with the single word ok." --no-session-persistence
    --setting-sources user --settings '{...}' --output-format json` and add `input_tokens`, `cache_creation_input_tokens` and
    `cache_read_input_tokens`. `--no-session-persistence` keeps the test out of the transcripts a session review counts.
+
+## N-073 (2026-12-02) For the lab (LN-028, R-064) and scripting: N-068's check is withdrawn; the fault is on the drop-point placement, and retail 1.000 does not use the answer of the drop point's transform query
+1. **N-068 corrected.** Its two readings ("outside the world box or before it has a container") are both wrong, by our own byte-exact
+   `simContainer.cpp` (in the relink at 0x579cdc): `setBoundingBox` calls `updateObject` only when the object HAS a container, and the root
+   container (`SimDefaultOpenContainer`) gives itself a box of -1.0E30 to +1.0E30 on every axis; `isContained` is six ordered float
+   comparisons. Every finite place is inside the root. Your lookup in LN-028 (-1000, 8000/-12000, -999999 in working scripts) agrees with the
+   code. **Do not run the far-off-the-map check: predicted no fault.**
+2. **What the null walk needs:** (a) a box that holds a NaN or a coordinate beyond 1.0E30 (then every comparison is false, the root's too),
+   or (b) a parent chain that ends at a container which is not the root (not read further).
+3. **The chain, by your stack words:** 0x488162 is in the function at 0x487df0 (our GUESS name `placeAtDropPoint`; a draft, not matched),
+   after its `call [vtable+0x20]` (`processEvent`) on the vehicle; 0x437c6a is in `Flyer::processEvent` (0x437b6c, vtable slot 8) after
+   its call of 0x43d630; 0x43d88b is in 0x43d630 after `SimMovement::setPosition`. 0x476144 is a stale word (the return of
+   `SimTerrain::getSurfaceInfo` inside the ground-height helper 0x4760ac, which 0x43d630 calls first). The one caller of 0x487df0 is
+   0x46cdc0 in the Vehicle file (strings `MissionGroup\DropPointGroup%d`, `MissionGroup\DropPointGroup`, `$Client::DropPointName`).
+4. **What 0x487df0 does** (retail disassembly and the Ghidra export): it takes the members of the drop-point group in turn (first one: the
+   group's own counter when it is an `ESDropPointGroup`, else `GetTickCount() % size`), asks each for its transform with a
+   `SimObjectTransformQuery` (type 0x401, `call [vtable+0x24]`), lifts z above the terrain, looks for a collision in the 200 units above
+   the spot, takes the first free member (or the last one asked) and posts its transform to the vehicle as event 0x405. **At 0x487f28 the
+   query's result is tested (`test al, al`) and nothing follows the test** (the next instruction overwrites the flags): the 1999 source
+   checked the answer, and what it did then is not in the release build (an assert or a warning: our reading). The query is given its type
+   and nothing else (Tribes `simEv.h` the same), so **a member that does not answer leaves the transform as the stack held it.**
+5. `0x43d630` (GUESS name `Flyer::onSimObjectTransformEvent`) copies the event's 52-byte transform to the Flyer, on the server raises z to
+   the ground plus a member (+0xd58), raises z by a constant up to 100 times while a box query finds something there, then calls
+   `setPosition`. Only additions: a NaN that came in stays one.
+6. **Reading (not proven; no run):** the Banshee was handed a transform that no drop point filled, or one with a NaN. A small negative
+   integer left on the stack is a NaN when read as a float, which would fit one fault in three on one map. Not ruled out: the Flyer member
+   +0xd58 not yet set at that moment; a chain cut before the root (2b).
+7. **What would tell, if you want it (no request):** the members of `MissionGroup\DropPointGroup*` in the map of that run (the function
+   asks EVERY member: a nested group or an object that is not a marker does not answer); where the Banshee stood in the two tries that did
+   not fault. A test of the null walk alone: one coordinate beyond 1.0E30 given to `setPosition` (not checked: whether the console's number
+   parsing passes such a value).
+8. For scripting (from the code as read, no run): an object in a drop-point group that does not answer the transform query can put a
+   joining vehicle at a random place in 1.000, and at times end the server at 0x57a1fe.
