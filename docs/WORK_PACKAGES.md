@@ -304,6 +304,7 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
   row (recon_reported). Now 1391 of 1391 applied.
 - **Recon names sat unapplied** (147th): `apply_recon_names.py` runs only at the end of `carry_names_retail.py`; 232 rows of earlier sessions were applied by chance on 2026-12-02. Cheap: one call in `commit_both.py` after the lint. Also: `tables/notes_acknowledged.csv` has CRLF line ends, so a rewrite with `\n` changes every line (write it with the csv default).
 - **Preflight messages** (147th): `swap_preflight.py` reads the objects of the last check, so a part whose callee changed its signature in the same command prints `unresolved external` (aiManeuver_p18 after p7; the full check passed); an address written `0x4260ec` prints the usage text with no reason. Cheap: say both in the message.
+- **Pins by bytes** (147th): `find_pins.py` locates a communal by its bytes, so of two byte-identical inline destructors (0x42d96c, 0x42d9ec) it names the first, and a run report carried the wrong one; the relink would not have shown it (HANDOFF_MATCHING trap 18). Cheap: for a destructor or inline virtual print the address in the class's retail vtable slot, and run `vtable_check.py` on the part. Also: `blockmap.py` and `retdis.py` run from the repo root without `-I` (from `work/` they stop on `import calibrate` or the tables path).
 
 ## 4. Noted, not packaged
 | item | what | when |
