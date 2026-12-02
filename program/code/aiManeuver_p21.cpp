@@ -6,6 +6,6 @@
 // 0x427ca0 (GUESS 0.2: set the probe end point 500 units out along angle v (x = sin*-500, y = cos*500, z = +0x16c) and test it)
 bool Navigator::sub_427ca0(NavRay *a, void *b, float v, void *d)
 {
-   a->p.set(m_sin(v) * -500.0f, m_cos(v) * 500.0f, unk16c);
+   a->p.set(m_sin(v) * -500.0f, m_cos(v) * 500.0f, st100.unk16c);
    return sub_428668(a, b, true, d);
 }

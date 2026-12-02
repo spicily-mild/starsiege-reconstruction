@@ -14,7 +14,7 @@
 // 0x42d078); 0 No Maneuver and 7 Formation have no step)
 void Navigator::sub_42a728(bool first)
 {
-   switch (maneuver)
+   switch (man.maneuver)
    {
    case 1:
       sub_42af98(first);
@@ -41,10 +41,10 @@ void Navigator::sub_42a728(bool first)
 float Navigator::sub_42a77c()
 {
    Point3F row;
-   vehicle->getTransform().getRow(1, &row);
+   self.vehicle->getTransform().getRow(1, &row);
    row.z = 0.0f;
-   Point3F d = ((SimMovement *)target)->getTransform().p;
-   d -= vehicle->getTransform().p;
+   Point3F d = ((SimMovement *)tgt.target)->getTransform().p;
+   d -= self.vehicle->getTransform().p;
    d.z = 0.0f;
    if (d.x == 0.0f && d.y == 0.0f)
       return 0.0f;

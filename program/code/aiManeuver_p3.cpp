@@ -13,9 +13,9 @@ void Navigator::followObject(SimObject *obj, void *zone, int idx)
    }
    else
    {
-      zone98 = (ManeuverZone *)zone;
-      target7c = obj;
-      unk94 = idx;
+      tgt.zone98 = (ManeuverZone *)zone;
+      tgt.target7c = obj;
+      tgt.unk94 = idx;
       sub_4261d0();
       setManeuver(7);
    }

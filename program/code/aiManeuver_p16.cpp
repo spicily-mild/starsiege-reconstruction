@@ -7,11 +7,11 @@
 float Navigator::sub_42686c(Point2F *fwd, Point2F *toGoal)
 {
    Point3F row;
-   vehicle->getTransform().getRow(1, &row);
+   self.vehicle->getTransform().getRow(1, &row);
    fwd->set(row.x, row.y);
    fwd->normalize();
-   const Point3F *p = &vehicle->getTransform().p;
-   Point3F *g = unk50 ? &pos58 : &pos44;
+   const Point3F *p = &self.vehicle->getTransform().p;
+   Point3F *g = goal.unk50 ? &goal.pos58 : &goal.pos44;
    toGoal->x = g->x - p->x;
    toGoal->y = g->y - p->y;
    if (IsZero(toGoal->len()))
@@ -40,13 +40,13 @@ bool Navigator::sub_426b60(float *t, float *turn, float v, float lim, float *ang
 {
    Point2F fwd, toGoal;
    *angle = sub_42686c(&fwd, &toGoal);
-   if (*angle > 1.7453293f && (unk14 || sub_42a30c()))
+   if (*angle > 1.7453293f && (self.unk14 || sub_42a30c()))
    {
-      unkBC = true;
+      avoid.unkBC = true;
       *angle -= 3.1415927f;
    }
    else
-      unkBC = false;
+      avoid.unkBC = false;
    if ((*angle > 0.0f ? *angle : -*angle) <= 0.017453292f)
    {
       *t = 0.0f;

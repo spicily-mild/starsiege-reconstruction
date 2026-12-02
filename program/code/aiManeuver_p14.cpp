@@ -7,9 +7,9 @@ extern Random aiRandom;   // retail 0x71e078 (the file's generator, default seed
 // 0x42d0e0 (GUESS: pick a random delay (up to 60, or 0.3 * unk64 when that is at most 200) into unk190; false when the range is 0)
 bool Navigator::sub_42d0e0()
 {
-   int n = (int)(unk64 > 200.0f ? 60.0f : (float)(int)(unk64 * 0.3f));
+   int n = (int)(goal.unk64 > 200.0f ? 60.0f : (float)(int)(goal.unk64 * 0.3f));
    if (n == 0)
       return false;
-   unk190 = aiRandom.getFloat((float)n);
+   st17c.unk190 = aiRandom.getFloat((float)n);
    return true;
 }

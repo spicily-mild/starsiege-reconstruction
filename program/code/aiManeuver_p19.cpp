@@ -11,8 +11,8 @@ void Navigator::sub_42a4f4(NavCommand *c)
          moveToPoint(&c->pos, 0);
          {
             int s = c->v38;
-            if (target == 0)
-               unk54 = s;
+            if (tgt.target == 0)
+               goal.unk54 = s;
          }
          break;
       case 2:

@@ -7,39 +7,39 @@ void Navigator::sub_425db4()
 {
    unk04 = 0;
    unk00 = 0;
-   unk50 = false;
-   unkA8 = 0;
-   unkBC = false;
-   unkB0 = 0;
-   unkB6 = false;
-   maneuver = 0;
-   unk9c = false;
-   unk9f = false;
-   unk90 = 0;
+   goal.unk50 = false;
+   avoid.unkA8 = 0;
+   avoid.unkBC = false;
+   avoid.unkB0 = 0;
+   avoid.unkB6 = false;
+   man.maneuver = 0;
+   tgt.unk9c = false;
+   tgt.unk9f = false;
+   tgt.unk90 = 0;
    sub_42d834(false);
-   unk74 = 20.0f;
-   unk198 = false;
-   unk199 = false;
-   unk168 = 999.0f;
-   unk16c = 999.0f;
-   if (unkA4 == 4 || unkA4 == 0 || unkA4 == 5)
+   goal.unk74 = 20.0f;
+   fl198.unk198 = false;
+   fl198.unk199 = false;
+   st100.unk168 = 999.0f;
+   st100.unk16c = 999.0f;
+   if (avoid.unkA4 == 4 || avoid.unkA4 == 0 || avoid.unkA4 == 5)
    {
-      unkB8 = 1;
+      avoid.unkB8 = 1;
       sub_4294b8(1, false);
    }
-   if (vehicle->flag20d && unk54 != 3)
-      unk54 = 2;
+   if (self.vehicle->flag20d && goal.unk54 != 3)
+      goal.unk54 = 2;
 }
 
 // 0x425e7c
 void Navigator::clear()
 {
-   target = 0;
+   tgt.target = 0;
    unk00 = 0;
    unk04 = 0;
    sub_4294b8(5, false);
-   maneuver = 0;
-   unkAc = 0;
+   man.maneuver = 0;
+   avoid.unkAc = 0;
 }
 
 // 0x425eb0 (GUESS 0.3: attack an object for a time range; the retail code registers the delete notification twice)
@@ -47,20 +47,20 @@ void Navigator::attack(SimObject *obj, int id, float unk, float range)
 {
    if (obj->isRemoved() == false)
    {
-      if (target)
-         vehicle->clearNotify(target);
-      target = obj;
-      unk9e = ((target->getType()) & 0x200000) != 0;
-      vehicle->deleteNotify(target);
-      unk6c = range;
-      unk70 = vehicle->getManager()->getCurrentTime() + range;
-      vehicle->deleteNotify(target);
-      unk8c = unk;
-      unk54 = 3;
-      unk178 = id;
-      unkAc = 3;
+      if (tgt.target)
+         self.vehicle->clearNotify(tgt.target);
+      tgt.target = obj;
+      tgt.unk9e = ((tgt.target->getType()) & 0x200000) != 0;
+      self.vehicle->deleteNotify(tgt.target);
+      goal.unk6c = range;
+      goal.unk70 = self.vehicle->getManager()->getCurrentTime() + range;
+      self.vehicle->deleteNotify(tgt.target);
+      tgt.unk8c = unk;
+      goal.unk54 = 3;
+      st170.unk178 = id;
+      avoid.unkAc = 3;
       sub_425db4();
       setManeuver(1);
-      unk194 = true;
+      fl194.unk194 = true;
    }
 }

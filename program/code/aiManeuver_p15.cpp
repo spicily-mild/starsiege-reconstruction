@@ -19,35 +19,35 @@ extern VectorPtr<SimObject *> aiObjList;   // retail 0x71e474 (the objects local
 // forward direction)
 void Navigator::sub_42a1e0(SimObject *obj)
 {
-   if (unkA4 != 0)
+   if (avoid.unkA4 != 0)
    {
       if (!(obj->getType() & 2) && !unk08)
       {
-         if (maneuver == 3 && obj == target)
+         if (man.maneuver == 3 && obj == tgt.target)
             sub_42b44c();
          else
          {
-            if ((obj->getType() & 0x3000) != 0 || unkA4 == 1)
+            if ((obj->getType() & 0x3000) != 0 || avoid.unkA4 == 1)
             {
                for (int i = 0; i < aiObjList.size(); i++)
                   if (obj == aiObjList[i])
                      return;
-               unkB4 = true;
-               unkB6 = true;
-               unkA4 = 1;
-               float now = vehicle->getManager()->getCurrentTime();
-               if (now - unkC8 > 5.0f || unkA4 == 7)
-                  unkD4 = 0;
+               avoid.unkB4 = true;
+               avoid.unkB6 = true;
+               avoid.unkA4 = 1;
+               float now = self.vehicle->getManager()->getCurrentTime();
+               if (now - avoid.unkC8 > 5.0f || avoid.unkA4 == 7)
+                  avoid.unkD4 = 0;
                else
                {
-                  unkD4++;
-                  if (unkD4 > 2)
+                  avoid.unkD4++;
+                  if (avoid.unkD4 > 2)
                   {
-                     unkA4 = 7;
-                     vehicle->getTransform().getRow(1, (Point3F *)&unkD8);   // unkD8 is a Point3F in truth (the header's Int3c stand-in: the cast makes no code)
+                     avoid.unkA4 = 7;
+                     self.vehicle->getTransform().getRow(1, &avoid.unkD8);   // unkD8 is a Point3F in truth (the header's Int3c stand-in: the cast makes no code)
                   }
                }
-               unkC8 = now;
+               avoid.unkC8 = now;
             }
          }
       }

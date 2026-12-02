@@ -10,13 +10,13 @@
 void Navigator::sub_42a018()
 {
    unk00 = -1.0f;
-   unk04 = vehicle->bit3c() == 0 ? -0.6f : 0.6f;   // GUESS: the byte at Vehicle +0x3c, bit 1 (member unknown, see aiManeuver_p.h)
+   unk04 = self.vehicle->bit3c() == 0 ? -0.6f : 0.6f;   // GUESS: the byte at Vehicle +0x3c, bit 1 (member unknown, see aiManeuver_p.h)
    Point3F row;
-   vehicle->getTransform().getRow(1, &row);
+   self.vehicle->getTransform().getRow(1, &row);
    float ang, d, c;
-   d = m_dot(*(Point3F *)&unkD8, row);
+   d = m_dot(avoid.unkD8, row);
    c = d >= 1.0f ? 1.0f : (d <= -1.0f ? -1.0f : d);
    ang = acos(c);
    if (ang >= 0.76794487f)
-      unkA4 = 2;
+      avoid.unkA4 = 2;
 }

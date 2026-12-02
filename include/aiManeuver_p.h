@@ -3,20 +3,17 @@
 // What the class is: the object at Vehicle+0x2f4 (vehicleOrders.h and vehicle_p.h call it "Navigator", GUESS 0.3; the brief called the
 // file "Redbook" by mistake). It holds an AI pilot's current goal (a point or an object to follow/attack, +0x54 mode, +0xe4 maneuver 0..7:
 // 0 No Maneuver, 1 StraightIn, 2 Snipe, 3 Ram, 4 Strafe, 5 Flank, 6 Circle, 7 Formation: the strings of 0x42d078) and steers its vehicle.
-// LAYOUT FINDING (lead, 2026-12-02): the constructor is EXACT (strict try_func.py, 281 of 281 B) as a clone class in
-// recon/program/tools_aiman5/code/ctor_nested.cpp: TEN NAMED MEMBER STRUCTS (+0x0c 0x38, +0x44 0x34, +0x78 0x28, +0xa0 0x44, +0xe4 0x1c,
-// +0x100 0x70, +0x170 0xc, +0x17c 0x18, +0x194 4, +0x198 2), the body one `memset(&member, 0, sizeof(member))` each in the order
-// 0c, 44, 78, a0, 100, e4, 170, 17c, 194, 198, then the scalar stores. The addresses retail loads early (+0x44, +0x78, +0xa0, +0x17c)
-// are those of the structs that hold a class with an (empty) inline constructor, a Point3F (pos44, pos80, unkD8): the implicit member
-// constructor computes the address and the memset reuses it. The struct at +0x100 starts with a member whose constructor stores 0
-// (a BitSet32 in the clone). NOT yet applied to this header: every part spells the members flat; the conversion is one job
-// (rename `x` to `group.x` in every part, all swapped parts must stay exact), then the constructor goes in as a part.
-// No RTTI of its own and no virtual function: no vtable. The constructor 0x425c98 clears it in ten memset runs (sizes 0x38 @0xc, 0x34 @0x44,
-// 0x28 @0x78, 0x44 @0xa0, 0x70 @0x100, 0x1c @0xe4, 0xc @0x170, 0x18 @0x17c, 4 @0x194, 2 @0x198): the class is 0x19c bytes -- GUESS:
-// nested structs with inline constructors in the original (retail keeps the member addresses in registers); flat members here.
-// aiman5 (2026-12-02) tried it: ten nested members whose inline constructors memset(this, 0, N) in offset order give 52.9% (try_func.py strict; the
-// flat draft 88%): retail stores [0x100]=0 FIRST and hoists the lea of +0xa0/+0x78/+0x44/+0x17c/+0xc into ebp/edi/esi/ecx before the first memset, and
-// clears +0x100 (0x70 B) BEFORE +0xe4 (0x1c B): an order no member declaration order gives (offsets ascend). Not decided; flat members stay (stop rule).
+// LAYOUT (lead, 2026-12-02, run 1b): TEN MEMBER STRUCTS (+0x0c 0x38 self, +0x44 0x34 goal, +0x78 0x28 tgt, +0xa0 0x44 avoid, +0xe4 0x1c man,
+// +0x100 0x70 st100, +0x170 0xc st170, +0x17c 0x18 st17c, +0x194 4 fl194, +0x198 2 fl198). Evidence: the constructor 0x425c98 is EXACT
+// (aiManeuver_p30.cpp, strict try_func.py, 281 of 281 B) with one `memset(&member, 0, sizeof(member))` each in the order 0c, 44, 78, a0,
+// 100, e4, 170, 17c, 194, 198, then the scalar stores. The addresses retail loads early (+0x44, +0x78, +0xa0, +0x17c) are those of the
+// structs that hold a class with an (empty) inline constructor (Point3F pos44/pos58, pos80, unkD8; Point2F p180/p188): the implicit member
+// constructor computes the address and the memset reuses it. The struct at +0x100 starts with a BitSet32, whose constructor stores the 0
+// retail writes first. `group.member` compiles to the same bytes as the flat member did: all 24 swapped parts passed swap_preflight.py
+// unchanged after the respelling (work log of 2026-12-02; the gate is the relink). No RTTI of its own and no virtual function: no vtable.
+// The class is 0x19c bytes. What did NOT give the constructor: flat members with ten memsets of member addresses (88%), and aiman5's ten
+// nested members whose inline constructors memset(this, 0, N) in offset order (52.9%: retail clears +0x100 BEFORE +0xe4, an order no
+// member declaration order gives, so the clears are the constructor's body).
 // Vehicle is a reduced copy (as in vehicleOrders.h): only the members this file reads, at their retail offsets (base SimMovement 0x1fc B).
 // The member names of Navigator's callers (vehicleOrders.h, vehicle_p.h) are kept where they exist (clear, attack, followObject, moveToObject,
 // moveToPoint, goTo, aimAt, sub_42a4b4, sub_42d834, sub_429e54); parameter orders were read from retail (Borland fastcall pushes the stack
@@ -130,65 +127,95 @@ public:
    float unk04;              // +0x04 (turn rate -1..1, 0x426ca4)
    bool  unk08;              // +0x08 (written by the console command `localNavIgnoreEverything(%object, t/f); causes %object to ignore all obsticles`, HercPlugin retail 0x4a8d99 false / 0x4a8dab true; tested by 0x42a1e0; 1999 name candidate ignoreEverything, GUESS 0.5; lead 2026-12-02)
    char  pad09[0xc - 9];
-   Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
-   int   unk10;              // +0x10 (set by 0x42a0f4)
-   bool  unk14;              // +0x14 (tested by 0x426b60)
-   char  pad15[0x18 - 0x15];
-   float f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c, f40;   // +0x18..+0x40 (0x42a0f4: six limits from the Herc definition or defaults, then a speed ratio; GUESS 0.2)
-   Point3F pos44;            // +0x44 (the point goal)
-   bool  unk50;              // +0x50
-   char  pad51[0x54 - 0x51];
-   int   unk54;              // +0x54 (mode 1 point, 2 follow a point of an object, 3 attack an object)
-   Point3F pos58;            // +0x58
-   float unk64;              // +0x64
-   float unk68;              // +0x68
-   float unk6c;              // +0x6c
-   float unk70;              // +0x70
-   float unk74;              // +0x74
-   SimObject *target;        // +0x78
-   SimObject *target7c;      // +0x7c
-   Point3F pos80;            // +0x80
-   float unk8c;              // +0x8c
-   float unk90;              // +0x90
-   int   unk94;              // +0x94
-   ManeuverZone *zone98;     // +0x98
-   bool  unk9c;              // +0x9c
-   char  pad9d;
-   bool  unk9e;              // +0x9e
-   bool  unk9f;              // +0x9f
-   int   unkA0;              // +0xa0
-   int   unkA4;              // +0xa4
-   int   unkA8;              // +0xa8
-   int   unkAc;              // +0xac
-   int   unkB0;              // +0xb0
-   bool  unkB4;              // +0xb4
-   char  padb5;
-   bool  unkB6;              // +0xb6
-   char  padb7;
-   int   unkB8;              // +0xb8
-   bool  unkBC;              // +0xbc
-   char  padbd[0xc4 - 0xbd];
-   float unkC4;              // +0xc4
-   float unkC8;              // +0xc8
-   int   unkCc;              // +0xcc
-   char  padd0[0xd4 - 0xd0];
-   int   unkD4;              // +0xd4
-   struct Int3c { int x, y, z; void clear() { x = 0; y = 0; z = 0; } void set(const int *s) { x = s[0]; y = s[1]; z = s[2]; } } unkD8;   // +0xd8
-   int   maneuver;           // +0xe4
-   int   unkE8;              // +0xe8
-   char  padec[0xfc - 0xec];
-   float unkFc;              // +0xfc
-   int   unk100;             // +0x100
-   char  pad104[0x168 - 0x104];
-   float unk168, unk16c;     // +0x168, +0x16c
-   int   f170;               // +0x170
-   char  pad174[0x178 - 0x174];
-   int   unk178;             // +0x178
-   int   f17c;               // +0x17c
-   char  pad180[0x190 - 0x180];
-   float unk190;             // +0x190 (set by 0x42d0e0)
-   bool  unk194, unk195, unk196, unk197;   // +0x194.. (0x197: set by 0x42d834)
-   bool  unk198, unk199;     // +0x198, +0x199
+   // TEN MEMBER STRUCTS (lead, 2026-12-02, run 1b): the constructor 0x425c98 clears each with one memset (sizes and offsets from retail);
+   // struct and instance names are GUESSES 0.2 from what the members hold (sources.py localNav / obstacle / Navigator / LocalNavigation:
+   // no source of ours names any of it); the member names are those of the flat layout before (was `x`, now `group.x`).
+   // The structs at +0x44, +0x78, +0xa0, +0x100, +0x17c hold a class with an inline constructor (Point3F, BitSet32, Point2F): retail's
+   // constructor computes their addresses first, and stores the BitSet32's 0 before the first memset.
+   struct Self               // +0x0c, 0x38 B (GUESS: the pilot's own vehicle and its limits)
+   {
+      Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
+      int   unk10;              // +0x10 (set by 0x42a0f4)
+      bool  unk14;              // +0x14 (tested by 0x426b60)
+      char  pad15[0x18 - 0x15];
+      float f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c, f40;   // +0x18..+0x40 (0x42a0f4: six limits from the Herc definition or defaults, then a speed ratio; GUESS 0.2)
+   } self;
+   struct Goal               // +0x44, 0x34 B (GUESS: where to go)
+   {
+      Point3F pos44;            // +0x44 (the point goal)
+      bool  unk50;              // +0x50
+      char  pad51[0x54 - 0x51];
+      int   unk54;              // +0x54 (mode 1 point, 2 follow a point of an object, 3 attack an object)
+      Point3F pos58;            // +0x58
+      float unk64;              // +0x64
+      float unk68;              // +0x68
+      float unk6c;              // +0x6c
+      float unk70;              // +0x70
+      float unk74;              // +0x74
+   } goal;
+   struct Target             // +0x78, 0x28 B (GUESS: the object followed or attacked, and the maneuver zone)
+   {
+      SimObject *target;        // +0x78
+      SimObject *target7c;      // +0x7c
+      Point3F pos80;            // +0x80
+      float unk8c;              // +0x8c
+      float unk90;              // +0x90
+      int   unk94;              // +0x94
+      ManeuverZone *zone98;     // +0x98
+      bool  unk9c;              // +0x9c
+      char  pad9d;
+      bool  unk9e;              // +0x9e
+      bool  unk9f;              // +0x9f
+   } tgt;
+   struct Avoid              // +0xa0, 0x44 B (GUESS: obstacle avoidance; +0xac also picks the line debugDump prints)
+   {
+      int   unkA0;              // +0xa0
+      int   unkA4;              // +0xa4
+      int   unkA8;              // +0xa8
+      int   unkAc;              // +0xac
+      int   unkB0;              // +0xb0
+      bool  unkB4;              // +0xb4
+      char  padb5;
+      bool  unkB6;              // +0xb6
+      char  padb7;
+      int   unkB8;              // +0xb8
+      bool  unkBC;              // +0xbc
+      char  padbd[0xc4 - 0xbd];
+      float unkC4;              // +0xc4
+      float unkC8;              // +0xc8
+      int   unkCc;              // +0xcc
+      char  padd0[0xd4 - 0xd0];
+      int   unkD4;              // +0xd4
+      Point3F unkD8;            // +0xd8 (was the stand-in `struct Int3c { int x, y, z; clear(); set(const int *) }`: a Point3F in truth, 0x42a018 takes its dot product and 0x42a1e0 fills it with getRow(1); the two casts are gone)
+   } avoid;
+   struct Maneuver           // +0xe4, 0x1c B (GUESS: the running maneuver and its step state)
+   {
+      int   maneuver;           // +0xe4
+      int   unkE8;              // +0xe8
+      char  padec[0xfc - 0xec];
+      float unkFc;              // +0xfc
+   } man;
+   struct State100           // +0x100, 0x70 B (purpose not read yet)
+   {
+      BitSet32 unk100;          // +0x100 (was int: retail tests and sets single bits, 0x427254 `test byte [ebx+0x100], 4`, `or dword [esi+0x100], 0x80`; the constructor stores its 0 first = BitSet32's inline constructor)
+      char  pad104[0x168 - 0x104];
+      float unk168, unk16c;     // +0x168, +0x16c
+   } st100;
+   struct State170           // +0x170, 0xc B
+   {
+      int   f170;               // +0x170
+      char  pad174[0x178 - 0x174];
+      int   unk178;             // +0x178
+   } st170;
+   struct State17c           // +0x17c, 0x18 B
+   {
+      int   f17c;               // +0x17c (a state: 0x42d16c stores 0 and 1)
+      Point2F p180;             // +0x180 (retail 0x42d2df-0x42d352: a pair of floats stored together, and the x, y of goal.pos44 copied in; GUESS 0.3 type, not used by a written function yet)
+      Point2F p188;             // +0x188 (0x42d2cc: stored as a pair)
+      float unk190;             // +0x190 (set by 0x42d0e0)
+   } st17c;
+   struct Flags194 { bool unk194, unk195, unk196, unk197; } fl194;   // +0x194, 4 B (0x197: set by 0x42d834)
+   struct Flags198 { bool unk198, unk199; } fl198;                   // +0x198, 2 B
    char  pad19a[2];
    Navigator();                       // 0x425c98
    void  sub_425db4();                // 0x425db4 (GUESS)
@@ -228,7 +255,7 @@ public:
    bool  sub_42a574();                // 0x42a574 (GUESS 0.2)
    void  sub_426e54(float v);         // 0x426e54 (GUESS 0.2; sibling of sub_426ca4)
    void  sub_426ca4(bool b, int unusedCx, float v);   // 0x426ca4 (GUESS 0.2)
-   float targetSpeed() { Vehicle *v = vehicle; return v->part374.accel() > v->def->f7c ? v->def->f7c : v->part374.accel(); }   // inlined twice-evaluated min of retail 0x42d6c8 (GUESS 0.2)
+   float targetSpeed() { Vehicle *v = self.vehicle; return v->part374.accel() > v->def->f7c ? v->def->f7c : v->part374.accel(); }   // inlined twice-evaluated min of retail 0x42d6c8 (GUESS 0.2)
    const char *maneuverName();        // 0x42d078 (GUESS 0.4: the strings StraightIn/Snipe/Ram/Strafe/Flank/Circle/Formation; ids at +0xe4)
    const char *speedModeName();       // 0x42d698 (GUESS 0.3: +0x54 -> Low/Medium/High/Custom/?; the Absolute-line printf of 0x42d6c8 passes it first)
    void  debugDump();                 // 0x42d6c8 (GUESS 0.3: console dump by +0xac: 1 = throttle/target Speed/actual Speed line, 2 = maneuver/target-name/state line)

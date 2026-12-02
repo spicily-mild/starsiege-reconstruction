@@ -97,6 +97,10 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   +0x194 four bools, +0x198 two bools), every aiManeuver*.cpp respelled, the constructor as a part; gate: all swapped parts of the file
   still exact (`tools/check_state --full`). Unknown: whether Borland 5.02 gives the same code for `group.member` as for the flat member in
   every part (same offsets; expected, not measured).
+- **Run 1b DONE (lead, 2026-12-02, no agent):** `aiManeuver_p.h` holds the ten structs (`self`, `goal`, `tgt`, `avoid`, `man`, `st100`, `st170`,
+  `st17c`, `fl194`, `fl198`), all parts respelled by `recon/program/tools_aiman5/flat_to_structs.py`, 24 swapped parts unchanged in bytes, the
+  constructor in as p30; `group.member` = the flat member in every part. Types from retail: +0x100 BitSet32, +0x180/+0x188 Point2F, +0xd8
+  Point3F. New code spells members with their group (`goal.unk54`, `tgt.target`, `self.vehicle`). p17 measures 94.0%, not 98.9%.
 - Hints for the prompts of the next runs (measured today): quirk C110 (indexed source behind retail's pointers; unnamed `getType() & N`;
   a temporary built inside the call; `VectorPtr`), no named pointers to a transform's p, `acos()` directly. Run 2: 0x425f7c stores the
   maneuver (edx) at +0xe4, forces 2 when the definition's byte +0x110 is set, and once posts `SimMessageEvent` 0x13 to the vehicle

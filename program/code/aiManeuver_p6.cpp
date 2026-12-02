@@ -5,14 +5,14 @@
 // 0x42a4b4 (as vehicle_p.h: told that an object is gone)
 void Navigator::sub_42a4b4(SimObject *obj)
 {
-   if (obj == target)
+   if (obj == tgt.target)
    {
-      target = 0;
+      tgt.target = 0;
       unk00 = 0;
       unk04 = 0;
       sub_4294b8(5, false);
-      maneuver = 0;
-      unkAc = 0;
-      unkA4 = 0;
+      man.maneuver = 0;
+      avoid.unkAc = 0;
+      avoid.unkA4 = 0;
    }
 }

@@ -9,7 +9,7 @@
 // 0x42d698
 const char *Navigator::speedModeName()
 {
-   switch (unk54)
+   switch (goal.unk54)
    {
       case 0: return "Low";
       case 1: return "Medium";
@@ -22,17 +22,17 @@ const char *Navigator::speedModeName()
 // 0x42d6c8
 void Navigator::debugDump()
 {
-   switch (unkAc)
+   switch (avoid.unkAc)
    {
       case 1:
       {
          Console->printf("Absolute, %s, throttle:%f, target Speed:%f, actual speed:%f", speedModeName(), (double)unk00,
                          (double)(targetSpeed() * unk00),
-                         (double)vehicle->getLinearVelocity().len());
+                         (double)self.vehicle->getLinearVelocity().len());
          break;
       }
       case 2:
-         Console->printf("%s: %s, state=%c", maneuverName(), target->getName(), (char)unkE8 + 0x41);
+         Console->printf("%s: %s, state=%c", maneuverName(), tgt.target->getName(), (char)man.unkE8 + 0x41);
          break;
    }
 }

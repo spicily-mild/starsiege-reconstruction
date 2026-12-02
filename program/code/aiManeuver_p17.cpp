@@ -1,5 +1,5 @@
 // Reconstruction (DRAFT partial file p17 of aiManeuver.cpp, Starsiege-only AI pilot maneuver file): retail 0x426ca4. GUESS names 0.2.
-// 0x426ca4 is 98.9% (retail loads Vehicle::def twice, eax for the f7c divide and ecx for f8c/f88; every spelling tried gives one load or a spill).
+// 0x426ca4 is 94.0% strict as this file stands (measured 2026-12-02, before and after the header took its ten structs; 98.9% was an earlier state) (retail loads Vehicle::def twice, eax for the f7c divide and ecx for f8c/f88; every spelling tried gives one load or a spill).
 #include "aiManeuver_p.h"
 #include <math.h>
 
@@ -7,15 +7,15 @@
 // when already aligned (and b false) it stops (maneuver 3) or calls sub_4294b8(4, true). ecx is unused in retail; v is the stack parameter.)
 void Navigator::sub_426ca4(bool b, int unusedCx, float v)
 {
-   float hd = tmatHeading((TMat3F *)&vehicle->getTransform());
-   float h = hd - unk68;
+   float hd = tmatHeading((TMat3F *)&self.vehicle->getTransform());
+   float h = hd - goal.unk68;
    if (h < -M_PI)
       h = 6.2831855f + h;
    else if (h > M_PI)
       h -= 6.2831855f;
    if ((h > 0.0f ? h : -h) <= 0.017453292f && !b)
    {
-      if (maneuver == 3)
+      if (man.maneuver == 3)
          unk04 = 0.0f;
       else
          sub_4294b8(4, true);
@@ -23,7 +23,7 @@ void Navigator::sub_426ca4(bool b, int unusedCx, float v)
    else
    {
       float t = -(h / v);
-      Vehicle *veh = vehicle;
+      Vehicle *veh = self.vehicle;
       float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c);
       f = (f * veh->def->f8c + veh->def->f88) * veh->part374.f14;
       float r = f < 1.7453293f ? f : 1.7453293f;
@@ -35,7 +35,7 @@ void Navigator::sub_426ca4(bool b, int unusedCx, float v)
          float u = unk04;
          unk04 = u >= 1.0f ? 1.0f : (u <= -1.0f ? -1.0f : u);
       }
-      if (maneuver != 3)
+      if (man.maneuver != 3)
          unk00 = 0.0f;
    }
 }

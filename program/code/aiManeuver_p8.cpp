@@ -5,6 +5,6 @@
 // 0x42b44c
 void Navigator::sub_42b44c()
 {
-   if (unkE8 == 1)
-      unkE8 = 2;
+   if (man.unkE8 == 1)
+      man.unkE8 = 2;
 }

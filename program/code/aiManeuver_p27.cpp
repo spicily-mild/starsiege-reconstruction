@@ -8,26 +8,26 @@
 // 0x42a30c
 bool Navigator::sub_42a30c()
 {
-   if (!unk195 || (unkAc == 2 && !IsZero(((NavShapeObj *)target)->f4f0)))
+   if (!fl194.unk195 || (avoid.unkAc == 2 && !IsZero(((NavShapeObj *)tgt.target)->f4f0)))
       return false;
-   if ((unkAc == 2 && maneuver != 0) || maneuver == 7)
+   if ((avoid.unkAc == 2 && man.maneuver != 0) || man.maneuver == 7)
    {
-      Point3F a = ((SimMovement *)target)->getTransform().p;
-      const Point3F &vp = vehicle->getTransform().p;
+      Point3F a = ((SimMovement *)tgt.target)->getTransform().p;
+      const Point3F &vp = self.vehicle->getTransform().p;
       a -= vp;
       Point3F fwd;
-      vehicle->getTransform().getRow(1, &fwd);
+      self.vehicle->getTransform().getRow(1, &fwd);
       if (m_dot(a, fwd) > 0.0f)
       {
-         Point3F c = unk50 ? pos58 : pos44;
+         Point3F c = goal.unk50 ? goal.pos58 : goal.pos44;
          c -= vp;
          if (m_dot(c, a) < 0.0f)
             return true;
       }
       return false;
    }
-   float f = vehicle->def->f80;
+   float f = self.vehicle->def->f80;
    if (f == 0.0f)
       return false;
-   return unk64 / -f <= 5.0f;
+   return goal.unk64 / -f <= 5.0f;
 }

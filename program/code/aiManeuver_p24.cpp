@@ -6,7 +6,7 @@
 // 0x42d078
 const char *Navigator::maneuverName()
 {
-   switch (maneuver)
+   switch (man.maneuver)
    {
       case 1: return "StraightIn";
       case 2: return "Snipe";

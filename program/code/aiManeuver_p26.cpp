@@ -11,34 +11,34 @@ void Navigator::moveToObject(SimObject *obj, Point3F *offset, int id)
 {
    if (obj->isRemoved() == false)
    {
-      if (target)
-         vehicle->clearNotify(target);
-      unk9e = false;
+      if (tgt.target)
+         self.vehicle->clearNotify(tgt.target);
+      tgt.unk9e = false;
       if (obj->getType() & 0x801200)
       {
-         target = obj;
-         unk9e = (target->getType() & 0x200000) != 0;
-         vehicle->deleteNotify(target);
-         unk8c = 0;
-         pos80 = *offset;
-         unk54 = 3;
-         unk6c = 0;
-         unk70 = 0;
-         unk178 = id;
-         unkAc = 2;
+         tgt.target = obj;
+         tgt.unk9e = (tgt.target->getType() & 0x200000) != 0;
+         self.vehicle->deleteNotify(tgt.target);
+         tgt.unk8c = 0;
+         tgt.pos80 = *offset;
+         goal.unk54 = 3;
+         goal.unk6c = 0;
+         goal.unk70 = 0;
+         st170.unk178 = id;
+         avoid.unkAc = 2;
          sub_425db4();
-         if (pos80 == Point3F(0, 0, 0))
+         if (tgt.pos80 == Point3F(0, 0, 0))
          {
-            BitSet32 t1 = target->getType();
+            BitSet32 t1 = tgt.target->getType();
             if (t1 & 0x200)
-               unk90 = 25.0f + ((NavShapeObj *)target)->node594->size->radius;
+               tgt.unk90 = 25.0f + ((NavShapeObj *)tgt.target)->node594->size->radius;
             else
             {
-               BitSet32 t2 = target->getType();
+               BitSet32 t2 = tgt.target->getType();
                if (t2 & 0x801000)
-                  unk90 = 25.0f + ((NavShapeObj *)target)->node5fc->size->radius;
+                  tgt.unk90 = 25.0f + ((NavShapeObj *)tgt.target)->node5fc->size->radius;
                else
-                  unk90 = 25.0f;
+                  tgt.unk90 = 25.0f;
             }
          }
       }
@@ -53,6 +53,6 @@ void Navigator::moveToObject(SimObject *obj, Point3F *offset, int id)
             moveToPoint(&p, id);
          }
       }
-      unk194 = true;
+      fl194.unk194 = true;
    }
 }

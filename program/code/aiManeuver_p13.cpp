@@ -5,8 +5,8 @@
 // 0x426710 (GUESS: *len = speed of the vehicle, *t = a distance-like value from it and the vehicle's component factors; 9999 when the divisor is 0)
 void Navigator::sub_426710(float *len, float *t)
 {
-   *len = vehicle->getLinearVelocity().lenf();
-   float d = vehicle->part374.calc(*len);
+   *len = self.vehicle->getLinearVelocity().lenf();
+   float d = self.vehicle->part374.calc(*len);
    if (d == 0.0f)
       *t = 9999.0f;
    else
@@ -16,9 +16,9 @@ void Navigator::sub_426710(float *len, float *t)
 // 0x4267e8 (GUESS: unk64 = planar distance from the vehicle to the current goal point)
 void Navigator::sub_4267e8()
 {
-   Point3F *g = unk50 ? &pos58 : &pos44;
+   Point3F *g = goal.unk50 ? &goal.pos58 : &goal.pos44;
    Point2F a(g->x, g->y);
-   a -= *(Point2F *)&vehicle->getTransform().p;
-   unk64 = a.len();
+   a -= *(Point2F *)&self.vehicle->getTransform().p;
+   goal.unk64 = a.len();
 }
 

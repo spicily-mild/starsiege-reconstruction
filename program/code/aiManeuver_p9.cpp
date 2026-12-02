@@ -5,11 +5,11 @@
 // 0x42d834
 void Navigator::sub_42d834(bool b)
 {
-   if ((vehicle == 0 || vehicle->orderFlags.test(0x200)) && b != unk197)
+   if ((self.vehicle == 0 || self.vehicle->orderFlags.test(0x200)) && b != fl194.unk197)
    {
-      unk197 = b;
-      f17c = 0;
-      if (maneuver == 4 && b)
-         unkFc = 1.0f;
+      fl194.unk197 = b;
+      st17c.f17c = 0;
+      if (man.maneuver == 4 && b)
+         man.unkFc = 1.0f;
    }
 }

@@ -7,7 +7,7 @@ void Navigator::sub_4260cc()
 {
    unk04 = 0;
    unk00 = 0;
-   unk50 = false;
-   unkBC = false;
-   unkB0 = 0;
+   goal.unk50 = false;
+   avoid.unkBC = false;
+   avoid.unkB0 = 0;
 }

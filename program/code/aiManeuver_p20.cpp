@@ -41,16 +41,16 @@ bool Navigator::sub_4260ec(SimGroup *g, ManeuverZone *zone, int idx, int *pi, in
 // and set unk9f; else move relative to target7c at the zone's spot unk94)
 void Navigator::sub_4261d0()
 {
-   SimGroup *g = vehicle->getGroup();
+   SimGroup *g = self.vehicle->getGroup();
    int b, a;
-   if (sub_4260ec(g, zone98, unk94, &b, &a))
+   if (sub_4260ec(g, tgt.zone98, tgt.unk94, &b, &a))
    {
-      moveToObject(target7c, &zone98->spot[unk94], 0);
-      unk9f = false;
+      moveToObject(tgt.target7c, &tgt.zone98->spot[tgt.unk94], 0);
+      tgt.unk9f = false;
    }
    else
    {
-      moveToObject((*g)[b], &Point3F(zone98->spot[unk94].x, zone98->spot[unk94].y - zone98->spot[a].y, 0), 0);
-      unk9f = true;
+      moveToObject((*g)[b], &Point3F(tgt.zone98->spot[tgt.unk94].x, tgt.zone98->spot[tgt.unk94].y - tgt.zone98->spot[a].y, 0), 0);
+      tgt.unk9f = true;
    }
 }

@@ -11,27 +11,27 @@ void Navigator::sub_426e54(float v)
 {
    Point2F fwd, toGoal;
    float ang = sub_42686c(&fwd, &toGoal);
-   if (ang > 1.7453293f && (unk14 || sub_42a30c()))
+   if (ang > 1.7453293f && (self.unk14 || sub_42a30c()))
    {
-      unkBC = true;
+      avoid.unkBC = true;
       ang -= 3.1415927f;
    }
    else
-      unkBC = false;
-   if (unkAc == 2 && !unkB6 && !unk50)
+      avoid.unkBC = false;
+   if (avoid.unkAc == 2 && !avoid.unkB6 && !goal.unk50)
    {
       sub_4294b8(2, true);
       return;
    }
-   if (!((ang > 0.0f ? ang : -ang) > 0.017453292f) || !(unk194 || unkB6 || unk50))
+   if (!((ang > 0.0f ? ang : -ang) > 0.017453292f) || !(fl194.unk194 || avoid.unkB6 || goal.unk50))
    {
       sub_4294b8(2, true);
-      unkB4 = false;
+      avoid.unkB4 = false;
       return;
    }
    float t = ang / v;
    float r, f;
-   r = sub_426a54(&fwd, &toGoal) * ((f = vehicle->turnLimit()) < 1.7453293f ? f : 1.7453293f);
+   r = sub_426a54(&fwd, &toGoal) * ((f = self.vehicle->turnLimit()) < 1.7453293f ? f : 1.7453293f);
    if (r == 0.0f)
       unk04 = 0.0f;
    else
@@ -40,10 +40,10 @@ void Navigator::sub_426e54(float v)
       float u = unk04;
       unk04 = u >= 1.0f ? 1.0f : (u <= -1.0f ? -1.0f : u);
    }
-   if (!unkB4 && ang > 0.34906584f)
+   if (!avoid.unkB4 && ang > 0.34906584f)
    {
       unk00 = (ang - 3.1415927f) * (1.0L / (0.34906584f - 3.1415927f));
-      if (unkBC)
+      if (avoid.unkBC)
          unk00 = unk00 * unk00;
       else
          unk00 = -(unk00 * unk00);

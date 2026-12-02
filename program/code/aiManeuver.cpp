@@ -19,91 +19,69 @@
 // 0x42a728 (-S 100%: the switch register). NOT WORKED: everything else (see the report).
 #include "aiManeuver_p.h"
 
-// 0x425c98 (the constructor: ten clears)
-Navigator::Navigator()
-{
-   unk100 = 0;
-   memset(&vehicle, 0, 0x38);
-   memset(&pos44, 0, 0x34);
-   memset(&target, 0, 0x28);
-   memset(&unkA0, 0, 0x44);
-   memset(&unk100, 0, 0x70);
-   memset(&maneuver, 0, 0x1c);
-   memset(&f170, 0, 0xc);
-   memset(&f17c, 0, 0x18);
-   memset(&unk194, 0, 4);
-   memset(&unk198, 0, 2);
-   unk00 = 0;
-   unk04 = 0;
-   unk194 = true;
-   unk195 = true;
-   unk196 = true;
-   sub_42d834(false);
-   unk08 = false;
-   unkD4 = 0;
-   unkD8.clear();
-}
+// 0x425c98 (the constructor): EXACT since 2026-12-02 and moved to aiManeuver_p30.cpp (ten member structs, one memset each; the flat
+// form that stood here, ten memsets of member addresses with literal sizes after `unk100 = 0`, gave 88%).
 
 // 0x425db4 (GUESS: start a new goal: clears the working state)
 void Navigator::sub_425db4()
 {
    unk04 = 0;
    unk00 = 0;
-   unk50 = false;
-   unkA8 = 0;
-   unkBC = false;
-   unkB0 = 0;
-   unkB6 = false;
-   maneuver = 0;
-   unk9c = false;
-   unk9f = false;
-   unk90 = 0;
+   goal.unk50 = false;
+   avoid.unkA8 = 0;
+   avoid.unkBC = false;
+   avoid.unkB0 = 0;
+   avoid.unkB6 = false;
+   man.maneuver = 0;
+   tgt.unk9c = false;
+   tgt.unk9f = false;
+   tgt.unk90 = 0;
    sub_42d834(false);
-   unk74 = 20.0f;
-   unk198 = false;
-   unk199 = false;
-   unk168 = 999.0f;
-   unk16c = 999.0f;
-   if (unkA4 == 4 || unkA4 == 0 || unkA4 == 5)
+   goal.unk74 = 20.0f;
+   fl198.unk198 = false;
+   fl198.unk199 = false;
+   st100.unk168 = 999.0f;
+   st100.unk16c = 999.0f;
+   if (avoid.unkA4 == 4 || avoid.unkA4 == 0 || avoid.unkA4 == 5)
    {
-      unkB8 = 1;
+      avoid.unkB8 = 1;
       sub_4294b8(1, false);
    }
-   if (vehicle->flag20d && unk54 != 3)
-      unk54 = 2;
+   if (self.vehicle->flag20d && goal.unk54 != 3)
+      goal.unk54 = 2;
 }
 
 // 0x425e7c
 void Navigator::clear()
 {
-   target = 0;
+   tgt.target = 0;
    unk00 = 0;
    unk04 = 0;
    sub_4294b8(5, false);
-   maneuver = 0;
-   unkAc = 0;
+   man.maneuver = 0;
+   avoid.unkAc = 0;
 }
 
 // 0x42d834
 void Navigator::sub_42d834(bool b)
 {
-   if ((vehicle == 0 || vehicle->orderFlags.test(0x200)) && b != unk197)
+   if ((self.vehicle == 0 || self.vehicle->orderFlags.test(0x200)) && b != fl194.unk197)
    {
-      unk197 = b;
-      f17c = 0;
-      if (maneuver == 4 && b)
-         unkFc = 1.0f;
+      fl194.unk197 = b;
+      st17c.f17c = 0;
+      if (man.maneuver == 4 && b)
+         man.unkFc = 1.0f;
    }
 }
 
 // 0x4294b8
 void Navigator::sub_4294b8(int a, bool b)
 {
-   unkB4 = false;
-   unkA8 = unkA4;
-   unkA4 = a;
+   avoid.unkB4 = false;
+   avoid.unkA8 = avoid.unkA4;
+   avoid.unkA4 = a;
    if (b)
-      sub_429e54(0, unkCc + 1);
+      sub_429e54(0, avoid.unkCc + 1);
 }
 
 // 0x425eb0 (GUESS 0.3: attack an object for a time range; the retail code registers the delete notification twice)
@@ -111,21 +89,21 @@ void Navigator::attack(SimObject *obj, int id, float unk, float range)
 {
    if (obj->isRemoved() == false)
    {
-      if (target)
-         vehicle->clearNotify(target);
-      target = obj;
-      unk9e = ((target->getType()) & 0x200000) != 0;
-      vehicle->deleteNotify(target);
-      unk6c = range;
-      unk70 = vehicle->getManager()->getCurrentTime() + range;
-      vehicle->deleteNotify(target);
-      unk8c = unk;
-      unk54 = 3;
-      unk178 = id;
-      unkAc = 3;
+      if (tgt.target)
+         self.vehicle->clearNotify(tgt.target);
+      tgt.target = obj;
+      tgt.unk9e = ((tgt.target->getType()) & 0x200000) != 0;
+      self.vehicle->deleteNotify(tgt.target);
+      goal.unk6c = range;
+      goal.unk70 = self.vehicle->getManager()->getCurrentTime() + range;
+      self.vehicle->deleteNotify(tgt.target);
+      tgt.unk8c = unk;
+      goal.unk54 = 3;
+      st170.unk178 = id;
+      avoid.unkAc = 3;
       sub_425db4();
       setManeuver(1);
-      unk194 = true;
+      fl194.unk194 = true;
    }
 }
 
@@ -134,9 +112,9 @@ void Navigator::sub_4260cc()
 {
    unk04 = 0;
    unk00 = 0;
-   unk50 = false;
-   unkBC = false;
-   unkB0 = 0;
+   goal.unk50 = false;
+   avoid.unkBC = false;
+   avoid.unkB0 = 0;
 }
 
 // 0x4260ec (GUESS 0.2: finds, among the ground objects of the vehicle's group, the zone spot nearest in y that shares x)
@@ -176,19 +154,19 @@ bool Navigator::sub_4260ec(SimGroup *g, ManeuverZone *zone, int *pa, int *pb, in
 // 0x4261d0
 void Navigator::sub_4261d0()
 {
-   SimGroup *g = vehicle->getGroup();
+   SimGroup *g = self.vehicle->getGroup();
    int b, a;
-   if (!sub_4260ec(g, zone98, &a, &b, unk94))
+   if (!sub_4260ec(g, tgt.zone98, &a, &b, tgt.unk94))
    {
-      Point2F t(zone98->spot[unk94].x, zone98->spot[unk94].y - zone98->spot[a].y);
+      Point2F t(tgt.zone98->spot[tgt.unk94].x, tgt.zone98->spot[tgt.unk94].y - tgt.zone98->spot[a].y);
       Point3F pt(t.x, t.y, 0);
       moveToObject((*g)[b], &pt, 0);
-      unk9f = true;
+      tgt.unk9f = true;
    }
    else
    {
-      moveToObject(target7c, &zone98->spot[unk94], 0);
-      unk9f = false;
+      moveToObject(tgt.target7c, &tgt.zone98->spot[tgt.unk94], 0);
+      tgt.unk9f = false;
    }
 }
 
@@ -203,9 +181,9 @@ void Navigator::followObject(SimObject *obj, void *zone, int idx)
    }
    else
    {
-      zone98 = (ManeuverZone *)zone;
-      target7c = obj;
-      unk94 = idx;
+      tgt.zone98 = (ManeuverZone *)zone;
+      tgt.target7c = obj;
+      tgt.unk94 = idx;
       sub_4261d0();
       setManeuver(7);
    }
@@ -222,33 +200,33 @@ void Navigator::aimAt(SimObject *obj, int a, float v)
 // 0x4265e4
 void Navigator::sub_4265e4(int id, float v)
 {
-   if (target)
-      vehicle->clearNotify(target);
-   target = 0;
-   unk178 = id;
-   unk68 = v;
-   unkAc = 4;
+   if (tgt.target)
+      self.vehicle->clearNotify(tgt.target);
+   tgt.target = 0;
+   st170.unk178 = id;
+   goal.unk68 = v;
+   avoid.unkAc = 4;
    sub_425db4();
 }
 
 // 0x426628
 void Navigator::sub_426628(int id, Point3F *offset, int x)
 {
-   moveToObject(vehicle->getManager()->findObject(id), offset, x);
+   moveToObject(self.vehicle->getManager()->findObject(id), offset, x);
 }
 
 // 0x426658 (as vehicleOrders.h)
 void Navigator::moveToPoint(Point3F *p, int unk)
 {
-   if (target)
-      vehicle->clearNotify(target);
-   target = 0;
-   pos44 = *p;
-   unk54 = 1;
-   unk6c = 0;
-   unk70 = 0;
-   unk178 = unk;
-   unkAc = 1;
+   if (tgt.target)
+      self.vehicle->clearNotify(tgt.target);
+   tgt.target = 0;
+   goal.pos44 = *p;
+   goal.unk54 = 1;
+   goal.unk6c = 0;
+   goal.unk70 = 0;
+   st170.unk178 = unk;
+   avoid.unkAc = 1;
    sub_425db4();
 }
 
@@ -256,21 +234,21 @@ void Navigator::moveToPoint(Point3F *p, int unk)
 void Navigator::goTo(void *spotArg, int speed, int when)
 {
    Point3F *spot = (Point3F *)spotArg;
-   if (target)
-      vehicle->clearNotify(target);
-   target = 0;
-   pos44 = *spot;
-   unk54 = speed;
-   unk178 = when;
-   unkAc = 1;
+   if (tgt.target)
+      self.vehicle->clearNotify(tgt.target);
+   tgt.target = 0;
+   goal.pos44 = *spot;
+   goal.unk54 = speed;
+   st170.unk178 = when;
+   avoid.unkAc = 1;
    sub_425db4();
 }
 
 // 0x429478 (GUESS 0.2: when the last update is old enough, run the next step)
 void Navigator::sub_429478()
 {
-   float now = vehicle->getManager()->getCurrentTime();
-   float d = now - unkC4;
+   float now = self.vehicle->getManager()->getCurrentTime();
+   float d = now - avoid.unkC4;
    if (d >= 3.0f)
       sub_427d30();
 }
@@ -278,15 +256,15 @@ void Navigator::sub_429478()
 // 0x42a4b4 (as vehicle_p.h: told that an object is gone)
 void Navigator::sub_42a4b4(SimObject *obj)
 {
-   if (obj == target)
+   if (obj == tgt.target)
    {
-      target = 0;
+      tgt.target = 0;
       unk00 = 0;
       unk04 = 0;
       sub_4294b8(5, false);
-      maneuver = 0;
-      unkAc = 0;
-      unkA4 = 0;
+      man.maneuver = 0;
+      avoid.unkAc = 0;
+      avoid.unkA4 = 0;
    }
 }
 
@@ -297,8 +275,8 @@ void Navigator::sub_42a4f4(NavCommand *c, int unk)
    {
       case 1:
          moveToPoint(&c->pos, 0);
-         if (target == 0)
-            unk54 = c->v38;
+         if (tgt.target == 0)
+            goal.unk54 = c->v38;
          break;
       case 2:
          moveToObject(c->obj, &c->pos, 0);
@@ -317,7 +295,7 @@ void Navigator::sub_42a4f4(NavCommand *c, int unk)
 // 0x42a728 (run the code of the current maneuver)
 void Navigator::sub_42a728(bool first)
 {
-   switch (maneuver)
+   switch (man.maneuver)
    {
       case 1: sub_42af98(first); break;
       case 2: sub_42af78(first); break;
@@ -331,14 +309,14 @@ void Navigator::sub_42a728(bool first)
 // 0x42af78 (maneuver 2, Snipe: GUESS)
 void Navigator::sub_42af78(bool first)
 {
-   unk195 = true;
-   unk74 = 5.0f;
+   fl194.unk195 = true;
+   goal.unk74 = 5.0f;
    sub_42a890(first, 150.0f, 350.0f);
 }
 
 // 0x42b44c
 void Navigator::sub_42b44c()
 {
-   if (unkE8 == 1)
-      unkE8 = 2;
+   if (man.unkE8 == 1)
+      man.unkE8 = 2;
 }

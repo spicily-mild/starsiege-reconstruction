@@ -10,15 +10,15 @@
 bool Navigator::sub_42a574()
 {
    Point3F fwd;
-   if (unk9e)
+   if (tgt.unk9e)
    {
-      TMat3F m = ((SimMovement *)target)->getTransform();
-      m.preRotateZ(((NavShapeObj *)target)->angleC88);
+      TMat3F m = ((SimMovement *)tgt.target)->getTransform();
+      m.preRotateZ(((NavShapeObj *)tgt.target)->angleC88);
       m.getRow(1, &fwd);
    }
    else
-      ((SimMovement *)target)->getTransform().getRow(1, &fwd);
-   Point3F d = ((SimMovement *)target)->getTransform().p;
-   d -= vehicle->getTransform().p;
+      ((SimMovement *)tgt.target)->getTransform().getRow(1, &fwd);
+   Point3F d = ((SimMovement *)tgt.target)->getTransform().p;
+   d -= self.vehicle->getTransform().p;
    return d.x * fwd.x + d.y * fwd.y > 0.0f;
 }

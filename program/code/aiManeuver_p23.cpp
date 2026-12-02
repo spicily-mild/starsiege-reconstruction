@@ -7,33 +7,33 @@
 // of the vehicle (others: defaults), then a speed ratio (+0x38), the definition's +0x78 (+0x3c) and their product (+0x40))
 void Navigator::sub_42a0f4(Vehicle *v, bool b, int x)
 {
-   vehicle = v;
-   unk10 = x;
-   unk14 = b;
-   VehicleDefinition *def = vehicle->def;
+   self.vehicle = v;
+   self.unk10 = x;
+   self.unk14 = b;
+   VehicleDefinition *def = self.vehicle->def;
    HercDefinition *herc = dynamic_cast<HercDefinition *>(def);
    if (herc)
    {
       float s = herc->f7c;
-      f18 = (herc->f18c - 0.01f) / s;
-      f1c = (herc->f190 - 0.01f) / s;
-      f20 = 1.0f;
-      f28 = -1.0f;
-      f2c = -1.0f;
-      f30 = -1.0f;
+      self.f18 = (herc->f18c - 0.01f) / s;
+      self.f1c = (herc->f190 - 0.01f) / s;
+      self.f20 = 1.0f;
+      self.f28 = -1.0f;
+      self.f2c = -1.0f;
+      self.f30 = -1.0f;
    }
    else
    {
-      f18 = 0.35f;
-      f1c = 0.7f;
-      f20 = 1.0f;
-      f28 = -0.35f;
-      f2c = -0.7f;
-      f30 = -1.0f;
+      self.f18 = 0.35f;
+      self.f1c = 0.7f;
+      self.f20 = 1.0f;
+      self.f28 = -0.35f;
+      self.f2c = -0.7f;
+      self.f30 = -1.0f;
    }
-   f24 = 1.0f;
-   f34 = -1.0f;
-   f38 = 1.0f / def->f7c;
-   f3c = def->f78;
-   f40 = f3c * f38;
+   self.f24 = 1.0f;
+   self.f34 = -1.0f;
+   self.f38 = 1.0f / def->f7c;
+   self.f3c = def->f78;
+   self.f40 = self.f3c * self.f38;
 }
