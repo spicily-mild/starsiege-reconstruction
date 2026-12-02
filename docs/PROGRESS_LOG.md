@@ -6635,3 +6635,5 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   scan; 3 of 3 `not_read` rows right by hand (`vehicleArtillery` 0x415287: three instructions, no argument; `newArmor` Type; `newMine` Abbr);
   round 1 gave 78 `not_read`, 52 of them loops and 14 comment words. N-070's "newMine/newBomb look shifted" is withdrawn (N-078 item 4).
   The private `datcs_columns.csv` was written again by the same run: 1 stand-in row left of 11 (the headers took data-script names since).
+- aiman9 2026-12-02: AI pilot run 4b: 0x428d34 exact (1288 B, p40, in the relink); 0x428668 97.3% strict, 99.0% under -S (register-only, p41, not
+  swapped); NavHit now has Point3F normal/pos, State100 holds three hit records
