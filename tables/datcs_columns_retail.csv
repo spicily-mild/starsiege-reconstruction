@@ -1,0 +1,641 @@
+command,argv,column,offset,kind,retail_addr,names_in_comment,args_in_calls,conf_store,conf_name,note
+newHerc,1,,,read_no_store,,0,1,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newHerc,2,,0x8,letter,0x4141b5,0,1,0.9,,a letter switch: the first letter picks a constant; no stock call gives this argument
+newHerc,2,,0x6c,letter,0x4141f1,0,1,0.6,,a further constant store after the letter switch: a letter may set several members; a letter switch: the first letter picks a constant; no stock call gives this argument
+hercBase,1,Identity_Tag,0x10,int,0x414392,7,8,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,2,Abbreviation,0x14,string,0x4143b7,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,3,Shape,0x19,string,0x4143e3,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,4,Mass,0x58,float,0x4143fa,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,5,MaxMass,0x5c,float,0x41440a,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,6,RCS,0x68,float,0x41441a,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,7,Tech_Level Combat_Value,0x64,int,0x414436,7,8,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+hercBase,8,,0x60,float,0x414446,7,8,0.9,,
+hercPos,1,maxPosAcc,0x70,float,0x414485,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercPos,1,maxPosAcc,0x74,float,0x414497,5,4,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercPos,2,minPosVel,0x78,float,0x4144a7,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercPos,3,maxForPosVel,0x7c,float,0x4144b7,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercPos,4,maxRevPosVel,0x80,float,0x4144c7,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercPos,4,maxRevPosVel,0x19c,float,0x4144dc,5,4,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercPos,4,maxRevPosVel,0x1a0,float,0x4144f4,5,4,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+hercRot,1,minRotVel,0x84,float,0x414512,4,3,0.9,0.5,"the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+hercRot,2,maxRVSlow,0x88,float,0x41452b,4,3,0.9,0.5,"the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+hercRot,3,maxRVFast,0x8c,float,0x41454d,4,3,0.9,0.5,"the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+hercAnim,1,toStandVel,0x188,float,0x414565,4,4,0.9,0.9,
+hercAnim,2,toRunVel,0x18c,float,0x414578,4,4,0.9,0.9,
+hercAnim,3,toFastRunVel,0x190,float,0x41458b,4,4,0.9,0.9,
+hercAnim,4,toFastTurnVel(deg/s),0x194,float,0x4145a4,4,4,0.9,0.9,
+hercFootprint,1,,0x1a4,int,0x4145c8,0,0,0.9,,read as a whole number: a fraction in the file is cut
+hercCpit,1,offsetX,0x3c,float,0x4145e0,3,3,0.9,0.9,
+hercCpit,2,offsetY,0x40,float,0x4145f0,3,3,0.9,0.9,
+hercCpit,3,offsetZ,0x44,float,0x414600,3,3,0.9,0.9,
+hercColl,1,sphOffstX,0x48,float,0x414615,4,4,0.9,0.9,
+hercColl,2,sphOffstY,0x4c,float,0x414625,4,4,0.9,0.9,
+hercColl,3,sphOffstZ,0x50,float,0x414635,4,4,0.9,0.9,
+hercColl,4,sphereRad,0x54,float,0x414645,4,4,0.9,0.9,
+hercAI,1,,0x90,string,0x414671,0,4,0.9,,
+hercAI,2,,0xb0,string,0x4146a8,0,4,0.9,,
+hercAI,3,,0xd0,string,0x4146eb,0,4,0.9,,
+hercAI,4,,0xf0,string,0x41472e,0,4,0.9,,
+newTank,1,,,read_no_store,,0,1,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newTank,2,,0x8,letter,0x414bbe,0,1,0.9,,a letter switch: the first letter picks a constant; no stock call gives this argument
+newTank,2,,0x6c,letter,0x414bf8,0,1,0.6,,a further constant store after the letter switch: a letter may set several members; a letter switch: the first letter picks a constant; no stock call gives this argument
+TankBase,1,,0x10,int,0x414e99,0,0,0.9,,read as a whole number: a fraction in the file is cut
+TankBase,2,,0x14,string,0x414ebe,0,0,0.9,,
+TankBase,3,,0x14,string,0x414eea,0,0,0.9,,
+TankBase,4,,0x58,float,0x414f01,0,0,0.9,,
+TankBase,5,,0x5c,float,0x414f11,0,0,0.9,,
+TankBase,6,,0x68,float,0x414f21,0,0,0.9,,
+TankBase,7,,0x64,int,0x414f3d,0,0,0.9,,read as a whole number: a fraction in the file is cut
+TankBase,8,,0x60,float,0x414f4d,0,0,0.9,,
+TankPos,1,,0x70,float,0x414f7f,0,0,0.9,,
+TankPos,1,,0x74,float,0x414f8d,0,0,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+TankPos,2,,0x78,float,0x414f9d,0,0,0.9,,
+TankPos,3,,0x7c,float,0x414fad,0,0,0.9,,
+TankPos,4,,0x80,float,0x414fbd,0,0,0.9,,
+TankPos,4,,0x194,float,0x414fd2,0,0,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+TankPos,4,,0x198,float,0x414fea,0,0,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+TankRot,1,,0x84,float,0x415008,0,0,0.9,,
+TankRot,2,,0x88,float,0x415021,0,0,0.9,,
+TankRot,3,,0x8c,float,0x415043,0,0,0.9,,
+TankRot,4,,0x188,float,0x41505c,0,0,0.9,,
+TankCpit,1,,0x3c,float,0x415074,0,0,0.9,,
+TankCpit,2,,0x40,float,0x415084,0,0,0.9,,
+TankCpit,3,,0x44,float,0x415094,0,0,0.9,,
+TankColl,1,,0x48,float,0x4150a9,0,0,0.9,,
+TankColl,2,,0x4c,float,0x4150b9,0,0,0.9,,
+TankColl,3,,0x50,float,0x4150c9,0,0,0.9,,
+TankColl,4,,0x54,float,0x4150d9,0,0,0.9,,
+tankAnim,1,TreadAnim_Rot_Coeff,0x18c,float,0x4150ee,2,2,0.9,0.9,
+tankAnim,2,Tread_Anim_Pos_Coeff,0x190,float,0x415101,2,2,0.9,0.9,
+tankSound,1,engine_sound_tag,0x1a0,int,0x415125,2,2,0.9,0.9,read as a whole number: a fraction in the file is cut
+tankSound,2,has_thrusters,0x1a4,letter,0x415164,2,2,0.9,0.9,a letter switch: the first letter picks a constant
+tankSlide,1,"slide_coeff,",0x19c,float,0x41517c,9,1,0.9,0.5,"the comment line has 9 names, the calls have 1 arguments: the name may belong to a neighbour"
+tankAI,1,,0x90,string,0x4151ac,0,4,0.9,,
+tankAI,2,,0xb0,string,0x4151e3,0,4,0.9,,
+tankAI,3,,0xd0,string,0x415226,0,4,0.9,,
+tankAI,4,,0xf0,string,0x415269,0,4,0.9,,
+vehicleArtillery,1,,,not_read,,0,1,0.7,,its slot is no operand anywhere in the case: the command does not read it
+newDrone,1,,,read_no_store,,0,1,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+droneBase,1,Identity_Tag,0x10,int,0x414e99,7,8,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,2,Abbreviation Shape,0x14,string,0x414ebe,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,3,Mass,0x14,string,0x414eea,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,4,MaxMass,0x58,float,0x414f01,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,5,RCS,0x5c,float,0x414f11,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,6,Tech_Level,0x68,float,0x414f21,7,8,0.9,0.5,"the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,7,Combat_Value,0x64,int,0x414f3d,7,8,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 7 names, the calls have 8 arguments: the name may belong to a neighbour"
+droneBase,8,,0x60,float,0x414f4d,7,8,0.9,,
+dronePos,1,maxPosAcc,0x70,float,0x414f7f,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+dronePos,1,maxPosAcc,0x74,float,0x414f8d,5,4,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+dronePos,2,minPosVel,0x78,float,0x414f9d,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+dronePos,3,maxForPosVel,0x7c,float,0x414fad,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+dronePos,4,maxRevPosVel,0x80,float,0x414fbd,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+dronePos,4,maxRevPosVel,0x194,float,0x414fd2,5,4,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+dronePos,4,maxRevPosVel,0x198,float,0x414fea,5,4,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+droneRot,1,minRotVel,0x84,float,0x415008,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+droneRot,2,maxRVSlow,0x88,float,0x415021,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+droneRot,3,maxRVFast,0x8c,float,0x415043,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+droneRot,4,maxRVTurret,0x188,float,0x41505c,5,4,0.9,0.5,"the comment line has 5 names, the calls have 4 arguments: the name may belong to a neighbour"
+droneColl,1,sphOffstX,0x48,float,0x4150a9,4,4,0.9,0.9,
+droneColl,2,sphOffstY,0x4c,float,0x4150b9,4,4,0.9,0.9,
+droneColl,3,sphOffstZ,0x50,float,0x4150c9,4,4,0.9,0.9,
+droneColl,4,sphereRad,0x54,float,0x4150d9,4,4,0.9,0.9,
+droneAnim,1,TreadAnim_Rot_Coeff,0x18c,float,0x4150ee,2,2,0.9,0.9,
+droneAnim,2,Tread_Anim_Pos_Coeff,0x190,float,0x415101,2,2,0.9,0.9,
+droneSound,1,engine_sound_tag,0x1a0,int,0x415125,2,2,0.9,0.9,read as a whole number: a fraction in the file is cut
+droneSound,2,has_thrusters,0x1a4,letter,0x415164,2,2,0.9,0.9,a letter switch: the first letter picks a constant
+droneSlide,1,,0x19c,float,0x41517c,0,0,0.9,,
+droneExplosion,1,,0x111,letter,0x414df7,0,2,0.9,,a letter switch: the first letter picks a constant
+droneExplosion,2,,0x114,float,0x414e0a,0,2,0.9,,
+newFlyer,1,,,read_no_store,,0,1,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+FlyerBase,1,,0x10,int,0x4155c2,0,0,0.9,,read as a whole number: a fraction in the file is cut
+FlyerBase,2,,0x14,string,0x4155e7,0,0,0.9,,
+FlyerBase,3,,0x19,string,0x415613,0,0,0.9,,
+FlyerBase,4,,0x58,float,0x41562a,0,0,0.9,,
+FlyerBase,5,,0x5c,float,0x41563a,0,0,0.9,,
+FlyerBase,6,,0x68,float,0x41564a,0,0,0.9,,
+FlyerBase,7,,0x64,int,0x415666,0,0,0.9,,read as a whole number: a fraction in the file is cut
+FlyerBase,8,,0x60,float,0x415676,0,0,0.9,,
+FlyerPos,1,,0x70,float,0x4156a8,0,0,0.9,,
+FlyerPos,2,,0x22c,float,0x4156b8,0,0,0.9,,
+FlyerPos,3,,0x210,float,0x4156cb,0,0,0.9,,
+FlyerPos,4,,0x214,float,0x4156de,0,0,0.9,,
+FlyerPos,5,,0x218,float,0x4156f1,0,0,0.9,,
+FlyerPos,6,,0x21c,float,0x415713,0,0,0.9,,
+FlyerRot,1,,0x220,float,0x415731,0,0,0.9,,
+FlyerRot,2,,0x224,float,0x41574a,0,0,0.9,,
+FlyerRot,3,,0x228,float,0x415763,0,0,0.9,,
+FlyerCpit,1,,0x3c,float,0x41577b,0,0,0.9,,
+FlyerCpit,2,,0x40,float,0x41578b,0,0,0.9,,
+FlyerCpit,3,,0x44,float,0x41579b,0,0,0.9,,
+FlyerColl,1,,0x48,float,0x4157b0,0,0,0.9,,
+FlyerColl,2,,0x4c,float,0x4157c0,0,0,0.9,,
+FlyerColl,3,,0x50,float,0x4157d0,0,0,0.9,,
+FlyerColl,4,,0x20c,float,0x4157e0,0,0,0.9,,
+FlyerExhaust,1,,0x188,string,0x415835,0,0,0.9,,
+FlyerExhaust,2,,0x1a8,string,0x41586c,0,0,0.9,,
+FlyerExhaustOffset,2,,0x1cc,float,0x415963,0,0,0.9,,
+FlyerExhaustOffset,3,,0x1d0,float,0x415980,0,0,0.9,,
+FlyerExhaustOffset,4,,0x1d4,float,0x41599d,0,0,0.9,,
+FlyerAI,1,,0x90,string,0x4159cd,0,0,0.9,,
+FlyerAI,2,,0xb0,string,0x415a04,0,0,0.9,,
+FlyerAI,3,,0xd0,string,0x415a47,0,0,0.9,,
+FlyerAI,4,,0xf0,string,0x415a8a,0,0,0.9,,
+FlyerNav,1,,0x230,float,0x415af0,0,0,0.9,,
+FlyerNav,2,,0x234,float,0x415b03,0,0,0.9,,
+FlyerNav,3,,0x238,float,0x415b16,0,0,0.9,,
+FlyerNav,4,,0x23c,float,0x415b29,0,0,0.9,,
+FlyerNav,5,,0x240,float,0x415b3c,0,0,0.9,,
+FlyerSound,1,,0x1fc,int,0x415b9b,0,0,0.9,,read as a whole number: a fraction in the file is cut
+FlyerSound,2,,0x200,int,0x415bba,0,0,0.9,,read as a whole number: a fraction in the file is cut
+FlyerSound,3,,0x204,int,0x415bd9,0,0,0.9,,read as a whole number: a fraction in the file is cut
+FlyerSound,4,,0x208,int,0x415bf8,0,0,0.9,,read as a whole number: a fraction in the file is cut
+defaultWeapons,1,,,read_in_loop,,0,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultWeapons,2,,,read_in_loop,,0,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultWeapons,3,,,read_in_loop,,0,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultWeapons,4,,,read_in_loop,,0,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultWeapons,5,,,read_in_loop,,0,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultWeapons,6,,,read_in_loop,,0,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultMountables,1,defaultWeapons(,,read_in_loop,,3,8,0.5,0.5,"the case reads its arguments through an index register (a loop): what each becomes is not followed; the comment line has 3 names, the calls have 8 arguments: the name may belong to a neighbour"
+defaultMountables,2,"127,",,read_in_loop,,3,8,0.5,0.5,"the case reads its arguments through an index register (a loop): what each becomes is not followed; the comment line has 3 names, the calls have 8 arguments: the name may belong to a neighbour"
+defaultMountables,3,127 );,,read_in_loop,,3,8,0.5,0.5,"the case reads its arguments through an index register (a loop): what each becomes is not followed; the comment line has 3 names, the calls have 8 arguments: the name may belong to a neighbour"
+defaultMountables,4,,,read_in_loop,,3,8,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultMountables,5,,,read_in_loop,,3,8,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultMountables,6,,,read_in_loop,,3,8,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultMountables,7,,,read_in_loop,,3,8,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+defaultMountables,8,,,read_in_loop,,3,8,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newTurret,1,,,read_no_store,,0,1,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+turretBase,1,,0x4,int,0x41193b,0,10,0.9,,read as a whole number: a fraction in the file is cut
+turretBase,2,,0x8,string,0x411989,0,10,0.9,,
+turretBase,3,,0x8,string,0x4119e6,0,10,0.9,,
+turretBase,4,,0x10,float(int),0x411a1d,0,10,0.9,,read as a whole number and stored as a float: a fraction in the file is cut
+turretBase,5,,0x14,float,0x411a2d,0,10,0.9,,
+turretBase,6,,0x18,float,0x411a3d,0,10,0.9,,
+turretBase,7,,0x1c,float,0x411a4d,0,10,0.9,,
+turretBase,8,,,read_no_store,,0,10,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+turretBase,9,,0x28,int,0x411ab2,0,10,0.9,,read as a whole number: a fraction in the file is cut
+turretBase,10,,,read_no_store,,0,10,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+turretAI,1,,0x8,string,0x411b64,0,1,0.9,,
+vehiclePilotable,1,,0xd,letter,0x414e78,0,1,0.9,,a letter switch: the first letter picks a constant
+newHardPoint,1,id,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,2,size,0x4,letter,0x415ed7,10,11,0.9,0.5,"a letter switch: the first letter picks a constant; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,3,side,0x8,letter,0x415f29,10,11,0.9,0.5,"a letter switch: the first letter picks a constant; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,3,side,0x14,letter,0x415f52,10,11,0.6,0.5,"a further constant store after the letter switch: a letter may set several members; a letter switch: the first letter picks a constant; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,3,side,0xc,letter,0x415f5f,10,11,0.6,0.5,"a further constant store after the letter switch: a letter may set several members; a letter switch: the first letter picks a constant; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,3,side,0x10,letter,0x415f62,10,11,0.6,0.5,"a further constant store after the letter switch: a letter may set several members; a letter switch: the first letter picks a constant; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,4,Prnt,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,5,X___,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,6,Y___,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,7,Z___,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,8,min__,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,9,max_ min__,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,10,max__,,read_no_store,,10,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 10 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPoint,11,,,read_no_store,,10,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMountPoint,1,id,,read_no_store,,4,4,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMountPoint,2,size,0x4,letter,0x415d4a,4,4,0.9,0.9,a letter switch: the first letter picks a constant
+newMountPoint,3,Dmg_Parent,0x8,call_462280,0x415d88,4,4,0.9,0.9,the value passes through the function at 0x462280 before the store
+newMountPoint,4,Allowed_Mountables,,read_in_loop,,4,4,0.5,0.9,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,5,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,6,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,7,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,8,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,9,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,10,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newMountPoint,11,,,read_in_loop,,4,4,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+hardPointSpecial,1,,0x58,int,0x4160bb,0,1,0.9,,read as a whole number: a fraction in the file is cut
+hardPointDamage,1,,0x10,float,0x41609a,0,0,0.9,,
+newHardPointExt,1,id size side Prnt,,read_no_store,,5,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 5 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPointExt,2,X____ Y___,0x4,letter,0x4161d1,5,11,0.9,0.5,"a letter switch: the first letter picks a constant; the comment line has 5 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPointExt,3,Z___,0x8,letter,0x416223,5,11,0.9,0.5,"a letter switch: the first letter picks a constant; the comment line has 5 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPointExt,4,min__ max_,0x14,string,0x416281,5,11,0.9,0.5,"the comment line has 5 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPointExt,5,min__ max__,,read_no_store,,5,11,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 5 names, the calls have 11 arguments: the name may belong to a neighbour"
+newHardPointExt,6,,,read_no_store,,5,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newHardPointExt,7,,,read_no_store,,5,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newHardPointExt,8,,,read_no_store,,5,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newHardPointExt,9,,,read_no_store,,5,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newHardPointExt,10,,,read_no_store,,5,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newHardPointExt,11,,,read_no_store,,5,11,0.5,,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newComponent,1,id,,read_no_store,,5,5,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newComponent,2,type,,read_no_store,,5,5,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newComponent,3,parent,0x8,call_462280,0x416484,5,5,0.9,0.9,the value passes through the function at 0x462280 before the store
+newComponent,4,max_dmg,0x10,float,0x416491,5,5,0.9,0.9,
+newComponent,5,identity_tag,0xc,int,0x4164aa,5,5,0.9,0.9,read as a whole number: a fraction in the file is cut
+newConfiguration,1,containee,,read_no_store,,3,3,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newConfiguration,2,container,,read_no_store,,3,3,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newConfiguration,3,percent/100,0x8,float,0x4165bf,3,3,0.9,0.9,
+newWeapon,1,Id,,read_no_store,,7,7,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newWeapon,2,Shape,0xac,string,0x4138f6,7,7,0.9,0.9,
+newWeapon,3,Size,0xa4,letter,0x413930,7,7,0.9,0.9,a letter switch: the first letter picks a constant
+newWeapon,4,Sound_Tag,0x98,int,0x413988,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+newWeapon,5,Damage,0xcc,float,0x41399e,7,7,0.9,0.9,
+newWeapon,6,Tech Base,0x94,letter,0x4139f3,7,7,0.9,0.9,a letter switch: the first letter picks a constant
+newWeapon,7,Description Tag,0x90,int,0x413a5a,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponInfo1,1,ShortName_tag,0x9c,int,0x413ab9,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponInfo1,2,Longname_tag,0xa0,int,0x413ad8,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponInfo1,3,SmallBmp,0x10,string,0x413b00,6,6,0.9,0.9,
+weaponInfo1,4,SmDisabledBmp,0x30,string,0x413b2c,6,6,0.9,0.9,
+weaponInfo1,5,LargeBmp,0x50,string,0x413b58,6,6,0.9,0.9,
+weaponInfo1,6,LgDisabledBmp,0x70,string,0x413b84,6,6,0.9,0.9,
+weaponInfo2,1,Techlevel,0x4,int,0x413be7,3,3,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponInfo2,2,CombatValue,0x8,float,0x413bf7,3,3,0.9,0.9,
+weaponInfo2,3,Mass,0xc,float,0x413c07,3,3,0.9,0.9,
+weaponMuzzle,1,MuzzleShape,0xd9,string,0x413c7c,7,7,0.9,0.9,
+weaponMuzzle,2,Trans MuzzleShape,0xf9,string,0x413ccc,7,7,0.9,0.9,
+weaponMuzzle,3,FaceCamera,0x119,letter,0x413cf2,7,7,0.9,0.9,a letter switch: the first letter picks a constant
+weaponMuzzle,4,FlashColor (R),,read_no_store,,7,7,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+weaponMuzzle,5,(G),,read_no_store,,7,7,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+weaponMuzzle,6,(B),,read_no_store,,7,7,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+weaponMuzzle,7,FlashRange,0x128,float,0x413d87,7,7,0.9,0.9,
+weaponGeneral,1,Reload/anim_time,0xd0,float,0x413dbc,3,3,0.9,0.9,
+weaponGeneral,2,Lock_time,0x12c,float,0x413dcf,3,3,0.9,0.9,
+weaponGeneral,3,Converge,0xd6,letter,0x413e0e,3,3,0.9,0.9,a letter switch: the first letter picks a constant
+weaponGeneral,4,,0xd7,letter,0x413e42,3,3,0.9,,a letter switch: the first letter picks a constant; no stock call gives this argument
+weaponShot,1,FireOffset (X),,read_no_store,,4,3,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+weaponShot,2,(Y),,read_no_store,,4,3,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+weaponShot,3,(Z),,read_no_store,,4,3,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+weaponShot,4,FireTime,0x154,float,0x413f44,4,3,0.9,0.5,"no stock call gives this argument; the comment line has 4 names, the calls have 3 arguments: the name may belong to a neighbour"
+weaponAmmo,1,projectileId,0xa8,int,0x413f7c,4,4,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponAmmo,2,maxAmmo,0x134,int,0x413f9b,4,4,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponAmmo,3,startAmmo,0x130,int,0x413fba,4,4,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponAmmo,4,roundsPerVolley,0x138,int,0x413fd9,4,4,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponEnergy,1,projectileId,0xa8,int,0x414007,3,3,0.9,0.9,read as a whole number: a fraction in the file is cut
+weaponEnergy,2,Charge_limit,0x13c,float,0x41401a,3,3,0.9,0.9,
+weaponEnergy,3,Charge_rate,0x140,float,0x41402d,3,3,0.9,0.9,
+newMissile,1,Abbr,,not_read,,35,35,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newMissile,2,Id,,read_no_store,,35,35,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMissile,3,StartVel,0x60,float,0x411f83,35,35,0.9,0.9,
+newMissile,4,TermVel,0x64,float,0x411f96,35,35,0.9,0.9,
+newMissile,5,Accel,0x5c,float,0x411fdf,35,35,0.9,0.9,
+newMissile,6,Range,0x6c,float,0x411ff2,35,35,0.9,0.9,
+newMissile,7,Min Range,0x70,float,0x412005,35,35,0.9,0.9,
+newMissile,7,Min Range,0x130,float,0x412158,35,35,0.4,0.9,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newMissile,7,Min Range,0x12c,float,0x4121b3,35,35,0.4,0.9,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newMissile,8,Pseudo Mass,0x68,float,0x4121c9,35,35,0.9,0.9,
+newMissile,9,GlowRng,0x80,float,0x4121dc,35,35,0.9,0.9,
+newMissile,10,Glow Color (R),,read_no_store,,35,35,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMissile,11,(G),,read_no_store,,35,35,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMissile,12,(B),,read_no_store,,35,35,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMissile,13,Damage,0x120,float,0x412278,35,35,0.9,0.9,
+newMissile,14,Blast R,0x140,float,0x41228e,35,35,0.9,0.9,
+newMissile,15,Concussion %,0x144,float,0x4122a4,35,35,0.9,0.9,
+newMissile,16,Elec %,0x148,float,0x4122ba,35,35,0.9,0.9,
+newMissile,17,Therm%,0x14c,float,0x4122d0,35,35,0.9,0.9,
+newMissile,18,Spec %,0x150,float,0x4122e6,35,35,0.9,0.9,
+newMissile,19,Passthru Shield,0x154,float,0x4122fc,35,35,0.9,0.9,
+newMissile,20,Passthru Armor,0x158,float,0x412312,35,35,0.9,0.9,
+newMissile,21,Effect v. Shield,0x15c,float,0x412328,35,35,0.9,0.9,
+newMissile,22,Effect v. Armor,0x160,float,0x41233e,35,35,0.9,0.9,
+newMissile,23,Track Type,0x10a,letter,0x412374,35,35,0.9,0.9,a letter switch: the first letter picks a constant
+newMissile,23,Track Type,0x109,letter,0x412383,35,35,0.6,0.9,a further constant store after the letter switch: a letter may set several members; a letter switch: the first letter picks a constant
+newMissile,24,Turn Rate 1,0x10c,float,0x41239a,35,35,0.9,0.9,
+newMissile,25,Rate1 Timeout,0x118,float,0x4123b0,35,35,0.9,0.9,
+newMissile,26,Turn Rate2,0x110,float,0x4123c6,35,35,0.9,0.9,
+newMissile,27,Cruising,0x136,letter,0x4123eb,35,35,0.9,0.9,a letter switch: the first letter picks a constant
+newMissile,28,Cruise Hug Terrain,0x138,letter,0x412410,35,35,0.9,0.9,a letter switch: the first letter picks a constant
+newMissile,29,Cruise Envelope,0x13c,float,0x412426,35,35,0.9,0.9,
+newMissile,30,Burn Fuel While Unarmed,0x7a,letter,0x41244b,35,35,0.9,0.9,a letter switch: the first letter picks a constant
+newMissile,31,Explode on Miss,0x11c,letter,0x412470,35,35,0.9,0.9,a letter switch: the first letter picks a constant
+newMissile,32,Shape,0x4,string,0x4124c1,35,35,0.9,0.9,
+newMissile,33,Transparent Shape,0x24,string,0x412515,35,35,0.9,0.9,
+newMissile,34,Impaact Id,0x44,int,0x41253d,35,35,0.9,0.9,read as a whole number: a fraction in the file is cut
+newMissile,35,Shield ImpactId,0x48,int,0x41255f,35,35,0.9,0.9,read as a whole number: a fraction in the file is cut
+newMissile,36,,0x4c,int,0x4125ae,35,35,0.9,,read as a whole number: a fraction in the file is cut; no stock call gives this argument
+newBullet,1,Abbr,,not_read,,26,23,0.7,0.5,"its slot is no operand anywhere in the case: the command does not read it; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,2,Id,,read_no_store,,26,23,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,3,Veloc,0x60,float,0x411bb8,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,4,Range,0x6c,float,0x411bcb,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,4,Range,0x74,float,0x411bfa,26,23,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,5,Pseudo Mass,0x68,float,0x411c0d,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,6,Glow Range,0x80,float,0x411c20,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,7,Glow Color,,read_no_store,,26,23,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,8,(R),,read_no_store,,26,23,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,9,(G),,read_no_store,,26,23,0.5,0.5,"read in the case, no store found in a straight line: a key, a test, or a store in a branch; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,10,(B),0x120,float,0x411cbc,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,11,Damage,0x140,float,0x411cd2,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,12,Blast,0x144,float,0x411ce8,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,13,Concussion %,0x148,float,0x411cfe,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,14,Elec %,0x14c,float,0x411d14,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,15,Therm,0x150,float,0x411d2a,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,16,%,0x154,float,0x411d40,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,17,Spec %,0x158,float,0x411d56,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,18,Passthru Shield,0x15c,float,0x411d6c,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,19,Passthru Armor,0x160,float,0x411d82,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,19,Passthru Armor,0x130,float,0x411f3b,26,23,0.4,0.5,"a later store that carries this argument: a derived value or a stale tag, check the address; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,20,Effect v. Shield,0x4,string,0x411dcd,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,21,Effect v. Armor,0x24,string,0x411e1b,26,23,0.9,0.5,"the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,22,Shape,0x44,int,0x411e40,26,23,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,23,Transparent Shape,0x48,int,0x411e5f,26,23,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newBullet,24,ImpactId,0x4c,int,0x411ea8,26,23,0.9,0.5,"read as a whole number: a fraction in the file is cut; no stock call gives this argument; the comment line has 26 names, the calls have 23 arguments: the name may belong to a neighbour"
+newEnergy,3,,0x60,float,0x41275d,0,0,0.9,,
+newEnergy,4,,0x6c,float,0x412770,0,0,0.9,,
+newEnergy,4,,0x74,float,0x41279f,0,0,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newEnergy,5,,0x68,float,0x4127b2,0,0,0.9,,
+newEnergy,6,,0x80,float,0x4127c5,0,0,0.9,,
+newEnergy,10,,0x120,float,0x412861,0,0,0.9,,
+newEnergy,11,,0x140,float,0x412877,0,0,0.9,,
+newEnergy,12,,0x144,float,0x41288d,0,0,0.9,,
+newEnergy,13,,0x148,float,0x4128a3,0,0,0.9,,
+newEnergy,14,,0x14c,float,0x4128b9,0,0,0.9,,
+newEnergy,15,,0x150,float,0x4128cf,0,0,0.9,,
+newEnergy,16,,0x154,float,0x4128e5,0,0,0.9,,
+newEnergy,17,,0x158,float,0x4128fb,0,0,0.9,,
+newEnergy,18,,0x15c,float,0x412911,0,0,0.9,,
+newEnergy,19,,0x160,float,0x412927,0,0,0.9,,
+newEnergy,19,,0x130,float,0x412b02,0,0,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newEnergy,20,,0x7b,letter,0x41294c,0,0,0.9,,a letter switch: the first letter picks a constant
+newEnergy,21,,0x4,string,0x412994,0,0,0.9,,
+newEnergy,22,,0x24,string,0x4129e2,0,0,0.9,,
+newEnergy,23,,0x44,int,0x412a07,0,0,0.9,,read as a whole number: a fraction in the file is cut
+newEnergy,24,,0x48,int,0x412a26,0,0,0.9,,read as a whole number: a fraction in the file is cut
+newEnergy,25,,0x4c,int,0x412a6f,0,0,0.9,,read as a whole number: a fraction in the file is cut
+newBeam,3,,0x6c,float,0x412b57,0,0,0.9,,
+newBeam,4,,0xf8,float,0x412b6a,0,0,0.9,,
+newBeam,6,,0x108,letter,0x412bdd,0,0,0.9,,a letter switch: the first letter picks a constant
+newBeam,7,,0x10c,float,0x412bf3,0,0,0.9,,
+newBeam,8,,0x110,float,0x412c09,0,0,0.9,,
+newBeam,9,,0x60,float,0x412c1f,0,0,0.9,,
+newBeam,10,,0x68,float,0x412c32,0,0,0.9,,
+newBeam,12,,0x94,float,0x412c73,0,0,0.9,,
+newBeam,12,,0x98,float,0x412c97,0,0,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newBeam,13,,0x140,float,0x412cad,0,0,0.9,,
+newBeam,14,,0x144,float,0x412cc3,0,0,0.9,,
+newBeam,15,,0x148,float,0x412cd9,0,0,0.9,,
+newBeam,16,,0x14c,float,0x412cef,0,0,0.9,,
+newBeam,17,,0x150,float,0x412d05,0,0,0.9,,
+newBeam,18,,0x154,float,0x412d1b,0,0,0.9,,
+newBeam,19,,0x158,float,0x412d31,0,0,0.9,,
+newBeam,20,,0x15c,float,0x412d47,0,0,0.9,,
+newBeam,21,,0x160,float,0x412d5d,0,0,0.9,,
+newBeam,22,,0x7b,letter,0x412d82,0,0,0.9,,a letter switch: the first letter picks a constant
+newBeam,23,,0x9c,float,0x412d95,0,0,0.9,,
+newBeam,24,,0xa0,float,0x412dab,0,0,0.9,,
+newBeam,25,,0xa5,string,0x412e23,0,0,0.9,,
+newBeam,26,,0xa5,string,0x412e52,0,0,0.9,,
+newBeam,30,,0xf4,float,0x412ef0,0,0,0.9,,
+newBeam,31,,0x44,int,0x412f12,0,0,0.9,,read as a whole number: a fraction in the file is cut
+newBeam,32,,0x48,int,0x412f34,0,0,0.9,,read as a whole number: a fraction in the file is cut
+newBeam,33,,0x4c,int,0x412f83,0,0,0.9,,read as a whole number: a fraction in the file is cut
+newMine,1,Abbr,,not_read,,25,25,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newMine,2,Id,,read_no_store,,25,25,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMine,3,StartVel,0x60,float,0x413009,25,25,0.9,0.9,
+newMine,4,TermVel,0x64,float,0x41301c,25,25,0.9,0.9,
+newMine,5,Accel,0x5c,float,0x41302f,25,25,0.9,0.9,
+newMine,6,Duration,0x74,float,0x413042,25,25,0.9,0.9,
+newMine,7,Arming Delay,0x12c,float,0x413055,25,25,0.9,0.9,
+newMine,8,Pseudo Mass,0x68,float,0x41306b,25,25,0.9,0.9,
+newMine,9,Proximity,0x124,float,0x41307e,25,25,0.9,0.9,
+newMine,10,Damage,0x120,float,0x413094,25,25,0.9,0.9,
+newMine,11,Blast R,0x140,float,0x4130aa,25,25,0.9,0.9,
+newMine,12,Concussion %,0x144,float,0x4130c0,25,25,0.9,0.9,
+newMine,13,Elec %,0x148,float,0x4130d6,25,25,0.9,0.9,
+newMine,14,Therm%,0x14c,float,0x4130ec,25,25,0.9,0.9,
+newMine,15,Spec %,0x150,float,0x413102,25,25,0.9,0.9,
+newMine,16,Passthru Shield,0x154,float,0x413118,25,25,0.9,0.9,
+newMine,17,Passthru Armor,0x158,float,0x41312e,25,25,0.9,0.9,
+newMine,18,Effect v. Shield,0x15c,float,0x413144,25,25,0.9,0.9,
+newMine,19,Effect v. Armor,0x160,float,0x41315a,25,25,0.9,0.9,
+newMine,20,Turn Rate,0x10c,float,0x413170,25,25,0.9,0.9,
+newMine,21,Cruise Envelope,0x13c,float,0x413186,25,25,0.9,0.9,
+newMine,21,Cruise Envelope,0x130,float,0x41334a,25,25,0.4,0.9,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newMine,21,Cruise Envelope,0x70,float,0x41341d,25,25,0.4,0.9,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newMine,21,Cruise Envelope,0x6c,float,0x413438,25,25,0.4,0.9,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newMine,22,Shape,0x4,string,0x4131d1,25,25,0.9,0.9,
+newMine,23,Transparent Shape,0x24,string,0x41321f,25,25,0.9,0.9,
+newMine,24,Impaact Id,0x44,int,0x413244,25,25,0.9,0.9,read as a whole number: a fraction in the file is cut
+newMine,25,Shield ImpactId,0x48,int,0x413263,25,25,0.9,0.9,read as a whole number: a fraction in the file is cut
+newMine,26,,0x4c,int,0x4132ac,25,25,0.9,,read as a whole number: a fraction in the file is cut; no stock call gives this argument
+newBomb,1,Abbr,,not_read,,19,19,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newBomb,2,Id,,read_no_store,,19,19,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newBomb,3,TermVel,0x64,float,0x41348a,19,19,0.9,0.9,
+newBomb,4,Pseudo Mass,0x68,float,0x41349d,19,19,0.9,0.9,
+newBomb,5,Damage,0x120,float,0x4134b0,19,19,0.9,0.9,
+newBomb,6,Blast R,0x140,float,0x4134c6,19,19,0.9,0.9,
+newBomb,7,Concussion %,0x144,float,0x4134dc,19,19,0.9,0.9,
+newBomb,8,Elec %,0x148,float,0x4134f2,19,19,0.9,0.9,
+newBomb,9,Therm%,0x14c,float,0x413508,19,19,0.9,0.9,
+newBomb,10,Spec %,0x150,float,0x41351e,19,19,0.9,0.9,
+newBomb,11,Passthru Shield,0x154,float,0x413534,19,19,0.9,0.9,
+newBomb,12,Passthru Armor,0x158,float,0x41354a,19,19,0.9,0.9,
+newBomb,13,Effect v. Shield,0x15c,float,0x413560,19,19,0.9,0.9,
+newBomb,14,Effect v. Armor,0x160,float,0x413576,19,19,0.9,0.9,
+newBomb,15,Turn Rate,0x10c,float,0x41358c,19,19,0.9,0.9,
+newBomb,15,Turn Rate,0x6c,float,0x413795,19,19,0.4,0.9,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newBomb,16,Shape,0x4,string,0x4135d7,19,19,0.9,0.9,
+newBomb,17,Transparent Shape,0x24,string,0x413625,19,19,0.9,0.9,
+newBomb,18,Impaact Id,0x44,int,0x41364a,19,19,0.9,0.9,read as a whole number: a fraction in the file is cut
+newBomb,19,Shield ImpactId,0x48,int,0x413669,19,19,0.9,0.9,read as a whole number: a fraction in the file is cut
+newBomb,20,,0x4c,int,0x4136b2,19,19,0.9,,read as a whole number: a fraction in the file is cut; no stock call gives this argument
+newMountable,1,id,,read_no_store,,2,2,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newMountable,2,Type,0x4,call_41922c,0x416a11,2,2,0.9,0.9,the value passes through the function at 0x41922c before the store
+mountInfo1,1,ShortName_tag,0xa8,int,0x416a92,6,7,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+mountInfo1,2,LongName_tag,0xac,int,0x416ab1,6,7,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+mountInfo1,3,SmallBmp,0x25,string,0x416ad9,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+mountInfo1,4,SmallDisBmp,0x25,string,0x416b05,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+mountInfo1,5,LargeBmp,0x25,string,0x416b31,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+mountInfo1,6,LargeDisBMP,0x25,string,0x416b5f,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+mountInfo1,7,,0x20,int,0x416b96,6,7,0.9,,read as a whole number: a fraction in the file is cut
+mountInfo2,1,Tech Level,0x10,int,0x416bf2,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+mountInfo2,2,Tech Base,0x14,letter,0x416c2c,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+mountInfo2,3,Combat Value,0x18,float,0x416c64,6,6,0.9,0.9,
+mountInfo2,4,Mass,0x1c,float,0x416c74,6,6,0.9,0.9,
+mountInfo2,5,Mountpoint Size,0x8,letter,0x416cae,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+mountInfo2,6,Damage,0xc,float,0x416d1a,6,6,0.9,0.9,
+newEngine,1,id,,read_no_store,,4,4,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newEngine,2,Vel_Rating,0xb4,float,0x416e5a,4,4,0.9,0.9,
+newEngine,3,Accel_Rating,0xb8,float,0x416e70,4,4,0.9,0.9,
+newEngine,4,Accel@Max_V,0xbc,float,0x416e86,4,4,0.9,0.9,
+engineInfo1,1,ShortName_tag,0xa8,int,0x416a92,6,7,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+engineInfo1,2,LongName_tag,0xac,int,0x416ab1,6,7,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+engineInfo1,3,SmallBmp,0x25,string,0x416ad9,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+engineInfo1,4,SmallDisBmp,0x25,string,0x416b05,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+engineInfo1,5,LargeBmp,0x25,string,0x416b31,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+engineInfo1,6,LargeDisBMP,0x25,string,0x416b5f,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+engineInfo1,7,,0x20,int,0x416b96,6,7,0.9,,read as a whole number: a fraction in the file is cut
+engineInfo2,1,Tech Level,0x10,int,0x416bf2,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+engineInfo2,2,Tech Base,0x14,letter,0x416c2c,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+engineInfo2,3,Combat Value,0x18,float,0x416c64,6,6,0.9,0.9,
+engineInfo2,4,Mass,0x1c,float,0x416c74,6,6,0.9,0.9,
+engineInfo2,5,Mountpoint Size,0x8,letter,0x416cae,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+engineInfo2,6,Damage,0xc,float,0x416d1a,6,6,0.9,0.9,
+newSensor,1,id,,read_no_store,,2,2,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newSensor,2,Sweep_Time,0xb4,float,0x417604,2,2,0.9,0.9,
+sensorInfo1,1,ShortName_tag,0xa8,int,0x416a92,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+sensorInfo1,2,LongName_tag,0xac,int,0x416ab1,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+sensorInfo1,3,SmallBmp,0x25,string,0x416ad9,7,7,0.9,0.9,
+sensorInfo1,4,SmallDisBmp,0x25,string,0x416b05,7,7,0.9,0.9,
+sensorInfo1,5,LargeBmp,0x25,string,0x416b31,7,7,0.9,0.9,
+sensorInfo1,6,LargeDisBMP,0x25,string,0x416b5f,7,7,0.9,0.9,
+sensorInfo1,7,Description Tag,0x20,int,0x416b96,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+sensorInfo2,1,Tech Level,0x10,int,0x416bf2,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+sensorInfo2,2,Tech Base,0x14,letter,0x416c2c,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+sensorInfo2,3,Combat Value,0x18,float,0x416c64,6,6,0.9,0.9,
+sensorInfo2,4,Mass,0x1c,float,0x416c74,6,6,0.9,0.9,
+sensorInfo2,5,Mountpoint Size,0x8,letter,0x416cae,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+sensorInfo2,6,Damage,0xc,float,0x416d1a,6,6,0.9,0.9,
+sensorMode,1,[a/p],,read_no_store,,13,13,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+sensorMode,2,base,0x0,float,0x417666,13,13,0.9,0.9,
+sensorMode,3,range,0x4,float,0x417678,13,13,0.9,0.9,
+sensorMode,4,shutdown,0x8,float,0x41768b,13,13,0.9,0.9,
+sensorMode,5,squat,0xc,float,0x41769e,13,13,0.9,0.9,
+sensorMode,6,stop,0x10,float,0x4176b1,13,13,0.9,0.9,
+sensorMode,7,slow,0x14,float,0x4176c4,13,13,0.9,0.9,
+sensorMode,8,fast,0x18,float,0x4176d7,13,13,0.9,0.9,
+sensorMode,9,activ,0x1c,float,0x4176ea,13,13,0.9,0.9,
+sensorMode,10,camo,0x20,float,0x4176fd,13,13,0.9,0.9,
+sensorMode,11,jam,0x24,float,0x417710,13,13,0.9,0.9,
+sensorMode,12,shld,0x28,float,0x417723,13,13,0.9,0.9,
+sensorMode,13,tjam,0x2c,float,0x417736,13,13,0.9,0.9,
+newReactor,1,id,,read_no_store,,4,4,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newReactor,2,Output,0xb4,float,0x416f06,4,4,0.9,0.9,
+newReactor,3,Battery,0xb8,float,0x416f1c,4,4,0.9,0.9,
+newReactor,4,Meltdown,0xc0,float(int),0x416f52,4,4,0.9,0.9,read as a whole number and stored as a float: a fraction in the file is cut
+reactorInfo1,1,ShortName_tag,0xa8,int,0x416a92,6,7,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+reactorInfo1,2,LongName_tag,0xac,int,0x416ab1,6,7,0.9,0.5,"read as a whole number: a fraction in the file is cut; the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+reactorInfo1,3,SmallBmp,0x25,string,0x416ad9,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+reactorInfo1,4,SmallDisBmp,0x25,string,0x416b05,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+reactorInfo1,5,LargeBmp,0x25,string,0x416b31,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+reactorInfo1,6,LargeDisBMP,0x25,string,0x416b5f,6,7,0.9,0.5,"the comment line has 6 names, the calls have 7 arguments: the name may belong to a neighbour"
+reactorInfo1,7,,0x20,int,0x416b96,6,7,0.9,,read as a whole number: a fraction in the file is cut
+reactorInfo2,1,Tech Level,0x10,int,0x416bf2,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+reactorInfo2,2,Tech Base,0x14,letter,0x416c2c,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+reactorInfo2,3,Combat Value,0x18,float,0x416c64,6,6,0.9,0.9,
+reactorInfo2,4,Mass,0x1c,float,0x416c74,6,6,0.9,0.9,
+reactorInfo2,5,MountPoint_Size,0x8,letter,0x416cae,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+reactorInfo2,6,Damage,0xc,float,0x416d1a,6,6,0.9,0.9,
+newShield,1,id,,read_no_store,,5,5,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newShield,2,chargeLimit,0xb4,float,0x416fed,5,5,0.9,0.9,
+newShield,3,chargeRate,0xb8,float,0x417003,5,5,0.9,0.9,
+newShield,4,decay time,0xbc,float,0x417019,5,5,0.9,0.9,
+newShield,5,constant,0xc0,float,0x41702f,5,5,0.9,0.9,
+shieldInfo1,1,ShortName_tag,0xa8,int,0x416a92,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+shieldInfo1,2,LongName_tag,0xac,int,0x416ab1,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+shieldInfo1,3,SmallBmp,0x25,string,0x416ad9,7,7,0.9,0.9,
+shieldInfo1,4,SmallDisBmp,0x25,string,0x416b05,7,7,0.9,0.9,
+shieldInfo1,5,LargeBmp,0x25,string,0x416b31,7,7,0.9,0.9,
+shieldInfo1,6,LargeDisBMP,0x25,string,0x416b5f,7,7,0.9,0.9,
+shieldInfo1,7,Description Tag,0x20,int,0x416b96,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+shieldInfo2,1,Tech Level,0x10,int,0x416bf2,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+shieldInfo2,2,Tech Base,0x14,letter,0x416c2c,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+shieldInfo2,3,Combat Value,0x18,float,0x416c64,6,6,0.9,0.9,
+shieldInfo2,4,Mass,0x1c,float,0x416c74,6,6,0.9,0.9,
+shieldInfo2,5,MountPoint_Size,0x8,letter,0x416cae,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+shieldInfo2,6,Damage,0xc,float,0x416d1a,6,6,0.9,0.9,
+newModulator,1,id,,read_no_store,,3,3,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newModulator,2,Type,,not_read,,3,3,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newModulator,3,FocusBoost,0xb4,float,0x4170b8,3,3,0.9,0.9,
+newAmplifier,1,id,,read_no_store,,3,3,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newAmplifier,2,Type,,not_read,,3,3,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newAmplifier,3,multiplier,0xb4,float,0x417138,3,3,0.9,0.9,
+newCapacitor,1,id,,read_no_store,,5,5,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newCapacitor,2,Type,0x4,call_41922c,0x4171a9,5,5,0.9,0.9,the value passes through the function at 0x41922c before the store
+newCapacitor,3,capacity,0xb4,float,0x4171bc,5,5,0.9,0.9,
+newCapacitor,4,chargeRate,0xb8,float,0x4171d2,5,5,0.9,0.9,
+newCapacitor,5,selfDamage,0xbc,float,0x4171e8,5,5,0.9,0.9,
+newBooster,1,id,,read_no_store,,6,6,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newBooster,2,Type,0x4,call_41922c,0x4174a5,6,6,0.9,0.9,the value passes through the function at 0x41922c before the store
+newBooster,3,boostRatio,0xb4,float,0x4174b8,6,6,0.9,0.9,
+newBooster,4,energyCapacity,0xb8,float,0x4174ce,6,6,0.9,0.9,
+newBooster,5,burnRate,0xbc,float,0x4174e4,6,6,0.9,0.9,
+newBooster,6,chargeRate,0xc0,float,0x4174fa,6,6,0.9,0.9,
+newRepair,1,id,,read_no_store,,4,4,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newRepair,2,Type,,not_read,,4,4,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newRepair,3,Repair Rate,0xb4,float,0x41757a,4,4,0.9,0.9,
+newRepair,4,Energy Drain,0xb8,float,0x417590,4,4,0.9,0.9,
+newCloak,1,id,,read_no_store,,6,6,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newCloak,2,rating,0xb4,float,0x416d82,6,6,0.9,0.9,
+newCloak,3,dmg_amt_glitch,0xb8,float,0x416d98,6,6,0.9,0.9,
+newCloak,4,glitch_coef,0xbc,float,0x416dae,6,6,0.9,0.9,
+newCloak,5,dmg_amt_fail,0xc0,float,0x416dc4,6,6,0.9,0.9,
+newCloak,6,fail_coef,0xc4,float,0x416dda,6,6,0.9,0.9,
+cloakInfo1,1,,0xa8,int,0x416a92,0,0,0.9,,read as a whole number: a fraction in the file is cut
+cloakInfo1,2,,0xac,int,0x416ab1,0,0,0.9,,read as a whole number: a fraction in the file is cut
+cloakInfo1,3,,0x25,string,0x416ad9,0,0,0.9,,
+cloakInfo1,4,,0x25,string,0x416b05,0,0,0.9,,
+cloakInfo1,5,,0x25,string,0x416b31,0,0,0.9,,
+cloakInfo1,6,,0x25,string,0x416b5f,0,0,0.9,,
+cloakInfo1,7,,0x20,int,0x416b96,0,0,0.9,,read as a whole number: a fraction in the file is cut
+cloakInfo2,1,,0x10,int,0x416bf2,0,0,0.9,,read as a whole number: a fraction in the file is cut
+cloakInfo2,2,,0x14,letter,0x416c2c,0,0,0.9,,a letter switch: the first letter picks a constant
+cloakInfo2,3,,0x18,float,0x416c64,0,0,0.9,,
+cloakInfo2,4,,0x1c,float,0x416c74,0,0,0.9,,
+cloakInfo2,5,,0x8,letter,0x416cae,0,0,0.9,,a letter switch: the first letter picks a constant
+cloakInfo2,6,,0xc,float,0x416d1a,0,0,0.9,,
+newECM,1,id,,read_no_store,,6,6,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newECM,2,Type,,not_read,,6,6,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newECM,3,ECM Rating,0xc0,float,0x4167ed,6,6,0.9,0.9,
+newECM,4,ChargeRate,0xbc,float,0x416803,6,6,0.9,0.9,
+newECM,5,JammingDistance,0xb4,float,0x416819,6,6,0.9,0.9,
+newECM,6,JammingChance,0xb8,float,0x41682f,6,6,0.9,0.9,
+newThermal,1,id,,read_no_store,,6,6,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newThermal,2,Type,,not_read,,6,6,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newThermal,3,Rating,0xc0,float,0x41692f,6,6,0.9,0.9,
+newThermal,4,ChargeRate,0xbc,float,0x416945,6,6,0.9,0.9,
+newThermal,5,JammingDistance,0xb4,float,0x41695b,6,6,0.9,0.9,
+newThermal,6,JammingChance,0xb8,float,0x416971,6,6,0.9,0.9,
+newBattery,1,id,,read_no_store,,3,3,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newBattery,2,Type,,not_read,,3,3,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newBattery,3,Capacity,0xb4,float,0x4168af,3,3,0.9,0.9,
+newArmor,1,id,,read_no_store,,11,11,0.5,0.9,"read in the case, no store found in a straight line: a key, a test, or a store in a branch"
+newArmor,2,Type,,not_read,,11,11,0.7,0.9,its slot is no operand anywhere in the case: the command does not read it
+newArmor,3,Con_shrug,0xb4,float,0x41662d,11,11,0.9,0.9,
+newArmor,4,Elec_shrug,0xc0,float,0x416643,11,11,0.9,0.9,
+newArmor,5,Thrm_shrug,0xcc,float,0x416659,11,11,0.9,0.9,
+newArmor,6,Con_eff,0xb8,float,0x41666f,11,11,0.9,0.9,
+newArmor,7,Elec_eff,0xc4,float,0x416685,11,11,0.9,0.9,
+newArmor,8,Thrm_eff,0xd0,float,0x41669b,11,11,0.9,0.9,
+newArmor,9,RCS_MOD,0x154,float,0x4166b1,11,11,0.9,0.9,
+newArmor,10,reAlloc_rate,0x158,float,0x4166c7,11,11,0.9,0.9,
+newArmor,11,regen_rate,0x15c,float,0x4166dd,11,11,0.9,0.9,
+armorInfo1,1,ShortName_tag,0xa8,int,0x416a92,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+armorInfo1,2,LongName_tag,0xac,int,0x416ab1,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+armorInfo1,3,SmallBmp,0x25,string,0x416ad9,7,7,0.9,0.9,
+armorInfo1,4,SmallDisBmp,0x25,string,0x416b05,7,7,0.9,0.9,
+armorInfo1,5,LargeBmp,0x25,string,0x416b31,7,7,0.9,0.9,
+armorInfo1,6,LargeDisBMP,0x25,string,0x416b5f,7,7,0.9,0.9,
+armorInfo1,7,Description Tag,0x20,int,0x416b96,7,7,0.9,0.9,read as a whole number: a fraction in the file is cut
+armorInfo2,1,Tech Level,0x10,int,0x416bf2,6,6,0.9,0.9,read as a whole number: a fraction in the file is cut
+armorInfo2,2,Tech Base,0x14,letter,0x416c2c,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+armorInfo2,3,Combat Value,0x18,float,0x416c64,6,6,0.9,0.9,
+armorInfo2,4,Density,0x1c,float,0x416c74,6,6,0.9,0.9,
+armorInfo2,5,Mountpoint Size,0x8,letter,0x416cae,6,6,0.9,0.9,a letter switch: the first letter picks a constant
+armorInfo2,6,Damage,0xc,float,0x416d1a,6,6,0.9,0.9,
+armorInfoSpecial,2,,0xd8,float,0x41676c,0,0,0.9,,
+armorInfoSpecial,3,,0xdc,float,0x416789,0,0,0.9,,
+newComputer,2,,0x4,call_41922c,0x417265,0,0,0.9,,the value passes through the function at 0x41922c before the store
+newComputer,3,,0xb4,float,0x417278,0,0,0.9,,
+newComputer,4,,0xb8,float,0x4172c4,0,0,0.9,,
+newComputer,5,,0xbc,float,0x417320,0,0,0.9,,
+newComputer,6,,0xc0,float,0x41737c,0,0,0.9,,
+newComputer,7,,0xc4,float,0x4173d8,0,0,0.9,,
+newComputer,8,,0xc8,float,0x417434,0,0,0.9,,
+newFormation,1,,0x10,string,0x410b9e,0,22,0.9,,
+newFormation,1,,0x3,string,0x410cca,0,22,0.4,,"a later store that carries this argument: a derived value or a stale tag, check the address"
+newFormation,2,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,3,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,4,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,5,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,6,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,7,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,8,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,9,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,10,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,11,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,12,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,13,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,14,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,15,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,16,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,17,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,18,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,19,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,20,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,21,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,22,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,23,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,24,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,25,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,26,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,27,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,28,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,29,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,30,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed
+newFormation,31,,,read_in_loop,,0,22,0.5,,the case reads its arguments through an index register (a loop): what each becomes is not followed

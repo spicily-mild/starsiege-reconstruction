@@ -6629,3 +6629,9 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   one friction line). Retail callers of 0x4ad060: 0x4ad04f (OrderAttack::process) and 0x47b8d9 (the Vehicle-side AI range of the second plan).
 - Tables: `function_names_recon.csv` (0x4ad060 40 -> 60 with the evidence; new row 0x47e7a8). `prerelease_names.csv` is written by its tool from
   string anchors and keeps an empty candidate for this text (no anchor string): the pairing lives in the names table, as round 2's did.
+- **S-029 answered (scripting's request, beside run 4b): `tables/datcs_columns_retail.csv`** (640 rows, 100 commands), made by the new
+  `datcs_columns.py --export`: the store rows without the header columns, `conf_store` / `conf_name` per row, and a row for each argument of the
+  stock calls without a store (`not_read` 12, `read_no_store` 62, `read_in_loop` 52). Gate in the tool's text: 514 of 514 store rows in the read
+  scan; 3 of 3 `not_read` rows right by hand (`vehicleArtillery` 0x415287: three instructions, no argument; `newArmor` Type; `newMine` Abbr);
+  round 1 gave 78 `not_read`, 52 of them loops and 14 comment words. N-070's "newMine/newBomb look shifted" is withdrawn (N-078 item 4).
+  The private `datcs_columns.csv` was written again by the same run: 1 stand-in row left of 11 (the headers took data-script names since).

@@ -31,6 +31,7 @@ SETS = [  # (for, path or glob, what)
  ('scripting', 'tables/definition_fields_retail.csv', 'data-script definition fields with the storing code'),
  ('scripting', 'tables/script_fields_retail.csv', 'the fields retail registers for the nine data classes: name, type, offset (N-046)'),
  ('scripting', 'tables/definition_reads_retail.csv', 'where definition fields are read'),
+ ('scripting', 'tables/datcs_columns_retail.csv', 'S-029: what each dat*.cs column is stored as in retail 1.000 (offset, kind, store address), confidence per row, arguments a command never reads (scripts/datcs_columns.py --export)'),
  ('scripting', 'tables/script_callbacks_retail.csv', 'functions that fire script callbacks'),
  ('scripting', 'tables/ted_commands_retail.csv', 'terrain editor commands'),
  ('scripting', 'tables/code_analysis_names_retail.csv', 'hand-decoded function names (guesses with confidence), both address sets'),

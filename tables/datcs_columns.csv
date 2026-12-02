@@ -191,7 +191,7 @@ weaponMuzzle,3,FaceCamera,0x119,letter,0x413cf2,faceCamera,recon/include/Weapon.
 weaponMuzzle,7,FlashRange,0x128,float,0x413d87,flashRange,recon/include/Weapon.h,
 weaponGeneral,1,Reload/anim_time,0xd0,float,0x413dbc,reloadTime,recon/include/Weapon.h,
 weaponGeneral,2,Lock_time,0x12c,float,0x413dcf,cooldownTime,recon/include/Weapon.h,
-weaponGeneral,3,Converge,0xd6,letter,0x413e0e,flagD6,recon/include/Weapon.h,yes
+weaponGeneral,3,Converge,0xd6,letter,0x413e0e,converge,recon/include/Weapon.h,
 weaponGeneral,4,,0xd7,letter,0x413e42,flagD7,recon/include/Weapon.h,yes
 weaponShot,4,FireTime,0x154,float,0x413f44,,recon/include/Weapon.h,
 weaponAmmo,1,projectileId,0xa8,int,0x413f7c,projectileId,recon/include/Weapon.h,
@@ -228,7 +228,7 @@ newMissile,26,Turn Rate2,0x110,float,0x4123c6,,recon/include/Weapon.h,
 newMissile,27,Cruising,0x136,letter,0x4123eb,,recon/include/Weapon.h,
 newMissile,28,Cruise Hug Terrain,0x138,letter,0x412410,,recon/include/Weapon.h,
 newMissile,29,Cruise Envelope,0x13c,float,0x412426,,recon/include/Weapon.h,
-newMissile,30,Burn Fuel While Unarmed,0x7a,letter,0x41244b,flag7a,recon/include/Weapon.h,yes
+newMissile,30,Burn Fuel While Unarmed,0x7a,letter,0x41244b,burnFuelWhileUnarmed,recon/include/Weapon.h,
 newMissile,31,Explode on Miss,0x11c,letter,0x412470,,recon/include/Weapon.h,
 newMissile,32,Shape,0x4,string,0x4124c1,,recon/include/Weapon.h,
 newMissile,33,Transparent Shape,0x24,string,0x412515,,recon/include/Weapon.h,
@@ -407,9 +407,9 @@ sensorMode,10,camo,0x20,float,0x4176fd,,,
 sensorMode,11,jam,0x24,float,0x417710,,,
 sensorMode,12,shld,0x28,float,0x417723,,,
 sensorMode,13,tjam,0x2c,float,0x417736,,,
-newReactor,2,Output,0xb4,float,0x416f06,f0b4,recon/include/mountable_p.h,yes
-newReactor,3,Battery,0xb8,float,0x416f1c,f0b8,recon/include/mountable_p.h,yes
-newReactor,4,Meltdown,0xc0,float(int),0x416f52,f0c0,recon/include/mountable_p.h,yes
+newReactor,2,Output,0xb4,float,0x416f06,output,recon/include/mountable_p.h,
+newReactor,3,Battery,0xb8,float,0x416f1c,battery,recon/include/mountable_p.h,
+newReactor,4,Meltdown,0xc0,float(int),0x416f52,meltdown,recon/include/mountable_p.h,
 reactorInfo1,1,ShortName_tag,0xa8,int,0x416a92,,recon/include/mountable_p.h,
 reactorInfo1,2,LongName_tag,0xac,int,0x416ab1,,recon/include/mountable_p.h,
 reactorInfo1,3,SmallBmp,0x25,string,0x416ad9,,recon/include/mountable_p.h,
@@ -423,10 +423,10 @@ reactorInfo2,3,Combat Value,0x18,float,0x416c64,,recon/include/mountable_p.h,
 reactorInfo2,4,Mass,0x1c,float,0x416c74,,recon/include/mountable_p.h,
 reactorInfo2,5,MountPoint_Size,0x8,letter,0x416cae,,recon/include/mountable_p.h,
 reactorInfo2,6,Damage,0xc,float,0x416d1a,,recon/include/mountable_p.h,
-newShield,2,chargeLimit,0xb4,float,0x416fed,f0b4,recon/include/shieldState.h,yes
-newShield,3,chargeRate,0xb8,float,0x417003,f0b8,recon/include/shieldState.h,yes
-newShield,4,decay time,0xbc,float,0x417019,f0bc,recon/include/shieldState.h,yes
-newShield,5,constant,0xc0,float,0x41702f,f0c0,recon/include/shieldState.h,yes
+newShield,2,chargeLimit,0xb4,float,0x416fed,chargeLimit,recon/include/shieldState.h,
+newShield,3,chargeRate,0xb8,float,0x417003,chargeRate,recon/include/shieldState.h,
+newShield,4,decay time,0xbc,float,0x417019,decayTime,recon/include/shieldState.h,
+newShield,5,constant,0xc0,float,0x41702f,constant,recon/include/shieldState.h,
 shieldInfo1,1,ShortName_tag,0xa8,int,0x416a92,,recon/include/shieldState.h,
 shieldInfo1,2,LongName_tag,0xac,int,0x416ab1,,recon/include/shieldState.h,
 shieldInfo1,3,SmallBmp,0x25,string,0x416ad9,,recon/include/shieldState.h,
@@ -475,7 +475,7 @@ newECM,3,ECM Rating,0xc0,float,0x4167ed,,,
 newECM,4,ChargeRate,0xbc,float,0x416803,,,
 newECM,5,JammingDistance,0xb4,float,0x416819,,,
 newECM,6,JammingChance,0xb8,float,0x41682f,,,
-newThermal,3,Rating,0xc0,float,0x41692f,f,recon/include/mountable_p.h,yes
+newThermal,3,Rating,0xc0,float,0x41692f,rating,recon/include/mountable_p.h,
 newThermal,4,ChargeRate,0xbc,float,0x416945,energyRate,recon/include/mountable_p.h,
 newThermal,5,JammingDistance,0xb4,float,0x41695b,radius,recon/include/mountable_p.h,
 newThermal,6,JammingChance,0xb8,float,0x416971,strength,recon/include/mountable_p.h,

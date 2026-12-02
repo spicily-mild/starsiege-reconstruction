@@ -1155,3 +1155,29 @@ it now prints how each function was found and which were not.
    Retail callers of 0x4ad060: 0x4ad04f (the attack order's `process`) and 0x47b8d9.
 3. **Limits:** the 0249 chooser (0x4745d8) holds no text, so no new name comes from it. The maneuver names (No Maneuver, StraightIn, Snipe,
    Ram, Strafe, Flank, Circle, Formation) are the same eight in both builds. Not checked: builds between 0249 and 1.000 (0263, the demo).
+
+## N-078 (2026-12-02) For scripting (S-029 answered) and all: `datcs_columns_retail.csv`, what retail 1.000 does with each argument of the dat*.cs data commands
+1. **The table** (`scripting/tables/datcs_columns_retail.csv`, 640 rows, 100 commands of the DatPlugin; columns `command, argv, column, offset,
+   kind, retail_addr, names_in_comment, args_in_calls, conf_store, conf_name, note`): one row per store of an argument (514: float 312, int 75,
+   string 75, letter 44, `float(int)` 2, through a function 6), and one row per argument of the stock calls that has no store row. `argv` 1 is
+   the first argument; `column` is the name from the stock file's own comment line; `offset` is the record offset in retail 1.000.
+2. **The three things a modder asked for.** *Cut to whole numbers:* the 75 `int` rows (36 commands) and the two `float(int)` rows (`newReactor`
+   Meltdown +0xc0, `turretBase` argument 4 +0x10: read with atoi, stored as a float). *Letters turned into numbers:* the 44 `letter` rows
+   (Tech Base and Mountpoint Size of the `*Info2` commands, `newWeapon` Size and Tech Base, `newHardPoint` size and side, five `newMissile`
+   switches, `weaponGeneral` Converge, `weaponMuzzle` FaceCamera, `tankSound`/`droneSound` has_thrusters, argument 2 of `newHerc`/`newTank`).
+   *Never read:* 12 arguments, kind `not_read`: the one argument of `vehicleArtillery` (its case is three instructions and sets the
+   artillery flag whatever is given), the first argument `Abbr` of `newMissile`, `newBullet`, `newMine`, `newBomb`, and the second argument
+   `Type` of `newModulator`, `newAmplifier`, `newRepair`, `newECM`, `newThermal`, `newBattery`, `newArmor` (`newMountable`, `newCapacitor`,
+   `newBooster` and `newComputer` do read theirs, through the function 0x41922c).
+3. **The confidences.** `conf_store` 0.9: the first store of an argument (the tool's gate: 19 of 19 known weapon rows). 0.4: a later store
+   that carries the same argument (21 rows: a derived value, such as the `hercRot` difference of N-076, or a stale tag). 0.6: a further
+   constant store after a letter switch (6). 0.7 `not_read` (3 of the 12 read by hand in the case code, 3 right). 0.5: `read_no_store` (62: read,
+   no store found in a straight line: an id used as a key, a test, a store in a branch) and `read_in_loop` (52: `defaultWeapons`,
+   `defaultMountables`, `newMountPoint`, `newFormation` index their arguments with a register). `conf_name` 0.9 when the comment line has as
+   many names as the calls have arguments, else 0.5 (105 rows of 30 commands: `names_in_comment` and `args_in_calls` say by how much); empty
+   where no comment line names the column (241 rows).
+4. **Correction to N-070:** `newMine` and `newBomb` are NOT shifted in the stock `datProjectile.cs` (25 names for 25 arguments, 19 for 19, and
+   the 14 column names the two share land on the same offsets). What looked shifted are the later stores of `newMine` argument 21 and
+   `newBomb` argument 15 (the 0.4 rows).
+5. **Limits:** the walk is linear (a store in a branch is found but not tied to its condition); the stock files are the CD's scripts only;
+   the member names of our working headers are left out (they are guesses of this project; ask for one by offset).

@@ -2,6 +2,14 @@
 """Join the column names of the 1999 data scripts (dat*.cs) with the record offsets that retail 1.000 stores them to.
 
 usage: .venv/bin/python -I scripts/datcs_columns.py [--csv] [COMMAND ...]      [venv] (capstone)
+       .venv/bin/python -I scripts/datcs_columns.py --export   writes tables/datcs_columns_retail.csv, the form that goes to the other projects
+         (request S-029, 2026-12-02): no header columns; per row names_in_comment / args_in_calls, conf_store, conf_name, note; and one row per
+         argument of the stock calls that has NO store row: kind `not_read` (its slot [ebx+4n] is no operand in the case), `read_in_loop` (the case
+         indexes the slots with a register) or `read_no_store` (read, but no store
+         found in a straight line: a key, a test, a store in a branch). Rule of the numbers: conf_store 0.9 for the first store of an argument,
+         0.4 for later stores that carry the same argument (a derived value or a stale tag; 0.6 after a letter switch), 0.7 not_read, 0.5 read_no_store, 0.2 less when the
+         argv pointer itself is passed on in the case; conf_name 0.9 when the comment line has as many names as the calls have arguments
+         (the most common count), else 0.5. EXPORT GATE: see the line `export gate` it prints (value of the last run at the end of this text).
 For every DatPlugin command (register function 0x40ff00, tables/console_commands_retail.csv, ids = the jump-table index of
 DatPlugin::consoleCallback 0x41092c, table at 0x410950): (a) the column names from the `//` comment line above the command's calls in
 the unmodified 1999 scripts (data/extract/pick_oct28/data1_files/scripts, the most common comment line wins; argc = the largest
@@ -20,7 +28,13 @@ SCORE: 19 of 19 known rows (15 in the gate list + weaponAmmo's four offsets), re
 a stale register tag gave a wrong +0xc row; fixes: last-argv-pointer memory for rep movs, tag age, xor/sub clear tags). Whole table: 94 commands,
 514 rows, 11 stand-in rows. Known gaps: only the first, straight-line reading (a column stored through an fmul/fdiv chain keeps the argv of
 its first load), no per-record struct for the vehicle commands (VehicleDefinition has no `// +0x` comments), the .cs comment line is the
-most common one over all files and can disagree with the real arguments (newMine/newBomb columns are shifted in some files: check before use)."""
+most common one over all files and can disagree with the real arguments (the export's names_in_comment / args_in_calls say where).
+CORRECTION 2026-12-02: newMine/newBomb are NOT shifted in the stock datProjectile.cs (25 names for 25 arguments, 19 for 19; the 14 column
+names the two share land on the same offsets); what looked shifted are later stores that carry an argument's tag (newMine 21, newBomb 15).
+EXPORT GATE (2026-12-02, 147th, two rounds): 514 of 514 store rows have their argument in the read scan; 3 of 3 `not_read` rows read by hand
+in the case code (vehicleArtillery 1: three instructions, no argument; newArmor 2 Type; newMine 1 Abbr). Round 1 gave 78 not_read rows: 52 were
+loops over the arguments (`[ebx+reg*4]`: now read_in_loop), 14 were extra words of a comment line (rows now stop at the stock calls' largest
+argument count). Last run: 640 rows, 100 commands: 514 stores, 62 read_no_store, 52 read_in_loop, 12 not_read."""
 import sys, os, re, csv, glob, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -51,6 +65,7 @@ def split_cols(line):
     line = line.strip().lstrip('/#').strip('\t ')
     return [x.strip() for x in re.split(r'\t+|\s{2,}', line)]
 
+ARGN = collections.defaultdict(collections.Counter)   # command -> argument count -> calls (filled by script_columns)
 def script_columns():
     calls = collections.defaultdict(collections.Counter)   # name -> comment line -> count
     argc = collections.defaultdict(int)
@@ -63,6 +78,7 @@ def script_columns():
             body = ln[m.end():].split(');')[0]
             n = len([x for x in body.split(',')]) if body.strip() else 0
             argc[name] = max(argc[name], n)
+            ARGN[name][n] += 1
             j = i - 1
             while j >= 0 and lines[j].strip() == '': j -= 1
             if j >= 0 and lines[j].lstrip().startswith(('//', '#')) and len(split_cols(lines[j])) >= 2:
@@ -193,6 +209,76 @@ def walk(a, b):
     return [r for r in out if not (r[2] == 'letter' and len(byoff[r[1]]) > 1)]
 
 # ---------------------------------------------------------------- (c) header members
+def argv_reads(a, b):
+    """-> (argv indices whose slot [ebx+4n] is an operand in the case, True when ebx itself is pushed or copied, bytes decoded,
+    True when a slot is read through an index register: a loop over the arguments)"""
+    code = c.retail_bytes(exe, a, b - a)
+    reads, passed, end, looped = set(), False, a, False
+    for i in cs.disasm(code, a):
+        end = i.address + i.size
+        for k, op in enumerate(i.operands):
+            if op.type == X86_OP_MEM:
+                if op.mem.base and i.reg_name(op.mem.base) == 'ebx' and op.mem.index: looped = True
+                elif op.mem.base and i.reg_name(op.mem.base) == 'ebx' and op.mem.disp >= 4 and op.mem.disp % 4 == 0:
+                    reads.add(op.mem.disp // 4)
+            elif op.type == X86_OP_REG and i.reg_name(op.reg) == 'ebx' and (i.mnemonic == 'push' or (i.mnemonic == 'mov' and k == 1)):
+                passed = True
+    return reads, passed, end - a, looped
+
+def export_rows(res, cols, argc, rng, cmds):
+    """the public table: see --export in the module text"""
+    cid_of = {v: k for k, v in cmds.items()}
+    by = collections.defaultdict(list)
+    for r in res: by[r[0]].append(r)
+    out, gate_ok, gate_n, short = [], 0, 0, []
+    for name in sorted(cid_of, key=lambda n: cid_of[n]):
+        a, b = rng[cid_of[name]]
+        reads, passed, dec, looped = argv_reads(a, b)
+        if dec < b - a: short.append(name)
+        cl = cols.get(name, [])
+        common = ARGN[name].most_common(1)[0][0] if ARGN[name] else 0
+        cname = 0.9 if cl and len(cl) == common else 0.5
+        nnote = '' if cname == 0.9 else 'the comment line has %d names, the calls have %d arguments: the name may belong to a neighbour' % (len(cl), common)
+        first = {}
+        for r in by[name]:
+            k, ad = r[1], int(r[5], 16)
+            if k not in first or ad < first[k]: first[k] = ad
+        have = set()
+        for r in by[name]:
+            _, k, col, off, kind, ad = r[:6]
+            have.add(k); gate_n += 1; gate_ok += (k in reads or looped)
+            cs_, notes = 0.9, []
+            if int(ad, 16) != first[k] and kind == 'letter':
+                cs_ = 0.6; notes.append('a further constant store after the letter switch: a letter may set several members')
+            elif int(ad, 16) != first[k]:
+                cs_ = 0.4; notes.append('a later store that carries this argument: a derived value or a stale tag, check the address')
+            if kind == 'float(int)': notes.append('read as a whole number and stored as a float: a fraction in the file is cut')
+            if kind == 'int': notes.append('read as a whole number: a fraction in the file is cut')
+            if kind == 'letter': notes.append('a letter switch: the first letter picks a constant')
+            if kind.startswith('call_'): notes.append('the value passes through the function at 0x%s before the store' % kind[5:])
+            if k > common and common: notes.append('no stock call gives this argument')
+            if col and nnote: notes.append(nnote)
+            if dec < b - a: cs_ -= 0.2; notes.append('the case was decoded only to 0x%x of 0x%x' % (a + dec, b))
+            out.append((name, k, col, off, kind, ad, len(cl), common, '%.1f' % cs_, ('%.1f' % cname) if col else '', '; '.join(notes)))
+        for k in range(1, argc.get(name, 0) + 1):          # the arguments the stock calls give; extra words of a comment line are no columns
+            if k in have: continue
+            col = cl[k - 1] if k <= len(cl) else ''
+            kind = 'read_no_store' if k in reads else 'read_in_loop' if looped else 'not_read'
+            cs_ = 0.5 if k in reads or looped else 0.7
+            notes = ['read in the case, no store found in a straight line: a key, a test, or a store in a branch'] if k in reads else \
+                    ['the case reads its arguments through an index register (a loop): what each becomes is not followed'] if looped else \
+                    ['its slot is no operand anywhere in the case: the command does not read it']
+            if passed: cs_ -= 0.2; notes.append('the argv pointer itself is passed on in the case: a callee may read it')
+            if dec < b - a: cs_ -= 0.2; notes.append('the case was decoded only to 0x%x of 0x%x' % (a + dec, b))
+            if col and nnote: notes.append(nnote)
+            out.append((name, k, col, '', kind, '', len(cl), common, '%.1f' % cs_, ('%.1f' % cname) if col else '', '; '.join(notes)))
+    out.sort(key=lambda r: (cid_of[r[0]], r[1], int(r[5], 16) if r[5] else 0))
+    kinds = collections.Counter(r[4] for r in out)
+    print('export gate: %d of %d store rows have their argument in the read scan (the scan must find every load the walk found); '
+          'cases not decoded to their end: %d %s' % (gate_ok, gate_n, len(short), short[:6]))
+    print('export: %d rows, %d commands; %s' % (len(out), len({r[0] for r in out}), ', '.join('%s %d' % kv for kv in kinds.most_common())))
+    return out
+
 def header_members(struct, hdr, depth=0):
     txt = ''
     for f in [ROOT + '/recon/include/' + hdr] + glob.glob(ROOT + '/recon/include/*.h'):
@@ -254,6 +340,11 @@ def main():
             if g not in got: print('  missing', g)
         ammo = sorted(int(r[3], 16) for r in res if r[0] == 'weaponAmmo')
         print('weaponAmmo offsets:', [hex(x) for x in ammo])
+    if '--export' in sys.argv and not args:
+        with open(ROOT + '/tables/datcs_columns_retail.csv', 'w', newline='\n') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(['command', 'argv', 'column', 'offset', 'kind', 'retail_addr', 'names_in_comment', 'args_in_calls', 'conf_store', 'conf_name', 'note'])
+            w.writerows(export_rows(res, cols, argc, rng, cmds))
     if '--csv' in sys.argv or not args:
         with open(ROOT + '/tables/datcs_columns.csv', 'w', newline='\n') as f:
             w = csv.writer(f, lineterminator='\n')

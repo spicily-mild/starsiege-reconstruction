@@ -276,6 +276,12 @@ report such a file as DIFFERENT and never overwrite it; bundle names are fixed.
    | "whole squad" order mode (byte 0x703b05) | 0x46e784, 0x52b84c | 0x46b4cc (`Vehicle::onSimActionEvent`), near 0x526c90 | not started |
    | the [C] items the exe can settle; more argument ranges | (several) | per command: `retail_lookup.py NAME` | per request |
 
+Answered: **S-029** (scripting, 2026-12-02: `datcs_columns.csv` without the private columns, a confidence per row, the newMine/newBomb
+mark, and which columns the game never stores): `scripting/tables/datcs_columns_retail.csv` (640 rows, 100 data commands; made by
+`datcs_columns.py --export`), read with note **N-078**: `conf_store` and `conf_name` per row, 12 arguments no command reads (kind
+`not_read`), 77 whole-number rows (kind `int`, `float(int)`), 44 letter rows; newMine/newBomb are not shifted (N-070 corrected).
+The cut: `read_no_store` (62) and `read_in_loop` (52) rows say only that the argument is read, not what it becomes.
+
 **Who is asked what (2026-11-22, from the owner's split of 2026-11-21 and each project's own handoff note):** a question only a game
 run can answer goes `to = lab`; the script corpus and the language (calls, callbacks, variables in the stock and community scripts)
 `to = scripting`; a file, a lost item or research outside the game `to = archive`. Before asking: `exchange_check.py X --find WORD`
