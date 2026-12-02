@@ -173,7 +173,7 @@ fifth (context switches in `.claude/settings.json`) was answered "All" the same 
    opening; a §4a item marked blocker or multiplier is still done when the value work needs it.)
 2. **STATUS back to a plain status.** One Next list in one numbering (it had letters A-C on top of numbers 0-6), each item naming its
    skill. Standing rules that `CLAUDE.md` already holds leave it. The lead drafts; the owner approves before it replaces the current one
-   (draft: `docs/STATUS_DRAFT.md`, 2026-12-02).
+   (draft: `docs/STATUS_DRAFT.md`, 2026-12-02). **In force 2026-12-02 (147th):** the owner left it to the lead ("Do the status draft thing if you think it's wise"); the draft, with the 147th's State line, replaced `docs/STATUS.md`; the draft file is removed (git history).
 3. **Make the session edges mechanical.** `session_start.py` prints the skill to load as its last line (from the STATUS line
    `**Skill to load:**`). The handoff skill is cut down to what `commit_both.py` does not already do (the session's log heading, wave cost
    rows, the exchange step) and runs before every `/clear`. The only tool change.

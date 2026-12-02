@@ -211,7 +211,7 @@ def post(names=()):
     subprocess.run(['python3', '-I', 'scripts/status_update.py'], capture_output=True)
     for l in open('docs/STATUS.md'):
         if l.startswith('- status table: BYTES') or l.startswith('- last relink'): print('%-16s %s' % ('figures', l[2:].strip()[:170]))
-    print('left: %s (rows from the report\'s records block), STATUS item 1, commit both repos, tools/backup_repos.sh' % (
+    print('left: %s (rows from the report\'s records block), STATUS (State line; Next item S1), commit both repos, tools/backup_repos.sh' % (
         '; '.join('python3 -I scripts/record_run.py %s' % n for n in names) if names else 'python3 -I scripts/record_run.py NAME'))
 
 def run_all(name, dry, force_warn):

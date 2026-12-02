@@ -6437,3 +6437,11 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   before the accept); corrected by hand to 7 / 4 / 6 / 4.
 - **So a delegate file here is [constructor][functions][helper set]** (VehLab, VehDepot: the 48 B function after the previous file's
   helper set is the next file's constructor), which corrects the lead's reading in the brief ("[functions][helper set]").
+- **STATUS is in its plain form (proposal 2 of the 145th review; owner, 2026-12-02: "Do the status draft thing if you think it's wise").**
+  The lead judged it wise: one Next numbering 1-8 instead of letters A-C over numbers 0-6, every item with its id (X1, S1, PK, E1b, Z1)
+  and its skill, the "START HERE" paragraph and the role line gone (CLAUDE.md, COLLABORATION.md and the memory hold them), 7,845 B against
+  8,869 (the 9,000 limit had stopped two commits this session). Nothing a tool reads moved: the figures markers, `**Skill to load:**`,
+  `**Pending owner questions:**` before `**Decisions in force` (checked: `session_start.py --quick` prints the questions and the skill).
+  The draft took the 147th's State and Skill lines and the current figures; item S1 gained the wait of vehDepotDelegate_p1 and the
+  delegate file form. Two texts named "STATUS item 1" (the starsiege-only skill, `accept_run.py`'s last line): now "Next item S1".
+  `docs/STATUS_DRAFT.md` removed (git history); `docs/RULES_HISTORY.md` says it is in force.
