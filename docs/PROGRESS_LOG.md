@@ -6334,3 +6334,16 @@ Measured with a new probe, `scripts/probes/session_trend.py` (one row per transc
   swapped simGui.cpp and on H-021). `work_coverage.py --reports`: 0 reports without a row.
 - `blockers.csv`: 89 rows, 100,669 B exact and waiting; 15 rows (8,558 B; guiTabCtrl 5,248, simGuiPhoneList 1,700) name the Responder
   thunks or C30. Five proposals went to the owner (in the session's reply; nothing in rules, STATUS order or skills was changed).
+
+## 2026-12-01 (145th, after its /clear): context switches in `.claude/settings.json` (owner's question, his answer "All"); no recon change
+The owner pasted `/context` (49.9k at the start of a session) and asked what to switch off for this project. Set, all in the project
+file, hooks and the old allow/deny entries untouched: `enableArtifact` false, `feedbackDrafts` off, `disableClaudeAiConnectors` true,
+deny of the bare tool names `Artifact`, `SendFeedback`, `ScheduleWakeup`, `ReportFindings`, and `skillOverrides` for 34 skills (the 17
+account-synced ones and `artifact-*`, `claude-approvals`, `plugin-authoring`, `code-review`, `simplify`, `loop` off; `dataviz`, `claude-api`,
+`ship`, `steward`, `schedule`, `run`, `keybindings-help`, `security-review`, `init` typable by the owner only). Kept: the nine project
+skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the five agents, `Workflow`, `Agent`.
+- **Measured:** skills -5,902 input tokens on a real request (24,612 -> 18,710); two denied tools -2.6k; connector -1.4k. **Estimated:**
+  the Artifact tool about 8k. Expected session start about 34k; not yet measured in an interactive session (the owner's next `/context`).
+- **Trap found:** `claude -p "/context"` moves hidden skills' tokens to its "System tools" row; a request's `usage` is the measure.
+- **Undo:** remove the line in `.claude/settings.json` (a web page needs `enableArtifact` and the `Artifact` deny gone; `/code-review`
+  needs its override and the `ReportFindings` deny gone; `/loop` its override and `ScheduleWakeup`). Passed on as N-072.

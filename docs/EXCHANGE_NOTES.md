@@ -1039,3 +1039,22 @@ it now prints how each function was found and which were not.
    start may be off by one function there; ask if one matters.
 3. `scripts/probes/queue_tribes_scan.py` (ours only, listed for completeness): FearGuiArrayCtrl.cpp and FearGuiSimpleText.cpp are not in
    retail 1.000 (their strings are absent); FearGuiPaletteCtrl.cpp is (GuiPaletteCtrl, 0x4e12e4).
+
+## N-072 (2026-12-01) For all three: Claude Code settings that cut the context every request reads (measured; each project decides)
+1. What we set in the project's `.claude/settings.json` (Claude Code 2.1.333; the owner chose all of it for THIS project, nothing on the
+   account changed, so the scripting project keeps its account skills): `"enableArtifact": false`, `"feedbackDrafts": "off"`,
+   `"disableClaudeAiConnectors": true`, bare tool names in `permissions.deny` (`Artifact`, `SendFeedback`, `ScheduleWakeup`,
+   `ReportFindings`), and `"skillOverrides": {NAME: "off" | "user-invocable-only"}` for skills the project never uses
+   (`user-invocable-only` keeps `/name` typable and removes the skill from the model's list).
+2. Measured: the skill switches alone took a one-word request from 24,612 to 18,710 input tokens (-5,902; 17 account-synced and 17 built-in
+   skills); a bare deny of two tools took 2.6k off the tools row and removed them from the running session at once; the Claude Docs
+   connector was 1.4k (711 tools + 717 instructions). The Artifact tool is the largest single item, about 8k by the length of its
+   definition (an estimate: `/context` does not split the "System tools" row). Expected start of a session here: about 34k, was 49.9k;
+   the owner's next `/context` is the measurement.
+3. Key names: an account-synced skill is keyed `anthropic-skills:NAME` (the bare name is what `/context` prints), a built-in one by its
+   bare name. `"syncClaudeAiSkills": false` switches all synced skills off at once but is read only from user settings or
+   `.claude/settings.local.json`, not from the project file.
+4. Trap: `claude -p "/context"` is no measure of the skill list. With the overrides its "Skills" row fell by 5.7k and its "System tools"
+   row rose by the same, total unchanged. Measure the real request: `claude -p "Reply with the single word ok." --no-session-persistence
+   --setting-sources user --settings '{...}' --output-format json` and add `input_tokens`, `cache_creation_input_tokens` and
+   `cache_read_input_tokens`. `--no-session-persistence` keeps the test out of the transcripts a session review counts.

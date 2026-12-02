@@ -2,6 +2,45 @@
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
+  "enableArtifact": false,
+  "feedbackDrafts": "off",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:artifact-emulator": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:starsiege-cs-scripting": "off",
+    "anthropic-skills:starsiege-data-scripts": "off",
+    "anthropic-skills:starsiege-re-workflow": "off",
+    "artifact-design": "off",
+    "artifact-diagramming": "off",
+    "artifact-capabilities": "off",
+    "claude-approvals": "off",
+    "plugin-authoring": "off",
+    "code-review": "off",
+    "simplify": "off",
+    "loop": "off",
+    "dataviz": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "ship": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "run": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "init": "user-invocable-only"
+  },
   "permissions": {
     "allow": [
       "Bash(python3 -I *)",
@@ -29,7 +68,11 @@
       "Edit(//mnt/c/starsiege_exchange/from_archive/**)",
       "Edit(//home/olli/claude/starsiege-scripting/**)",
       "Edit(//home/olli/claude/starsiege-lab/**)",
-      "Edit(//mnt/c/starsiege_exchange/from_lab/**)"
+      "Edit(//mnt/c/starsiege_exchange/from_lab/**)",
+      "Artifact",
+      "SendFeedback",
+      "ScheduleWakeup",
+      "ReportFindings"
     ]
   },
   "hooks": {
