@@ -264,7 +264,7 @@ addr,name,confidence,evidence
 0x4aca9c,Vehicle::OrderGuard::update,20,"draft, not exact recon (vehicleOrders); guess from retail use"
 0x4acd9c,Vehicle::OrderAttack::accept,20,"draft, not exact recon (vehicleOrders); guess from retail use"
 0x4ace84,Vehicle::OrderAttack::process,60,"prerelease text (scripts/prerelease_names.py, 2026-11-30): build 0249 slot 1 of Vehicle::OrderAttack (0x49af10) prints 'Attack::process %s:%i, form %i, slot %i, angle %f'; was update (20)"
-0x4ad060,Vehicle::maneuverEvaluation,40,"prerelease text (2026-11-30): build 0249 0x49b0fc, called from OrderAttack slot 1 and placed after it as in retail, prints 'ManeuverEvaluation %s:%i, maneuver %s' (a label, not Class::method); was aiUpdateManeuver (20)"
+0x4ad060,Vehicle::maneuverEvaluation,60,"prerelease text: build 0249 0x49b0fc prints 'ManeuverEvaluation %s:%i, maneuver %s' (a label, not Class::method: the method spelling is a guess). Pairing checked 2026-12-02 (objdump of both): the same function instruction for instruction, retail without the Console printf (0249 0x49b155-0x49b179: pilot->maneuverName(), id +0x3c, name +0x4) and with members moved (Vehicle +0x5ec -> +0x604, pilot +0x2f0 -> +0x2f4, timer +0x8b8 -> +0x8d8; pilot target +0x74 -> +0x78, maneuver +0xd0 -> +0xe4); callees pair 0x4745d8 -> 0x47e7a8, 0x422430 -> 0x425f7c, 0x45edbc -> 0x469530, 0x539244 -> 0x55dda4; called from 0x4ad04f (OrderAttack::process) and 0x47b8d9; was aiUpdateManeuver (20; the scripting project's name for it, 65)"
 0x4ad0c8,Vehicle::nearestGroupMember,20,"draft, not exact recon (vehicleOrders); guess from retail use"
 0x4ad1e0,Vehicle::nextLiveMember,30,exact recon (vehicleOrders); guess from retail use
 0x4ad238,Vehicle::OrderRetreat::accept,20,"draft, not exact recon (vehicleOrders); guess from retail use"
@@ -2843,3 +2843,4 @@ addr,name,confidence,evidence
 0x42d6c8,Navigator::debugDump,30,exact recon (recon/program/code/aiManeuver_p25.cpp); guess from retail use
 0x425c98,Navigator::Navigator,30,"exact recon (recon/program/code/aiManeuver_p30.cpp); the constructor: ten member structs, one memset each; class name a guess"
 0x425f7c,Navigator::setManeuver,30,exact recon (recon/program/code/aiManeuver_p31.cpp); guess from retail use
+0x47e7a8,Vehicle::aiChooseManeuver,40,"GUESS, the scripting project's code-analysis name (1.004 0x4804f8, 70): returns the maneuver id. Retail address (2026-12-02): its one caller is 0x4ad097 in Vehicle::maneuverEvaluation, which compares the result with the pilot's maneuver (+0xe4) and gives it to Navigator::setManeuver 0x425f7c; names_without_retail.py agrees (delta 0x1d50); build 0249 partner 0x4745d8 (no strings there)"

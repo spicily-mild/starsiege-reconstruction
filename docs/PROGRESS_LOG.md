@@ -6611,3 +6611,21 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Run 4 accepted (`accept_run.py aiman8 --all`, `record_run.py aiman8`):** `aiManeuver_p38.cpp` 0x427d30 (648 B) in the relink: gate `1141 recon
   files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1806076 of 2774280 (65.101%). The agent stopped at
   57 requests with 0x428d34 and 0x428668 not worked: **run 4b started, agent `aiman9`** (those two as p40 and p41; 0x427fb8 stays at its stop rule).
+
+## 2026-12-02 (147th, sixth context): the Dec 1998 `ManeuverEvaluation` function is retail 0x4ad060, instruction for instruction
+- **What the two exes show** (`objdump -d -M intel --start-address=0x49b0fc --stop-address=0x49b18a data/builds/Starsiege_0249_19981210.exe`
+  beside `retdis.py 0x4ad060 0x68`): the same 30 instructions in the same order; build 0249 has nine more between the call that follows
+  `setManeuver` and the timer reset (0x49b155-0x49b179): `Console->printf("ManeuverEvaluation %s:%i, maneuver %s", name (+0x4), id (+0x3c),
+  pilot->maneuverName())`. Retail 1.000 has no such text and no such call there. The pairing is certain; the method spelling
+  `Vehicle::maneuverEvaluation` stays a guess (0.6: the text's label, not a `Class::method` text).
+- **Callee pairs it gives** (0249 -> retail): 0x4745d8 -> 0x47e7a8 (returns the maneuver id; the scripting project's `Vehicle::aiChooseManeuver`,
+  1.004 0x4804f8: a row in `function_names_recon.csv`, guess 0.4; `names_without_retail.py` proposes the same address; no strings in the 0249
+  function), 0x422430 -> 0x425f7c `Navigator::setManeuver` (p31), 0x45edbc -> 0x469530 `Vehicle::orderChanged`, 0x539244 -> 0x55dda4
+  `DeltaTimer::reset`, 0x428a00 -> 0x42d078 `maneuverName` (same eight strings, id read at +0xd0 there, +0xe4 in retail).
+- **Members moved between Dec 1998 and retail** (evidence for a class history, not a layout decision): Vehicle's order object +0x5ec -> +0x604,
+  the pilot +0x2f0 -> +0x2f4, the timer +0x8b8 -> +0x8d8; in the pilot the target +0x74 -> +0x78 and the maneuver +0xd0 -> +0xe4.
+- **Checked and NOT so:** `maneuverName` 0x42d078 is not dead code in retail: one call, 0x42d7cd, in the pilot's debug print 0x42d6c8 (p25). A raw
+  scan of the exe for `call`/`jmp` to an address gave it; `xref.py 0x42d078` printed "0 hits in 0 functions searched" (asked wrongly or a gap:
+  one friction line). Retail callers of 0x4ad060: 0x4ad04f (OrderAttack::process) and 0x47b8d9 (the Vehicle-side AI range of the second plan).
+- Tables: `function_names_recon.csv` (0x4ad060 40 -> 60 with the evidence; new row 0x47e7a8). `prerelease_names.csv` is written by its tool from
+  string anchors and keeps an empty candidate for this text (no anchor string): the pairing lives in the names table, as round 2's did.

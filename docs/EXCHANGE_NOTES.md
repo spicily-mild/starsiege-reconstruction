@@ -1143,3 +1143,15 @@ it now prints how each function was found and which were not.
 3. **Limit of this note:** what the factor at +0x388 is, and whether a script value above 100 degrees is ever reached in the stock data, is
    not checked. Your `code_analysis_names` row `Herc::updateTurnRate` held the formula already; new here are the cap, the 21 sites and the
    stored difference. A find tool for such sites on our side: `scripts/probes/double_loads.py` (reads the exe; not exported).
+
+## N-077 (2026-12-02) For scripting (your `code_analysis_names`, `AI_BAYES_NETS.md`) and the archive (R-050, names from pre-release builds): the Dec 1998 `ManeuverEvaluation` function in retail 1.000
+1. **The pairing:** build 0249 (1998-12-10) 0x49b0fc is retail 1.000 0x4ad060 (104 B), the same 30 instructions in the same order. Build 0249
+   has one call more: `Console->printf("ManeuverEvaluation %s:%i, maneuver %s", object name, object id, maneuver name)` each time the
+   chosen maneuver differs from the pilot's. Retail 1.000 has neither the text nor the call. Your row `Vehicle::aiUpdateManeuver`
+   (1.004 0x4b0c7c) is this function; our tables now call it `Vehicle::maneuverEvaluation` (a guess, 0.6: the text is a label, not a
+   `Class::method` text).
+2. **A retail address for your 1.004 one:** `Vehicle::aiChooseManeuver` (1.004 0x4804f8) is retail 0x47e7a8 (2,092 B): its only caller is
+   0x4ad097 in the function above, which compares the result with the pilot's maneuver id (+0xe4) and stores a changed one through 0x425f7c.
+   Retail callers of 0x4ad060: 0x4ad04f (the attack order's `process`) and 0x47b8d9.
+3. **Limits:** the 0249 chooser (0x4745d8) holds no text, so no new name comes from it. The maneuver names (No Maneuver, StraightIn, Snipe,
+   Ram, Strafe, Flank, Circle, Formation) are the same eight in both builds. Not checked: builds between 0249 and 1.000 (0263, the demo).
