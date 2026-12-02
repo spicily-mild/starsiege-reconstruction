@@ -131,7 +131,8 @@ struct NavShapeObj : public SimMovement
 {
    char pad1fc[0x4f0 - sizeof(SimMovement)];
    float f4f0;                      // +0x4f0 (read by 0x42a30c as a float, squared: GUESS 0.2)
-   char pad4f4[0x594 - 0x4f4];
+   float f4f4;                      // +0x4f4 (aiman10: read by 0x4294e8 as a float, squared: GUESS 0.2)
+   char pad4f8[0x594 - 0x4f8];
    NavNode *node594;
    char pad598[0x5fc - 0x598];
    NavNode *node5fc;
@@ -254,6 +255,7 @@ public:
    void  sub_42d834(bool b);          // 0x42d834 (as vehicle_p.h)
    void  sub_4294b8(int a, bool b);    // 0x4294b8
    void  sub_42923c(float dt);        // 0x42923c (the step of avoid mode 4, called by 0x429e54; GUESS 0.2)
+   float ttg(float dist) { Vehicle *v = self.vehicle; return v->speed504 == 0.0f ? 9999.0f : dist / v->speed504; }   // aiman10 GUESS 0.2: time to go (0x4294e8 evaluates it three times)
    void  sub_4294e8(float dt);   // 0x4294e8 (called by 0x429e54 when +0xac is 2; edx is left over from that test, so one parameter; GUESS)
    void  sub_4270b8(float dt);        // 0x4270b8 (avoid mode 2 step; GUESS)
    void  sub_42752c(float dt);        // 0x42752c (avoid mode 3 step; GUESS)
@@ -273,6 +275,7 @@ public:
    void  sub_427d30();                // 0x427d30
    void  sub_427948(SimContainer *obj, NavRay *ray);   // 0x427948 (GUESS 0.2: aiman7; the caller 0x427d30 passes the NavRay records)
    bool  sub_428d34(float t);         // 0x428d34 (GUESS 0.2; aiman7: eax this, one float on the stack, bool in al; declared only)
+   Point2F goalXY() { return Point2F(goal.pos44.x, goal.pos44.y); }   // aiman10 GUESS: planar part of the point goal, returned by value (0x42d16c)
    void  sub_42d16c();                // 0x42d16c (GUESS 0.2; aiman7: declared only)
    void  sub_4260cc();                // 0x4260cc
    void  sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (GUESS 0.2: attach to a vehicle, derive the limits from its definition)

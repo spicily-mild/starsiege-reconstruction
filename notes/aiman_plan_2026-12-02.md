@@ -141,3 +141,10 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   strict, 99.0% -S, at its stop rule (10 spellings): retail keeps &hit->pos and the vehicle position in esi/edi, loaded after the m_mul call.
   Header: NavHit = { SimContainer *obj; Point3F normal; float t; Point3F pos; }, State100 holds three hit records (+0x108, +0x128, +0x148).
   The report's twelve forms (quirk C115) go into the prompts of runs 5-7 beside aiman7's thirteen. Next: run 5 (0x4294e8, 0x42d16c).
+- **Run 5 started: agent `aiman10`** (sonnet matcher, 2026-12-02 14:12; 0x42d16c -> p43 first, then 0x4294e8 -> p42; its prompt named the brief
+  sections, this Progress section, the 25 forms of the aiman7 and aiman9 reports, p36/p38/p40 as spelling models, the fixed signatures of
+  0x428d34, 0x428668 and 0x426ca4, the turn-rate rule, the event pins, a stop at about 55 requests; report `recon/notes/reports/aiman10_2026-12-02.md`).
+- **Run 5 DONE (agent `aiman10`; accepted 2026-12-02; report `recon/notes/reports/aiman10_2026-12-02.md`): p43 0x42d16c exact and in the relink
+  (1,324 B: the ZigZag side steering, a guess), 1143 files, 65.195%.** p42 0x4294e8 (2,412 B, the follow-object step, a guess) is a draft at 50.9%
+  strict (ours 2,620 B): only its first 0x300 bytes were iterated, the later half is NOT WORKED, so it is not at its stop rule: **run 5b, a fresh
+  agent on 0x4294e8 alone** (first difference: retail spills the vt->p reference to [ebp-0x48] and keeps edi = &goal.pos44), before runs 6-7.
