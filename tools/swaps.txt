@@ -1155,3 +1155,6 @@ recon/program/code/aiManeuver_p25.cpp 42d698 6b8fe9
 recon/program/code/aiManeuver_p26.cpp 426310
 recon/program/code/aiManeuver_p27.cpp 42a30c
 recon/program/code/aiManeuver_p28.cpp 42a574
+recon/program/code/aiManeuver_p20.cpp 4260ec
+recon/program/code/aiManeuver_p15.cpp 42a1e0
+recon/program/code/aiManeuver_p18.cpp 42a728
