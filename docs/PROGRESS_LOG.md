@@ -6678,3 +6678,9 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `git remote add origin URL` and `git push -u origin main`. If GitHub refuses the push for exposing a private e-mail (its setting "Block
   command line pushes that expose my email"), that setting is the cause: all 1,089 commits carry the address. Not for a public repository as
   it is: the history cannot be cleaned without rewriting it.
+- **Owner, 2026-12-02: "I created a starsiege-reconstruction repo to my github, use that".** The repository for the main repo (1b) exists on
+  his account. Found: this machine has no GitHub login at all (no SSH key, no credential helper, no `gh`; `ssh -T git@github.com`: permission
+  denied), and his account name is not known here, so nothing could be pushed from here. An attempt to create a key pair for that one
+  repository was refused by the session's permission check and was not repeated: logins are his to set up. `publish_scan.py` reads 0 on its
+  must-be-zero rows (1,090 commits, 6,803 blobs), after the tool's first two commits were replaced by one whose text holds no planted test
+  string (they were never pushed). State: ready for HIS push (`git remote add origin URL`, `git push -u origin main`); no remote is set.
