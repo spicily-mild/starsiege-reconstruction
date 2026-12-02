@@ -876,6 +876,12 @@ void Navigation::makeNoise(GridBlock *block)
 // 0x487df0 (GUESS 0.3): put an object at one of the drop points of a group (round robin when the group is an ESDropPointGroup, else by the tick count):
 // ask the drop point for its transform (query 0x401), lift it above the terrain if need be, look straight down for a collision at the spot and
 // try the next drop point when something is there; then post the transform to the object (event 0x405)
+// 2026-12-02 (147th; strict try_func.py: DIFF 45.1%, ours 808 B against 916 B). First differences to work from, all read in retail:
+// (1) XT-MISMATCH: the dynamic_cast source type is SimSet (type descriptor 0x4024d0), so the parameter is a SimSet *, not a SimGroup *;
+// (2) the ESDropPointGroup case comes first (`if (dp) { ... } else` the tick count), reads size() through dp and keeps `start` in a stack slot;
+// (3) the frame is 0x1f0 against our 0x170 (0x80 more: by-value temporaries we do not have);
+// (4) 0x487f25-0x487f2e: the answer of processQuery is tested (`test al, al`) and nothing uses the test: an `if` whose body is not in the
+//     release build (an assert or a warning; EXCHANGE_NOTES N-073: a member that does not answer leaves query.tmat unset, the lab's R-064 fault).
 bool placeAtDropPoint(NavDropTarget *obj, SimGroup *group, SimManager *mgr)
 {
    if (group->size() == 0)

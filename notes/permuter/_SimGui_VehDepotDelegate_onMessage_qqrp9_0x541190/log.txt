@@ -1,0 +1,5 @@
+start _SimGui_VehDepotDelegate_onMessage_qqrp9_0x541190: exact False, same size True, -S 100.0%, raw 95.2%
+round 1: 14 candidates
+round 2: 42 candidates
+round 3: 38 candidates
+best: (none) -> exact False same size True -S 100.0 raw 95.2 (start -S 100.0 raw 95.2); body in -

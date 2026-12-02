@@ -1,0 +1,4 @@
+start _SimGui_VehLabDelegate_onDialogPop_qqrp1_0x540f50: exact True, same size True, -S 100.0%, raw 100.0%
+round 1: 12 candidates
+EXACT after 
+best: (none) -> exact True same size True -S 100.0 raw 100.0 (start -S 100.0 raw 100.0); body in -
