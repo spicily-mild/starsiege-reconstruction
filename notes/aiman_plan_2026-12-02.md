@@ -74,7 +74,16 @@ the checkpoint taken; the lead's accept and record steps are about ten requests 
 The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B left: aiTick, acquire, fire, target, retreat; x87 too;
 `recon/notes/reports/veh2_2026-11-21.md`, `veh3_2026-11-21.md`). It reads this file's members, so it comes after and gets its own plan.
 
-## Owner's decisions (asked 2026-12-02)
+## Owner's decisions (asked 2026-12-02; answered the same day: "All" = yes to the three recommendations)
 1. Runs 0-2 now as the S1 line, before SmkCinDelegate? Recommended: yes.
 2. The checkpoint after run 3 as written (reading runs if the large float code does not match)? Recommended: yes.
 3. The Vehicle-side AI functions as a second plan after this file closes? Recommended: yes.
+
+## Progress
+- Run 0 (lead, 2026-12-02): brief regenerated (`make_brief.py Redbook 0x425c98 0x42dafc` -> work/briefs/Redbook.md, 77 functions; its
+  "Tribes relatives" names redbook.cpp, a false lead of the old label). **The event of finding 1 is Tribes' `SimMessageEvent`**
+  (`tables/rtti_classes_retail.csv`: 0x6b51bc Persistent::Base, 0x6b51e0 SimEvent, 0x6b5544 SimMessageEvent, 36 B): an engine class with
+  its inline constructor in the Tribes header, already built inline by swapped files (PlayerManager_wpm*.cpp, Weapon_c.cpp,
+  simShape.cpp): run 2 copies their form, there is no class to decide. The "same global" blockmap printed (`\OV`) is the first slot of
+  such a vtable (0x564f5c) read as a string, so it marks any SimEvent-derived event built inline, not one class.
+- Run 1: agent `aiman5` launched 2026-12-02 (report recon/notes/reports/aiman5_2026-12-02.md).
