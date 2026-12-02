@@ -6499,3 +6499,27 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **For run 3:** 0x4270b8 and 0x42752c are siblings (same opening apart from frame offsets), 0x427948 is not (ratio of the normalised
   retail text 0.10 to 0.13 against 0.49): write one, derive ONE. The plan's finding 4 said two.
 - Owner's word this session, after the /clear: "Continue the AI pilot stuff".
+
+## 2026-12-02 (147th, third /clear): AI pilot run 1b by the lead: the header holds the ten member structs, the constructor is in
+- **Result:** `recon/include/aiManeuver_p.h` (private) now declares the pilot object's members as ten structs (instances `self` +0x0c,
+  `goal` +0x44, `tgt` +0x78, `avoid` +0xa0, `man` +0xe4, `st100` +0x100, `st170` +0x170, `st17c` +0x17c, `fl194` +0x194, `fl198` +0x198;
+  struct and instance names are GUESSES 0.2, `sources.py localNav obstacle`: no source of ours names any of it); the member names are
+  unchanged. The constructor 0x425c98 is in the relink as `aiManeuver_p30.cpp` (284 B with padding). Gate: `tools/check_full`:
+  `PREP: 0 of 1136 swaps fail`, `1136 recon files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`;
+  BYTES matching 1802796 of 2774280 (64.982%).
+- **The plan's open question is answered: `group.member` compiles to the same bytes as the flat member** in Borland 5.02 here: all 24
+  swapped parts of the file passed `swap_preflight.py` after the respelling, none needed a change. No agent was used: the respelling
+  was one script (`recon/program/tools_aiman5/flat_to_structs.py`: code tokens only, comments and strings stay; 401 lines in 29 files)
+  and one preflight loop; about 25 requests of the lead instead of an agent run.
+- **Member types decided from retail on the way** (`retdis.py 0x425c98 0x42dafc`, accesses per offset): +0x100 is a `BitSet32` (retail
+  tests and sets single bits, `test byte [ebx+0x100], 4`, `or dword [esi+0x100], 0x80/0x200/0x400`; its constructor is the 0 retail
+  stores first); +0x17c is an int state and +0x180, +0x188 are two float pairs stored together (0x42d2cc-0x42d352; the x, y of the
+  goal point are copied into +0x180): two `Point2F` (GUESS 0.3), which also gives that struct the inline constructor the constructor's
+  early `lea` needs (the clone had a Point3F at +0x17c: wrong place, same effect); +0xd8 is a `Point3F` (0x42a018 takes its dot
+  product, 0x42a1e0 fills it with getRow(1)): the stand-in `Int3c` and two casts are gone (W-066, written resolved;
+  placeholder_names.csv two rows). blockers.csv: the constructor's row removed (solved).
+- **Measured, not caused by this run:** the draft p17 (0x426ca4) reads 94.0% strict, also as committed with the committed header pasted
+  in (`work/aiman1b/head`); its comment and STATUS said 98.9% (an earlier spelling or header state). p29 (0x426e54) 98.3%, p24 exact.
+  The draft `aiManeuver.cpp` does not compile (`sub_4260ec` with an older parameter order: stale copies of functions that now live in
+  parts); the plan's run 8 puts it in order, nothing in the relink reads it.
+- Owner's word: "Continue".

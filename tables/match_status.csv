@@ -823,7 +823,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x425c5c,,class:Redbook,20,matching,100.0,0,,integration-relink,0
 0x425c70,,class:Redbook,12,matching,100.0,0,,integration-relink,0
 0x425c7c,,class:Redbook,28,matching,100.0,0,,integration-relink,0
-0x425c98,,class:Redbook,284,unstarted,,0,,,0
+0x425c98,,class:Redbook,284,matching,100.0,0,,integration-relink,0
 0x425db4,,class:Redbook,200,matching,100.0,0,,integration-relink,0
 0x425e7c,,class:Redbook,52,matching,100.0,0,,integration-relink,0
 0x425eb0,,class:Redbook,204,matching,100.0,0,,integration-relink,0
