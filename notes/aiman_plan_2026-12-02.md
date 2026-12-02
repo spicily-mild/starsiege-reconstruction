@@ -128,3 +128,7 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   +0x78..+0x8c carry their data-script names (minPosVel, maxForPosVel, maxRevPosVel, minRotVel, maxRVSlow, maxRVDelta).
 - Run 4 takes 0x427d30 (648 B, not worked; the two 0x70-byte records) first, then 0x428d34 (`bool sub_428d34(float t)`, called by p35/p36),
   0x427fb8, 0x428668.
+- **Run 4 DONE (agent `aiman8`, 57 requests, 5.4M read; accepted 2026-12-02; report `recon/notes/reports/aiman8_2026-12-02.md`): p38 0x427d30 exact and
+  in the relink (648 B: the probe fan, left and right rays 10 degrees apart, up to 17 pairs), 1141 files, 65.101%.** p39 0x427fb8 (a free function
+  `(Vehicle *, Vehicle *)`, called only by 0x428668) 88.7%, at its stop rule: retail copies a returned Point2F once into m_hyp's by-value parameters,
+  ours twice. 0x428d34 and 0x428668 NOT WORKED: **run 4b, agent `aiman9`** (p40, p41). Header: structs NavHit, NavProbe, Obj80, Obj44View; quirk C114.

@@ -13,17 +13,14 @@ void Navigator::sub_427d30()
    NavRay out;
    NavHit h;
    l.angle = 0.17453292f;
-   l.seen = false;
-   l.hit = false;
+   l.hit = l.seen = false;
    l.tSeen = 0.0f;
    l.ray.start.set(-self.unk10f * 0.5f, 0.0f, st100.unk16c);
    r.angle = -0.17453292f;
-   r.seen = false;
-   r.hit = false;
+   r.hit = r.seen = false;
    r.tSeen = 0.0f;
    r.ray.start.set(self.unk10f * 0.5f, 0.0f, st100.unk16c);
-   int i = 0;
-   do
+   for (int i = 0; i < 17; i++)
    {
       if (!sub_427ca0(&l.ray, &h, l.angle, &out))
       {
@@ -60,9 +57,8 @@ void Navigator::sub_427d30()
       }
       r.nearest = h;
       r.hit = true;
-      r.angle = r.angle - 0.17453292f;
-      i++;
-   } while (i < 17);
+      r.angle -= 0.17453292f;
+   }
    avoid.unkC4 = ((Obj44View *)self.vehicle)->p44->f80;
    unk00 = 0;
    unk04 = 0;

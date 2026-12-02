@@ -60,7 +60,8 @@ struct ManeuverZone
 // maxRevPosVel; hercRot 1-3 = minRotVel, maxRVSlow, maxRVFast; loader retail 0x4144a7-0x41454d; sources.py maxForPosVel). GUESS 0.6: the columns are
 // the developers' names, the members' own names are not in the exe. +0x8c holds maxRVFast - maxRVSlow (0x414544 `fsub [+0x88]`), both in radians
 // (x the constant 0x4188cc), so it is spelled maxRVDelta (GUESS 0.3). (was f78, f7c, f80, f84, f88, f8c; tables/placeholder_names.csv)
-class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float minPosVel; float maxForPosVel; float maxRevPosVel, minRotVel; float maxRVSlow, maxRVDelta; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
+// aiman8: +0x54 read by 0x427fb8 (GUESS 0.2 name unk54, a radius-like float)
+class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x54 - 4]; float unk54; char pad58[0x78 - 0x58]; float minPosVel; float maxForPosVel; float maxRevPosVel, minRotVel; float maxRVSlow, maxRVDelta; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
 class HercDefinition : public VehicleDefinition { public: int pad188; float f18c, f190; char pad194[0x1a8 - 0x194]; };   // retail RTTI 424 B; +0x18c/+0x190 read by 0x42a0f4 (GUESS names)
 
 struct Obj80 { char pad00[0x80]; float f80; };   // aiman8 GUESS 0.2: the object at Vehicle+0x44 (0x427d30 reads a float at +0x80; maxRevPosVel-like; type unknown)
@@ -69,6 +70,8 @@ struct Obj3cView { char pad[0x3c]; unsigned char f3c; };   // aiman4 GUESS: the 
 class Vehicle : public SimMovement
 {
 public:
+   Point2F pos2() { return Point2F(getTransform().p.x, getTransform().p.y); }        // aiman8 GUESS: planar position/velocity, copied through a return temporary by 0x427fb8
+   Point2F vel2() { return Point2F(getLinearVelocity().x, getLinearVelocity().y); }
    float getPrimaryRange();   // 0x479374 (vehicle_p.h; vehicle_p1e.cpp)
    int bit3c() { return ((Obj3cView *)this)->f3c & 1; }
    char pad1fc[0x204 - 0x1fc];
