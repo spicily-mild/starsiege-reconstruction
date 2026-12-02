@@ -6637,3 +6637,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   The private `datcs_columns.csv` was written again by the same run: 1 stand-in row left of 11 (the headers took data-script names since).
 - aiman9 2026-12-02: AI pilot run 4b: 0x428d34 exact (1288 B, p40, in the relink); 0x428668 97.3% strict, 99.0% under -S (register-only, p41, not
   swapped); NavHit now has Point3F normal/pos, State100 holds three hit records
+- **Run 4b accepted (`accept_run.py aiman9 --all`, `record_run.py aiman9`):** `aiManeuver_p40.cpp` 0x428d34 (1,288 B) in the relink: gate `1142 recon
+  files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1807364 of 2774280 (65.147%). p41 0x428668 stays a
+  draft at 97.3% strict (99.0% -S), at its stop rule. **Run 5 started, agent `aiman10`** (sonnet matcher; 0x42d16c -> p43 first, then 0x4294e8 -> p42;
+  told to stop at about 55 requests; report `recon/notes/reports/aiman10_2026-12-02.md`).
