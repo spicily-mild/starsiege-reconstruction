@@ -5,16 +5,18 @@
 #include <ml.h>
 #include <tvector.h>
 
-extern Vector<int> aiIntList;   // retail 0x71e474 (GUESS name)
+class SimObject;
+extern VectorPtr<SimObject *> aiObjList;   // retail 0x71e474 (was `Vector<int> aiIntList`; lead 2026-12-02: the objects local navigation ignores, a VectorPtr by the
+                                           // loop form of 0x42a1e0 (aiManeuver_p15.cpp); still SAME-SHAPE with this type. Name GUESS 0.3)
 
 // 0x42d880
-void aiIntPush(int x)
+void aiIntPush(SimObject *x)   // called by the console command localNavIgnoreObject (HercPlugin 0x4a8bb0) with the found object
 {
-   aiIntList.push_back(x);
+   aiObjList.push_back(x);
 }
 
 // 0x42d8b8
 void aiIntClear()
 {
-   aiIntList.clear();
+   aiObjList.clear();
 }

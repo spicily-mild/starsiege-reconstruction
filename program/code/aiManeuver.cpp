@@ -315,25 +315,25 @@ void Navigator::sub_42a4f4(NavCommand *c, int unk)
 }
 
 // 0x42a728 (run the code of the current maneuver)
-void Navigator::sub_42a728()
+void Navigator::sub_42a728(bool first)
 {
    switch (maneuver)
    {
-      case 1: sub_42af98(); break;
-      case 2: sub_42af78(); break;
-      case 3: sub_42b460(); break;
-      case 4: sub_42c480(); break;
-      case 5: sub_42b700(); break;
-      case 6: sub_42cb64(); break;
+      case 1: sub_42af98(first); break;
+      case 2: sub_42af78(first); break;
+      case 3: sub_42b460(first); break;
+      case 4: sub_42c480(first); break;
+      case 5: sub_42b700(first); break;
+      case 6: sub_42cb64(first); break;
    }
 }
 
 // 0x42af78 (maneuver 2, Snipe: GUESS)
-void Navigator::sub_42af78()
+void Navigator::sub_42af78(bool first)
 {
    unk195 = true;
    unk74 = 5.0f;
-   sub_42a890(150.0f, 350.0f);
+   sub_42a890(first, 150.0f, 350.0f);
 }
 
 // 0x42b44c

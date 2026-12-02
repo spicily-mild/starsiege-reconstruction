@@ -3,6 +3,14 @@
 // What the class is: the object at Vehicle+0x2f4 (vehicleOrders.h and vehicle_p.h call it "Navigator", GUESS 0.3; the brief called the
 // file "Redbook" by mistake). It holds an AI pilot's current goal (a point or an object to follow/attack, +0x54 mode, +0xe4 maneuver 0..7:
 // 0 No Maneuver, 1 StraightIn, 2 Snipe, 3 Ram, 4 Strafe, 5 Flank, 6 Circle, 7 Formation: the strings of 0x42d078) and steers its vehicle.
+// LAYOUT FINDING (lead, 2026-12-02): the constructor is EXACT (strict try_func.py, 281 of 281 B) as a clone class in
+// recon/program/tools_aiman5/code/ctor_nested.cpp: TEN NAMED MEMBER STRUCTS (+0x0c 0x38, +0x44 0x34, +0x78 0x28, +0xa0 0x44, +0xe4 0x1c,
+// +0x100 0x70, +0x170 0xc, +0x17c 0x18, +0x194 4, +0x198 2), the body one `memset(&member, 0, sizeof(member))` each in the order
+// 0c, 44, 78, a0, 100, e4, 170, 17c, 194, 198, then the scalar stores. The addresses retail loads early (+0x44, +0x78, +0xa0, +0x17c)
+// are those of the structs that hold a class with an (empty) inline constructor, a Point3F (pos44, pos80, unkD8): the implicit member
+// constructor computes the address and the memset reuses it. The struct at +0x100 starts with a member whose constructor stores 0
+// (a BitSet32 in the clone). NOT yet applied to this header: every part spells the members flat; the conversion is one job
+// (rename `x` to `group.x` in every part, all swapped parts must stay exact), then the constructor goes in as a part.
 // No RTTI of its own and no virtual function: no vtable. The constructor 0x425c98 clears it in ten memset runs (sizes 0x38 @0xc, 0x34 @0x44,
 // 0x28 @0x78, 0x44 @0xa0, 0x70 @0x100, 0x1c @0xe4, 0xc @0x170, 0x18 @0x17c, 4 @0x194, 2 @0x198): the class is 0x19c bytes -- GUESS:
 // nested structs with inline constructors in the original (retail keeps the member addresses in registers); flat members here.
@@ -120,7 +128,7 @@ class Navigator
 public:
    float unk00;              // +0x00 (float: 0x426ca4 writes it)
    float unk04;              // +0x04 (turn rate -1..1, 0x426ca4)
-   bool  unk08;              // +0x08
+   bool  unk08;              // +0x08 (written by the console command `localNavIgnoreEverything(%object, t/f); causes %object to ignore all obsticles`, HercPlugin retail 0x4a8d99 false / 0x4a8dab true; tested by 0x42a1e0; 1999 name candidate ignoreEverything, GUESS 0.5; lead 2026-12-02)
    char  pad09[0xc - 9];
    Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
    int   unk10;              // +0x10 (set by 0x42a0f4)
@@ -190,14 +198,14 @@ public:
    void  sub_429478();                // 0x429478
    void  sub_42a4b4(SimObject *obj);  // 0x42a4b4 (as vehicle_p.h)
    void  sub_42a4f4(NavCommand *c);   // 0x42a4f4
-   void  sub_42a728();    // 0x42a728 (retail switches on ecx, ours on edx: functional only)
-   void  sub_42af78();                // 0x42af78
-   void  sub_42af98();                // 0x42af98
-   void  sub_42b460();                // 0x42b460
-   void  sub_42b700();                // 0x42b700
-   void  sub_42c480();                // 0x42c480
-   void  sub_42cb64();                // 0x42cb64
-   void  sub_42a890(float a, float b);                // 0x42a890
+   void  sub_42a728(bool first);      // 0x42a728 (the maneuver switch; EXACT since 2026-12-02: it hands the bool of its callers (0x42923c `mov dl,1`, 0x429e54 `xor edx,edx`) on to each step, which keeps edx and puts the switch value in ecx as retail does; without the argument it was register-only, 88.2%. `first` GUESS 0.2)
+   void  sub_42af78(bool first);      // 0x42af78 (the step of maneuver 2 Snipe: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
+   void  sub_42af98(bool first);      // 0x42af98 (the step of maneuver 1 StraightIn: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
+   void  sub_42b460(bool first);      // 0x42b460 (the step of maneuver 3 Ram: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
+   void  sub_42b700(bool first);      // 0x42b700 (the step of maneuver 5 Flank: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
+   void  sub_42c480(bool first);      // 0x42c480 (the step of maneuver 4 Strafe: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
+   void  sub_42cb64(bool first);      // 0x42cb64 (the step of maneuver 6 Circle: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
+   void  sub_42a890(bool first, float a, float b);   // 0x42a890 (the body of the Snipe step: 0x42af78 calls it with 150, 350; it stores dl at entry)
    void  sub_42b44c();                // 0x42b44c
    void  sub_429e54(int a, int b);    // 0x429e54 (as vehicle_p.h)
    void  sub_427d30();                // 0x427d30
