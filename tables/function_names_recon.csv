@@ -2842,3 +2842,4 @@ addr,name,confidence,evidence
 0x42d698,Navigator::speedModeName,30,exact recon (recon/program/code/aiManeuver_p25.cpp); guess from retail use
 0x42d6c8,Navigator::debugDump,30,exact recon (recon/program/code/aiManeuver_p25.cpp); guess from retail use
 0x425c98,Navigator::Navigator,30,"exact recon (recon/program/code/aiManeuver_p30.cpp); the constructor: ten member structs, one memset each; class name a guess"
+0x425f7c,Navigator::setManeuver,30,exact recon (recon/program/code/aiManeuver_p31.cpp); guess from retail use

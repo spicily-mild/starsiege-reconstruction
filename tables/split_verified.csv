@@ -85,6 +85,7 @@ recon/program/code/PlayerManager_pl.cpp,PlayerManager_pl.obj,0x42286c,0x422974,,
 recon/program/code/helperSet_425ba4.cpp,helperSet_425ba4.obj,0x425ba4,0x425c98,,,1
 recon/program/code/aiManeuver_p30.cpp,aiManeuver_p30.obj,0x425c98,0x425db4,,,1
 recon/program/code/aiManeuver_p1.cpp,aiManeuver_p1.obj,0x425db4,0x425f7c,,,1
+recon/program/code/aiManeuver_p31.cpp,aiManeuver_p31.obj,0x425f7c,0x4260cc,,,1
 recon/program/code/aiManeuver_p2.cpp,aiManeuver_p2.obj,0x4260cc,0x4260ec,,,1
 recon/program/code/aiManeuver_p20.cpp,aiManeuver_p20.obj,0x4260ec,0x4262a4,,,1
 recon/program/code/aiManeuver_p3.cpp,aiManeuver_p3.obj,0x4262a4,0x426310,,,1

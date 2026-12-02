@@ -6534,3 +6534,16 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   go through the member in one block (nested or sibling inline members of Vehicle, an accessor `getDef()`, a one-use inline
   `def->maxSpeed()`): Borland unifies those. Not unified: a pointer variable or inline temp set in an earlier block. 0x426e54
   (p29, 610 B, 98.3%) has the same open point and takes the same answer when it is found.
+- **Run 2 (agent `aiman6`, sonnet, 80 requests, 8.4M read; accepted with `accept_run.py aiman6 --all`, recorded with `record_run.py`):**
+  `Navigator::setManeuver` 0x425f7c (335 B) is in the relink as `aiManeuver_p31.cpp`: gate `1137 recon files swapped in at once ...
+  0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1803132 of 2774280 (64.995%). It builds a `SimMessageEvent` inline
+  (message 0x13, once, for vehicles whose definition byte +0x110 is set) and posts it through slot 0x54; its distance is `m_distf`
+  (retail calls `lenf` 0x64d6cd: `try_func.py` masks fixups, only the relink showed it). **0x42923c (572 B, p32) and 0x42b460 (672 B,
+  the Ram step, p34) are strict-exact and NOT in the relink:** they build `LocalNavigationArrivedEvent` on the stack with its inline
+  constructor, so the part emits the event's vtable, type descriptor and destructor as communals (quirk C49); `relink_triage.py`
+  reported unresolved externals and 128 B of code growth before 0x4294e8; `find_pins.py` names `@$xt$27LocalNavigationArrivedEvent
+  42d988`; the destructor 0x42d96c and the vtable 0x6b9090 are not pinned yet. ONE blockers.csv row (1,244 B). 0x429e54 (448 B, p33:
+  the per-tick step, builds `LocalNavigationTimedOutEvent`) is `functional` (funcdiff -S identical, strict 95.8%: the register of
+  the zeroes in the inline event constructor; functional.csv row). 0x427d30 not worked (needs two record structs of about 0x70 B).
+  The two events live in a new private header `recon/include/aiManeuverEv_p.h`. On the agent's request the lead gave
+  `sub_426ca4` its two-parameter form `(bool, float)` (retail's callers do not set ecx) and put the look's 99.3% spelling into p17.
