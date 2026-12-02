@@ -1,0 +1,39 @@
+01 control: plain members
+02 def->rotVel(frac)
+03 free (frac, d)
+04 free (d, frac)
+05 free (frac, const Def &)
+06 f7c through another pointer type
+07 arrays pos[3], rot[3]
+08 nested structs pos, rot
+09 nested rot.at(frac)
+10 two statements
+11 part374.rotVel(speed, three floats)
+12 part374.rotVelD(speed, def)
+13 part374.rotVelR(speed, three const float &)
+14 def->rotVel(ABS / def->maxFor())
+15 part374.rotVelD2(speed / maxFor, def): abs inside
+16 absF inline + free (frac, d)
+17 getDef()->f7c, others direct
+18 nested cast accessor for f7c
+19 all three through getDef()
+20 f8c, f88 through getDef()
+21 def->vel(true): this used twice, folds
+22 free velF(def, true)
+23 f7c in a base class of the definition
+24 base-class inline maxFor()
+25 def->rotVel(ABS / def->vel(true))
+26 def->fracOf(ABS) by value
+27 Vehicle::speedFrac() inline
+28 free fracF(ABS, def)
+29 def->pv(1): array through an inline with an index parameter
+30 free pvF(def, 1)
+31 Vehicle::maxVel(1) -> def->pos[i]
+33 (&def->f78)[1]
+34 pos[static const int]
+35 pos[enum]
+45 def->maxFor() returns float &
+46 getDef() returns Def &, f7c only
+47 getDef() &, f8c and f88
+48 getDef() &, all three
+49 Vehicle::maxFor() returns float &

@@ -26,7 +26,7 @@ bool Navigator::sub_42a30c()
       }
       return false;
    }
-   float f = self.vehicle->def->f80;
+   float f = self.vehicle->def->maxRevPosVel;
    if (f == 0.0f)
       return false;
    return goal.unk64 / -f <= 5.0f;

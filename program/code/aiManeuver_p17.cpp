@@ -1,5 +1,5 @@
 // Reconstruction (DRAFT partial file p17 of aiManeuver.cpp, Starsiege-only AI pilot maneuver file): retail 0x426ca4. GUESS names 0.2.
-// 0x426ca4 is 94.0% strict as this file stands (measured 2026-12-02, before and after the header took its ten structs; 98.9% was an earlier state) (retail loads Vehicle::def twice, eax for the f7c divide and ecx for f8c/f88; every spelling tried gives one load or a spill).
+// 0x426ca4 is 94.0% strict as this file stands (measured 2026-12-02, before and after the header took its ten structs; 98.9% was an earlier state) (retail loads Vehicle::def twice, eax for the maxForPosVel divide and ecx for maxRVDelta/maxRVSlow; every spelling tried gives one load or a spill).
 #include "aiManeuver_p.h"
 #include <math.h>
 
@@ -26,7 +26,7 @@ void Navigator::sub_426ca4(bool b, float v)
       Vehicle *veh = self.vehicle;
       float r;                              // declared before f: retail's slots (r [ebp-0x14], f [ebp-0x18]) and no spill
       VehicleDefinition *d = veh->def;      // a pointer VARIABLE gives retail's second load of the definition (ecx); retail loads it AFTER the |speed| test (open)
-      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c * d->f8c + d->f88) * veh->part374.f14;
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->maxForPosVel * d->maxRVDelta + d->maxRVSlow) * veh->part374.f14;
       r = f < 1.7453293f ? f : 1.7453293f;
       if (r == 0.0f)
          unk04 = 0.0f;

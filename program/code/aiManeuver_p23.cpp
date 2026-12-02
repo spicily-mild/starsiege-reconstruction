@@ -14,7 +14,7 @@ void Navigator::sub_42a0f4(Vehicle *v, bool b, int x)
    HercDefinition *herc = dynamic_cast<HercDefinition *>(def);
    if (herc)
    {
-      float s = herc->f7c;
+      float s = herc->maxForPosVel;
       self.f18 = (herc->f18c - 0.01f) / s;
       self.f1c = (herc->f190 - 0.01f) / s;
       self.f20 = 1.0f;
@@ -33,7 +33,7 @@ void Navigator::sub_42a0f4(Vehicle *v, bool b, int x)
    }
    self.f24 = 1.0f;
    self.f34 = -1.0f;
-   self.f38 = 1.0f / def->f7c;
-   self.f3c = def->f78;
+   self.f38 = 1.0f / def->maxForPosVel;
+   self.f3c = def->minPosVel;
    self.f40 = self.f3c * self.f38;
 }

@@ -119,3 +119,12 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   0x42923c and 0x429e54 call `sub_42a728(true)` / `(false)`; 0x42b460 is the Ram step and takes the bool. Run 3: 0x4270b8 and 0x42752c
   are siblings, 0x427948 is NOT (finding 4 corrected). Runs 6-7: the steps by id are 1 StraightIn 0x42af98, 2 Snipe 0x42af78 -> 0x42a890
   (150, 350), 3 Ram 0x42b460, 4 Strafe 0x42c480, 5 Flank 0x42b700, 6 Circle 0x42cb64, each with a bool argument.
+- **Run 3 DONE (agent `aiman7`, accepted 2026-12-02; report `recon/notes/reports/aiman7_2026-12-02.md`): p36 0x42752c exact and in the relink
+  (1,052 B), 1140 files, 65.077%. CHECKPOINT PASSED** (one exact, p35 0x4270b8 at 99.7%): runs 4-7 stay matching runs. p37 0x427948 93.7% strict,
+  99.6% -S (registers of the two parameters). The report's thirteen x87 forms go into every later prompt (its section "x87 forms").
+- **The turn-rate inline (lead, 2026-12-02): one blocker for p35, p17 and p29 (2,182 B)**, 21 retail sites over the AI, Tank and Herc files;
+  at its stop rule (66 spellings; `tables/blockers.csv`, quirk C113, `recon/program/tools_aiman5/turnlimit/`). A later run that meets the
+  expression writes `veh->turnLimit()` with the pointer-variable form of p17/p35 and moves on: no variants on it. The definition's fields
+  +0x78..+0x8c carry their data-script names (minPosVel, maxForPosVel, maxRevPosVel, minRotVel, maxRVSlow, maxRVDelta).
+- Run 4 takes 0x427d30 (648 B, not worked; the two 0x70-byte records) first, then 0x428d34 (`bool sub_428d34(float t)`, called by p35/p36),
+  0x427fb8, 0x428668.

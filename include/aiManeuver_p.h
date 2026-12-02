@@ -32,7 +32,7 @@
 float tmatHeading(TMat3F *tm);   // 0x4793e0 (as tank_p.h: the heading of a transform; GUESS 0.2)
 class Navigator;
 // GUESS 0.2: the probe/ray record 0x427ca0 fills (+0xc: a Point3F), passed on to 0x428668
-struct NavRay { char pad00[0xc]; Point3F p; };
+struct NavRay { Point3F start; Point3F p; };   // aiman7: the first 0xc bytes are a Point3F (0x427948 reads them as the ray's start: p minus start is the direction; was char pad00[0xc])
 // GUESS 0.2: the command record sub_42a4f4 reads (kind +0x20: 1 point, 2 follow object, 3 attack, 4 aim)
 struct NavCommand
 {
@@ -52,7 +52,11 @@ struct ManeuverZone
 };
 // (was VehicleDef; renamed so the dynamic_cast descriptor is the retail @$xt$17VehicleDefinition) object at Vehicle+0x204 (as vehicleOrders.h), now polymorphic as in retail (0x42a0f4 dynamic_casts it; RTTI VehicleDefinition 392 B = 0x188, HercDefinition 424 B,
 // PlayerManager.cpp): the vtable pointer sits at +0, the swapped parts only use the members at their old offsets (aiman4: pad4 + virtual dtor added, offsets unchanged)
-class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float f78; float f7c; float f80, f84; float f88, f8c; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
+// +0x78..+0x8c are named after the 1999 data-script columns that fill them (tables/datcs_columns.csv: hercPos 2-4 = minPosVel, maxForPosVel,
+// maxRevPosVel; hercRot 1-3 = minRotVel, maxRVSlow, maxRVFast; loader retail 0x4144a7-0x41454d; sources.py maxForPosVel). GUESS 0.6: the columns are
+// the developers' names, the members' own names are not in the exe. +0x8c holds maxRVFast - maxRVSlow (0x414544 `fsub [+0x88]`), both in radians
+// (x the constant 0x4188cc), so it is spelled maxRVDelta (GUESS 0.3). (was f78, f7c, f80, f84, f88, f8c; tables/placeholder_names.csv)
+class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float minPosVel; float maxForPosVel; float maxRevPosVel, minRotVel; float maxRVSlow, maxRVDelta; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
 class HercDefinition : public VehicleDefinition { public: int pad188; float f18c, f190; char pad194[0x1a8 - 0x194]; };   // retail RTTI 424 B; +0x18c/+0x190 read by 0x42a0f4 (GUESS names)
 
 struct Obj3cView { char pad[0x3c]; unsigned char f3c; };   // aiman4 GUESS: the byte at +0x3c of a Vehicle (inherited from the SimMovement/SimContainer/SimNetObject chain; member unknown, bit 1 read by 0x42a018)
@@ -99,7 +103,12 @@ public:
    char pad3a0[0x504 - 0x3a0];
    float speed504;           // +0x504 (read by 0x426ca4; GUESS 0.2)
    // inline in retail 0x426e54 (GUESS name 0.2: the turn rate limit of the vehicle at its current speed; 0x426ca4 spells it out the same way)
-   float turnLimit() { return ((speed504 > 0.0f ? speed504 : -speed504) / def->f7c * def->f8c + def->f88) * part374.f14; }
+   // = (maxRVSlow + |speed| / maxForPosVel * (maxRVFast - maxRVSlow)) * part374.f14, and EVERY retail site then clamps it to 1.7453293 (100 degrees)
+   // through a stack temporary: one inline of the 1999 Vehicle header, 21 sites (AI 0x426d80 0x426f6c 0x4272d8; Tank 0x4337d2 0x433998 0x433a7b 0x433b8f
+   // 0x433c37; Herc 0x49d2cc 0x49d412 0x49d4ba 0x49ff69 0x49ffd3 0x4a00de 0x4a0148 0x4a12fc 0x4a135f 0x4a1734 0x4a1797 0x4a18e4 0x4a194e). Open at all of
+   // them: retail loads `def` twice back to back AFTER the |speed| test (eax for maxForPosVel, ecx for the other two); 66 spellings give one load, or
+   // two with one before the test (tables/blockers.csv; recon/program/tools_aiman5/turnlimit/).
+   float turnLimit() { return ((speed504 > 0.0f ? speed504 : -speed504) / def->maxForPosVel * def->maxRVDelta + def->maxRVSlow) * part374.f14; }
    char pad508[0x750 - 0x508];
    BitSet32 orderFlags;      // +0x750 (vehicleOrders.h: bit 0x200 = ZigZag order, tested by 0x42d834)
 };
@@ -120,6 +129,9 @@ struct NavShapeObj : public SimMovement
    char pad600[0xc88 - 0x600];
    float angleC88;                  // +0xc88 (type 0x200000 objects: an angle added to the heading, read by 0x42a574: GUESS 0.2)
 };
+
+// aiman7 GUESS 0.2: the object State100::ptr104 points to (0x42752c: a divisor float at +0x10, a Point3F at +0x14)
+struct Nav104 { char pad00[0x10]; float f10; Point3F p14; };
 
 class Navigator
 {
@@ -164,7 +176,7 @@ public:
       int   unk94;              // +0x94
       ManeuverZone *zone98;     // +0x98
       bool  unk9c;              // +0x9c
-      char  pad9d;
+      bool  unk9d;              // +0x9d (tested by 0x4270b8; was pad9d, aiman7)
       bool  unk9e;              // +0x9e
       bool  unk9f;              // +0x9f
    } tgt;
@@ -201,7 +213,10 @@ public:
    struct State100           // +0x100, 0x70 B (purpose not read yet)
    {
       BitSet32 unk100;          // +0x100 (was int: retail tests and sets single bits, 0x427254 `test byte [ebx+0x100], 4`, `or dword [esi+0x100], 0x80`; the constructor stores its 0 first = BitSet32's inline constructor)
-      char  pad104[0x168 - 0x104];
+      Nav104 *ptr104;           // +0x104 (aiman7: an object with a float at +0x10 and a Point3F at +0x14, read by 0x42752c; GUESS 0.2)
+      char  pad108[0x12c - 0x108];
+      float f12c[3];            // +0x12c (aiman7: three floats read as a Point3F by 0x42752c; not a Point3F member so the constructor 0x425c98 stays as it is)
+      char  pad138[0x168 - 0x138];
       float unk168, unk16c;     // +0x168, +0x16c
    } st100;
    struct State170           // +0x170, 0xc B
@@ -243,6 +258,9 @@ public:
    void  sub_42b44c();                // 0x42b44c
    void  sub_429e54(int a, int b);    // 0x429e54 (as vehicle_p.h)
    void  sub_427d30();                // 0x427d30
+   void  sub_427948(SimContainer *obj, NavRay *ray);   // 0x427948 (GUESS 0.2: aiman7; the caller 0x427d30 passes the NavRay records)
+   bool  sub_428d34(float t);         // 0x428d34 (GUESS 0.2; aiman7: eax this, one float on the stack, bool in al; declared only)
+   void  sub_42d16c();                // 0x42d16c (GUESS 0.2; aiman7: declared only)
    void  sub_4260cc();                // 0x4260cc
    void  sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (GUESS 0.2: attach to a vehicle, derive the limits from its definition)
    void  sub_42a018();                // 0x42a018 (GUESS 0.2)
@@ -262,7 +280,7 @@ public:
    bool  sub_42a574();                // 0x42a574 (GUESS 0.2)
    void  sub_426e54(float v);         // 0x426e54 (GUESS 0.2; sibling of sub_426ca4)
    void  sub_426ca4(bool b, float v);   // 0x426ca4 (GUESS 0.2; was (bool b, int unusedCx, float v): retail's callers do not set ecx and a float is a stack parameter anyway, aiman6 2026-12-02)
-   float targetSpeed() { Vehicle *v = self.vehicle; return v->part374.accel() > v->def->f7c ? v->def->f7c : v->part374.accel(); }   // inlined twice-evaluated min of retail 0x42d6c8 (GUESS 0.2)
+   float targetSpeed() { Vehicle *v = self.vehicle; return v->part374.accel() > v->def->maxForPosVel ? v->def->maxForPosVel : v->part374.accel(); }   // inlined twice-evaluated min of retail 0x42d6c8 (GUESS 0.2)
    const char *maneuverName();        // 0x42d078 (GUESS 0.4: the strings StraightIn/Snipe/Ram/Strafe/Flank/Circle/Formation; ids at +0xe4)
    const char *speedModeName();       // 0x42d698 (GUESS 0.3: +0x54 -> Low/Medium/High/Custom/?; the Absolute-line printf of 0x42d6c8 passes it first)
    void  debugDump();                 // 0x42d6c8 (GUESS 0.3: console dump by +0xac: 1 = throttle/target Speed/actual Speed line, 2 = maneuver/target-name/state line)

@@ -1,0 +1,44 @@
+t01 | DIFF 98.6% | compiled 428 B | control: plain members
+t02 | DIFF 99.3% | compiled 432 B | def->rotVel(frac)
+t03 | DIFF 99.3% | compiled 432 B | free (frac, d)
+t04 | DIFF 99.3% | compiled 432 B | free (d, frac)
+t05 | DIFF 99.3% | compiled 432 B | free (frac, const Def &)
+t06 | DIFF 98.6% | compiled 428 B | f7c through another pointer type
+t07 | DIFF 98.6% | compiled 428 B | arrays pos[3], rot[3]
+t08 | DIFF 98.6% | compiled 428 B | nested structs pos, rot
+t09 | DIFF 97.5% | compiled 432 B | nested rot.at(frac)
+t10 | DIFF 94.7% | compiled 432 B | two statements
+t11 | DIFF 92.2% | compiled 428 B | part374.rotVel(speed, three floats)
+t12 | DIFF 91.5% | compiled 428 B | part374.rotVelD(speed, def)
+t13 | DIFF 92.2% | compiled 428 B | part374.rotVelR(speed, three const float &)
+t14 | DIFF 99.3% | compiled 432 B | def->rotVel(ABS / def->maxFor())
+t15 | DIFF 91.2% | compiled 432 B | part374.rotVelD2(speed / maxFor, def): abs inside
+t16 | DIFF 90.2% | compiled 436 B | absF inline + free (frac, d)
+t17 | DIFF 98.6% | compiled 428 B | getDef()->f7c, others direct
+t18 | DIFF 98.6% | compiled 428 B | nested cast accessor for f7c
+t19 | DIFF 98.6% | compiled 428 B | all three through getDef()
+t20 | DIFF 98.6% | compiled 428 B | f8c, f88 through getDef()
+t21 | DIFF 97.5% | compiled 432 B | def->vel(true): this used twice, folds
+t22 | DIFF 97.5% | compiled 432 B | free velF(def, true)
+t23 | DIFF 98.6% | compiled 428 B | f7c in a base class of the definition
+t24 | DIFF 98.6% | compiled 428 B | base-class inline maxFor()
+t25 | DIFF 92.3% | compiled 444 B | def->rotVel(ABS / def->vel(true))
+t26 | DIFF 98.6% | compiled 428 B | def->fracOf(ABS) by value
+t27 | DIFF 98.6% | compiled 428 B | Vehicle::speedFrac() inline
+t28 | DIFF 98.6% | compiled 428 B | free fracF(ABS, def)
+t29 | DIFF 98.6% | compiled 428 B | def->pv(1): array through an inline with an index parameter
+t30 | DIFF 98.6% | compiled 428 B | free pvF(def, 1)
+t31 | DIFF 98.6% | compiled 428 B | Vehicle::maxVel(1) -> def->pos[i]
+t33 | DIFF 98.6% | compiled 428 B | (&def->f78)[1]
+t34 | DIFF 98.6% | compiled 428 B | pos[static const int]
+t35 | DIFF 98.6% | compiled 428 B | pos[enum]
+t40 | DIFF 87.5% | compiled 428 B | 
+t41 | DIFF 87.5% | compiled 428 B | 
+t42 | DIFF 87.5% | compiled 428 B | 
+t43 | DIFF 86.7% | compiled 428 B | 
+t44 | DIFF 87.5% | compiled 428 B | 
+t45 | DIFF 98.6% | compiled 428 B | def->maxFor() returns float &
+t46 | DIFF 98.6% | compiled 428 B | getDef() returns Def &, f7c only
+t47 | DIFF 98.6% | compiled 428 B | getDef() &, f8c and f88
+t48 | DIFF 98.6% | compiled 428 B | getDef() &, all three
+t49 | DIFF 98.6% | compiled 428 B | Vehicle::maxFor() returns float &

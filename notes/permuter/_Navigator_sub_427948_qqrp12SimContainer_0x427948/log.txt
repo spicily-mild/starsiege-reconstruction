@@ -1,0 +1,5 @@
+start _Navigator_sub_427948_qqrp12SimContainer_0x427948: exact False, same size True, -S 99.6%, raw 93.7%
+round 1: 37 candidates
+round 2: 104 candidates
+round 3: 109 candidates
+best: (none) -> exact False same size True -S 99.6 raw 93.7 (start -S 99.6 raw 93.7); body in -
