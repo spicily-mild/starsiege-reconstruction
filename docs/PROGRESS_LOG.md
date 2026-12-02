@@ -6523,3 +6523,14 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   The draft `aiManeuver.cpp` does not compile (`sub_4260ec` with an older parameter order: stale copies of functions that now live in
   parts); the plan's run 8 puts it in order, nothing in the relink reads it.
 - Owner's word: "Continue".
+- **Lead look at 0x426ca4 (432 B; p17, a draft outside the relink) while agent `aiman6` works run 2:** 94.0% -> 99.3% strict
+  (`try_func.py`, scratch copies in `work/aiman1b/v`, 22 spellings in four rounds). What moved it: (1) the clamped limit `r` is
+  declared BEFORE the turn limit `f` (`float r; float f = ..; r = f < 1.7453293f ? f : 1.7453293f;`, or an inline `minF(a, b)` by
+  value: both give retail's slots, r at [ebp-0x14], f at [ebp-0x18], and no spill): 98.6%, 428 B; (2) retail's two loads of the
+  vehicle's definition pointer (eax for the divide by +0x7c, ecx for +0x8c and +0x88) need a pointer VARIABLE for one of them: a
+  named local `VehicleDefinition *d = veh->def;`, or the `this` or a pointer parameter of an inline that uses it twice
+  (`def->turnRate(frac)`), gives two loads and the right size (432 B, 99.3%). Still different: our variable is loaded before the
+  |speed| test, retail loads it after, next to the direct load. What gives ONE load (ruled out): every spelling where both reads
+  go through the member in one block (nested or sibling inline members of Vehicle, an accessor `getDef()`, a one-use inline
+  `def->maxSpeed()`): Borland unifies those. Not unified: a pointer variable or inline temp set in an earlier block. 0x426e54
+  (p29, 610 B, 98.3%) has the same open point and takes the same answer when it is found.
