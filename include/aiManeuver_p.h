@@ -32,7 +32,11 @@
 float tmatHeading(TMat3F *tm);   // 0x4793e0 (as tank_p.h: the heading of a transform; GUESS 0.2)
 class Navigator;
 // GUESS 0.2: the probe/ray record 0x427ca0 fills (+0xc: a Point3F), passed on to 0x428668
-struct NavRay { Point3F start; Point3F p; };   // aiman7: the first 0xc bytes are a Point3F (0x427948 reads them as the ray's start: p minus start is the direction; was char pad00[0xc])
+struct NavRay { Point3F start; Point3F p; };
+// aiman8 GUESS 0.2: the hit record 0x428668 fills (32 B; obj at +0, a time at +0x10), copied whole by 0x427d30
+struct NavHit { SimContainer *obj; int pad04[3]; float t; int pad14[3]; };
+// aiman8 GUESS 0.2: one probe side of 0x427d30 (0x44 B: angle, ray, two flags, the time of the first type-2 hit, the nearest hit)
+struct NavProbe { float angle; NavRay ray; bool hit; bool seen; float tSeen; NavHit nearest; };   // aiman7: the first 0xc bytes are a Point3F (0x427948 reads them as the ray's start: p minus start is the direction; was char pad00[0xc])
 // GUESS 0.2: the command record sub_42a4f4 reads (kind +0x20: 1 point, 2 follow object, 3 attack, 4 aim)
 struct NavCommand
 {
@@ -59,6 +63,8 @@ struct ManeuverZone
 class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float minPosVel; float maxForPosVel; float maxRevPosVel, minRotVel; float maxRVSlow, maxRVDelta; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
 class HercDefinition : public VehicleDefinition { public: int pad188; float f18c, f190; char pad194[0x1a8 - 0x194]; };   // retail RTTI 424 B; +0x18c/+0x190 read by 0x42a0f4 (GUESS names)
 
+struct Obj80 { char pad00[0x80]; float f80; };   // aiman8 GUESS 0.2: the object at Vehicle+0x44 (0x427d30 reads a float at +0x80; maxRevPosVel-like; type unknown)
+struct Obj44View { char pad[0x44]; Obj80 *p44; };
 struct Obj3cView { char pad[0x3c]; unsigned char f3c; };   // aiman4 GUESS: the byte at +0x3c of a Vehicle (inherited from the SimMovement/SimContainer/SimNetObject chain; member unknown, bit 1 read by 0x42a018)
 class Vehicle : public SimMovement
 {
@@ -131,7 +137,7 @@ struct NavShapeObj : public SimMovement
 };
 
 // aiman7 GUESS 0.2: the object State100::ptr104 points to (0x42752c: a divisor float at +0x10, a Point3F at +0x14)
-struct Nav104 { char pad00[0x10]; float f10; Point3F p14; };
+struct Nav104 { SimContainer *obj; char pad04[0xc]; float f10; Point3F p14; };
 
 class Navigator
 {
@@ -148,7 +154,7 @@ public:
    struct Self               // +0x0c, 0x38 B (GUESS: the pilot's own vehicle and its limits)
    {
       Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
-      int   unk10;              // +0x10 (set by 0x42a0f4)
+      union { int unk10; float unk10f; };   // +0x10 (set by 0x42a0f4 from an int parameter; 0x427d30 reads it as a float (fld dword), aiman8 GUESS 0.2)
       bool  unk14;              // +0x14 (tested by 0x426b60)
       char  pad15[0x18 - 0x15];
       float f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c, f40;   // +0x18..+0x40 (0x42a0f4: six limits from the Herc definition or defaults, then a speed ratio; GUESS 0.2)
