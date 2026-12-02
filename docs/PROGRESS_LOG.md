@@ -6689,3 +6689,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   same from outside). `git remote add origin` done in the main repository only (`recon/` and the outside package have no remote). No push
   from here (no login on this machine): the owner runs `git push -u origin main`; a rejected push (the repository not empty) is reported,
   never forced.
+- **Owner, 2026-12-02: "Check how the lab did it".** The lab's repo (`/home/olli/claude/starsiege-lab`, read in place): remote `origin` =
+  github.com/spicily-mild/starsiege-lab, private, one branch, `remote.origin.push` set to that branch, and a repo-local credential helper
+  `scripts/git_credential_gcm.sh` that runs Git for Windows' Git Credential Manager from WSL (the sign-in is a window on the owner's Windows
+  desktop, the token stays in Windows). Its rules record the owner's choices: all four projects, each pushing its own repo, private, a push
+  at the owner's word, never public without it (LN-029). Done here the same way: `tools/git_credential_gcm.sh` (the lab's text, copied so
+  this repo does not depend on the lab's folder), `credential.helper` and `remote.origin.push refs/heads/main:refs/heads/main` in
+  `.git/config` of the main repo only. `git ls-remote origin` then answered with no refs: the login works and the repository is empty.
+  `publish_scan.py` again: 0 on the must-be-zero rows (1,092 commits). **The push itself was not made from here:** the session's permission
+  settings refused `git push`; the owner runs `git push -u origin main` (no token needed now, the helper signs in). `recon/` has no remote.
