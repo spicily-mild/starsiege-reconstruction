@@ -61,99 +61,98 @@ void Navigator::sub_4294e8(float dt)
       Point3F e = goal.pos44;
       e -= vt->p;
       Point3F f;
-      self.vehicle->getTransform().getRow(1, &f);
+      vt->getRow(1, &f);
       Point3F v = ((SimMovement *)tgt.target)->getLinearVelocity();
       bool ahead = f.x * v.x + f.y * v.y > 0.0f;
       bool front = f.x * e.x + f.y * e.y < 0.0f;
       bool side = v.x * e.x + v.y * e.y < 0.0f;
-      if (dist >= 150.0f || ((!ahead || !front) && !side))
+      if (dist < 150.0f && ((ahead && front) || side))
+      {
+         if (tgt.unk9f)
+         {
+            tgt.unk9d = true;
+            self.f24 = 0;
+            goal.unk68 = tmatHeading((TMat3F *)&((SimMovement *)tgt.target)->getTransform());
+         }
+         else
+         {
+            v.normalizef();
+            float L = e.lenf();
+            float m = -L;
+            e.x /= m;
+            e.y /= m;
+            e.z /= m;
+            float d = e.x * v.x + e.y * v.y;
+            d = d > 0.0f ? d : -d;
+            d = d < 1.0f ? d : 1.0f;
+            float t = m_sin(m_acos(d)) * L;
+            if (t <= goal.unk74)
+            {
+               tgt.unk9d = true;
+               self.f24 = 0;
+               goal.unk68 = tmatHeading((TMat3F *)&((SimMovement *)tgt.target)->getTransform());
+               sub_426ca4(true, dt);
+            }
+            else
+            {
+               float k = 2.0f * L * d;
+               v.x = k * v.x;
+               v.y = k * v.y;
+               v.z = k * v.z;
+               goal.pos44 += v;
+            }
+         }
+      }
+      else
       {
          e.normalizef();
          float d = e.x * f.x + e.y * f.y;
-         d = d >= 1.0f ? 1.0f : (d <= -1.0f ? -1.0f : d);
-         float ang = m_acos(d);
+         float ang = m_acos(d >= 1.0f ? 1.0f : (d <= -1.0f ? -1.0f : d));
          if (dist <= goal.unk74 && ang > 0.7853982f)
          {
             tgt.unk9d = true;
             self.f24 = 0;
          }
       }
-      else if (!tgt.unk9f)
-      {
-         v.normalizef();
-         float L = e.lenf();
-         float m = -L;
-         e.x = e.x / m;
-         e.y = e.y / m;
-         e.z = e.z / m;
-         float d = e.x * v.x + e.y * v.y;
-         d = d > 0.0f ? d : -d;
-         d = d < 1.0f ? d : 1.0f;
-         float ang = m_acos(d);
-         float t = m_sin(ang) * L;
-         if (goal.unk74 < t)
-         {
-            float k = 2.0f * L * d;
-            v.x = k * v.x;
-            v.y = k * v.y;
-            v.z = k * v.z;
-            goal.pos44.x = v.x + goal.pos44.x;
-            goal.pos44.y = v.y + goal.pos44.y;
-            goal.pos44.z = v.z + goal.pos44.z;
-         }
-         else
-         {
-            tgt.unk9d = true;
-            self.f24 = 0;
-            goal.unk68 = tmatHeading((TMat3F *)&((SimMovement *)tgt.target)->getTransform());
-            sub_426ca4(true, dt);
-         }
-      }
-      else
-      {
-         tgt.unk9d = true;
-         self.f24 = 0;
-         goal.unk68 = tmatHeading((TMat3F *)&((SimMovement *)tgt.target)->getTransform());
-      }
    }
 L:
    if (!tgt.unk9d)
    {
-      Point2F tvel = ((Vehicle *)tgt.target)->vel2();
-      float spd = tvel.isZero() ? 0.0f : tvel.len();
+      const Point3F &lv = ((Vehicle *)tgt.target)->getLinearVelocity();
+      Point2F tvel = Point2F(lv.x, lv.y);
+      float spd;
+      if (lv.x == 0.0f && lv.y == 0.0f)
+         spd = 0.0f;
+      else
+         spd = tvel.len();
       float r = ttg(dist) > 0.0f ? ttg(dist) : -ttg(dist);
       if (man.maneuver == 3 || man.maneuver == 4)
          self.f24 = 1.0f;
-      else if (r <= 1.0f)
-      {
-         float a = spd <= self.f3c ? self.f3c : spd;
-         a = a * self.f38;
-         float b = self.f18 <= a ? a : self.f18;
-         if (b <= 1.0f)
-         {
-            if (a < self.f18)
-               a = self.f18;
-         }
-         else
-            a = 1.0f;
-         self.f24 = a;
-      }
-      else
+      else if (r > 1.0f)
          self.f24 = (dist / dt) * self.f38;
-      if (avoid.unkA4 == 0 && (!nearZero(spd) || (!fl194.unk196 && goal.unk74 < dist)))
-         avoid.unkA4 = 1;
-      float c = self.f24 <= 1.0f ? self.f24 : 1.0f;
-      if (0.0f <= c)
-         c = self.f24 <= 1.0f ? self.f24 : 1.0f;
       else
-         c = 0.0f;
-      self.f24 = c;
+      {
+         float a = (spd > self.f3c ? spd : self.f3c) * self.f38;
+         self.f24 = (self.f18 > a ? self.f18 : a) > 1.0f ? 1.0f : (self.f18 > a ? self.f18 : a);
+      }
+      if (avoid.unkA4 == 0 && (!nearZero(spd) || (!fl194.unk196 && dist > goal.unk74)))
+         avoid.unkA4 = 1;
+      self.f24 = (1.0f < self.f24 ? 1.0f : self.f24) < 0.0f ? 0.0f : (1.0f < self.f24 ? 1.0f : self.f24);
    }
    self.f34 = -self.f24;
 }
-// STATE (aiman10, 2026-12-02): DRAFT, NOT swapped. 50.9% strict try_func.py (2620 B against retail 2412 B, 710 insns against 678), 69.7% funcdiff -s. Matched so far: the pointer locals
-// `tt` / `vt` (retail keeps the target's transform in [ebp-4] and the pilot's in esi), the `unk90 != 0` branch order (the unk90 == 0 copy is placed last), the
-// `(g -= vt->p).lenf()` chain. Open: (1) retail spills the reference to vt->p ([ebp-0x48]) and keeps edi = &goal.pos44 for the copy; ours holds the reference in edi;
-// (2) the BitSet32 type test of the target: retail copies through a pointer local and a value local and tests `test dh, 2` on a register, ours tests the byte in memory
-// (`!(ty & 0x200)`, `!ty.test(0x200)`, `(ty & 0x200) == 0` all the same); (3) the first part of the function was not compared beyond the first hunks: the later hunks (the
-// dot-product booleans stored as bytes [ebp-0x59..-0x5b], the acos/sin sections, the f24 clamp chain) were not iterated: NOT WORKED beyond the first 0x300 bytes.
+// STATE (aiman11, 2026-12-02): DRAFT, NOT swapped. 95.0% strict try_func.py (2408 B against retail 2412 B; 676 insns against 678; the 4 B are the literal-pool pad
+// after ret), 95.3% funcdiff -s. Whole function worked region by region. Exact now: everything after the BitSet32 test except the Point2F copy of the target's
+// velocity (see 3). Forms found (this function): the end-of-step branches nest as `if (dist < 150 && ((ahead && front) || side)) { if (unk9f) {..} else {..} } else { far case }`
+// (the far case last); `m_sin(m_acos(d)) * L` and `m_acos(d >= 1 ? 1 : (d <= -1 ? -1 : d))` with the clamp as the argument expression (a named float adds
+// the by-value parameter copy); `t <= goal.unk74` end block first, shift second, `goal.pos44 += v`; `e.x /= m` (fdivr); vt->getRow(1, &f) on the pointer local;
+// `const Point3F &lv = target->getLinearVelocity()` first, then `Point2F tvel = Point2F(lv.x, lv.y)` and the zero test on lv.x/lv.y (retail tests the velocity,
+// not the copy), `if (zero) spd = 0.0f; else spd = tvel.len()`; ttg(const float &) = `speed504 != 0 ? dist / speed504 : 9999` re-reading self.vehicle each time;
+// the f24 chain `(spd > f3c ? spd : f3c) * f38`, `(f18 > a ? f18 : a) > 1 ? 1 : (...)`, final `1.0f < f24 ? 1.0f : f24` twice with `< 0 ? 0 : x` (constant-first
+// operand order decides jb/jae). OPEN (stop rule reached on each; ~12 variants): (1) after the goal point retail keeps edi = &goal.pos44 for the copy and spills the
+// reference to vt->p ([ebp-0x48], reloaded for each component); ours holds vt->p in edi. Tried: pointer local `vp`, `Point3F &gp`, gp declared before/after, by-value
+// helper `sub3(b, a)`, `(goal.pos44 - vt->p).lenf()`, `g -= *vp`: none gives it (the helper gives 96.8% -s but 76% strict: slots move). (2) the BitSet32 type test of the
+// target (0x4297a1): retail takes a pointer to the target's `type` (stored [ebp-0x4c]), reloads it, copies the word to [ebp-0x50] and tests `dh, 2`; ours tests the byte
+// in memory. `type` is protected in SimObject: a pointer to it cannot be written here; getType() inline variants (named local, direct, .test) all give the memory test.
+// (3) tgt.f4f4 read (0x4297df): retail loads straight from the target pointer, ours spills the pointer first (`mov [ebp-0x50], edx`).
+// The frame size (0xf4 retail, 0xf4 here after the first region) matches.

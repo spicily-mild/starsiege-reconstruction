@@ -255,7 +255,7 @@ public:
    void  sub_42d834(bool b);          // 0x42d834 (as vehicle_p.h)
    void  sub_4294b8(int a, bool b);    // 0x4294b8
    void  sub_42923c(float dt);        // 0x42923c (the step of avoid mode 4, called by 0x429e54; GUESS 0.2)
-   float ttg(float dist) { Vehicle *v = self.vehicle; return v->speed504 == 0.0f ? 9999.0f : dist / v->speed504; }   // aiman10 GUESS 0.2: time to go (0x4294e8 evaluates it three times)
+   float ttg(const float &dist) { return self.vehicle->speed504 != 0.0f ? dist / self.vehicle->speed504 : 9999.0f; }   // aiman10 GUESS 0.2: time to go (0x4294e8 evaluates it three times)
    void  sub_4294e8(float dt);   // 0x4294e8 (called by 0x429e54 when +0xac is 2; edx is left over from that test, so one parameter; GUESS)
    void  sub_4270b8(float dt);        // 0x4270b8 (avoid mode 2 step; GUESS)
    void  sub_42752c(float dt);        // 0x42752c (avoid mode 3 step; GUESS)

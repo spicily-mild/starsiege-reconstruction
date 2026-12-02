@@ -148,3 +148,11 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   (1,324 B: the ZigZag side steering, a guess), 1143 files, 65.195%.** p42 0x4294e8 (2,412 B, the follow-object step, a guess) is a draft at 50.9%
   strict (ours 2,620 B): only its first 0x300 bytes were iterated, the later half is NOT WORKED, so it is not at its stop rule: **run 5b, a fresh
   agent on 0x4294e8 alone** (first difference: retail spills the vt->p reference to [ebp-0x48] and keeps edi = &goal.pos44), before runs 6-7.
+- **Run 5b started: agent `aiman11`** (sonnet matcher, 2026-12-02, after the /clear; 0x4294e8 -> p42 alone; prompt: the draft's state, work the later
+  half hunk by hunk with the stop rule per region, the aiman7/9/10 forms, p43/p36/p38/p40 as models, the turn-rate rule, stop at about 55 requests;
+  report `recon/notes/reports/aiman11_2026-12-02.md`).
+- **Run 5b DONE (agent `aiman11`, 60 requests, 5.1M read; recorded 2026-12-02; report `recon/notes/reports/aiman11_2026-12-02.md`): p42 0x4294e8 raised
+  from 50.9% to 95.0% strict (lead re-ran try_func.py: DIFF 95.0%, 2,408 B vs 2,412 B), NOT swapped, at its stop rule in three small regions:
+  0x42970c-0x429770 (retail keeps edi = &goal.pos44 and spills the vt->p reference to [ebp-0x48]; 12 spellings), 0x429790-0x4297a7 (the BitSet32
+  test through a pointer slot and a value slot, `test dh,2`; `type` is protected), 0x4297df (tgt.f4f4 loaded straight from the target pointer). From
+  0x429bbf to the end exact but for the 4-byte pad. Header: `ttg(const float &)` only (p43 re-checked SAME-SHAPE 100%). Next: runs 6-7.

@@ -1,0 +1,2 @@
+   Point3F g = goal.pos44;
+   float dist = sub3b(g, vt->p).lenf();
