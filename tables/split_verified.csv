@@ -461,8 +461,7 @@ recon/program/code/simGuiCombo_p3.cpp,simGuiCombo_p3.obj,0x4dc884,0x4dc8fc,,,1
 recon/program/code/simGuiCombo_p8.cpp,simGuiCombo_p8.obj,0x4dca3c,0x4dcae4,,,1
 recon/program/code/simGuiCombo_p4.cpp,simGuiCombo_p4.obj,0x4dcae4,0x4dcb1c,,,1
 recon/twins/int/code/ComboBox_g_4dd3b8.cpp,ComboBox_g_4dd3b8.obj,0x4dd3b8,0x4dd3dc,,,1
-recon/twins/int/code/ComboBox_4dd49c.cpp,ComboBox_4dd49c.obj,0x4dd49c,0x4dd4ec,,,1
-recon/program/code/simGuiCombo_p6.cpp,simGuiCombo_p6.obj,0x4dd4ec,0x4dd568,,,1
+recon/program/code/simGuiCombo_p6.cpp,simGuiCombo_p6.obj,0x4dd49c,0x4dd568,,,1
 recon/program/code/guiSlider_p1.cpp,guiSlider_p1.obj,0x4dd854,0x4de48c,0x6d6ce8,0x6d6dac,1
 recon/program/code/guiSlider_p2.cpp,guiSlider_p2.obj,0x4de7b4,0x4deaa0,,,1
 recon/program/code/FearGuiScrollCtrl.cpp,FearGuiScrollCtrl.obj,0x4deb00,0x4ded94,,,2
@@ -636,6 +635,7 @@ recon/program/code/simGuiHudBase_m4.cpp,simGuiHudBase_m4.obj,0x50fb7c,0x50fbbc,,
 recon/program/code/simGuiHudBase_m5.cpp,simGuiHudBase_m5.obj,0x512190,0x5121bc,,,1
 recon/program/code/simGuiHudBase_m6.cpp,simGuiHudBase_m6.obj,0x512714,0x51279c,,,1
 recon/program/code/simGuiHudBase_m7.cpp,simGuiHudBase_m7.obj,0x5129b8,0x512a88,,,1
+recon/program/code/hudComboBox.cpp,hudComboBox.obj,0x5134c0,0x5136b0,0x6ddcd0,0x6ddf68,1
 recon/program/code/helperSet_5136b0.cpp,helperSet_5136b0.obj,0x5136b0,0x5137a4,,,1
 recon/program/code/simGuiHudMtr_p1.cpp,simGuiHudMtr_p1.obj,0x5139a0,0x513b74,,,1
 recon/program/code/simGuiHudMtr_p2.cpp,simGuiHudMtr_p2.obj,0x513c14,0x513db0,,,1
@@ -717,7 +717,7 @@ recon/program/code/joinDelegate_p1.cpp,joinDelegate_p1.obj,0x535400,0x535478,,,2
 recon/program/code/joinDelegate_p2.cpp,joinDelegate_p2.obj,0x535574,0x535b58,,,1
 recon/program/code/joinDelegate_p3.cpp,joinDelegate_p3.obj,0x536da0,0x536eac,,,1
 recon/program/code/joinDelegate_p5.cpp,joinDelegate_p5.obj,0x537aa4,0x537db8,0x6e3938,0x6e39a0,1
-recon/program/code/simGui.cpp,simGui.obj,0x5380ac,0x538444,0x6e3b74,0x6e3d10,2
+recon/program/code/splashDelegate.cpp,splashDelegate.obj,0x537ea8,0x538444,0x6e3a7c,0x6e3d10,2
 recon/program/code/optionsDelegate_p1.cpp,optionsDelegate_p1.obj,0x538474,0x5399a4,0x6e3d7c,0x6e45dc,2
 recon/program/code/optionsDelegate_p2.cpp,optionsDelegate_p2.obj,0x539c88,0x53a068,0x6e4648,0x6e4714,1
 recon/program/code/optionsDelegate_p3.cpp,optionsDelegate_p3.obj,0x53a164,0x53a190,,,1

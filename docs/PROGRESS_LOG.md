@@ -6347,3 +6347,49 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Trap found:** `claude -p "/context"` moves hidden skills' tokens to its "System tools" row; a request's `usage` is the measure.
 - **Undo:** remove the line in `.claude/settings.json` (a web page needs `enableArtifact` and the `Artifact` deny gone; `/code-review`
   needs its override and the `ReportFindings` deny gone; `/loop` its override and `ScheduleWakeup`). Passed on as N-072.
+
+## 2026-12-02 (146th): there is no "Responder thunk model" gap: hudComboBox.cpp whole in (a declaration order); the splash file merged
+- **What STATUS called "the Responder thunk model (headers)" was a wrong diagnosis** (combobox run, wave 2026-12-01d: "the thunks are not
+  emitted by our Control/ActiveCtrl/Responder class model"). `tools/tdump work/m4/hudComboBox.obj` shows them: `@SimGui@HudComboBox@3$vsn`
+  is a virtual(_TEXT) segment of 0x50 B, ten `add eax,-0x6c / jmp` thunks, and `@SimGui@HudComboPopUp@3$vsn` one of 0x18 B, three thunks, in
+  retail's order; the implicit destructor of HudComboPopUp is a 70 B communal as retail's 0x513650. **`@Class@3$vsn` names the thunk block,
+  not a secondary vtable** (the Responder vtable is inside `@Class@3`).
+- **The cause** (`scripts/probes/multi_resolve.py work/m4/hudComboBox.obj _TEXT=0x5134c0 _DATA=0x6ddcd0`, the probe of the 88th): the main
+  vtable `@SimGui@HudComboPopUp@3` (+0xd8..+0xe0, slots 51..53) and the thunk block gave each of GuiComboPopUp::onMouseDown / onMessage /
+  onKeyDown a different retail address. A Responder override gets a new main-vtable slot in declaration order (quirk C88); retail's
+  slots 51..53 hold 0x4dd4f4, 0x4dc884, 0x4dc898, so the 1999 order was onKeyDown, onMouseDown, onMessage. `recon/include/guiCombo_p.h`
+  reordered (it had onMouseDown, onMessage, onKeyDown); the four swapped simGuiCombo parts the header touches still pass the preflight.
+- **The first full check FAILED (11 data bytes, two unresolved externals), two more causes, both in our records and not in the compiler:**
+  (1) HudComboBox's vtable slot 5 named `SimpleText::getClass` (swapped, 0x5c2750) where retail holds the class's own getClass 0x4c5cc4;
+  GuiComboBox has its own too (0x4c59a4): `DECLARE_PERSISTENT(GuiComboBox)` and `DECLARE_PERSISTENT(HudComboBox)` added (Tribes' ComboBox has
+  the macro). (2) `GuiComboBox::onRemove` 0x4dd49c and `onDeleteNotify` 0x4dd4bc were in the relink as the twin
+  `recon/twins/int/code/ComboBox_4dd49c.cpp` under the stand-in class `ComboBox_g`, so no vtable could name them: moved from the draft into
+  `simGuiCombo_p6.cpp` (now 0x4dd49c-0x4dd565, 5 functions), the twin's swaps line retired. Second check: ALL CHECKS PASSED.
+- **In:** `recon/program/code/hudComboBox.cpp 5134c0 6ddcd0` whole (text 0x5134c0-0x5136b0: 3 written functions, 13 thunks, the type
+  descriptor, the implicit destructor; data 0x6ddcd0-0x6ddf68, the two vtable blocks). `hudComboBox_p1.cpp` removed; blockers.csv row
+  removed; class_runs.csv row corrected; the run report carries the correction. Bytes matching 64.751% -> 64.769% (+496 B).
+- **`scripts/swap_preflight.py`, step 4 widened (the gap that cost the failed check: "not checked: 108 externals referenced only from
+  communals"):** the sites inside the communals an object KEEPS (vtables, thunk blocks, inline functions; placed by the object's own
+  fixups) are read too, and a name that retail resolves into delinked code but the last relink's map defines at another address is
+  `BOUND ELSEWHERE` (the linker binds the name, not the place). Gate G6 (known truth: this failure): with the two DECLARE_PERSISTENT lines
+  taken out, FAIL `external bound elsewhere: SimGui::SimpleText::getClass() ... retail 0x4c5cc4 ... the last relink defines this name at
+  0x5c2750 (simGuiPersTags.cpp)`; with them, PASS (99 externals through 6 kept communals, 12 left unchecked). The twin case showed once
+  in passing (UNRESOLVED GuiComboBox::onRemove inside the swapped object at 0x4dd49c, with the object of before the move).
+- **Reading for the next such case:** "externals resolve to no or several retail addresses" on a GUI class = run `multi_resolve.py` first; when
+  a main vtable `@3` and a `@3$vsn` disagree on the same names, it is the declaration order of the Responder overrides, not the headers' model.
+  The other blocker rows that name "Responder thunks" or C30 wait on a DIFF function between the ctor and the file end, not on this.
+- **Gate of the widened step:** G6 above and G5 again (`scripts/probes/swap_preflight_gate.py G5`): 25 of 25 swapped lines PASS, 0 false FAIL.
+- **The splash file is one file now:** `recon/program/code/splashDelegate.cpp 537ea8 6e3a7c` (0x537ea8-0x538444, 7 of 7 functions exact,
+  1,433 B of code, 660 B of data equal to retail) replaces `simGui.cpp 5380ac 6e3b76` (the class-run label of the second part) and the
+  unproven first part, whose data ended mid-dword where the other's began. One header `splashDelegate_p.h`; `simGui_p.h` removed; H-021 done
+  (loadDefaultPrefs' second parameter is an int). File name splashDelegate.cpp is a GUESS (0.4), after joinDelegate / optionsDelegate.
+- **Reading on blockers.csv row simGuiCombo_p5 (850 B):** two of its four "unresolved" names (onRemove, onDeleteNotify) had this twin cause
+  and are named now; the row's main cause (the vtable block after p5's literals, the ctor part p8 before it) stands. A twin under a stand-in
+  class that holds a VIRTUAL of a real class blocks every part that emits that class's vtable: `ComboBox_g_4dd3b8.cpp` is non-virtual (fine).
+- **Left of wave 2026-12-01d:** shutdownnoti (544 B) waits on GuiAdminPlayerList::onWake 0x5068ac, at its stop rule (the vptr of the
+  dynamic_cast in edx; retail has that form at two sites only, 0x4ef946 sumTeamStats and this one, and eleven with eax: neither is matched).
+- **The proposals of the 145th review were only in that session's reply; recovered from its transcript, short form** (5 is done: the context
+  switches): 1 stop adding for now (friction = one line in the cheap list, built only when the item in hand is blocked on it; a review returns
+  at most two changes, each naming what it removes); 2 STATUS back to a plain status with one Next numbering (a draft the owner approves);
+  3 the session edges mechanical (`session_start.py` prints the skill to load; the handoff skill cut to what `commit_both.py` does not do, run
+  before every /clear); 4 pause class-run waves, one agent on items whose pairing is known. The lead recommended all; none is decided.

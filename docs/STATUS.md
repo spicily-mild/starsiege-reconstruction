@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 144th): wave 2026-12-01c: 4 of 5 in (1119 -> 1124 files, +1,940 B): FearGuiPaletteCtrl_p1/_p2 (back-port), simGui2.cpp, simGui3_p1, forceScopeHandler.cpp whole; damagechange = Turret communal tail (needs Turret::setTarget 0x445480). Headers H-015..H-020 DONE (H-018 ircJoin row blocked). Wave 2026-12-01d: 1 of 5 in (hiddenbutton, 1125 files); 3 exact-but-unproven (shutdownnoti, splashdelega, combobox: PROGRESS_LOG). Next: those pairings, then the Responder thunk model (headers). 145th: review of the sessions since the 120th (PROGRESS_LOG; `probes/session_trend.py`); five proposals await the owner; records repaired (swarm_runs, combobox, splash).**
+**State (2026-12-02, 146th): hudComboBox.cpp whole in; the splash file is one swapped file (splashDelegate.cpp 0x537ea8-0x538444; was simGui.cpp). There is NO "Responder thunk model" gap: `@Class@3$vsn` IS the thunk block; the combobox run failed on a declaration order (C88), a missing DECLARE_PERSISTENT and a twin under a stand-in name (PROGRESS_LOG 146th). `swap_preflight.py` step 4 now reads the kept communals (vtables) and says BOUND ELSEWHERE. Left of wave d: shutdownnoti (544 B) waits on GuiAdminPlayerList::onWake 0x5068ac (stop rule). Proposals 1-4 of the 145th review await the owner (PROGRESS_LOG 146th; 5 done). Exchange: 19 files of the others unread (skill `inbox-intake`).**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
@@ -7,10 +7,10 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1123 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 19:21, 1124 swapped files): PASS, identical outside .reloc
-- from source: 1124 files: 1795043 B = 64.70% of game code, 249299 B = 59.52% of game data from source
-- status table: functions: functional 70, lib 701, matching 11565, unstarted 3718
-- status table: BYTES matching: 1796384 of 2774280 reconstructable (64.751%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-12-02 00:20, 1124 swapped files): PASS, identical outside .reloc
+- from source: 1124 files: 1796058 B = 64.74% of game code, 250211 B = 59.74% of game data from source
+- status table: functions: functional 70, lib 701, matching 11587, unstarted 3696
+- status table: BYTES matching: 1797396 of 2774280 reconstructable (64.788%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 20 functions, 1269 B
 - compile coverage: 307 of 372 Tribes files compile

@@ -23,10 +23,15 @@ First line: `PREFLIGHT PASS` or `PREFLIGHT FAIL (n reasons)`; exit status 0 / 1.
   4 extern   every external of the object, by the retail address its fixup sites give (as the delinker resolves it): one that lands inside
              ANOTHER swapped file must be a public or communal of that file's object under the same name, else ILINK32 says `Unresolved
              external` (printed demangled, with the name(s) the owning object has at that address); one that lands in library code must be
-             the name the last relink's map holds there (scripts/probes/lib_extern_check.py's rule). In delinked code any name is fine.
+             the name the last relink's map holds there (scripts/probes/lib_extern_check.py's rule). In delinked code a name is fine
+             unless the last relink's map defines that NAME at another address (`BOUND ELSEWHERE`: the linker binds the name, not the
+             place; a class without its own getClass / destructor / override declaration names its base's). Since 2026-12-02 the sites
+             inside the communals the object KEEPS (vtables, thunk blocks `@Class@3$vsn`, inline functions; placed by the object's own
+             fixups) are read too: a GUI class's virtuals are named only by its vtable.
 Not checked (the relink remains the proof): the bytes of communals the object keeps (inline functions, vtables after its code); names
 OTHER swapped files use for addresses inside this object (it must define them: seen only by the relink); link order and communal
-ownership between swaps (traps 17-18: check_state's own placement check over the whole list); externals referenced only from communals;
+ownership between swaps (traps 17-18: check_state's own placement check over the whole list); externals referenced only from communals
+the object does not keep, or keeps without a fixup of its own that places them;
 import thunks and library data; _INIT_/_EXIT_ records; anything that needs the other objects of work/m4 to be current.
 
 tools/swaps_batch_wip.txt is not read (tools/check_state does not use it; SS_SWAPS=tools/swaps_batch_wip.txt checks against it instead).
@@ -39,7 +44,12 @@ and data (and simGuiHudChat_p2, _p3 text); G3: FAIL, `unresolved external SimGui
 inside teamHost_p1; G4 --at 0x524c48: the simGuiHudIntDamage_p1 line; G5 every 40th active line (25 lines, each as if new): 25 of 25
 PASS, 0 false FAIL (166 functions, 25,476 B of _TEXT, 202 externals: 138 inside other swapped files, 21 in library code; one .asm line).
 One run: median 3.8 s, 1.6 s to 4.5 s (compile 2.5 s, placement 1.5 s); a failing run with the two placement retries 7.5 s.
-Gate met. Each failure kind has ONE known case: a PASS is a hint that the swap can work, tools/check_state --full is the proof."""
+Gate met. Each failure kind has ONE known case: a PASS is a hint that the swap can work, tools/check_state --full is the proof.
+Step 4 widened 2026-12-02 (146th; kept communals, BOUND ELSEWHERE), round 1 of 2. Known truth: the failed check of hudComboBox.cpp (11 data
+bytes: vtable slot 5 named SimpleText::getClass). G6: the two DECLARE_PERSISTENT lines taken out of guiCombo_p.h / hudComboBox_p.h: FAIL
+`external bound elsewhere: SimGui::SimpleText::getClass() __fastcall, retail 0x4c5cc4`, the map's 0x5c2750 named; with them: PASS (99
+externals through 6 kept communals; 12 left unchecked). G5 again: 25 of 25 PASS, 0 false FAIL (154 functions, 259 externals). The other
+cause of that failed check (two virtuals inside a swapped twin under a stand-in name) showed as UNRESOLVED once, not as a gate case."""
 import os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)
@@ -317,6 +327,21 @@ def main(argv):
     place = {'_TEXT': g[0]}
     if g[2]: place['_DATA'] = g[2]
     if g[4]: place['_BSS'] = g[4]
+    # Kept communals (2026-12-02, 146th): the vtables, thunk blocks and inline functions that the placement pass says this object defines
+    # first are placed where the object's own fixups put them (a vtable by its constructor, a thunk block by its vtable), so the names
+    # THEY use are checked too. A code communal whose bytes differ from retail there is left out (its sites would not line up).
+    keptn = {n for l in nt for m_ in [re.match(r'communals this object defines first \(placed after its code/data\): \[(.*)\]', l)] if m_
+             for n in re.findall(r"'([^']+)'", m_.group(1))}
+    cb_ = oe.communal_bytes(lobj) if keptn else {}; grew = bool(keptn)
+    while grew:
+        grew = False; f_, _b = oe.resolve(lobj, place, pe)
+        for n in sorted(keptn - set(place)):
+            v_ = f_.get(n, ())
+            if len(v_) != 1: continue
+            a_ = min(v_); bb_, mm_ = cb_.get(n, (b'', set()))
+            if 0x401000 <= a_ < 0x6a6684 and not all(i in mm_ or pe.read(a_ + i, 1)[0] == bb_[i] for i in range(len(bb_))): keptn.discard(n); continue
+            place[n] = a_; grew = True
+    nkept = len([n for n in place if n not in ('_TEXT', '_DATA', '_BSS')])
     sites = collections.defaultdict(list); skipped = 0; unplaced = set()
     for seg, off, selfrel, kind, name, add in oe.fixups(lobj):
         if kind != 'ext' or name in mine: continue
@@ -330,6 +355,9 @@ def main(argv):
         sites[name].append((tgt, sure))
     mp = ROOT + '/' + os.environ.get('SS_RELINK', M4R + '/relink' if M4R != 'work/m4' else 'work/retail_relink').rstrip('/') + '/x.map'
     libat = lec.map_publics(mp) if os.path.exists(mp) else None
+    nameat = collections.defaultdict(set)                             # name as the map prints it (demangled) -> address(es) in the last relink
+    for a_, ns_ in (libat or {}).items():
+        for n_ in ns_: nameat[n_].add(a_)
     unres = []; several = []; nlib = nsw = 0; ocache = {}
     for name, ss in sorted(sites.items()):
         addrs = {a for a, s in ss if s} or {a for a, s in ss}; unsure = not any(s for a, s in ss)
@@ -356,15 +384,24 @@ def main(argv):
             if name in libat.get(a, ()) or lec.base_of_extern(name) in {lec.base_of_public(n) for n in libat.get(a, ())}: continue
             unres.append((name, a, '%s, where the last relink holds %s (it would pull another library module, or none)' % (
                 lec.region(a), ', '.join('`%s`' % n for n in sorted(libat.get(a, []))) or 'no public'), True))
+        elif demangle(name) in nameat and a not in nameat[demangle(name)] and not unsure:
+            # Bound elsewhere (2026-12-02): retail holds a function of delinked code at this site, but the relink already defines this
+            # NAME at another address, and the linker binds the name, not the place. hudComboBox: its vtable's slot 5 named
+            # SimpleText::getClass (swapped, 0x5c2750) where retail holds HudComboBox's own getClass 0x4c5cc4 (no DECLARE_PERSISTENT).
+            x_ = min(nameat[demangle(name)]); o2_ = overlaps(others, x_, x_ + 1)
+            unres.append((name, a, 'BOUND ELSEWHERE: retail holds delinked code here, but the last relink defines this name at %#x%s; the class lacks the declaration '
+                                   'that gives it its own function here (getClass of DECLARE_PERSISTENT, a destructor, an override), or the name is wrong' % (
+                                   x_, ' (%s)' % o2_[0][0]['src'] if o2_ else ''), True))
     bad4 = [u for u in unres if u[3]]
-    say('4 extern  %d externals with a fixup site in the placed segments (%d inside other swapped files, %d in library code): %d not defined by the relink under that name%s' % (len(sites), nsw, nlib, len(bad4),
+    say('4 extern  %d externals with a fixup site in the placed segments%s (%d inside other swapped files, %d in library code): %d not defined by the relink under that name%s' % (len(sites),
+        ' and %d kept communals' % nkept if nkept else '', nsw, nlib, len(bad4),
         '' if not several else '; %d give several addresses (see 3, or a function that differs): %s' % (len(several), ', '.join(demangle(n) for n in several[:4]))))
     for name, a, why, isbad in unres:
         say('    %s `%s` = %s -> %#x %s' % ('UNRESOLVED' if isbad else 'note', name, demangle(name), a, why))
-        if isbad: reasons.append('unresolved external %s (`%s`, retail %#x)' % (demangle(name), name, a))
+        if isbad: reasons.append('%s %s (`%s`, retail %#x)' % ('external bound elsewhere:' if why.startswith('BOUND ELSEWHERE') else 'unresolved external', demangle(name), name, a))
     left = []
     if skipped: left.append('%d fixup sites in functions that differ (they do not line up with retail)' % skipped)
-    if unplaced: left.append('%d externals referenced only from communals' % len(unplaced - set(sites)))
+    if unplaced - set(sites): left.append('%d externals referenced only from communals it does not keep%s' % (len(unplaced - set(sites)), '' if nkept or not keptn else ' (none of its kept communals could be placed by a fixup)'))
     if libat is None: left.append('library names (no map %s)' % rel(mp))
     if left: say('    not checked: ' + '; '.join(left))
     tm['owner+extern'] = time.time() - t1

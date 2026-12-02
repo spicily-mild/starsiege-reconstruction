@@ -2750,9 +2750,9 @@ addr,name,confidence,evidence
 0x50be7c,SimGui::HudPalModCtrl::setPalMode,20,"draft, not exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use"
 0x50c040,SimGui::HudPalModCtrl::onAction,30,exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use
 0x50c050,SimGui::HudPalModCtrl::onRender,30,exact recon (recon/program/code/hudPalModCtrl.cpp); guess from retail use
-0x5380ac,SimGui::SplashDelegate::onKeyDown,30,exact recon (recon/program/code/simGui.cpp); guess from retail use
-0x5380cc,SimGui::SplashDelegate::onNewContentControl,30,exact recon (recon/program/code/simGui.cpp); guess from retail use
-0x5383d8,SimGui::SplashDelegate::onAdd,30,exact recon (recon/program/code/simGui.cpp); guess from retail use
+0x5380ac,SimGui::SplashDelegate::onKeyDown,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
+0x5380cc,SimGui::SplashDelegate::onNewContentControl,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
+0x5383d8,SimGui::SplashDelegate::onAdd,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
 0x54ee10,SimSoundCockpit::SimSoundCockpit,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
 0x54ee30,SimSoundCockpit::processEvent,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
 0x54ee44,SimSoundCockpit::inspectRead,30,exact recon (recon/program/code/simSoundCockpit.cpp); guess from retail use
