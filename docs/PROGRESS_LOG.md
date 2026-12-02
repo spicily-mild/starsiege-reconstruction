@@ -6316,7 +6316,7 @@ Measured with a new probe, `scripts/probes/session_trend.py` (one row per transc
   12-01 35 agents, 17,280 B, 29,607k units, 0.58, 16 gates failed; the one class-run wave of 11-28: 2,228 B, 0.25.
 - **Lapses found (the edges, not the core loop):** skill `handoff` last loaded in n 82 (2026-11-26), none in 76 sessions since;
   `inbox-intake` last in n 126 (19 files of the other projects wait); since n 130 `starsiege-only` was loaded in 13 of 29 sessions
-  and `parallel-run` in 3 of the 7 sessions that launched a workflow (not in n 136, 147, 155, 157). This log grew 250 to 340 lines a
+  and `parallel-run` in 2 of the 7 sessions that launched a workflow (n 154, 158; n 152 loaded `backport`; none in n 136, 147, 155, 157). This log grew 250 to 340 lines a
   day from 11-24 to 11-28 and 123, 211, 110 since; from the 119th to the 144th 14 sessions have no heading here (120-124, 130-132,
   134-136, 140-142: their run lines stand under an older heading, where `record_run.py` appends them). Tools: 278 scripts on disk, 102 run
   in the last 30 sessions (main thread and agents); of the 47 made in n 70-150, 23 were never run in a later session (a part of those
