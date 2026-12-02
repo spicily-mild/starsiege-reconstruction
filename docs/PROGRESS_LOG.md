@@ -6456,3 +6456,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   0x425f7c is `new` + three vtable stores (0x6b51bc, 0x6b51e0, 0x6b5544) + a virtual call +0x54 = an inline event constructor (C49);
   the RTTI events `LocalNavigationArrivedEvent`/`TimedOutEvent` make `LocalNavigation` a candidate 1999 name for the class (GUESS; no
   source holds it: `sources.py LocalNavigation`). No tool written (an inline filter; WORK_PACKAGES P6 is the forecast tool's line).
+- **The owner's answer to the plan's three questions: "All"** (asked: 1. runs 0-2 now, before SmkCinDelegate? 2. the checkpoint after run 3 as
+  written: reading runs if the large float code does not match? 3. the Vehicle-side AI functions 0x47ae00-0x47f128 as a second plan after this
+  file closes?; each recommended yes). Read as yes to the three. **Run 0 (lead):** brief regenerated (`make_brief.py Redbook 0x425c98 0x42dafc`,
+  77 functions). The event that 0x425f7c builds is Tribes' `SimMessageEvent` (`tables/rtti_classes_retail.csv`: vtables 0x6b51bc Persistent::Base,
+  0x6b51e0 SimEvent, 0x6b5544 SimMessageEvent): an engine class whose inline constructor swapped files already use, so run 2 has no class to
+  decide. The "global" `blockmap.py` printed for nine functions (`\OV`) is the first slot of such a vtable (0x564f5c) read as a string: it
+  marks any SimEvent-derived event built inline. 0x42a728 recorded `functional` (`try_func.py aiManeuver_p18.cpp sub_42a728 0x42a728 84 -S`:
+  REGISTERS-ONLY, strict 88.2%; ours edx, retail ecx for the switch value). **Run 1:** agent `aiman5` (sonnet matcher) launched on the member
+  structs of the constructor and seven small functions; N-074 to the others (retail addresses, the event, the debug print, the base rate).

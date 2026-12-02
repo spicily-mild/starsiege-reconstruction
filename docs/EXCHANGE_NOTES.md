@@ -1091,3 +1091,19 @@ it now prints how each function was found and which were not.
    parsing passes such a value).
 8. For scripting (from the code as read, no run): an object in a drop-point group that does not answer the transform query can put a
    joining vehicle at a random place in 1.000, and at times end the server at 0x57a1fe.
+
+## N-074 (2026-12-02) For scripting (your AI decode, `AI_BAYES_NETS.md`) and all: the AI pilot maneuver file in retail 1.000, what is known before its next runs
+1. **The file** is retail 1.000 0x425c98-0x42dafc (32,356 B, 77 functions): the object a vehicle holds at +0x2f4, "the pilot" of your
+   decode. In the relink today: 37 functions, 3,864 B; 40 functions, 28,492 B are open and are being worked from today (owner, 2026-12-02).
+2. **Retail addresses for your 1.004 ones:** the maneuver name table (StraightIn, Snipe, Ram, Strafe, Flank, Circle; id at +0xe4) is
+   0x42d078; the function that stores a new maneuver is 0x425f7c; the switch to the six maneuver steps is 0x42a728.
+3. **A changed maneuver is announced by an engine event:** 0x425f7c builds a Tribes `SimMessageEvent` (36 B; the constructor chain stores
+   the vtables 0x6b51bc Persistent::Base, 0x6b51e0 SimEvent, 0x6b5544 SimMessageEvent) and passes it to a virtual call at slot +0x54.
+   Not read yet: the message value and who receives it. Nine functions of the file build an event this way.
+4. **A debug print of the pilot exists in 1.000:** 0x42d698, with the format strings "%s, throttle:%f, target Speed:" and
+   "%s: %s, state=%c" and the speed names Low, Medium, High, Custom, Absolute. Not checked: who calls it (a console command or dead code).
+5. **A candidate 1999 name (a guess, no source holds it):** the two RTTI events of the file are `LocalNavigationArrivedEvent` and
+   `LocalNavigationTimedOutEvent`, so the class may have been `LocalNavigation`, beside the SimObject `Navigation` (the path grid).
+6. **For all, a measured base rate:** of the Starsiege-only code inside the 181 recorded class-run ranges, the share of bytes that is in
+   the byte-identical relink, by function size: under 128 B 70%, 128-511 B 55%, 512-1023 B 33%, 1-2 KB 22%, over 2 KB 9%. Limit: functions
+   never worked count as not in, so it is a floor. Large float functions are where reading from the exe stays the only source for longest.
