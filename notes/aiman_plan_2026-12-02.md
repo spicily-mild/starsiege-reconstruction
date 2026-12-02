@@ -106,6 +106,12 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   descriptor 0x42d988, destructor 0x42d96c): THE integration path of finding 1 is "pins", one blockers row, 1,244 B; the five state
   machines of runs 6-7 build the same events and will wait on the same pins, so the pins come before run 3. p33 0x429e54 functional.
   0x427d30 not worked. Events in `recon/include/aiManeuverEv_p.h`. `sub_426ca4` is `(bool, float)`; p17 is 99.3%.
+- **The event pins DONE (lead, 2026-12-02, fourth /clear): p32 0x42923c and p34 0x42b460 in the relink (1,244 B), 1139 files, 65.039%.**
+  `tools/communal_pins.txt`: `@$xt$27LocalNavigationArrivedEvent 42d988`, `@LocalNavigationArrivedEvent@3 6b9084` (vtable 0x6b9090 - 0xc),
+  `@LocalNavigationArrivedEvent@$bdtr$qqrv 42d9ec`. Corrections to run 2: the Arrived destructor is 0x42d9ec (slot 9 of its vtable; 0x42d96c
+  is the TimedOut event's, same bytes), and the events have no DECLARE_PERSISTENT (their vtables hold Persistent::Base's own slot 5). The
+  TimedOut lines (`@$xt$28LocalNavigationTimedOutEvent 42d904`, block 6b9050, destructor 42d96c) are a comment there. A part of runs 6-7
+  that builds either event needs nothing more for Arrived; for TimedOut the lead uncomments the three lines.
 - Hints for the prompts of the next runs (measured today): quirk C110 (indexed source behind retail's pointers; unnamed `getType() & N`;
   a temporary built inside the call; `VectorPtr`), no named pointers to a transform's p, `acos()` directly. Run 2: 0x425f7c stores the
   maneuver (edx) at +0xe4, forces 2 when the definition's byte +0x110 is set, and once posts `SimMessageEvent` 0x13 to the vehicle
