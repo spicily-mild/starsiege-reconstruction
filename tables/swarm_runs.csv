@@ -54,3 +54,21 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-01,wf_abf1c569-f9d,shutdownnoti,claude-sonnet-5-5,109936,41,24340,3438957,109934,686,42,15.2,4,544,0 of 1,0,failed,not in the list: simGuiShutDownNotifyController.cpp
 2026-12-01,wf_abf1c569-f9d,combobox,claude-sonnet-5-5,124338,55,37655,4848654,159422,992,60,20.3,3,224,0 of 1,0,failed,not in the list: hudComboBox_p1.cpp
 2026-12-01,wf_abf1c569-f9d,splashdelega,claude-sonnet-5-5,99853,31,21400,2447037,73694,499,33,10.3,4,314,0 of 1,0,failed,not in the list: splashDelegate.cpp
+2026-11-28,wf_4601edfc-275,omniweb,claude-sonnet-5-5,155776,86,46798,9847463,130408,1480,87,43.0,8,624,2 of 2,624,passed,
+2026-11-28,wf_4601edfc-275,beam4,claude-sonnet-5-5,173051,92,65517,11001295,147683,1723,93,17.9,3,0,0 of 0,0,failed,
+2026-11-28,wf_4601edfc-275,aiman4,claude-sonnet-5-5,156929,68,50119,7229568,260063,1494,69,20.8,4,608,4 of 4,728,passed,
+2026-11-28,wf_4601edfc-275,debrief,claude-sonnet-5-5,198552,83,67216,10758638,337233,2087,84,28.4,9,1224,1 of 2,312,failed,not in the list: debriefDelegate_p3.cpp
+2026-11-28,wf_4601edfc-275,dlgchat,claude-sonnet-5-5,222576,95,69557,14605645,222574,2254,98,31.5,7,564,2 of 2,564,passed,
+2026-11-30,wf_b0e4f59e-57f,esshapeinst,claude-sonnet-5-5,67977,10,8165,516943,42439,177,10,1.1,0,0,0 of 0,0,failed,
+2026-11-30,wf_b0e4f59e-57f,hercplugin,claude-sonnet-5-5,93785,25,14293,1751340,93783,434,27,5.8,3,448,2 of 2,1280,passed,
+2026-11-30,wf_d924d155-b59,guicomplist,claude-sonnet-5-5,182641,54,50446,7092024,182639,1327,55,11.9,14,1018,6 of 6,1020,passed,
+2026-12-01,wf_67cc6317-dab,loaddisplay,claude-sonnet-5-5,127970,41,29709,3644733,199833,913,43,12.9,4,844,1 of 1,1008,passed,
+2026-12-01,wf_67cc6317-dab,previewwin,claude-sonnet-5-5,147123,49,36578,4974814,238312,1157,50,16.9,2,710,1 of 1,712,passed,
+2026-12-01,wf_67cc6317-dab,vehiclesumma,claude-sonnet-5-5,145200,67,40634,6956313,331029,1561,70,50.1,4,972,1 of 1,972,passed,
+2026-12-01,wf_67cc6317-dab,mapviewdeleg,claude-sonnet-5-5,187045,75,57773,9240907,314187,1841,77,21.9,10,2440,1 of 1,2440,passed,
+2026-12-01,wf_67cc6317-dab,gwtreeview,claude-sonnet-5-5,110247,36,29794,2882530,110245,658,36,8.9,1,44,1 of 1,60,passed,
+2026-12-01,wf_4ba87089-9f1,soundcockpit,claude-sonnet-5-5,93828,22,11571,1667827,67669,360,26,6.1,8,853,1 of 1,856,passed,
+2026-12-01,wf_4ba87089-9f1,metercheckbo,claude-sonnet-5-5,216635,87,80091,12600991,216633,2094,89,27.5,6,368,3 of 3,400,passed,
+2026-12-01,wf_4ba87089-9f1,sstimersetfu,claude-sonnet-5-5,79787,20,11450,1277648,53628,292,20,1.9,0,0,0 of 0,0,failed,
+2026-12-01,wf_4ba87089-9f1,shapegroupre,claude-sonnet-5-5,138630,63,38904,6076859,217613,1238,65,21.0,8,948,2 of 2,948,passed,
+2026-12-01,wf_4ba87089-9f1,simgui,claude-sonnet-5-5,138965,62,35136,6025802,224161,1227,64,19.9,3,848,1 of 1,920,passed,

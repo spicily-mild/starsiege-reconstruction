@@ -273,6 +273,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `record_run_gate.py`: Gate of scripts/record_run.py, on scripts/probes/record_run_fixture_shields.md (the shields run's records block, transcribed from the hand-written rows of 2026-11-25).
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `same_name_gate.py`: Gate of tribes_relatives.same_name_files (2026-11-27)
+- `session_trend.py`: One row per session transcript, oldest first
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file). [venv]

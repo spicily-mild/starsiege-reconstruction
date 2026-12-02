@@ -6296,3 +6296,41 @@ two header writes of the 126th session (verbatim), now refused; no other command
 - Session review (144th, second half): 61 requests, context 52k -> 143k (102k average), 2 waves + 1 headers agent; largest waste an
   unfiltered `du -sh recon/program/tools_*` (150 lines). Next session: a /clear first; one headers agent for the Responder thunk
   model and the splash/simGui pairing before any further wave.
+
+## 2026-12-01 (145th): review of the sessions since about the 120th (owner's question); records repaired; no recon code change
+The owner: "Our sessions, beginning around session 120 have seemed to me to be a lot different. We attempted to refine our plan, tools,
+skills, and docs since, but did we make a larger mistake somewhere? We need to get back to competent tool use, record keeping, and skill use."
+Measured with a new probe, `scripts/probes/session_trend.py` (one row per transcript; gate 3 of 3 against `session_review.py`; `--by-day`,
+`--habits`, `--agents-detail`), over all 159 transcripts (n = order by start; the project's 144th is n 158), and with git.
+- **Not changed at the 120th:** the main thread is Opus 5.5 at medium effort throughout (Fable at xhigh only in n 105, 107-109 and the
+  two review sessions n 129, 138/139); a session is 68 to 87 requests (medians by block), 52-53k tokens before its first call, 86-89k at
+  request 20, about 150k at its largest, since n 31; the main thread's Bash calls name a project tool in 55 to 58% of calls in every
+  block since n 70; `session_start.py` and `commit_both.py` ran in 30 of the last 30 sessions, `sources.py` in 25, `swap_preflight.py` in 23.
+  The state is sound: last full check ALL CHECKS PASSED (1124 files), both repos clean at the start.
+- **Changed, and when:** (1) the yield. Bytes matching at the day's last commit: 11-24 53.636%, 11-25 54.601, 11-26 56.607, 11-27 60.252,
+  11-28 61.899, 11-29 62.481, 11-30 63.675, 12-01 64.751: 2 to 4.7 points a day until 11-28, about 1 since. Back-ports and whole files
+  ran out; what is left are Starsiege-only classes that end at a neighbour's data split, a vtable or a thunk model.
+  (2) The answer to that was process: two reviews (119th: nine changes, after the 126th: five, all taken), "tools first" and
+  "multipliers first", then waves. On 11-30 alone `WORK_PACKAGES.md` grew 46,719 -> 60,328 B and `HARNESS.md` 76,100 -> 88,748 B.
+  (3) Waves (`tables/swarm_runs.csv`, complete now): 11-27 30 agents, 65,952 B in, 57,770k units, 1.14 B per 1,000 units, 4 gates failed;
+  12-01 35 agents, 17,280 B, 29,607k units, 0.58, 16 gates failed; the one class-run wave of 11-28: 2,228 B, 0.25.
+- **Lapses found (the edges, not the core loop):** skill `handoff` last loaded in n 82 (2026-11-26), none in 76 sessions since;
+  `inbox-intake` last in n 126 (19 files of the other projects wait); since n 130 `starsiege-only` was loaded in 13 of 29 sessions
+  and `parallel-run` in 3 of the 7 sessions that launched a workflow (not in n 136, 147, 155, 157). This log grew 250 to 340 lines a
+  day from 11-24 to 11-28 and 123, 211, 110 since; from the 119th to the 144th 14 sessions have no heading here (120-124, 130-132,
+  134-136, 140-142: their run lines stand under an older heading, where `record_run.py` appends them). Tools: 278 scripts on disk, 102 run
+  in the last 30 sessions (main thread and agents); of the 47 made in n 70-150, 23 were never run in a later session (a part of those
+  are gate probes, single-use by design).
+- **Reading (the lead's, to be judged by the owner):** no single bad change at the 120th. The work changed on 2026-11-29, and the lower
+  yield was treated as a fault of the process. Every slip since has been answered by adding a rule, a tool or a paragraph; nothing was
+  taken out and nothing measured whether an addition was read. A session is a cold start of about 25 minutes with 52k gone before its
+  first call and a 9,000-byte STATUS as its memory; the rulebook it is meant to know is 1.15 MB of docs, 83 KB of skills and 278
+  scripts. It reads a part, and the part it misses becomes the next review's findings.
+- **Records repaired (existing tools):** 18 rows of `tables/swarm_runs.csv` for five workflow runs that had none (wf_4601edfc-275 of
+  11-28, wf_b0e4f59e-57f and wf_d924d155-b59 of 11-30, wf_67cc6317-dab and wf_4ba87089-9f1 of 12-01: the 142nd's two waves, 5,192 B and
+  3,124 B, the best of that day); the combobox run of wave 2026-12-01d had no `class_runs.csv` row (so it still counted as queued) and
+  no blocker row: its report's record block used field names `record_run.py` refuses, and the result had gone into prose here instead;
+  block corrected, `record_run.py combobox` run; a `blockers.csv` row for splashDelegate.cpp (314 B exact, waits on the merge with the
+  swapped simGui.cpp and on H-021). `work_coverage.py --reports`: 0 reports without a row.
+- `blockers.csv`: 89 rows, 100,669 B exact and waiting; 15 rows (8,558 B; guiTabCtrl 5,248, simGuiPhoneList 1,700) name the Responder
+  thunks or C30. Five proposals went to the owner (in the session's reply; nothing in rules, STATUS order or skills was changed).
