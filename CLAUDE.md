@@ -11,7 +11,7 @@ file; search it for the rule a decision needs, do not read it whole).
 Start a session by reading only `docs/STATUS.md` (short: last result, the figures, and the "Next" list, which is the only
 order of work) and doing its "Session start" line: ONE run of `scripts/session_start.py` (`--quick` for a "Continue" within
 hours), read whole. Then open `docs/WORK_PACKAGES.md` for the package you are about to work (§3: its gate and stop rule; §1: how
-every package is worked; §4a: the cheap list), and load the skill of the work in hand, also in a "Continue" session. Open other
+every package is worked; §4a: the cheap list), and load the skill of the work in hand (the last line of `session_start.py` names it), also in a "Continue" session. Open other
 docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan, §0a first), `docs/HANDOFF_MATCHING.md` §6 (how
 a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild steps) and §5 (cheat sheet), `docs/COLLABORATION.md` (the three
 other projects, scripting, archive and lab: who is asked what, places, protocol; history in `docs/THREE_PROJECTS.md`),
@@ -22,7 +22,7 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
 
 ## Keeping token use down
 - **The context is the cost:** every request reads the whole conversation again. `status_update.py` prints the context after each
-  result: over 150k, tell the owner that a `/clear` pays now (STATUS is the memory). A self-contained job of more than about 30
+  result: over 150k, tell the owner that a `/clear` pays now, and load the skill `handoff` before it (STATUS is the memory). A self-contained job of more than about 30
   requests goes to ONE agent with a fresh context; its brief holds ONE deliverable and tells the agent to stop and report at about
   50 requests or 120k of context (`session_review.py --agents`); a job with two separable halves is two briefs, one after the
   other. A two-minute check runs in the foreground unless there is real work meanwhile; never end a turn only to wait, and never
@@ -89,7 +89,11 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
   kept with its measurement.
 - **Cheapest model that works:** repetitive work (twin jobs, per-function matching, table checks) goes to the cheapest agent model
   that passed a pilot on that kind of work, ONE agent at a time, no swarm; every claim of an agent is re-checked with the tools
-  before it is committed. Multi-agent runs only on the owner's opt-in.
+  before it is committed. Multi-agent runs only on the owner's opt-in. **Class-run waves are paused (owner, 2026-12-02):** one agent
+  with a full budget, on items whose pairing with a swapped neighbour is known.
+- **No additions for now (owner, 2026-12-02):** a session reconstructs. Friction gets one line in `docs/WORK_PACKAGES.md` §4a and is
+  built only when the item in hand is blocked on it; between a multiplier and a blocker, take the blocker with bytes behind it. A
+  review returns at most two changes, each naming what it removes. This replaces "tools first" and "multipliers first" as a session's opening.
 - **Budget:** tokens, not time, are the limit. There is no session count; the end state (`WORK_PACKAGES.md` Z1) starts when the
   owner says so.
 - **How to work:** small chunks (one result, `tools/check_state --full`, commit both repos, then the next); high-value targets

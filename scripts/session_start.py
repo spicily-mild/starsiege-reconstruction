@@ -55,3 +55,10 @@ for q in ([x for x in m.group(1).split('\n') if x.strip()] if m else ['(none fou
 print('== tokens:', run('python3', '-I', 'scripts/session_review.py', '--last').strip())   # 2026-11-23: the context read again on every request is the cost
 if Q: print('== --quick left out: parked swaps, exchange file lists, older copies the others hold, notes without a request id, next targets, names without a retail address, the Starsiege-only queue (full form %d min ago)' % ((T - os.path.getmtime(STAMP)) / 60))
 else: open(STAMP, 'w').write(run('git', 'rev-parse', 'HEAD')[:12] + ' ' + run('git', '-C', 'recon', 'rev-parse', 'HEAD')[:12] + '\n')
+# Last line (owner, 2026-12-02: "All", proposal 3 of the 145th review): the skill docs/STATUS.md names for the work in hand, so that loading
+# it is not left to memory (since the 130th `starsiege-only` was loaded in 13 of 29 sessions, `handoff` in none of 76).
+import re as _re, os as _os
+_st = open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'docs', 'STATUS.md'), encoding='utf-8').read()
+_m = _re.search(r'\*\*Skill to load:\*\*\s*`([A-Za-z0-9_-]+)`([^\n]*)', _st)
+print('== LOAD THIS SKILL NOW (Skill tool): %s%s | before a /clear: handoff' % (_m.group(1), _m.group(2).rstrip()) if _m
+      else '== skill to load: docs/STATUS.md has no line "**Skill to load:** `name`": add it (handoff step 4)')

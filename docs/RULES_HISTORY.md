@@ -157,3 +157,26 @@ functions outside it are the second tier (`scripts/second_tier.py`), reported ap
 Per-function figures come from `scripts/port_file.py` / `scripts/tu_report.py`; the headline figure
 from `tools/ssdiff status` (synced from the relink, `docs/HARNESS.md`); after a failed relink run
 `python3 -I scripts/relink_triage.py`. Report figures exactly.
+
+## 2026-12-02: four decisions after the review of the sessions since the 120th (owner: "All.")
+The owner's question (145th): "Our sessions, beginning around session 120 have seemed to me to be a lot different. We attempted to refine our
+plan, tools, skills, and docs since, but did we make a larger mistake somewhere? We need to get back to competent tool use, record keeping,
+and skill use." The measurement and the lead's reading: `docs/PROGRESS_LOG.md`, 145th (`scripts/probes/session_trend.py`): no single bad
+change at the 120th; the yield fell on 2026-11-29 when back-ports and whole files ran out, and it was answered by adding rules, tools and
+doc text (1.15 MB of docs, 83 KB of skills, 278 scripts), while the slips were at a session's edges (the `handoff` skill not loaded in 76
+sessions, `inbox-intake` not since 11-29, 14 sessions without a log heading, five waves without cost rows). Five proposals were put; the
+fifth (context switches in `.claude/settings.json`) was answered "All" the same day. On 2026-12-02 the owner answered the other four with
+"All." (read as: 1 to 4 accepted). Their words as put:
+1. **Stop adding for now.** A session reconstructs. Friction gets one line in the cheap list and is built only when the item in hand is
+   blocked on it. A review returns at most two changes, each naming what it removes. On "pick a multiplier or blocker" take a blocker with
+   bytes behind it, not a new tool. (Replaces "tools first" of the old handoff step 0 and "multipliers first" of 2026-11-30 as a session's
+   opening; a §4a item marked blocker or multiplier is still done when the value work needs it.)
+2. **STATUS back to a plain status.** One Next list in one numbering (it had letters A-C on top of numbers 0-6), each item naming its
+   skill. Standing rules that `CLAUDE.md` already holds leave it. The lead drafts; the owner approves before it replaces the current one
+   (draft: `docs/STATUS_DRAFT.md`, 2026-12-02).
+3. **Make the session edges mechanical.** `session_start.py` prints the skill to load as its last line (from the STATUS line
+   `**Skill to load:**`). The handoff skill is cut down to what `commit_both.py` does not already do (the session's log heading, wave cost
+   rows, the exchange step) and runs before every `/clear`. The only tool change.
+4. **Pause class-run waves.** One agent with a full budget on items whose pairing is known. (Waves of 2026-12-01: 35 agents, 17,280 B,
+   0.58 B per 1,000 units, 16 gates failed; 2026-11-27: 30 agents, 65,952 B, 1.14, 4 failed.)
+Not changed: the model and effort of the main thread, the `/clear` line at 150k, no further full review round.
