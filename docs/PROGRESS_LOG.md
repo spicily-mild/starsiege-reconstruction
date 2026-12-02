@@ -6684,3 +6684,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   repository was refused by the session's permission check and was not repeated: logins are his to set up. `publish_scan.py` reads 0 on its
   must-be-zero rows (1,090 commits, 6,803 blobs), after the tool's first two commits were replaced by one whose text holds no planted test
   string (they were never pushed). State: ready for HIS push (`git remote add origin URL`, `git push -u origin main`); no remote is set.
+- **Owner, 2026-12-02: the URL, `https://github.com/spicily-mild/starsiege-reconstruction.git`.** Checked without a login: the GitHub API and the
+  web page both answer 404 and `git ls-remote` asks for a user name, so the repository is not public (a private one and a missing one look the
+  same from outside). `git remote add origin` done in the main repository only (`recon/` and the outside package have no remote). No push
+  from here (no login on this machine): the owner runs `git push -u origin main`; a rejected push (the repository not empty) is reported,
+  never forced.
