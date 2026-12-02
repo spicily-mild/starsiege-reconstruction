@@ -1,0 +1,4 @@
+@@ old
+   measureCpuSpeed(speed, flag, hz, compat);
+@@ ptr
+   measureCpuSpeed(speed, (bool *) flag, hz, compat);

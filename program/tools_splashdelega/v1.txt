@@ -1,0 +1,8 @@
+@@ old
+extern void measureCpuSpeed(float *speed, int flag, int *hz, bool *compat);   // 0x460cc4 (GUESS 0.2)
+@@ bool
+extern void measureCpuSpeed(float *speed, bool flag, int *hz, bool *compat);   // 0x460cc4 (GUESS 0.2)
+@@ ptr
+extern void measureCpuSpeed(float *speed, bool *flag, int *hz, bool *compat);   // 0x460cc4 (GUESS 0.2)
+@@ cmp
+extern void measureCpuSpeed(float *speed, bool flag, int *hz, bool *compat);   // 0x460cc4 (GUESS 0.2)

@@ -1,0 +1,3 @@
+start _SimGui_GuiShutDownNotifyController_show_0x506674: exact False, same size True, -S 96.8%, raw 96.8%
+round 1: 10 candidates
+round 2: 25 candidates
