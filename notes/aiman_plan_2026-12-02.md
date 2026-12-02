@@ -1,0 +1,80 @@
+# Plan: closing the AI pilot maneuver file (lead, 2026-12-02, 147th; the owner asked for it)
+
+A plan, not an order of work: the order lives in `docs/STATUS.md` "Next" (item 3, S1). Nothing here is started.
+Everything named is a reconstruction; every name is a guess with a confidence.
+
+## What the file is and where it stands (measured today)
+- Retail 1.000 0x425c98-0x42dafc, 32,356 B, 77 functions (`range_state.py 0x425c98 0x42dafc`). The object Vehicle+0x2f4 points to;
+  our class name `Navigator` is a GUESS 0.3, `docs/AI_BAYES_NETS.md` calls it "the pilot". Queue label "Redbook" was wrong.
+- In the relink: 37 functions, 3,864 B (11.9% of the file) in 18 parts (aiManeuver_p1..p10, p13, p14, p16, p19, p21..p23,
+  helperSet_42da08). Four agent passes (aiman, aiman2, aiman3, aiman4: 68-82 requests and 7.2-8.8 M tokens read each).
+- Left: 40 functions, 28,492 B. Every hole lies between two swapped parts, so an exact function can go in as a part at once.
+
+| group | functions | bytes | state |
+|---|---|---|---|
+| small, no event (under 700 B) | 0x425c98 ctor, 0x426310, 0x426e54, 0x427d30, 0x42a30c, 0x42a574, 0x42d078, 0x42d698 | 3,520 | ctor 88% (nested structs), the rest never worked |
+| event builders, small | 0x425f7c, 0x42923c, 0x429e54, 0x42b460 | 2,032 | never worked |
+| float steering, large | 0x4270b8, 0x42752c, 0x427948, 0x427fb8, 0x428668, 0x428d34, 0x4294e8, 0x42d16c | 11,524 | never worked (x87) |
+| maneuver state machines, large | 0x42a890, 0x42af98, 0x42b700, 0x42c480, 0x42cb64 | 9,492 | never worked; all five build an event |
+| DIFF after a pass | 0x4260ec 50%, 0x4261d0 63%, 0x426ca4 98.9%, 0x42a1e0 67.5%, 0x42a77c 81% | 1,448 | drafts p15, p17, p18, p20 |
+| functional | 0x42a728 (switch register, -S 100%) | 84 | no row in tables/functional.csv yet |
+| file tail | 0x42d880+0x42d8b8 (p11, exact, pin setSize 0x4025e8), static pair 0x42d8c0/0x42d8e0, 0x42d8f0 (p12, +20 B), event block 0x42d904-0x42d9ec | 392 | whole-TU code |
+
+Sum 28,492 B. 71% of it (20,160 B) is in twelve functions over 1 KB.
+
+## What "finished" can mean
+The project's close rule (CLAUDE.md): every function exact, `functional`, or at its stop rule. Not every byte in the relink.
+Base rate, measured today over the 181 ranges of `tables/class_runs.csv` against `tables/match_status.csv` (bytes in the relink
+by function size; never-worked functions count as left, so it is a floor for worked code, and this file is the residue of four
+passes, which pulls the other way): under 128 B 70%, 128-511 B 55%, 512-1023 B 33%, 1-2 KB 22%, over 2 KB 9%.
+Applied to the 28,492 B: about 5-7 KB more in the relink (the file from 11.9% to about 30%); the other 21 KB or so ends as
+written, compiling, readable C++ with a verdict per function. That reading is the preservation value: what each maneuver does.
+
+## Findings that shape the order
+1. **One construct blocks 11.5 KB.** Nine functions (0x425f7c, 0x42923c, 0x429e54, 0x42a890, 0x42af98, 0x42b460, 0x42b700,
+   0x42c480, 0x42cb64) load the same global (`blockmap.py`); in 0x425f7c it is `new` plus three vtable stores (0x6b51bc, 0x6b51e0,
+   0x6b5544) and a virtual call +0x54: an inline event constructor. Its class and its way into the relink (quirk C49: the part
+   defines the event's vtable, descriptor and destructor as communals) are decided ONCE, on the smallest function.
+2. **The constructor's ten clears** (sizes 0x38, 0x34, 0x28, 0x44, 0x70, 0x1c, 0xc, 0x18, 4, 2) are ten member structs with inline
+   constructors (pass 1's reading). Deciding them first gives every later run its member names.
+3. **Names that are nearly free.** The two RTTI events are `LocalNavigationArrivedEvent` / `LocalNavigationTimedOutEvent`, and
+   Vehicle handles `onLocalNavigationArrived`: `LocalNavigation` is a candidate 1999 name for the class we call Navigator (GUESS,
+   no source holds either: `sources.py Navigator`, `sources.py LocalNavigation`). maneuverName 0x42d078 (No Maneuver, StraightIn,
+   Snipe, Ram, Strafe, Flank, Circle, Formation = ids 0-7 at +0xe4) names the six step functions through the switch 0x42a728. The
+   dump 0x42d698 ("%s, throttle:%f, target Speed:", "%s: %s, state=%c"; Low/Medium/High/Custom/Absolute) names members.
+   `docs/AI_BAYES_NETS.md` (1.004 addresses) already describes the per-tick loop and how a maneuver is chosen: every brief names it.
+4. **Siblings.** 0x4270b8, 0x42752c, 0x427948 are consecutive, 0.9-1.1 KB each, all on m_asm_dot3: write one, derive two.
+5. No large x87 function without a Tribes source has matched in this file yet (largest exact: 0x42686c, 488 B; BORLAND_QUIRKS
+   plan line "x87 stack order ... no cases solved yet"). Run 3 is therefore the pilot for that kind of work.
+
+## Runs (ONE sonnet `matcher` at a time, skill `starsiege-only`, a fresh agent per run, told to stop and report at about 60 requests)
+Each run: its brief is the regenerated `make_brief.py` brief plus the earlier reports; the lead accepts with
+`accept_run.py NAME --all`, then `record_run.py NAME`, STATUS, `commit_both.py --check`. No new tools ("no additions for now").
+
+| run | functions | bytes | deliverable | base-rate forecast in |
+|---|---|---|---|---|
+| 0 lead | none | 0 | new brief; the event class behind 0x6b5544 (`sources.py`, class tables); name rows (finding 3); a functional.csv row for 0x42a728 | 0 |
+| 1 layout + small | ctor, 0x42d078, 0x42d698, 0x426310, 0x426e54, 0x427d30, 0x42a30c, 0x42a574 | 3,520 | nested member structs in aiManeuver_p.h (gate: ctor exact); the eight functions | 1.5 KB |
+| 2 event construct | 0x425f7c, 0x42923c, 0x429e54, 0x42b460 | 2,032 | the event class and its inline constructor; the integration path for C49 (one blockers.csv row for the nine, not nine) | 0.8 KB |
+| 3 steering triplet (pilot) | 0x4270b8, 0x42752c, 0x427948 | 3,048 | the three siblings; the x87 forms that decided them, for BORLAND_QUIRKS | 0.8 KB |
+| 4 steering large | 0x427fb8, 0x428668, 0x428d34 | 4,740 | written, verdicts | 1.0 KB |
+| 5 steering largest | 0x4294e8, 0x42d16c | 3,736 | written, verdicts | 0.5 KB |
+| 6 state machines | 0x42a890, 0x42af98, 0x42cb64 | 4,272 | written, verdicts; step names from maneuverName | 0.9 KB |
+| 7 state machines | 0x42b700, 0x42c480 | 5,220 | written, verdicts | 0.7 KB |
+| 8 lead close | 0x4260ec, 0x4261d0, 0x426ca4, 0x42a1e0, 0x42a77c; the tail | 1,840 | ONE look each, most bytes first (`funcdiff -s`, `--slots`, `cpp_permuter.py`: not yet run on 0x4260ec); the tail as blockers rows; aiManeuver.cpp put in retail address order; class_runs row "closed" | 0.3 KB |
+
+Stop rule per function: two rounds of variants that do not move the first difference. Per run: about 60 requests or 120k of context.
+**Checkpoint after run 3:** if none of the three siblings is exact or at 95% strict, runs 4-7 become two reading runs (4+5, 6+7:
+one compiling draft per function with what it does, no variant rounds), about half the cost; exactness for them is then a
+blockers.csv matter.
+Cost, from the four passes: 7-9 M tokens read and about 50k written per run, so about 55 M read for runs 1-7, about 35 M with
+the checkpoint taken; the lead's accept and record steps are about ten requests a run.
+
+## Not in this plan
+The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B left: aiTick, acquire, fire, target, retreat; x87 too;
+`recon/notes/reports/veh2_2026-11-21.md`, `veh3_2026-11-21.md`). It reads this file's members, so it comes after and gets its own plan.
+
+## Owner's decisions (asked 2026-12-02)
+1. Runs 0-2 now as the S1 line, before SmkCinDelegate? Recommended: yes.
+2. The checkpoint after run 3 as written (reading runs if the large float code does not match)? Recommended: yes.
+3. The Vehicle-side AI functions as a second plan after this file closes? Recommended: yes.
