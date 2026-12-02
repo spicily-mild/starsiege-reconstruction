@@ -631,3 +631,12 @@ The function names are our guesses (0.3); the command names and ids are retail's
 - The label text comes from 0x46fca4 (the vehicle's name, or a tag string; for one vehicle kind the name only toward the viewer's
   own team). Not read: which kind that is.
 - So a test at 150 m cannot show a difference (the lab's R-054 runs); one at 400 m should show a label only with the variable set.
+
+## 25. A vehicle is placed at a drop point by asking EVERY member of the drop-point group for its transform; a member that does not answer leaves the place unset (2026-12-02, for the lab's R-064 and LN-028; read in retail 1.000, disassembly and decompile, the code is a draft [D])
+- The placement (0x487df0, one caller 0x46cdc0 with the strings `MissionGroup\DropPointGroup%d`, `MissionGroup\DropPointGroup`,
+  `$Client::DropPointName`) starts at the group's own counter when the group is an `ESDropPointGroup` (round robin), else at
+  `GetTickCount() % size`, and takes the first member with nothing in the 200 units above it (or the last one asked).
+- It asks each member for its transform and tests the answer, but nothing uses the test in the release build: the transform of a member
+  that does not answer (anything that is not a marker) is whatever the stack held. The vehicle then goes to a random place; when the
+  value is not a number, the server ends at 0x57a1fe (`SimContainer::updateObject`, no check for "no parent container" in 1.000).
+- A place far off the map is NOT that fault: the root container's box is -1.0E30 to +1.0E30 (matched code). Not run in the game.

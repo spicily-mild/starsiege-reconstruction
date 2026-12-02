@@ -6416,3 +6416,13 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `Flyer::onSimObjectTransformEvent` (40), 0x487df0 `placeAtDropPoint` (30). `apply_recon_names.py` applied 2,817 rows: 232 rows of earlier
   sessions had not been applied to `function_names_retail.csv` (its diff, 235 lines); the stale second row for 0x4e278c (`vfunc_58`, kept
   as "was vfunc_58" in the other row) removed.
+- **ONE class-run agent launched (Sonnet `delegrow`, full budget, stop at about 50 requests): the delegate row 0x540824-0x54155c**, four
+  files queued as IntroDelegate (444 B), LoadingDelegate, VehLabDelegate (428 B) and VehDepotDelegate (460 B). The pairing is known: in
+  `tools/swaps.txt` each file's 244 B header helper set is already in (helperSet_540a00, _540c74, _54106c, _541468), spMainDelegate_p3
+  (0x540758) before the row and omniwebDelegate_p1 (0x54155c) after it; omniwebDelegate.cpp's recorded range 0x54155c-0x541950 ends with
+  such a set, so a file here is [the delegate's functions][helper set]. Gate for the agent: `swap_preflight.py` per line, no full check;
+  the lead accepts (`accept_run.py delegrow --all`). Report: `recon/notes/reports/delegrow_2026-12-02.md`.
+- **placeAtDropPoint 0x487df0 (draft in navigation.cpp, in no swaps line), strict `try_func.py`: DIFF 45.1%** (808 B against 916 B). Four
+  first differences written into the draft's comment (the cast's source type is SimSet; the ESDropPointGroup branch first; frame 0x1f0
+  against 0x170; the unused test of processQuery's answer). Not worked further: a 916 B function for a class-run agent.
+- Friction: one line in WORK_PACKAGES §4a (recon names sat unapplied; a CRLF table). `docs/SCRIPT_FACTS_FROM_RECON.md` §25 (drop points).
