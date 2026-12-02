@@ -1,7 +1,7 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-12-01, 144th): wave 2026-12-01c: 4 of 5 in (1119 -> 1124 files, +1,940 B): FearGuiPaletteCtrl_p1/_p2 (back-port), simGui2.cpp, simGui3_p1, forceScopeHandler.cpp whole; damagechange = Turret communal tail (needs Turret::setTarget 0x445480). Headers H-015..H-020 DONE (H-018 ircJoin row blocked). Wave 2026-12-01d: 1 of 5 in (hiddenbutton, 1125 files); 3 exact-but-unproven (shutdownnoti, splashdelega, combobox: PROGRESS_LOG). Next: those pairings, then the Responder thunk model (headers).**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
-**Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
+**Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
@@ -23,8 +23,8 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Multipliers (rows: WORK_PACKAGES 4a):** W-060/W-061, H-001..H-004 DONE 134th (PROGRESS_LOG; sub_4885a8 waits on 0x4885a8 swapped). H-005 open (Weapon.h WeaponData members, guicomplist). P9 closed. work_coverage CUT SHORT 7 -> 1 (mislabelled `tu`, N-069). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next; 0x71e074 one name DONE 137th.
-C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, sub_479fbc. 0x71e074 = `hostileMask` everywhere (unsigned char; 137th) and beamDist = Tribes m_distf DONE. On a draft: `inline_helpers.py --file DRAFT --all` (C108). Do them alongside class runs. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
+B. **Multipliers (rows: WORK_PACKAGES 4a):** Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next.
+C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, sub_479fbc. On a draft: `inline_helpers.py --file DRAFT --all` (C108). Do them alongside class runs. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
