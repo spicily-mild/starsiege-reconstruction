@@ -569,7 +569,7 @@ recon/program/code/fearGuiTextFormat_p1.cpp,fearGuiTextFormat_p1.obj,0x4ff900,0x
 recon/program/code/fearGuiTextFormat_p3.cpp,fearGuiTextFormat_p3.obj,0x4ffbf4,0x4ffef4,,,1
 recon/program/code/fearGuiTextFormat_p2.cpp,fearGuiTextFormat_p2.obj,0x4fff3c,0x5000e4,,,1
 recon/program/code/fearGuiTextFormat_p4.cpp,fearGuiTextFormat_p4.obj,0x50023c,0x500380,,,1
-recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
+recon/program/code/simGuiHiddenButton.cpp,simGuiHiddenButton.obj,0x5003e4,0x500570,,,1
 recon/program/code/helperSet_500570.cpp,helperSet_500570.obj,0x500570,0x500664,,,1
 recon/program/code/simGuiEncyEntry_p1.cpp,simGuiEncyEntry_p1.obj,0x500744,0x500bdc,,,1
 recon/program/code/simGuiEncyEntry_p2.cpp,simGuiEncyEntry_p2.obj,0x500eb4,0x5010b8,,,1

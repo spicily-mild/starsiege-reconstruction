@@ -188,3 +188,6 @@ recon/program/code/FearGuiPaletteCtrl.cpp,0x4e12e4-0x4e1454,"1 (48 requests, 4.2
 recon/program/code/simGui2.cpp,0x524284-0x5244c4,"1 (24 requests, 1.5M read, 12k out)",1,1,0,0,0,"0x5244c4-0x524514 (empty virtuals, thunks: with ctor vtable)",recon/notes/reports/simgui2_2026-12-01.md
 recon/program/code/simGui3.cpp,0x5302d4-0x530a30,"1 (54 requests, 5.6M read, 35k out)",6,4,1,0,1,0,recon/notes/reports/simgui3_2026-12-01.md
 recon/program/code/forceScopeHandler.cpp,0x40c6a0-0x40c84c,"1 (14 requests, 0.9M read, 9k out)",3,3,0,0,0,0x40c84c type descriptor and 0x40c8a4 SimMessageEvent dtor belong to inputConfig communals,recon/notes/reports/forcescopeha_2026-12-01.md
+simGuiHiddenButton.cpp,0x5003e4-0x500570,"1 (19 requests, 1.4M read, 12k out)",5,5,0,0,0,none (constructor inline elsewhere),recon/notes/reports/hiddenbutton_2026-12-01.md
+recon/program/code/simGuiShutDownNotifyController.cpp,0x506668-0x506888,"1 (41 requests, 3.4M read, 24k out)",4,0,4,0,0,0,recon/notes/reports/shutdownnoti_2026-12-01.md
+recon/program/code/splashDelegate.cpp,0x537ea8-0x5380ac,"1 (31 requests, 2.4M read, 21k out)",4,0,4,0,0,0,recon/notes/reports/splashdelega_2026-12-01.md

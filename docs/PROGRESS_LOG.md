@@ -6280,3 +6280,16 @@ two header writes of the 126th session (verbatim), now refused; no other command
 - damagechange: no file; 0x4474e8-0x447e04 is the Turret file's communal tail (DamageChangedEvent type descriptor 0x447564, implicit
   dtor 0x4475c0). It follows from Turret::setTarget 0x445480 (builds event 0x451 inline; SimEvent + int at +0x20, 36 B). Unused
   damageChangedEvent_p.h deleted by the lead.
+
+## 2026-12-01 (144th): headers H-015..H-020; wave 2026-12-01d, 1 of 5 in (1124 -> 1125 files)
+- One Sonnet headers agent (46 calls, 97k tokens): H-015..H-017 datcs renames (GUESS 0.6), H-018 Object289 -> ForceScopeHandler,
+  H-019 simGui3_p.h includes, H-020 Damage::getPart / Vehicle::announce; the ircJoin row of H-018 blocked (ircConnect_p.h stand-ins).
+- Wave wf_abf1c569-f9d, 20.3 min, 505k agent tokens, 2,783k units, 396 B in (0.14 B per 1,000 units, the worst wave so far):
+  hiddenbutton simGuiHiddenButton.cpp 0x5003e4 whole (5 fn, covers twin GuiHiddenButton_50050c, line dropped).
+  Unproven, all functions exact: shutdownnoti (4 fn, 544 B; ILINK drops anc_6dbc68 header literals of the unswapped
+  GuiAdminPlayerList head 0x506888-0x506920: swap with that head); splashdelega (4 fn, 314 B; data ends mid-dword 0x6e3b76 where
+  swapped simGui.cpp starts: merge the two, and simGui_p.h loadDefaultPrefs 2nd param bool -> int); combobox (3 fn, 224 B; Responder
+  this-0x6c thunks not emitted by the Control/ActiveCtrl/Responder model: headers). taggedclassg: no file, communals of the
+  PlayerManager file (E1b).
+- Reading: the queue's small rows now mostly end at neighbours' data splits and thunk models; waves of ~500 B items lose. Pick items
+  whose pairing with a swapped neighbour is known, or the thunk model fix (multiplier: simGuiCombo.cpp has the same gap).

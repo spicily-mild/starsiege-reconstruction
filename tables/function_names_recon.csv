@@ -2798,3 +2798,19 @@ addr,name,confidence,evidence
 0x530374,SimGui::ProfileDelegate::onNewContentControl,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
 0x53054c,SimGui::ProfileDelegate::showPage,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
 0x530598,SimGui::ProfileDelegate::onMessage,20,"draft, not exact recon (recon/program/code/simGui3.cpp); guess from retail use"
+0x5003e4,SimGui::GuiHiddenButton::onAction,30,exact recon (recon/program/code/simGuiHiddenButton.cpp); guess from retail use
+0x5003fc,SimGui::GuiHiddenButton::write,30,exact recon (recon/program/code/simGuiHiddenButton.cpp); guess from retail use
+0x50047c,SimGui::GuiHiddenButton::read,30,exact recon (recon/program/code/simGuiHiddenButton.cpp); guess from retail use
+0x50050c,SimGui::GuiHiddenButton::inspectRead,30,exact recon (recon/program/code/simGuiHiddenButton.cpp); guess from retail use
+0x500538,SimGui::GuiHiddenButton::inspectWrite,30,exact recon (recon/program/code/simGuiHiddenButton.cpp); guess from retail use
+0x506668,SimGui::GuiShutDownNotifyController::onWake,30,exact recon (recon/program/code/simGuiShutDownNotifyController.cpp); guess from retail use
+0x506674,SimGui::GuiShutDownNotifyController::showPanel,30,exact recon (recon/program/code/simGuiShutDownNotifyController.cpp); guess from retail use
+0x5066c8,SimGui::GuiShutDownNotifyController::onMessage,30,exact recon (recon/program/code/simGuiShutDownNotifyController.cpp); guess from retail use
+0x506858,SimGui::GuiShutDownNotifyController::processEvent,30,exact recon (recon/program/code/simGuiShutDownNotifyController.cpp); guess from retail use
+0x5134c0,SimGui::HudComboPopUp::HudComboPopUp,30,exact recon (recon/program/code/hudComboBox.cpp); guess from retail use
+0x513504,SimGui::HudComboBox::HudComboBox,30,exact recon (recon/program/code/hudComboBox.cpp); guess from retail use
+0x513578,SimGui::HudComboBox::createPopUp,30,exact recon (recon/program/code/hudComboBox.cpp); guess from retail use
+0x537ea8,SimGui::SplashDelegate::loadDefaultPrefs,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
+0x537f68,SimGui::SplashDelegate::onMessage,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
+0x537fb4,SimGui::SplashDelegate::proceed,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use
+0x537fe4,SimGui::SplashDelegate::restoreSoundSystem,30,exact recon (recon/program/code/splashDelegate.cpp); guess from retail use

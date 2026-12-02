@@ -49,3 +49,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-01,wf_40826c3a-ee2,forcescopeha,claude-sonnet-5-5,78870,14,8667,914547,52711,240,16,5.4,3,425,1 of 1,544,passed,
 2026-12-01,wf_40826c3a-ee2,simgui3,claude-sonnet-5-5,143862,54,35423,5586594,117703,971,56,24.5,5,660,1 of 1,660,passed,
 2026-12-01,wf_40826c3a-ee2,damagechange,claude-sonnet-5-5,93434,30,18292,2195515,67275,446,30,4.6,0,0,0 of 0,0,failed,
+2026-12-01,wf_abf1c569-f9d,taggedclassg,claude-sonnet-5-5,77663,19,10151,1196154,51504,273,19,3.2,0,0,0 of 0,0,failed,
+2026-12-01,wf_abf1c569-f9d,hiddenbutton,claude-sonnet-5-5,93571,19,11678,1392747,67412,333,21,5.8,5,396,1 of 1,396,passed,
+2026-12-01,wf_abf1c569-f9d,shutdownnoti,claude-sonnet-5-5,109936,41,24340,3438957,109934,686,42,15.2,4,544,0 of 1,0,failed,not in the list: simGuiShutDownNotifyController.cpp
+2026-12-01,wf_abf1c569-f9d,combobox,claude-sonnet-5-5,124338,55,37655,4848654,159422,992,60,20.3,3,224,0 of 1,0,failed,not in the list: hudComboBox_p1.cpp
+2026-12-01,wf_abf1c569-f9d,splashdelega,claude-sonnet-5-5,99853,31,21400,2447037,73694,499,33,10.3,4,314,0 of 1,0,failed,not in the list: splashDelegate.cpp
