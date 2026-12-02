@@ -6547,3 +6547,22 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   the zeroes in the inline event constructor; functional.csv row). 0x427d30 not worked (needs two record structs of about 0x70 B).
   The two events live in a new private header `recon/include/aiManeuverEv_p.h`. On the agent's request the lead gave
   `sub_426ca4` its two-parameter form `(bool, float)` (retail's callers do not set ecx) and put the look's 99.3% spelling into p17.
+
+## 2026-12-02 (147th, fourth /clear): the event pins: aiManeuver_p32 and p34 in the relink; AI pilot run 3
+- Owner's word: "Continue".
+- **The event pins (lead): `aiManeuver_p32.cpp` 0x42923c (572 B) and `aiManeuver_p34.cpp` 0x42b460
+  (672 B, the Ram step) are in the relink.** What retail shows (`retdata.py 0x6b9050 0x70`): two vtable blocks, each (descriptor, 0, 0,
+  ten slots): `LocalNavigationTimedOutEvent` block 0x6b9050 (descriptor 0x42d904, vtable 0x6b905c, slot 9 = 0x42d96c) and
+  `LocalNavigationArrivedEvent` block 0x6b9084 (descriptor 0x42d988, vtable 0x6b9090, slot 9 = 0x42d9ec). Slots 0-8 are the bases' own
+  (Persistent::Base read, write, version, readVersion, writeVersion, slot 5 0x565208; SimEvent pack, unpack, dump): the only virtual
+  of their own is the destructor. Two corrections to run 2's report: (1) **the Arrived event's destructor is 0x42d9ec, not 0x42d96c**
+  (the two 28-byte bodies are byte-identical, `retdis.py 0x42d96c 0x42d988` and `0x42d9ec 0x42da08`, so a search by bytes finds the
+  first; the vtables say which is whose); (2) **neither event has `DECLARE_PERSISTENT`** (slot 5 would be the class's own `getClass`):
+  removed from `recon/include/aiManeuverEv_p.h`, no code byte changes (p32, p34 still strict-exact). Pins added to
+  `tools/communal_pins.txt` (quirk C49): `@$xt$27LocalNavigationArrivedEvent 42d988`, `@LocalNavigationArrivedEvent@3 6b9084` (the
+  block = vtable - 0xc, the form of the PlayerPacketStreamClient pins), `@LocalNavigationArrivedEvent@$bdtr$qqrv 42d9ec`; the TimedOut
+  lines are written there as a comment for p33. `swap_preflight.py` PASS on both lines before they went into `tools/swaps.txt`.
+  blockers.csv: the row `aiManeuver_p32+p34` removed (solved). The five state machines of runs 6-7 build the same events and now
+  have their way in.
+  Gate (`tools/check_full`): `PREP: 0 of 1139 swaps fail`, `1139 recon files swapped in at once ... 0 of them outside .reloc`,
+  `ALL CHECKS PASSED`, BYTES matching 1804376 of 2774280 (65.039%; +1,244 B). Then `accept_run.py --post aiManeuver_p32 aiManeuver_p34`.

@@ -164,6 +164,7 @@ addr,kind,confidence,evidence
 0x425c5c,confirmed,1.0,@hs425ba4@HsRunTimer@$bctr$qqrv
 0x425c70,confirmed,1.0,@hs425ba4@HsRunTimer@reset$qqrv
 0x425c7c,confirmed,1.0,@hs425ba4@HsRunTimer@getElapsed$qqrv
+0x425f7c,recon_reported,0.8,"setManeuver, SimMessageEvent 0x13 once for def.unk110 vehicles; exact (guess 0.4)"
 0x4261d0,call_target,0.9,call at 0x4262f5
 0x42659c,call_target,0.9,call at 0x4aca58
 0x4267e8,call_target,0.9,call at 0x4271b2
@@ -2519,4 +2520,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x425f7c,recon_reported,0.8,"setManeuver, SimMessageEvent 0x13 once for def.unk110 vehicles; exact (guess 0.4)"

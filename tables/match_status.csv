@@ -853,7 +853,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x427fb8,,class:Redbook,1712,unstarted,,0,,,0
 0x428668,,class:Redbook,1740,unstarted,,0,,,0
 0x428d34,,class:Redbook,1288,unstarted,,0,,,0
-0x42923c,,class:Redbook,572,unstarted,,0,,,0
+0x42923c,,class:Redbook,572,matching,100.0,0,,integration-relink,0
 0x429478,,class:Redbook,64,matching,100.0,0,,integration-relink,0
 0x4294b8,,class:Redbook,48,matching,100.0,0,,integration-relink,0
 0x4294e8,,class:Redbook,2412,unstarted,,0,,,0
@@ -871,7 +871,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42af78,,class:Redbook,32,matching,100.0,0,,integration-relink,0
 0x42af98,,class:Redbook,1204,unstarted,,0,,,0
 0x42b44c,,class:Redbook,20,matching,100.0,0,,integration-relink,0
-0x42b460,,class:Redbook,672,unstarted,,0,,,0
+0x42b460,,class:Redbook,672,matching,100.0,0,,integration-relink,0
 0x42b700,,class:Redbook,3456,unstarted,,0,,,0
 0x42c480,,class:Redbook,1764,unstarted,,0,,,0
 0x42cb64,,class:Redbook,1300,unstarted,,0,,,0

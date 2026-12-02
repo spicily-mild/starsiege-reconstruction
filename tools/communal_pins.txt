@@ -70,3 +70,10 @@
 @PlayerPacketStreamClient@packetReceived$qqrul 419a84
 @Net@PacketStreamClient@notifyPlaybackOver$qqrv 41b4a0
 @Net@PacketStreamClient@notifyRecordOver$qqrv 41b4a4
+# aiManeuver_p32/p34 (2026-12-02 lead, after aiman6): the stack-built LocalNavigationArrivedEvent (inline ctor, aiManeuverEv_p.h) makes each part
+# define the event's type descriptor, vtable block and destructor (C49). Retail's copies lie in the file's unswapped tail: descriptor = RTTI tpid,
+# vtable block 0x6b9084 = vtable 0x6b9090 - 0xc, destructor = slot 9 of that vtable (0x42d9ec; 0x42d96c has the same bytes and is the TimedOut
+# event's, slot 9 of vtable 0x6b905c). For p33 once it is exact: @$xt$28LocalNavigationTimedOutEvent 42d904, @...@3 6b9050, dtor 42d96c.
+@$xt$27LocalNavigationArrivedEvent 42d988
+@LocalNavigationArrivedEvent@3 6b9084
+@LocalNavigationArrivedEvent@$bdtr$qqrv 42d9ec
