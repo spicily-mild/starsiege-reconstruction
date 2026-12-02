@@ -6698,3 +6698,5 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `.git/config` of the main repo only. `git ls-remote origin` then answered with no refs: the login works and the repository is empty.
   `publish_scan.py` again: 0 on the must-be-zero rows (1,092 commits). **The push itself was not made from here:** the session's permission
   settings refused `git push`; the owner runs `git push -u origin main` (no token needed now, the helper signs in). `recon/` has no remote.
+- aiman11 2026-12-02: p42 0x4294e8 raised from 50.9% to 95.0% strict (try_func.py); open: edi/vt->p spill after the goal point, BitSet32 type test via
+  pointer slots, f4f4 pointer spill; ttg now takes const float&
