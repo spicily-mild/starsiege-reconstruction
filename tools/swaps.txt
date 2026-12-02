@@ -1151,3 +1151,7 @@ recon/program/code/introDelegate.cpp 540824 6e5ea0
 recon/program/code/loadingDelegate.cpp 540af4 6e5ec4
 recon/program/code/vehLabDelegate.cpp 540d68 6e5f08
 recon/program/code/vehDepotDelegate_p2.cpp 541260 6e60c8
+recon/program/code/aiManeuver_p25.cpp 42d698 6b8fe9
+recon/program/code/aiManeuver_p26.cpp 426310
+recon/program/code/aiManeuver_p27.cpp 42a30c
+recon/program/code/aiManeuver_p28.cpp 42a574

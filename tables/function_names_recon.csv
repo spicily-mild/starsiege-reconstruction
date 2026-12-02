@@ -2837,3 +2837,7 @@ addr,name,confidence,evidence
 0x541318,SimGui::VehDepotDelegate::onAdd,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
 0x541354,SimGui::VehDepotDelegate::onNewContentControl,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
 0x5413b8,SimGui::VehDepotDelegate::onDialogPop,30,exact recon (recon/program/code/vehDepotDelegate_p2.cpp); guess from retail use
+0x426310,Navigator::moveToObject,30,exact recon (recon/program/code/aiManeuver_p26.cpp); guess from retail use
+0x42d078,Navigator::maneuverName,30,exact recon (recon/program/code/aiManeuver_p24.cpp); guess from retail use
+0x42d698,Navigator::speedModeName,30,exact recon (recon/program/code/aiManeuver_p25.cpp); guess from retail use
+0x42d6c8,Navigator::debugDump,30,exact recon (recon/program/code/aiManeuver_p25.cpp); guess from retail use

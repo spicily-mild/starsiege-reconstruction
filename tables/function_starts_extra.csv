@@ -187,6 +187,7 @@ addr,kind,confidence,evidence
 0x42cb64,call_target,0.9,call at 0x42a774
 0x42d078,call_target,0.9,call at 0x42d7cd
 0x42d698,call_target,0.9,call at 0x42d79d
+0x42d6c8,confirmed,1.0,@Navigator@debugDump$qqrv
 0x42d9ec,data_ref,0.9,referenced from .data 0x6b90b4
 0x42da10,confirmed,1.0,@hs42da08@HsAxis@get$qqrv
 0x42da20,confirmed,1.0,@hs42da08@HsProbe154@value$qqrv

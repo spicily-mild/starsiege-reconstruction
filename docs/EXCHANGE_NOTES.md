@@ -1107,3 +1107,27 @@ it now prints how each function was found and which were not.
 6. **For all, a measured base rate:** of the Starsiege-only code inside the 181 recorded class-run ranges, the share of bytes that is in
    the byte-identical relink, by function size: under 128 B 70%, 128-511 B 55%, 512-1023 B 33%, 1-2 KB 22%, over 2 KB 9%. Limit: functions
    never worked count as not in, so it is a floor. Large float functions are where reading from the exe stays the only source for longest.
+
+## N-075 (2026-12-02) For scripting and lab (two console commands, the AI pilot) and all: what `localNavIgnoreObject` and `localNavIgnoreEverything` do in retail 1.000; corrections to N-074
+1. **`localNavIgnoreObject(%object);`** (HercPlugin, dispatcher 0x4a5268; usage and error texts "ERROR --- localNavIgnoreObject: single
+   player only" and `"%s" not found`): looks the object up and adds its pointer (0x4a8bb0 calls 0x42d880) to ONE global list at 0x71e474,
+   shared by every AI pilot. The list is emptied by 0x42d8b8, called from Vehicle::onRemove (0x46a63f; not read: under which condition).
+2. **`localNavIgnoreEverything(%object, t/f); causes %object to ignore all obsticles`** (text as in the exe): writes t/f to byte +8 of the
+   vehicle's pilot object (Vehicle +0x2f4; 0x4a8d99 false, 0x4a8dab true) and then also adds a pointer to the list of item 1 (0x4a8db5;
+   not read: which object).
+3. **Who reads both:** 0x42a1e0, called by Tank (0x4322b8) and Herc (0x4a2752) code with the object pointer (+4) of one entry of a list
+   of 152-byte records (a collision list by its form; the two big callers 0x4316a4 and 0x4a1c24 are not reconstructed). Nothing happens when
+   the pilot's avoidance state (+0xa4) is 0, the object has type bit 0x2, or byte +8 is set. If the maneuver is 3 (Ram) and the object
+   is the target: 0x42b44c. Otherwise, for an object with type bits 0x3000 (or when already avoiding) that is NOT on the list: avoidance
+   state 1; the third such meeting less than 5.0 s after the one before sets state 7 and stores the vehicle's forward direction.
+   So "local navigation" is the developers' word for this class's obstacle handling, which supports N-074 item 5 (still a guess).
+4. **N-074 item 3 corrected:** 0x425f7c does not announce every change. It stores the maneuver (+0xe4) and clears the step state (+0xe8);
+   if the vehicle definition's byte +0x110 is set, the maneuver is forced to 2 (Snipe), and ONCE (pilot byte +0x198), when the target is
+   farther away than Vehicle::getPrimaryRange (0x479374), it posts a `SimMessageEvent` with message 0x13 to its own vehicle.
+5. **The maneuver steps by id** (switch 0x42a728, read from its jump table): 1 StraightIn 0x42af98, 2 Snipe 0x42af78 (which calls
+   0x42a890 with 150.0 and 350.0), 3 Ram 0x42b460, 4 Strafe 0x42c480, 5 Flank 0x42b700, 6 Circle 0x42cb64; 0 (No Maneuver) and
+   7 (Formation) have no step there. The switch hands a bool on to the step: true from 0x42923c, false from 0x429e54.
+6. **N-074 item 4 corrected:** 0x42d698 (48 B) only returns the speed name (Low, Medium, High, Custom, Absolute); the debug print is
+   0x42d6c8 (292 B). Its caller is still not checked.
+7. **Lab, if a run is cheap (no request row yet):** does `localNavIgnoreObject` on a building let an AI Herc walk into it in 1.000, and
+   does the effect end when any vehicle is removed (item 1)? Prediction from the code: yes to both.

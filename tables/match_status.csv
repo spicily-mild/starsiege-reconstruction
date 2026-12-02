@@ -832,7 +832,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4260ec,,class:Redbook,228,unstarted,,0,,,0
 0x4261d0,,class:Redbook,212,unstarted,,0,,,0
 0x4262a4,,class:Redbook,108,matching,100.0,0,,integration-relink,0
-0x426310,,class:Redbook,652,unstarted,,0,,,0
+0x426310,,class:Redbook,652,matching,100.0,0,,integration-relink,0
 0x42659c,,class:Redbook,72,matching,100.0,0,,integration-relink,0
 0x4265e4,,class:Redbook,68,matching,100.0,0,,integration-relink,0
 0x426628,,class:Redbook,48,matching,100.0,0,,integration-relink,0
@@ -861,11 +861,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42a018,,class:Redbook,220,matching,100.0,0,,integration-relink,0
 0x42a0f4,,class:Redbook,236,matching,100.0,0,,integration-relink,0
 0x42a1e0,,class:Redbook,300,unstarted,,0,,,0
-0x42a30c,,class:Redbook,424,unstarted,,0,,,0
+0x42a30c,,class:Redbook,424,matching,100.0,0,,integration-relink,0
 0x42a4b4,,class:Redbook,64,matching,100.0,0,,integration-relink,0
 0x42a4f4,,class:Redbook,128,matching,100.0,0,,integration-relink,0
-0x42a574,,class:Redbook,436,unstarted,,0,,,0
-0x42a728,,class:Redbook,84,unstarted,,0,,,0
+0x42a574,,class:Redbook,436,matching,100.0,0,,integration-relink,0
+0x42a728,,class:Redbook,84,functional,,0,,functional.csv,0
 0x42a77c,,class:Redbook,276,unstarted,,0,,,0
 0x42a890,,class:Redbook,1768,unstarted,,0,,,0
 0x42af78,,class:Redbook,32,matching,100.0,0,,integration-relink,0
@@ -878,7 +878,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42d078,,class:Redbook,104,unstarted,,0,,,0
 0x42d0e0,,class:Redbook,140,matching,100.0,0,,integration-relink,0
 0x42d16c,,class:Redbook,1324,unstarted,,0,,,0
-0x42d698,,class:Redbook,360,unstarted,,0,,,0
+0x42d698,,class:Redbook,360,matching,100.0,0,,integration-relink,0
 0x42d800,,class:Redbook,52,matching,100.0,0,,integration-relink,0
 0x42d834,,class:Redbook,76,matching,100.0,0,,integration-relink,0
 0x42d880,,class:Redbook,56,unstarted,,0,,,0
