@@ -877,7 +877,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42cb64,,class:Redbook,1300,unstarted,,0,,,0
 0x42d078,,class:Redbook,104,unstarted,,0,,,0
 0x42d0e0,,class:Redbook,140,matching,100.0,0,,integration-relink,0
-0x42d16c,,class:Redbook,1324,unstarted,,0,,,0
+0x42d16c,,class:Redbook,1324,matching,100.0,0,,integration-relink,0
 0x42d698,,class:Redbook,48,matching,100.0,0,,integration-relink,0
 0x42d6c8,,class:Redbook,312,matching,100.0,0,,integration-relink,0
 0x42d800,,class:Redbook,52,matching,100.0,0,,integration-relink,0

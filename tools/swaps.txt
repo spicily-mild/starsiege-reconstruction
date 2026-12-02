@@ -1165,3 +1165,4 @@ recon/program/code/aiManeuver_p34.cpp 42b460
 recon/program/code/aiManeuver_p36.cpp 42752c
 recon/program/code/aiManeuver_p38.cpp 427d30
 recon/program/code/aiManeuver_p40.cpp 428d34
+recon/program/code/aiManeuver_p43.cpp 42d16c

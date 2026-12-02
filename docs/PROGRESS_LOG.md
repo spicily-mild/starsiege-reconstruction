@@ -6641,3 +6641,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1807364 of 2774280 (65.147%). p41 0x428668 stays a
   draft at 97.3% strict (99.0% -S), at its stop rule. **Run 5 started, agent `aiman10`** (sonnet matcher; 0x42d16c -> p43 first, then 0x4294e8 -> p42;
   told to stop at about 55 requests; report `recon/notes/reports/aiman10_2026-12-02.md`).
+- aiman10 2026-12-02: AI pilot run 5: 0x42d16c exact (p43, 1324 B) with the reference-returning sub2 helper, p180(x, y) operator() store and clampUnit
+  inline; 0x4294e8 drafted (p42, 50.9% try_func.py), not swapped
+- **Run 5 accepted (`accept_run.py aiman10 --all`, `record_run.py aiman10`):** `aiManeuver_p43.cpp` 0x42d16c (1,324 B) in the relink: gate `1143 recon
+  files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1808688 of 2774280 (65.195%). p42 0x4294e8 is a draft
+  at 50.9% strict with its later half not worked: run 5b (a fresh agent on it alone) comes before runs 6-7.

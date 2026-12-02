@@ -203,3 +203,4 @@ aiManeuver,0x425c98-0x42dafc,"2 (80 requests, 8.4M read, 48k out)",4,1,2,1,0,0x4
 aiManeuver (run 3),0x4270b8-0x427c88,1,3,1,0,0,2,"0x4270b8 (99.7%: second load of Vehicle::def), 0x427948 (93.7% strict, 99.6% -S: parameter registers swapped)",recon/notes/reports/aiman7_2026-12-02.md
 aiManeuver (run 4),0x427d30-0x428668,"1 (57 requests, 5.4M read, 44k out)",2,1,0,0,1,"0x427fb8 (88.7% funcdiff, Point2F temporaries), 0x428d34 and 0x428668 NOT WORKED",recon/notes/reports/aiman8_2026-12-02.md
 aiManeuver (run 4b),0x428668-0x42923c,1,2,1,0,1,0,0x428668 97.3% strict / 99.0% -S (registers: esi/edi pointer temporaries of the hit distance),recon/notes/reports/aiman9_2026-12-02.md
+aiManeuver (run 5),0x42d16c-0x42d698,"1 (54 requests, 6.2M read, 52k out)",2,1,0,0,1,"0x4294e8 (2412 B) draft at 50.9% try_func.py, 69.7% funcdiff -s; reference spill of vt->p and BitSet32 type test open; later half not iterated",recon/notes/reports/aiman10_2026-12-02.md
