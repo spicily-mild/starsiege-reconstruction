@@ -4,8 +4,8 @@
 #include <math.h>
 
 // 0x426ca4 (GUESS: turn toward the heading unk68: unk04 = steering -1..1 from the heading error and the vehicle's speed/limits;
-// when already aligned (and b false) it stops (maneuver 3) or calls sub_4294b8(4, true). ecx is unused in retail; v is the stack parameter.)
-void Navigator::sub_426ca4(bool b, int unusedCx, float v)
+// when already aligned (and b false) it stops (maneuver 3) or calls sub_4294b8(4, true). v is the stack parameter; no ecx parameter (retail's callers do not set it).)
+void Navigator::sub_426ca4(bool b, float v)
 {
    float hd = tmatHeading((TMat3F *)&self.vehicle->getTransform());
    float h = hd - goal.unk68;
@@ -24,9 +24,10 @@ void Navigator::sub_426ca4(bool b, int unusedCx, float v)
    {
       float t = -(h / v);
       Vehicle *veh = self.vehicle;
-      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c);
-      f = (f * veh->def->f8c + veh->def->f88) * veh->part374.f14;
-      float r = f < 1.7453293f ? f : 1.7453293f;
+      float r;                              // declared before f: retail's slots (r [ebp-0x14], f [ebp-0x18]) and no spill
+      VehicleDefinition *d = veh->def;      // a pointer VARIABLE gives retail's second load of the definition (ecx); retail loads it AFTER the |speed| test (open)
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c * d->f8c + d->f88) * veh->part374.f14;
+      r = f < 1.7453293f ? f : 1.7453293f;
       if (r == 0.0f)
          unk04 = 0.0f;
       else

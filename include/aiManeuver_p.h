@@ -59,6 +59,7 @@ struct Obj3cView { char pad[0x3c]; unsigned char f3c; };   // aiman4 GUESS: the 
 class Vehicle : public SimMovement
 {
 public:
+   float getPrimaryRange();   // 0x479374 (vehicle_p.h; vehicle_p1e.cpp)
    int bit3c() { return ((Obj3cView *)this)->f3c & 1; }
    char pad1fc[0x204 - 0x1fc];
    VehicleDefinition *def;          // +0x204
@@ -169,18 +170,19 @@ public:
    } tgt;
    struct Avoid              // +0xa0, 0x44 B (GUESS: obstacle avoidance; +0xac also picks the line debugDump prints)
    {
-      int   unkA0;              // +0xa0
+      float unkA0;              // +0xa0 (was int: 0x429e54 keeps the last step's time in it, a float; aiman6)
       int   unkA4;              // +0xa4
       int   unkA8;              // +0xa8
       int   unkAc;              // +0xac
       int   unkB0;              // +0xb0
       bool  unkB4;              // +0xb4
-      char  padb5;
+      bool  unkB5;              // +0xb5 (cleared by 0x429e54; aiman6)
       bool  unkB6;              // +0xb6
       char  padb7;
       int   unkB8;              // +0xb8
       bool  unkBC;              // +0xbc
-      char  padbd[0xc4 - 0xbd];
+      char  padbd[0xc0 - 0xbd];
+   int   unkC0;              // +0xc0 (stored by 0x429e54: its first argument; aiman6)
       float unkC4;              // +0xc4
       float unkC8;              // +0xc8
       int   unkCc;              // +0xcc
@@ -192,7 +194,8 @@ public:
    {
       int   maneuver;           // +0xe4
       int   unkE8;              // +0xe8
-      char  padec[0xfc - 0xec];
+      float unkEc;              // +0xec (a time: 0x42b460 stores now + 5.0, aiman6)
+      char  padf0[0xfc - 0xf0];
       float unkFc;              // +0xfc
    } man;
    struct State100           // +0x100, 0x70 B (purpose not read yet)
@@ -203,8 +206,8 @@ public:
    } st100;
    struct State170           // +0x170, 0xc B
    {
-      int   f170;               // +0x170
-      char  pad174[0x178 - 0x174];
+      float f170;               // +0x170 (was int; a float: 0x42923c divides by it, aiman6)
+      float unk174;             // +0x174 (read by 0x42923c as a float, aiman6)
       int   unk178;             // +0x178
    } st170;
    struct State17c           // +0x17c, 0x18 B
@@ -222,6 +225,10 @@ public:
    void  clear();                     // 0x425e7c (as vehicleOrders.h)
    void  sub_42d834(bool b);          // 0x42d834 (as vehicle_p.h)
    void  sub_4294b8(int a, bool b);    // 0x4294b8
+   void  sub_42923c(float dt);        // 0x42923c (the step of avoid mode 4, called by 0x429e54; GUESS 0.2)
+   void  sub_4294e8(float dt);   // 0x4294e8 (called by 0x429e54 when +0xac is 2; edx is left over from that test, so one parameter; GUESS)
+   void  sub_4270b8(float dt);        // 0x4270b8 (avoid mode 2 step; GUESS)
+   void  sub_42752c(float dt);        // 0x42752c (avoid mode 3 step; GUESS)
    void  sub_429478();                // 0x429478
    void  sub_42a4b4(SimObject *obj);  // 0x42a4b4 (as vehicle_p.h)
    void  sub_42a4f4(NavCommand *c);   // 0x42a4f4
@@ -254,7 +261,7 @@ public:
    bool  sub_42a30c();                // 0x42a30c (GUESS 0.2)
    bool  sub_42a574();                // 0x42a574 (GUESS 0.2)
    void  sub_426e54(float v);         // 0x426e54 (GUESS 0.2; sibling of sub_426ca4)
-   void  sub_426ca4(bool b, int unusedCx, float v);   // 0x426ca4 (GUESS 0.2)
+   void  sub_426ca4(bool b, float v);   // 0x426ca4 (GUESS 0.2; was (bool b, int unusedCx, float v): retail's callers do not set ecx and a float is a stack parameter anyway, aiman6 2026-12-02)
    float targetSpeed() { Vehicle *v = self.vehicle; return v->part374.accel() > v->def->f7c ? v->def->f7c : v->part374.accel(); }   // inlined twice-evaluated min of retail 0x42d6c8 (GUESS 0.2)
    const char *maneuverName();        // 0x42d078 (GUESS 0.4: the strings StraightIn/Snipe/Ram/Strafe/Flank/Circle/Formation; ids at +0xe4)
    const char *speedModeName();       // 0x42d698 (GUESS 0.3: +0x54 -> Low/Medium/High/Custom/?; the Absolute-line printf of 0x42d6c8 passes it first)
