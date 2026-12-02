@@ -21,7 +21,7 @@ private:
    typedef GuiComboPopUp Parent;
 public:
    HudComboPopUp(GuiComboBox *_parentCb);                    // 0x5134c0
-   // slot 7 (0x513650, HudComboPopUp destructor): not reproduced, see hudComboBox.cpp
+   // slot 7 (0x513650, 70 B): the implicit destructor, emitted as a communal of hudComboBox.cpp (none is declared: an explicit one stores the vptrs)
 };
 
 class HudComboBox : public GuiComboBox
@@ -30,6 +30,7 @@ private:
    typedef GuiComboBox Parent;
 public:
    HudComboBox();                                            // 0x513504
+   DECLARE_PERSISTENT(HudComboBox);                          // slot 5, 0x4c5cc4 (its own persist tag, in the GUI persist-tag file; retail vtable 0x6ddcdc)
    virtual GuiComboPopUp *createPopUp();                     // slot 66, 0x513578 (GUESS name)
 };
 

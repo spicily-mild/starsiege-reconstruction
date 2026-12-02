@@ -46,8 +46,10 @@ GuiComboPopUp *HudComboBox::createPopUp()
 
 };
 
-// NOT WORKED / stop rule: the implicit destructor of HudComboPopUp (0x513650, 70 B), the ten Responder thunks of HudComboBox (0x5135a0-0x5135ef),
-// the type-descriptor block 0x5135f0 and the three PopUp thunks 0x513698-0x5136af are not emitted by this class model (the vtables of both
-// classes are emitted as communals, but an inline or implicit destructor is not emitted, and an explicit one (saved:
-// tools_combobox/v2_explicit_dtor.txt) stores the vtable pointers and tests the Resource twice (82 B instead of 70). The same holds for the
-// sibling simGuiCombo.cpp (its thunks, TDs and destructors 0x4dd774/0x4dd624 are not written either).
+// Emitted by the compiler, nothing to write (2026-12-01, 146th; the run's note "not emitted by this class model" was wrong): the object holds
+// them as communals and the linker lays them out after the code in the object's order, as retail has them: `@SimGui@HudComboBox@3$vsn` IS the
+// block of ten Responder thunks (80 B, 0x5135a0; `$vsn` names the thunk block, not a vtable), `@$xt$20SimGui@HudComboPopUp` the type descriptor
+// (96 B, 0x5135f0), the implicit destructor of HudComboPopUp (70 B, 0x513650) and `@SimGui@HudComboPopUp@3$vsn` its three thunks (24 B, 0x513698).
+// What kept the file out was the order of GuiComboPopUp's three Responder overrides in guiCombo_p.h (main-vtable slots 51..53, quirk C88),
+// shown by scripts/probes/multi_resolve.py: the main vtable and the thunk block gave each of the three names a different retail address.
+// An explicit destructor is wrong here (82 B: it stores the vtable pointers; kept: tools_combobox/v2_explicit_dtor.txt).

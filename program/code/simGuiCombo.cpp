@@ -539,7 +539,7 @@ void GuiComboBox::loadBitmaps(Int32 tag)
    }
 }
 
-// 0x4dd49c (slot 14; twin ComboBox_4dd49c.cpp in the relink)
+// 0x4dd49c (slot 14; in part p6 since 2026-12-02, was the twin ComboBox_4dd49c.cpp)
 void GuiComboBox::onRemove()
 {
    if (popUpCtrl)
@@ -547,7 +547,7 @@ void GuiComboBox::onRemove()
    Parent::onRemove();
 }
 
-// 0x4dd4bc (slot 18; twin ComboBox_4dd49c.cpp in the relink)
+// 0x4dd4bc (slot 18; in part p6 since 2026-12-02, was the twin ComboBox_4dd49c.cpp)
 void GuiComboBox::onDeleteNotify(SimObject *object)
 {
    if (object == popUpCtrl)

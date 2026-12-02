@@ -89,9 +89,13 @@ public:
    virtual bool onAdd();                                     // slot 13, 0x4dc8fc
    virtual void onRemove();                                  // slot 14, 0x4dc8b0
    virtual void onDeleteNotify(SimObject *object);           // slot 18, 0x4dc8c0
-   virtual void onMouseDown(const Event &event);             // 0x4dc884 (Responder; GUESS which one)
-   virtual DWORD onMessage(SimObject *sender, DWORD msg);    // 0x4dc898 (Responder)
-   virtual void onKeyDown(const Event &event);               // 0x4dd4f4 (Responder)
+   // The three Responder overrides get new main-vtable slots in declaration order (BORLAND_QUIRKS C88). Retail's vtable 0x6d6bc4 holds
+   // 0x4dd4f4, 0x4dc884, 0x4dc898 in slots 51..53 (the same in HudComboPopUp's vtable 0x6dde44, +0xd8..+0xe0 of its block 0x6dde38), and
+   // HudComboPopUp's thunk block 0x513698 gives the Responder slot of each (order onMessage, onKeyDown, onMouseDown as bcc emits it): so
+   // the 1999 order was onKeyDown, onMouseDown, onMessage (2026-12-01, 146th; was declared onMouseDown, onMessage, onKeyDown).
+   virtual void onKeyDown(const Event &event);               // slot 51, 0x4dd4f4 (Responder)
+   virtual void onMouseDown(const Event &event);             // slot 52, 0x4dc884 (Responder)
+   virtual DWORD onMessage(SimObject *sender, DWORD msg);    // slot 53, 0x4dc898 (Responder)
 };
 
 // 776 B (0x308)
@@ -114,6 +118,11 @@ public:
 
    GuiComboBox();                                            // 0x4dca3c
    virtual ~GuiComboBox();                                   // slot 7, 0x4cde78 (another file)
+
+   // slot 5, 0x4c59a4 (`mov eax, offset t / ret` in the GUI persist-tag file, not SimpleText's 0x5c2750): the class has its own persist tag,
+   // as Tribes' ComboBox has (simGuiComboBox.h: DECLARE_PERSISTENT(ComboBox)). 2026-12-02 (146th): without it HudComboBox's vtable named
+   // SimpleText::getClass in slot 5 and the relink differed there.
+   DECLARE_PERSISTENT(GuiComboBox);
 
    virtual bool onAdd();                                     // slot 13, 0x4dd05c
    virtual void onRemove();                                  // slot 14, 0x4dd49c
