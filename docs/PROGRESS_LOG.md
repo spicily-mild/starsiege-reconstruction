@@ -6465,3 +6465,37 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   marks any SimEvent-derived event built inline. 0x42a728 recorded `functional` (`try_func.py aiManeuver_p18.cpp sub_42a728 0x42a728 84 -S`:
   REGISTERS-ONLY, strict 88.2%; ours edx, retail ecx for the switch value). **Run 1:** agent `aiman5` (sonnet matcher) launched on the member
   structs of the constructor and seven small functions; N-074 to the others (retail addresses, the event, the debug print, the base rate).
+
+- **AI pilot plan, run 1 accepted (agent `aiman5`, sonnet matcher; `accept_run.py aiman5 --all`: ALL CHECKS PASSED, 1132 files, 64.933%).**
+  In the relink: aiManeuver_p25 (0x42d698 speedModeName 48 B and 0x42d6c8 debugDump 312 B: the brief's "possible start" is a function),
+  p26 (0x426310 moveToObject 652 B), p27 (0x42a30c 424 B), p28 (0x42a574 436 B): 1,872 B compared at their addresses. Exact and out:
+  p24 maneuverName 0x42d078 (its literals end at 0x6b8fe9 inside a dword that p25 owns; blockers.csv). Not exact: the constructor (the
+  agent's form, member constructors that memset, 52.9%), 0x426e54 98.3%. Not worked: 0x427d30. Quirk C111. Report
+  `recon/notes/reports/aiman5_2026-12-02.md`.
+- **Five stuck functions solved by ONE lead look each while the agent ran** (strict `try_func.py FILE SYM ADDR`: SAME-SHAPE; in the relink
+  as aiManeuver_p20, p15, p18; `commit_both.py --check`: ALL CHECKS PASSED, 1135 files). What retail showed and what was inferred (quirk
+  C110): 0x4260ec (50.5%): the two pointers at +0x24 with x read at -4, one stepping by 12 beside `inc [a]`, are the compiler's induction
+  pointer and hoisted address of an INDEXED source (`zone->spot[a].y`, `zone->spot[idx].y`); the type test is the unnamed
+  `o->getType() & 0x200`. 0x4261d0 (62.9%): retail pushes the last argument before it reads the spot, so the point is a temporary built
+  inside the call. 0x42a1e0 (67.5%): the global list 0x71e474 is a `VectorPtr<SimObject *>` (size and element loaded before each
+  compare); the direction kept at +0xd8 is row 1 of the transform through `getRow` (the draft read 4 bytes further); the window is 5.0 s,
+  not 4. 0x42a77c (63.3%): no named pointers, and `acos()` called directly. 0x42a728 (register-only this morning, its functional.csv row
+  removed): both callers load dl before the call (0x429256 `mov dl,1`, 0x429f43 `xor edx,edx`) and three steps store dl at entry, so the
+  switch hands a bool on to each step; with edx live the switch value goes to ecx. Header: the six steps and 0x42a890 take the bool; p7
+  (0x42af78) changed with it and stayed exact.
+- **The constructor 0x425c98 is exact as a clone class** (`try_func.py recon/program/tools_aiman5/code/ctor_nested.cpp 'NavT@$bctr' 0x425c98`:
+  SAME-SHAPE, 281 B; four agent passes had left it at 88%). Retail stores 0 at +0x100 first and loads the addresses +0x44, +0x78, +0xa0 and
+  +0x17c before the first of ten memsets. Inferred: the class is TEN NAMED MEMBER STRUCTS (+0x0c 0x38, +0x44 0x34, +0x78 0x28, +0xa0 0x44,
+  +0xe4 0x1c, +0x100 0x70, +0x170 0xc, +0x17c 0x18, +0x194 4, +0x198 2) and the body one `memset(&member, 0, sizeof(member))` each (order
+  0c, 44, 78, a0, 100, e4, 170, 17c, 194, 198); the early addresses are those of the structs that hold a Point3F (pos44, pos80, the
+  direction at +0xd8: its empty inline constructor makes the implicit member constructor compute the address, which the memset reuses);
+  the struct at +0x100 starts with a member whose constructor stores 0 (a BitSet32 in the clone, a guess). Not in `aiManeuver_p.h` yet:
+  the conversion respells every member in every part (plan file, run 1b).
+- **Names from retail strings (not guesses of ours):** the HercPlugin console commands `localNavIgnoreObject(%object);` (0x4a8bb0 passes
+  the found object to 0x42d880, which pushes it on the list 0x71e474) and `localNavIgnoreEverything(%object, t/f); causes %object to
+  ignore all obsticles` (0x4a8d99/0x4a8dab write the pilot's byte +8). So the list holds what local navigation ignores, byte +8 is an
+  ignore-everything flag, and 0x42a1e0 is the obstacle handler that reads both. "Local navigation" as the 1999 word for this class's job
+  now has three witnesses (two commands, two RTTI event names); the class name itself stays a guess. N-075 to the others.
+- **For run 3:** 0x4270b8 and 0x42752c are siblings (same opening apart from frame offsets), 0x427948 is not (ratio of the normalised
+  retail text 0.10 to 0.13 against 0.49): write one, derive ONE. The plan's finding 4 said two.
+- Owner's word this session, after the /clear: "Continue the AI pilot stuff".

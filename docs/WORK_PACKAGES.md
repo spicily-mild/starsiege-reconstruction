@@ -302,6 +302,7 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
   of 0x430df4 dropped); 0x458864 is a real start the split missed (row 0x458824 covered both 64 B constructors): `function_starts_extra.csv`
   row (recon_reported). Now 1391 of 1391 applied.
 - **Recon names sat unapplied** (147th): `apply_recon_names.py` runs only at the end of `carry_names_retail.py`; 232 rows of earlier sessions were applied by chance on 2026-12-02. Cheap: one call in `commit_both.py` after the lint. Also: `tables/notes_acknowledged.csv` has CRLF line ends, so a rewrite with `\n` changes every line (write it with the csv default).
+- **Preflight messages** (147th): `swap_preflight.py` reads the objects of the last check, so a part whose callee changed its signature in the same command prints `unresolved external` (aiManeuver_p18 after p7; the full check passed); an address written `0x4260ec` prints the usage text with no reason. Cheap: say both in the message.
 
 ## 4. Noted, not packaged
 | item | what | when |

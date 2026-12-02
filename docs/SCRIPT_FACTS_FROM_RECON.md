@@ -640,3 +640,15 @@ The function names are our guesses (0.3); the command names and ids are retail's
   that does not answer (anything that is not a marker) is whatever the stack held. The vehicle then goes to a random place; when the
   value is not a number, the server ends at 0x57a1fe (`SimContainer::updateObject`, no check for "no parent container" in 1.000).
 - A place far off the map is NOT that fault: the root container's box is -1.0E30 to +1.0E30 (matched code). Not run in the game.
+
+## 26. `localNavIgnoreObject` and `localNavIgnoreEverything`: one global ignore list for every AI pilot, and one flag per pilot (2026-12-02; read in retail 1.000, not run in the game)
+- `localNavIgnoreObject(%object);` (single player only, by its error text) adds the object to ONE list that all AI pilots share
+  (0x71e474, filled through 0x42d880). An AI vehicle that meets an object on the list does not start avoiding it (0x42a1e0).
+- The list is emptied by 0x42d8b8, which Vehicle::onRemove calls (0x46a63f). Not read: under which condition; if it is every removal,
+  the effect of the command ends when any vehicle leaves the mission.
+- `localNavIgnoreEverything(%object, t/f);` ("causes %object to ignore all obsticles", the exe's spelling) sets or clears one byte of
+  that vehicle's pilot (+8); while it is set the pilot's obstacle handler returns at once. The command also adds an object to the list
+  above (not read: which).
+- Objects with type bit 0x2 never start avoidance. For the others (type bits 0x3000, or while already avoiding) the pilot goes to
+  avoidance state 1; the third meeting less than 5.0 s after the one before gives state 7 and stores the vehicle's forward direction.
+- A pilot on the Ram maneuver (id 3) that meets its own target does not avoid it (0x42b44c instead).
