@@ -6646,3 +6646,20 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Run 5 accepted (`accept_run.py aiman10 --all`, `record_run.py aiman10`):** `aiManeuver_p43.cpp` 0x42d16c (1,324 B) in the relink: gate `1143 recon
   files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1808688 of 2774280 (65.195%). p42 0x4294e8 is a draft
   at 50.9% strict with its later half not worked: run 5b (a fresh agent on it alone) comes before runs 6-7.
+
+## 2026-12-02 (147th, sixth context): the owner's GitHub decision; the outside package rebuilt for its first push
+- **Owner, 2026-12-02: "Its time to put our work on github.com".** Asked back as four numbered points, each with a recommendation: 1. what goes
+  up (a: the outside-runs package only; b: also the main repository; c: also `recon/`), 2. private or public, 3. who pushes, 4. the licence.
+  **Answer: "All"** = the recommendations: 1a the outside package only, 2 private, 3 the owner pushes himself (`OUTSIDE_RUNS.md`, Owner's steps A;
+  nothing here pushes, no `gh`, no remote), 4 no licence written for now (to be decided before anything is public). The decisions of 2026-11-28
+  stand; the main repository and `recon/` stay local.
+- **The package was stale and is rebuilt** (never pushed: no remote in its folder, one commit): OR-001 (simGuiBulletSimpleText) and OR-002
+  (grdMipMake) are in our relink since 2026-12-01, and `recon/include` had 81 commits since 2026-11-28. `tables/outside_runs.csv`: both rows
+  `done_here`. Old folder moved to `../starsiege_outside_old_20261128` (kept); `python3 -I scripts/outside_package.py` built
+  `../starsiege_outside` fresh: `257 files, 1726540 B, all read back equal to their sources (sha256); 0 refused`, one commit ebf3a10 by
+  `Starsiege reconstruction <noreply@invalid>` (+0000). In it: OR-003 `SaveGame::loadSlotFile` (59 EXACT, 1 DIFF), OR-004
+  `GuiHeadAnimate::onRender` (17, 1), OR-005 `GuiCellList::onRender` (13, 1), EXAMPLE (5 EXACT). `tools/check_clean.py` there: `check_clean: clean`;
+  a grep for the owner's name and the home path: no file.
+- **Proposed replacement runs (not built: each needs a card and hints by hand, then `--update`, Owner's steps F):** `GuiTabCtrl::loadTabBitmaps`
+  0x4f3a20 (294 B, register choice only, 5,248 B waiting) and snowfall `renderSnow` 0x54bf24 (ours 4 B longer, 3,768 B waiting); a third kind: the
+  turn-rate inline (one expression, 21 retail sites, 2,182 B waiting in the AI file alone).

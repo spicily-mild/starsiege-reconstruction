@@ -17,6 +17,10 @@ request is reviewed; no game files and no disassembly are ever published).
 - Returned work: the contributor gives permission to use it in this project; **the licence is to be decided by the owner** before
   anything is published (no licence is written into the package).
 - First package (2026-11-28): a pilot of five runs, two Tribes back-ports and three stuck single functions, plus a solved example.
+- **2026-12-02 (owner: "Its time to put our work on github.com"; answer "All" to four points):** GitHub means this package only, private,
+  pushed by the owner, no licence written yet. The package was rebuilt fresh that day before its first push (commit ebf3a10, 257 files):
+  the two back-ports OR-001 and OR-002 were finished in the project on 2026-12-01 and are withdrawn (`done_here`); it holds the three
+  stuck functions OR-003 to OR-005 and the example. The build of 2026-11-28 is kept beside it as `starsiege_outside_old_20261128`.
 
 ## The package
 - Built by `python3 -I scripts/outside_package.py [--out DIR] [--runs ...]` into `../starsiege_outside` (beside the repo; it must not
