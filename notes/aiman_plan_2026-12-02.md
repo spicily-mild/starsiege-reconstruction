@@ -86,4 +86,21 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   its inline constructor in the Tribes header, already built inline by swapped files (PlayerManager_wpm*.cpp, Weapon_c.cpp,
   simShape.cpp): run 2 copies their form, there is no class to decide. The "same global" blockmap printed (`\OV`) is the first slot of
   such a vtable (0x564f5c) read as a string, so it marks any SimEvent-derived event built inline, not one class.
-- Run 1: agent `aiman5` launched 2026-12-02 (report recon/notes/reports/aiman5_2026-12-02.md).
+- Run 1 (agent `aiman5`, accepted 2026-12-02): in the relink p25 (0x42d698 + 0x42d6c8), p26 (0x426310), p27 (0x42a30c), p28 (0x42a574), 1,872 B.
+  p24 (0x42d078) exact, waits on a shared dword. Constructor NOT solved by the agent; 0x426e54 98.3%; 0x427d30 not worked.
+- Lead looks (run 8's work, done early, 2026-12-02): 0x4260ec, 0x4261d0 (p20), 0x42a1e0 (p15), 0x42a728, 0x42a77c (p18) exact and in the
+  relink. Left of run 8's five: 0x426ca4 98.9%, which shares its open point with 0x426e54: retail loads Vehicle::def twice in a row (eax for
+  f7c, ecx for f8c and f88). Not tried yet: two inline members of Vehicle, one returning |speed| / def->f7c, one taking that float by value.
+- **The constructor is exact as a clone** (`recon/program/tools_aiman5/code/ctor_nested.cpp`): ten named member structs, one memset each.
+  **Run 1b (new, before run 2): ONE agent, ONE deliverable:** `aiManeuver_p.h` with the ten structs (names guessed from what each holds:
+  +0x0c vehicle and limits, +0x44 the goal, +0x78 target and zone, +0xa0 obstacle avoidance, +0xe4 maneuver state, +0x100, +0x170, +0x17c,
+  +0x194 four bools, +0x198 two bools), every aiManeuver*.cpp respelled, the constructor as a part; gate: all swapped parts of the file
+  still exact (`tools/check_state --full`). Unknown: whether Borland 5.02 gives the same code for `group.member` as for the flat member in
+  every part (same offsets; expected, not measured).
+- Hints for the prompts of the next runs (measured today): quirk C110 (indexed source behind retail's pointers; unnamed `getType() & N`;
+  a temporary built inside the call; `VectorPtr`), no named pointers to a transform's p, `acos()` directly. Run 2: 0x425f7c stores the
+  maneuver (edx) at +0xe4, forces 2 when the definition's byte +0x110 is set, and once posts `SimMessageEvent` 0x13 to the vehicle
+  (`new SimMessageEvent; ev->message = ..; ev->address.set(vehicle); manager->postCurrentEvent(ev)`, the form of PlayerManager_wpmm.cpp);
+  0x42923c and 0x429e54 call `sub_42a728(true)` / `(false)`; 0x42b460 is the Ram step and takes the bool. Run 3: 0x4270b8 and 0x42752c
+  are siblings, 0x427948 is NOT (finding 4 corrected). Runs 6-7: the steps by id are 1 StraightIn 0x42af98, 2 Snipe 0x42af78 -> 0x42a890
+  (150, 350), 3 Ram 0x42b460, 4 Strafe 0x42c480, 5 Flank 0x42b700, 6 Circle 0x42cb64, each with a bool argument.
