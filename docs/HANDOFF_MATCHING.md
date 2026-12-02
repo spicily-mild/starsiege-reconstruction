@@ -142,6 +142,12 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     itself (`scripts/omf_communal.py`; an EXTDEF between the COMDEFs crashes ILINK32, so the entry stays as a zero-length placeholder).
     Variant: X referenced only indirectly (a type descriptor naming its base's) with retail's copy in a delinked block: nothing exports
     the name, so the first definer lays it out. Pin it in `tools/communal_pins.txt` (`scripts/find_pins.py OBJ` finds the address).
+    **A pin's address is not proven by the relink when only a dropped communal refers to it** (2026-12-02, aiManeuver_p32): a destructor
+    or inline virtual is named only by its class's vtable, the part's copy of that vtable is dropped for retail's, and sibling classes'
+    inline destructors are byte-identical (0x42d96c and 0x42d9ec), so a search by bytes finds the first. Take such an address from the
+    retail vtable's slot (`retdata.py BLOCK`, block = vtable - 0xc: descriptor, 0, 0, slots). For the same reason a wrong virtual list in
+    the class declaration passes strict compare, preflight and the relink (a `DECLARE_PERSISTENT` retail does not have): before a
+    vtable pin goes in, `.venv/bin/python -I scripts/vtable_check.py PART` must print `0 disagree`.
 19. **A vtable cannot be located by its bytes** (2026-11-18). Outside its fixups a vtable communal is all zero, so the delinker's
     byte search for communals an object keeps but never references matched `@TS@RenderItem@3` (20 B) on 20 zero bytes after
     terrainPlugin's and interiorPlugin's data, and on the first 20 B of `SimCollideable`'s 192 B vtable after esfObjectPersTags (the other

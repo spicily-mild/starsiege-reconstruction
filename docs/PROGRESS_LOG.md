@@ -6566,3 +6566,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   have their way in.
   Gate (`tools/check_full`): `PREP: 0 of 1139 swaps fail`, `1139 recon files swapped in at once ... 0 of them outside .reloc`,
   `ALL CHECKS PASSED`, BYTES matching 1804376 of 2774280 (65.039%; +1,244 B). Then `accept_run.py --post aiManeuver_p32 aiManeuver_p34`.
+- **What of this holds for the whole project (owner's question; lead).** (1) The relink does not see a pinned communal: with the wrong
+  `DECLARE_PERSISTENT` both parts were strict-exact and passed preflight, and a destructor pin at the wrong address (0x42d96c) would
+  have been named only by the dropped vtable (not tested). `vtable_check.py` does see a wrong virtual list; run on every part whose
+  vtable is pinned: aiManeuver_p32 and p34 26 slots, playerPacketStream_p0b 60, esBeamRenderImage_p13 44, FearDynamicDataPlugin_p1 19,
+  all `0 disagree`. Rule written into HANDOFF_MATCHING §8 trap 18. (2) The pin route works where retail's copy lies in unswapped
+  bytes. blockers.csv holds two older rows on the same route: joinDelegate_p4 (188 B; its vtable pin crashed ILINK32 on 2026-11-23,
+  before the vtable placeholder of 2026-11-28 under which three vtable pins have passed since: a retry candidate, noted in the row)
+  and esCSDelegate_p2 (932 B; pins for StreamIO and BitStream, classes whose own files are swapped: the PacketStreamClient case, not
+  this one). The GUI constructors waiting under C30 are another mechanism (the class's own file and its Responder thunks).
