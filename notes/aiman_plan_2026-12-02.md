@@ -132,3 +132,12 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   in the relink (648 B: the probe fan, left and right rays 10 degrees apart, up to 17 pairs), 1141 files, 65.101%.** p39 0x427fb8 (a free function
   `(Vehicle *, Vehicle *)`, called only by 0x428668) 88.7%, at its stop rule: retail copies a returned Point2F once into m_hyp's by-value parameters,
   ours twice. 0x428d34 and 0x428668 NOT WORKED: **run 4b, agent `aiman9`** (p40, p41). Header: structs NavHit, NavProbe, Obj80, Obj44View; quirk C114.
+- **The Dec 1998 `ManeuverEvaluation` is retail 0x4ad060 (lead, 2026-12-02, beside run 4b):** instruction for instruction, retail without the
+  debug print (PROGRESS_LOG, sixth context). For the second plan (Vehicle-side AI): 0x47e7a8 (2,092 B) is the maneuver chooser, called only from
+  0x4ad097 (`Vehicle::aiChooseManeuver`, the scripting project's name, guess 0.4); 0x4ad060 is also called from 0x47b8d9. For this file: nothing
+  new (setManeuver 0x425f7c and maneuverName 0x42d078 pair with 0249 0x422430 and 0x428a00; the pilot's target is +0x74 there, maneuver +0xd0).
+- **Run 4b DONE (agent `aiman9`, about 62 requests; accepted 2026-12-02; report `recon/notes/reports/aiman9_2026-12-02.md`): p40 0x428d34 exact
+  and in the relink (1,288 B: the look-ahead, is the way blocked), 1142 files, 65.147%.** p41 0x428668 (the line-of-sight probe, 1,740 B) 97.3%
+  strict, 99.0% -S, at its stop rule (10 spellings): retail keeps &hit->pos and the vehicle position in esi/edi, loaded after the m_mul call.
+  Header: NavHit = { SimContainer *obj; Point3F normal; float t; Point3F pos; }, State100 holds three hit records (+0x108, +0x128, +0x148).
+  The report's twelve forms (quirk C115) go into the prompts of runs 5-7 beside aiman7's thirteen. Next: run 5 (0x4294e8, 0x42d16c).

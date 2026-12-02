@@ -1,0 +1,4 @@
+start _Navigator_sub_428668_qqrp6NavRayp6NavHi_0x428668: exact False, same size True, -S 99.0%, raw 97.3%
+round 1: 77 candidates
+round 2: 227 candidates
+round 3: 224 candidates

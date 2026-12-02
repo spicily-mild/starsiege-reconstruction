@@ -34,7 +34,7 @@ class Navigator;
 // GUESS 0.2: the probe/ray record 0x427ca0 fills (+0xc: a Point3F), passed on to 0x428668
 struct NavRay { Point3F start; Point3F p; };
 // aiman8 GUESS 0.2: the hit record 0x428668 fills (32 B; obj at +0, a time at +0x10), copied whole by 0x427d30
-struct NavHit { SimContainer *obj; int pad04[3]; float t; int pad14[3]; };
+struct NavHit { SimContainer *obj; Point3F normal; float t; Point3F pos; };   // aiman9: +4 the surface normal, +0x14 the world position of the hit (0x428668); were int pad04[3], pad14[3]
 // aiman8 GUESS 0.2: one probe side of 0x427d30 (0x44 B: angle, ray, two flags, the time of the first type-2 hit, the nearest hit)
 struct NavProbe { float angle; NavRay ray; bool hit; bool seen; float tSeen; NavHit nearest; };   // aiman7: the first 0xc bytes are a Point3F (0x427948 reads them as the ray's start: p minus start is the direction; was char pad00[0xc])
 // GUESS 0.2: the command record sub_42a4f4 reads (kind +0x20: 1 point, 2 follow object, 3 attack, 4 aim)
@@ -223,9 +223,13 @@ public:
    {
       BitSet32 unk100;          // +0x100 (was int: retail tests and sets single bits, 0x427254 `test byte [ebx+0x100], 4`, `or dword [esi+0x100], 0x80`; the constructor stores its 0 first = BitSet32's inline constructor)
       Nav104 *ptr104;           // +0x104 (aiman7: an object with a float at +0x10 and a Point3F at +0x14, read by 0x42752c; GUESS 0.2)
-      char  pad108[0x12c - 0x108];
+      NavHit h108;              // +0x108 (aiman9: three 0x20-byte hit records filled by 0x428668 through 0x428d34; GUESS 0.2)
+      int   pad128;             // +0x128 (h128's obj)
       float f12c[3];            // +0x12c (aiman7: three floats read as a Point3F by 0x42752c; not a Point3F member so the constructor 0x425c98 stays as it is)
-      char  pad138[0x168 - 0x138];
+      float t138;               // +0x138 (h128's t)
+      char  pad13c[0x148 - 0x13c];
+      NavHit h148;              // +0x148
+      NavHit *hit128() { return (NavHit *)&pad128; }   // the record at +0x128 overlaps pad128 / f12c / t138 (f12c is read as a Point3F by 0x42752c, so no separate member)
       float unk168, unk16c;     // +0x168, +0x16c
    } st100;
    struct State170           // +0x170, 0xc B
@@ -273,7 +277,7 @@ public:
    void  sub_4260cc();                // 0x4260cc
    void  sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (GUESS 0.2: attach to a vehicle, derive the limits from its definition)
    void  sub_42a018();                // 0x42a018 (GUESS 0.2)
-   bool  sub_428668(NavRay *a, void *b, bool c, void *d);   // 0x428668 (declared only; aiman4 GUESS: collision/probe test, 1740 B, not written)
+   bool  sub_428668(NavRay *a, void *b, bool c, void *d);   // 0x428668 (aiman4 GUESS: collision/probe test, 1740 B; aiman9: b is a NavHit * (the record it fills), d an optional NavRay * (world ray out); kept as void * so the mangled name stays that of aiManeuver_p21.cpp's call)
    bool  sub_427ca0(NavRay *a, void *b, float v, void *d);   // 0x427ca0 (GUESS 0.2)
    bool  sub_4260ec(SimGroup *g, ManeuverZone *zone, int idx, int *pi, int *pa);   // 0x4260ec (stack params in retail order: idx [ebp+0x10], pi [ebp+0xc], pa [ebp+8]; aiman4 corrected the draft's order)
    void  sub_4261d0();                // 0x4261d0
