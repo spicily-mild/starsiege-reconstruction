@@ -6293,3 +6293,6 @@ two header writes of the 126th session (verbatim), now refused; no other command
   PlayerManager file (E1b).
 - Reading: the queue's small rows now mostly end at neighbours' data splits and thunk models; waves of ~500 B items lose. Pick items
   whose pairing with a swapped neighbour is known, or the thunk model fix (multiplier: simGuiCombo.cpp has the same gap).
+- Session review (144th, second half): 61 requests, context 52k -> 143k (102k average), 2 waves + 1 headers agent; largest waste an
+  unfiltered `du -sh recon/program/tools_*` (150 lines). Next session: a /clear first; one headers agent for the Responder thunk
+  model and the splash/simGui pairing before any further wave.
