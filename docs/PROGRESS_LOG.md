@@ -6606,3 +6606,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   0x49d600, 0x4a02c0, 0x4a1620, 0x4a1b04), and 0x4188cc is pi/180: note N-076, SCRIPT_FACTS section 27, one line in AFTER_RECONSTRUCTION (a limit).
 - **Run 4 started: agent `aiman8`** (sonnet matcher; 0x427d30, 0x428d34, 0x427fb8, 0x428668 as parts p38-p41; told to write the turn-rate
   expression as p35 does and spend no variants on it; brief regenerated with `make_brief.py Redbook 0x425c98 0x42dafc`).
+- aiman8 2026-12-02: AI pilot run 4: 0x427d30 exact (648 B, p38, in the relink); 0x427fb8 88.7% (Point2F by-value temporaries); 0x428d34 and 0x428668
+  not worked
+- **Run 4 accepted (`accept_run.py aiman8 --all`, `record_run.py aiman8`):** `aiManeuver_p38.cpp` 0x427d30 (648 B) in the relink: gate `1141 recon
+  files swapped in at once ... 0 of them outside .reloc`, `ALL CHECKS PASSED`, BYTES matching 1806076 of 2774280 (65.101%). The agent stopped at
+  57 requests with 0x428d34 and 0x428668 not worked: **run 4b started, agent `aiman9`** (those two as p40 and p41; 0x427fb8 stays at its stop rule).
