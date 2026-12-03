@@ -17,6 +17,35 @@
 // addresses in registers: the original has nested structs with inline constructors; flat memsets here give 88%), 0x4260ec / 0x4261d0 (local
 // frame and loop pointer: retail keeps the loop counter in a stack slot), 0x42a4f4 (96.6%: retail loads the speed before the target test),
 // 0x42a728 (-S 100%: the switch register). NOT WORKED: everything else (see the report).
+// (The two lines above are the state of 2026-11-27; the code below is that first draft, superseded by the parts. Current state:)
+//
+// FILE IN RETAIL ADDRESS ORDER (lead, 2026-12-02, AI file close; [in] = in the relink, [draft] = written, not swapped, figure = strict try_func;
+// `python3 -I scripts/range_state.py 0x425c98 0x42dafc` gives the byte totals): the parts ARE the source, no merged copy is kept.
+//   0x425c98 constructor p30 | 0x425db4 p1 | 0x425f7c p31 | 0x4260cc p2 | 0x4260ec p20 | 0x4262a4 p3 | 0x426310 p26 | 0x42659c p4
+//   | 0x426710 p13 | 0x42686c p16                                                        [in]
+//   0x426ca4  turn toward the heading          aiManeuver_p17.cpp  [draft] 94.0% (Vehicle::def loaded twice in retail)
+//   0x426e54  sub_426e54                       aiManeuver_p29.cpp  [draft] 98.3%
+//   0x4270b8  avoid-mode-2 turn step           aiManeuver_p35.cpp  [draft] 99.7%
+//   0x42752c p36                                                                         [in]
+//   0x427948  probe-ray hit test               aiManeuver_p37.cpp  [draft] 93.7% (-S 99.6%: parameter registers)
+//   0x427ca0 p21 | 0x427d30 p38                                                         [in]
+//   0x427fb8  path-meet prediction             aiManeuver_p39.cpp  [draft] 88.7%
+//   0x428668  hit/out ray step                 aiManeuver_p41.cpp  [draft] 97.3%
+//   0x428d34 p40 | 0x42923c p32 (ArrivedEvent creator) | 0x429478 p5                    [in]
+//   0x4294e8  follow-an-object step            aiManeuver_p42.cpp  [draft] 95.0%
+//   0x429e54  per-tick step (TimedOutEvent)    aiManeuver_p33.cpp  [draft] functional (C117)
+//   0x42a018 p22 | 0x42a0f4 p23 | 0x42a1e0 p15 | 0x42a30c p27 | 0x42a4b4 p6 | 0x42a4f4 p19 | 0x42a574 p28 | 0x42a728 p18 (maneuver switch)  [in]
+//   0x42a890  range step (lo, hi)              aiManeuver_p46.cpp  [draft] 97.2% (C117)
+//   0x42af78 p7 (Snipe)                                                                  [in]
+//   0x42af98  StraightIn step                  aiManeuver_p44.cpp  [draft] functional (C117)
+//   0x42b44c p8 | 0x42b460 p34                                                          [in]
+//   0x42b700  Flank step                       aiManeuver_p48.cpp  [draft] 78.3% (-S 99.3%: case 4 pointer spill, 4-byte frame shift)
+//   0x42c480 p47                                                                         [in]
+//   0x42cb64  Circle step                      aiManeuver_p45.cpp  [draft] functional (C117)
+//   0x42d078 p50 (maneuverName, speed names) | 0x42d800 p10 | 0x42d834 p9 | 0x42d880 p49 (ignore list, statics, findInt)  [in]
+//   0x42d904-0x42da08  TimedOutEvent type descriptor, destructor and inline virtuals: never written, they come with p33 (blockers.csv)
+//   0x42da08 helperSet_42da08.cpp                                                        [in]
+//   Superseded drafts kept for their notes: aiManeuver_p11.cpp, aiManeuver_p12.cpp (both inside p49).
 #include "aiManeuver_p.h"
 
 // 0x425c98 (the constructor): EXACT since 2026-12-02 and moved to aiManeuver_p30.cpp (ten member structs, one memset each; the flat

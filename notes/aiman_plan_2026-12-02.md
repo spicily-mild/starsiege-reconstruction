@@ -193,3 +193,7 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   Draft p11 is superseded by p49. **With it the p50 swap (lead): p14/p25/p43 lines out, p50 in; p14/p24/p25/p43 sources removed (in git); the
   blockers row of p24 resolved. 1145 files, 65.267%.** Left in the file: p33-p45-p44-p46 (C117), the drafts at their stop rule, the TimedOut
   descriptor/destructor 0x42d904/0x42d96c (with p33), `aiManeuver.cpp` in address order and the class_runs row "closed".
+- **AI file close (lead, 2026-12-02, 148th, no agent): the plan is closed.** `aiManeuver.cpp`'s head now lists the file in retail address order (each
+  function, its part or draft, its state; p29 0x426e54 measured 98.3% strict today); the 2026-11-27 head lines marked as that date's state; p11/p12
+  marked superseded by p49. class_runs row "AI pilot maneuver file (Navigator) closed". Left as blockers: the C117 functions (p33, p44, p45, p46)
+  and the TimedOut descriptor block 0x42d904-0x42da08 (with p33).
