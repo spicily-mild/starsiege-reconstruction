@@ -1,0 +1,24 @@
+// Reconstruction (partial file x2 of the HudMapView file, Starsiege-only; retail 1.000 0x50e2a4-0x50e35c: HudMapView::centerMap, GUESS 0.2).
+#include "hudBase_p.h"
+#include <string.h>
+#include <stdio.h>
+#include "editor.strings.h"
+
+namespace SimGui
+{
+
+// 0x50e2a4 (GUESS 0.2): put the map centre in the middle of the parent
+void HudMapView::centerMap()
+{
+   Point2F c = mapCenter;
+   int px = (int)(c.x * pixelsPerUnit);
+   int py = (int)(c.y * pixelsPerUnit);
+   Point2I o(px, py);
+   o += position;
+   Point2I d = o;
+   d -= position;
+   position.x = parent->extent.x / 2 - d.x;
+   position.y = parent->extent.y / 2 - d.y;
+}
+
+}

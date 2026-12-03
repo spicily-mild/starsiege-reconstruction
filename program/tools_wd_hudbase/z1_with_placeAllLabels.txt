@@ -1,0 +1,44 @@
+// Reconstruction (partial file z1 of the HudMapView file, Starsiege-only; retail 1.000 0x50fbbc-0x50fcdc: map icon list merge and label re-placement, GUESS 0.2).
+// 0x50fbbc (GUESS 0.2): for every icon pointer of the control, find the entries of another icon list with the same id, copy that entry's
+// int at +0x28 into the icon's int24/int28 and erase the entry (retail: Vector::erase inline, 0x6a66c8 moves the tail down; no break after erase).
+// A free function with the control first (register convention), as in simGuiHudBase_w1.cpp: hudBase_p.h declares no such member (REQUEST to the lead).
+#include "hudBase_p.h"
+
+namespace SimGui
+{
+
+void mergeIcons(HudMapView *map, Vector<HudMapIcon> &list);   // 0x50fbbc (GUESS 0.2)
+void labelMeasure(HudMapView *map, HudMapIcon *icon);         // 0x50fe6c (GUESS 0.2: sets the label size, not swapped)
+void labelPlace(HudMapView *map, HudMapIcon *icon, int dir, Point2I *out);   // 0x50fcdc (w4 draft, not swapped)
+
+void mergeIcons(HudMapView *map, Vector<HudMapIcon> &list)
+{
+   for (int i = 0; i < map->iconPtrs.size(); i++)
+   {
+      for (int j = 0; j < list.size(); j++)
+      {
+         if (list[j].id == map->iconPtrs[i]->id)
+         {
+            map->iconPtrs[i]->int24 = list[j].int28;
+            map->iconPtrs[i]->int28 = list[j].int28;
+            list.erase(j);
+         }
+      }
+   }
+}
+
+// 0x50fc7c (GUESS 0.2): measure every label, then put it in the direction the icon already has (int28), copy the result to labelX/labelY
+void placeAllLabels(HudMapView *map)
+{
+   for (int i = 0; i < map->iconPtrs.size(); i++)
+   {
+      labelMeasure(map, map->iconPtrs[i]);
+      Point2I p;
+      HudMapIcon *ic = map->iconPtrs[i];
+      HudMapIcon *ic2 = map->iconPtrs[i];
+      labelPlace(map, ic2, ic->int28, &p);
+      map->iconPtrs[i]->labelX = p.x;
+      map->iconPtrs[i]->labelY = p.y;
+   }
+}
+}

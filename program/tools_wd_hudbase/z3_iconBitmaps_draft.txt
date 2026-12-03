@@ -1,0 +1,113 @@
+// Reconstruction (partial file z3 of the HudMapView file, Starsiege-only; retail 1.000 0x50d6b8-0x50d9b8: pick the two bitmaps of an icon, GUESS 0.2).
+// 0x50d6b8 (GUESS 0.1 name): from the icon's flag bits and kind, set bmp54/bmp58 from one of the control's icon bitmap arrays
+// (inline GFXBitmapArray::getBitmap, getRealIndex 0x648254). Free function with the control first (register convention), as in simGuiHudBase_w1.cpp.
+#include <g_barray.h>
+#include "code/hudMapIcons_p.h"
+
+namespace SimGui
+{
+
+void drawIconPlain(HudMapView *map, HudMapIcon *icon)         // 0x50d6b8 (GUESS 0.1, not a draw: sets the bitmaps)
+{
+   int k;
+   if (icon->kind == 0)
+      k = 4;
+   else
+      k = mapKindIndex((unsigned char)icon->kind);
+   if (icon->flags & 0x8000)
+   {
+      icon->bmp54 = map->iconBma[1]->getBitmap(k);
+      icon->bmp58 = map->iconBma[7]->getBitmap(k);
+   }
+   else if (icon->flags & 0x200000)
+   {
+      icon->bmp54 = map->iconBma[2]->getBitmap(k);
+      icon->bmp58 = map->iconBma[8]->getBitmap(k);
+   }
+   else if (icon->flags & 0x2000000)
+   {
+      icon->bmp54 = map->iconBma[4]->getBitmap(k);
+      icon->bmp58 = map->iconBma[10]->getBitmap(k);
+   }
+   else if (icon->flags & 0x800000)
+   {
+      icon->bmp54 = map->iconBma[3]->getBitmap(k);
+      icon->bmp58 = icon->bmp54;
+   }
+   else if (icon->flag48)
+   {
+      icon->bmp54 = map->iconBma[5]->getBitmap(k);
+      icon->bmp58 = icon->bmp54;
+   }
+   else if (icon->flags & 0x80000)
+   {
+      icon->bmp54 = map->iconBma[0]->getBitmap(k);
+      icon->bmp58 = icon->bmp54;
+   }
+}
+
+void drawIconBitmap(HudMapView *map, HudMapIcon *icon);   // 0x50d9b8
+
+// 0x50d9b8 (GUESS 0.1 name): an icon outside the map (int50 = which edges, 1 left, 2 right, 4 top, 8 bottom bits as cases 1,2,4,5,6,8,9,10):
+// clamp it to the edge, pick the arrow bitmap (base by kind + direction) from arrowBma and set bmp54/bmp58 (+3)
+void drawIconBitmap(HudMapView *map, HudMapIcon *icon)
+{
+   int base = 0;
+   switch (icon->kind)
+   {
+      case 1: base += 0; break;
+      case 2: base += 6; break;
+      case 4: base += 12; break;
+      case 8: base += 18; break;
+      case 0: base += 24; break;
+   }
+   int hw = map->arrowBma->getBitmap(0)->width >> 1;
+   int hh = map->arrowBma->getBitmap(0)->height >> 1;
+   switch (icon->int50)
+   {
+      case 1:
+         icon->pad5c = 1;
+         base += 2;
+         icon->screenX = hw;
+         break;
+      case 2:
+         base += 2;
+         icon->screenX = map->extent.x - hw - 1;
+         break;
+      case 4:
+         base += 0;
+         icon->screenY = hh;
+         break;
+      case 5:
+         icon->pad5c = 1;
+         base += 1;
+         icon->screenX = hw;
+         icon->screenY = hh;
+         break;
+      case 6:
+         base += 1;
+         icon->screenX = map->extent.x - hw - 1;
+         icon->screenY = hh;
+         break;
+      case 8:
+         icon->pad5c = 2;
+         base += 0;
+         icon->screenY = map->extent.y - hh - 1;
+         break;
+      case 9:
+         icon->pad5c = 3;
+         base += 1;
+         icon->screenX = hw;
+         icon->screenY = map->extent.y - hh - 1;
+         break;
+      case 10:
+         icon->pad5c = 2;
+         base += 1;
+         icon->screenX = map->extent.x - hw - 1;
+         icon->screenY = map->extent.y - hh - 1;
+         break;
+   }
+   icon->bmp54 = map->arrowBma->getBitmap(base);
+   icon->bmp58 = map->arrowBma->getBitmap(base + 3);
+}
+}

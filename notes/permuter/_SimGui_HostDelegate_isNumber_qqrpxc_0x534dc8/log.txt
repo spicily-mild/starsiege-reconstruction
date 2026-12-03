@@ -1,0 +1,5 @@
+start _SimGui_HostDelegate_isNumber_qqrpxc_0x534dc8: exact False, same size True, -S 100.0%, raw 69.6%
+round 1: 15 candidates
+round 2: 37 candidates
+round 3: 29 candidates
+best: (none) -> exact False same size True -S 100.0 raw 69.6 (start -S 100.0 raw 69.6); body in -

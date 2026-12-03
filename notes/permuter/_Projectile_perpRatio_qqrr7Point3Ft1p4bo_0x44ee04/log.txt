@@ -1,6 +1,7 @@
-start _Projectile_perpRatio_qqrr7Point3Ft1p4bo_0x44ee04: exact False, same size True, -S 92.8%, raw 67.5%
-round 1: 7 candidates
-  better: inline_var  exact False same size True -S 92.8 raw 73.5
-round 2: 12 candidates
-round 3: 7 candidates
-best: inline_var -> exact False same size True -S 92.8 raw 73.5 (start -S 92.8 raw 67.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Projectile_perpRatio_qqrr7Point3Ft1p4bo_0x44ee04/best.cpp.txt
+start _Projectile_perpRatio_qqrr7Point3Ft1p4bo_0x44ee04: exact False, same size True, -S 96.4%, raw 77.1%
+round 1: 19 candidates
+  better: hoist_decl  exact False same size True -S 100.0 raw 81.9
+round 2: 44 candidates
+  better: hoist_decl+inline_var  exact True same size True -S 100.0 raw 100.0
+EXACT after hoist_decl+inline_var
+best: hoist_decl+inline_var -> exact True same size True -S 100.0 raw 100.0 (start -S 96.4 raw 77.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Projectile_perpRatio_qqrr7Point3Ft1p4bo_0x44ee04/best.cpp.txt

@@ -1,12 +1,9 @@
 {
+   Point3F g;
    float d = m_dot(a, b);
    *forward = d > 0.0f;
-   float k = d;
-   Point3F e, r, g;
-   e.x = b.x * k;
-   e.y = b.y * k;
-   e.z = b.z * k;
-   r = a - e;
+   Point3F e = b * d;
+   Point3F r = a - e;
    g = r;
 
    return (m_dot(g, g)) / m_dot(a, a);
