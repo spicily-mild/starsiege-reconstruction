@@ -1,15 +1,15 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-02, 148th): AI pilot maneuver file CLOSED too (contents in address order in the head of `aiManeuver.cpp`; class_runs row; blockers row for the TimedOut block 0x42d904). vehai plan CLOSED (run 4, lead close): every function of Vehicle file B (0x47ae00-0x47f128) written; aiAcquireNearby at its stop rule (12 more spellings, -S 95.9%), canSee stays functional (6 more spellings); contents in address order in the head of `vehicle_p2h.cpp`; class_runs row "closed". Plan yield in the relink 0 B: the four new functions are reading drafts (p2i 91.1/58.7, p2j 68.9/60.9, p2k 83.4%). recon/ is on GitHub as branch `recon` of the private repo. AI pilot file: drafts at their stop rule p48 78.3, p46 97.2, p42 95.0, p41 97.3, p39 88.7, p35 99.7, p37 93.7.**
-**Skill to load:** `starsiege-only` (RUNNING: agent `smkcin1` on SmkCinDelegate 0x546f20-0x5471dc (whole file, bounds fixed by the swapped neighbours), report `recon/notes/reports/smkcin1_2026-12-02.md`; then accept_run.py / record_run.py). Lead beside an agent, tables and docs only: nothing open (done: Dec 1998 `ManeuverEvaluation` = retail 0x4ad060, N-077; S-029 answered, N-078).
+**State (2026-12-02, 148th): SmkCinDelegate run (smkcin1): 4 of 7 exact in `smkCinDelegate_p1.cpp` (233 B, 1144 files, 65.275%); onMessage exact but waits for skipCinematic (69.4%, reloads of 0x74c2fc), onNewContentControl 97.6%. AI pilot maneuver file CLOSED too (contents in address order in the head of `aiManeuver.cpp`; class_runs row; blockers row for the TimedOut block 0x42d904). vehai plan CLOSED (run 4, lead close): every function of Vehicle file B (0x47ae00-0x47f128) written; aiAcquireNearby at its stop rule (12 more spellings, -S 95.9%), canSee stays functional (6 more spellings); contents in address order in the head of `vehicle_p2h.cpp`; class_runs row "closed". Plan yield in the relink 0 B: the four new functions are reading drafts (p2i 91.1/58.7, p2j 68.9/60.9, p2k 83.4%).**
+**Skill to load:** `starsiege-only` (next: the next S1 class run from `class_queue.py --top 15`; or, on the owner's word, ONE look at quirk C117 from the event class declaration side (4.9 KB of the AI file behind it: p33, p44, p45, p46, tail 0x42d904; two rounds at most)). Lead beside an agent, tables and docs only: nothing open (done: Dec 1998 `ManeuverEvaluation` = retail 0x4ad060, N-077; S-029 answered, N-078).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1142 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-02 22:18, 1143 swapped files): PASS, identical outside .reloc
-- from source: 1143 files: 1809340 B = 65.22% of game code, 250915 B = 59.91% of game data from source
-- status table: functions: functional 75, lib 701, matching 11634, unstarted 3645
-- status table: BYTES matching: 1810688 of 2774280 reconstructable (65.267%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1143 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-02 22:43, 1144 swapped files): PASS, identical outside .reloc
+- from source: 1144 files: 1809573 B = 65.22% of game code, 250959 B = 59.92% of game data from source
+- status table: functions: functional 75, lib 701, matching 11638, unstarted 3641
+- status table: BYTES matching: 1810924 of 2774280 reconstructable (65.275%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-02): recon files 153 functions, 39876 B; twins (same shape) 18 functions, 1184 B
 - compile coverage: 307 of 372 Tribes files compile

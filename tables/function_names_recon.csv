@@ -2850,3 +2850,8 @@ addr,name,confidence,evidence
 0x47dae4,Vehicle::aiChooseTarget,30,"GUESS (vehai plan run 0, 2026-12-02): returns the object to attack, scoring the Sensor's blip list (Vector<Sensor::Blip>) by distance against the pilot's activateDist/deactivateBuff and the angle to the heading (docs/SCRIPT_FACTS_FROM_RECON.md 13); no source holds the name"
 0x47e1ac,Vehicle::aiChooseTargetPart,40,"GUESS, the scripting project's code-analysis name (1.004 0x47fefc, 70; delta 0x1d50 as for aiChooseManeuver 0x4804f8 -> 0x47e7a8): sets the target-part net inputs loadTargetPartAI registers (Veteran/Rookie, armed/unarmed, Left/Right) and stores the part index (targetWeapon, targetLeftBody, targetRightBody, targetRandom, targetBody) at +0x828; called by aiTick 0x47b892"
 0x47e648,Vehicle::canSee,30,"GUESS (veh3): a line from the vehicle to the point hits the object with this id first; functional (one compare's operand order), draft recon/program/code/vehicle_p2z.cpp"
+0x546fd0,SimGui::SmkCinDelegate::playMovie,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
+0x547040,SimGui::SmkCinDelegate::onKeyDown,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
+0x547060,SimGui::SmkCinDelegate::preRender,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
+0x547080,SimGui::SmkCinDelegate::onAdd,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
+0x5470bc,SimGui::SmkCinDelegate::onNewContentControl,20,"draft, not exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use"
