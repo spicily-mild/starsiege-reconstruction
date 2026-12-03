@@ -6698,6 +6698,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `.git/config` of the main repo only. `git ls-remote origin` then answered with no refs: the login works and the repository is empty.
   `publish_scan.py` again: 0 on the must-be-zero rows (1,092 commits). **The push itself was not made from here:** the session's permission
   settings refused `git push`; the owner runs `git push -u origin main` (no token needed now, the helper signs in). `recon/` has no remote.
+## 2026-12-02 (147th, seventh context): AI pilot runs 5b-8b; p47, p49, p50 in the relink (1145 files, 65.267%); the vehicle-side AI plan
+- Agents aiman11 (5b), aiman12 (6), aiman13 (7), aiman14 (8b), aiplan2 (the plan), each re-checked by the lead (try_func.py, accept_run.py).
 - aiman11 2026-12-02: p42 0x4294e8 raised from 50.9% to 95.0% strict (try_func.py); open: edi/vt->p spill after the goal point, BitSet32 type test via
   pointer slots, f4f4 pointer spill; ttg now takes const float&
 - aiman12 2026-12-02: AI pilot run 6: p44 0x42af98 68.3 to 98.0, p45 0x42cb64 94.7 to 97.9, p46 0x42a890 93.8 to 97.2 (strict try_func.py); none
@@ -6705,3 +6707,6 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   Lead after it: p44/p45 spelled pi `3.14159265358979`, a different double in the literal pool (0x...2D11 vs retail 0x400921FB54442D18, seen as garbage instructions after `ret`); `M_PI` from <math.h> -> p44 98.4%, p45 98.5% strict, both 100% -S (registers only, C117).
 - aiman13 2026-12-02: AI pilot run 7: p47 0x42c480 exact and swapped (1,764 B); p48 0x42b700 at 78.3 percent strict
 - 147th: aiman14 run 8b: aiManeuver_p49 0x42d880-0x42d904 (statics, push/clear, init/exit, communal find) exact and swapped; ALL CHECKS PASSED
+- Lead: p24's blockers row resolved: 0x42d16c exact (p43) made 0x42d078-0x42d7ec contiguous; p24+p14+p43+p25 merged into aiManeuver_p50.cpp (5 of 5 SAME-SHAPE, swap_preflight: 168 B of data at 0x6b8fa8 equal to retail), three swaps lines -> one; full check passed with p49 (+236 B).
+- Lead: p46 0x42a890 one look: C117 in its wider form (zero xors scheduled early and interleaved; -S 97.0%). Permuter on p44/p45: no gain (logs in recon/notes/permuter/).
+- aiplan2: `recon/notes/vehai_plan_2026-12-02.md` (Vehicle file B, 0x47ae00-0x47f128; 13 functions unstarted, 9,528 B; runs 0-4, checkpoint after run 1). Run 0 part 1 by the lead: functional rows aiTick 0x47b56c (C117) and canSee 0x47e648; vehicle_p2h.cpp compiled no more (stand-in pilotTable.find, renamed in the swapped p2ha to gSaveGame.findPilot): fixed the same way.

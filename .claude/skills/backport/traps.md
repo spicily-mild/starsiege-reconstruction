@@ -142,3 +142,6 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
   vtable names a base-class virtual: look up the retail address (`retdis.py` on the thunk's jump) in `tools/swaps.txt`. If a twin file
   (`recon/twins/int/`) holds it under a stand-in name, move the function into the real class's file and retire the twin line; a
   communal pin does not help (the name is not exported from a swapped range).
+- **Garbage instructions after `ret` in a diff = a literal-pool constant (2026-12-02, aiManeuver p44/p45):** `adc dword ptr [0x21fb5444]` against
+  retail's `sbb byte ptr [...]` was pi written as `3.14159265358979` (double 0x400921FB54442D11) where retail holds 0x400921FB54442D18: write `M_PI`
+  from <math.h>. Decode such bytes as a double or float before trying spellings of the code.
