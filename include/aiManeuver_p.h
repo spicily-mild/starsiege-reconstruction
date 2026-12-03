@@ -217,7 +217,9 @@ public:
       int   maneuver;           // +0xe4
       int   unkE8;              // +0xe8
       float unkEc;              // +0xec (a time: 0x42b460 stores now + 5.0, aiman6)
-      char  padf0[0xfc - 0xf0];
+      int   unkF0;              // +0xf0 (0x42c480: 0 or 1, which side the strafe offset points to; GUESS 0.2)
+      float unkF4;              // +0xf4 (0x42cb64: the circle radius = distance to the target at the start, GUESS 0.2)
+      float unkF8;              // +0xf8 (0x42cb64: 50.0 / unkF4, the angular step; GUESS 0.2)
       float unkFc;              // +0xfc
    } man;
    struct State100           // +0x100, 0x70 B (purpose not read yet)
@@ -269,7 +271,7 @@ public:
    void  sub_42b700(bool first);      // 0x42b700 (the step of maneuver 5 Flank: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
    void  sub_42c480(bool first);      // 0x42c480 (the step of maneuver 4 Strafe: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
    void  sub_42cb64(bool first);      // 0x42cb64 (the step of maneuver 6 Circle: jump table of 0x42a728, id names from maneuverName; lead 2026-12-02)
-   void  sub_42a890(bool first, float a, float b);   // 0x42a890 (the body of the Snipe step: 0x42af78 calls it with 150, 350; it stores dl at entry)
+   void  sub_42a890(bool first, float lo, float hi);   // 0x42a890 (lo, hi = the two stack floats: first parameter at [ebp+0xc] = 150, second at [ebp+8] = 350; aiman12) (the body of the Snipe step: 0x42af78 calls it with 150, 350; it stores dl at entry)
    void  sub_42b44c();                // 0x42b44c
    void  sub_429e54(int a, int b);    // 0x429e54 (as vehicle_p.h)
    void  sub_427d30();                // 0x427d30

@@ -156,3 +156,20 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   0x42970c-0x429770 (retail keeps edi = &goal.pos44 and spills the vt->p reference to [ebp-0x48]; 12 spellings), 0x429790-0x4297a7 (the BitSet32
   test through a pointer slot and a value slot, `test dh,2`; `type` is protected), 0x4297df (tgt.f4f4 loaded straight from the target pointer). From
   0x429bbf to the end exact but for the 4-byte pad. Header: `ttg(const float &)` only (p43 re-checked SAME-SHAPE 100%). Next: runs 6-7.
+- **Run 6 started: agent `aiman12`** (sonnet matcher, 2026-12-02): 0x42af98 -> p44, 0x42cb64 -> p45, 0x42a890 -> p46, in that order. All three build
+  `LocalNavigationArrivedEvent` (vtable 0x6b9090 stored at 0x42b338, 0x42ce9d, 0x42ac69/0x42aeb9: the pins in place); none builds the TimedOut event
+  (no xref of 0x6b905c in the file); 0x42a890 also `new`s a SimMessageEvent (0x42aa78). Runs 7's two (0x42b700, 0x42c480) build Arrived too.
+- **Run 6 DONE (agent `aiman12`, 50 requests, 5.2M read; recorded 2026-12-02; report `recon/notes/reports/aiman12_2026-12-02.md`): none exact.** p44
+  0x42af98 68.3 -> 98.0, p45 0x42cb64 94.7 -> 97.9, p46 0x42a890 93.8 -> 97.2 strict. **Lead fix:** p44/p45 wrote pi as `3.14159265358979`, a
+  different double in the literal pool (0x...2D11 against retail's 0x400921FB54442D18; it shows as garbage instructions after `ret`): `M_PI` from
+  <math.h> (as p17) -> p44 98.4%, p45 98.5% strict, both 100% -S = registers only, the inline event constructor's zero registers (quirk C117).
+  Permuter run on both by the lead (logs work/perm_p44.log, perm_p45.log -> recon/notes/permuter/). Header: Maneuver padf0 split (unkF4, unkF8),
+  sub_42a890(bool, float lo, float hi); SimMovement +0xc8 = getInvTransform().
+- **Run 7 started: agent `aiman13`** (0x42c480 -> p47, 0x42b700 -> p48; told: M_PI, C117 = no variants, functional when it is the only difference).
+- Lead, after run 6: the permuter (3 rounds, about 300 candidates each) moved neither p44 nor p45: both `functional` (tables/functional.csv), the
+  second and third function after p33 0x429e54 with C117 alone. C117 now holds 0x429e54, 0x42af98, 0x42cb64 (about 3.3 KB): the one open point
+  of the state machines.
+- **Run 7 DONE (agent `aiman13`; accepted 2026-12-02; report `recon/notes/reports/aiman13_2026-12-02.md`): p47 0x42c480 (Strafe step) exact and in the
+  relink, 1144 files, 65.258%.** p48 0x42b700 (Flank step) 51.8 -> 78.3% strict (99.3% -S), at its stop rule: in case 4 retail spills only the vehicle
+  position pointer to [esp+0xd4] and keeps the target's in eax (ours both or neither; maybe an inline helper with a by-reference parameter), a
+  4-byte frame shift below 0x1c4 follows. Header: Maneuver padf0[4] -> int unkF0 (guess). **All agent runs of the plan are done;** left: run 8 (lead).
