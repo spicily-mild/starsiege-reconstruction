@@ -1,0 +1,21 @@
+// cc06 (cases 092-110) declarations the real fearPlugin_cc.cpp needs (REQUEST to the lead); scoring copy only here
+#include "filstrm.h"
+#include "tVector.h"
+// missionBriefInfo_p.h cannot be included next to PlayerManager_p.h (MissionBriefInfo declared twice): stand-in with the one field read (retail +0x18, MissionBriefObjective::status)
+struct MissionBriefObjective { char pad[0x18]; const char *status; };
+extern Vector<MissionBriefObjective *> primaryObjectives;    // 0x74c11c
+void stripBlanks(char *dst, const char *src);                // 0x4bb840 (fearPlugin.cpp)
+#include "m_dot.h"
+#include <stdlib.h>
+void vehPlayAnim(SimObject *obj, int seq, char forward);   // 0x479640 (stand-in)
+void vehStopAnim(SimObject *obj, int seq);                 // 0x479718 (stand-in)
+class ObjPos : public SimObject { public: char pad[0xbc - sizeof(SimObject)]; Point2F pos; };   // 0xbc (stand-in; real class of typeid 0x4075e8 unknown)
+class NavHolder : public SimObject { public: char pad[0x68 - sizeof(SimObject)]; void *nav; };  // +0x68 (stand-in; typeid 0x41b388)
+void dropNavMarker(void *nav, float x, float y);           // 0x4692b0 (stand-in; eax = nav, x y on the stack)
+extern int sub_419414(const char *teamName, SimManager *manager);
+void clearHostility(BYTE team); void setHostility(BYTE a, BYTE b, char on);
+#include "simGuiHudTimerEvent.h"
+class StaticShape : public SimObject { public: virtual ~StaticShape(); };   // stand-in (REQUEST: real staticShape_p.h include); typeid 0x447380
+void shapePlayAnim(SimObject *s, int seq, char forward);   // 0x4508a4 (stand-in for StaticShape::playAnimSequence; staticShape_p.h does not compile in this TU)
+void shapeStopAnim(SimObject *s, int seq);                 // 0x450914
+void shapeSetAnim(StaticShape *s, int seq, float pos);       // 0x450948

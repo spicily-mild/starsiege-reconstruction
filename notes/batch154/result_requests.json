@@ -1,0 +1,190 @@
+{
+  "summary": "154th: apply the 25 APPLY rows of the 152nd requests triage in two sequential header passes, triage the 153rd requests beside it, then an independent verifier",
+  "agentCount": 4,
+  "logs": [],
+  "result": {
+    "a": {
+      "applied": [
+        "R2 | AimQuery494 in simGuiHudAimRet.h is now d04, byte d08, pad09[7], d10, d14, box, size 0x1c, with a negative-array size check. Dropped tmat: retail 0x51e912 multiplies the target's +0x94 transform, not a query field. Constructor sets only type, d08, d10 and d14 (retail 0x51e8d1..e3) | recon/include/simGuiHudAimRet.h, recon/program/code/simGuiHudAimRet_drawNavPoint.draft.cpp | header_change: 5 relink includers same; full check PASSED",
+        "R3 | added #include hudManager_p.h (comes with the agent's variant) | recon/program/code/simGuiHudAimRet.cpp | the file compiles now (it did not before)",
+        "R4 | targetBox body replaced by the agent's variant, using the header's AimQuery494 instead of a local copy | recon/program/code/simGuiHudAimRet.cpp | draft only: targetBox at 10.4% (DIFF), not swapped",
+        "R40 | projDefs is now extern VectorPtr<ProjDef *> (H-032). projectile_q.h deleted; q1, q4 and rd1 include projectile_p.h | recon/include/projectile_p.h | header_change 24 includers: 20 same, DatPlugin_p1b still EXACT; full check PASSED",
+        "R41 | added bool b128 at +0x128 in ProjDef | recon/include/projectile_p.h | PASSED",
+        "R42 | bounce(Point3F *n, Point3F *at): both callers (0x44b345, 0x44b6b7) pass ecx = surface+4, and the body overwrites ecx at 0x44ba8c, so at is unused. Changed the projectile_p6 definition and the projectile_q4 call to match. onHit 0x44b5b8 declared in the header | recon/include/projectile_p.h, recon/program/code/projectile_p6.cpp, recon/program/code/projectile_q4.cpp | PASSED. q4 onHit still DIFF, not swapped",
+        "R43 | tables: 0x44b9ec is now 136 B and the false start 0x44b9ee is dropped. Its call evidence at 0x447974 is string data. Header comment canExplode set to 0x44b9ec | tables/names_export_retail.csv, tables/function_starts_extra.csv | table lint 0 bad, PASSED",
+        "R22 | no new member needed: 0x19c/0x1a0/0x1a4/0x1a8 are Control::position and Control::extent (class_layout: Control 0x1ac = retail RTTI 428 B). Only a comment added | recon/include/hudBase_p.h | PASSED",
+        "R23 | declared HudMapView::updateHover(bool, Point2I) at 0x50dce8 (GUESS 0.2). simGuiHudBase_m6q now calls the member instead of the free stand-in; row added to placeholder_names.csv. The names table had no maskAt label there, so no table fix was needed | recon/include/hudBase_p.h, recon/program/code/simGuiHudBase_m6q.cpp, tables/placeholder_names.csv | header_change 36 includers: 35 same, m6q CHANGED (names); full check PASSED",
+        "R44 | no simBase.h change (I added a friend line, then reverted it). +0x48 is SimObject::type (protected), not flags (+0x10 in recon), so turret_q4 uses type.set(0x10000): SAME-SHAPE 100%. Swap line added after preflight PASS | recon/program/code/turret_q4.cpp, tools/swaps.txt | full check ALL CHECKS PASSED, 67.502%"
+      ],
+      "skipped": [
+        "R40b | tried and parked again: unparking projectile_q1 under the free name sub_4487dc failed the relink (Unresolved Projectile::findDef from DatPlugin_p1b). 0x4487dc has two caller names: Projectile::findDef (DatPlugin_p1b, flyer, herc) and sub_4487dc (vehicle_p.h, esDamage.h, esBeamRenderImage_p1/p9 and others). Fix: retarget the sub_4487dc callers to Projectile::findDef (vehicle_p.h is a risky, wide header), then unpark",
+        "R46 | not reached; R44 no longer blocks it now that turret_q4 is swapped",
+        "R13 | not reached",
+        "R9 | not reached (docs-only)",
+        "R31 | not reached (docs-only)",
+        "R51 | not reached (docs-only)"
+      ],
+      "commits": [
+        "b65bb7c (recon)",
+        "a7a6d25 (main)",
+        "c61a634 (recon)",
+        "0c24674 (main)"
+      ],
+      "last_check": "ALL CHECKS PASSED; BYTES matching: 1872700 of 2774280 reconstructable (67.502%)",
+      "swaps_added": [
+        "recon/program/code/turret_q4.cpp 443054 6b9912"
+      ],
+      "report": "/home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch152/apply_154_A.md",
+      "summary": "Pass A covered items 1 to 4 of the apply order; the last full check passed (ALL CHECKS PASSED, 67.502%). R13 and the docs-only rows R9, R31 and R51 were not reached because I stopped at the budget. Two commits in each repo; nothing pushed.\n\n- **R2-R4:** AimQuery494 is now 0x1c bytes, with a byte at +8 and no tmat field, plus a size check. simGuiHudAimRet.cpp now compiles with the agent's targetBox variant, which is still a draft at 10.4%. No relink bytes changed.\n- **R40-R43:** projectile_p.h now has projDefs as VectorPtr, b128 at +0x128, the onHit declaration, and bounce with two arguments (the second is passed but unused). projectile_q.h is deleted. The tables now start the function at 0x44b9ec (136 B) and drop the false start 0x44b9ee.\n- **R40b (not settled):** unparking projectile_q1 broke the relink with an unresolved Projectile::findDef. Some swapped callers use the name Projectile::findDef and others use sub_4487dc for the same function at 0x4487dc. q1 is parked again with the reason; the fix is to change the sub_4487dc callers to Projectile::findDef (this touches vehicle_p.h, a widely included header).\n- **R22 (request was wrong):** the members it asked for at 0x19c-0x1a8 already exist as Control::position and Control::extent, so I only added a comment. onRemove and onWake can be written now.\n- **R23:** declared HudMapView::updateHover at 0x50dce8 as a guess; simGuiHudBase_m6q now calls the member.\n- **R44 (request was wrong):** no simBase.h change was needed. Retail +0x48 is SimObject::type, not flags. turret_q4 0x443054 now gives the same instructions as retail and is in swaps.txt as `recon/program/code/turret_q4.cpp 443054 6b9912`.\n\nOne check failed along the way: a table lint error on placeholder_names.csv (unquoted commas), fixed by quoting the row."
+    },
+    "b": {
+      "applied": [
+        "R25 | esDamage.h: setHealth and setHealthColor now take unsigned char fraction (retail 0x463d02 test cl,cl). esDamage_q.h is deleted; q1/q2/q3/rk2 include esDamage.h | recon/include/esDamage.h, esDamage_q1/q2/q3/rk2.cpp, esDamage_p2(.new).cpp | header_change: 10 relink includers, 9 same, p2x1 names only; full check PASSED",
+        "R26 | DamageBytes now has unsigned char count and an out-of-line DamageBytes(int n). Retail ctor 0x463904 zero-extends the stored byte into new, and packBytes 0x4645c8 calls it. The definition is inline in esDamage_p2.cpp after packBytes | recon/include/esDamage.h, recon/program/code/esDamage_p2.cpp, esDamage_p2.new.cpp | PASSED (draft only, no relink bytes)",
+        "R35 | adjustAll is now (bool flag, float amount): ecx is never read at 0x462e44. Changed in the swapped p2x1 and the p2 draft. Added inline clearDestroyed() (GUESS 0.2) for the Vehicle's [edi+0x26c] clear | recon/include/esDamage.h, esDamage_p2x1.cpp, esDamage_p2.cpp | PASSED, 67.502%",
+        "R10+R15 | flyer_q.h and flyer_qg.h merged into flyer_p.h: sndId/sndHandle, watchB, modeD1c/flagD21/fD24/fD28, the processQuery/inspect overrides, the tick callees, sub_4400a0, sub_440234 and the stand-in sub_4ad0c8. Added Flyer_size_check 0xf50. flyer_qa..qg include flyer_p.h; both copies are deleted | recon/include/flyer_p.h, flyer_qa..qg.cpp | header_change: 19 relink includers all same; full check PASSED",
+        "R37 | simCameraOrbit_p4_q calls hs404458::HsAxis::get (the 0x404460 helper-set copy, W-054), as simCameraEasy_p2 does; unparked after preflight PASS | recon/program/code/simCameraOrbit_p4_q.cpp, tools/swaps.txt | ALL CHECKS PASSED, 67.505%",
+        "R40b | esBeamRenderImage_p1/p8/p9 and shieldState_p5 include projectile_p.h and call Projectile::findDef instead of sub_4487dc; projectile_q1 is unparked. esDamage.h comment updated | those 4 cpp, recon/include/esDamage.h, tools/swaps.txt | ALL CHECKS PASSED, 67.507%"
+      ],
+      "skipped": [
+        "R12 | no header change: onPreLoad 0x438fcc is already swapped through flyer_rb8.cpp (the FlyerDefShapes overlay is the per-class view). The real fix (VehicleDef ends at 0x188, aimRate..soundId move to the Tank/Herc defs) is a vehicle_p.h change and goes with R32-R34",
+        "R32-R34 | not reached (vehicle_p.h fan-out, last by the brief)",
+        "R47 | not reached (budget: 47 requests)",
+        "R49 | not reached (herc_p.h half; budget)",
+        "R48 | item 10, agent assignment, not mine",
+        "R53 | item 10, agent assignment, not mine",
+        "R55 | item 10, agent assignment, not mine"
+      ],
+      "commits": [
+        "952f7cb (recon)",
+        "2dee831 (main)",
+        "45af99f (recon)",
+        "4ee9c1c (main)",
+        "ca30dcc (recon)",
+        "57a8e0d (main)",
+        "ce8fdf1 (recon)",
+        "7a7c630 (main)",
+        "5b90756 (recon, report)"
+      ],
+      "last_check": "ALL CHECKS PASSED; BYTES matching: 1872828 of 2774280 reconstructable (67.507%)",
+      "swaps_added": [
+        "recon/program/code/simCameraOrbit_p4_q.cpp 405610",
+        "recon/program/code/projectile_q1.cpp 4487dc"
+      ],
+      "report": "/home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch152/apply_154_B.md",
+      "summary": "Pass B covered items 6 and 7 of the apply order and two of the three renames in item 9 (R37 and R40b); R47 and R49 were not reached. I skipped R12 on purpose and stopped at the budget (47 requests, 85k context). The last full check passed at 67.507%, up from 67.502%. Every group was committed in both repos; nothing pushed.\n\n- **esDamage.h (R25, R26, R35):**\n  - setHealth and setHealthColor now take a byte for the fraction.\n  - DamageBytes has an unsigned char count and an out-of-line ctor at 0x463904. Its definition sits in the esDamage_p2.cpp draft, after its first use.\n  - adjustAll is now (bool, float), changed in the swapped p2x1 too.\n  - I added clearDestroyed() for the Vehicle code that clears the destroyed list; the name is a guess (0.2).\n  - esDamage_q.h is deleted.\n  - The check passed with no byte change.\n- **flyer_p.h (R10, R15):** flyer_q.h and flyer_qg.h are merged into it and deleted, and Flyer has a size check (0xf50). All 19 relink includers built the same before and after, and the check passed.\n- **R37:** simCameraOrbit_p4_q now calls its own file's copy of the axis getter (0x404460) by that copy's own name, as simCameraEasy_p2 does. It is in swaps.txt.\n- **R40b:** the swapped callers esBeamRenderImage_p1/p8 and shieldState_p5 (plus the p9 draft) now call Projectile::findDef instead of the stand-in sub_4487dc, so projectile_q1 (0x4487dc) is in swaps.txt.\n- **R12 skipped:** Flyer::onPreLoad 0x438fcc is already swapped through the flyer_rb8.cpp overlay. The proper fix (VehicleDef ends at 0x188, and aimRate..soundId move to the Tank/Herc defs) needs a vehicle_p.h change, so it belongs with R32-R34.\n\nStill open: flyer_rb.h is one more copy of the old flyer header, used by flyer_rb1..rb8; it can now become an include of flyer_p.h. The unused sub_4487dc declarations in vehicle_p.h and esDamage.h stay for the drafts that are not swapped. Items R47, R49 and R32-R34 are not reached; item 10 (R48, R53, R55) is not mine."
+    },
+    "verify": "Verifier report, 154th session (read-only; check_state not run). Repo state: main clean, recon clean (git status empty in both).\n\nGate checks\n1. Commits: CONFIRMED. recon: b65bb7c, c61a634, 952f7cb, 45af99f, ca30dcc, ce8fdf1, 5b90756 (git -C recon log). main: a7a6d25, 0c24674, 2dee831, 4ee9c1c, 57a8e0d, 7a7c630 (git log --oneline).\n2. work/check_full.log (16:11:46) is newer than tools/swaps.txt (16:05:53), esDamage.h (16:07:03), flyer_p.h (15:57:27) and projectile_p.h (15:34). It contains \"PREP: 0 of 1271 swaps fail\", \"0 of them outside .reloc\" and \"ALL CHECKS PASSED\". status_update.py: BYTES matching 1872828 of 2774280 (67.507%). CONFIRMED. The A figure 67.502% is superseded by B's 67.507%.\n3. Swap lines active in tools/swaps.txt (lines 1273, 1275, 1279). `SS_WORK=work/ver154 python3 -I scripts/swap_preflight.py` gives PREFLIGHT PASS for turret_q4 443054 6b9912, simCameraOrbit_p4_q 405610 and projectile_q1 4487dc. work/ver154 is empty, so the preflight notes object missing (not checked there). Verdict CONFIRMED.\n4. Header diffs carry evidence comments; no layout change contradicts the retail evidence (see the item verdicts below).\n5. No uncommitted files in recon/ or main; report files recon/notes/batch152/apply_154_A.md and _B.md exist and are committed. CONFIRMED.\n\nItem verdicts\n- R2 AimQuery494 (d04, d08 byte, pad09[7], d10, d14, box, no tmat, size 0x1c): CONFIRMED. retdis 0x51e8d1..0x51e8e3 stores type 0x494, byte [ebp-0x44]=0, [ebp-0x3c]=eax (0, from xor at 0x51e8cf), [ebp-0x38]=0. Query frame ebp-0x4c..ebp-0x30 = 0x1c. retdis 0x51e912 is `lea eax,[edi+0x94]`, the target transform; the multiply itself is past my window. Size check line present; not compiled by me.\n- R3 hudManager_p.h include in simGuiHudAimRet.cpp: include line present (line 16). \"Compiles now\": CANNOT TELL (not compiled).\n- R4 targetBox draft at 10.4%, not swapped: CANNOT TELL (not run). simGuiHudAimRet is absent from tools/swaps.txt: CONFIRMED.\n- R40 projDefs VectorPtr; projectile_q.h deleted; q1/q4/rd1 include projectile_p.h: CONFIRMED (header diff; includes at projectile_q1.cpp:3, projectile_q4.cpp:1, projectile_rd1.cpp:1; no projectile_q.h anywhere). Retail 0x71e58c/0x71e598 and the 24-includer result: CANNOT TELL.\n- R41 b128 at +0x128: CONFIRMED for layout (pad120 now 0x120..0x128, b128 at 0x128). Semantics: CANNOT TELL.\n- R42 bounce(n, at): CONFIRMED. Callers 0x44b345 (lea ecx,[esi+4]; lea edx,[esi+0x10]) and 0x44b6b7 (ecx=eax+4, edx=eax+0x10); body 0x44ba74..0x44ba8c has no ecx read before `mov ecx,[eax+4]` at 0x44ba8c. q4 onHit not in swaps: CONFIRMED.\n- R43 0x44b9ec 136 B, 0x44b9ee dropped: CONFIRMED. retdis 0x44b9ec is `push ebx`; 0x44b9ec+0x88 = 0x44ba74 (bounce). tables/names_export_retail.csv row 0x44b9ec,136; no 0x44b9ee row in either table. Lint and the 0x447974 string-data evidence: CANNOT TELL.\n- R22 comment-only change to hudBase_p.h: CONFIRMED (diff adds only comments and the R23 declaration). Control layout 0x19c/0x1a4/0x1ac: CANNOT TELL (class_layout not run).\n- R23 HudMapView::updateHover at 0x50dce8 (GUESS 0.2), m6q calls the member: CONFIRMED (hudBase_p.h diff; simGuiHudBase_m6q.cpp:12; row in tables/placeholder_names.csv). Guess marked: CONFIRMED.\n- R44 turret_q4 uses type.set(0x10000); no simBase.h change: CONFIRMED. retdis 0x443087 `or dword ptr [ebx+0x48], 0x10000`; simBase.h absent from the recon diff. Swap line present; preflight PASS.\n- R25 setHealth/setHealthColor fraction unsigned char; esDamage_q.h deleted; q1/q2/q3/rk2 include esDamage.h: CONFIRMED (retdis 0x463d02 `test cl,cl`; esDamage_q.h absent; includes at esDamage_q1/q2/q3/rk2.cpp:14).\n- R26 DamageBytes unsigned count, out-of-line ctor 0x463904: CONFIRMED (retdis: mov byte [esi],bl; xor eax,eax; mov al,bl; push eax; call 0x4484b8). Definition is in esDamage_p2.cpp:916. REFUTED for the header comment only: esDamage.h says the ctor is \"defined inline in esDamage.cpp\", but no esDamage.cpp exists in recon (the definition is in esDamage_p2.cpp). Fix the comment.\n- R35 adjustAll(bool, float), ecx unused: CONFIRMED. retdis 0x462e44: flag in dl stored to [ebp-1]; first ecx access in the body is `xor ecx,ecx` at 0x462e5f (write), and float at [ebp+8].\n  clearDestroyed GUESS 0.2: marked as a guess in the header: CONFIRMED.\n- R10+R15 flyer_q.h and flyer_qg.h merged into flyer_p.h, both deleted, Flyer size 0xf50: CONFIRMED for deletion and for the size-check line (0xf50 = 3920 B, the value the comment gives). qf/qg include flyer_p.h (qa..qe not individually checked). Offsets of the new members and the 19-includer result: CANNOT TELL.\n- R37 simCameraOrbit_p4_q calls hs404458::HsAxis::get (0x404460), swapped 405610: CONFIRMED (comment lines 22-24; swap line 1273; preflight PASS).\n- R40b projectile_q1 swapped at 4487dc; esBeamRenderImage_p1/p8/p9 and shieldState_p5 include projectile_p.h and call Projectile::findDef: CONFIRMED (p1, p8, p9 and shieldState_p5 call Projectile::findDef; swaps lines 836, 861, 559, 1275; p9 is a draft, not swapped, as stated).\n\nCommands used: git log, git -C recon log/diff/status, ls -l --time-style=full-iso, grep on tools/swaps.txt, swap_preflight.py per swap, .venv/bin/python -I scripts/retdis.py on 0x51e8b0, 0x51e8d1, 0x51e90a, 0x463904, 0x463d02, 0x462e44, 0x462e52, 0x44b330, 0x44b6a0, 0x44ba74, 0x44ba84, 0x44b9ec, 0x443054, 0x44ba8c, python3 -I scripts/status_update.py.\n\nNote: funcdiff.py -S was not run; it needs an OBJ path and symbol, and the relink result (ALL CHECKS PASSED) covers these three functions.",
+    "triage153": "Wrote /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch153/requests_triage.md. It has 37 rows: 36 requests, with R5 split into R5 and R5b. R-numbers are line numbers of requests.txt, which has no ids. Nothing was applied. Only the swap lines for rl1, x2, rd1 and ri3 were preflighted, against work/wf_req154/swaps.txt. Header changes were checked only by grep. R7, R25 and R26 are marked UNSURE with no preflight or retail check run. R3, R20 and R22 are UNSURE; R3 and R20 were not worked beyond what the requests say, and the R22 header merge was not checked. R35 is UNSURE: it is an assignment, not a change.\n\nCounts:\n- APPLY: 19 (R4, R5, R5b, R6, R9, R11-R19, R24, R30, R31, R32, and the drawMarkers body of R34).\n- ALREADY DONE: 2 (R2: 0x44f188 is already in tables/export_gaps.csv:113, as 336 B where the request says 304 B; R34: the include is already at simGuiHudAimRet.cpp:16).\n- DROP: 4 (R8, R10, R23, R36).\n- NEEDS PIN/RENAME: 3 (R1: 0x44bfc8, 1564 B, has no file; R28: joinDelegate_ro2 data re-split against x5; R33: callee stand-ins 0x467010 and 0x6a9464).\n- UNSURE: 10 (R3, R7, R20, R21, R22, R25, R26, R27, R29, R35).\n\nPreflights against the copy:\n- PASS: esCSDelegate_rl1 (`45eed0 6c41f0`, 2945 B, 3 of 3 exact), projectile_x2 (`44bc0c`, 73 B), projectile_rd1 (`44a71c`, 428 B) and simGuiHudBase_ri3 (`512460 6dda27`, 373 B).\n- FAIL: joinDelegate_ro2 (`537194`, 399 B). Its data [0x6e38b4,0x6e38c8) overlaps x5's [0x6e3810,0x6e38b8), and _DATA at 0x6e38a6 is not a multiple of 4.\n\nTop 8 of \"Apply in this order\":\n1. R9: add the swaps line `esCSDelegate_rl1.cpp 45eed0 6c41f0`. 2945 B, preflight PASS, no header change.\n2. R6 plus R5 and R5b: replace pad434 with `Point3F p434` and pad404 with `int f404` in projectile_p.h (header_change.py), and add the x2 (73 B) and rd1 (428 B) swaps lines, both PASS. 501 B, and it lets rd2 (kill) be rerun.\n3. R4, R14, R15 and R16 in hudBase_p.h: type the HudMapIcon pairs, add issueOrder and centerInParent, and rename the 0x50dce8 stand-in to updateHover. The ri3 line with data 6dda27 passes now (373 B); the rename unlocks 0x50dce8 (992 B). Medium risk, because HudMapView parts are already swapped.\n4. R18 and R19: change addPart in esDamage.h to (id, kind, tag, health, armorOf, field8). This brings in rk1 (0x463460, 0x463538, 0x463648). It touches esDamage_p2, esDamage_p2x1 and vehicle_p.h:267, so do them together. Risky.\n5. R24: add the inline ctor to WeaponArrayMountEvent in Weapon.h, then rerun flyer_rb5 (processEvent 0x437b6c).\n6. R34 and R11-R13: drawMarkers variant (96.1%, not exact yet) and the tank_p2 spelling edits. Small bytes, agent-owned drafts.\n7. R26 behind R22/R27: flyer_rb4 (about 680 B), after the flyer header merge. Risky, one header_change.py FLYER.\n8. R1 (0x44bfc8, 1564 B) and R28 (ro2, 399 B, x5 data re-split) need a pin or split decision first.\n\nAfter that come R21, R31 and R32 (vehicle_p.h, widest fan-out) with R25, then R35 (the five unworked hud functions, 5188 B or more) for one fresh agent."
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Apply"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Triage"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "triage153",
+      "phaseIndex": 2,
+      "phaseTitle": "Triage",
+      "agentId": "a6f615757a3b1d4db",
+      "model": "claude-sonnet-5-5",
+      "state": "done",
+      "startedAt": 1796329941561,
+      "queuedAt": 1796329941554,
+      "attempt": 1,
+      "lastToolName": "SubagentHandback",
+      "lastToolSummary": "Wrote /home/olli/claude/transfer/linux_kit/starsiege/recon/…",
+      "promptPreview": "Read-only triage. Work in /home/olli/claude/transfer/linux_kit/starsiege. Read /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch153/requests.txt (36 requests of the 153rd run, unreviewed) and the 152nd triage /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch152/requests_triage.md as the model for the format. For each request decide APPLY / ALREADY DONE / DROP / NEEDS …",
+      "promptFramed": true,
+      "lastProgressAt": 1796330046180,
+      "tokens": 41317,
+      "toolCalls": 9,
+      "durationMs": 104619,
+      "resultPreview": "Wrote /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch153/requests_triage.md. It has 37 rows: 36 requests, with R5 split into R5 and R5b. R-numbers are line numbers of requests.txt, which has no ids. Nothing was applied. Only the swap lines for rl1, x2, rd1 and ri3 were preflighted, against work/wf_req154/swaps.txt. Header changes were checked only by grep. R7, R25 and R26 are mark…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "applyA",
+      "phaseIndex": 1,
+      "phaseTitle": "Apply",
+      "agentId": "af79c10c325154d67",
+      "agentType": "headers",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796329941564,
+      "queuedAt": 1796329941554,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "ALL CHECKS PASSED; BYTES matching: 1872700 of 2774280 recon…",
+      "promptPreview": "You are the headers owner for this session (the lead delegates the 152nd triage to you). Work in /home/olli/claude/transfer/linux_kit/starsiege. Read /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch152/requests_triage.md (the table, the counts and \"Apply in this order\"). Rules: one group at a time; before an edit to a header that swapped parts include, run python3 -I scripts/header…",
+      "promptFramed": true,
+      "lastProgressAt": 1796331019210,
+      "tokens": 82298,
+      "toolCalls": 62,
+      "durationMs": 1077646,
+      "resultPreview": "{\"applied\":[\"R2 | AimQuery494 in simGuiHudAimRet.h is now d04, byte d08, pad09[7], d10, d14, box, size 0x1c, with a negative-array size check. Dropped tmat: retail 0x51e912 multiplies the target's +0x94 transform, not a query field. Constructor sets only type, d08, d10 and d14 (retail 0x51e8d1..e3) | recon/include/simGuiHudAimRet.h, recon/program/code/simGuiHudAimRet_drawNavPoint.draft.cpp | heade…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "applyB",
+      "phaseIndex": 1,
+      "phaseTitle": "Apply",
+      "agentId": "a7bf291d9cef50d90",
+      "agentType": "headers",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796331019217,
+      "queuedAt": 1796331019213,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "ALL CHECKS PASSED; BYTES matching: 1872828 of 2774280 recon…",
+      "promptPreview": "You are the headers owner for this session (the lead delegates the 152nd triage to you). Work in /home/olli/claude/transfer/linux_kit/starsiege. Read /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/batch152/requests_triage.md (the table, the counts and \"Apply in this order\"). Rules: one group at a time; before an edit to a header that swapped parts include, run python3 -I scripts/header…",
+      "promptFramed": true,
+      "lastProgressAt": 1796332351557,
+      "tokens": 88192,
+      "toolCalls": 51,
+      "durationMs": 1332339,
+      "resultPreview": "{\"applied\":[\"R25 | esDamage.h: setHealth and setHealthColor now take unsigned char fraction (retail 0x463d02 test cl,cl). esDamage_q.h is deleted; q1/q2/q3/rk2 include esDamage.h | recon/include/esDamage.h, esDamage_q1/q2/q3/rk2.cpp, esDamage_p2(.new).cpp | header_change: 10 relink includers, 9 same, p2x1 names only; full check PASSED\",\"R26 | DamageBytes now has unsigned char count and an out-of-l…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verify",
+      "phaseIndex": 3,
+      "phaseTitle": "Verify",
+      "agentId": "a345a066875862858",
+      "agentType": "verifier",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1796332351682,
+      "queuedAt": 1796332351564,
+      "attempt": 1,
+      "lastToolName": "SubagentHandback",
+      "lastToolSummary": "Verifier report, 154th session (read-only; check_state not …",
+      "promptPreview": "Independent verifier, read-only. Work in /home/olli/claude/transfer/linux_kit/starsiege. Two header agents claim these results for the 154th session: A={\"applied\":[\"R2 | AimQuery494 in simGuiHudAimRet.h is now d04, byte d08, pad09[7], d10, d14, box, size 0x1c, with a negative-array size check. Dropped tmat: retail 0x51e912 multiplies the target's +0x94 transform, not a query field. Constructor set…",
+      "promptFramed": true,
+      "lastProgressAt": 1796332485637,
+      "tokens": 57844,
+      "toolCalls": 16,
+      "durationMs": 133955,
+      "resultPreview": "Verifier report, 154th session (read-only; check_state not run). Repo state: main clean, recon clean (git status empty in both).\n\nGate checks\n1. Commits: CONFIRMED. recon: b65bb7c, c61a634, 952f7cb, 45af99f, ca30dcc, ce8fdf1, 5b90756 (git -C recon log). main: a7a6d25, 0c24674, 2dee831, 4ee9c1c, 57a8e0d, 7a7c630 (git log --oneline).\n2. work/check_full.log (16:11:46) is newer than tools/swaps.txt (1…"
+    }
+  ],
+  "totalTokens": 269651,
+  "totalToolCalls": 138
+}

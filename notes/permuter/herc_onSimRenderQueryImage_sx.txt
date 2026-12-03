@@ -1,0 +1,7 @@
+start _Herc_onSimRenderQueryImage_qqrp19SimRen_0x49be28: exact False, same size False, -S 94.5%, raw 91.3%
+round 1: 42 candidates
+  better: name_cond  exact False same size True -S 93.4 raw 88.9
+  better: name_cond  exact False same size True -S 93.4 raw 90.2
+round 2: 130 candidates
+round 3: 124 candidates
+best: name_cond -> exact False same size True -S 93.4 raw 90.2 (start -S 94.5 raw 91.3); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Herc_onSimRenderQueryImage_qqrp19SimRen_0x49be28/best.cpp.txt

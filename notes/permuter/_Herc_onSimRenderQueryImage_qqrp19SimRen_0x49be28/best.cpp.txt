@@ -1,0 +1,66 @@
+{
+   q->count = 0;
+   if (!IM->obj294)
+   {
+      Obj60 *o = (Obj60 *)manager->findObject((SimObjectId)2);
+      IM->obj294 = (Obj60 *)(o ? o->v60 : 0);
+   }
+   switch (mode)
+   {
+   case 0:
+   {
+   *((char *)this + 0xcc8) = 1;   // unkCc8 (REQUEST)
+   stepIfDue();
+   *((char *)this + 0xcc8) = 0;
+   sub_4a3354((ShapeHdr2 *)q->renderContext);
+   IM->xform = xform;
+   IM->root = findObject(manager, 7, IM->root);
+   bool _pc2 = !IM->obj294;
+   if (_pc2)
+   {
+      Obj60 *o = (Obj60 *)manager->findObject((SimObjectId)2);
+      IM->obj294 = (Obj60 *)(o ? o->v60 : 0);
+   }
+   IM->lightDir = SimPlanet::shadowDirection;
+   IM->f94 = flag20a;
+   IM->f228 = hercGlobA;
+   IM->f22c = hercGlobB;
+   if (hercAimMode)
+   {
+      Point3F *mv = (Point3F *)((char *)this + 0x70);   // two Point3F of SimMovement (position?, rotation?; REQUEST: names)
+      Point3F *d = &IM->f298;
+      d[0] = mv[0];
+      d[1] = mv[1];
+      IM->f2b0 = def->pos48;
+      IM->f2bc = def->unk54;
+   }
+   sub_496168(weapons);
+   SimContainer *cnt = getContainer();
+   if (cnt)
+      IM->hazeValue = cnt->getHazeValue(*q->renderContext, *(Point3F *)((char *)IM + 0x80));
+   q->image[q->count] = (SimRenderImage *)image;
+   q->count++;
+   weapons->processQuery(q);
+   IM->f90 = IM->f234;
+   IM->f220 = hercGlobC;
+   TSRenderContext *rc = q->renderContext;
+   if (flag20a && !IM->castShadow)
+      ((BaseShadowRenderImage *)IM)->preRenderShadow(*rc, manager->getCurrentTime());
+   TS::Camera *camera = rc->getCamera();
+   float nd = camera->getNearDist();
+   Point3F pt;
+   m_mul(*(Point3F *)((char *)IM + 0x80), camera->getTWC(), &pt);
+   IM->sortValue = (pt.y <= nd) ? 0.99f : nd / pt.y;
+   bool b = ((*(CtxVt **)rc)->v12() & 1) != 0;
+   int t = b || IM->f1c != 0;
+   if ((t & (IM->castShadow == 0)) || (IM->castShadow && b))
+      IM->itype = 1;
+   else
+      IM->itype = 0;
+   return true;
+   }
+   case 1:
+      return false;
+   }
+   return false;
+}

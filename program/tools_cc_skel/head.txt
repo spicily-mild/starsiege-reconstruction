@@ -1,0 +1,30 @@
+// Reconstruction (cc_skel, 2026-12-03): ESBasePlugin::consoleCallback, retail 1.000 0x4afd38-0x4bb71d (+ default exit), ONE function of 47,668 B.
+// SKELETON: the head and the 159 case labels in retail SOURCE (address) order; every case body is an include file fearCC/NNN_name.inc
+// (NNN = source order of recon/notes/fearplug_cases_2026-12-03.csv). Stubs are `break;`. How to score a case: fearCC/README.txt.
+// Names of the commands: the addCommand(id, "name") calls of ESBasePlugin::init (fearPlugin.cpp, 1.000 ids). Head from retail 0x4afd38.
+// NOT a swap candidate until every case is written (frame size, registers and literal order are function-wide).
+#include "fearPlugin_p.h"
+#include <string.h>
+#include "simBase.h"
+#include "simGame.h"
+#include "PlayerManager.h"
+#include <typeinfo.h>
+
+inline PlayerManager *findPlayerManager(SimManager *m)
+{
+   return dynamic_cast<PlayerManager *>(m->findObject(0x273));
+}
+
+const char *ESBasePlugin::consoleCallback(CMDConsole *, int id, int argc, const char *argv[])
+{
+   SimManager *serverManager = SimGame::get()->getManager(SimGame::SERVER);   // [ebp-0x10]
+   SimManager *clientManager = SimGame::get()->getManager(SimGame::CLIENT);   // [ebp-0x14]
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));   // [ebp-0x18], no null test of manager
+   PlayerManager *serverPM = serverManager ? findPlayerManager(serverManager) : 0;   // [ebp-0x24]
+   PlayerManager *clientPM = clientManager ? findPlayerManager(clientManager) : 0;   // [ebp-0x30]
+   bool flag = false;                                                                  // [ebp-0x39]
+   switch (id)
+   {
+@CASES@   }
+   return "";
+}

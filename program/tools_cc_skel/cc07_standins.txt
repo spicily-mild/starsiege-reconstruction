@@ -1,0 +1,13 @@
+// cc07 stand-ins (2026-12-03): headers for cases 111-144 and globals; names GUESSES 0.2-0.3. esNavMarker_p.h and staticShape_p.h cannot be included
+// here (their private declarations clash with playerPacketStream_p.h / an enum of staticShape_p.h: Multiple declaration PlayerPacketStreamClient,
+// Enum syntax error line 69), so the members the cases use are declared as stand-ins (layout from esNavMarker_p.h / staticShape_p.h comments).
+class ESNavMarker : public SimMarker { public: char pad194[0x224 - 0x194]; bool enabled; /* +0x224 */ void setEnabled(bool on); /* 0x488e48 */ };
+class ESNavMarkerEvent { public: static void post(SimObject *to, ESNavMarker *marker, int *managerId, bool enabled); /* 0x489610 */ };
+class StaticShape : public SimObject { public: void sub_4573e8(const char *name); void sub_457480(const char *name); };   // 0x4573e8 / 0x457480
+#include "cdAudio_p.h"
+#include "filstrm.h"
+#include "m_qsort.h"
+extern const char *redbookName;      // 0x6c9a34 (pointer to "redbook", fearPlugin.cpp data note)
+extern char cdTrackNames[32][32];    // 0x720900 (GUESS name 0.3: registerCdAudioTrack/cdAudioCycle)
+extern int _USERENTRY compareNames(const void *a, const void *b);   // 0x4aedb4 (fearPlugin_p1.cpp)
+extern void collectObjects(SimObject *obj, VectorPtr<SimObject *> &list, int mode);   // 0x4bb76c (fearPlugin_p1.cpp)

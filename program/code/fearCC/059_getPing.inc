@@ -1,0 +1,21 @@
+// order 059 getPing (id 42), retail 0x4b44c2, 371 B. Locals GUESSES (0.2). id < 0xc00: a client id (findClient(int)); else the Vehicle with that object id
+// (findClient(SimObject *), cast typeid 0x40246c -> 0x40764c, Vehicle). Retail copies argv[1] into a frame temporary before atoi: the argument of an
+// inline helper in the 1999 source (not reproducible in a case body; the spill hunks of the score are that).
+{
+   PlayerManager *playerMgr = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   if (argc != 2 || !playerMgr)
+   {
+      con->printf("getPing( id );");
+      return "0";
+   }
+   int objId = atoi(argv[1]);
+   PlayerManager::PlayerRep *rep;
+   if (objId < 0xc00)
+      rep = playerMgr->findClient(objId);
+   else
+      rep = playerMgr->findClient(dynamic_cast<Vehicle *>(manager->findObject(objId)));
+   if (!rep)
+      return "0";
+   sprintf((char *)this + 0xe, "%d", rep->ping);
+   return (char *)this + 0xe;
+}
