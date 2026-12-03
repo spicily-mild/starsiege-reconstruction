@@ -76,14 +76,19 @@ struct AimQuery495 : public SimQuery
 struct AimBox { char pad0[0x14]; float min[6]; };      // the shape's box as the query returns it (the object +0x70: six floats at +0x14)
 struct AimQuery494 : public SimQuery
 {
-   int d04, d08;                      // +4, +8 (the team mask is +8: a bit set)
-   int pad0c;
-   int d10;
-   int d14;
-   AimBox *box;                       // +0x18 (the answer's box record)
-   TMat3F tmat;                       // +0x1c (the target's transform)
-   AimQuery494() { type = 0x494; d04 = 0; d08 = 0; d10 = 0; d14 = 0; box = 0; }
+   // 154th (R2, retail 0x51e8d1..0x51e8e3: `mov [ebp-0x4c],0x494; mov byte [ebp-0x44],0; mov [ebp-0x3c],0; mov [ebp-0x38],0`): the
+   // constructor sets only the type, the BYTE at +8 and the dwords +0x10/+0x14. The answer's transform is not in the query: retail reads
+   // the target's +0x94 (getTransform) at 0x51e912, so the former `TMat3F tmat` (+0x1c) is dropped; the query is 0x1c bytes (frame
+   // ebp-0x4c..ebp-0x30). sources.py AimQuery494: only this header and simGuiHudAimRet.cpp (no Tribes/fork/debug-build name).
+   int d04;                           // +4 (not set by the constructor)
+   unsigned char d08;                 // +8 the team mask of the answer (read as a byte at 0x51e8fb)
+   char pad09[7];
+   int d10;                           // +0x10
+   int d14;                           // +0x14
+   AimBox *box;                       // +0x18 (the answer's box record; not set by the constructor)
+   AimQuery494() { type = 0x494; d08 = 0; d10 = 0; d14 = 0; }
 };
+typedef char AimQuery494_size_check[sizeof(AimQuery494) == 0x1c ? 1 : -1];
 
 class HudMtrAimReticle : public HudMtrCtrl
 {

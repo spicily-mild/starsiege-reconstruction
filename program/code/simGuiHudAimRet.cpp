@@ -13,6 +13,7 @@
 #include "inspect.h"
 #include "simResource.h"
 #include "console.h"
+#include "hudManager_p.h"
 #include <math.h>
 #include "m_trig.h"
 #include <string.h>
@@ -778,72 +779,93 @@ void HudMtrAimReticle::drawNavPoint(GFXSurface *sfc, TS::Camera *cam, Point2I *o
 bool HudMtrAimReticle::targetBox(TS::Camera *cam, TS::TransformedVertex *vtx, float *box)
 {
    Obj604 *t = vehicle()->unk604;
+   float ex, ey, ez;
+   float tenv;
+   float minY, minX, maxY, maxX;
+   float limY, limX;
    AimQuery494 q;
+   TMat3F m;
+   Point3F ax, ay, az;
+   float bx[6];
+   Point3F c;
+   Point3F ctr;
    if (!t->processQuery(&q))
       return false;
-   side = (unsigned char)q.d08;
+   side = q.d08;
    if (!q.box)
       return false;
-   TMat3F m;
-   m_mul(q.tmat, cam->getTOC(), &m);
-   Point3F ax, ay, az;
+   m_mul(t->getTransform(), cam->getTWC(), &m);
    ax.set(m.m[0][0], m.m[0][1], m.m[0][2]);
    ay.set(m.m[1][0], m.m[1][1], m.m[1][2]);
    az.set(m.m[2][0], m.m[2][1], m.m[2][2]);
-   float *bx = q.box->min;
-   Point3F c;
+   AimBox *ab = q.box;
+   bx[0] = ab->min[0]; bx[1] = ab->min[1]; bx[2] = ab->min[2];
+   bx[3] = ab->min[3]; bx[4] = ab->min[4]; bx[5] = ab->min[5];
    c.x = (bx[3] + bx[0]) * 0.5f;
    c.y = (bx[4] + bx[1]) * 0.5f;
    c.z = (bx[5] + bx[2]) * 0.5f;
-   Point3F ctr;
    m_mul(c, m, &ctr);
-   if (ctr.z < 0.001f)
+   if (ctr.y < 0.001f)
       return false;
-   float ex = bx[3] - bx[0];
-   float ey = bx[4] - bx[1];
-   float ez = bx[5] - bx[2];
+   ex = bx[3] - bx[0];
    ax.x *= ex; ax.y *= ex; ax.z *= ex;
+   ey = bx[4] - bx[1];
    ay.x *= ey; ay.y *= ey; ay.z *= ey;
+   ez = bx[5] - bx[2];
    az.x *= ez; az.y *= ez; az.z *= ez;
-   float pts[16];
+   tenv = 10.0f;
+   Point2F pts[8];
    float cx = ctr.x + 0.5f * (az.x + ay.x + ax.x);
    float cy = ctr.y + 0.5f * (az.y + ay.y + ax.y);
    float cz = ctr.z + 0.5f * (az.z + ay.z + ax.z);
-   pts[0] = (cx * 10.0f) / cy;
-   pts[1] = (cz * 10.0f) / cy;
+   pts[0].x = (cx * tenv) / cy;
+   pts[0].y = (cz * tenv) / cy;
+   cx -= az.x; cy -= az.y; cz -= az.z;
+   pts[1].x = (cx * tenv) / cy;
+   pts[1].y = (cz * tenv) / cy;
+   cx -= ax.x; cy -= ax.y; cz -= ax.z;
+   pts[2].x = (cx * tenv) / cy;
+   pts[2].y = (cz * tenv) / cy;
+   cx += az.x; cy += az.y; cz += az.z;
+   pts[3].x = (cx * tenv) / cy;
+   pts[3].y = (cz * tenv) / cy;
+   cx -= ay.x; cy -= ay.y; cz -= ay.z;
+   pts[4].x = (cx * tenv) / cy;
+   pts[4].y = (cz * tenv) / cy;
+   cx -= az.x; cy -= az.y; cz -= az.z;
+   pts[5].x = (cx * tenv) / cy;
+   pts[5].y = (cz * tenv) / cy;
+   cx += ax.x; cy += ax.y; cz += ax.z;
+   pts[6].x = (cx * tenv) / cy;
+   pts[6].y = (cz * tenv) / cy;
+   pts[7].x = ((az.x + cx) * tenv) / (az.y + cy);
+   pts[7].y = ((az.z + cz) * tenv) / (az.y + cy);
+   maxX = pts[0].x; maxY = pts[0].y; minX = pts[0].x; minY = pts[0].y;
    for (int i = 1; i < 8; i++)
    {
-      cx = ctr.x + ((i & 1) ? -0.5f : 0.5f) * ax.x + ((i & 2) ? -0.5f : 0.5f) * ay.x + ((i & 4) ? -0.5f : 0.5f) * az.x;
-      cy = ctr.y + ((i & 1) ? -0.5f : 0.5f) * ax.y + ((i & 2) ? -0.5f : 0.5f) * ay.y + ((i & 4) ? -0.5f : 0.5f) * az.y;
-      cz = ctr.z + ((i & 1) ? -0.5f : 0.5f) * ax.z + ((i & 2) ? -0.5f : 0.5f) * ay.z + ((i & 4) ? -0.5f : 0.5f) * az.z;
-      pts[i * 2] = (cx * 10.0f) / cy;
-      pts[i * 2 + 1] = (cz * 10.0f) / cy;
+      if (pts[i].x < minX) minX = pts[i].x;
+      if (pts[i].y < minY) minY = pts[i].y;
+      if (maxX < pts[i].x) maxX = pts[i].x;
+      if (maxY < pts[i].y) maxY = pts[i].y;
    }
-   float minX = pts[0], minY = pts[1], maxX = pts[0], maxY = pts[1];
-   for (int i = 1; i < 8; i++)
-   {
-      if (pts[i * 2] < minX) minX = pts[i * 2];
-      if (pts[i * 2 + 1] < minY) minY = pts[i * 2 + 1];
-      if (maxX < pts[i * 2]) maxX = pts[i * 2];
-      if (maxY < pts[i * 2 + 1]) maxY = pts[i * 2 + 1];
-   }
-   float px = (ctr.x * 10.0f) / ctr.y;
-   float py = (ctr.z * 10.0f) / ctr.y;
-   box[0] = cam->projectRadius(10.0f, px - minX);
-   box[2] = cam->projectRadius(10.0f, maxX - px);
-   box[1] = cam->projectRadius(10.0f, py - minY);
-   box[3] = cam->projectRadius(10.0f, maxY - py);
+   float px = (ctr.x * tenv) / ctr.y;
+   float py = (ctr.z * tenv) / ctr.y;
+   ctr.y = tenv;
+   box[0] = cam->projectRadius(tenv, px - minX);
+   box[2] = cam->projectRadius(tenv, maxX - px);
+   box[1] = cam->projectRadius(tenv, py - minY);
+   box[3] = cam->projectRadius(tenv, maxY - py);
    const RectI &vp = cam->getScreenViewport();
-   float limX = 0.375f * (float)(vp.lowerR.x - vp.upperL.x);
-   float limY = 0.375f * (float)(vp.lowerR.y - vp.upperL.y);
+   limX = 0.375f * (float)(vp.lowerR.x - vp.upperL.x);
+   limY = 0.375f * (float)(vp.lowerR.y - vp.upperL.y);
    if (limX < box[0]) box[0] = limX;
    if (limY < box[1]) box[1] = limY;
    if (limX < box[2]) box[2] = limX;
    if (limY < box[3]) box[3] = limY;
-   vtx->fTransformedPoint.x = px;
-   vtx->fTransformedPoint.y = ctr.y;
-   vtx->fTransformedPoint.z = py;
-   vtx->fTransformedPoint.w = 10.0f / cam->getNearDist();
+   ctr.x = px;
+   ctr.z = py;
+   m_mul(ctr, cam->getTCS(), &vtx->fPoint);
+   vtx->fTransformedPoint.w = tenv / cam->getNearDist();
    cam->project(vtx);
    return true;
 }

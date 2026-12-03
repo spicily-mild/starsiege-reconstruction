@@ -43,7 +43,8 @@ public:
    char  pad10b[0x118 - 0x10b];
    float f118;               // +0x118
    int   i11c;               // +0x11c (2: the projectile detonates when it ends)
-   char  pad120[0x129 - 0x120];
+   char  pad120[0x128 - 0x120];
+   bool  b128;               // +0x128 (154th R41, from 152nd we_proj: picks the second collision mask in onHit 0x44b5b8; guess)
    bool  b129;               // +0x129
    char  pad12a[0x12c - 0x12a];
    float f12c;               // +0x12c
@@ -61,7 +62,8 @@ public:
 
 class ProjDef;
 // retail 0x71e58c count, 0x71e598 array (GUESS name)
-extern Vector<ProjDef *> projDefs;
+extern VectorPtr<ProjDef *> projDefs;   // 154th R40 (H-032, 152nd we_proj): VectorPtr; retail loads count 0x71e58c and array 0x71e598 per
+                                        // iteration; DatPlugin_p2 0x4188d4 already took its address as VectorPtr<ProjDef *> *
 
 // the event the three handlers 0x44d030-0x44d044 receive (only +0x24 is read; GUESS)
 struct ProjEvent { char pad00[0x24]; float arg; };
@@ -150,10 +152,11 @@ public:
    void   readInitialPacket(Net::GhostManager *gm, BitStream *stream);   // 0x44e54c (fork name)
    void   kill(int a, int b);   // 0x44998c (guess)
    float  probeTerrain(Point3F *normal);   // 0x44a71c (guess; returns the height in st0)
-   bool   canExplode(int mask);   // 0x44b9ee (guess)
+   bool   canExplode(int mask);   // 0x44b9ec (guess; 154th R43: the start is 0x44b9ec `push ebx`, 0x44b9ee was a false start)
    bool   stepGround(float *p);   // 0x4497ec (guess)
    bool   processEvent(const SimEvent *e);   // 0x44cc30 (virtual slot 8; twin J10I44cc30::processEvent)
    void   onRemove();           // 0x44cf60 (virtual slot 14)
+   bool   onHit(Point3F *from, Point3F *to, SimCollisionInfo *info);   // 0x44b5b8 (152nd we_proj, guess; was in projectile_q.h)
    void   stopSound();           // 0x448ab0 (guess)
    void   tick(float dt);        // 0x44a8c8 (guess; the float arrives on the stack)
    bool   onKillEvent();                      // 0x44d030 (guess)
@@ -171,7 +174,8 @@ public:
    void   armFuse();             // 0x44a5b4
    void   startFade();           // 0x44a5d0
    bool   isShort(Point3F *v);   // 0x44a6f0
-   void   bounce(Point3F *n);    // 0x44ba74
+   void   bounce(Point3F *n, Point3F *at);   // 0x44ba74 (154th R42: both callers 0x44b345 and 0x44b6b7 pass edx = surface+0x10 and
+                                            // ecx = surface+4; the body overwrites ecx at 0x44ba8c, so `at` is unused; name of `at` a guess)
    void   setAim(Point3F *p);    // 0x448ce8
    void   setImpact(int t);    // 0x448d3c
    void   onDeleteNotify(SimObject *obj);  // 0x449968

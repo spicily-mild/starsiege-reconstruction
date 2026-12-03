@@ -8,7 +8,7 @@ static inline bool isPositive(float f)
 }
 
 // 0x44ba74: reflects the linear velocity about the normal and damps it to a quarter
-void Projectile::bounce(Point3F *n)
+void Projectile::bounce(Point3F *n, Point3F *)
 {
    Point3F v = getLinearVelocity();
    Point3F nn = *n;

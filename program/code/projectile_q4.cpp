@@ -1,4 +1,4 @@
-#include "code/projectile_q.h"
+#include "projectile_p.h"
 #include <m_mul.h>
 #include <m_point.h>
 extern unsigned projMaskA, projMaskB;   // retail 0x6b9cb0, 0x6b9cb4
@@ -25,7 +25,7 @@ bool Projectile::onHit(Point3F *from, Point3F *to, SimCollisionInfo *info)
       if (!canExplode(1) || (b47d && obj == shooter))
          return true;
       info->surfaces[0].transform(info->surfaces.tWorld);
-      bounce(&info->surfaces[0].normal);
+      bounce(&info->surfaces[0].normal, &info->surfaces[0].position);
       *to = info->surfaces[0].position;
       Point3F v = getLinearVelocity();
       v.normalize();

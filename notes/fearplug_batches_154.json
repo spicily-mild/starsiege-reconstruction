@@ -1,0 +1,42 @@
+[
+ {
+  "tag": "cc01",
+  "bytes": 5521,
+  "cases": "order 2 id 113 squawkEnabled at 0x4b014c (189 B); order 3 id 92 flushConsoleScheduler at 0x4b0209 (211 B); order 5 id 75 GetLeader at 0x4b030d (422 B); order 6 id 74 isSafe at 0x4b04b3 (308 B); order 11 id 115,116 clientCursorOn at 0x4b06fb (153 B); order 12 id 110 TRForceToDebrief at 0x4b0794 (384 B); order 13 id 111 forceToDebrief at 0x4b0914 (521 B); order 17 id 71 messageBox at 0x4b0c4b (390 B); order 20 id 79 ban at 0x4b0e66 (299 B); order 21 id 33 record at 0x4b0f91 (493 B); order 24 id 3 resetGhostManager at 0x4b1227 (158 B); order 27 id 27 loadExplosionTables at 0x4b134d (162 B); order 28 id 137 PreLoadExplosionTables at 0x4b13ef (247 B); order 29 id 18 damage at 0x4b14e6 (254 B); order 30 id 19 damageDetail at 0x4b15e4 (254 B); order 32 id 7 orbitCamera at 0x4b16fb (226 B); order 34 id 9 focusCamera at 0x4b17e1 (691 B); order 35 id 10 smoothCameraPath at 0x4b1a94 (159 B)"
+ },
+ {
+  "tag": "cc02",
+  "bytes": 5556,
+  "cases": "order 36 id 6 setPosition at 0x4b1b33 (1516 B); order 37 id 5 getPosition at 0x4b211f (789 B); order 38 id 11 warpObject at 0x4b2434 (451 B); order 39 id 13 tagGetString at 0x4b25f7 (166 B); order 42 id 20 dropPod at 0x4b2712 (826 B); order 43 id 21 setDropPodParams at 0x4b2a4c (699 B); order 44 id 22 snow at 0x4b2d07 (430 B); order 45 id 25 createServer at 0x4b2eb5 (444 B); order 46 id 26 CheckForDups at 0x4b3071 (235 B)"
+ },
+ {
+  "tag": "cc03",
+  "bytes": 5537,
+  "cases": "order 47 id 31 GoToSimRes at 0x4b315c (557 B); order 48 id 30 GoToShellRes at 0x4b3389 (381 B); order 49 id 32 ForceToShellRes at 0x4b3506 (222 B); order 50 id 29 GoFullWhenBoth640x480 at 0x4b35e4 (229 B); order 52 id 37 notifyMissionEnd at 0x4b3741 (203 B); order 53 id 34 fadeEvent at 0x4b380c (751 B); order 54 id 35 ffEvent at 0x4b3afb (1231 B); order 55 id 36 editWG at 0x4b3fca (497 B); order 57 id 40 getKills at 0x4b41e6 (371 B); order 58 id 41 getDeaths at 0x4b4359 (361 B); order 59 id 42 getPing at 0x4b44c2 (371 B); order 60 id 43 getName at 0x4b4635 (363 B)"
+ },
+ {
+  "tag": "cc04",
+  "bytes": 4907,
+  "cases": "order 61 id 44 getMarkerName at 0x4b47a0 (199 B); order 64 id 47 getSquad at 0x4b493f (363 B); order 65 id 48 getTeam at 0x4b4aaa (575 B); order 69 id 53 getTeamAvgPing at 0x4b4e37 (409 B); order 70 id 54 getTeamKills at 0x4b4fd0 (345 B); order 71 id 55 getTeamDeaths at 0x4b5129 (345 B); order 72 id 56 getVehicleHUDName at 0x4b5282 (200 B); order 73 id 57 getHUDName at 0x4b534a (395 B); order 75 id 59 isCloaked at 0x4b556a (202 B); order 76 id 60 getDistance at 0x4b5634 (324 B); order 77 id 61 getGroupDistance at 0x4b5778 (1550 B)"
+ },
+ {
+  "tag": "cc05",
+  "bytes": 5515,
+  "cases": "order 78 id 52 setTeam at 0x4b5d86 (698 B); order 79 id 64 healObject at 0x4b6040 (212 B); order 80 id 65 damageObject at 0x4b6114 (214 B); order 81 id 66 damageArea at 0x4b61ea (688 B); order 82 id 67 reloadObject at 0x4b649a (211 B); order 83 id 62 randomInt at 0x4b656d (290 B); order 84 id 63 randomfloat at 0x4b668f (275 B); order 85 id 68 playSound at 0x4b67a2 (1505 B); order 87 id 81 playerManager::getPlay at 0x4b6e09 (279 B); order 88 id 82 playerManager::getPlay at 0x4b6f20 (283 B); order 89 id 84 playerManager::playerN at 0x4b703b (265 B); order 90 id 83 playerManager::vehicle at 0x4b7144 (336 B); order 91 id 85 getConnection at 0x4b7294 (259 B)"
+ },
+ {
+  "tag": "cc06",
+  "bytes": 5161,
+  "cases": "order 92 id 86 fileWrite at 0x4b7397 (377 B); order 96 id 93 getFancyDeathMessage at 0x4b75cf (664 B); order 99 id 96 strAlign at 0x4b78d0 (360 B); order 102 id 98 missionObjStatus at 0x4b7a7b (249 B); order 103 id 90 setHostile at 0x4b7b74 (582 B); order 104 id 100 setHudTimer at 0x4b7dba (715 B); order 105 id 101 playAnimSequence at 0x4b8085 (352 B); order 106 id 102 stopAnimSequence at 0x4b81e5 (285 B); order 107 id 103 setAnimSequence at 0x4b8302 (223 B); order 108 id 104 isGroupDestroyed at 0x4b83e1 (644 B); order 109 id 105 objectsWithinRadius at 0x4b8665 (474 B); order 110 id 77 PlayerDropNavMarker at 0x4b883f (236 B)"
+ },
+ {
+  "tag": "cc07",
+  "bytes": 5384,
+  "cases": "order 111 id 76 setNavMarker at 0x4b892b (774 B); order 112 id 117 setHudMapViewOffset at 0x4b8c31 (234 B); order 113 id 118 setGameInfo at 0x4b8d1b (168 B); order 114 id 122 joinServer at 0x4b8dc3 (303 B); order 118 id 119,120,121 Pick at 0x4b902c (422 B); order 119 id 126 cdAudioNew at 0x4b91d2 (357 B); order 120 id 128 cdAudioStop at 0x4b9337 (243 B); order 121 id 129 cdAudioFadeStop at 0x4b942a (243 B); order 122 id 130 cdAudioStoponEndCurTra at 0x4b951d (243 B); order 124 id 132 registerCdAudioTrack at 0x4b9633 (218 B); order 125 id 127 cdAudioCycle at 0x4b970d (533 B); order 127 id 138 PreLoadEcho at 0x4b9951 (417 B); order 128 id 134 preLoadFile at 0x4b9af2 (201 B); order 129 id 136 preLoadDTS at 0x4b9bbb (201 B); order 130 id 135 preLoadMaterialList at 0x4b9c84 (201 B); order 131 id 139 roundingErrorTest at 0x4b9d4d (246 B); order 135 id 143 setStaticShapeShortNam at 0x4b9ee6 (190 B); order 136 id 144 setStaticShapeLongName at 0x4b9fa4 (190 B)"
+ },
+ {
+  "tag": "cc08",
+  "bytes": 5451,
+  "cases": "order 137 id 17 purgeDebris at 0x4ba062 (354 B); order 138 id 145 lockUserInput at 0x4ba1c4 (304 B); order 139 id 146 getVehicleNavMarkerLoc at 0x4ba2f4 (316 B); order 140 id 147 getVehicleNavMarkerId at 0x4ba430 (222 B); order 141 id 154 getCurrentTargetID at 0x4ba50e (222 B); order 142 id 155 getShieldDirStr at 0x4ba5ec (212 B); order 143 id 149 stopPlayerVehicle at 0x4ba6c0 (231 B); order 144 id 148 dist at 0x4ba7a7 (270 B); order 146 id 150 setWidescreen at 0x4ba91d (173 B); order 147 id 151 setHudLabel at 0x4ba9ca (238 B); order 149 id 153 resetLastHitBy at 0x4bab04 (166 B); order 151 id 158 checkForFile at 0x4babc4 (170 B); order 152 id 159 checkDirectXVersion at 0x4bac6e (1108 B); order 155 id 162 getNavMarkerStatus at 0x4bb135 (189 B); order 156 id 163 setHudChatDisplayType at 0x4bb1f2 (259 B); order 157 id 165 checkDiskFreeSpace at 0x4bb2f5 (420 B); order 159 id 164 regOk at 0x4bb4c8 (597 B)"
+ }
+]

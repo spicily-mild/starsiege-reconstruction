@@ -1,4 +1,4 @@
-#include "code/projectile_q.h"
+#include "projectile_p.h"
 #include <simContainer.h>
 #include <simCollision.h>
 #include <simTerrain.h>

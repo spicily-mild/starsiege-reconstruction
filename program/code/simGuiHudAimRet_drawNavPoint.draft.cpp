@@ -786,7 +786,7 @@ bool HudMtrAimReticle::targetBox(TS::Camera *cam, TS::TransformedVertex *vtx, fl
    if (!q.box)
       return false;
    TMat3F m;
-   m_mul(q.tmat, cam->getTOC(), &m);
+   m_mul(t->getTransform(), cam->getTOC(), &m);
    Point3F ax, ay, az;
    ax.set(m.m[0][0], m.m[0][1], m.m[0][2]);
    ay.set(m.m[1][0], m.m[1][1], m.m[1][2]);
