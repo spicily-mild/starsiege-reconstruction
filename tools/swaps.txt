@@ -1254,9 +1254,9 @@ recon/program/code/flyer_qb.cpp 43c3cc
 recon/program/code/flyer_qc.cpp 43777c
 recon/program/code/flyer_qd.cpp 438348
 recon/program/code/flyer_qe.cpp 438d0c
-# parked 152nd: data order against vehCustController_p8c (0x6d9098) recon/program/code/vehCustController_q1.cpp 4eed6c 6d9163
-# parked 152nd: data order against vehCustController_p8c (0x6d9098) recon/program/code/vehCustController_q2.cpp 4f0824 6d928a
-# parked 152nd: data placement overlaps vehCustController_p8c (0x6d9098; as wi_int x3/x4/x6) recon/program/code/vehCustController_q3.cpp 4f0f54 6d9302
+# parked (154th: check_state placement: p8c data 0x6d9098 (file-scope array, code 0x4f1004) precedes q1 data 0x6d9163 while q1 code precedes p8c; needs the 0x6d9098 global moved to an earlier part): recon/program/code/vehCustController_q1.cpp 4eed6c 6d9163
+# parked (154th: check_state placement: p8c data 0x6d9098 (code 0x4f1004) precedes q2 data 0x6d928a while q2 code precedes p8c; same as q1): recon/program/code/vehCustController_q2.cpp 4f0824 6d928a
+# parked (154th: check_state placement: p8c data 0x6d9098 (code 0x4f1004) precedes q3 data 0x6d9302 while q3 code precedes p8c; same as q1): recon/program/code/vehCustController_q3.cpp 4f0f54 6d9302
 recon/program/code/Weapon_p10_q.cpp 496330
 recon/program/code/Weapon_p17_q.cpp 4973fc
 recon/program/code/Weapon_p17_qb.cpp 497750

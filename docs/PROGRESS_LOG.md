@@ -6922,3 +6922,21 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   order). Plan: skeleton with 159 labels + one include file per case; ~14 runs. Header request: SimManager::eventQueue (+0x70) accessor.
   `recon/notes/fearplug_scout_2026-12-03.md`, `fearplug_cases_2026-12-03.csv`, tools in recon/program/tools_wf_fear/.
 - Push after the commit was refused by the auto-mode classifier ("sensitive information leakage"); not retried; the owner pushes.
+
+## 2026-12-03 (154th): two workflows (requests, then consoleCallback + side items)
+- wf_57b49024-807 (42 min, 4 agents, sequential headers A then B; triage153 and verifier): 152nd triage rows applied: R2-R4 (AimQuery494 0x1c),
+  R40-R43 (projectile_p.h; 0x44b9ec 136 B), R23 (HudMapView::updateHover GUESS), R44 (no simBase.h change: +0x48 = SimObject::type),
+  R25/R26/R35 (esDamage.h), R10+R15 (flyer_q.h/qg.h merged into flyer_p.h, size 0xf50), R37, R40b (Projectile::findDef one name).
+  In: turret_q4, simCameraOrbit_p4_q, projectile_q1; 67.500% -> 67.507%. R22/R44 requests were wrong (members exist). Verifier: all
+  confirmed, one comment refuted (fixed). batch153/requests_triage.md written but shallow (grep-only; 10 UNSURE): a first pass.
+  Reports: recon/notes/batch152/apply_154_A.md, _B.md; results recon/notes/batch154/result_requests.json.
+- wf_b4b4ddc5-6fe (26 min, 14 agents, sonnet; recon/notes/batch154/workflow_cc.js, args_cc.json, result_cc.json): consoleCallback
+  0x4afd38 per the wf_fear plan: recon/program/code/fearPlugin_cc.cpp + fearCC/*.inc (159 case files, README), 154 bodies written,
+  whole function compiles, 41,828 B vs 47,668 B, strict 45.4%; 26 cases exact by score.sh (4,720 B). Left: 5 stubs (playSound,
+  checkDirectXVersion, focusCamera, createServer, smoothCameraPath: 3,907 B), partial bodies (~600 B, header requests), function-wide
+  register ranking (C25). Head correction: [ebp-0x10] = CLIENT manager (getManager(2)), [-0x14] = SERVER. Reports cc_skel, cc01..cc08,
+  cc_int in recon/notes/reports/. Not swappable until whole.
+  Side: sx_join showList 0x536214 80.2% -> 99.2% strict (servers in a stack slot in retail; `volatile` reproduces it, not original);
+  sx_static spawnExplosion 0x451aa8 63.6% (92.0% -S, stop rule, staticShape_sx1.cpp); sx_herc permuter on onSimActionEvent: no gain
+  (functional), onSimRenderQueryImage 0x49be28 drafted herc_sx1.cpp 91.3%; lead_c: R13 vehCustController_q1/q2/q3 fail placement
+  (p8c's file-scope data 0x6d9098 precedes theirs; fix: define it in an earlier part), re-parked; R47 not swapped; R9/R31/R51 done.
