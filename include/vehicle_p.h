@@ -38,7 +38,7 @@ class SimPreLoadManager;
 // veh3 (GUESS 0.3: the AI pilot record that Vehicle +0x9c4 points to; +0x9bc is its id): found by id in the global list 0x74c0ac or, for ids 1..15, in the table 0x74c16c.
 // +0x34 names a volume file that is opened once (the SimVolume is kept at +0x38); +0x104..+0x114 scale the AI reaction timers, +0xf4 is handed to the weapons.
 struct Obj9c4 { char pad[0xc]; int id; char flag10; char pad11[0x20 - 0x11]; char *name; char pad24[0x34 - 0x24]; char *volName; SimVolume *vol; char pad3c[0xf0 - 0x3c]; float skill;   /* +0xf0 skill (SaveGame.h Pilot skill, vehai2 2026-12-02) */ float f0f4;
-                char padf8[0xfc - 0xf8]; float activateDist; /* +0xfc (registerData Pilot activateDist; SaveGame.h) */ float deactivateBuff; /* +0x100 (SaveGame.h; hysteresis for the current target, aiChooseTarget) */ float f104, f108, f10c, f110, f114; };   // veh2: +0x10c is read by the fire spreading
+                float aggressiveness; /* +0xf8 (SaveGame.h Pilot aggressiveness; the AgrHi/AgrLo input of the maneuver and retreat nets, aiChooseManeuver 0x47e7a8, vehai3 2026-12-02) */ float activateDist; /* +0xfc (registerData Pilot activateDist; SaveGame.h) */ float deactivateBuff; /* +0x100 (SaveGame.h; hysteresis for the current target, aiChooseTarget) */ float f104, f108, f10c, f110, f114; };   // veh2: +0x10c is read by the fire spreading
 struct PilotRef { int a; Obj9c4 *pilot; };                  // element of the global Vector at 0x74c0ac (8 B)
 // was PilotTable / pilotTable (stand-ins, 2026-11-27): the object at 0x74c16c is gSaveGame (class SaveGame, recon/include/SaveGame.h) and find
 // 0x556cdc is SaveGame::findPilot (returns Pilot *; Obj9c4 is the vehicle's view of that Pilot record; savegame report 2026-11-27).
@@ -911,6 +911,8 @@ public:
    void   aiSetReady();                          // 0x47c6f4 (GUESS 0.3: the Weapon Lock inputs)
    void   aiSetMountInputs(Weapon *w, int mount);   // 0x47d2c8 (GUESS 0.3: the other inputs of one mount's fire net)
    float  aiRangeScale(Obj604 *o);               // 0x47d8cc (GUESS 0.2)
+   int    aiChooseManeuver();                    // 0x47e7a8 (GUESS 0.4, the scripting project's name; vehicleOrders.h calls it chooseManeuver; vehai3 2026-12-02: the maneuver id with the highest net output)
+   int    getZoneClass();                        // 0x4bd5bc (vehicleOrders.h / esShapeInstance_p.h; GUESS name; vehai3: the count that picks the Targetuers1/2/n input)
    void   aiSpreadFire(int mount);
    bool   aiOutOfAmmo();                         // 0x47efe8 (GUESS 0.3: all weapons that use ammunition are empty: sets flags750 bit 0x2000000)
    bool   canSee(const Point3F *to, int objId);    // 0x47e648 (GUESS 0.3: a line from the vehicle to `to` hits the object with this id first; true for artillery)

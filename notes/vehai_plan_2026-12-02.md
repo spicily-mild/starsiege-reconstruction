@@ -130,3 +130,9 @@ None open: the owner approved this plan as the second plan on 2026-12-02 ("All",
   Straight/Left/Right, then weapon(3) > left(0) > right(1) > random(4) > body(2) against the targetBody output. H-024 (Obj9c4 skill/activateDist/
   deactivateBuff, Vehicle targetScore, isFleeing), H-025 (Sensor::Blip x,y,z, dist, score) applied, layout-neutral. Stand-ins: (Vehicle*)o for isFleeing,
   (Obj604*)nav->target78 for getId (NavTarget has no id member; retail +0x3c). Next: run 3, the maneuver chooser 0x47e7a8, reading run.
+- **Run 3 (agent vehai3, reading run, 2026-12-02, 39 requests, 3.2M read):** draft `vehicle_p2k.cpp` (compiles, not swapped): 0x47e7a8 aiChooseManeuver
+  83.4% strict (frame 0x14 B smaller; the target velocity pointer loaded after getEyeTransform in the Frontal block). How it decides (report): taking fire
+  1-0.1 t (0 after 10 s), skill and aggressiveness (Obj9c4 +0xf8, H-026) with complements, own ammo+charge, target armed/damage ramp (0.33/0.5/0.67)/zone
+  class/Frontal-Behind, Trgt/Detected from who targets us; fitHi/fitLo written AFTER the evaluation (the net sees last tick's fitness); ram -1000 for a
+  non-vehicle, snipe x3 or -1000 (beyond max range); argmax circle 6, flank 5, snipe 2, ram 3, straffe 4, straightstop 1 (wins without raising the best);
+  no ammo forces ram, artillery forces snipe. **Every function of file B is now written.** Left: run 4 (lead close) per the plan.

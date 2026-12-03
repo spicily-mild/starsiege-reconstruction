@@ -12,8 +12,7 @@
 //   the reactor energy (0x47b08c, 0x54cb44..); the angle to the target through m_dot (0x64d4c1) and acos-like 0x64adea; the hit chance weight 0x47d8bc/0x47d8b0 by hasCooldown;
 //   the result / (n + 2) is stored at +0x24; artillery vehicles (def +0x110) store 1/0 from the angle test).
 // - 0x47dae4 aiChooseTarget and 0x47e1ac aiChooseTargetPart are written in vehicle_p2j.cpp (vehai2, 2026-12-02; not exact, see the report recon/notes/reports/vehai2_2026-12-02.md).
-// - 0x47e7a8 (2,092 B, chooseManeuver as vehicleOrders.h names it, GUESS 0.6): sets the 30 maneuver-net inputs (+0x774..+0x7e8, the maneuver net at +0x76c), evaluates it and
-//   picks the maneuver (circle, flank, zigzag, snipe, ram, straffe, straightstop) with the highest output; it calls getChargeFraction (0x4983d0) and the targeting helpers.
+// - 0x47e7a8 aiChooseManeuver is written in vehicle_p2k.cpp (vehai3, 2026-12-02; not exact, see the report recon/notes/reports/vehai3_2026-12-02.md).
 
 // 0x47d8cc aiRangeScale moved to vehicle_p2i.cpp (vehai1, 2026-12-02), with aiSetMountInputs 0x47d2c8 (written there, not exact).
 
