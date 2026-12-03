@@ -272,7 +272,7 @@ recon/program/code/vehicle_m5d.cpp,vehicle_m5d.obj,0x4690b8,0x469174,,,1
 recon/program/code/vehicle_m5f.cpp,vehicle_m5f.obj,0x4693b8,0x469530,,,1
 recon/program/code/vehicle_m5c.cpp,vehicle_m5c.obj,0x469530,0x469938,,,1
 recon/program/code/vehicle_m5g.cpp,vehicle_m5g.obj,0x46a4fc,0x46a71c,0x6c5c74,0x6c5cb8,1
-recon/program/code/vehicle_m4a.cpp,vehicle_m4a.obj,0x46b474,0x46b4cc,,,1
+recon/program/code/vehicle_m4a2.cpp,vehicle_m4a2.obj,0x46b474,0x46b6f8,,,1
 recon/program/code/vehicle_m4b.cpp,vehicle_m4b.obj,0x46c930,0x46cdc0,,,1
 recon/program/code/vehicle_m4c.cpp,vehicle_m4c.obj,0x46d0c0,0x46d2b8,,,1
 recon/program/code/vehicle_m3a.cpp,vehicle_m3a.obj,0x46f0ac,0x46f0c8,,,1

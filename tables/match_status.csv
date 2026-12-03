@@ -1988,7 +1988,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x46ab2c,,class:Vehicle+VehicleCollisionImage,2376,unstarted,,0,,,0
 0x46b474,,class:Vehicle+VehicleCollisionImage,76,matching,100.0,0,,integration-relink,0
 0x46b4c0,,class:Vehicle+VehicleCollisionImage,12,matching,100.0,0,,integration-relink,0
-0x46b4cc,Vehicle::onSimActionEvent,class:Vehicle+VehicleCollisionImage,556,unstarted,,0,,,0
+0x46b4cc,Vehicle::onSimActionEvent,class:Vehicle+VehicleCollisionImage,556,matching,100.0,0,,integration-relink,0
 0x46b6f8,,class:Vehicle+VehicleCollisionImage,3544,unstarted,,0,,,0
 0x46c4d0,Vehicle::onSimTriggerEvent,class:Vehicle+VehicleCollisionImage,780,unstarted,,0,,,0
 0x46c7dc,Vehicle::processQuery,class:Vehicle+VehicleCollisionImage,340,unstarted,,0,,,0
