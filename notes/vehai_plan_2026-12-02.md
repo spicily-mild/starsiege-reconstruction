@@ -124,3 +124,9 @@ None open: the owner approved this plan as the second plan on 2026-12-02 ("All",
   +0x70 minRange (as AimProjectile in simGuiHudAimRet), MountAI +0x10 aim (layout unchanged, H-023). Permuter best -S 96.0 / raw 92.3.
   **Checkpoint (plan rule): not exact and under 95% strict, so runs 2 and 3 become READING runs** (one compiling draft per function with what it does,
   Bayes inputs named, no variant rounds); exactness for them goes to blockers.csv.
+- **Run 2 (agent vehai2, reading run, 2026-12-02, 45 requests, 4.0M read):** draft `vehicle_p2j.cpp` (compiles, not swapped): 0x47dae4 aiChooseTarget
+  68.9% strict (93.1% -S; retail keeps &sensor.contacts in a stack slot, every local shifts by 4), 0x47e1ac aiChooseTargetPart 60.9% (93.1/90.1 -S; frame
+  8 B larger). Both readable: target score over the Sensor blips with the ten §13 terms, best score at +0x824; part choice Veteran/Rookie, armed/unarmed,
+  Straight/Left/Right, then weapon(3) > left(0) > right(1) > random(4) > body(2) against the targetBody output. H-024 (Obj9c4 skill/activateDist/
+  deactivateBuff, Vehicle targetScore, isFleeing), H-025 (Sensor::Blip x,y,z, dist, score) applied, layout-neutral. Stand-ins: (Vehicle*)o for isFleeing,
+  (Obj604*)nav->target78 for getId (NavTarget has no id member; retail +0x3c). Next: run 3, the maneuver chooser 0x47e7a8, reading run.

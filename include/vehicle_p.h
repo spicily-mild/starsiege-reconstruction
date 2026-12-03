@@ -37,8 +37,8 @@ struct SimDamageEvent;
 class SimPreLoadManager;
 // veh3 (GUESS 0.3: the AI pilot record that Vehicle +0x9c4 points to; +0x9bc is its id): found by id in the global list 0x74c0ac or, for ids 1..15, in the table 0x74c16c.
 // +0x34 names a volume file that is opened once (the SimVolume is kept at +0x38); +0x104..+0x114 scale the AI reaction timers, +0xf4 is handed to the weapons.
-struct Obj9c4 { char pad[0xc]; int id; char flag10; char pad11[0x20 - 0x11]; char *name; char pad24[0x34 - 0x24]; char *volName; SimVolume *vol; char pad3c[0xf4 - 0x3c]; float f0f4;
-                char padf8[0x104 - 0xf8]; float f104, f108, f10c, f110, f114; };   // veh2: +0x10c is read by the fire spreading
+struct Obj9c4 { char pad[0xc]; int id; char flag10; char pad11[0x20 - 0x11]; char *name; char pad24[0x34 - 0x24]; char *volName; SimVolume *vol; char pad3c[0xf0 - 0x3c]; float skill;   /* +0xf0 skill (SaveGame.h Pilot skill, vehai2 2026-12-02) */ float f0f4;
+                char padf8[0xfc - 0xf8]; float activateDist; /* +0xfc (registerData Pilot activateDist; SaveGame.h) */ float deactivateBuff; /* +0x100 (SaveGame.h; hysteresis for the current target, aiChooseTarget) */ float f104, f108, f10c, f110, f114; };   // veh2: +0x10c is read by the fire spreading
 struct PilotRef { int a; Obj9c4 *pilot; };                  // element of the global Vector at 0x74c0ac (8 B)
 // was PilotTable / pilotTable (stand-ins, 2026-11-27): the object at 0x74c16c is gSaveGame (class SaveGame, recon/include/SaveGame.h) and find
 // 0x556cdc is SaveGame::findPilot (returns Pilot *; Obj9c4 is the vehicle's view of that Pilot record; savegame report 2026-11-27).
@@ -753,7 +753,8 @@ public:
    float  ai_Veteran, ai_Rookie, ai_retreat;                   // +0x7e8..+0x7f0
    float  ai_Left, ai_Right, ai_Straight;                      // +0x7f4..+0x7fc
    float  ai_targetLeftBody, ai_targetRightBody, ai_targetBody, ai_targetWeapon, ai_targetRandom;   // +0x800..+0x810
-   char   pad814[0x828 - 0x814];
+   char   pad814[0x824 - 0x814];
+   float  targetScore;                   // +0x824 (vehai2 GUESS 0.5: the score of the current target, kept between aiChooseTarget calls; scaled x0.95 per call while it flees)
    int    targetPart;                    // +0x828 (veh2/veh3: the part index aiChooseTargetPart picked)
    MountAI *mountAI;                     // +0x82c (a new[] array with one 0x38-byte record per weapon mount)
    char pad830[0x86c - 0x830];
@@ -915,6 +916,7 @@ public:
    bool   canSee(const Point3F *to, int objId);    // 0x47e648 (GUESS 0.3: a line from the vehicle to `to` hits the object with this id first; true for artillery)
    void   aiUpdateVisible();                     // 0x47e744 (GUESS 0.3: sets flags5d8 bit 0x80 from canSee of the target)
    void   aiUpdateTarget();                      // 0x47d93c (GUESS 0.3)
+   bool   isFleeing();                           // 0x4ad7a0 (vehicleOrders_p6.cpp: swapped; vehai2 added this declaration: the target score is scaled while the target flees)
    Obj604 *aiChooseTarget();                  // 0x47dae4 (GUESS 0.3)
    void   aiEvaluateRetreat();                   // 0x47efd4 (GUESS 0.3: evaluates the retreat net)               // 0x47c7b4 (GUESS 0.3)
    int    nextSameType(int mount);               // 0x47c8fc (GUESS 0.3: the next mount holding a weapon of the same type, -1: none)

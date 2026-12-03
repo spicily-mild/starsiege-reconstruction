@@ -19,7 +19,7 @@ class Sensor
 {
 public:
    // one contact (0x20 B; was struct SensorEntry, veh8 GUESS 0.3 for the members)
-   struct Blip { char pad00[0x10]; BitSet32 type; /* +0x10 */ int id; /* +0x14 the object id */ unsigned char team; /* +0x18 */ char pad19[0x20 - 0x19]; };
+   struct Blip { float x, y, z; /* +0 the contact's position (aiChooseTarget copies it to a Point3F, vehai2 GUESS 0.4) */ float dist; /* +0xc the distance, compared with the pilot's activateDist (vehai2 0.5) */ BitSet32 type; /* +0x10 */ int id; /* +0x14 the object id */ unsigned char team; /* +0x18 */ char pad19[0x1c - 0x19]; float score; /* +0x1c the target score aiChooseTarget builds (vehai2 0.5) */ };
    // was struct BlipList { count, max, block, array; begin, end, size } (was struct SensorList): a constructor-less copy of the Vector
    // layout, now the real Vector<Sensor::Blip> of the retail RTTI (workarounds.csv W-015, 2026-11-25)
 
