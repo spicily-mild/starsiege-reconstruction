@@ -218,6 +218,7 @@ recon/program/code/turret_p0.cpp,turret_p0.obj,0x446edc,0x446ee4,,,1
 recon/twins/int/code/Turret_446fc4.cpp,Turret_446fc4.obj,0x446fc4,0x446ff8,,,1
 recon/program/code/MDFmem.cpp,MDFmem.obj,0x447e04,0x4486e8,0x6b9be4,0x6b9cac,1
 recon/program/code/helperSet_4486e8.cpp,helperSet_4486e8.obj,0x4486e8,0x4487dc,,,1
+recon/program/code/projectile_q1.cpp,projectile_q1.obj,0x4487dc,0x448810,,,1
 recon/program/code/projectile_q2.cpp,projectile_q2.obj,0x448ab0,0x448b18,,,1
 recon/program/code/projectile_p1.cpp,projectile_p1.obj,0x448b18,0x448c58,,,1
 recon/program/code/projectile_p2.cpp,projectile_p2.obj,0x448ce8,0x448e5c,,,1
