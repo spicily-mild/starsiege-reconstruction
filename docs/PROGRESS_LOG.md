@@ -6740,3 +6740,13 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   the p32/p34 controls. Re-measured by the lead with strict try_func. The register choice depends on the surrounding function: functional, stop
   (BORLAND_QUIRKS C117). Report recon/notes/reports/c117a_2026-12-02.md, variants recon/notes/permuter/c117a/.
 - The owner did not see .cpp files on GitHub: they are on branch `recon` (1,412 .cpp), `main` holds the project repo; the branch URL given to the owner.
+
+## 2026-12-03 (149th): Vehicle::def double load at its stop rule; exchange pass
+- Agent vehdef1 (sonnet, owner 2026-12-02 "Try Vehicle::def again"): 33 more spellings of Vehicle's turn-rate inline at retail 0x426ca4
+  (two members at +0x204 in a union, a base datablock pointer, casts of the vehicle, a smart pointer, Vehicle inline pairs, locals
+  assigned inside the expression, self.vehicle mixes). None moves the first difference: one load after the |speed| test (98.6%) or an
+  `esi` register variable / a load before the test; best t12 97.5% (lead re-ran it: 97.5%). 99 spellings in all; blockers.csv row
+  0x426d80 at its stop rule; C113 extended. Report recon/notes/reports/vehdef1_2026-12-02.md; generator and results
+  recon/program/tools_aiman5/turnlimit/vehdef1/. 2,182 B stay waiting.
+- Exchange: archive changed answers.md, wanted.csv, groups.csv, manifest.csv; import changed no table here; their damaged
+  `Players Council Oct 7 1998/STARSIEG/SOUND.VOL` (bad hash b2baa684...) was never copied here. Export done, check `RESULT: OK`.
