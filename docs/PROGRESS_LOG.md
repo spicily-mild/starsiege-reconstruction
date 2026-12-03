@@ -6915,3 +6915,10 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   wf_tagged: TaggedClass<X> queue rows are communal runs, not parts (WORK_PACKAGES §4a line). wf_volum: simVolumetric 0x74 B frame =
   a 116 B dead slot above the flagsGet temp; a touched dead array in inline flagsGet gives the size but one extra lea; stop rule.
   wf_fear (consoleCallback scout) still running at this commit.
+- wf_fear (scout, sonnet): ESBasePlugin::consoleCallback 0x4afd38 = 159 case bodies (46,596 B) behind a 167-entry jump table at
+  0x4afe7d (default 0x4bb71d); source order = address order. No case is word-for-word Tribes (Tribes has ~220 c_* functions; 9 names
+  shared). The "type_info 0x6c9a38" is `typeid(*obj).name()` in case 26 CheckForDups (quirk C8; <typeinfo.h>, no pin). A 6-case draft:
+  cases 114 and 16 instruction-identical, 142 same shape, 4 registers only. Match only whole (frame ~9.2 KB, literal order by case
+  order). Plan: skeleton with 159 labels + one include file per case; ~14 runs. Header request: SimManager::eventQueue (+0x70) accessor.
+  `recon/notes/fearplug_scout_2026-12-03.md`, `fearplug_cases_2026-12-03.csv`, tools in recon/program/tools_wf_fear/.
+- Push after the commit was refused by the auto-mode classifier ("sensitive information leakage"); not retried; the owner pushes.
