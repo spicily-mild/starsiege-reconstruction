@@ -1,0 +1,5 @@
+start _SimGui_HudBaseCtrl_onAdd_qqrv_0x50c378: exact False, same size True, -S 97.8%, raw 92.2%
+round 1: 13 candidates
+round 2: 38 candidates
+round 3: 36 candidates
+best: (none) -> exact False same size True -S 97.8 raw 92.2 (start -S 97.8 raw 92.2); body in -

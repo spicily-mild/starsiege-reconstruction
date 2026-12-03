@@ -1,6 +1,0 @@
-start _ESShapeInstance_setSkin_qqrpx11TS_Mater_0x4bc158: exact False, same size False, -S 98.1%, raw 62.4%
-round 1: 11 candidates
-  better: reverse_if  exact False same size True -S 87.3 raw 44.3
-round 2: 28 candidates
-round 3: 28 candidates
-best: reverse_if -> exact False same size True -S 87.3 raw 44.3 (start -S 98.1 raw 62.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_ESShapeInstance_setSkin_qqrpx11TS_Mater_0x4bc158/best.cpp.txt

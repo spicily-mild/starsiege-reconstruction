@@ -1,0 +1,10 @@
+{
+   bool _pc1 = factoryVehOnly != 0;
+   SimManager *m = manager;
+   if (_pc1) if (m->getId() == id)
+   {
+      PlayerManager *pm = findPM(m);
+      LabPlayerRep *rep = pm->findClient(manager->getId());
+      setVehicleFromMemory(rep->vehicleDataSize, rep->vehicleData, false);
+   }
+}

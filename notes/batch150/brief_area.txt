@@ -1,0 +1,12 @@
+AREA task (second pass on a file family with open functions). Read recon/notes/batch150/brief_common.txt first; it holds the rules.
+
+Family CLASS, retail range RANGE, about OPEN B unstarted in the status table.
+1. What is open: `python3 -I scripts/range_state.py RANGE` (holes = not in the relink). Drafts that exist: `grep -il "GREP" recon/*/code/*.cpp | head -20`.
+   Function list with strings and callees for a hole: `.venv/bin/python -I scripts/blockmap.py START END`.
+2. What was tried: PREV (earlier reports; `ls recon/notes/reports | grep -i WORD` for older ones) and
+   `grep -i "WORD" tables/blockers.csv | cut -c1-400`. Functions those reports put at the stop rule or call `functional`: SKIP them.
+   Functions they call NOT WORKED, first drafts, or never mention: these are yours.
+3. Order: the smallest open functions first (under about 400 B), then drafts closest to 100%, then larger ones. Matched siblings
+   (Tank/Herc/Flyer, another delegate, another HUD control: `grep -i NAME tools/swaps.txt`) give the spellings; Tribes relatives:
+   `python3 -I scripts/tribes_relatives.py CLASS 2>/dev/null | head -30` and `python3 -I scripts/fork_names.py CLASS --body | head -60`.
+4. New parts: PART<N>.cpp per rule 6.

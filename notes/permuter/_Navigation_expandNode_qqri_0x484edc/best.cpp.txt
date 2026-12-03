@@ -1,0 +1,48 @@
+{
+   NavSearchNode *sn = &open.nodes[entry];
+   float g = sn->g;
+   int dir = sn->dir;
+   SpecialPoint *sp = &points[sn->node];
+   Point2I cell;
+   worldToCell(sp->pos, &cell);
+   if (dir != 8)
+   {
+      Point2I c(cell.x, cell.y);
+      int ci = wrap64(c.y) * 0x40 + wrap64(c.x);
+      NavCell *nc = &cells[ci];
+      open.push(0, entry, c, cellDistance(&c, &goalCell), ((NavCostRev)cost)(-1, sp->link8->slope, sp->link8->dist, nc->maxHeight, nc->roughness) + g, -1);
+   }
+   if (dir != 2)
+   {
+      Point2I c(cell.x, cell.y + 1);
+      int ci = wrap64(c.y) * 0x40 + wrap64(c.x);
+      NavCell *nc = &cells[ci];
+      open.push(0, entry, c, cellDistance(&c, &goalCell), ((NavCostRev)cost)(-1, sp->link2->slope, sp->link2->dist, nc->maxHeight, nc->roughness) + g, -1);
+   }
+   if (dir != 4)
+   {
+      Point2I c(cell.x + 1, cell.y + 1);
+      int ci = wrap64(c.y) * 0x40 + wrap64(c.x);
+      NavCell *nc = &cells[ci];
+      open.push(0, entry, c, cellDistance(&c, &goalCell), ((NavCostRev)cost)(-1, sp->link4->slope, sp->link4->dist, nc->maxHeight, nc->roughness) + g, -1);
+   }
+   if (dir != 6)
+   {
+      Point2I c(cell.x + 1, cell.y);
+
+      NavCell *nc = &cells[(wrap64(c.y) * 0x40 + wrap64(c.x))];
+      open.push(0, entry, c, cellDistance(&c, &goalCell), ((NavCostRev)cost)(-1, sp->link6->slope, sp->link6->dist, nc->maxHeight, nc->roughness) + g, -1);
+   }
+   int prevNode = open.nodes[sn->prev].node;
+   for (int i = 0; i < sp->edges.size(); i++)
+   {
+      NavEdge *e = sp->edges[i];
+      int other = e->a;
+      if (other != prevNode && prevNode != e->b)
+      {
+         int target = (other == sn->node) ? e->b : other;
+         SpecialPoint *op = &points[target];
+         open.push(0, entry, cell, pointDistance(&op->pos, &goalPos, op->type), ((NavCostRev)cost)(op->type, e->slope, e->length, op->height, op->noise) + g, target);
+      }
+   }
+}

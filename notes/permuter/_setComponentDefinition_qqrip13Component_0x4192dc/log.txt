@@ -1,0 +1,4 @@
+start _setComponentDefinition_qqrip13Component_0x4192dc: exact False, same size True, -S 100.0%, raw 78.6%
+round 1: 20 candidates
+round 2: 54 candidates
+round 3: 50 candidates

@@ -1,0 +1,7 @@
+start _SimGui_GuiVehCustController_onPlayerVeh_0x4f2084: exact False, same size False, -S 88.9%, raw 64.4%
+round 1: 9 candidates
+round 2: 22 candidates
+round 3: 25 candidates
+  better: split_and+not_form+name_cond  exact False same size True -S 83.9 raw 58.1
+  better: split_and+not_form+name_cond  exact False same size True -S 90.3 raw 64.5
+best: split_and+not_form+name_cond -> exact False same size True -S 90.3 raw 64.5 (start -S 88.9 raw 64.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiVehCustController_onPlayerVeh_0x4f2084/best.cpp.txt

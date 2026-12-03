@@ -1,0 +1,3 @@
+start _Navigation_expandNode_qqri_0x484edc: exact False, same size False, -S 93.5%, raw 64.0%
+round 1: 95 candidates
+  better: inline_var  exact False same size False -S 95.8 raw 67.9

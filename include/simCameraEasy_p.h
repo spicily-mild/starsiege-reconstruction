@@ -63,6 +63,7 @@ public:
    void setTarget(SimObject *t);           // 0x409554 (GUESS name 0.3)
    bool onEasyEvent(const SimEvent *event);   // 0x40b5d0 (GUESS name 0.2: the event 0x447)
    bool onSimObjectTransformQuery(SimObjectTransformQuery *q);   // 0x409860
+   bool processQuery(SimQuery *query);     // 0x4095a8 (SimObject's virtual; was the twin stand-in SimCameraEasy_g::processQuery with onA/onB, 2026-12-03)
    void tick(float dt);                            // 0x409878 (GUESS name 0.3)
    void onDeleteNotify(SimObject *object);   // slot 18, 0x40a1cc
    void tickMode0(float dt);                       // 0x4098cc (GUESS name 0.3: free flight from the axes; strings EasyCameraSpeed)

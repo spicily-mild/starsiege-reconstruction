@@ -1,0 +1,108 @@
+{
+   iterator i;
+   Control *c;
+   Control *current;
+   bool prev = false;
+   bool next = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_DOWN:
+         next = orientation == 0;
+         break;
+      case DIK_UP:
+         prev = orientation == 0;
+         break;
+      case DIK_LEFT:
+         prev = orientation == 1;
+         break;
+      case DIK_RIGHT:
+         next = orientation == 1;
+         break;
+      case DIK_TAB:
+         prev = (event.modifier & SI_SHIFT) != 0;
+         next = !prev;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (prev)
+   {
+      for (i = begin(); i < end(); i++)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabPrev();
+   }
+   else if (next)
+   {
+      for (i = end() - 1; i >= begin(); i--)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabNext();
+   }
+   else
+   {
+      for (i = begin(); i < end(); i++)
+         if (static_cast<Control *>(*i) == root->getFirstResponder())
+            break;
+      current = static_cast<Control *>(root->getFirstResponder());
+      bool edge = false;
+      for (;;)
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            edge = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            i = end() - 1;
+            edge = true;
+         }
+         c = dynamic_cast<Control *>(*i);
+         if (c) if (c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+         if (!edge)
+            continue;
+         root->makeFirstResponder(current);
+         if (root->getFirstResponder() == current)
+         {
+            ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+            if (active)
+               active->onAction();
+            scrollTo(current);
+         }
+         break;
+      }
+   }
+}
