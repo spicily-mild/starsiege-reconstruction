@@ -7,7 +7,7 @@
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1270 active, 11 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-03 16:11, 1271 swapped files): PASS, identical outside .reloc
+- last relink (2026-12-03 16:19, 1271 swapped files): PASS, identical outside .reloc
 - from source: 1271 files: 1871343 B = 67.45% of game code, 256575 B = 61.26% of game data from source
 - status table: functions: functional 75, lib 701, matching 11880, unstarted 3403
 - status table: BYTES matching: 1872828 of 2774280 reconstructable (67.507%); libraries (linked from the original .lib) 54008 B excluded
