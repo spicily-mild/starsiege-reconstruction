@@ -1193,3 +1193,33 @@ recon/program/code/simGuiAdminPlayerList_p0.cpp 506888 6dbc68
 recon/program/code/simGuiShutDownNotifyController.cpp 506668 6dbc34
 recon/program/code/esDamage_p2x2.cpp 462b4c
 recon/program/code/filec40eec8a.cpp 40eec8
+recon/program/code/simGuiHudBase_w1.cpp 50f804
+recon/program/code/simGuiHudBase_w2.cpp 50fa54
+recon/program/code/dropPod_x2.cpp 4adfd4
+recon/program/code/dropPod_x3.cpp 4ae1b4
+recon/program/code/dropPod_x4.cpp 4ae6d8
+recon/program/code/guiTabCtrl_x1.cpp 4f2f58 6d95e0
+recon/program/code/Weapon_x1.cpp 496ce4
+recon/program/code/Weapon_x2.cpp 4967e0
+recon/program/code/Weapon_x3.cpp 497230
+recon/program/code/Weapon_x4.cpp 496368
+recon/gfx/code/glidetx_y.cpp 62977c
+recon/program/code/esShapeInstance_x3.cpp 4bc574
+recon/program/code/joinDelegate_x1.cpp 535b58 6e33bb
+recon/program/code/joinDelegate_x4.cpp 536a44 6e375a
+recon/program/code/joinDelegate_x5.cpp 536eac 6e3813
+recon/program/code/joinDelegate_x6.cpp 53780c 6e3920
+recon/program/code/guiActiveList_y.cpp 4f7098
+recon/program/code/simGuiButton_x2.cpp 4d8878
+recon/program/code/projectile_x3.cpp 44a428
+recon/program/code/turret_x6.cpp 443a88
+recon/program/code/turret_x7.cpp 446814
+recon/program/code/turret_x9.cpp 443b78
+recon/program/code/turret_x10.cpp 443c38
+recon/program/code/turret_x11.cpp 443c74
+recon/program/code/turret_x12.cpp 446370
+recon/program/code/turret_x13.cpp 445960
+recon/program/code/turret_x15.cpp 442f84
+recon/program/code/esNavMarkerFp_x1.cpp 48ac3c
+recon/program/code/esNavMarkerFp_x2.cpp 48add8
+recon/program/code/simCameraEasy_x3.cpp 40a1cc 6b53c2
