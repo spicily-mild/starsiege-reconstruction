@@ -14,6 +14,7 @@
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "vehicle_p.h"
+#include "SaveGame.h"
 #include "simVolume.h"
 #include <m_mul.h>
 #include <m_dot.h>
@@ -36,7 +37,7 @@ Obj9c4 *Vehicle::loadAIData()
       obj9c4 = 0;
    else if (unk9bc != 0 && unk9bc < 16)
    {
-      obj9c4 = pilotTable.find(unk9bc);
+      obj9c4 = (Obj9c4 *) gSaveGame.findPilot(unk9bc);   // was pilotTable.find (stand-in; as vehicle_p2ha.cpp)
       if (obj9c4->volName)
       {
          obj9c4->vol = new SimVolume;

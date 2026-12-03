@@ -183,3 +183,13 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   communal `find` instance (also called by Flyer 0x43fe00 and SimTreeView 0x575d38/0x575ee4: placed here as the first instance). Today both
   statics are `extern` in p15/p47 (retail addresses). Then 0x42d904/0x42d96c (TimedOut descriptor and destructor, 132 B) come with p33 (C117,
   functional) and stay blockers. p24 (0x42d078, exact, shared dword) and `aiManeuver.cpp` in order: still open.
+- **Run 8, lead 3 (2026-12-02): p24's condition is met (0x42d16c exact as p43): p24+p14+p43+p25 merged into `aiManeuver_p50.cpp` (0x42d078-0x42d7ec,
+  data 0x6b8fa8): 5 of 5 functions SAME-SHAPE, swap_preflight PASS but the overlaps with the three parts it replaces, 168 B of data equal.** Swap
+  waits for run 8b's relink check (one command: lines p14/p43/p25 out, `recon/program/code/aiManeuver_p50.cpp 42d078 6b8fa8` in, then check_full);
+  +104 B (maneuverName). Second plan (Vehicle-side AI 0x47ae00-0x47f128) being written by agent `aiplan2` -> `recon/notes/vehai_plan_2026-12-02.md`.
+- **Run 8b DONE (agent `aiman14`; accepted 2026-12-02; report `recon/notes/reports/aiman14_2026-12-02.md`): p49 0x42d880-0x42d904 (132 B: the
+  ignore-list add/clear sub_42d880/sub_42d8b8, the static ctor/dtor of `Random aiRandom;` and `aiObjList`, the communal `find` by explicit
+  instantiation) exact and in the relink.** `Random aiRandom(0x8377)` went to _DATA and failed placement; the default ctor (seed 0x8377) is BSS.
+  Draft p11 is superseded by p49. **With it the p50 swap (lead): p14/p25/p43 lines out, p50 in; p14/p24/p25/p43 sources removed (in git); the
+  blockers row of p24 resolved. 1145 files, 65.267%.** Left in the file: p33-p45-p44-p46 (C117), the drafts at their stop rule, the TimedOut
+  descriptor/destructor 0x42d904/0x42d96c (with p33), `aiManeuver.cpp` in address order and the class_runs row "closed".
