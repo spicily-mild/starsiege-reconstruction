@@ -515,14 +515,14 @@ recon/program/code/optionsDelegate_p1.cpp 538474 6e3d50
 recon/program/code/optionsDelegate_p2.cpp 539c88 6e4605
 recon/program/code/optionsDelegate_p3.cpp 53a164
 recon/program/code/optionsDelegate_p4.cpp 53a30c 6e47d8
-recon/program/code/vehCustController_p1.cpp 4eea24
+recon/program/code/vehCustController_p1.cpp 4eea24 6d9098
 recon/program/code/vehCustController_p2.cpp 4eebb8
 recon/program/code/vehCustController_p4.cpp 4ef150
 recon/program/code/vehCustController_p5.cpp 4ef5f8
 recon/program/code/vehCustController_p6.cpp 4ef844
 recon/program/code/vehCustController_p7.cpp 4f0900
 recon/program/code/vehCustController_p8.cpp 4f0a6c
-recon/program/code/vehCustController_p8c.cpp 4f1004 6d9098
+recon/program/code/vehCustController_p8c.cpp 4f1004
 recon/program/code/vehCustController_p9.cpp 4f10c0
 recon/program/code/vehCustController_p10.cpp 4f20fc
 recon/program/code/vehCustController_p3.cpp 4ef06c
@@ -1207,6 +1207,7 @@ recon/program/code/Weapon_x4.cpp 496368
 recon/gfx/code/glidetx_y.cpp 62977c
 recon/program/code/esShapeInstance_x3.cpp 4bc574
 recon/program/code/joinDelegate_x1.cpp 535b58 6e33bb
+# parked (155th: showList exact, 9 of 9 functions, would replace joinDelegate_x1 above; relink: data ends mid-dword at 0x6e36d4 (retail "Del..." of the next literal from 0x6e36d1, relink 00)): recon/program/code/joinDelegate_sx2.cpp 535b58 6e33bb
 recon/program/code/joinDelegate_x4.cpp 536a44 6e375a
 recon/program/code/joinDelegate_x5.cpp 536eac 6e3813
 recon/program/code/joinDelegate_x6.cpp 53780c 6e3920
@@ -1254,9 +1255,9 @@ recon/program/code/flyer_qb.cpp 43c3cc
 recon/program/code/flyer_qc.cpp 43777c
 recon/program/code/flyer_qd.cpp 438348
 recon/program/code/flyer_qe.cpp 438d0c
-# parked (154th: check_state placement: p8c data 0x6d9098 (file-scope array, code 0x4f1004) precedes q1 data 0x6d9163 while q1 code precedes p8c; needs the 0x6d9098 global moved to an earlier part): recon/program/code/vehCustController_q1.cpp 4eed6c 6d9163
-# parked (154th: check_state placement: p8c data 0x6d9098 (code 0x4f1004) precedes q2 data 0x6d928a while q2 code precedes p8c; same as q1): recon/program/code/vehCustController_q2.cpp 4f0824 6d928a
-# parked (154th: check_state placement: p8c data 0x6d9098 (code 0x4f1004) precedes q3 data 0x6d9302 while q3 code precedes p8c; same as q1): recon/program/code/vehCustController_q3.cpp 4f0f54 6d9302
+recon/program/code/vehCustController_q1.cpp 4eed6c 6d9163
+recon/program/code/vehCustController_q2.cpp 4f0824 6d928a
+recon/program/code/vehCustController_q3.cpp 4f0f54 6d9302
 recon/program/code/Weapon_p10_q.cpp 496330
 recon/program/code/Weapon_p17_q.cpp 4973fc
 recon/program/code/Weapon_p17_qb.cpp 497750
@@ -1303,3 +1304,9 @@ recon/program/code/flyer_rb6.cpp 438dc8
 recon/program/code/flyer_rb7.cpp 438ea4 6b9437
 recon/program/code/flyer_rb8.cpp 438f94
 recon/program/code/joinDelegate_ro1.cpp 537844
+recon/program/code/flyer_rb5.cpp 437b6c
+# 155th: bp_volum (simVolumetric ctor/dtor parts) and st_int (second tier cuts); preflight PASS against the 155th list
+recon/common/code/simVolumetric_bp1.cpp 65f5d4
+recon/common/code/simVolumetric_bp2.cpp 65f7fc
+# parked (155th: relink: data ends mid-dword (retail 0x6e6573 = '$' of the next literal, relink 00); preflight PASS missed it): recon/program/code/debriefDelegate_st1.cpp 5430ac 6e656b
+# parked (155th: relink FAIL: code +120 B before 0x4201bc, data +52 B before 0x6b88a0, unresolved virtual via its vtable (relink_triage; find_pins.py PlayerManager_p0b)): recon/program/code/PlayerManager_st2.cpp 420d6c 6b8862

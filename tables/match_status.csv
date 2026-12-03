@@ -1080,7 +1080,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43777c,,class:Flyer,576,matching,100.0,0,,integration-relink,0
 0x4379bc,,class:Flyer,148,matching,100.0,0,,integration-relink,0
 0x437a50,,class:Flyer,284,matching,100.0,0,,integration-relink,0
-0x437b6c,,class:Flyer,928,unstarted,,0,,,0
+0x437b6c,,class:Flyer,928,matching,100.0,0,,integration-relink,0
 0x437f0c,Flyer::Vehicle_vfunc_67,class:Flyer,396,unstarted,,0,,,0
 0x438098,,class:Flyer,284,unstarted,,0,,,0
 0x4381b4,,class:Flyer,24,matching,100.0,0,,integration-relink,0
@@ -5055,7 +5055,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4eebb8,,class:SimGui::GuiVehCustController,12,matching,100.0,0,,integration-relink,0
 0x4eebc4,,class:SimGui::GuiVehCustController,156,matching,100.0,0,,integration-relink,0
 0x4eec60,,class:SimGui::GuiVehCustController,268,matching,100.0,0,,integration-relink,0
-0x4eed6c,,class:SimGui::GuiVehCustController,72,unstarted,,0,,,0
+0x4eed6c,,class:SimGui::GuiVehCustController,72,matching,100.0,0,,integration-relink,0
 0x4eedb4,,class:SimGui::GuiVehCustController,696,unstarted,,0,,,0
 0x4ef06c,,class:SimGui::GuiVehCustController,28,matching,100.0,0,,integration-relink,0
 0x4ef088,,class:SimGui::GuiVehCustController,28,matching,100.0,0,,integration-relink,0
@@ -5071,7 +5071,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4ef920,,class:SimGui::GuiVehCustController,276,unstarted,,0,,,0
 0x4efa34,,class:SimGui::GuiVehCustController,1872,unstarted,,0,,,0
 0x4f0184,vehicleLab__calculateVehicleStats,class:SimGui::GuiVehCustController,1696,unstarted,,0,,,0
-0x4f0824,vehicleLab__selectVehicle,class:SimGui::GuiVehCustController,220,unstarted,,0,,,0
+0x4f0824,vehicleLab__selectVehicle,class:SimGui::GuiVehCustController,220,matching,100.0,0,,integration-relink,0
 0x4f0900,vehicleLab__setPanelVisible,class:SimGui::GuiVehCustController,216,matching,100.0,0,,integration-relink,0
 0x4f09d8,,class:SimGui::GuiVehCustController,20,matching,100.0,0,,integration-relink,0
 0x4f09ec,,class:SimGui::GuiVehCustController,52,unstarted,,0,,,0
@@ -5079,7 +5079,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4f0a6c,vehicleLab__getVehicleFileNames,class:SimGui::GuiVehCustController,64,matching,100.0,0,,integration-relink,0
 0x4f0aac,vehicleLab__buildVehicleList,class:SimGui::GuiVehCustController,844,unstarted,,0,,,0
 0x4f0df8,vehicleLab__deleteCustomVehicle,class:SimGui::GuiVehCustController,348,unstarted,,0,,,0
-0x4f0f54,vehicleLab__initVehicleSave,class:SimGui::GuiVehCustController,176,unstarted,,0,,,0
+0x4f0f54,vehicleLab__initVehicleSave,class:SimGui::GuiVehCustController,176,matching,100.0,0,,integration-relink,0
 0x4f1004,vehicleLab__saveEditFieldFocus,class:SimGui::GuiVehCustController,188,matching,100.0,0,,integration-relink,0
 0x4f10c0,,class:SimGui::GuiVehCustController,32,matching,100.0,0,,integration-relink,0
 0x4f10e0,vehicleLab__vehiclePanelInteractions,class:SimGui::GuiVehCustController,3364,unstarted,,0,,,0
@@ -13870,11 +13870,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x65e394,,?gap,644,matching,100.0,0,,integration-relink,0
 0x65e618,,?gap,3072,unstarted,,0,,,0
 0x65f218,,?gap,956,matching,100.0,0,,integration-relink,0
-0x65f5d4,,?gap,188,unstarted,,0,,,0
-0x65f690,SimVolumetric::BoxRenderDmlImage::BoxRenderDmlImage,darkstar/common/Sim/Code/simVolumetric.cpp,84,unstarted,,0,,,0
-0x65f6e4,SimVolumetric::SimVolumetric,darkstar/common/Sim/Code/simVolumetric.cpp,244,unstarted,,0,,,0
+0x65f5d4,,?gap,188,matching,100.0,0,,integration-relink,0
+0x65f690,SimVolumetric::BoxRenderDmlImage::BoxRenderDmlImage,darkstar/common/Sim/Code/simVolumetric.cpp,84,matching,100.0,0,,integration-relink,0
+0x65f6e4,SimVolumetric::SimVolumetric,darkstar/common/Sim/Code/simVolumetric.cpp,244,matching,100.0,0,,integration-relink,0
 0x65f7d8,SimVolumetric::getAlphaBlend,darkstar/common/Sim/Code/simVolumetric.cpp,36,matching,100.0,0,,integration-relink,0
-0x65f7fc,SimVolumetric::SimVolumetric,darkstar/common/Sim/Code/simVolumetric.cpp,92,unstarted,,0,,,0
+0x65f7fc,SimVolumetric::SimVolumetric,darkstar/common/Sim/Code/simVolumetric.cpp,92,matching,100.0,0,,integration-relink,0
 0x65f858,SimVolumetric::get_display_box,darkstar/common/Sim/Code/simVolumetric.cpp,252,matching,100.0,0,,integration-relink,0
 0x65f954,SimVolumetric::set_bounding_box,darkstar/common/Sim/Code/simVolumetric.cpp,124,matching,100.0,0,,integration-relink,0
 0x65f9d0,SimVolumetric::initTransform,darkstar/common/Sim/Code/simVolumetric.cpp,112,matching,100.0,0,,integration-relink,0

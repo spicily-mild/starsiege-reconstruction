@@ -1,18 +1,18 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-03, 154th): 152nd triage applied (3 lines in, 67.507%); consoleCallback 0x4afd38 drafted whole (`fearPlugin_cc.cpp` + `fearCC/*.inc`, 45.4% strict, 26 cases exact; reports cc_* and PROGRESS_LOG 154th). 153rd requests: `batch153/requests_triage.md` is grep-only, re-check before use.**
+**State (2026-12-03, 155th): 3 workflows (wf_c5fde643-6c1 main, wf_38731c24-f63 + wf_88b7ff32-ed9 side; scripts recon/notes/batch155/): R13 fixed (vehCustController_q1-q3 in, W-068), flyer_rb5 in (R24), simVolumetric_bp1/bp2 in, 7 triage rows applied (batch155/requests_verified.md: 19 NEEDS-AGENT, 5 RISKY); 67.507% -> 67.579%. showList EXACT but joinDelegate_sx2 and debriefDelegate_st1 parked (literals end mid-dword; §4a blocker), PlayerManager_st2 parked (code shift). cc: focusCamera/smoothCameraPath/checkDirectXVersion exact, createServer 99.2%, playSound 96.3%.**
 **Owner, 2026-12-03: the many-agent opt-in stands.** Next run: `recon/notes/batch153/workflow_153.js` + args_153.json-style items.
-**Skill to load:** `starsiege-only` (1. consoleCallback Next 4b: the 5 stub cases + cc_* header requests; 2. R13 fix: move vehCustController_p8c's 0x6d9098 array definition to an earlier part, then q1-q3; 3. showList 99.2% (servers kept in memory); 4. re-check `batch153/requests_triage.md`; 5. wi_int list, joinDelegate_p4 pin, lab R-054).
+**Skill to load:** `starsiege-only` (1. §4a blocker: preflight mid-dword data-end test, then joinDelegate_sx2 (showList, 3 KB) and debriefDelegate_st1 cuts; 2. rename PlayerMgrObj::sub_420a18 -> PlayerManager::onPlayerKilled in vehicle_p0a (frees 1,451 B, st_int report) and PlayerManager_st2 pins; 3. consoleCallback: drop EQ() cast/manual stores now headers exist, createServer/playSound, register ranking; 4. batch155/requests_verified.md NEEDS-AGENT rows; 5. glidetx_bp1-4 and ESMain::start Box3F temp at stop rule (functional candidates)).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1270 active, 11 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-03 16:51, 1271 swapped files): PASS, identical outside .reloc
-- from source: 1271 files: 1871343 B = 67.45% of game code, 256575 B = 61.26% of game data from source
-- status table: functions: functional 75, lib 701, matching 11880, unstarted 3403
-- status table: BYTES matching: 1872828 of 2774280 reconstructable (67.507%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1276 active, 11 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-03 17:57, 1277 swapped files): PASS, identical outside .reloc
+- from source: 1277 files: 1873339 B = 67.52% of game code, 256611 B = 61.27% of game data from source
+- status table: functions: functional 75, lib 701, matching 11888, unstarted 3395
+- status table: BYTES matching: 1874832 of 2774280 reconstructable (67.579%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 143 functions, 36939 B; twins (same shape) 15 functions, 1049 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 0 functions, 0 B; twins (same shape) 15 functions, 1049 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 170, same order as retail: 166
 <!-- figures:end -->
