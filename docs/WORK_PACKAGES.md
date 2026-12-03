@@ -215,6 +215,7 @@ Gate: a fresh session given only the start page reaches ALL CHECKS PASSED and na
 owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
+- **blocker** (149th, 2026-12-03): ad-hoc Agent-tool matchers share work/ (try_func objects collide case-insensitively; agents ran check_state during the lead's check): the brief templates in recon/notes/batch149/ need one SS_WORK per agent, as `starsiege-classruns` sets, before the next many-agent run.
 Each item is small, self-contained and low on tokens; take one, finish it with its check, commit, then the next. Add new ones
 here; move done ones to PROGRESS_LOG.
 **Blocker / multiplier rule (owner, 2026-11-19):** items marked **blocker** (they stop or mislead value work) or **multiplier**

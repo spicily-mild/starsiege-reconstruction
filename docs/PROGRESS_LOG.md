@@ -6750,3 +6750,24 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   recon/program/tools_aiman5/turnlimit/vehdef1/. 2,182 B stay waiting.
 - Exchange: archive changed answers.md, wanted.csv, groups.csv, manifest.csv; import changed no table here; their damaged
   `Players Council Oct 7 1998/STARSIEG/SOUND.VOL` (bad hash b2baa684...) was never copied here. Export done, check `RESULT: OK`.
+- **Owner, 2026-12-03 ~23:25: "run subagents, as many as you need for the ai work", then "Idc if you start 100, do work now"**: about 100
+  sonnet matchers (single agents plus two workflows, `starsiege-blocker-sweep` 22 agents, `starsiege-open-areas` 26 agents, stopped at the
+  handoff). Reports `recon/notes/reports/*_2026-12-03.md`; templates, item list, bisect log and the batch diff `recon/notes/batch149/`.
+- **Exact tonight, NOT yet in the relink** (per-function strict try_func; preflight PASS where marked): simGuiHudCloseBox.cpp 50b8a0 6dcebc
+  (PASS), simGuiPlayerSummaryCtrl.cpp 4da688 6d6273 (PASS after `gSaveGame.pilot.race` for currentRaceName), vehicle_p2j.cpp 47dae4
+  (aiChooseTarget + aiChooseTargetPart, 2,588 B; needs the 0x479fbc twin renamed to `Vehicle::sub_479fbc(int)`:
+  batch149/EditControl_479fbc.renamed.cpp), vehicleOrders_p8/p9/p10 (PASS, 7 functions), staticShape_p2d.cpp 454a78 (PASS, calls
+  sub_4194c4), simGuiListLabel.cpp 4e1480 (PASS), guiSlider_p3.cpp 4de48c (PASS), esCSDelegate_p2.cpp 45fa54 6c442c (PASS; needs pins
+  `@$xt$8StreamIO 460b60`, `@$xt$9BitStream 460ae4`), simGuiHudTimer_p3/p4 (PASS), simGuiHudMtrCtrl_p7/p8 (PASS), vehicle_x1 47a068 and
+  vehicle_x2 479850 (PASS), Weapon_p1_fire.new.cpp 495354 (PASS); exact but needing a part cut or line change: simCameraOrbit_p9.new.cpp
+  (replaces p2), simGuiAdminPlayerList.new.cpp onWake 0x5068ac (unblocks shutdownnoti), simGuiHeadAnimate.new.cpp onRender 0x502418,
+  oneShotScoper.new.cpp (whole file, replaces p1/p2), joinDelegate_p4 + pin `@SimGui@GuiPlayerScrollList@3 6d4d80`, guiCellList.new.cpp
+  onRender 0x4e75b4 + twin GuiCompList_4e99d8.new.cpp, playDelegate.new.cpp 0x53b8fc, vehicle_m4.new.cpp 0x46b4cc, filec40eec8 0x40eedc,
+  esDamage_p2.new.cpp (adjustAll, addProfile), vehicleOrders_p16/p17 (update functions; call sub_4693b8 / getPrimaryRange under other
+  names), aiChooseManeuver 0x47e7a8 (100% with one header change, vehaip2k report), esNavMarker/vehicle_m5d.new.cpp (stand-in names).
+- **The batch relink failed** (10 lines + 2 pins + the twin rename): `swap_bisect.py --auto` then failed on the committed list itself while
+  the twin rename was in the working tree; with the rename and the batch reverted, check_full passed (commit 7a4582a). Suspects: the twin
+  rename (an exported name change in a swapped file) or agents compiling into work/ during the check (several agents ran check_state;
+  `try_func.py` object names collide case-insensitively across agents). Next multi-agent run: one SS_WORK per agent, no agent check_state.
+- Stop-rule verdicts and new forms (nested if/else loads a member once where `&&` loads twice; `Vehicle *self = this` before an inlined
+  push; iterator copy before erase; `char` switch local; BYTE-parameter inline helper) are in the reports; BORLAND_QUIRKS rows still to write.
