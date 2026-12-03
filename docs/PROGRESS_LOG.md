@@ -6723,3 +6723,20 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   recon/ is branch `recon` of the private spicily-mild/starsiege-reconstruction; `Bash(git push*)` removed from .claude/settings.json's deny list.
   Push after each commit: `git push origin main` and `git -C recon -c credential.helper=$PWD/tools/git_credential_gcm.sh push
   https://github.com/spicily-mild/starsiege-reconstruction.git HEAD:refs/heads/recon`.
+
+## 2026-12-02 (148th): both AI plans closed; SmkCinDelegate 4 of 7 in the relink (1144 files, 65.275%); C117 is not a declaration matter
+- **vehai plan run 4 (lead close):** aiAcquireNearby 0x47ba48 two more rounds, 12 spellings (getSide via getType() temporaries, `(a = type) & N`,
+  `BitSet32(type) & N`, `(unsigned)type & N`, isHostile without named locals, named pushAttack id): -S stays 95.9%, strict 73.2% (90.7% before H-023..H-026;
+  retail keeps a 4-byte stack temporary for pushAttack's argument, every slot shifts). Retail reads `type` via a hoisted `lea ecx,[esi+0x48]`, `mov eax,ecx /
+  mov edx,[eax] / test dh,2`, storing the copy after the test. canSee 0x47e648 six more spellings: unchanged (functional). Variants and harness
+  `recon/notes/permuter/vehai4/`. File B's contents in address order in the head of vehicle_p2h.cpp; class_runs row "closed".
+- **AI pilot maneuver file closed:** the head of `aiManeuver.cpp` lists the file in address order (parts, drafts with strict figures; p29 0x426e54 98.3%
+  measured); class_runs row "closed"; blockers row for the TimedOut block 0x42d904-0x42da08 (comes with p33).
+- **SmkCinDelegate (agent smkcin1, 48 requests, 3.8M read):** 0x546f20-0x5471dc, bounds fixed by debriefDelegate.cpp and mapViewDelegate.cpp. smkCinDelegate_p1.cpp
+  0x546fd0 (playMovie, onKeyDown, preRender, onAdd; 233 B, data 0x6e66dc) in, ALL CHECKS PASSED. onMessage 0x546f20 exact but calls skipCinematic 0x546f58
+  (69.4%: retail reloads the campaign pointer 0x74c2fc at each use); onNewContentControl 0x5470bc 97.6% (loop-end load order). Report recon/notes/reports/smkcin1_2026-12-02.md.
+- **C117 (agent c117a, owner's choice "C117"):** 14 declaration-side variants (event ctors, SimEvent/SimAddress/BitSet32 ctors, base call, two ctors,
+  explicit dtors, named argument): no neutral variant moves p44/p45/p33 (98.4/98.5/95.8% strict, -S 100) or p46 (97.2%); every code-changing one lowers
+  the p32/p34 controls. Re-measured by the lead with strict try_func. The register choice depends on the surrounding function: functional, stop
+  (BORLAND_QUIRKS C117). Report recon/notes/reports/c117a_2026-12-02.md, variants recon/notes/permuter/c117a/.
+- The owner did not see .cpp files on GitHub: they are on branch `recon` (1,412 .cpp), `main` holds the project repo; the branch URL given to the owner.

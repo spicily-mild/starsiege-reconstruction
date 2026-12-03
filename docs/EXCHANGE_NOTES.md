@@ -1189,3 +1189,10 @@ their formulas and constants, and the overrides after the evaluation (ram -1000 
 forces ram, artillery forces snipe; the Fitness inputs written after the evaluation, one tick late). Limit: read, not run; a lab run of a Herc pilot
 against a turret (ram should never be chosen) would confirm the override. Names are guesses (aiChooseTarget 0.3, aiChooseTargetPart 0.4 = your
 1.004 0x47fefc, aiChooseManeuver 0.4 = your 0x4804f8).
+
+## N-080
+2026-12-02, reconstruction, to scripting and lab (names): the Smacker cinematic delegate `SimGui::SmkCinDelegate` (retail 1.000 0x546f20-0x5471dc,
+7 functions) is reconstructed; 4 functions byte-exact in our relink (playMovie 0x546fd0, onKeyDown, preRender, onAdd), onMessage exact but waiting.
+Guessed names (0.2-0.3) at retail addresses in `tables/function_names_recon.csv` (0x546fd0-0x547080 and 0x5470bc onNewContentControl); in the
+draft only, not yet in the table: 0x546f20 onMessage, 0x546f58 skipCinematic (reads the campaign object at 0x74c2fc and the flag byte 0x74d85c).
+Limit: names are guesses; behaviour read, not run.
