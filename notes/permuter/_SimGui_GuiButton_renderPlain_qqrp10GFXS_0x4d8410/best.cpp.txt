@@ -1,0 +1,65 @@
+{
+   GFXBitmap *bm;
+   switch (style)
+   {
+      case 2:
+         if (!active)
+            bm = frames->getBitmap(0);
+         else
+            bm = frames->getBitmap(this == root->getFirstResponder() ? (stateDepressed ? 3 : 2) : 1);
+         break;
+      case 0:
+         if (!active)
+            bm = frames->getBitmap(4);
+         else
+            bm = frames->getBitmap(this == root->getFirstResponder() ? (stateDepressed ? 7 : 6) : 5);
+         break;
+      default:
+         if (!active)
+            bm = frames->getBitmap(8);
+         else
+            bm = frames->getBitmap(this == root->getFirstResponder() ? (stateDepressed ? 11 : 10) : 9);
+   }
+   RectI r;
+   r.lowerR.y = offset.y + extent.y - 1;
+   r.upperL.x = bm->width + offset.x - 1;
+   r.upperL.y = offset.y;
+   r.lowerR.x = ((offset.x + extent.x) - bm->width) + 1;
+   DWORD col;
+   if (active)
+{
+      col = 0xec;
+      if (root->getFirstResponder() != this)
+         col = 0xef;
+   }
+else
+col = 0xf3;
+   sfc->drawRect2d(&r, col);
+   r.upperL.x = r.upperL.x + 1;
+   r.upperL.y = r.upperL.y + 1;
+   r.lowerR.x = r.lowerR.x - 1;
+   r.lowerR.y = r.lowerR.y - 1;
+   sfc->drawRect2d_f(&r, 0xf4);
+   sfc->drawBitmap2d(bm, &offset);
+   Point2I at((offset.x + extent.x - 1) - bm->width, offset.y);
+   sfc->drawBitmap2d(bm, &at, GFX_FLIP_X);
+   GFXFont *font;
+   if (!active)
+      font = hFontDisabled;
+   else
+   {
+      Resource<GFXFont> *rf;
+      if (stateDepressed)
+         rf = &hFontHL;
+      else
+         rf = &hFont;
+      font = *rf;
+   }
+   if (font)
+   {
+      Int32 w = font->getStrWidth(text);
+      at.x = ((extent.x - w) >> 1) + offset.x;
+      at.y = ((extent.y - font->getHeight()) >> 1) + offset.y + textVPosDelta;
+      sfc->drawText_p(font, &at, text);
+   }
+}

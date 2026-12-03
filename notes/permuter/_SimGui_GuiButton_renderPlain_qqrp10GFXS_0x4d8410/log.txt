@@ -1,0 +1,7 @@
+start _SimGui_GuiButton_renderPlain_qqrp10GFXS_0x4d8410: exact False, same size False, -S 89.6%, raw 63.3%
+round 1: 35 candidates
+  better: swap_cmp  exact False same size False -S 89.9 raw 63.9
+  better: reverse_if  exact False same size False -S 90.5 raw 64.2
+  better: fields_ctor  exact False same size False -S 92.4 raw 73.3
+round 2: 99 candidates
+  better: fields_ctor+reverse_if  exact False same size False -S 93.4 raw 74.3

@@ -3,3 +3,4 @@ round 1: 50 candidates
   better: split_and  exact False same size False -S 99.6 raw 99.6
 round 2: 146 candidates
 round 3: 147 candidates
+best: split_and -> exact False same size False -S 99.6 raw 99.6 (start -S 98.9 raw 80.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_GuiActiveList_onKeyDown__0x4f7098/best.cpp.txt

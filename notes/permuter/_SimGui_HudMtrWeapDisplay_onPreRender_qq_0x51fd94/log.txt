@@ -5,3 +5,4 @@ round 1: 41 candidates
 round 2: 111 candidates
   better: swap_decls+hoist_decl  exact False same size True -S 92.5 raw 68.0
 round 3: 117 candidates
+best: swap_decls+hoist_decl -> exact False same size True -S 92.5 raw 68.0 (start -S 90.5 raw 86.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudMtrWeapDisplay_onPreRender_qq_0x51fd94/best.cpp.txt

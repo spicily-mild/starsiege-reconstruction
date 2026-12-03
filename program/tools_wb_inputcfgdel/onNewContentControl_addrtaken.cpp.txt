@@ -1,0 +1,17 @@
+#include "simAction.h"          // for their literals only (C38)
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "inputConfigDelegate_p.h"
+
+namespace SimGui
+{
+
+void InputConfigDelegate::onNewContentControl(Control *oldGui, Control *newGui)
+{
+   Control **p = &newGui;
+   Console->evaluate("clientCursorOn();", false);
+   fillActionMaps();
+   selectFileName();
+   updateButtons();
+}
+};

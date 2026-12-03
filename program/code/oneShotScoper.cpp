@@ -119,8 +119,8 @@ DWORD OneShotScoper::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *st
 // 0x458a80 (slot 26): builds the effect object the holder carries on the client
 void OneShotScoper::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 {
-   int k = kind = stream->readInt(2);
-   switch (k)
+   kind = stream->readInt(2);
+   switch (kind)
    {
       case 0:
       {

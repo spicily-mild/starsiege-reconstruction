@@ -1,3 +1,6 @@
+// LEAD 2026-12-03 (150th): NOT swappable as written. The relink showed retail 0x4052e5 references 0x40764c = the type descriptor of
+// Vehicle (tables/rtti_classes_retail.csv), not SimMovement 0x4075e8: the cast below IS to Vehicle, as the parked p9 has it; the strict
+// compare masks fixup targets and could not see it. The part still waits on the communal pins of the Vehicle cast (trap 18).
 // Reconstruction (Starsiege-only; partial file p9 of the SimCameraOrbit source, retail 1.000 0x404fd0-0x4053d4: onAdd, onRemove, onDeleteNotify,
 // onSimActionEvent, all exact; lead 2026-11-30). It replaces p2 (0x405090-0x405174, kept as a file, its swaps line removed): the run owns the pooled
 // literals "SimCameraOrbit::maxDist" 0x6b508d, "%s", "" that start mid-dword (the mid-dword _DATA device, docs/HARNESS.md).

@@ -1,0 +1,5 @@
+start _SimGui_InputConfigDelegate_layoutOption_0x549628: exact False, same size False, -S 95.8%, raw 71.3%
+round 1: 39 candidates
+  better: name_cond  exact False same size True -S 89.7 raw 54.9
+round 2: 113 candidates
+  better: name_cond+swap_decls  exact False same size True -S 89.7 raw 56.6

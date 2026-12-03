@@ -1,29 +1,30 @@
 // Reconstruction (partial file, twin integration). Retail 1.000 0x479fbc-0x479fec (1 function, 49 B, no _DATA).
-// Code from recon/twins/left1_left1_j01.cpp (twin left1 / job01, EditControl::selectionContains, verified SAME-SHAPE by scripts/twin_verify.py).
-// Class, member and file names are GUESSES (confidence 0.3). No callees. The selection vector sel is at +0x984.
-// Renamed EditControl_gG: EditControl_g::selectionContains is already defined by EditControlSel_4453a4 (same body, other address).
+// Code from recon/twins/left1_left1_j01.cpp (twin left1 / job01, verified SAME-SHAPE by scripts/twin_verify.py).
+// 149th (2026-12-03): renamed to the Vehicle method its callers use. 0x479fbc lies inside Vehicle file A (0x477cc0-0x47ae00) and every
+// caller is Vehicle code (vehicle_m1.cpp, vehicle_p2h.cpp, vehicle_p2j.cpp; recon/include/vehicle_p.h: `bool sub_479fbc(int id)`, the id
+// vector at +0x984). was: EditControl_gG::selectionContains(Control_g *) (placeholder_names.csv). Name sub_479fbc is a placeholder
+// (GUESS: "is this id on the vehicle's ignore/target list", 0.2). Local view of Vehicle: only +0x984 is read.
 
-struct Control_g { int dummy; };
-struct CtlVec_g
+struct IdVec_g
 {
-   int count; int cap; int _p; Control_g **data;
-   Control_g **begin() { return data; }
-   Control_g **end() { return data + count; }
+   int count; int cap; int _p; int *data;
+   int *begin() { return data; }
+   int *end() { return data + count; }
 };
-struct EditControl_gG
+class Vehicle
 {
+public:
    char _pad0[0x984];
-   CtlVec_g sel;          // +0x984
-   char _pad1[0x990 - 0x984 - sizeof(CtlVec_g)];
-   bool selectionContains(Control_g *ctrl);
+   IdVec_g ids;           // +0x984
+   bool sub_479fbc(int id);
 };
 
 // 0x479fbc
-bool EditControl_gG::selectionContains(Control_g *ctrl)
+bool Vehicle::sub_479fbc(int id)
 {
-   Control_g **i;
-   for (i = sel.begin(); i != sel.end(); i++)
-      if (ctrl == *i)
+   int *i;
+   for (i = ids.begin(); i != ids.end(); i++)
+      if (id == *i)
          return true;
    return false;
 }
