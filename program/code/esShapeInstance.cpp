@@ -118,7 +118,7 @@ bool ESShapeInstance::wildMatch(const char *pat, const char *str)
          if (*str && wildMatch(pat + 1, str + 1)) return true;
          return false;
       default:
-         if (toupper(*str) == *pat && wildMatch(pat + 1, str + 1)) return true;
+         if (tolower(*str) == *pat && wildMatch(pat + 1, str + 1)) return true;
          return false;
    }
 }

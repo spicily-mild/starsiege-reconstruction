@@ -607,7 +607,7 @@ void HostDelegate::fillTransportCombo()
       if (udpOn && ipxOn)
          list->setSelected(list->getNumEntries() - 1);
    }
-   if (list->getSelected() < 0)
+   if (list->getSelectedIndex() < 0)
       list->setSelected(0);
    combo->updateFromArrayCtrl();
 }
@@ -1463,7 +1463,7 @@ bool HostDelegate::validate()
       showError(4);
       return false;
    }
-   if (((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x22ea8))->getArrayCtrl()->getSelected() < 0)
+   if (((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x22ea8))->getArrayCtrl()->getSelectedIndex() < 0)
    {
       showError(1);
       return false;

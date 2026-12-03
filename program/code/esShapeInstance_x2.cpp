@@ -18,6 +18,6 @@ bool ESShapeInstance::wildMatch(const char *pat, const char *str)
       case '?':
          return *str && wildMatch(pat + 1, str + 1);
       default:
-         return toupper(*str) == *pat && wildMatch(pat + 1, str + 1);
+         return tolower(*str) == *pat && wildMatch(pat + 1, str + 1);   // retail 0x4bc2be calls 0x6ad448 = tolower (adds 0x20 to an upper-case letter); was toupper (2026-12-03)
    }
 }

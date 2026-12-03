@@ -59,7 +59,7 @@ void DropPod::onRemove()
    delete image.nonTranslucentShape;
    image.nonTranslucentShape = 0;
    image.nonTranslucentThread = 0;
-   delete carriedName;
+   delete [] carriedName;   // retail 0x4adfa4 calls operator delete[] 0x44854c (was `delete`, which linked to 0x448508; 2026-12-03)
    carriedName = 0;
    SimNetObject::onRemove();
 }

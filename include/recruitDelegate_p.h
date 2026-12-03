@@ -38,29 +38,11 @@ extern bool gFlag_74d85c;                  // 0x74d85c (GUESS 0.1: the campaign 
 
 namespace SimGui
 {
-// placeholder for the text list control (tag 0x23349 of the recruit screen; retail functions 0x4e3504, 0x4e36b0, 0x4e3838, 0x4e388c): GUESS names
-class TextList_rd : public Control
-{
-public:
-   int getNumEntries();                    // 0x4e3504
-   void addEntry(const char *text);        // 0x4e36b0
-   void setSelected(int index);            // 0x4e3838
-   const char *getSelectedText();          // 0x4e388c
-};
-class TextLabel_rd : public Control
-{
-public:
-   void setText(const char *text);         // 0x4d9cd0 (GUESS 0.3)
-};
-
-class TextList_hd;
-class ComboBox_hd : public SimpleText       // the combo box of the host screens (retail 0x4dd3a8 / 0x4dd3b8; the twin ComboBox_g of optionsDelegate_p.h): GUESS
-{
-public:
-   TextList_hd *getArrayCtrl();            // 0x4dd3a8
-   void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
-};
-class TextList_hd                           // the popup list of the combo (0x4e3260, 0x4e3280 twin, 0x4e32c0, 0x4e3504, 0x4e36b0, 0x4e3838, 0x4e3884, 0x4e388c)
+// The text list control (tag 0x23349 of the recruit screen) and the combo box's popup list of the host screens were the stand-ins
+// TextList_rd and TextList_hd (2026-12-03): the real class is SimGui::GuiTextList (RTTI 0x4c56fc; guiTextEdit_p.h declares it whole,
+// simGuiTextEdit_p0a..p7 define these members; the swapped definitions carry these names, the stand-ins left recruitDelegate_x1 and
+// hostDelegate_x1b unresolved). Only the members these files call, as in joinDelegate_p.h; names from guiTextEdit_p.h.
+class GuiTextList : public SimpleText
 {
 public:
    void clear();                           // 0x4e3260
@@ -69,8 +51,22 @@ public:
    int getNumEntries();                    // 0x4e3504
    void addEntry(const char *text);        // 0x4e36b0
    void setSelected(int index);            // 0x4e3838
-   int getSelected();                      // 0x4e3884
+   int getSelectedIndex();                 // 0x4e3884 (was TextList_hd::getSelected)
    const char *getSelectedText();          // 0x4e388c
+};
+typedef GuiTextList TextList_rd;           // was the stand-in class TextList_rd (placeholder_names.csv)
+typedef GuiTextList TextList_hd;           // was the stand-in class TextList_hd (placeholder_names.csv)
+class TextLabel_rd : public Control
+{
+public:
+   void setText(const char *text);         // 0x4d9cd0 (GUESS 0.3)
+};
+
+class ComboBox_hd : public SimpleText       // the combo box of the host screens (retail 0x4dd3a8 / 0x4dd3b8; the twin ComboBox_g of optionsDelegate_p.h): GUESS
+{
+public:
+   TextList_hd *getArrayCtrl();            // 0x4dd3a8
+   void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
 };
 // GuiButton (RTTI 0x4c834c, 1052 B = 0x41c, base SimpleText 736 B): the check-box style toggle buttons the host screen builds for vehicles and weapons.
 // +0x3d8 the toggled state, +0x410 the value it stands for (a vehicle/team/weapon id); GUESS names (0.3)
