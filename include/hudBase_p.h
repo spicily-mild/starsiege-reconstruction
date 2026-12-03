@@ -115,6 +115,9 @@ private:
    typedef Control Parent;
 public:
    DECLARE_PERSISTENT(HudMapView);   // getClass 0x4c5cbc
+   // 154th R22: the ints at 0x19c/0x1a0 that onRemove 0x51201c saves to $Gui::MapViewPosX/Y (and 0x1a4/0x1a8) are not HudMapView's: they
+   // are Control::position and Control::extent (class_layout.py simGuiCtrl.h Control: position 0x19c, extent 0x1a4, size 0x1ac = retail
+   // RTTI SimGui::Control 428 B), so the class starts with icons at 0x1ac and needs no new member.
    Vector<HudMapIcon> icons;         // 0x1ac
    Vector<HudMapIcon *> iconPtrs;    // 0x1bc
    bool flag1cc;                     // 0x1cc
@@ -156,6 +159,10 @@ public:
    virtual void onMouseMove(const Event &event);          // slot 55, 0x5128a8
 
    void removeIcon(Int32 id);                     // 0x50dc80 (GUESS 0.3)
+   void updateHover(bool flag, Point2I local);    // 0x50dce8 (992 B; GUESS 0.2, 154th R23 from 152nd we_hudbase: this in eax, the bool in dl,
+                                                  // the point on the stack; calls maskAt 0x50e0c8; called from onMouseDown 0x5121bc, onPreRender
+                                                  // 0x50ff94 and onMouseMove 0x5128a8. sources.py updateHover: only the free stand-in of
+                                                  // simGuiHudBase_m6q.cpp; no Tribes/fork/debug-build name)
    bool maskAt(HudMapMask *mask, int rot, int x, int y);   // 0x50e0c8 (GUESS 0.2)
    void centerMap();                              // 0x50e2a4 (GUESS 0.2)
    void clearSelection();                         // 0x50e410 (GUESS 0.2)

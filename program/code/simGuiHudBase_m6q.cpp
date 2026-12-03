@@ -4,12 +4,12 @@
 namespace SimGui
 {
 
-void updateHover(HudMapView *map, bool flag, Point2I local);   // 0x50dce8 (GUESS 0.2: stand-in, not written)
+// 154th R23: the free stand-in updateHover(HudMapView *, bool, Point2I) became the member HudMapView::updateHover (hudBase_p.h, GUESS 0.2)
 
 // 0x5128a8 (slot 55)
 void HudMapView::onMouseMove(const Event &event)
 {
-   updateHover(this, false, globalToLocalCoord(event.ptMouse));
+   updateHover(false, globalToLocalCoord(event.ptMouse));
    Responder::onMouseMove(event);
 }
 
