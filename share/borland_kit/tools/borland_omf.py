@@ -11,7 +11,8 @@ Object model (what bcc32 5.02 writes, as measured in that project):
     before the EXTDEF names that follow them.
   - The addend lives in the data bytes. The reader skips a fixup displacement without applying it; the bcc32 5.02
     objects we read had none (measured on our objects only).
-  - LIDATA (rare in bcc32 output) is expanded; fixups after LIDATA are not applied to it.
+  - LIDATA (0xA2 with 16-bit, 0xA3 with 32-bit repeat counts; nested blocks) is expanded, and a FIXUPP that follows it is
+    applied to every expanded copy of the fixed-up bytes (tested on TASM32 5.2 objects; the BC5.02 libraries test the expansion only: see TOOLS.md).
 Not handled: 16-bit segment groups beyond reading GRPDEF indices, COMDAT (0xC2/0xC3, Microsoft-style; bcc32 5.02 did not
 emit it in our objects), library (.lib) dictionaries. A .lib is a sequence of OMF modules: split it first if you need one.
 
@@ -110,23 +111,27 @@ class Obj:
             elif tt == 0xA0:                                   # LEDATA
                 si, k = _idx(b, 0)
                 off = struct.unpack_from('<I' if big else '<H', b, k)[0]; k += 4 if big else 2
-                led = b[k:]; cur = (segkey(si), off); put(cur[0], off, led)
-            elif tt == 0xA2:                                   # LIDATA
+                led = b[k:]; cur = (segkey(si), off, None); put(cur[0], off, led)
+            elif tt == 0xA2:                                   # LIDATA (A2: 16-bit repeat counts, A3: 32-bit)
                 si, k = _idx(b, 0)
                 off = struct.unpack_from('<I' if big else '<H', b, k)[0]; k += 4 if big else 2
-                def block(k):
+                d0 = k                                         # fixup offsets count from here
+                def block(k):                                  # -> (bytes, record offset of each byte, next k)
                     rep = struct.unpack_from('<I' if big else '<H', b, k)[0]; k += 4 if big else 2
                     cnt = struct.unpack_from('<H', b, k)[0]; k += 2
-                    if cnt == 0:
-                        n = b[k]; return rep * bytes(b[k + 1:k + 1 + n]), k + 1 + n
-                    out = b''
+                    if cnt == 0:                               # block count 0: a counted content string
+                        n = b[k]; return rep * bytes(b[k + 1:k + 1 + n]), rep * list(range(k + 1 - d0, k + 1 + n - d0)), k + 1 + n
+                    out = b''; src = []
                     for _ in range(cnt):
-                        x, k = block(k); out += x
-                    return rep * out, k
-                out = b''
+                        x, y, k = block(k); out += x; src += y
+                    return rep * out, rep * src, k
+                out = b''; src = []
                 while k < len(b):
-                    x, k = block(k); out += x
-                put(segkey(si), off, out); cur = None
+                    x, y, k = block(k); out += x; src += y
+                put(segkey(si), off, out)
+                lid = {}                                       # record offset -> every expanded position
+                for i, r in enumerate(src): lid.setdefault(r, []).append(i)
+                led = out; cur = (segkey(si), off, lid)
             elif tt == 0x9C:                                   # FIXUPP
                 k = 0
                 while k < len(b):
@@ -144,12 +149,14 @@ class Obj:
                     else: tm = fd & 3; td, k = _idx(b, k)
                     if not fd & 0x04: k += 4 if big else 2                         # displacement
                     if cur is None: continue
-                    seg, base = cur; site = base + dofs
-                    for x in range(_LOCW.get(lt, 4)): self.mask[seg].add(site + x)
-                    add = struct.unpack_from('<I', led, dofs)[0] if lt in (9, 13) and dofs + 4 <= len(led) else 0
-                    if tm == 2: self.fixups.append((seg, site, self_rel, 'ext', self.externs[td] if td < len(self.externs) else '?ext%d' % td, add))
-                    elif tm == 0: self.fixups.append((seg, site, self_rel, 'seg', segkey(td), add))
-                    else: self.fixups.append((seg, site, self_rel, 'other', str(td), add))
+                    seg, base, lid = cur
+                    for p in (lid.get(dofs, []) if lid is not None else [dofs]):   # LIDATA: the fixup repeats with its byte
+                        site = base + p
+                        for x in range(_LOCW.get(lt, 4)): self.mask[seg].add(site + x)
+                        add = struct.unpack_from('<I', led, p)[0] if lt in (9, 13) and p + 4 <= len(led) else 0
+                        if tm == 2: self.fixups.append((seg, site, self_rel, 'ext', self.externs[td] if td < len(self.externs) else '?ext%d' % td, add))
+                        elif tm == 0: self.fixups.append((seg, site, self_rel, 'seg', segkey(td), add))
+                        else: self.fixups.append((seg, site, self_rel, 'other', str(td), add))
 
     def functions(self, seg='_TEXT'):
         """publics of SEG in offset order -> [(name, off, end)]; a static function without a public is part of the one before it"""

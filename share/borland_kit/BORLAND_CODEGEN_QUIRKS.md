@@ -8,7 +8,7 @@ examples are generic stand-ins: `Vec2i`/`Vec2f`/`Vec3f` (small point structs wit
 `Flags32` (a 32-bit flag set with `test()` and `operator&`), `Array<T>`/`PtrArray<T>` (two dynamic-array templates; the
 second stores `T*`), `Mat` (rotation matrix + translation + flags word).
 
-**Evidence tags.** `[n fn]` the spelling made n functions byte-exact (or n functions show it); `[1]` one observation;
+**Evidence tags.** `[n fn]` the spelling made n functions byte-exact (or n functions show it); `[n files]` seen in n source files (functions not counted); `[1]` one observation;
 `[file]` seen across one file's functions by a matching agent, re-checked by the tools but not re-tested in isolation;
 `[probe]` measured on generated test functions; `[open]` not explained / not reproduced; `[settled <date>]` decided by
 the source project on that date; `[many]` seen across many functions and files (not counted). A pattern that matched once is a
@@ -23,20 +23,20 @@ the source project on that date; `[many]` seen across many functions and files (
 ## 1. Code generation (bcc32 5.2)
 | id | source form -> generated pattern -> how to use it | ev. |
 |---|---|---|
-| C1 | Functions are emitted in source order inside an object (each padded to a dword). Use contiguity to place an object's functions in the target. | all files |
+| C1 | Functions are emitted in source order inside an object (each padded to a dword). Use contiguity to place an object's functions in the target. | [many] (every swapped file) |
 | C2 | A reference/pointer local is reloaded before every use. A stored temp whose target is then written through `this` came only from `T &r = (T &)m; (T &)m = v;`. | [1] |
-| C3 | No dead-code removal: statements after a `return` are compiled. Extra bytes after a return = code the later source made unreachable. | several |
-| C4 | `__FILE__` (asserts) goes into `_DATA` with the path exactly as on the command line: compile from the same folder with the same relative path as the original build. | all assert strings |
-| C5 | An empty function is 1 byte (`ret`); a short function can follow another's float constants directly. Function lists from disassemblers merge these: "missing" functions are usually there. | 7 fn |
+| C3 | No dead-code removal: statements after a `return` are compiled. Extra bytes after a return = code the later source made unreachable. | [1] |
+| C4 | `__FILE__` (asserts) goes into `_DATA` with the path exactly as on the command line: compile from the same folder with the same relative path as the original build. | [1] |
+| C5 | An empty function is 1 byte (`ret`); a short function can follow another's float constants directly. Function lists from disassemblers merge these: "missing" functions are usually there. | [7 fn] |
 | C6 | Equivalent C++ compiles differently (casts, temporaries, statement order). Generate spellings mechanically and score them. | method |
-| C7 | The calling convention is part of the source: a helper the reference source marks `__cdecl` (stack args) was register-convention in the target. Fix it in the declaration, not the body. | 2 fn |
-| C8 | `typeid(*p).name()` (push of a type descriptor, RTL typeid + `type_info::name` calls) vs a virtual `getClassName()`: two different sources, not codegen. | 3 fn |
-| C9 | One differing operand that is a member offset or an allocation size (`[reg+N]`, `push N` before `operator new`) = class layout difference. Measure `sizeof` instead of trying spellings. | 5 files |
+| C7 | The calling convention is part of the source: a helper the reference source marks `__cdecl` (stack args) was register-convention in the target. Fix it in the declaration, not the body. | [2 fn] |
+| C8 | `typeid(*p).name()` (push of a type descriptor, RTL typeid + `type_info::name` calls) vs a virtual `getClassName()`: two different sources, not codegen. | [3 fn] |
+| C9 | One differing operand that is a member offset or an allocation size (`[reg+N]`, `push N` before `operator new`) = class layout difference. Measure `sizeof` instead of trying spellings. | [5 cases] (files or classes) |
 | C10 | **Phantom frame space after a `char x[] = "..."` local**: the array is laid out larger than declared (right size + a multiple of 8). Triggered by the function compiled just BEFORE it in the TU (a long `switch` with literals; removing unrelated cases toggled it chaotically). Present in the target on one function, in our build on another. Flags, comments, file name, PCH and multi-file compiles do not fix it; bcc32 5.3 shows it elsewhere. Treated as compiler state (our headers are not the originals): no spelling fixes it. | [settled 2026-11-22] probes, 2 compilers |
 | C11 | `if (a) { switch (x) { case K: T v; ...; return; } } else {...}`: a case declaring a local without braces gets an unreachable `jmp` past the `else`. Braces around the case body remove it. | [1] |
 | C12 | Where a local is declared changes register allocation: two pointers declared inside a nested loop took registers before the loop index; declared at function scope, the index went to the stack (56.7% -> 99.7%). | [1] |
 | C13 | With these switches `strcmp` is inlined as a byte loop; `stricmp` is a call. A `call` where you wrote `strcmp` means another function (in our target probably a case-insensitive compare; a guess). | [1] |
-| C14 | Register convention: arg1/`this` = eax, then edx, ecx; the rest are pushed LEFT TO RIGHT, so the LAST is at `[ebp+8]` (`ret N`). Decompilers list them reversed. (Also C59, C88.) | many |
+| C14 | Register convention: arg1/`this` = eax, then edx, ecx; the rest are pushed LEFT TO RIGHT, so the LAST is at `[ebp+8]` (`ret N`). Decompilers list them reversed. (Also C59, C88.) | [1] (+ C59, C88) |
 | C15 | A statement that only names a parameter (`p;`, "unused" silencer) spills that parameter to the stack. Remove it when the only difference is that spill. | [1] |
 | C16 | `T *p = new T(..); use(p);` moves the result through eax then a register; `use(new T(..))` moves it once. | [1] |
 | C17 | `a[i]->f = v; if (a[i]->f)` -> store, a dead reload of the array base, `test` of the register that held `v`. That dead `mov` before a `test` is the sign. | [1] |
@@ -47,9 +47,9 @@ the source project on that date; `[many]` seen across many functions and files (
 | C22 | A char array's declared size decides its place among spilled locals; a smaller/odd size that rounds to the same slot fixed the order. | [1] |
 | C23 | A call result used as a varargs argument is pushed in place; a named local computes it first (before the other pushes). | [1] |
 | C24 | `char a[64] = ""` took 68 B of `_DATA`; `= { 0 }` gave 64 B. Initialiser spelling changes data size and shifts all later data. | [1] |
-| C25 | **Register variables:** about 30 candidates per function are ranked by a weighted use count; the top few candidates (at most four: ebx, esi, edi, ebp) get registers, with no sharing by live range across switch cases. Uses in a loop weigh ~3-5x; uses inside an `if`, or after it in the same block, less; ties go to the earlier one. So a register difference can come from a variable in another case. A function containing a loop is never inlined. | [probe] + [1] |
+| C25 | **Register variables:** every candidate of a function is ranked by a weighted use count (the source table speaks of about 30 per function) and registers go by rank, with no sharing of ebx/esi/edi/ebp by live range across switch cases: a lower-ranked variable stays on the stack even where a register is free. Uses in a loop weigh ~3-5x; uses inside an `if`, or after it in the same block, less; ties go to the earlier one. So a register difference can come from a variable in another case. A function containing a loop is never inlined. | [probe] + [1] |
 | C26 | A scalar's slot follows where it is declared, even against "scalars first": `bool ok = f();` at the call placed it below two struct locals. | [1] |
-| C27 | Nested `if`s and `&&` allocate differently; `if (a) if (f()) if (b)` matched where `a && f() && b` did not. A struct temp copied from a named copy (`Vec2i p = s; o->m = p;`) is built before the object is loaded. | [2 fn] |
+| C27 | Nested `if`s and `&&` allocate differently; `if (a) if (f()) if (b)` matched where `a && f() && b` did not. A struct temp copied from a named copy (`Vec2i p = s; o->m = p;`) is built before the object is loaded. | [1] |
 | C28 | The frame shows declared array sizes: `T p[4]` indexed from 1 matched where `T p[3]` with `[n-1]` did not; hand-made pointers instead of indexing made it longer. An unreferenced string literal needs a file-scope array to be emitted. | [file] |
 | C29 | A float ternary stored into a member differs from if/else with float locals. `!(a < b)`, `a >= b`, `b <= a` give different `fcomp` operand orders. A result tested with `test eax,eax` is `int`, not `bool`. | [file] |
 | C30 | A constructor in a partial file makes bcc emit the class vtable there: keep ctors out of partial files until the class is whole. An array of a struct with an empty user ctor is built via `__vector_new` and emits a 1-byte `ret`. Small-int `switch` -> `sub r,N; je; dec r; je`. | [file] |
@@ -76,20 +76,20 @@ the source project on that date; `[many]` seen across many functions and files (
 | C51 | An expression argument to a reference param of an inline is evaluated and spilled before the object is built. An inline returning int -> `mov ecx,1 / xor ecx,ecx / test ecx,ecx`. `g <= 3` and `g < 4` differ (`jle`/`jl`). A `char` param -> `mov cl,1`, an `int` -> `mov ecx,1`. | [file] |
 | C52 | A local pointer for a cast parameter takes a register ahead of `this`; casting at each use kept `this` in ebx. `int i = c ? f() : -1;` uses one register less than if/else. | [file] |
 | C53 | The branch laid out first is the source's first arm: read `else if` structure from that. `x - 0x800` -> `add eax,0xfffff800`; `w -= 0x800` -> `sub eax,0x800`. An unused `char buf[256]` local still gives its frame. | [file] |
-| C54 | `float l = (d -= p).len();` compiles each inline `x -= c.x` to `fst [x]; fstp st(0)` (8 B longer than the statement form). `fst` + `fstp st(0)` in the target = a chained use of an operator's result. | [2 fn] |
+| C54 | `float l = (d -= p).len();` compiles each inline `x -= c.x` to `fst [x]; fstp st(0)` (8 B longer than the statement form). `fst` + `fstp st(0)` in the target = a chained use of an operator's result. | [3 fn] (1 exact, 1 to size) |
 | C55 | `if (p && (a || b))` loads `cmp [this],0`; early return `if (!p) return; if (a || b)` gives the hoisted load. | [file] |
 | C56 | A bool member/arg from `x && y` is stored without `setne`; `(x && y) ? 1 : 0` adds one. | [file] |
 | C57 | `t = c ? !t : false` is not the target's shape; a named local first is. `(1.0L / CONST)` folds in extended precision (not the correctly rounded value). | [file] |
 | C58 | `Mat inv = *xf; inv.inverse(); mul(p, inv, &out)` reproduced the flags copy + `rep movsd` + inline inverse; declare `out` before `inv`. A named copy of a param adds a frame slot. | [file] |
 | C59 | Stack parameters (beyond eax/edx/ecx) are in reverse of a decompiler's list. A float pair passed as `&param` is a by-value 2-float struct. | [file] |
-| C60 | An abs macro `((x) > 0 ? (x) : -(x))` and small inline helpers with reference params made functions exact where open-coded forms did not. | [file] |
+| C60 | Small inline helpers with reference params made one function exact (a distance helper) where the open-coded form did not; an abs macro `((x) > 0 ? (x) : -(x))` was the source's form there (not shown to be the cause). | [1] |
 | C61 | `delete p;` alone gives one null test; `if (p) delete p;` adds a second. | [file] |
-| C62 | `if (*p != c) { A; return; }` then a loop gives jump-to-loop-test layout; if/else does not. | [file] |
+| C62 | `if (*p != c) { A; return; }` then a loop gives jump-to-loop-test layout; if/else does not. | [1] |
 | C63 | `r = -1; ... r += 2;` -> `or eax,-1 / add eax,2`. `int n = strlen(s); w(n, s);` gives another arg order than `w(strlen(s), s)`. A default-constructed unused local keeps its frame space. | [file] |
-| C64 | A `switch` ending `default: return` places the LAST tested case body first: list the last compared case first in the source. | [file] |
+| C64 | A `switch` ending `default: return` places the LAST tested case body first: list the last compared case first in the source. | [1] |
 | C65 | A condition evaluated twice leaves a dead `lea`/`mov` pair (12 B). `Rect r(a,b,c,d)` evaluates all four args before storing. A helper written out in two functions vs one inline member gives different registers. | [file] |
 | C66 | A destructor the target has out of line right after the ctor must be declared and defined there (without it none is emitted and the next function moves). A missing registration macro changed one vtable slot. | [file] |
-| C67 | Early return `if (a.empty()) return;` -> `sete/and/test/jne`; folded into the condition it does not. `if (!p \|\| p->tag() != X) return;` frees p's register where the nested form keeps it. | [3 fn] |
+| C67 | Early return `if (a.empty()) return;` -> `sete/and/test/jne`; folded into the condition it does not. `if (!p \|\| p->tag() != X) return;` frees p's register where the nested form keeps it. | [2 fn]; the first sentence [1] (source row ambiguous) |
 | C68 | A member's `size()` matched only through a local pointer (`Array<T> *v = &o->m; v->size()`). An unsigned id type vs `int` changes compares and copies. A `for` search is top-tested, the `while (... != id)` form bottom-tested. | [file] |
 | C69 | Many stack temps zeroed from one register: `int zero = 0;` then `int dN = zero;`. Of two `char[256]` locals the earlier gets the lower address. Dead reloads = the source re-indexed each time. | [file] |
 | C70 | `((T*)find(id))->isX()` with inline `return !a && p->s == 3;` copies the pointer to a saved register and builds the bool in eax; a named pointer local keeps it in eax and the bool in dl/cl. `m += m` -> `add esi,esi`; `m *= 2` -> three moves. | [3 fn] |
@@ -102,11 +102,11 @@ the source project on that date; `[many]` seen across many functions and files (
 | C77 | An inline function containing `if`/`goto`/a loop is not inlined (it is called); a ternary-only one is. `const T &t = arr[i]` gave the induction base. One-case switch -> `mov ecx,edx; sub ecx,9; jne`; `if (a == 9)` -> `cmp edx,9`. | [file] |
 | C78 | A `const T &` min/max template inlines with `lea` of both operands' slots. A switch with default last gives that jump-table order. `x = x - y` -> `fsub`. | [file] |
 | C79 | A stack parameter whose address is taken (even unused) stays in memory and is re-read at each use. `near` is a macro in the Borland headers. | [1] |
-| C80 | Counter declared before the pointer, both stepped in the `for` header -> `xor esi / lea ebx / inc esi / inc ebx`. A local copy of a field before a compare moves the value from edx to eax. | [2 fn] |
+| C80 | Counter declared before the pointer, both stepped in the `for` header -> `xor esi / lea ebx / inc esi / inc ebx`. A local copy of a field before a compare moves the value from edx to eax. | [2 files] |
 | C81 | Including a header that instantiates templates emits their communals in every TU that includes it: keep such headers out of parts that do not use them. | [1] |
 | C82 | A copy ctor `{ *this = o; }` gives default init, vtable, member-wise copy. | [1] |
 | C83 | Empty cases 0..4 with work in `default` -> `sub edx,5 / jb`; `(unsigned)v >= 5` -> `cmp edx,5 / jb`. A `case 4: break;` written first gives a five-entry jump table and a `jmp end` stub. | [1] |
-| C84 | An inline virtual in the class body is emitted as a communal AFTER the class's type descriptor; out of line it lands before. An explicit `virtual ~X() {}` stores the vptrs; the target's shorter form is the compiler-generated destructor: leave it undeclared. | [many] |
+| C84 | An inline virtual in the class body is emitted as a communal AFTER the class's type descriptor; out of line it lands before. An explicit `virtual ~X() {}` stores the vptrs; the target's shorter form is the compiler-generated destructor: leave it undeclared. | [1-2 files] (one with 24 dtors; source row ambiguous) |
 | C85 | One local per use site of an inline getter (`a1..a4`) vs one shared local changes which value gets esi/edi. | [2 fn] |
 | C86 | A plain `char` member compared with a char -> `cmp al,dl`; `signed char` -> `movsx`. | [1] |
 | C87 | Rect/point temps: filling via `set(x,y)` pairs vs 4-arg ctors changes the frame. Int-returning inline `!(a&&b&&c)` -> `test eax,eax`; bool -> `test al,al`. A `for` in an inline blocks its expansion (warning). | [2 fn] |
@@ -135,18 +135,18 @@ the source project on that date; `[many]` seen across many functions and files (
 | C110 | Pointers the source never wrote: (a) two pointers into one array, one stepping by element size, a negative member offset from the loop pointer = induction pointer + hoisted indexed address: write the indices. (b) `mov reg,[tmp] / test rh,N` after storing a by-value `Flags32` = unnamed temp of `o->flags() & N`. (c) size and element reloaded per compare, index as `shl r,2 / add r,[array]` = `PtrArray<T*>`. (d) a stack arg pushed BEFORE an earlier argument's values are read = a temp built inside the call (`f(o, &V(x,y,0), 0)`). | [3 fn] |
 | C111 | Inline `operator==` with a temporary `V(0,0,0)` evaluates `this` first; a named local reverses it. `return b==0 ? 0.0 : x` in a float inline loads a double zero. | [1] |
 | C112 | `1/1.3089969f` folds in extended precision only as `1.0L / 1.3089969f`. A matrix temporary inside a call gives a 40-byte `rep movsd`. | [1] |
-| C113 | Two reads of one pointer member are unified with the direct load for one-use accessors (by value, pointer or reference), casts, base-class members and constant indices. NOT unified: a pointer `this` or pointer parameter of an inline that uses it twice is a temporary loaded at the inline's entry; a temporary set after a direct load in the same block is a register copy, not a second load. The target's back-to-back double loads came from two variable-indexed accesses through one member, two reference locals from `v[i]->m`, or a virtual call on a member of a pointed-to object. A flat `a && a->id==x && y<a2->f` chain reloads both pointers; the nested form loads each once, as the target. `min`/`max` are `const T &` templates. bcc32 takes `#include "x.h"` from the include path, not the source's folder. | [probe] 44 + 33 spellings |
+| C113 | Two reads of one pointer member are unified with the direct load for one-use accessors (by value, pointer or reference), casts, base-class members and constant indices. NOT unified: a pointer `this` or pointer parameter of an inline that uses it twice is a temporary loaded at the inline's entry; a temporary set after a direct load in the same block is a register copy, not a second load. The target's back-to-back double loads came from two variable-indexed accesses through one member, two reference locals from `v[i]->m`, or a virtual call on a member of a pointed-to object. A flat `a && a->id==x && y<a2->f` chain reloads both pointers; the nested form loads each once, as the target. `min`/`max` are `const T &` templates. bcc32 takes `#include "x.h"` from the include path, not the source's folder. | [probe] 44 + 33 spellings; nested chain [2 fn]; one double load [open] |
 | C114 | `a.x = a.y = false` -> byte stores from dl. for vs do-while moves counter init and increment. `x -= c` -> const-first `fsubr`; `x = x - c` -> `fld/fsub`. | [1] |
-| C115 | Three bool tests needed three bool locals. `x *= f` gives a by-value float temp. A dead `jmp` follows an if-block of returns only with `else if`. | [2 fn] |
+| C115 | Three bool tests needed three bool locals. `x *= f` gives a by-value float temp. A dead `jmp` follows an if-block of returns only with `else if`. | [2 files] |
 | C116 | A helper taking the reference first and the by-value operand second, returning `a -= b`, gave the one-copy form. | [1] |
 | C117 | Inline event ctor: zero registers `ecx,edx,ecx` in the target vs `edx,ecx,edx` in ours; the same ctor gives different choices in different functions; 14 declaration variants changed nothing. Treat as functional (stop); cause not found. | [open] 6 fn |
-| C118 | An inline distance on two positions loads both pointers (esi, edi) before the copy. A struct local at function scope sits at the low slot; in a case block 100 B higher. | [2 fn] |
+| C118 | An inline distance on two positions loads both pointers (esi, edi) before the copy. A struct local at function scope sits at the low slot; in a case block 100 B higher. | [2 files] |
 | C119 | Global with explicit seed arg -> `_DATA`; default-constructed -> `_BSS`. An explicit template instantiation emits a communal no code calls. | [1] |
 | C120 | Iterator copy before erase (`It e = it; v.erase(e);` after the `delete`) moved register setup into place (not exact); a file-static inline erase helper and a local struct holding an iterator each made one function exact. | [2 fn]; [open] 2 fn |
 | C121 | `char q = m; switch (q)` uses al; switching on the member directly uses cl. A helper with BYTE params kept an int in edi and the BYTE copy in ebx. | [1] |
 | C122 | `Flags32 t = f; if (w(t & M))` converts to bool once; `.test()` returning UInt32 converts twice. A local for a shifted value moves the shift to eax. | [1] |
 | C123 | An extra use of a pointer raises its register priority: `if (!p) return; p->f();` (or a later `p = 0;`) gave p edi where `if (p) p->f();` did not. | [1] |
-| C124 | `unsigned t = e->id; if (t == (unsigned)id)` -> `cmp target, id`; `int == int` -> `cmp id, target`. Inverted if/else chains (else block first) were the target's form. `&V(0,0,0)` as an arg builds after the other args load. | [2 fn] |
+| C124 | `unsigned t = e->id; if (t == (unsigned)id)` -> `cmp target, id`; `int == int` -> `cmp id, target`. Inverted if/else chains (else block first) were the target's form. `&V(0,0,0)` as an arg builds after the other args load. | [2-3 fn] (source row ambiguous) |
 | C126 | An array local in an inline grows the caller's frame only if touched. Local classes in inline functions block inlining. | [1] |
 | C127 | A helper defined in another part of the same original file must be declared `extern` (not `static`) in a partial file, or call bytes differ. | [1] |
 | C128 | A comma expression `m = (sprintf(b, f, i), G->get(b));` loads the global `G` before the call setup; two statements load it after. | [1] |

@@ -23,8 +23,22 @@ the run's command and counts were not recorded):
 - added: functions in communals (virtual segments) can be named as the symbol (bcc32 5.3 puts every function there).
 - `try_func.py` default flags are the private project's calibrated switches; pass your own with `--flags` or `$BCC_FLAGS`.
 
-Not verified in the kit form: LIDATA expansion (rare in bcc32 output; parsed by the spec, not tested on a real record),
-16-bit-only segments, objects from compilers other than bcc32 5.2/5.3.
+LIDATA (measured 2026-12-03): `borland_omf.Obj` expands 0xA2 (16-bit repeat counts) and 0xA3 (32-bit repeat counts),
+nested blocks and block count 0 (counted content), and applies a FIXUPP that follows a LIDATA record to every expanded copy
+of the fixed-up bytes (fixup offsets count from the first block, after the segment index and offset). Tested on:
+- TASM32 5.2 objects with DUP data (`db 10 dup (5)`, `dw 3 dup (1, 2 dup (7))`, three levels of nesting, `dd 70000 dup (...)`
+  as 0xA3, LIDATA between LEDATA, `dup (?)` inside data, `dd 3 dup (offset x)` and `dd 2 dup (ext, 5)`): 11 of 11 values equal
+  the source, and the data section of the TLINK32 links of the two fixup-free objects equals the reader's bytes (280,367 and 55
+  bytes); the fixup copies (3 + 2) land where the source puts them.
+- every LIDATA record in the BC5.02 libraries CW32, CW32MT, GRAPHICS, NAFXCW, BDTOF, OWLWF and CH (339 records, all 0xA2, all
+  nested two deep, none followed by a FIXUPP) and in 2,560 objects of a private project's link (116 records, one 0xA3): every
+  record equals an independent decoder written from the OMF spec.
+- the old and new reader give identical data, masks, fixups and publics on those 2,560 objects.
+Not tested: a FIXUPP after LIDATA against linked bytes (TLINK32 refuses it: "Error: fixupps found for an LIDATA record"; bcc32
+and the libraries never emit it), a LIDATA record in a virtual segment (index 0x4000 + n). The `dup (?)` of an uninitialised
+segment emits no record at all, so it reads as absent bytes, as with LEDATA.
+
+Not verified in the kit form: 16-bit-only segments, objects from compilers other than bcc32 5.2/5.3.
 
 ## Not copied (they depend on the private project's tables and link set-up); what they do
 - **Per-file report**: places every public function of an object in the target (unique exact byte match with
