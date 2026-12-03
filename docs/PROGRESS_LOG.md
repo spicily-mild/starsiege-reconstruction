@@ -6798,6 +6798,10 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `candidates.txt` in recon/notes/batch150/. Each agent had `SS_WORK=work/<name>`; none ran a check. `scripts/try_func.py` now writes to
   `$SS_WORK/tf` (it shared work/twins/obj; `port_file.py` without SS_WORK wrote into work/m4). Agent wi_int proves the 46 lines in its own
   folder (report recon/notes/reports/wi_int_2026-12-03.md).
+- **Round 4 (25e2f8f, 1199 files, 66.323%, BYTES matching 1839972):** 30 of the restart run's lines, proven by agent wi_int in work/wi_int (five
+  gate runs, own SS_WORK/SS_SWAPS) and re-checked here with `commit_both.py --check`. 14 lines failed its relink and 2 need the lead, each
+  with a cause from the triage (data overlaps, stand-in names in swapped callers, fixup targets, an 88 B early landing of simCameraFly_x3):
+  recon/notes/reports/wi_int_2026-12-03.md. wi_int did not rerun name_conflicts.py after its passing gate.
 - BORLAND_QUIRKS C120-C124 new, C32/C67/C85/C113 extended (agent wd_quirks, from the reports; rows say what was not re-checked).
 - Run records: `record_run.py` for 39 reports; refused for vehaip2j and wb_projectile2 (work/record150.log said why; not looked at).
 - aimanp42 2026-12-03: p42 0x4294e8 stays 95.0% strict; 8 more spellings of the dist line (best 95.6% but wrong shape); stop rule
