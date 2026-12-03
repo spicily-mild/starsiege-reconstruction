@@ -524,7 +524,7 @@ struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh
    char   pad364[0x428 - 0x364];
    unsigned char team428;                // +0x428 (the same for vehicles (type bit 0x200); Vehicle +0x428 is this value)
    unsigned char getTeam() { return team428; }   // inline in retail (veh8 GUESS name: 0x46fd84 evaluates the argument through a stack temporary)
-   bool   isVehicleType() { BitSet32 a = type; return a & 0x200; }   // inline (veh8 GUESS)
+   int isVehicleType() { BitSet32 a = type; return a.test(0x200); }   // 2026-12-03 (150th, vehaip2k): returns int through a BitSet32 copy: aiChooseManeuver 0x47edb5 `setne cl; and ecx,1; test ecx,ecx`; was: bool   isVehicleType() { BitSet32 a = type; return a & 0x200; }   // inline (veh8 GUESS)
    DWORD  getGhostId() { return netIndex; }   // veh5 GUESS 0.2 (+0x50: the ghost index the recorded target is written as)
    unsigned char getSide()               // inline in retail (GUESS name)
    {

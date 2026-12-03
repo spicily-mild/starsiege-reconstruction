@@ -18,6 +18,7 @@
 #include <m_point.h>
 #include <math.h>
 #include <stdlib.h>
+namespace hs47afb4 { struct HsRunTimer { Timer t; bool started; HsRunTimer(); void reset(); double getElapsed(); }; }   // helperSet_47afb4.cpp (workaround W-054: the helper copy of Vehicle file B)
 
 WeaponArray *targetWeapons(SimObject *obj);   // 0x4bd058 (as vehicle_p2j.cpp)
 float targetHealth(SimObject *obj);           // 0x4bd1e4 (esShapeInstance2_p2.cpp: the damage fraction of a Vehicle)
@@ -29,7 +30,7 @@ int Vehicle::aiChooseManeuver()
    if (obj9c4 == 0)
       return 0;
    // TFYes/TFNo ("taking fire"): 1 - t/10 for the t seconds since the vehicle was hit (the timer at +0x8e8), 0 after 10 s
-   float t = timer8e8.getElapsed();
+   float t = ((hs47afb4::HsRunTimer *)&timer8e8)->getElapsed();   // W-054: this file's own copy of the timer helper, defined in helperSet_47afb4.cpp under its namespace (was timer8e8.getElapsed(): unresolved in the relink)
    ai_TFYes = 0;
    if (t < 10.0f)
       ai_TFYes = 1.0f - 0.1L * t;

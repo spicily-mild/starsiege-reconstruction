@@ -41,3 +41,13 @@ int ESNavMarker::indexOfId(int id, SimSet *set)
    }
    return -1;
 }
+
+// 0x488b1c (GUESS 0.4): the enabled marker with this id, or 0 (vehicle_m5d.cpp calls it as the member now; was the free stand-in sub_488b1c)
+ESNavMarker *ESNavMarker::findEnabled(int id, SimManager *m)
+{
+   SimSet *set = static_cast<SimSet *>(m->findObject(ESNavMarkerSetId));
+   int i = indexOfId(id, set);
+   if (i == -1 || !static_cast<ESNavMarker *>((*set)[i])->enabled)
+      return 0;
+   return static_cast<ESNavMarker *>((*set)[i]);
+}

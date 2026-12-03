@@ -36,6 +36,7 @@
 #include <m_mat3.h>
 #include "persist.h"
 #include "resManager.h"
+#include "esNavMarker_p.h"   // ESNavMarker members 0x4885a8 0x488b1c 0x488cb0 0x488d7c (were free stand-ins on NavMarker)
 
 // 0x489610 is ESNavMarkerEvent::post (esNavMarker_p.h; the free stand-in sub_489610 declared here was dropped, headers H-004 2026-11-30)
 
@@ -48,7 +49,7 @@ inline ResourceManager *getResourceManager(SimManager *m)
 // 0x4690b8 (GUESS 0.2): the marker the selected id names
 NavMarker *Vehicle::sub_4690b8()
 {
-   return sub_488b1c(markerId620, manager);
+   return (NavMarker *)ESNavMarker::findEnabled(markerId620, manager);
 }
 
 // 0x4690c8 (GUESS 0.2): releases the selected marker and selects the next one of the team's list
@@ -56,8 +57,8 @@ void Vehicle::sub_4690c8()
 {
    NavMarker *n = sub_4690b8();
    if (n)
-      sub_4885a8(n, 0);
-   markerId620 = sub_488cb0(markerId620, unk428, manager);
+      ((ESNavMarker *)n)->sub_4885a8(false);
+   markerId620 = ESNavMarker::nextId(markerId620, unk428, manager);
 }
 
 // 0x4690fc (GUESS 0.2): as 0x4690c8 with the other list function
@@ -65,8 +66,8 @@ void Vehicle::sub_4690fc()
 {
    NavMarker *n = sub_4690b8();
    if (n)
-      sub_4885a8(n, 0);
-   markerId620 = sub_488d7c(markerId620, unk428, manager);
+      ((ESNavMarker *)n)->sub_4885a8(false);
+   markerId620 = ESNavMarker::prevId(markerId620, unk428, manager);
 }
 
 // 0x469130 (GUESS 0.2): releases the selected marker and selects the marker of an id (-1 when it does not exist)
@@ -74,8 +75,8 @@ void Vehicle::sub_469130(int id)
 {
    NavMarker *n = sub_4690b8();
    if (n)
-      sub_4885a8(n, 0);
-   n = sub_488b1c(id, manager);
+      ((ESNavMarker *)n)->sub_4885a8(false);
+   n = (NavMarker *)ESNavMarker::findEnabled(id, manager);
    if (n)
       markerId620 = n->index198;
    else

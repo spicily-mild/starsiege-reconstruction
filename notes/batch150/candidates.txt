@@ -1,0 +1,132 @@
+## 0  exact 0 functional 0 diff 0 not_worked 0  report none written; no file was created
+## 1  exact 1 functional 0 diff 0 not_worked 0  report ux_kit/starsiege/recon/notes/reports/wg_47f4b0_2026-12-03.md
+recon/program/code/vehicle_y.cpp 47f4b0
+  REQUEST: Apply the team-bits block fix to the draft recon/program/code/vehicle_p3.cpp (fixed whole file: work/wg_47f4b0/code/vehicle_p3.new.cpp). Replace `BitSet32 t = type; if (stream->writeFlag(t.test(0x4000000))) stream->writeInt((type >> 27) & 3, 2);` with `BitSet32 t = type; if (stream->writeFlag(t & 0x4000000)) { int tm = (type >> 27) & 3; stream->writeInt(tm, 2); }`.
+  REQUEST: Mark the vehicle_p3 packUpdate blocker row in tables/blockers.csv as resolved; the swaps line is new and replaces no existing line.
+## 10  exact 0 functional 0 diff 3 not_worked 5  report x_kit/starsiege/recon/notes/reports/wb_hudbase_2026-12-03.md
+  REQUEST: hudBase_p.h, HudMapView: replace `char pad205[0x210-0x205]` with `char pad205[3]; SimTime time208; Int32 pad20c;` and `char pad21c[0x220-0x21c]` with `float zoomRate; // 0x21c`. Add `void zoomStep(bool in); // 0x50e154` and `void centerInParent(); // 0x50e35c`.
+  REQUEST: hudBase_p.h: maskAt is declared (x, y), but retail's third stack word is the y. Rename the parameters to (int y, int x). The names only differ, the types are equal.
+  REQUEST: The 0x50dce8 block (992 B) is not maskAt. It is the map hover update (`FUN_0050dce8(this, force, ?, x, y)`); fix the blockmap and status label.
+  REQUEST: If x3 is ever swapped, 0x6dd7c0 (zoom table) and 0x50e298 (the 0.25f constant) need their data owner.
+## 11  exact 0 functional 0 diff 1 not_worked 5  report it/starsiege/recon/notes/reports/wb_navigation_2026-12-03.md
+  REQUEST: Change the NavCostFn typedef in recon/include/navigation.h (line 41): retail pushes the cost function's stack args as slope, dist, height, noise, so the float parameters are in the reverse order. Swap the arguments at the callers in search, expandNode and expandCell. I tested this only in expandNode, where it gave +4%.
+  REQUEST: The cellOf(this, c) helper in navigation.h produces different code from retail. In expandNode, writing `int ci = wrap64(c.y)*0x40 + wrap64(c.x); NavCell *nc = &cells[ci];` gave +13%. Consider changing the helper or its callers (also used in search and expandCell).
+## 12  exact 3 functional 0 diff 2 not_worked 10  report _kit/starsiege/recon/notes/reports/wb_hudbase2_2026-12-03.md
+recon/program/code/simGuiHudBase_w1.cpp 50f804
+recon/program/code/simGuiHudBase_w2.cpp 50fa54
+  REQUEST: hudBase_p.h, HudMapIcon: replace the int pairs screenX/screenY (+0x18), labelX/labelY (+0x2c) and labelW/labelH (+0x34) with Point2I screenPos, labelPos and labelSize (retail copies them as pairs). Evidence: the retail code at 0x50f894-0x50fe6c.
+  REQUEST: hudBase_p.h, HudMapView: declare placeLabels (0x50f804), labelOverlapAll (0x50f848), labelOverlapOf(HudMapIcon*) (0x50f894), labelRectOverlap(RectI*, HudMapIcon*) (0x50fa54) and labelPlace(HudMapIcon*, int, Point2I*) (0x50fcdc), all GUESS 0.2. Until then the files use free functions, and a pointer-cast view for the Point2I pairs. Rename the functions when the header changes.
+  REQUEST: m4 (simGuiHudBase_m4.cpp fits 0x50fb7c): the first Point2I parameter is the position and the second is the size. The call sites in w3 pass labelPos (+0x2c) first. m4 has the names the other way round.
+  REQUEST: w1 calls labelOverlapOf (0x50f894), which is not swapped. The preflight extern check printed no failure. The 0x50f894 function is at 93.2% (try_func.py), with only register allocation of the 2nd fits() call differing.
+## 13  exact 5 functional 0 diff 1 not_worked 3  report x_kit/starsiege/recon/notes/reports/wb_droppod_2026-12-03.md
+recon/program/code/dropPod_x1.cpp 4add4c
+recon/program/code/dropPod_x2.cpp 4adfd4
+recon/program/code/dropPod_x3.cpp 4ae1b4
+recon/program/code/dropPod_x4.cpp 4ae6d8
+  REQUEST: Header fearPlugin_p.h, class DropPod: replace the padding with the members in recon/program/code/dropPod_p.h (fxRenderImage image at +0x94, which ends at +0x124, plus the named flags and fields) and declare onAdd, onRemove, advance(bool), loadShape and getRenderImage(SimRenderQueryImage*). dropPod_p.h re-declares the whole class and must not be included together with fearPlugin_p.h.
+  REQUEST: Leftover drafts recon/program/code/wa_droppod_x1..x5.cpp are superseded by dropPod_x*.cpp. Their local re-declared classes give wrong symbol names, so they cannot be swapped. The wa_droppod lines for 4adfd4, 4ae1b4 and 4adf54 should not go into swaps.
+## 14  exact 0 functional 0 diff 1 not_worked 0  report ux_kit/starsiege/recon/notes/reports/wb_huddlg_2026-12-03.md
+## 15  exact 0 functional 0 diff 0 not_worked 24  report kit/starsiege/recon/notes/reports/wb_recording_2026-12-03.md
+## 16  exact 19 functional 1 diff 0 not_worked 0  report x_kit/starsiege/recon/notes/reports/wb_tablist_2026-12-03.md
+recon/program/code/guiTabCtrl_x1.cpp 4f2f58 6d95e0
+recon/program/code/guiTabCtrl_x2.cpp 4f3b48 6d95ed
+  REQUEST: Add both swaps lines to tools/swaps.txt. x2 uses the mid-dword data address 6d95ed.
+  REQUEST: x1 data [6d95e0,6d95f0) overlaps x2 data [6d95ec,6d95f8) by one dword. swap_preflight does not flag this, so only the lead's check_state can judge it.
+  REQUEST: Refresh the status table: range_state shows 0x4f2f58-0x4f4564 as unstarted although 19 of its 20 functions are exact.
+## 17  exact 0 functional 0 diff 2 not_worked 5  report ux_kit/starsiege/recon/notes/reports/wg_51fab4_2026-12-03.md
+  REQUEST: none new; the simGuiHud.h request from intdmg2 stands (declare virtual void hudSlot36() in HudMtrIntDamage, empty, retail 0x5244c8)
+## 18  exact 0 functional 0 diff 1 not_worked 3  report _kit/starsiege/recon/notes/reports/wb_complist_2026-12-03.md
+## 19  exact 4 functional 0 diff 4 not_worked 20  report t/starsiege/recon/notes/reports/wb_weaponarray_2026-12-03.md
+recon/program/code/Weapon_x1.cpp 496ce4
+recon/program/code/Weapon_x2.cpp 4967e0
+recon/program/code/Weapon_x3.cpp 497230
+recon/program/code/Weapon_x4.cpp 496368
+  REQUEST: Replace recon/program/code/Weapon_p1.cpp with recon/program/tools_wb_weaponarray/Weapon_p1_wb.txt (the fixed spellings of anyCooldownReady, selectInitial, updateEffects, processEvent, processQuery and command).
+  REQUEST: Append the four swaps lines to tools/swaps.txt. name_conflicts.py shows 0 UNRESOLVED-AFTER-SWAP and 12 TWO-NAMES, none in these parts.
+## 2  exact 1 functional 0 diff 4 not_worked 2  report ux_kit/starsiege/recon/notes/reports/wg_62977c_2026-12-03.md
+recon/gfx/code/glidetx_y.cpp 62977c
+  REQUEST: Add the swaps line for glidetx_y.
+  REQUEST: Apply the same fix to setCurrentTexture in glidetx.cpp: replace the `last` local with `curTMU = tmuId; curEntry = tmu[curTMU].lastEntry; if(curEntry) if(...)`.
+## 20  exact 5 functional 5 diff 3 not_worked 2  report x_kit/starsiege/recon/notes/reports/wb_vehcust_2026-12-03.md
+recon/program/code/vehCustController_x3.cpp 4ef0a4 6d91b1
+recon/program/code/vehCustController_x4.cpp 4ef28c 6d9250
+recon/program/code/vehCustController_x6.cpp 4f0aac 6d92a7
+  REQUEST: Apply the setVehicle fix (local `int none = 0; vehicle = (Vehicle*) none; vehicleLab_isLoaded(none, ...)`) and the buildVehicleList fix (inline labResMgr(SimManager*) helper and `bool show = !(veh && ...)`) to the whole-file draft recon/program/code/vehCustController.cpp; both are already in x4 and x6.
+  REQUEST: Header request from wa_vehcust still stands: vehCustController_p.h GuiCompList stand-in puts labInventory at +0x30c, retail +0x320.
+  REQUEST: The x3, x4 and x6 lines use mid-dword _DATA addresses (the O3 device): 6d91b1, 6d9250, 6d92a7.
+## 21  exact 4 functional 1 diff 13 not_worked 10  report x_kit/starsiege/recon/notes/reports/wb_recruit_2026-12-03.md
+recon/program/code/hostDelegate_x1b.cpp 531110
+recon/program/code/recruitDelegate_x1.cpp 530dc0 6e2220
+  REQUEST: Keep the 6e2220 data address on the recruitDelegate_x1 line: the default 6e2211 fails O3 (mid-dword).
+  REQUEST: hostDelegate_x1.cpp (6 exact functions, 0x530ffc) fails only on the @$xt$16SimGui@GuiButton typeid communal, which resolves to several retail addresses. A pin would let it swap; it replaces x1b.
+  REQUEST: hostDelegate_x1c.cpp (data starts at 0x6e2991, mid-dword), x1d.cpp (data not contiguous, prev_ buffer) and x1e.cpp (_DATA 0x6e2bae, not dword-aligned) are strict exact but unswappable as parts. They wait for the whole hostDelegate.cpp swap.
+## 22  exact 2 functional 0 diff 5 not_worked 1  report kit/starsiege/recon/notes/reports/wb_shapeinst_2026-12-03.md
+recon/program/code/esShapeInstance_x2.cpp 4bc248
+recon/program/code/esShapeInstance_x3.cpp 4bc574
+  REQUEST: Header: GFXBitmap::attribute is at +0x34 in retail (loadSkin 0x4bc4df reads [bm+0x34]); recon g_bitmap.h gives +0x30.
+  REQUEST: esShapeInstance.cpp may have wildMatch and getSkinName replaced by the text of esShapeInstance_x2.cpp and esShapeInstance_x3.cpp.
+  REQUEST: Pass the two swaps lines through the lead's check; I ran swap_preflight only.
+## 23  exact 6 functional 0 diff 4 not_worked 2  report t/starsiege/recon/notes/reports/wb_inputcfgdel_2026-12-03.md
+recon/program/code/inputConfigDelegate_x6.cpp 549d4c 6e6ab0
+  REQUEST: In tools/swaps.txt replace the line 'recon/program/code/inputConfigDelegate_x3.cpp 549d4c 6e6ab0' with 'recon/program/code/inputConfigDelegate_x6.cpp 549d4c 6e6ab0' (x3 and onAdd share the literal dword 0x6e6af4; preflight PASS only with x3 removed). inputConfigDelegate_x3.cpp can then be deleted.
+  REQUEST: Draft inputConfigDelegate.cpp, onNewContentControl: add 'Control **keep = &newGui;' as its first statement (exact, 0.3 guess for the form).
+## 24  exact 8 functional 1 diff 2 not_worked 6  report x_kit/starsiege/recon/notes/reports/wb_joindel_2026-12-03.md
+recon/program/code/joinDelegate_x1.cpp 535b58 6e33bb
+recon/program/code/joinDelegate_x2.cpp 536080 6e3633
+recon/program/code/joinDelegate_x4.cpp 536a44 6e375a
+recon/program/code/joinDelegate_x5.cpp 536eac 6e3813
+recon/program/code/joinDelegate_x6.cpp 53780c 6e3920
+  REQUEST: Append the five swaps lines to tools/swaps.txt. check_state was not run, per the brief.
+  REQUEST: joinDelegate_x3/x7/x8 hold exact functions that cannot swap alone. x7 also has two-piece _DATA, because the statics at 0x6e3394 precede the literals at 0x6e372f. Matching pollMaster, checkSelected and showList would let them go in.
+  REQUEST: checkSelected best spelling is in work/wb_joindel/code/w3.cpp (adds an unused char *junk[2] after buf, 95.9% by try_func.py strict). It is not committed and is a hack.
+## 25  exact 6 functional None diff 4 not_worked 3  report ux_kit/starsiege/recon/notes/reports/wb_camfly_2026-12-03.md
+recon/program/code/simCameraFly_x2.cpp 48cda8 6c6f66
+recon/program/code/simCameraFly_x3.cpp 48cf60
+  REQUEST: x1 (simCameraFly_x1.cpp, 0x48be4c, 4 exact functions) fails only on the dword 0x6c6f64: 2 bytes 'ca' of the literal 'camera.sae', which x2 owns. Try the x1 line after x2 is swapped, or swap both together.
+  REQUEST: Old reports gave processQuery as 656 B. It is 107 B and exact.
+## 26  exact 1 functional 0 diff 0 not_worked 0  report ux_kit/starsiege/recon/notes/reports/wg_4f7098_2026-12-03.md
+recon/program/code/guiActiveList_y.cpp 4f7098
+  REQUEST: Add to tools/swaps.txt: recon/program/code/guiActiveList_y.cpp 4f7098 (between p4 and p5)
+  REQUEST: The GuiActiveList ctor part (0x4f6f28) still needs GuiActiveArray::onKeyDown 0x4f677c exact (prologue order, a separate blocker)
+## 27  exact 7 functional 0 diff 3 not_worked 0  report kit/starsiege/recon/notes/reports/wb_combotext_2026-12-03.md
+recon/program/code/simGuiCombo_x1.cpp 4dcb1c 6d68cc
+  REQUEST: Add the line recon/program/code/simGuiCombo_x1.cpp 4dcb1c 6d68cc to tools/swaps.txt. The existing simGuiCombo.cpp draft still holds the old, non-exact GuiComboBox::onRender; the draft's copy of x1's functions (0x4dcb1c-0x4dd3b8) can be dropped from it when the part is accepted.
+  REQUEST: The best GuiComboPopUp::onRender spelling is saved in recon/program/tools_wb_combotext/combo_work_popup93.txt. Replace the draft in simGuiCombo.cpp with it if you want the function at 93.3% there.
+## 28  exact 1 functional 0 diff 3 not_worked 0  report kit/starsiege/recon/notes/reports/wb_guibutton_2026-12-03.md
+recon/program/code/simGuiButton_x2.cpp 4d8878
+  REQUEST: Add the swaps line `recon/program/code/simGuiButton_x2.cpp 4d8878` (no DATA address; the preflight passes without one).
+  REQUEST: In recon/program/code/simGuiButton.cpp, renderStyle7 should read the text tag from Control::helpTag (+0x188). Retail shows `mov eax,[ebx+0x188]` and class_layout confirms the field; the draft's `tag` is +0x84. The other renderStyle7 and renderDefault changes are in recon/program/tools_wb_guibutton/simGuiButton_draft_g6.txt. I edited no existing recon file.
+## 3  exact 1 functional 0 diff 0 not_worked 6  report recon/notes/reports/wb_projectile_2026-12-03.md
+recon/program/code/projectile_x3.cpp 44a428
+  REQUEST: projectile_p.h: in Projectile replace `char pad481[2];` by `char pad481; bool b482;  // +0x482 (picks the smoke puff step 0.05/0.5)`; then change pad481[1] to b482 in projectile_x3.cpp
+  REQUEST: name the global float at 0x6b9cc4 (1.0f, extern smokeDetail in projectile_x3.cpp, guess 0.2)
+## 4  exact 0 functional 0 diff 2 not_worked 0  report ux_kit/starsiege/recon/notes/reports/wg_4192dc_2026-12-03.md
+## 5  exact 9 functional 0 diff 2 not_worked 30  report ux_kit/starsiege/recon/notes/reports/wb_turret_2026-12-03.md
+recon/program/code/turret_x5.cpp 443694
+recon/program/code/turret_x6.cpp 443a88
+recon/program/code/turret_x7.cpp 446814
+recon/program/code/turret_x9.cpp 443b78
+recon/program/code/turret_x10.cpp 443c38
+recon/program/code/turret_x11.cpp 443c74
+recon/program/code/turret_x12.cpp 446370
+recon/program/code/turret_x13.cpp 445960
+recon/program/code/turret_x15.cpp 442f84
+  REQUEST: Do not swap turret_x14.cpp (same address 442f84, 89.5%); turret_x15.cpp replaces it.
+  REQUEST: simBase.h: SimObject::flags (+0x48) is private; add friend class Turret (or the accessor). Then turret_x16.cpp (0x443054 processArguments, 96.3%) uses SimObject::flags.set(0x10000) and can be swapped.
+  REQUEST: wa_turret_p.h: add declaration bool processArguments(int argc, const char **argv) (slot 10); then x16 can drop turret_wb.h (a full copy) and include wa_turret_p.h.
+  REQUEST: 0x44347c Turret::onAdd not worked: needs a float member at +0x1024 and a SimManager vtable +0x5c call (unresolved).
+## 6  exact 3 functional 0 diff 1 not_worked 1  report it/starsiege/recon/notes/reports/wb_footprints_2026-12-03.md
+recon/program/code/esNavMarkerFp_x1.cpp 48ac3c
+recon/program/code/esNavMarkerFp_x2.cpp 48add8
+  REQUEST: Swap x1 (0x48ac3c) and x2 (0x48add8).
+  REQUEST: The statics Footprints::fade, quad and texCoords are not defined in x2. Defining them pulls in the data range and the tail, and the data compare fails. The tail part (static ctor 0x48b23c) has to define them.
+  REQUEST: esNavMarkerFp_p1.cpp (ctor, dtor, onAdd) passes preflight but stays out of the swaps until the whole class is exact (C30).
+## 7  exact 1 functional 1 diff 4 not_worked 4  report _kit/starsiege/recon/notes/reports/wb_waitroom_2026-12-03.md
+recon/program/code/waitRoomDelegate_x2.cpp 53e1ec 6e5432
+  REQUEST: Add to tools/swaps.txt: recon/program/code/waitRoomDelegate_x2.cpp 53e1ec 6e5432
+## 8  exact 1 functional 0 diff 1 not_worked 11  report x_kit/starsiege/recon/notes/reports/wb_cameasy_2026-12-03.md
+recon/program/code/simCameraEasy_x3.cpp 40a1cc 6b53c2
+  REQUEST: Put the x3 line into tools/swaps.txt with the data argument 6b53c2, as given: the line without it fails the preflight.
+## 9  exact 0 functional 1 diff 2 not_worked 22  report t/starsiege/recon/notes/reports/wb_projectile2_2026-12-03.md
+  REQUEST: Pin or declare the global at 0x716108 as SimExplosionCloud::detailScale. projectile_w2.cpp uses the stand-in `explosionDetailScale`.
+  REQUEST: If hitTarget or scoreTarget ever matches, projectile_p.h needs `void hitTarget(ProjHit*)` and `float scoreTarget(ProjScoreArg*, int)`. Until then they live in the private header projectile_w.h, a copy of projectile_p.h that includes vehicle_p.h.
