@@ -173,3 +173,13 @@ The Vehicle side of the AI (file B, 0x47ae00-0x47f128: 14 functions, 9,528 B lef
   relink, 1144 files, 65.258%.** p48 0x42b700 (Flank step) 51.8 -> 78.3% strict (99.3% -S), at its stop rule: in case 4 retail spills only the vehicle
   position pointer to [esp+0xd4] and keeps the target's in eax (ours both or neither; maybe an inline helper with a by-reference parameter), a
   4-byte frame shift below 0x1c4 follows. Header: Maneuver padf0[4] -> int unkF0 (guess). **All agent runs of the plan are done;** left: run 8 (lead).
+- **Run 8, lead look 1 (2026-12-02): p46 0x42a890 at its stop rule (97.2% strict, 97.0% -S):** both differing blocks (0x42ac08, 0x42ae58: states 1
+  and 3 stop, then the Arrived event) are C117 in its wider form: retail emits the zero xors early and interleaved with the stores, ours just before
+  each store (BORLAND_QUIRKS C117). No variants: C117 has had aiman6's, aiman12's and two permuter runs.
+- **Run 8, lead look 2 (2026-12-02): the tail 0x42d880-0x42d904 (132 B) is the file's statics, a part of its own (run 8b):** 0x42d880 (56 B) the
+  ignore-list add (`aiObjList.push_back(obj)` as a function, eax = the object; called twice by HercPlugin::consoleCallback 0x4a8bb0/0x4a8db5, the
+  localNavIgnoreObject command), 0x42d8b8 (8 B) its clear (count = 0; called by Vehicle::onRemove 0x46a63f), 0x42d8c0 the static constructor
+  (`Random aiRandom(0x8377)` at 0x71e078 via 0x645878, then the list 0x71e474 via 0x402558), 0x42d8e0 its static destructor (0x402528), 0x42d8f0 a
+  communal `find` instance (also called by Flyer 0x43fe00 and SimTreeView 0x575d38/0x575ee4: placed here as the first instance). Today both
+  statics are `extern` in p15/p47 (retail addresses). Then 0x42d904/0x42d96c (TimedOut descriptor and destructor, 132 B) come with p33 (C117,
+  functional) and stay blockers. p24 (0x42d078, exact, shared dword) and `aiManeuver.cpp` in order: still open.
