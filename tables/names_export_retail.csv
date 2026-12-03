@@ -1191,8 +1191,7 @@ addr,size,name,source,confidence,state
 0x44b1fc,956,,none,,unstarted
 0x44b5b8,408,,none,,unstarted
 0x44b750,668,,none,,unstarted
-0x44b9ec,2,,none,,unstarted
-0x44b9ee,134,,none,,unstarted
+0x44b9ec,136,,none,,unstarted
 0x44ba74,228,Projectile::bounce,recon,30,matching
 0x44bb58,24,Projectile::leaveSet,recon,30,matching
 0x44bb70,156,Projectile::explode,recon,30,matching

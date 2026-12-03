@@ -380,7 +380,6 @@ addr,kind,confidence,evidence
 0x44a71c,call_target,0.9,call at 0x44922f
 0x44b1fc,call_target,0.9,call at 0x44b00c
 0x44b9ec,call_target,0.9,call at 0x449849
-0x44b9ee,call_target,0.9,call at 0x447974
 0x44bb58,call_target,0.9,call at 0x44bbea
 0x44bd3c,call_target,0.9,call at 0x44bbda
 0x44cf60,data_ref,0.9,referenced from .data 0x6b9e10
