@@ -282,3 +282,21 @@ joinDelegate,0x535478-0x537ea0,"1 (41 requests, 2.2M read, 24k out)",1,0,0,0,1,"
 esCSDelegate.cpp,0x45c838-0x4609f0,"1 (50 requests, 3.1M read, 30k out)","4 parts (q1, q3, q4, q5)",0,14,0,2,"onConnectionAccepted, simConnect, onGameInfoPacket, writeGameInfo, readGameInfo, gotMasterServer, kick, banKick not worked",recon/notes/reports/we_escs_2026-12-03.md
 simGuiHudAimRet.cpp,0x513e70-0x524008,"1 (41 requests, 2.6M read, 25k out)",1,0,0,0,1,drawLead drawMarkers drawContacts drawNavPoint renderShape(HudMtrDamage) WeapDisplay::render not iterated,recon/notes/reports/we_hudmtr_2026-12-03.md
 "recon/program/code/staticShape_q1.cpp, staticShape_q3.cpp",0x45082c-0x4576e4,"1 (about 50 requests) (71 requests, 5.3M read, 31k out)",6,5,1,0,0,spawnExplosion 0x451aa8 not worked; the rest at the stop rule from earlier passes,recon/notes/reports/we_static_2026-12-03.md
+tank_ra,0x42dafc-0x436914,"1 (31 requests, 1.3M read, 13k out)",3,1,0,1,1,8,recon/notes/reports/wf_tank_2026-12-03.md
+flyer_rb,0x43705c-0x43cd00,"1 (86 requests, 7.2M read, 42k out)",9,0,9,0,1,40,recon/notes/reports/wf_flyer_a_2026-12-03.md
+recon/program/code/flyer_rc1.cpp,0x43cd00-0x44295c,"1 (71 requests, 5.3M read, 41k out)",5,0,4,0,1,20,recon/notes/reports/wf_flyer_b_2026-12-03.md
+projectile (0x4487dc-0x44bd00 fourth pass),0x4487dc-0x44bd00,"1 (54 requests, 3.2M read, 29k out)",3,0,2,0,1,9,recon/notes/reports/wf_proj_a_2026-12-03.md
+projectile (0x44bd00-0x44f2b8 fourth pass),0x44bd00-0x44f2b8,"1 (51 requests, 2.9M read, 26k out)",2,0,2,0,0,24,recon/notes/reports/wf_proj_b_2026-12-03.md
+Weapon_rf (none written),0x496204-0x497e00,"1 (53 requests, 3.3M read, 25k out)",0,0,0,0,3,5,recon/notes/reports/wf_weapon_a_2026-12-03.md
+weaponArray_rg1 (Weapon/WeaponArray 0x497e00-0x499b0c),0x497e00-0x499b0c,"1 (47 requests, 3.2M read, 28k out)",1,0,0,0,1,3,recon/notes/reports/wf_weapon_b_2026-12-03.md
+"simGuiHudBase (HudMapView, third pass)",0x50c378-0x50fa00,"wf_hudbase_a 2026-12-03 (38 requests, 2.5M read, 31k out)",1,0,0,0,1,"0x50dce8, 0x50e41c, 0x50fe6c (not worked); thunks and ctor C30",recon/notes/reports/wf_hudbase_a_2026-12-03.md
+simGuiHudBase,0x50fa00-0x5134b8,"1 (58 requests, 3.3M read, 27k out)",3,0,3,0,1,0x50ff94-0x512078 and 0x512b94 not worked,recon/notes/reports/wf_hudbase_b_2026-12-03.md
+esDamage,0x4624e0-0x464958,"3 (52 requests, 3.0M read, 30k out)",7,5,0,0,1,14,recon/notes/reports/wf_damage_2026-12-03.md
+recon/program/code/esCSDelegate.cpp,0x45c838-0x4609f0,"4 (53 requests, 3.2M read, 28k out)",3,3,0,0,2,1,recon/notes/reports/wf_escs_2026-12-03.md
+simCameraOrbit,0x404988-0x4070d0,"1 (49 requests, 2.9M read, 30k out)",2,0,0,0,2,4,recon/notes/reports/wf_orbit_2026-12-03.md
+recon/program/code/joinDelegate.cpp,0x535478-0x537ea0,"1 (51 requests, 3.0M read, 31k out)",5,2,1,1,3,"showList, onMessage, checkSelected, readQuoted, pollMaster",recon/notes/reports/wf_join_2026-12-03.md
+recon/program/tools_wf_veh/vehicle_rp_warnEmptySlots.draft.txt,0x4679ec-0x47a7b0,"wf_veh 2026-12-03 (66 requests, 4.8M read, 33k out)",1,0,0,0,1,"0x4799f8, 0x46cdc0, 0x478f90 not worked; Vector groups 0x47a3d8.. not isolable",recon/notes/reports/wf_veh_2026-12-03.md
+Herc packUpdate (herc_p2.cpp draft),0x49ae98-0x4a4730,"wf_herc 2026-12-03 (28 requests, 1.1M read, 11k out)",0,0,0,0,1,"unpackUpdate 0x4a3c1c, initFromDefinition 0x4a1c24 not reached",recon/notes/reports/wf_herc_2026-12-03.md
+recon/program/code/simGuiProfilePack_rt1.cpp,0x4d1648-0x4d1778,"1 (37 requests, 2.5M read, 19k out)",0,0,0,0,0,"communals only (TaggedClass<GuiProfilePack>), kept by the delinker, pinned when the owner is swapped",recon/notes/reports/wf_tagged_2026-12-03.md
+recon/program/code/simCameraEasy_rt1.cpp,0x40bef4-0x40c06c,"1 (37 requests, 2.5M read, 19k out)",0,0,0,0,0,communals interleaved with type descriptors; needs DECLARE_PERSISTENT(SimCameraEasyEvent) and the file end block,recon/notes/reports/wf_tagged_2026-12-03.md
+recon/program/code/Weapon_rt1.cpp,0x49a6b8-0x49a8f4,"1 (37 requests, 2.5M read, 19k out)",0,0,0,0,0,static init 0x49a6b8 / exit 0x49a720 and TaggedClass communals; BSS ownership of 0x7204c4/0x7208c0,recon/notes/reports/wf_tagged_2026-12-03.md

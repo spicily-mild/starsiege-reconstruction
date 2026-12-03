@@ -1092,7 +1092,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x438d0c,188,Flyer::processQuery,carried:vtable-override,80,0x43b55c,vtable Flyer#9 [same-size],Flyer#9
 0x438dc8,220,,,,,,
 0x438ea4,240,,start:status,,,,
-0x438f94,56,,,,,,
+0x438f94,28,,,,,,
+0x438fb0,0,,start:extra,,,,
 0x438fcc,80,Flyer::onPreLoad,carried:vtable-sibling,75,0x43b81c,vtable Flyer#19 [same-size],Flyer#19
 0x43901c,16,,,,0x43b86c,gap [size 16/16],
 0x43902c,60,,,,,,

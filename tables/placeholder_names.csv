@@ -353,3 +353,4 @@ VehicleLab_g,SimGui::GuiVehCustController,class,waitRoomDelegate_p.h,control tag
 VehicleLab_g::setVehicle,GuiVehCustController::setVehicleFromMemory,method,waitRoomDelegate_p.h,0x4ef5f8,"waitRoomDelegate_z2, waitRoomDelegate.cpp",set the vehicle from the client's data (args were data/extra; retail: size/data),2026-12-03,152nd
 VehicleLab_g::clearVehicle,GuiVehCustController::rebuildAndSelect,method,waitRoomDelegate_p.h,0x4f10c0,"waitRoomDelegate_z2, waitRoomDelegate.cpp",called when the client has no vehicle,2026-12-03,152nd
 VehicleLab_g::setTeamFlag,GuiVehCustController::setTeamMode,method,waitRoomDelegate_p.h,0x4ef844,"waitRoomDelegate_z2, waitRoomDelegate.cpp",a team flag passed from a global,2026-12-03,152nd
+axisReset,CamAxis::sub_4843b0,function,flyer_rb1.cpp (local declaration),0x4843b0,flyer_rb1,a free reset of an Axis (tank_p1/herc_p1 stand-in); the relink binds only the member name of taggedClassESDestroyEvent.cpp,2026-12-03,153rd

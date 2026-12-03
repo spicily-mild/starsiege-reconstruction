@@ -2881,3 +2881,15 @@ addr,name,confidence,evidence
 0x50ff34,SimGui::collectIconPtrs,30,exact recon (recon/program/code/simGuiHudBase_z1q.cpp); guess from retail use
 0x5128a8,SimGui::HudMapView::onMouseMove,30,exact recon (recon/program/code/simGuiHudBase_m6q.cpp); guess from retail use
 0x512b64,SimGui::terrainHeightAt,30,exact recon (recon/program/code/simGuiHudBase_m7q.cpp); guess from retail use
+0x43762c,Flyer::resetControls,30,exact recon (recon/program/code/flyer_rb1.cpp); guess from retail use
+0x437f0c,Flyer::initialize,30,exact recon (recon/program/code/flyer_rb4.cpp); guess from retail use
+0x438098,Flyer::onAdd,30,exact recon (recon/program/code/flyer_rb4.cpp); guess from retail use
+0x438fcc,Flyer::onPreLoad,30,exact recon (recon/program/code/flyer_rb8.cpp); guess from retail use
+0x44a71c,Projectile::probeTerrain,30,exact recon (recon/program/code/projectile_rd1.cpp); guess from retail use
+0x44bd3c,Projectile::applyDamage,30,exact recon (recon/program/code/projectile_re1.cpp); guess from retail use
+0x44bec8,ssRadiusDamage,30,exact recon (recon/program/code/projectile_re2.cpp); guess from retail use
+0x4624e0,Damage::destroy,30,exact recon (recon/program/code/esDamage_rk3.cpp); guess from retail use
+0x463460,Damage::addPart,30,exact recon (recon/program/code/esDamage_rk1.cpp); guess from retail use
+0x512460,SimGui::HudMapView::issueOrder,30,exact recon (recon/program/code/simGuiHudBase_ri3.cpp); guess from retail use
+0x51279c,SimGui::HudMapView::onRightMouseDragged,30,exact recon (recon/program/code/simGuiHudBase_ri2.cpp); guess from retail use
+0x537194,SimGui::JoinDelegate::onNewContentControl,30,exact recon (recon/program/code/joinDelegate_ro2.cpp); guess from retail use

@@ -312,6 +312,7 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
 - (2026-12-02, friction) A variant round on an inline of a private header: bcc32 takes `#include "x.h"` from the include path, not from the
   source's folder, so a scratch copy of the header is ignored (16 variants came out equal before it was seen). Until `variant_sim.py` can vary a
   header, paste the header into each variant (`recon/program/tools_aiman5/turnlimit/gen.py` does it).
+- (2026-12-03, friction, wf_tagged) `class_queue.py` lists `Persistent::TaggedClass<X>` rows (communal runs: create/dump/initFields/deleting dtor + descriptor, emitted where `X::t` is defined; 0x4cf060-0x4d51bc holds ~200 GUI classes' runs) as class runs; they are no parts, they come in by `tools/communal_pins.txt` with the file that defines `t`. Mark them non-rows. A script for the `X::t` definitions and the five pin lines per class is possible (`recon/program/tools_wf_tagged/comm_bytes.py`, report wf_tagged_2026-12-03.md).
 
 ## 4. Noted, not packaged
 | item | what | when |

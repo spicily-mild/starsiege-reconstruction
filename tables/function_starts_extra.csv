@@ -285,6 +285,7 @@ addr,kind,confidence,evidence
 0x4376bc,call_target,0.9,call at 0x437722
 0x4381b4,data_ref,0.9,referenced from .data 0x6b94ac
 0x438ea4,data_ref,0.9,referenced from .data 0x6b957c
+0x438fb0,confirmed,1.0,@Flyer@sub_438fb0$qqrp7Point3F
 0x4390e4,data_ref,0.9,referenced from .data 0x6b9464
 0x4391e8,data_ref,0.9,referenced from .data 0x6b9588
 0x439244,confirmed,1.0,@hs43923c@HsAxis@get$qqrv

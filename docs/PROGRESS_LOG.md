@@ -6890,3 +6890,28 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   placement x2 (vcc), unresolved x1, 12 B in orbit x1, then ALL CHECKS PASSED: 66.827% -> 67.190% (+10,076 B; 0.85 B per 1,000 units).
   Requests (54, unreviewed): recon/notes/batch152/requests.txt. Lesson: give split agents of one class distinct PART stems
   (flyer_qa vs flyer_qb is a prefix clash with letter suffixes).
+- 153rd wf_hudbase_a: 0x50d438 fillIcon drafted at 60.4% strict (90.1% -S, try_func.py); the missing piece is retail's second `lea edi,[icon+0x10]`
+  copy source; draft in recon/program/tools_wf_hudbase_a/
+- wf_volum 2026-12-03: simVolumetric 0x74 block: dead array in inline flagsGet gives +0x74 frame only when touched (lea, 1 extra insn, block at lowest
+  slot); untouched arrays, empty-ctor objects and local classes give nothing; retail block sits right after the first local, zero code; five functions
+  stay functional
+- wf_bp 2026-12-03: main.cpp range 0x4019c4 is ESMain::start in esMain.cpp (97.9% -S, stop rule); snowfall/scrollctrl/guiSlider leftovers all at stop
+  rule in reports of 2026-12-03 (slider onRender already swapped); nothing new tried
+- 153rd workflow wf_51afb7ee-e38 (owner: next run on what the we_* reports leave NOT WORKED; `recon/notes/batch153/`: args_153.json,
+  workflow_153.js, journal_153.jsonl, candidates.txt, requests.txt; briefs of batch152 reused; stems `_ra`..`_rq`, none a prefix of
+  another): 17 sonnet matchers, 17 of 17 returned, 15.0 min, 1.66 M subagent tokens, 916 requests (swarm_runs.csv: 17 rows; its
+  `--total` was given 8560 by mistake, the harness figure is 1,659,931). First launch failed with no agent started (args not passed).
+  21 lines claimed PASS; the lead re-ran every preflight: flyer_rb1 failed (stand-in axisReset -> 0x4843b0 is bound only as
+  CamAxis::sub_4843b0 in the swapped taggedClassESDestroyEvent.cpp; fixed in flyer_rb1 with a local declaration; placeholder_names row).
+  Check 1 FAILED: esDamage_rk2 (Damage::Damage ctor lays out 400 B of communals; Damage::damage/repair unresolved) and esDamage_rk1
+  (0x463460 = swapped Weapon_p5's stand-in hudAdd; data +36 B) -> both `# parked 153rd`. Check 2: ALL CHECKS PASSED, 67.190% -> 67.500%
+  (+8,592 B). In (19): projectile_re1/re2/x2/rd1, esCSDelegate_rl1, tank_ra1, simGuiHudBase_ri1/ri2/ri3, esDamage_rk3, flyer_rc1/rc2/rc3,
+  flyer_rb1/rb2/rb6/rb7/rb8, joinDelegate_ro1. record_run.py refused wf_hudmtr and wf_nav (a row for the range exists). 36 requests
+  unreviewed: batch153/requests.txt (flyer_rb4 waits on rb7's pad byte; flyer_rb5 processEvent on a WeaponArrayMountEvent ctor in
+  Weapon.h; projectile_re2 calls 0x44bfc8 under the stand-in ssApplyRadiusDamage).
+- Beside it, 6 single agents (sonnet): wf_bp back-port: nothing left (main.cpp's range is ESMain::start, a draft in esMain.cpp at -S
+  97.9%, not swappable; snowfall/scrollCtrl leftovers at stop rule). wf_xchg: nothing new in the exchange; N-082 confirms R-050.
+  wf_req: `recon/notes/batch152/requests_triage.md` (25 APPLY, 10 DROP, 10 UNSURE, 6 done, 3 pin/rename; apply order inside).
+  wf_tagged: TaggedClass<X> queue rows are communal runs, not parts (WORK_PACKAGES §4a line). wf_volum: simVolumetric 0x74 B frame =
+  a 116 B dead slot above the flagsGet temp; a touched dead array in inline flagsGet gives the size but one extra lea; stop rule.
+  wf_fear (consoleCallback scout) still running at this commit.
