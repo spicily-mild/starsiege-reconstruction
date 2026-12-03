@@ -1,0 +1,48 @@
+# Tools
+
+## Copied (in `tools/`; adapted from a private project; paths are arguments)
+Python 3 standard library plus `capstone` (`pip install capstone`). Run with `python3 -I`. They read objects and exes only.
+
+| file | what it does |
+|---|---|
+| `borland_omf.py` | module only; no command line. Reads bcc32 OMF objects (LNAMES, SEGDEF, EXTDEF, Borland COMDEF virtual segments, PUBDEF/LPUBDEF, LEDATA, LIDATA, FIXUPP with threads) into segment bytes, fixup masks, fixups with targets and publics; reads PE sections. |
+| `objdis.py OBJ [SYM] [--head N] [--communals]` | disassembles an object's functions with fixup targets named (objdump cannot read Borland OMF). |
+| `funcdiff.py OBJ SYM EXE ADDR [SIZE] [-s\|-S] [--slots] [-C N]` | aligned compiled-vs-target diff of one function, fixups masked, addresses normalised; prints only differing hunks, a similarity, or the stack-slot table. Exit 0 when identical after normalisation, 1 when different. |
+| `try_func.py SRC SYM EXE ADDR [SIZE] [-s\|-S] --bcc CMD [--flags F] [-I DIR].. [--from-parent]` | compile one file and compare one function; verdict on the first line (`SAME-SHAPE`, `DIFF n%`, `REGISTERS-ONLY`/`SLOTS-ONLY` with the strict figure, `COMPILE-ERROR`, `NO-SYMBOL`). |
+
+**Changes against the private versions** (the private and kit versions were run side by side on the project's objects;
+the run's command and counts were not recorded):
+- paths are arguments (exe, compiler command, include folders, output folder); no project tables. The target extent is
+  an argument (default: the compiled length), not looked up.
+- trailing padding is stripped before masking, not after: a function ending in an instruction whose last bytes are a
+  fixup (an assembler module ending in `jmp [table]`) is no longer cut short.
+- address normalisation uses the exe's own image range instead of a fixed base.
+- dropped: the type-descriptor check (needs the project's RTTI table: it compared each `dynamic_cast`/`typeid` descriptor
+  reference with the target's dword, gate 800 references, 0 false alarms; worth rebuilding from your exe's RTTI), and the
+  automatic placement of a function by name.
+- added: functions in communals (virtual segments) can be named as the symbol (bcc32 5.3 puts every function there).
+- `try_func.py` default flags are the private project's calibrated switches; pass your own with `--flags` or `$BCC_FLAGS`.
+
+Not verified in the kit form: LIDATA expansion (rare in bcc32 output; parsed by the spec, not tested on a real record),
+16-bit-only segments, objects from compilers other than bcc32 5.2/5.3.
+
+## Not copied (they depend on the private project's tables and link set-up); what they do
+- **Per-file report**: places every public function of an object in the target (unique exact byte match with
+  fixups as wildcards; then the names table; then contiguity: after a matching function the next starts at the same
+  distance; then source order between placed neighbours when counts agree) and scores each. Extents run to the next public,
+  so static functions count with the function before them; the target extent is taken to the next placed function.
+  Validation: all 24 C++ files of the link list at the time reported 100% exact; no wider claim.
+- **Preflight**: the four checks of MATCHING_METHOD.md section 4.
+- **Status update / figures**: rewrite the figures block of the status page from the
+  tools' own output after a passing full relink (no number is retyped).
+- **Work-list audit**: every unstarted function must be in exactly one work list; whatever no list shows
+  is printed as blind bytes (bookkeeping: the bucket sum is asserted equal to the unstarted total on every run). Also
+  compares the functions named in the target against a second size estimate (source function count, symbols of another
+  build) and flags files whose range probably ends early: on the files already matched, 34 of 45 truly-short ranges were
+  flagged, 2 of 93 false flags; a hint list, not a size.
+- **Delinker and relink**: cut the target exe into OMF objects around the matched
+  files, link everything with ILINK32, compare with the masks of OBJECT_AND_LINKER_QUIRKS.md L5. Its devices for O3, O3b and
+  mid-dword data are described in MATCHING_METHOD.md section 3.
+- **Variant scorer and permuter**: write spellings from a template, compile
+  each, score strictly, print one table.
+- **RTL module scan** and **calibration**: TOOLCHAIN_IDENTIFICATION.md sections 3 and 4.
