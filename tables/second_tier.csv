@@ -84,9 +84,8 @@ addr,size,source,file,symbol
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
 0x519350,645,recon,simGuiHudShields,@SimGui@HudMtrShields@$bctr$qqrv
 0x51a4e8,924,recon,simGuiHudShields,@SimGui@HudMtrShields@makeLabels$qqrff
-0x51fab4,345,recon,simGuiHud,@SimGui@HudMtrWeapDisplay@$bctr$qqrv
+0x51aed8,397,recon,simGuiHudAimRet,@SimGui@HudMtrAimReticle@$bctr$qqrv
 0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv
-0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
 0x53e8ac,29,twin,job11,J11P53e8ac::step
 0x5424e4,109,recon,debriefDelegate,@SimGui@DebriefDelegate@$bctr$qqrv

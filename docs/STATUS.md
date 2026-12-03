@@ -1,7 +1,7 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-12-03, 154th): 152nd triage applied (3 lines in, 67.507%); consoleCallback 0x4afd38 drafted whole (`fearPlugin_cc.cpp` + `fearCC/*.inc`, 45.4% strict, 26 cases exact; reports cc_* and PROGRESS_LOG 154th). 153rd requests: `batch153/requests_triage.md` is grep-only, re-check before use.**
 **Owner, 2026-12-03: the many-agent opt-in stands.** Next run: `recon/notes/batch153/workflow_153.js` + args_153.json-style items.
-**Skill to load:** `starsiege-only` (one at a time: 0a. `recon/notes/batch152/requests_triage.md` (25 APPLY, in its order; the 3 parked vehCustController_q lines pass the preflight now: one real check each); 0. the wd_* reports' REQUEST lines (header changes, pins) and the two new blockers rows; 1. left of wi_int's list (`recon/notes/reports/wi_int_2026-12-03.md`): turret_x5 (bss overlap with aiManeuver_p49), vehCustController_x3/x4/x6 (data overlap with p8c), guiTabCtrl_x2 (shares a literal dword with x1; gap 0x4f3a20 only `functional`), simGuiCombo_x1 (GuiComboBox dtor/getClass names, data +664), simCameraFly_x3 (linked 88 B early); 2. blockers.csv: joinDelegate_p4 with its pin; 3. the `REQUEST:` lines of `recon/notes/batch150/candidates.txt`; 4. `record_run.py` refused vehaip2j, wb_projectile2, wf_hudmtr, wf_nav; wi_int has no row; 5. lab R-054 (0x51ca50 drawing).
+**Skill to load:** `starsiege-only` (1. consoleCallback Next 4b: the 5 stub cases + cc_* header requests; 2. R13 fix: move vehCustController_p8c's 0x6d9098 array definition to an earlier part, then q1-q3; 3. showList 99.2% (servers kept in memory); 4. re-check `batch153/requests_triage.md`; 5. wi_int list, joinDelegate_p4 pin, lab R-054).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
@@ -12,7 +12,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - status table: functions: functional 75, lib 701, matching 11880, unstarted 3403
 - status table: BYTES matching: 1872828 of 2774280 reconstructable (67.507%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 144 functions, 37129 B; twins (same shape) 15 functions, 1049 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 143 functions, 36939 B; twins (same shape) 15 functions, 1049 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 170, same order as retail: 166
 <!-- figures:end -->

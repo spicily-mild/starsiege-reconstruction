@@ -215,6 +215,7 @@ Gate: a fresh session given only the start page reaches ALL CHECKS PASSED and na
 owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
+- (154th) A workflow's long sequential chain shows nothing on the lead's screen for 40 min (owner noticed): say the expected length and point to `/workflows` at launch; chain header agents only when they share headers.
 - DONE 2026-12-03 (150th): one SS_WORK per agent (`try_func.py` follows SS_WORK; briefs recon/notes/batch150/brief_*.txt; 29 agents ran beside the lead's checks without a collision).
 - (150th) `swap_preflight.py` passes a part whose call or dynamic_cast goes to the wrong target (fixup targets are masked: simCameraOrbit_p9.new, vehicle_m4a2) and a part that defines a function swapped callers reach under a stand-in name (esDamage_p2x1); `name_conflicts.py` sees the second only after a build. Build when a round of integration is blocked on it.
 Each item is small, self-contained and low on tokens; take one, finish it with its check, commit, then the next. Add new ones
