@@ -11,7 +11,7 @@
 #include <ts_CelAnimMesh.h>
 #include <ts_material.h>
 
-#include "code/esDamage_q.h"
+#include "esDamage.h"
 struct DamageName { int id; const char *name; };
 extern char partNodeNames[0x37][32];   // esDamage_p1.cpp (0x6c5138)
 

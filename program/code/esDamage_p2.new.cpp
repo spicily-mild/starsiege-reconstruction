@@ -375,7 +375,7 @@ int Damage::findPart(DamageHit *hit, int key)
 
 
 // 0x462e44: repairs (amount > 0) or damages (amount < 0) the main parts in turn; true when something changed
-bool Damage::adjustAll(bool flag, int unused, float amount)
+bool Damage::adjustAll(bool flag, float amount)
 {
    if (needsLink)
       resolve();
@@ -724,7 +724,7 @@ void ESDamage::build(bool a, bool b, Vector<LinkDef> *links, Vector<PartDef> *de
 }
 
 // 0x463cfc (slot 6): sets a part's health from a byte fraction
-void ESDamage::setHealth(Component *c, unsigned v)
+void ESDamage::setHealth(Component *c, unsigned char v)
 {
    if ((char)v == 0)
    {
@@ -743,7 +743,7 @@ void ESDamage::setHealth(Component *c, unsigned v)
 }
 
 // 0x463d68 (slot 7): sets the health and repaints the part by the health band it moved into
-void ESDamage::setHealthColor(Component *c, unsigned v, unsigned char other)
+void ESDamage::setHealthColor(Component *c, unsigned char v, unsigned char other)
 {
    float f0, f1, f2;
    if (c->material == -1)
@@ -915,6 +915,8 @@ DamageBytes ESDamage::packBytes()
    }
    return out;
 }
+
+inline DamageBytes::DamageBytes(int n) { bytes = new char[count = n]; }   // 0x463904 (out of line in retail; after its first use, see esDamage.h)
 
 // 0x464630 (GUESS 0.2): applies the bytes of packBytes
 void ESDamage::unpackBytes(DamageBytes *in)

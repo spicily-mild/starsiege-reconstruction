@@ -160,7 +160,12 @@ public:
    void addProfile(int key, DamageShapeOwner *owner);   // 0x462f20
    bool applyHit(DamageHit *hit, int key, float amount);          // 0x462b94
    int findPart(DamageHit *hit, int key);            // 0x462d84
-   bool adjustAll(bool flag, int unused, float amount);   // 0x462e44
+   // 0x462e44 (R35, 154th): retail reads edx = flag (saved to [ebp-1]) and the float at [ebp+8]; ecx is never read, so there is no
+   // middle argument (was `int unused`; the callee bytes are the same, ecx is simply not loaded by the callers)
+   bool adjustAll(bool flag, float amount);
+   // the Vehicle code clears the destroyed list itself (retail `mov dword ptr [edi+0x26c],0` = Vehicle +0x234 damage, +0x38
+   // destroyedParts, Vector count at +0): an inline accessor, name a GUESS (0.2; sources.py adjustAll/destroyedParts: recon only)
+   void clearDestroyed() { destroyedParts.clear(); }
    void removePart(int id);                          // 0x463164
    void addPart(Component *);                        // 0x463460
    Component *addPart(int id, int kind, int field8, int armorOf, float health, int tag);   // 0x463538
@@ -171,9 +176,13 @@ public:
 // a byte buffer of part health values (GUESS 0.2; ctor 0x463904, destructor 0x4638dc)
 struct DamageBytes
 {
-   char count;
+   // R26 (154th): retail ctor 0x463904 stores bl to [esi] and passes `xor eax,eax; mov al,bl` to new: the count is unsigned char and
+   // new takes the stored count; the caller packBytes 0x4645c8 passes a whole int in edx. The ctor is out of line in retail
+   // (called, not expanded): it is defined `inline` in esDamage.cpp after its first use (packBytes), so Borland cannot expand it
+   // (sources.py DamageBytes: recon only, no Tribes/fork/debug-build name)
+   unsigned char count;
    char *bytes;
-   DamageBytes(char n) { count = n; bytes = new char[n]; }
+   DamageBytes(int n);
    ~DamageBytes() { delete[] bytes; }
 };
 // the part table a vehicle type gives ESDamage::build (stride 0x14) and its armor link table (stride 0xc); GUESS names
@@ -190,8 +199,9 @@ public:
    void resolve();                                        // slot 0, 0x463aac
    void onAdd(Component *);                               // slot 1, 0x463920
    void destroy(Component *);                             // slot 5, 0x46397c
-   virtual void setHealth(Component *, unsigned fraction);              // slot 6, 0x463cfc
-   virtual void setHealthColor(Component *, unsigned fraction, unsigned char other);   // slot 7, 0x463d68
+   // R25 (154th): fraction is a byte: retail 0x463d02 `test cl,cl` and the callers load cl (`mov cl, 0x3f`); taken from esDamage_q.h
+   virtual void setHealth(Component *, unsigned char fraction);              // slot 6, 0x463cfc
+   virtual void setHealthColor(Component *, unsigned char fraction, unsigned char other);   // slot 7, 0x463d68
    virtual void setStates(unsigned);                      // slot 8, 0x464710
 
    void build(bool a, bool b, Vector<LinkDef> *links, Vector<PartDef> *defs);   // 0x463b08

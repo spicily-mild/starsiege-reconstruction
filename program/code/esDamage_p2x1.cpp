@@ -18,7 +18,7 @@ extern float damageLastRepairRest;
 extern bool damageMaterialsReady;
 
 // 0x462e44: repairs (amount > 0) or damages (amount < 0) the main parts in turn; true when something changed
-bool Damage::adjustAll(bool flag, int unused, float amount)
+bool Damage::adjustAll(bool flag, float amount)
 {
    if (needsLink)
       resolve();
