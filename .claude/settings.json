@@ -60,7 +60,6 @@
       "Bash(.venv/bin/python scripts/obj_externs.py *)"
     ],
     "deny": [
-      "Bash(git push*)",
       "Edit(//home/olli/claude/starsiege-preservation/**)",
       "Edit(//mnt/c/starsiege-scripting/**)",
       "Edit(//mnt/c/starsiege_inbox/**)",
