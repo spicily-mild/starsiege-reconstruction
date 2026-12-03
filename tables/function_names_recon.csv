@@ -2856,3 +2856,28 @@ addr,name,confidence,evidence
 0x547080,SimGui::SmkCinDelegate::onAdd,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
 0x5470bc,SimGui::SmkCinDelegate::onNewContentControl,20,"draft, not exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use"
 0x44db44,Projectile::loadShape,30,exact recon (recon/program/code/projectile_zb2.cpp); guess from retail use
+0x4054ac,SimCameraOrbit::processQuery,30,exact recon (recon/program/code/simCameraOrbit_p3_q.cpp); guess from retail use
+0x405610,SimCameraOrbit::updateAxes,30,exact recon (recon/program/code/simCameraOrbit_p4_q.cpp); guess from retail use
+0x43777c,Flyer::tick,30,exact recon (recon/program/code/flyer_qc.cpp); guess from retail use
+0x438348,Flyer::inspectWrite,30,exact recon (recon/program/code/flyer_qd.cpp); guess from retail use
+0x438d0c,Flyer::processQuery,30,exact recon (recon/program/code/flyer_qe.cpp); guess from retail use
+0x442e20,Turret::fnResolve,30,exact recon (recon/program/code/turret_q2.cpp); guess from retail use
+0x443054,Turret::processArguments,20,"draft, not exact recon (recon/program/code/turret_q4.cpp); guess from retail use"
+0x44347c,Turret::onAdd,30,exact recon (recon/program/code/turret_q1.cpp); guess from retail use
+0x443510,Turret::onRemove,30,exact recon (recon/program/code/turret_q1.cpp); guess from retail use
+0x448ab0,Projectile::stopSound,30,exact recon (recon/program/code/projectile_q2.cpp); guess from retail use
+0x44b9ec,Projectile::canExplode,30,exact recon (recon/program/code/projectile_q3.cpp); guess from retail use
+0x450b0c,StaticShape::buildContainerBox,30,exact recon (recon/program/code/staticShape_q3.cpp); guess from retail use
+0x463cfc,ESDamage::setHealth,30,exact recon (recon/program/code/esDamage_q1.cpp); guess from retail use
+0x46d2b8,VehicleCollisionImage::VehicleCollisionImage,30,exact recon (recon/program/code/vehicle_qa.cpp); guess from retail use
+0x46d2f4,VehicleCollisionImage::~VehicleCollisionImage,30,exact recon (recon/program/code/vehicle_qa.cpp); guess from retail use
+0x46d350,VehicleCollisionImage::collide,30,exact recon (recon/program/code/vehicle_qa.cpp); guess from retail use
+0x46d460,VehicleCollisionImage::setup,30,exact recon (recon/program/code/vehicle_qa.cpp); guess from retail use
+0x46d630,VehicleCollisionImage::setupCapsule,30,exact recon (recon/program/code/vehicle_qa.cpp); guess from retail use
+0x4973fc,WeaponArray::setMultiplier,30,exact recon (recon/program/code/Weapon_p17_q.cpp); guess from retail use
+0x497750,WeaponCollisionImage::collide,30,exact recon (recon/program/code/Weapon_p17_qb.cpp); guess from retail use
+0x49b26c,Herc::processEvent,30,exact recon (recon/program/code/herc_qa.cpp); guess from retail use
+0x50fec0,SimGui::collectIcons,30,exact recon (recon/program/code/simGuiHudBase_z1q.cpp); guess from retail use
+0x50ff34,SimGui::collectIconPtrs,30,exact recon (recon/program/code/simGuiHudBase_z1q.cpp); guess from retail use
+0x5128a8,SimGui::HudMapView::onMouseMove,30,exact recon (recon/program/code/simGuiHudBase_m6q.cpp); guess from retail use
+0x512b64,SimGui::terrainHeightAt,30,exact recon (recon/program/code/simGuiHudBase_m7q.cpp); guess from retail use

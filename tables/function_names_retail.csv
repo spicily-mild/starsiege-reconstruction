@@ -2003,7 +2003,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x46d2b8,60,,,,0x470410,gap [size 60/60],
 0x46d2f4,92,VehicleCollisionImage::SimCollisionImage_vfunc_0,carried:vtable-slot,70,0x47044c,gap [size 92/92],VehicleCollisionImage#0
 0x46d350,272,VehicleCollisionImage::SimCollisionImage_vfunc_1,carried:vtable-slot,70,0x4704a8,vtable VehicleCollisionImage#1 [same-size],VehicleCollisionImage#1
-0x46d460,612,,,,0x4705b8,strings,
+0x46d460,464,,,,0x4705b8,strings,
+0x46d630,0,,start:extra,,,,
 0x46d6c4,1040,Vehicle::inspectRead,carried:vtable-override,80,0x47081c,vtable Vehicle#11 [same-size],Vehicle#11
 0x46dad4,1696,Vehicle::inspectWrite,carried:vtable-override,80,0x470c2c,vtable Vehicle#12 [same-strings],Vehicle#12
 0x46e174,3420,Vehicle::SimNetObject_vfunc_27,carried:vtable-slot,70,0x4712cc,vtable Herc#27 [same-size],Vehicle#27
@@ -2658,7 +2659,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x49766c,92,,,,,,
 0x4976c8,96,,,,,,
 0x497728,40,,start:status,,,,
-0x497750,96,,,,,,WeaponCollisionImage#1
+0x497750,16,,,,,,WeaponCollisionImage#1
+0x497760,80,,start:status,,,,
 0x4977b0,24,,start:status,,,,
 0x4977c8,0,,start:extra,,,,
 0x4977d0,0,,start:extra,,,,

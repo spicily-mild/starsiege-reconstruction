@@ -6872,3 +6872,21 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   family range: we_veh_a/b (Vehicle split at 0x470e00), we_flyer_a/b (split at 0x43cd00), we_tank, we_hudmtr, we_hudbase, we_proj,
   we_escs, we_turret, we_weapon, we_damage, we_orbit, we_vcc, we_herc, we_nav, we_static, we_join. New parts end in `_q`.
   Reports recon/notes/reports/we_*_2026-12-03.md. Families chosen by `class_queue.py --all` (small open bytes, largest first).
+- 152 we_damage: esDamage q1/q2/q3 parts (setHealth, write/readStates+setStates, resolve) exact; setHealth/setHealthColor take unsigned char (header
+  request); DamageBytes ctor int, out of line
+- 152nd we_escs: esCSDelegate q1/q3/q4(p4+onAdd+p5)/q5 preflight PASS; onAdd and serverPingTimeout newly exact
+- 152nd workflow done (18 of 18 returned, 16.3 min, 1.77 M subagent tokens, 967 requests, 11,885k cost units; tables/swarm_runs.csv,
+  bytes per agent not filled: the agents kept no swaps copy). 31 lines claimed PASS; the lead re-ran every preflight.
+  Lead fixes: we_flyer_a and we_flyer_b both wrote flyer_qb.cpp and flyer_q.h (the lead's PART names flyer_qa/flyer_qb collided with
+  flyer_a's qa..qf). flyer_b's draft is now flyer_qg.cpp/flyer_qg.h; flyer_a's header came back from work/we_flyer_a/code and its
+  flyer_qb.cpp (0x43c3cc) from its transcript. esCSDelegate_q4 REPLACES the p4 and p5 lines (adds onAdd 0x45e57c). Stand-ins in
+  esCSDelegate_q1/q3/q4/q5 -> setHostilityTeamPlay 0x4195d4, setHostilityAll 0x4195f4, clearObject3 0x4022d4 (the preflight
+  passed them; the relink did not resolve them).
+  Parked (tools/swaps.txt `# parked 152nd`): vehCustController_q1/q2/q3 (data order against p8c 0x6d9098, as wi_int x3/x4/x6),
+  projectile_q1 (0x4487dc is Projectile::findDef; swapped callers use the free stand-in sub_4487dc(int) from vehicle_p.h/esDamage.h),
+  simCameraOrbit_p4_q (calls 0x404460, the orbit file's own axis getter; CamAxis::get binds to 0x4839ec).
+  In (27 lines): tank_q1, vehicle_qa, flyer_qa/qb/qc/qd/qe, Weapon_p10_q/p17_q/p17_qb, simGuiHudBase_z1q/m6q/m7q, esDamage_q1/q2/q3,
+  esCSDelegate_q1/q3/q4/q5, simCameraOrbit_p3_q/q2, projectile_q2/q3, turret_q3, staticShape_q1/q3, herc_qa/qc. Five checks:
+  placement x2 (vcc), unresolved x1, 12 B in orbit x1, then ALL CHECKS PASSED: 66.827% -> 67.190% (+10,076 B; 0.85 B per 1,000 units).
+  Requests (54, unreviewed): recon/notes/batch152/requests.txt. Lesson: give split agents of one class distinct PART stems
+  (flyer_qa vs flyer_qb is a prefix clash with letter suffixes).
