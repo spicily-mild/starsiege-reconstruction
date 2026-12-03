@@ -2994,8 +2994,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4ad994,,class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle::OrderGuard::Vehicle+Vehicle::OrderAttack::Vehicle+Vehicle::OrderRetreat::Vehicle,768,unstarted,,0,,,0
 0x4adc94,,class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle::OrderGuard::Vehicle+Vehicle::OrderAttack::Vehicle+Vehicle::OrderRetreat::Vehicle,128,unstarted,,0,,,0
 0x4add14,DropPod::~DropPod,class:DropPod,56,unstarted,,0,,,0
-0x4add4c,DropPod::onAdd,class:DropPod,520,unstarted,,0,,,0
-0x4adf54,,class:DropPod,104,unstarted,,0,,,0
+0x4add4c,DropPod::onAdd,class:DropPod,520,matching,100.0,0,,integration-relink,0
+0x4adf54,,class:DropPod,104,matching,100.0,0,,integration-relink,0
 0x4adfbc,DropPod::onDeleteNotify,class:DropPod,24,matching,100.0,0,,integration-relink,0
 0x4adfd4,,class:DropPod,432,matching,100.0,0,,integration-relink,0
 0x4ae184,,class:DropPod,24,matching,100.0,0,,integration-relink,0
@@ -3066,7 +3066,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4bc124,,class:SimDebrisCloud::Database,16,matching,100.0,0,,integration-relink,0
 0x4bc134,ESShapeInstance::render,class:ESShapeInstance,36,matching,100.0,0,,integration-relink,0
 0x4bc158,,class:ESShapeInstance,240,unstarted,,0,,,0
-0x4bc248,,class:ESShapeInstance,160,unstarted,,0,,,0
+0x4bc248,,class:ESShapeInstance,160,matching,100.0,0,,integration-relink,0
 0x4bc2e8,,class:ESShapeInstance,72,unstarted,,0,,,0
 0x4bc330,,class:ESShapeInstance,580,unstarted,,0,,,0
 0x4bc574,,class:ESShapeInstance,216,matching,100.0,0,,integration-relink,0
@@ -6952,7 +6952,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x530c4c,,class:SimGui::RecruitDelegate,96,unstarted,,0,,,0
 0x530cac,SimGui::RecruitDelegate::onAdd,class:SimGui::RecruitDelegate,76,unstarted,,0,,,0
 0x530cf8,SimGui::RecruitDelegate::SimGui::Delegate_vfunc_29,class:SimGui::RecruitDelegate::SimGui,200,unstarted,,0,,,0
-0x530dc0,SimGui::RecruitDelegate::vfunc_32,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,172,unstarted,,0,,,0
+0x530dc0,SimGui::RecruitDelegate::vfunc_32,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,172,matching,100.0,0,,integration-relink,0
 0x530e6c,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,8,unstarted,,0,,,0
 0x530e74,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,24,matching,100.0,0,,integration-relink,0
 0x530e8c,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,8,matching,100.0,0,,integration-relink,0
@@ -6969,9 +6969,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x530ffc,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,92,unstarted,,0,,,0
 0x531058,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,80,unstarted,,0,,,0
 0x5310a8,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,104,unstarted,,0,,,0
-0x531110,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,808,unstarted,,0,,,0
-0x531438,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,344,unstarted,,0,,,0
-0x531590,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,192,unstarted,,0,,,0
+0x531110,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,808,matching,100.0,0,,integration-relink,0
+0x531438,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,344,matching,100.0,0,,integration-relink,0
+0x531590,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,192,matching,100.0,0,,integration-relink,0
 0x531650,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,676,unstarted,,0,,,0
 0x5318f4,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,164,unstarted,,0,,,0
 0x531998,,class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,24,unstarted,,0,,,0
@@ -7149,7 +7149,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x53e130,,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,88,matching,100.0,0,,integration-relink,0
 0x53e188,,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,72,matching,100.0,0,,integration-relink,0
 0x53e1d0,,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,28,matching,100.0,0,,integration-relink,0
-0x53e1ec,,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,464,unstarted,,0,,,0
+0x53e1ec,,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,464,matching,100.0,0,,integration-relink,0
 0x53e3bc,,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,320,matching,100.0,0,,integration-relink,0
 0x53e4fc,SimGui::WaitRoomDelegate::SimGui::Delegate_vfunc_27,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,256,unstarted,,0,,,0
 0x53e5fc,SimGui::WaitRoomDelegate::SimGui::Delegate_vfunc_28,class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,612,unstarted,,0,,,0
@@ -7372,10 +7372,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x549850,,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,1276,unstarted,,0,,,0
 0x549d4c,,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,204,matching,100.0,0,,integration-relink,0
 0x549e18,,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,364,matching,100.0,0,,integration-relink,0
-0x549f84,SimGui::InputConfigDelegate::onAdd,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,60,unstarted,,0,,,0
-0x549fc0,SimGui::InputConfigDelegate::SimGui::Delegate_vfunc_29,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,52,unstarted,,0,,,0
-0x549ff4,SimGui::InputConfigDelegate::SimGui::Delegate_vfunc_27,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,268,unstarted,,0,,,0
-0x54a100,SimGui::InputConfigDelegate::SimGui::Delegate_vfunc_28,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,216,unstarted,,0,,,0
+0x549f84,SimGui::InputConfigDelegate::onAdd,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,60,matching,100.0,0,,integration-relink,0
+0x549fc0,SimGui::InputConfigDelegate::SimGui::Delegate_vfunc_29,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,52,matching,100.0,0,,integration-relink,0
+0x549ff4,SimGui::InputConfigDelegate::SimGui::Delegate_vfunc_27,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,268,matching,100.0,0,,integration-relink,0
+0x54a100,SimGui::InputConfigDelegate::SimGui::Delegate_vfunc_28,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,216,matching,100.0,0,,integration-relink,0
 0x54a1d8,,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,48,unstarted,,0,,,0
 0x54a208,,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,28,unstarted,,0,,,0
 0x54a224,,class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,156,unstarted,,0,,,0

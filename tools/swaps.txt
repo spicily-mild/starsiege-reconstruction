@@ -531,7 +531,6 @@ recon/program/code/inputConfigDelegate_p1.cpp 547c48 6e68e4
 recon/program/code/waitRoomDelegate_p1.cpp 53bb40
 recon/program/code/waitRoomDelegate_p2.cpp 53c070
 recon/program/code/waitRoomDelegate_p3.cpp 53dbc8
-recon/program/code/waitRoomDelegate_p5.cpp 53e040
 recon/program/code/waitRoomDelegate_p6.cpp 53e3bc
 recon/program/code/hudManager_p1.cpp 508aa0 6dc274
 recon/program/code/hudManager_p2.cpp 508e54 6dc5c8
@@ -1177,11 +1176,11 @@ recon/program/code/Weapon_p1a.cpp 495354
 recon/program/code/esShapeInstance_x1.cpp 4bc784
 recon/program/code/inputConfigDelegate_x1.cpp 54862c 6e6a84
 recon/program/code/inputConfigDelegate_x2.cpp 549480
-recon/program/code/inputConfigDelegate_x3.cpp 549d4c 6e6ab0
+recon/program/code/inputConfigDelegate_x6.cpp 549d4c 6e6ab0
 recon/program/code/simCameraEasy_x1.cpp 40b41c
 recon/program/code/simCameraEasy_x2.cpp 40b570
 recon/program/code/simCameraEasy_x4.cpp 409860
-recon/program/code/waitRoomDelegate_x1.cpp 53def4 6e53d6
+recon/program/code/waitRoomDelegate_x3.cpp 53def4 6e53d6
 recon/program/code/simGuiPlayerSummaryCtrl.cpp 4da688 6d6273
 recon/program/code/vehicle_p2j.cpp 47dae4
 # parked (2026-12-03: needs @$xt$8StreamIO 460b60 and @$xt$9BitStream 460ae4 from its own range, but pinning them moves the engine files after volstrm by -80/-40 B (retail has a second copy there); preflight PASS, all functions exact): recon/program/code/esCSDelegate_p2.cpp 45fa54 6c442c
@@ -1223,3 +1222,7 @@ recon/program/code/turret_x15.cpp 442f84
 recon/program/code/esNavMarkerFp_x1.cpp 48ac3c
 recon/program/code/esNavMarkerFp_x2.cpp 48add8
 recon/program/code/simCameraEasy_x3.cpp 40a1cc 6b53c2
+recon/program/code/dropPod_x1.cpp 4add4c
+recon/program/code/esShapeInstance_x2.cpp 4bc248
+recon/program/code/recruitDelegate_x1.cpp 530dc0 6e2220
+recon/program/code/hostDelegate_x1b.cpp 531110
