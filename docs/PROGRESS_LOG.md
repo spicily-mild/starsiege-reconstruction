@@ -6964,3 +6964,16 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   generic form, matching method, standalone try_func/funcdiff/objdis + borland_omf.py; two leak/accuracy reviews applied). Local only; owner
   decisions open (STATUS). Not shared anywhere. swarm_cost.py: counts a list-valued `exact` (155th schema).
 - Push: main pushed; the recon push was refused by the auto-mode classifier twice (owner to run it).
+
+## 2026-12-03 (156th): Borland kit split out into its own repo (owner: "option 1")
+- `share/borland_kit/` copied (sha256 checked from disk, 10 files) to `../borland_kit` (own git repo, no history, no remote, same local
+  git identity as this repo), then removed here; `tools/backup_repos.sh` now bundles it too. The TASM switch line (Tribes build file)
+  is dropped (owner question 3, read as the recommendation).
+- wf_bb911680-5d3 (17 agents, 493k): a fresh leak/accuracy review and a standalone test of the four tools, each finding re-checked by a
+  skeptic; 11 of 14 confirmed and applied (kit 119623e): funcdiff cut short a function ending in a fixup (`jmp [table]`, 98.6% -> 100%
+  on _GFXRenderSpanUV), find() let communals (type descriptors, local-class members) make a substring ambiguous, try_func NO-SYMBOL now
+  lists candidates; C67/C84 tags; three wording fixes; TOOLS.md synopsis. objdis output byte-identical to ours on 5 objects; funcdiff
+  agrees with ours on 71 functions. Rejected: author identity in the commit (owner's own; his call before any push), `getClassName`
+  (generic), a figure source. Open for the owner: the bcc32 base switch line is the same makefile's CPPFLAGS (minus -v/-D); kept,
+  the kit now says which switches were pinned and that -V -P -tWE were not measured.
+- docs/BORLAND_QUIRKS.md C67: the merged row repaired (the "Further example" had landed in the id cell).

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.
+# Back up the committed history of the repos (this one, the private recon/ and ../borland_kit, the Borland kit split out 2026-12-03) as git bundles outside the WSL disk image.
 # usage: sh tools/backup_repos.sh [OUTDIR=/mnt/c/starsiege_backup/reconstruction]
 # Keeps the last 10 bundles of each repo. The folder C:\starsiege_backup is shared with the two other projects: this script writes and
 # prunes only in its own subfolder and only files named <repo>_YYYYMMDD_HHMM.bundle, so it can never delete another project's backup. Restore: git clone OUTDIR/<name>.bundle <dir>.
@@ -11,8 +11,9 @@ OUT=${1:-/mnt/c/starsiege_backup/reconstruction}
 case "$OUT" in *OneDrive*|*Desktop*|*Documents*) echo "refusing a cloud-synced folder: $OUT"; exit 1;; esac
 mkdir -p "$OUT"
 STAMP=$(date +%Y%m%d_%H%M)
-for repo in . recon; do
-  name=$( [ "$repo" = . ] && echo starsiege || echo recon )
+for repo in . recon ../borland_kit; do
+  case "$repo" in .) name=starsiege;; recon) name=recon;; *) name=borland_kit;; esac
+  [ -d "$repo/.git" ] || { echo "$name: no repo at $repo, skipped"; continue; }
   # set -e ended the script silently here once (2026-11-23: a bit-flipped loose object); say why and how to repair
   if ! git -C "$repo" bundle create "$OUT/${name}_$STAMP.bundle" --all 2>"$OUT/.${name}_bundle_err"; then
     echo "BACKUP FAILED for $name:"; cat "$OUT/.${name}_bundle_err"; rm -f "$OUT/${name}_$STAMP.bundle"
