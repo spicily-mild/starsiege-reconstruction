@@ -1,0 +1,2 @@
+#include "Weapon.h"
+Persistent::TaggedClass<WeaponArrayMountEvent> WeaponArrayMountEvent::t(0x44a);

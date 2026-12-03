@@ -1,0 +1,13 @@
+#include <tvector.h>
+struct RecA { int a, b; };
+struct RecB { int a[8]; };
+struct RecC { int a, b; };
+struct RecD { char c; };
+struct RecE { int a, b; };
+struct Holder {
+   Vector<RecA> a; Vector<RecB> b; Vector<RecC> c; Vector<RecD> d; Vector<RecE> e;
+   Holder(); ~Holder(); void grow();
+};
+Holder::Holder() {}
+Holder::~Holder() {}
+void Holder::grow() { a.setSize(3); b.setSize(3); c.setSize(3); d.setSize(3); e.setSize(3); }

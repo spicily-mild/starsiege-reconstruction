@@ -1,0 +1,54 @@
+// SCOUT DRAFT 2026-12-03 (wf_fear): a cut-down ESBasePlugin::consoleCallback, to show the case shape of retail 0x4afd38 can be reproduced.
+// Head: 0x4afd38-0x4afe7d; cases only squawkChatEnabled (114, retail 0x4b0119), resetSimTimer (4, 0x4b02dc), forceFrameRender (14, 0x4b269d).
+#include "fearPlugin_p.h"
+#include <string.h>
+#include "simBase.h"
+#include "simGame.h"
+#include "PlayerManager.h"
+#include <typeinfo.h>
+
+inline PlayerManager *findPlayerManager(SimManager *m)
+{
+   return dynamic_cast<PlayerManager *>(m->findObject(0x273));
+}
+extern void clearObject3();   // 0x4022d4
+#define EQ(m) ((SimEventQueue *)((char *)(m) + 0x70))   // DRAFT ONLY: SimManager::eventQueue is private in simBase.h; retail reaches +0x70 from the plugin (needs a public accessor / friend: header request)
+static const char *redbook = "redbook";   // 0x6c9a34
+bool squawkChat;
+static bool cdFlag = false;    // 0x6c9a40
+bool isMultiplayerFlag;       // 0x74d85c (GUESS name 0.2: the byte read by isMultiplayer)            // 0x6c5b12 (GUESS name 0.2)
+
+const char *ESBasePlugin::consoleCallback(CMDConsole *, int id, int argc, const char *argv[])
+{
+   SimManager *serverManager = SimGame::get()->getManager(SimGame::SERVER);
+   SimManager *clientManager = SimGame::get()->getManager(SimGame::CLIENT);
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *serverPM = serverManager ? findPlayerManager(serverManager) : 0;
+   PlayerManager *clientPM = clientManager ? findPlayerManager(clientManager) : 0;
+   bool flag = false;
+   switch (id)
+   {
+      case 114:
+         if (argc == 2)
+            squawkChat = stricmp(argv[1], "false") != 0;
+         return "";
+      case 4:
+         if (clientManager)
+            EQ(clientManager)->setCurrentTime(0);
+         if (serverManager)
+            EQ(serverManager)->setCurrentTime(0);
+         return "";
+      case 16:
+         initFlag = !initFlag;      // showMem (name from init): retail flips ESBasePlugin::initFlag (+0xc)
+         cdFlag = !cdFlag;
+         return redbook;
+      case 142:
+         return isMultiplayerFlag ? "true" : "false";
+      case 26:
+         return typeid(*serverManager).name();   // retail: typeid(*obj).name() in CheckForDups
+      case 14:
+         clearObject3();
+         return "";
+   }
+   return "";
+}

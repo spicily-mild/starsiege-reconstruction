@@ -1,0 +1,7 @@
+start _WeaponArray_inspectWrite_qqrp7Inspect_0x496ad0: exact False, same size False, -S 86.0%, raw 58.7%
+round 1: 56 candidates
+  better: split_and  exact False same size False -S 86.0 raw 65.7
+round 2: 166 candidates
+  better: split_and+for_init  exact False same size False -S 87.4 raw 65.7
+round 3: 172 candidates
+  better: split_and+for_init+swap_decls  exact False same size False -S 88.1 raw 65.7

@@ -1,0 +1,7 @@
+317,320c317
+<       bool fa4 = false;
+<       if (nav->unkA4)
+<          fa4 = true;
+<       if (stream->writeFlag(fa4))
+---
+>       if (stream->writeFlag(nav->unkA4 ? true : false))

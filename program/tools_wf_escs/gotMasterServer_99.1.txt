@@ -1,0 +1,38 @@
+// 99.1% (try_func strict): extra `motd;` use gives motd esi; retail loads eax=[ebx+0x44] BEFORE mov edx,0x1fc77 in the first getString
+void ESCSDelegate::gotMasterServer(const char *address, const char *name, const char *motd, bool firstPacket)
+{
+   if (firstPacket)
+   {
+      motd;
+      if (SimGame::get()->getManager(SimGame::SERVER) != manager && motd)
+      {
+         int major, minor, newMajor, newMinor;
+         if (sscanf(versionString, versionFormat, &major, &minor) == 2)
+         {
+            if (sscanf(motd, versionFormat, &newMajor, &newMinor) == 2)
+            {
+               if (newMajor > major || (newMajor == major && newMinor > minor))
+                  playerManager->showPriorityMessage(SimTagDictionary::getString(IDSTR_NEWER_VER_OF_STARSIEGE));
+            }
+            if (strlen(motd) >= 10)
+            {
+               char buf[512];
+               if (!name)
+                  name = SimTagDictionary::getString(manager, IDSTR_UNKNOWN);
+               sprintf(buf, SimTagDictionary::getString(manager, IDSTR_MASTER_MOTD), name);
+               int len = strlen(buf);
+               const char *p = motd + 10;
+               while (*p && isspace(*p))
+                  p++;
+               if (*p)
+               {
+                  strncpy(buf + len, p, 511 - len);
+                  buf[511] = 0;
+                  playerManager->showPriorityMessage(buf);
+               }
+            }
+         }
+      }
+   }
+}
+

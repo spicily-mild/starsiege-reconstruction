@@ -1,0 +1,6 @@
+start _SimGui_HudMtrAimReticle_drawMarkers_qqr_0x51c474: exact False, same size False, -S 98.9%, raw 96.1%
+round 1: 65 candidates
+  better: swap_decls  exact False same size True -S 99.5 raw 94.7
+round 2: 192 candidates
+round 3: 193 candidates
+best: swap_decls -> exact False same size True -S 99.5 raw 94.7 (start -S 98.9 raw 96.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudMtrAimReticle_drawMarkers_qqr_0x51c474/best.cpp.txt

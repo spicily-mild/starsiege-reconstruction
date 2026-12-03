@@ -1,0 +1,53 @@
+// 69.3% strict / 96.6% -S: retail keeps transportAddress in esi, vehicle edi, size ebp (4 regs), BYTE temps at esp+0..3; ours spills the address
+bool ESCSDelegate::simConnect(const char *transportAddress)
+{
+   if (isServer)
+      return false;
+   if (!strcmp("LOOPBACK", transportAddress))
+      useLoopbackPrefs();
+   char text[23];
+   BYTE buffer[DNet::MaxPacketSize];
+   text[22] = 0;
+   BitStream bs(buffer, 0x5dc);
+   bs.write(4, protocolTag);
+   bs.writeString(versionString);
+   const char *var = Console->getVariable("$client::Password");
+   const char *ta = transportAddress;
+   strncpy(text, var ? var : "", 22);
+   bs.writeString(text);
+   SimObject *vehicle = findFvhObject(Console->getVariable("$client::Vehicle"), manager);
+   if (bs.writeFlag(vehicle != NULL))
+   {
+      BYTE vbuf[256];
+      MemRWStream mem(256, vbuf);
+      vehicle->store(mem);
+      int size = mem.getPosition();
+      bs.writeInt(size, 8);
+      bs.write(size, vbuf);
+      delete vehicle;
+   }
+   bs.write(BYTE(vehicleDefs.size()));
+   bs.write(BYTE(weaponDefs.size()));
+   bs.write(BYTE(componentDefs.size()));
+   var = Console->getVariable("$client::Name");
+   strncpy(text, var ? var : "no name", 22);
+   bs.writeString(text);
+   var = Console->getVariable("$client::SquadName");
+   strncpy(text, var ? var : "no name", 22);
+   bs.writeString(text);
+   bs.write(BYTE(Console->getIntVariable("$client::Team", 0)));
+   bs.writeFlag(Console->getBoolVariable("$client::autoDrop", true));
+   SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
+   if (canvas->getContentControl()->getTag() != IDBMP_LOADING)
+   {
+      canvas->onMessage(NULL, IDGUI_LOADING);
+      sub_4022d4();
+   }
+   if (connect(ta, buffer, bs.getBytePtr() - buffer))
+   {
+      strcpy(address, ta);
+      return true;
+   }
+   return false;
+}
+

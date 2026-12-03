@@ -1,0 +1,5 @@
+// Reconstruction experiment (wf_tagged): TaggedClass<GuiProfilePack> emission, retail 0x4d1648-0x4d1778.
+#include "guiProfilePack_p.h"
+namespace SimGui {
+Persistent::TaggedClass<GuiProfilePack> GuiProfilePack::t;
+}

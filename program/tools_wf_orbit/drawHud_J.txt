@@ -1,0 +1,59 @@
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simCameraOrbit.h"
+#include <string.h>
+#include <stdio.h>
+#include "vehicle_p.h"
+#include "hudManager_p.h"
+#include "actionCoordinator.h"
+
+static inline bool vehIdle(Vehicle *v) { return v->mode == 0 && !v->disabled; }
+
+void SimCameraOrbit::drawHud()
+{
+   SimGui::HudManager *hm = SimGui::hudSub5093b8();
+   if (!hm || !target || (bool)(hm->isRemoved() != false))
+      return;
+   if (hasSaved)
+   {
+      hm->setStatusVisible(0, false);
+      hm->setStatusVisible(1, false);
+      return;
+   }
+   BitSet32 t = ((Vehicle *)target)->getType();
+   char tmp[128];
+   char buf[128];
+   if (t & 0x4200)
+   {
+      Vehicle *v = (Vehicle *)target;
+      if ((v->isRemote() != false) != false)
+      {
+         if (vehIdle(v))
+            killer[0] = 0;
+         sprintf(tmp, "%s", SimTagDictionary::getString(0x2002f));
+      }
+      else
+         sprintf(tmp, "%s", (const char *)v->sub_46fca4(-1));
+      if (vehIdle(v))
+         sprintf(buf, "%s %s", SimTagDictionary::getString(0x20030), tmp);
+      else if ((v->isRemote() != false) != false && strlen(killer))
+         sprintf(buf, "%s %s (%s %s)", SimTagDictionary::getString(0x20030), tmp, SimTagDictionary::getString(0x20035), killer);
+      else
+         sprintf(buf, "%s %s (%s)", SimTagDictionary::getString(0x20030), tmp, SimTagDictionary::getString(0x20034));
+      hm->sub_50a1b8(0, Point2F(0.1f, 0.96f));
+      hm->setStatusText(0, buf);
+      hm->setStatusVisible(0, true);
+   }
+   else
+      hm->setStatusVisible(0, false);
+   hm->sub_50a1b8(1, Point2F(0.9f, 0.96f));
+   ActionCoordinator *ac = 0;
+   ac = ActionCoordinator::find(manager);
+   if (ac->cameraState == 1)
+      sprintf(tmp, "%s", SimTagDictionary::getString(0x20033));
+   else
+      sprintf(tmp, "%s", SimTagDictionary::getString(0x20031));
+   sprintf(buf, "%s %s", SimTagDictionary::getString(0x20032), tmp);
+   hm->setStatusText(1, buf);
+   hm->setStatusVisible(1, true);
+}

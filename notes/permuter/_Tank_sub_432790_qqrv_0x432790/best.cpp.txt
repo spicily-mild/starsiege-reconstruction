@@ -1,0 +1,28 @@
+{
+   VehicleDef *d = def;
+   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
+   Point3F c = obj594->getShape().fCenter;
+   float r = obj594->getShape().fRadius;
+   boundingBox.fMin.set(-r, -r, -r);
+   boundingBox.fMin += c;
+   boundingBox.fMax.set(r, r, r);
+   boundingBox.fMax += c;
+   flags.set(1);
+   flags.clear(4);
+   flags.set(2);
+   flags.set(0x10);
+   coefficient.drag = 1.0f;
+   if (isGhost())
+      collisionMask = 0;
+   else
+   {
+      collisionMask = 0x3a16;
+      forceMask |= 1;
+   }
+   setMass(def->unk58);
+   SimContainer *z = 0;
+   findObject(manager, 7, z)->addObject(this);
+   vCbc.set();
+   unkCe0 = -1000.0f;
+   vCc8.set(0, 0, 1.0f);
+}

@@ -1,0 +1,6 @@
+start _Tank_sub_432790_qqrv_0x432790: exact False, same size False, -S 98.9%, raw 98.9%
+round 1: 15 candidates
+  better: swap_decls  exact False same size True -S 95.6 raw 93.4
+round 2: 42 candidates
+round 3: 39 candidates
+best: swap_decls -> exact False same size True -S 95.6 raw 93.4 (start -S 98.9 raw 98.9); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Tank_sub_432790_qqrv_0x432790/best.cpp.txt

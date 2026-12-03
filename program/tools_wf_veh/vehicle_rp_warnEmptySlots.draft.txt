@@ -1,0 +1,63 @@
+// Reconstruction (part vehicle_rp1, 153rd wf_veh; Starsiege-only; retail 1.000 0x479c2c). A stand-in free function with the Vehicle first
+// (the member Vehicle::warnEmptySlots, GUESS 0.3, is a header request: vehicle_p.h has no such declaration).
+#include "vehicle_p.h"
+#include <simAction.h>
+struct MountRef;
+int componentTypeShortId(MountRef **ref);      // 0x419354 (compType_p2.cpp)
+CompRec *findComponent(int id);                // 0x4192a8
+
+static inline PairB *slotOf(Vehicle *v, int i) { return (i < 0 || i >= v->list718.size()) ? 0 : &v->list718[i]; }
+
+struct VehicleSlots : public Vehicle { PairB *getMountSlot(int i) { return (i < 0 || i >= list718.size()) ? 0 : &list718[i]; } };
+
+// 0x479c2c: when more than `limit` mount slots are empty, tells the pilot which kind of part the first empty slot (plus `limit`) lacks
+void warnEmptySlots(VehicleSlots *self, int unusedA, int unusedB, float limit)
+{
+   char found = 0;
+   int empty = 0, first = 0;
+   int n = self->def->slotList.getCount();
+   for (int i = 0; i < n; i++)
+   {
+      PairB *p = self->getMountSlot(i);
+      if (!componentTypeShortId((MountRef **)p))
+      {
+         if (!found)
+         {
+            found = 1;
+            first = i;
+         }
+         empty++;
+      }
+      else if (found)
+         break;
+   }
+   if (limit < (float)empty)
+   {
+      int s = (int)((float)first + limit);
+      PairB *p = self->getMountSlot(s);
+      if (p->b)
+      {
+         CompRec *c = findComponent(p->b);
+         int tag = 0;
+         float value = 0;
+         switch (c->type)
+         {
+            case 0x8000:  tag = 0x7a129; break;
+            case 0x40:    tag = 0x7a137; break;
+            case 0x80:    tag = 0x7a146; break;
+            case 0x100:   tag = 0x7a147; break;
+            case 0x800:   value = 1.0f; tag = 0x7a140; break;
+            case 0x10000:
+            case 0x40000: tag = 0x7a135; break;
+            case 0x100000: tag = 0x7a14e; break;
+         }
+         if (tag)
+         {
+            SimActionEvent ev;
+            ev.action = tag;
+            ev.fValue = value;
+            self->baseActionEvent(&ev);
+         }
+      }
+   }
+}

@@ -1,0 +1,6 @@
+start _SimGui_JoinDelegate_onMessage_qqrp9SimO_0x537324: exact False, same size False, -S 97.6%, raw 97.0%
+round 1: 18 candidates
+  better: reverse_if  exact False same size True -S 96.7 raw 96.1
+round 2: 51 candidates
+round 3: 50 candidates
+best: reverse_if -> exact False same size True -S 96.7 raw 96.1 (start -S 97.6 raw 97.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_JoinDelegate_onMessage_qqrp9SimO_0x537324/best.cpp.txt

@@ -1,0 +1,44 @@
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simCameraOrbit.h"
+#include <string.h>
+#include <m_mul.h>
+
+bool SimCameraOrbit::groundHeight(const Point3F *from, float *outZ)
+{
+   float tz;
+   bool haveTerrain = terrainHeight((Point3F *)from, &tz);
+   Point2F xy;
+   Point3F p;
+   SimCollisionInfo info;
+   SimContainerQuery cq;
+   cq.id = -1;
+   cq.type = -1;
+   cq.mask = 0x2000;
+   xy.x = from->x;
+   xy.y = from->y;
+   cq.box.fMax.x = xy.x;
+   cq.box.fMax.y = xy.y;
+   cq.box.fMax.z = -999.0f;
+   p = *from;
+   cq.box.fMin = p;
+   SimContainer *root = 0;
+   root = findObject(manager, 7, root);
+   *outZ = -1e30f;
+   if (root->findLOS(cq, &info, 2))
+   {
+      Point3F w;
+      m_mul(info.surfaces[0].position, info.surfaces.tWorld, &w);
+      if (!haveTerrain || tz > w.z)
+         *outZ = w.z;
+      else
+         *outZ = tz > w.z ? tz : w.z;
+      return true;
+   }
+   else if (haveTerrain)
+   {
+      *outZ = tz;
+      return true;
+   }
+   return false;
+}

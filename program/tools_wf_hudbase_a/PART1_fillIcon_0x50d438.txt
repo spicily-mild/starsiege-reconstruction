@@ -1,0 +1,94 @@
+// Reconstruction (draft PART1 of the HudMapView file, Starsiege-only; retail 1.000 0x50d438-0x50d6a4: fill one map icon from a world object, GUESS 0.2).
+// Free function with the control first (register convention): this in eax, icon in edx, object in ecx, kind on the stack (ret 4).
+#include "hudBase_p.h"
+
+namespace SimGui
+{
+
+struct IconXformQuery : SimQuery { TMat3F tm; Point3F off; };        // query 0x401 (position of the object; as vehicle_m4.h Query401)
+struct IconTypeQuery : SimQuery { unsigned bits; char team; char pad9[3]; float f0c; float f10; float f14; int flags18; };   // query 0x493
+struct MapDef { char pad[0xc]; char hidden; };                         // +0x204 of the target (vehicle definition, GUESS)
+struct MapTarget : SimObject
+{
+   char pad[0x3c - sizeof(SimObject)];
+   Int32 id;                    // +0x3c
+   char pad40[8];
+   BitSet32 flags;              // +0x48
+   char pad4c[0x204 - 0x4c];
+   MapDef *def;                 // +0x204
+};
+
+// HudMapIcon with the pairs typed (REQUEST: hudBase_p.h +8 Point2F mapPos, +0x10 Point2F worldPos, +0x18 Point2I screen, +0x2c/+0x34 Point2I label pos/size)
+struct MapIcon
+{
+   Int32 id; unsigned flags; Point2F mapPos; Point2F worldPos; Point2I screen; Int32 visible, int24, int28;
+   Point2I labelPos; Point2I labelSize; Int32 pad3c, pad40; Int32 kind; bool flag48; Int32 int4c, int50; void *bmp54, *bmp58; Int32 pad5c;
+};
+extern Point2F mapViewOffset;    // 0x6b76c0 (PlayerManager_wpma.cpp)
+static inline Point2F worldToMap(Point2F a, Point2F o)
+{
+   a.x -= o.x;
+   a.y = o.y - a.y;
+   a.x *= 0.125f;
+   a.y *= 0.125f;
+   return a;
+}
+static inline Point2I toScreen(Point2F p, HudMapView *m) { return Point2I((Int32)(p.x * m->pixelsPerUnit), (Int32)(p.y * m->pixelsPerUnit)); }
+
+bool fillIcon(HudMapView *map, MapIcon *icon, MapTarget *obj, int kind);   // 0x50d438 (GUESS 0.2)
+
+bool fillIcon(HudMapView *map, MapIcon *icon, MapTarget *obj, int kind)
+{
+   icon->id = obj->id;
+   BitSet32 fl = obj->flags;
+   icon->flags = fl;
+   IconXformQuery q;
+   q.type = 0x401;
+   if (!obj->processQuery(&q))
+      return false;
+   icon->worldPos.set(q.tm.p.x, q.tm.p.y);
+   Point2F *wpp = &icon->worldPos;
+   Point2F wpos = *wpp;
+   Point2F origin;
+   origin.set(mapViewOffset.x, mapViewOffset.y);
+   icon->mapPos = worldToMap(wpos, origin);
+   Point2F *mpp = &icon->mapPos;
+   Point2F mp = *mpp;
+   Point2I sc((Int32)(mp.x * map->pixelsPerUnit), (Int32)(mp.y * map->pixelsPerUnit));
+   icon->screen = sc;
+   icon->visible = 0;
+   icon->int24 = 9;
+   icon->int28 = 0;
+   icon->labelPos.set(0, 0);
+   icon->labelSize.set(0, 0);
+   icon->pad3c = 0;
+   icon->flag48 = false;
+   icon->kind = 0;
+   IconTypeQuery tq;
+   tq.flags18 = 0;
+   tq.type = 0x493;
+   tq.f14 = 0.0f;
+   tq.f10 = 0.0f;
+   if (obj->processQuery(&tq))
+      icon->kind = tq.team;
+   icon->flag48 = false;
+   if ((icon->flags & 0x20) && obj->def->hidden)
+   {
+      icon->flags &= ~0x200000;
+      icon->flag48 = true;
+   }
+   icon->int4c = kind;
+   icon->int50 = 0;
+   if (icon->mapPos.x <= 0.0f) icon->int50 |= 1;
+   if (icon->mapPos.y <= 0.0f) icon->int50 |= 4;
+   if (icon->mapPos.x >= 1024.0f) icon->int50 |= 2;
+   if (icon->mapPos.y >= 1024.0f) icon->int50 |= 8;
+   if (icon->int50 && icon->int4c == 5)
+      return false;
+   icon->bmp54 = 0;
+   icon->bmp58 = 0;
+   icon->pad5c = 0;
+   return true;
+}
+
+}

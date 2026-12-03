@@ -1,4 +1,5 @@
-start _Herc_packUpdate_qqrp16Net_GhostManageru_0x4a3920: exact False, same size False, -S 99.3%, raw 97.4%
+start _Herc_packUpdate_qqrp16Net_GhostManageru_0x4a3920: exact False, same size True, -S 98.6%, raw 98.6%
 round 1: 38 candidates
-round 2: 123 candidates
-round 3: 120 candidates
+round 2: 109 candidates
+round 3: 109 candidates
+best: (none) -> exact False same size True -S 98.6 raw 98.6 (start -S 98.6 raw 98.6); body in -

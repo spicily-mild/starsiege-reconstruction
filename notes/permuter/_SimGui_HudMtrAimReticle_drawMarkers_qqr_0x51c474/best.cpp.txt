@@ -1,0 +1,70 @@
+{
+   Point2I p;
+   TS::TransformedVertex tv, tv2;
+   cam->transformProject(*world, &tv);
+   if (tv.fStatus & TS::TransformedVertex::Projected)
+      return;
+   const TMat3F &toc = cam->getTOC();
+   m_mul(*world, cam->getTOS(), reinterpret_cast<Point3F *>(&tv2.fTransformedPoint));
+   tv2.fTransformedPoint.w = (world->x * toc.m[0][1] + world->y * toc.m[1][1] + world->z * toc.m[2][1] + toc.p.y) / cam->getNearDist();
+   cam->project(&tv2);
+   p.x = (int)tv2.fPoint.x;
+   p.y = (int)tv2.fPoint.y;
+   p -= *at;
+   if (tv2.fPoint.z < 0.0f)
+   {
+      p.x = -p.x;
+      p.y = -p.y;
+      const TMat3F &tcw = cam->getTCW();
+      Point3F fwd;
+      fwd.x = tcw.m[1][0];
+      fwd.y = tcw.m[1][1];
+      fwd.z = tcw.m[1][2];
+      Point3F dir = *world;
+      const Point3F &cp = tcw.p;
+      dir.x -= cp.x;
+      dir.y -= cp.y;
+      dir.z -= cp.z;
+      m_Point3F_normalizef(&dir);
+      float d = m_dot(fwd, dir);
+      d = d * 2.0f + 1.0f;
+      p.y = (int)(p.y * d);
+   }
+   int radius = (int)(0.66666666666666666667L * mode[hudMode].arrB->getBitmap(0)->width);
+   if (p.x == 0 && p.y == 0)
+      p.y = 1;
+   float ang;
+   float fx = (float)p.x;
+   float fy = (float)p.y;
+   double sn, cs;
+   ang = atan2(fy, fx) + 1.5707963267948966;
+   double a0 = ang;
+   m_AngleD_sincos(a0, &sn, &cs);
+   p.x = (int)(radius * sn);
+   p.y = (int)(-cs * radius);
+   double a1 = ang + 0.075;
+   Point2I p1;
+   m_AngleD_sincos(a1, &sn, &cs);
+   p1.x = (int)(radius * sn * 0.8);
+   p1.y = (int)(-cs * radius * 0.8);
+   Point2I p2;
+   double a2 = ang - 0.075;
+   m_AngleD_sincos(a2, &sn, &cs);
+   p2.x = (int)(radius * sn * 0.8);
+   p2.y = (int)(-cs * radius * 0.8);
+   p += *at;
+   p1 += *at;
+   p2 += *at;
+   Point3F v0, v1, v2;
+   v0.set((float)p.x, (float)p.y, 1.0f);
+   v1.set((float)p1.x, (float)p1.y, 1.0f);
+   v2.set((float)p2.x, (float)p2.y, 1.0f);
+   sfc->setAlphaSource(GFX_ALPHA_NONE);
+   sfc->setFillColor(0xf8);
+   sfc->addVertex(&v0);
+   sfc->addVertex(&v1);
+   sfc->addVertex(&v2);
+   sfc->emitPoly();
+   sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+   sfc->setConstantAlpha(0.7f);
+}

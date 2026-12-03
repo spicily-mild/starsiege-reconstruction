@@ -1,0 +1,14 @@
+void Flyer::loadSoundAnimEvents()
+{
+   if (flag2fd)
+      return;
+   if (!bool(sae))
+      sae = SimResource::get(manager)->load("Herc.sae", true);
+   if (bool(sae))
+   {
+      SimManager *m = manager;
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae);
+   }
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager)
+      ActionCoordinator::find(manager)->cameraState = 0;
+}

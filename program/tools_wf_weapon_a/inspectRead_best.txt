@@ -1,0 +1,29 @@
+#include "Weapon.h"
+#include <tVector.h>
+extern VectorPtr<WeaponData *> weaponDefs;
+void WeaponArray::inspectRead(Inspect *inspector)
+{
+   WeaponList list;
+   list.count = mounts.size();
+   int i = 0;
+   unsigned char *p = list.ids;
+   int *counts = inspectCounts;
+   for (; i < mounts.size(); i++, p++, counts++)
+   {
+      int val;
+      inspector->read(i + 0x3f805, val, *counts, (Inspect::SimTagValPair *)0);
+      VectorPtr<WeaponData *> *v = &weaponDefs;
+      int w = val;
+      *p = 0;
+      unsigned char *q = p;
+      for (int j = 0; j < v->size(); j++)
+      {
+         if (w == (*v)[j]->shortNameTag || w == (*v)[j]->longNameTag)
+         {
+            *q = (*v)[j]->id;
+            break;
+         }
+      }
+   }
+   applyList(&list);
+}

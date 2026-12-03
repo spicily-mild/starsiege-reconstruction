@@ -1,0 +1,5 @@
+start _SimCameraOrbit_groundHeight_qqrpx7Point_0x406a6c: exact False, same size False, -S 96.9%, raw 91.6%
+round 1: 29 candidates
+round 2: 86 candidates
+round 3: 101 candidates
+best: (none) -> exact False same size False -S 96.9 raw 91.6 (start -S 96.9 raw 91.6); body in -

@@ -1,0 +1,44 @@
+{
+   int *counts = inspectCounts;
+   for (int i = 0; i < mounts.size(); i++)
+   {
+      Weapon *w = getWeapon(i);
+      int cur;
+      if (w != 0)
+         cur = w->data->longNameTag;
+      else
+         cur = -1;
+      bool found = false;
+      Inspect::SimTagValPair *pairs = new Inspect::SimTagValPair[weaponDefs.size() + 5];
+      int n = 0;
+      pairs[n].tag = 0x1fc21;
+      pairs[n].val = -1;
+      n++;
+      int j = 0;
+      Inspect::SimTagValPair *q = &pairs[n];
+      for (; j < weaponDefs.size(); j++)
+      {
+         WeaponData *d = weaponDefs[j];
+         if ((mounts[i].info->type == 4 || d->loadName[0] != 0)) if (d->size <= mounts[i].info->level)
+         {
+            int tag = d->longNameTag;
+            if (tag == cur)
+               found = true;
+            q->tag = tag;
+            q->val = tag;
+            n++;
+            q++;
+         }
+      }
+      if (!found && cur != -1)
+      {
+         pairs[n].tag = cur;
+         pairs[n].val = cur;
+         n++;
+      }
+      *counts = n;
+      inspector->write(i + 0x3f805, cur, n, pairs);
+      delete[] pairs;
+      counts++;
+   }
+}

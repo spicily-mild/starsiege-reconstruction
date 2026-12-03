@@ -1,0 +1,47 @@
+#include "Weapon.h"
+int WeaponArray::selectBest(char allowCooldown)
+{
+   WeaponGroup *g = getGroup(curGroup);
+   g->next();
+   int idx;
+   int start = g->getCurrent();
+   int k = 0;
+   int n = mounts.size();
+   float best = 1e+21f;
+   int pick = start;
+   if (0 < n)
+   {
+      do
+      {
+         idx = (start + k) % n;
+         if (g->isMember(idx))
+         {
+            Weapon *w = getWeapon(idx);
+            if (w != 0 && (allowCooldown != 0 || !w->data->hasCooldown) && (!w->data->useAmmo || 0 < w->ammo))
+            {
+               float t = w->nextFireTime;
+               if (w->data->hasCooldown)
+               {
+                  float c = w->data->cooldownTime + w->cooldownTime;
+                  if (t < c)
+                     t = c;
+               }
+               if (w->ready && t < g->nextTime)
+               {
+                  pick = idx;
+                  break;
+               }
+               if (w->ready && t < best)
+               {
+                  best = t;
+                  pick = idx;
+               }
+            }
+         }
+         k++;
+      } while (k < n);
+   }
+   g->setCurrent(pick);
+   return pick;
+}
+

@@ -1,0 +1,66 @@
+{
+   if (canvas->getContentControl()->getTag() != 0x1fc83)
+      return Parent::onMessage(sender, msg);
+   switch (msg)
+   {
+      case 0x230f1:
+         showList(false, 4);
+         break;
+      case 0x230fc:
+         pingAll();
+         break;
+      case 0x230fd:
+         pollMaster();
+         break;
+      case 0x230f8:
+         removeSelected();
+         break;
+      case 0x230f6:
+      {
+         needsPassword = false;
+         hasPassword = false;
+         if (checkSelected())
+         {
+            IRCClient *irc = (IRCClient *) manager->findObject(0x2e);
+            if (!(!Console->getBoolVariable("$IRC::OnInSim", false)))
+{
+               ESCSDelegate::GameInfo g;
+               GuiServerList *servers = dynamic_cast<GuiServerList *>(canvas->getContentControl()->findControlWithTag(0x230f3));
+               if (servers->selectedRow >= 0 && servers->numRows >= 0)
+               {
+                  if (strnicmp(Console->getVariable("$Client::ConnectTo"), "IP:", 3) == 0)
+                  {
+                     g = *servers->servers.items[servers->selectedRow];
+                     ((IRCClientEx *) irc)->onJoinServer((g.mission && g.mission[0]) ? g.mission : "Starsiege", g.serverName,
+                        Console->getVariable("$Client::ConnectTo"), !g.valid, g.match ? (g.flags & 1) != 0 : false);
+                  }
+               }
+            }
+else
+irc->disconnect();
+            if (Console->getBoolVariable("$Pref::PromptToRecord", false))
+               canvas->onMessage(this, 0x1adc6);
+            else
+               joinSelected();
+         }
+         break;
+      }
+      case 0x230fa:
+         pickServer();
+         break;
+      case 0x230f7:
+         editMode = 0;
+         canvas->onMessage(this, 0x1adb7);
+         return msg;
+      case 0x230f9:
+         editMode = 1;
+         canvas->onMessage(this, 0x1adb7);
+         return msg;
+      case 0x186ad:
+         saveConnectionType();
+         showList(true, 4);
+         break;
+   }
+   updateButtons();
+   return Parent::onMessage(sender, msg);
+}
