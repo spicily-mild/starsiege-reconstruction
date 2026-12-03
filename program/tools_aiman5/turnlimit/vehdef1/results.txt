@@ -1,0 +1,33 @@
+t01 | DIFF 98.6% | union def/data, f7c via data
+t02 | DIFF 96.8% | two locals d1,d2 declared before f, same init
+t03 | DIFF 97.5% | d assigned in expression (comma) after test
+t04 | DIFF 90.5% | d declared after abs temp
+t05 | DIFF 91.1% | d assigned inside ternary-free: abs temp then def d first use
+t06 | DIFF 90.5% | d1 for f7c only, rest direct, local set after abs
+t07 | DIFF 92.2% | free inline abs with by-value arg then d locals
+t08 | DIFF 98.6% | d2 local set in the middle via inline fraction
+t09 | DIFF 96.8% | reference local def&
+t10 | DIFF 98.6% | def local after r decl as abs arg: float a=abs; d=def; (a/ d->f7c ...)
+t11 | DIFF 96.8% | d assigned in 2nd factor, used for slow
+t12 | DIFF 97.5% | d assigned at slow, f7c/fast direct
+t13 | DIFF 96.1% | d assigned in f7c; fast/slow use d
+t14 | DIFF 90.1% | abs part separate float a, then d assigned in f7c
+t15 | DIFF 96.8% | slow via comma d
+t16 | DIFF 96.1% | fast via comma d, slow d
+t17 | DIFF 98.6% | Vehicle::speedFrac + Vehicle::rotAt(frac)
+t18 | DIFF 98.6% | speedFrac + rotAt, rotAt without f14
+t19 | DIFF 98.6% | rotAt(abs) / f7c inside
+t20 | DIFF 98.6% | speedFrac + free rate(frac, veh)
+t21 | DIFF 98.6% | abs inline Vehicle::absSpeed, frac in caller
+t22 | DIFF 98.6% | veh cast to unrelated VehAlt for f7c
+t23 | DIFF 98.6% | veh cast VehAlt for fast/slow
+t24 | DIFF 95.4% | VehAlt* a = (VehAlt*)veh local
+t25 | DIFF 98.6% | VehAlt with typed-different def (DefAlt*) cast
+t26 | DIFF 98.6% | f7c via (char*)veh+0x204 deref? no: via VehAlt2 int offset members
+t27 | DIFF 90.2% | all via self.vehicle
+t28 | DIFF 97.9% | f7c via self.vehicle, rest veh
+t29 | DIFF 97.9% | f7c via veh, rest via self.vehicle
+t30 | DIFF 94.4% | abs via self.vehicle, def via veh
+t31 | DIFF 95.7% | self.vehicle f7c+fast, veh slow
+t32 | DIFF 98.6% | def as smart pointer DefPtr operator->
+t33 | DIFF 98.6% | smart pointer, f7c via implicit conversion

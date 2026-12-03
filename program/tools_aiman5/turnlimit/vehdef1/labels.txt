@@ -1,0 +1,33 @@
+01 union def/data, f7c via data
+02 two locals d1,d2 declared before f, same init
+03 d assigned in expression (comma) after test
+04 d declared after abs temp
+05 d assigned inside ternary-free: abs temp then def d first use
+06 d1 for f7c only, rest direct, local set after abs
+07 free inline abs with by-value arg then d locals
+08 d2 local set in the middle via inline fraction
+09 reference local def&
+10 def local after r decl as abs arg: float a=abs; d=def; (a/ d->f7c ...)
+11 d assigned in 2nd factor, used for slow
+12 d assigned at slow, f7c/fast direct
+13 d assigned in f7c; fast/slow use d
+14 abs part separate float a, then d assigned in f7c
+15 slow via comma d
+16 fast via comma d, slow d
+17 Vehicle::speedFrac + Vehicle::rotAt(frac)
+18 speedFrac + rotAt, rotAt without f14
+19 rotAt(abs) / f7c inside
+20 speedFrac + free rate(frac, veh)
+21 abs inline Vehicle::absSpeed, frac in caller
+22 veh cast to unrelated VehAlt for f7c
+23 veh cast VehAlt for fast/slow
+24 VehAlt* a = (VehAlt*)veh local
+25 VehAlt with typed-different def (DefAlt*) cast
+26 f7c via (char*)veh+0x204 deref? no: via VehAlt2 int offset members
+27 all via self.vehicle
+28 f7c via self.vehicle, rest veh
+29 f7c via veh, rest via self.vehicle
+30 abs via self.vehicle, def via veh
+31 self.vehicle f7c+fast, veh slow
+32 def as smart pointer DefPtr operator->
+33 smart pointer, f7c via implicit conversion
