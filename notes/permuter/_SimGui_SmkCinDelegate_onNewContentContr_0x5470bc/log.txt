@@ -1,0 +1,5 @@
+start _SimGui_SmkCinDelegate_onNewContentContr_0x5470bc: exact False, same size True, -S 98.9%, raw 96.7%
+round 1: 16 candidates
+round 2: 47 candidates
+round 3: 47 candidates
+best: (none) -> exact False same size True -S 98.9 raw 96.7 (start -S 98.9 raw 96.7); body in -
