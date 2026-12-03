@@ -2,7 +2,8 @@
 usage: .venv/bin/python -I scripts/try_func.py SRC SYMBOL-SUBSTRING RETAIL_ADDR [RETAIL_SIZE] [-s|-S]
 First line is the verdict: COMPILE-ERROR (first errors follow), NO-SYMBOL (the symbols the object has follow), SAME-SHAPE (identical
 after normalising addresses: call/data targets are NOT checked here; the relink checks them later) or DIFF <similarity> (first hunks follow,
-capped at 40 lines). The object goes to work/twins/obj/. SRC must live in a folder named `code` (Dynamix built from the library folder).
+capped at 40 lines). The object goes to work/twins/obj/, or to $SS_WORK/tf/ when SS_WORK is set (2026-12-03: one folder per agent; in the
+shared folder the objects of many agents collided, also by case). SRC must live in a folder named `code` (Dynamix built from the library folder).
 With -s or -S the compare is LENIENT (funcdiff: -s ignores stack slots, -S also which register is used), so a match there is never
 SAME-SHAPE: the verdict is SLOTS-ONLY or REGISTERS-ONLY with the strict figure (exit 3: record `functional`, do not swap), and a DIFF
 line gives both figures. Judge a round of spellings with the strict form (no flag). Why (2026-11-29): hudChat addLine 0x524ef8 printed
@@ -14,9 +15,11 @@ import calibrate as c
 a = [x for x in sys.argv[1:] if not x.startswith('-')]; fl = [x for x in sys.argv[1:] if x in ('-s', '-S')]
 if len(a) < 3: sys.exit(__doc__)
 src, sym, addr = os.path.abspath(a[0]), a[1], a[2]
-obj = c.compile_at(src, ROOT + '/work/twins/obj', c.SETS['base'] if hasattr(c, 'SETS') else c.BASE)
+OUT = os.path.join(ROOT, os.environ['SS_WORK'].rstrip('/'), 'tf') if os.environ.get('SS_WORK') else ROOT + '/work/twins/obj'
+os.makedirs(OUT, exist_ok=True)
+obj = c.compile_at(src, OUT, c.SETS['base'] if hasattr(c, 'SETS') else c.BASE)
 if not obj:
-    log = open(ROOT + '/work/twins/obj/%s.log' % os.path.basename(src).rsplit('.', 1)[0], errors='replace').read()
+    log = open(OUT + '/%s.log' % os.path.basename(src).rsplit('.', 1)[0], errors='replace').read()
     print('COMPILE-ERROR'); print('\n'.join([l for l in log.splitlines() if re.search(r'Error|Warning W8', l)][:8])); sys.exit(1)
 def fd(flags):
     p = subprocess.run([ROOT + '/.venv/bin/python', '-I', ROOT + '/scripts/funcdiff.py', obj, sym, addr] + a[3:4] + flags + ['-C', '1'],

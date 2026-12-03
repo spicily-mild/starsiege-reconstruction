@@ -1167,3 +1167,25 @@ recon/program/code/aiManeuver_p40.cpp 428d34
 recon/program/code/aiManeuver_p47.cpp 42c480
 recon/program/code/aiManeuver_p49.cpp 42d880
 recon/program/code/smkCinDelegate_p1.cpp 546fd0 6e66dc
+recon/program/code/simGuiHudCloseBox.cpp 50b8a0 6dcebc
+recon/program/code/simGuiListLabel.cpp 4e1480
+recon/program/code/guiSlider_p3.cpp 4de48c
+recon/program/code/vehicleOrders_p8.cpp 4abe9c
+recon/program/code/vehicleOrders_p9.cpp 4ac1f4
+recon/program/code/vehicleOrders_p10.cpp 4ac80c
+recon/program/code/staticShape_p2d.cpp 454a78
+recon/program/code/simGuiHudTimer_p3.cpp 526710 6df1cc
+recon/program/code/simGuiHudTimer_p4.cpp 526310 6df1c6
+recon/program/code/simGuiHudMtrCtrl_p7.cpp 513b74
+recon/program/code/simGuiHudMtrCtrl_p8.cpp 513db0
+recon/program/code/vehicle_x1.cpp 47a068
+recon/program/code/vehicle_x2.cpp 479850
+recon/program/code/Weapon_p1a.cpp 495354
+recon/program/code/esShapeInstance_x1.cpp 4bc784
+recon/program/code/inputConfigDelegate_x1.cpp 54862c 6e6a84
+recon/program/code/inputConfigDelegate_x2.cpp 549480
+recon/program/code/inputConfigDelegate_x3.cpp 549d4c 6e6ab0
+recon/program/code/simCameraEasy_x1.cpp 40b41c
+recon/program/code/simCameraEasy_x2.cpp 40b570
+recon/program/code/simCameraEasy_x4.cpp 409860
+recon/program/code/waitRoomDelegate_x1.cpp 53def4 6e53d6
