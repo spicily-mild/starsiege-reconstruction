@@ -6811,3 +6811,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - wa_hudbutton 2026-12-03: HudButton::onMouseEnter 0x50a57c and HudForceExitButton::onAction 0x50abe0 exact in new parts simGuiHudButton_x1/x2
   (minimal views); onRender 0x50a5b4 not worked
 - wb_huddlg 2026-12-03: HudDlgChat::onKeyDown at stop rule 98.5% try_func, manager load order before xor ecx; permuter 73 candidates no gain
+
+## 2026-12-03 (151st): 8 of the restart run's left-out parts in (66.323% -> 66.533%); exchange read
+- Exchange: the lab's 8 changed files read and marked (MapLag link finding; LN-029 GitHub; R-054 asks what else retail 0x51ca50's drawing
+  needs beyond `$Gui::DebugAI`: open for us). Export written, check RESULT: OK.
+- inputConfigDelegate_x6 replaces x3 (x3+x4 merged, 6 of 6 exact); waitRoomDelegate x1 + p5 + x2 merged into x3 (x1's literals end at
+  0x6e5432 where x2's begin, mid-dword; p5 had no data): 7 of 7 exact. Check PASSED 66.361%, committed d2dd840.
+- dropPod_x1: `delete [] carriedName` (retail 0x4adfa4 calls operator delete[] 0x44854c; `delete` linked 0x448508). esShapeInstance_x2:
+  `tolower` (retail calls 0x6ad448, which adds 0x20 to an upper-case letter; our toupper linked 0x6ad474); also in the draft.
+- recruitDelegate_x1, hostDelegate_x1b: the stand-ins TextList_rd / TextList_hd are SimGui::GuiTextList (recruitDelegate_p.h, typedefs
+  kept; TextList_hd::getSelected -> getSelectedIndex). Check PASSED 66.444%.
+- simCameraFly_x2: hudExtra -> gSaveGame.flag16f0. vehicle_y (packUpdate 0x47f4b0, 2220 B): helperSet_47f110.cpp rewritten by hand as
+  helperSet_466f1c.cpp was (ProbeA::sub_47f140, ToggledSystem::sub_47f184 under the callers' names); vehicle_p.h ShieldState
+  sub_4662f8 -> pack, sub_46565c -> getLevelFraction (shieldState.h). Check PASSED 66.533%, committed 972f422.
+- placeholder_names.csv: 5 rows. Push refused by the auto-mode classifier: the owner pushes main and the recon branch.
+- Left of wi_int's list: STATUS skill line.
