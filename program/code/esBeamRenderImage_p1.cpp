@@ -7,6 +7,7 @@
 #include <grdFile.h>
 #include "simAction.h"
 #include "esBeamRenderImage_p.h"
+#include "projectile_p.h"   // Projectile::findDef 0x4487dc (R40b, 154th)
 
 // 0x491504 (guess name: resetState, 0.3): the constructor's member initialiser
 void ESBeam::resetState()
@@ -41,13 +42,13 @@ void ESBeam::resetState()
    netFlags |= 0x100;
 }
 
-extern BeamData *sub_4487dc(int id);   // 0x4487dc (delinked; a lookup by id, as projectile.cpp)
+// R40b (154th): 0x4487dc is Projectile::findDef (projectile_q1.cpp; one name for every caller, was the free stand-in sub_4487dc)
 
 // 0x491660 (guess name: pickMode, 0.2): on the server side, a record with the flag at +0xa4 sets mode 0x103
 void ESBeam::pickMode()
 {
    if (data == 0)
-      data = sub_4487dc(dataId);
+      data = (BeamData *) Projectile::findDef(dataId);
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
    {
       if (data->f_a4)

@@ -6,8 +6,9 @@
 #include <grdFile.h>
 #include "simAction.h"
 #include "esBeamRenderImage_p.h"
+#include "projectile_p.h"   // Projectile::findDef 0x4487dc (R40b, 154th)
 
-extern BeamData *sub_4487dc(int id);   // 0x4487dc
+// R40b (154th): 0x4487dc is Projectile::findDef (projectile_q1.cpp; one name for every caller, was the free stand-in sub_4487dc)
 
 // 0x493aa0 (slot 25)
 DWORD ESBeam::packUpdate(Net::GhostManager *gm, DWORD updateMask, BitStream *stream)

@@ -6,9 +6,10 @@
 #include <m_trig.h>
 #include <tVector.h>
 #include <math.h>
+#include "projectile_p.h"   // Projectile::findDef 0x4487dc (R40b, 154th)
 
 struct ShieldHitSource { char pad[0x154]; float f154; float f158; float f15c; };
-ShieldHitSource *sub_4487dc(int id);   // 0x4487dc (as esDamage.h)
+// R40b (154th): 0x4487dc is Projectile::findDef (projectile_q1.cpp; one name for every caller, was the free stand-in sub_4487dc)
 
 // 0x465bf0 (GUESS 0.3: the shield takes a share of a hit; returns the per-item rest that goes through to the armor)
 float ShieldState::absorb(ShieldHit *h, float factor)
@@ -34,7 +35,7 @@ float ShieldState::absorb(ShieldHit *h, float factor)
    avail = strength * avail;
    if (h->count > 0)
    {
-      ShieldHitSource *src = sub_4487dc(h->count);
+      ShieldHitSource *src = (ShieldHitSource *) Projectile::findDef(h->count);
       float absorbed = amount * src->f154;
       amount -= absorbed;
       rest += absorbed;
