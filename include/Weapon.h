@@ -136,7 +136,8 @@ public:
    float speedB;                         // +0x64
    char  pad68[4];
    float range;                          // +0x6c (WeaponArray::getMaxRange)
-   char  pad70[0x79 - 0x70];
+   float minRange;                       // +0x70 (vehai1 GUESS 0.3: aiSetMountInputs 0x47d2c8 compares the target distance with it; HEADER REQUEST, layout unchanged)
+   char  pad74[0x79 - 0x74];
    bool  flag79;                         // +0x79
    bool  burnFuelWhileUnarmed;        // +0x7a (newMissile argv[30] "Burn Fuel While Unarmed", letter switch; was flag7a, GUESS 0.6, H-015)
    char  pad7b[0x90 - 0x7b];

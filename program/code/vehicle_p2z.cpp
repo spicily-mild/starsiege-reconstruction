@@ -5,7 +5,7 @@
 #include "simCollision.h"
 #include "simContainer.h"
 
-// NOT WRITTEN (what the retail 1.000 code does; read from the decompilation, x87-heavy, about 60 callees of unknown classes; vehicle_p.h has their member declarations):
+// 0x47d2c8 aiSetMountInputs is written in vehicle_p2i.cpp. NOT WRITTEN (what the retail 1.000 code does; read from the decompilation, x87-heavy, about 60 callees of unknown classes; vehicle_p.h has their member declarations):
 // - 0x47d2c8 (1,540 B, aiSetMountInputs, GUESS 0.3): called per mount by aiFire; fills the mount's fire-net inputs (mountAI[i]: +0x24 "Weapon Ready" = 0 first; when the
 //   weapon is ready (ready flag +0x58, manager time >= nextFireTime) and the mount flag at +0x30 is set: the distance to the target (aiRangeScale) against the projectile's
 //   range +0x6c / min range +0x70; a cooldown weapon adds 1 and its readiness; an ammunition weapon adds ammo/ammoPerShot; others the charge fraction (0x4983d0) and
@@ -22,16 +22,7 @@
 // - 0x47e7a8 (2,092 B, chooseManeuver as vehicleOrders.h names it, GUESS 0.6): sets the 30 maneuver-net inputs (+0x774..+0x7e8, the maneuver net at +0x76c), evaluates it and
 //   picks the maneuver (circle, flank, zigzag, snipe, ram, straffe, straightstop) with the highest output; it calls getChargeFraction (0x4983d0) and the targeting helpers.
 
-// 0x47d8cc (GUESS name Vehicle::aiRangeScale): the distance to the object `o`, 0 without one
-float Vehicle::aiRangeScale(Obj604 *o)
-{
-   if (o)
-   {
-      Point3F d = o->getTransform().p;
-      return (d -= getTransform().p).len();
-   }
-   return 0;
-}
+// 0x47d8cc aiRangeScale moved to vehicle_p2i.cpp (vehai1, 2026-12-02), with aiSetMountInputs 0x47d2c8 (written there, not exact).
 
 // 0x47d93c (GUESS name Vehicle::aiUpdateTarget): picks a target; a new one is announced to the scripts and becomes an attack order; a vehicle without
 // the artillery mode that has a target and a high retreat output gets a retreat order

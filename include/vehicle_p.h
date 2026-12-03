@@ -503,7 +503,7 @@ struct MountAI                           // one record per weapon mount (0x38 B;
 {
    char   pad00[4];
    Point3F target;                       // +4 (GUESS 0.2: passed to WeaponArray::fire)
-   char   pad10[0x1c - 0x10];
+   Point3F aim;                          // +0x10 (vehAI1 GUESS 0.3: the point ahead of the eye, at the target's distance, that the aim angle is measured against; aiSetMountInputs 0x47d2c8)
    float  range;                         // +0x1c ("Range")
    float  weaponLock;                    // +0x20 ("Weapon Lock")
    float  weaponReady;                   // +0x24 ("Weapon Ready")

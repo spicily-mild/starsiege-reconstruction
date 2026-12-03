@@ -118,3 +118,9 @@ None open: the owner approved this plan as the second plan on 2026-12-02 ("All",
   dynamic_cast argument); 0x47af20 (88 B) the deleting destructor of a SimCollideable-derived class (vtable 0x6c642c, SimCollisionImage at +0x140,
   Resource at +0x138); 0x47af78 `return 1000000` (6 B) and 0x47af80 a Resource<T> destructor (52 B). They are inline members of classes file B
   uses; each waits for its class's header (not this plan's work; run 4 may take 0x47af78/0x47af80 if a part reaches them).
+- **Run 1 (agent vehai1, 2026-12-02, 48 requests, 4.6M read):** 0x47d2c8 aiSetMountInputs written, strict 91.1% (funcdiff -s 91.5, -S 95.5; Weapon Ready
+  test register (`xor edx,edx / mov edx,1` vs `mov dl`), the target pointer computed before the eye copy, `useAmmo` kept in al); 0x47d8cc aiRangeScale strict
+  58.7% (retail keeps this, o and both positions in edi/ebp). Both at the stop rule in the draft `vehicle_p2i.cpp` (not swapped). Header: ProjectileData
+  +0x70 minRange (as AimProjectile in simGuiHudAimRet), MountAI +0x10 aim (layout unchanged, H-023). Permuter best -S 96.0 / raw 92.3.
+  **Checkpoint (plan rule): not exact and under 95% strict, so runs 2 and 3 become READING runs** (one compiling draft per function with what it does,
+  Bayes inputs named, no variant rounds); exactness for them goes to blockers.csv.
