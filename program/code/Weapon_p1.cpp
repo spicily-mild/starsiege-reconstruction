@@ -22,6 +22,7 @@
 // (all close, register or branch order), WeaponGroup::next/prev, command (jump table order), updateEffects, getMaxRange, removeMultiplier,
 // setMultiplier and collide. Not written: the template instances and descriptors come from the compiler.
 #include "Weapon.h"
+#include "esDamage.h"
 #include "vehicle_p.h"             // Vehicle (W-060: was the stub in Weapon.h)
 #include <string.h>
 #include <stdlib.h>
@@ -31,7 +32,7 @@ extern void attachMountedShape(TSShapeInstance *parent, WeaponMount *mount, TSSh
 
 extern void animateDetail0(TSShapeInstance *s);   // 0x61e5b8 (TS::ShapeInstance::animateDetail)
 extern WeaponData *findWeaponData(int id);        // 0x49839c (below)
-extern void hudSetShape(void *hud, int slot, TSShapeInstance *s);    // 0x462f20 (GUESS 0.2)
+// 0x462f20 is Damage::addProfile (esDamage.h; was the stand-in free function hudSetShape(void *hud, int slot, TSShapeInstance *s), 151st)
 extern void hudAdd(void *hud, WeaponHudItem *item);                   // 0x463460 (GUESS 0.2)
 extern void hudRemove(void *hud, int slot);                           // 0x463164 (GUESS 0.2)
 extern void flushWeaponEffects();
@@ -371,7 +372,7 @@ void WeaponArray::fireGroup(char force)
 void WeaponArray::addToHud(int i, Weapon *w)
 {
    if (!w->noShape)
-      hudSetShape(hud, i + 1, w->shapeInst);
+      ((Damage *)hud)->addProfile(i + 1, (DamageShapeOwner *)w->shapeInst);
    WeaponHudItem *item = new WeaponHudItem;
    if (w->noShape)
       item->type = 0x44;

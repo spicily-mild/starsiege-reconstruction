@@ -170,7 +170,8 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
    float   t308;                         // +0x308
 };
 class ESShapeInstance;
-struct Damage { char pad[0xc0]; void sub_462f20(int a, ESShapeInstance *o);  };   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
+struct DamageShapeOwner;   // esDamage.h
+struct Damage { char pad[0xc0]; void addProfile(int key, DamageShapeOwner *owner);  };   // addProfile 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st)   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
 struct ESDamage : Damage {void sub_463b08(bool a, bool b, void *l1, void *l2);  };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 typedef ESDamage Obj234;
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };

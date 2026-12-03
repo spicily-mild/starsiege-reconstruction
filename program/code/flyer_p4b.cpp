@@ -36,7 +36,7 @@ void Flyer::setVehicleType(int id)
       image->unk234 = obj594;
    flag20a = true;
    weapons->configure(&def->numBytes);
-   obj234.sub_462f20(0, obj594);
+   obj234.addProfile(0, (DamageShapeOwner *)obj594);
    obj234.sub_463b08(SimGame::get()->getManager(SimGame::SERVER) == manager, flags5d8.test(1), def->list138, def->list148);
    sub_477cc0();
    thread = obj594->CreateThread();
