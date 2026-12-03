@@ -110,3 +110,11 @@ None open: the owner approved this plan as the second plan on 2026-12-02 ("All",
   `make_brief.py Vehicle 0x47ae00 0x47f128` -> work/briefs/Vehicle.md (42 functions, 98 KB). Its "Tribes relatives" name tribes/program/code/vehicle.cpp:
   Tribes' own Vehicle class (no AI), a false lead of the class name, as for the earlier Vehicle runs. Left of run 0: name rows (finding 2),
   the 0x47f0c4 blockers row, the look at the four helper copies 0x47ae00-0x47af78.
+- **Run 0, part 2 (lead, 2026-12-02, beside run 1):** name rows in `tables/function_names_recon.csv` for 0x47d2c8, 0x47d8cc, 0x47d93c, 0x47dae4,
+  0x47e1ac (scripting 1.004 0x47fefc, delta 0x1d50 as for 0x47e7a8), 0x47e648. 0x47f0c4 is the type descriptor of `Vehicle::OrderRetreat`
+  (blockers.csv row: comes with the file's last part). **The four "helper copies" are not a shared Tank/Herc form** (Tank 0x430bd0 and Herc 0x49c4bc
+  have no such group before their helper set): 0x47ae00 (204 B) an inline deleting destructor with two Resource unlocks (no code xref: a vtable slot);
+  0x47aecc (84 B) is DATA, a type descriptor (pushed by SplashDelegate::onNewContent, OptionsDelegate x3, MainMenuDelegate::onMessage: a typeid/
+  dynamic_cast argument); 0x47af20 (88 B) the deleting destructor of a SimCollideable-derived class (vtable 0x6c642c, SimCollisionImage at +0x140,
+  Resource at +0x138); 0x47af78 `return 1000000` (6 B) and 0x47af80 a Resource<T> destructor (52 B). They are inline members of classes file B
+  uses; each waits for its class's header (not this plan's work; run 4 may take 0x47af78/0x47af80 if a part reaches them).
