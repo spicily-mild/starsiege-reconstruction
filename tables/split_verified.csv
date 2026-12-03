@@ -220,8 +220,7 @@ recon/program/code/staticShape_p3e.cpp,staticShape_p3e.obj,0x457074,0x4570f0,0x6
 recon/program/code/staticShape_p3c.cpp,staticShape_p3c.obj,0x4570f0,0x457518,,,1
 recon/program/code/helperSet_457760.cpp,helperSet_457760.obj,0x457760,0x457854,,,1
 recon/program/code/staticInterior.cpp,staticInterior.obj,0x457854,0x4587a8,0x6ba62c,0x6ba870,2
-recon/program/code/oneShotScoper_p1.cpp,oneShotScoper_p1.obj,0x4588f0,0x458a40,,,1
-recon/program/code/oneShotScoper_p2.cpp,oneShotScoper_p2.obj,0x458a48,0x458a80,,,1
+recon/program/code/oneShotScoper.cpp,oneShotScoper.obj,0x458824,0x459068,0x6ba870,0x6baad0,9
 recon/program/code/helperSet_459068.cpp,helperSet_459068.obj,0x459068,0x45915c,,,1
 recon/program/code/actionCoordinator_p1.cpp,actionCoordinator_p1.obj,0x45915c,0x459750,0x6bac10,0x6bacbc,2
 recon/program/code/actionCoordinator_p4.cpp,actionCoordinator_p4.obj,0x45990c,0x459940,,,1
@@ -295,6 +294,7 @@ recon/program/code/helperSet_47afb4.cpp,helperSet_47afb4.obj,0x47afb4,0x47b0a8,,
 recon/program/code/vehicle_p2ha.cpp,vehicle_p2ha.obj,0x47b0a8,0x47b56c,,,1
 recon/program/code/vehicle_p2hb.cpp,vehicle_p2hb.obj,0x47bd10,0x47c498,,,1
 recon/program/code/vehicle_p2a.cpp,vehicle_p2a.obj,0x47c498,0x47d2c8,0x6c6500,0x6c66bc,1
+recon/program/code/vehicle_p2j.cpp,vehicle_p2j.obj,0x47dae4,0x47e500,,,1
 recon/program/code/vehicle_p2c.cpp,vehicle_p2c.obj,0x47e534,0x47e648,,,1
 recon/program/code/vehicle_p2d.cpp,vehicle_p2d.obj,0x47e744,0x47e7a8,,,1
 recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
@@ -473,6 +473,7 @@ recon/program/code/simGuiButton_p5.cpp,simGuiButton_p5.obj,0x4d87d0,0x4d8878,,,1
 recon/program/code/simGuiButton_p6.cpp,simGuiButton_p6.obj,0x4d8db0,0x4d9ad8,0x6d5f9c,0x6d5fc0,2
 recon/program/code/helperSet_4d9b84.cpp,helperSet_4d9b84.obj,0x4d9b84,0x4d9c78,,,1
 recon/program/code/helperSet_4da594.cpp,helperSet_4da594.obj,0x4da594,0x4da688,,,1
+recon/program/code/simGuiPlayerSummaryCtrl.cpp,simGuiPlayerSummaryCtrl.obj,0x4da688,0x4da808,0x6d6270,0x6d63a0,2
 recon/program/code/helperSet_4da808.cpp,helperSet_4da808.obj,0x4da808,0x4da8fc,,,1
 recon/program/code/simGuiVehicleSummaryCtrl.cpp,simGuiVehicleSummaryCtrl.obj,0x4da8fc,0x4dacc8,0x6d63a0,0x6d64e8,2
 recon/program/code/helperSet_4dacc8.cpp,helperSet_4dacc8.obj,0x4dacc8,0x4dadbc,,,1

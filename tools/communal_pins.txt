@@ -77,3 +77,6 @@
 @$xt$27LocalNavigationArrivedEvent 42d988
 @LocalNavigationArrivedEvent@3 6b9084
 @LocalNavigationArrivedEvent@$bdtr$qqrv 42d9ec
+# @$xt$8StreamIO 460b60 / @$xt$9BitStream 460ae4 (2026-12-03, 150th; asked for esCSDelegate_p2): left out. With them the relink moved every
+# file after volstrm 0x562568 by -80 B and after 0x5cabec by a further -40 B (relink_triage: 1.45 M bytes differ): retail keeps a copy of
+# each in the engine range too, as with @$xt$8GWWindow above. This was also the cause of the failed batch relink of the 149th.

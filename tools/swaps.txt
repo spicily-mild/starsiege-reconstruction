@@ -489,8 +489,6 @@ recon/program/code/esCSDelegate_p3.cpp 460350
 recon/program/code/esCSDelegate_p4.cpp 45e444 6c3e66
 recon/program/code/esCSDelegate_p5.cpp 45e8e0 6c40b5
 recon/program/code/staticInterior.cpp 457854 6ba62c
-recon/program/code/oneShotScoper_p2.cpp 458a48
-recon/program/code/oneShotScoper_p1.cpp 4588f0
 recon/program/code/simCameraWaypoint.cpp 48d53c 6c7034
 recon/program/code/simCameraWaypoint_p2.cpp 48ef14 6c74a4
 recon/program/code/simCameraWaypoint_p4.cpp 48f388
@@ -551,8 +549,6 @@ recon/program/code/hostDelegate_p2.cpp 532c30
 recon/program/code/waitRoomDelegate_p4.cpp 53de1c
 recon/program/code/simCameraOrbit_p1.cpp 404968
 recon/program/code/simCameraOrbit_p8.cpp 404cc0 6b507c
-recon/program/code/simCameraOrbit_p2.cpp 405090
-# parked (relink FAILED 2026-11-30: its object lays out 456 B of communals before 0x404dec, trap 18; find_pins.py simCameraOrbit_p8 first; replaces p2 when it works): recon/program/code/simCameraOrbit_p9.cpp 404fd0 6b508d
 recon/program/code/simCameraOrbit_p3.cpp 4053d4
 recon/program/code/simCameraOrbit_p3b.cpp 405518
 recon/program/code/simCameraOrbit_p4.cpp 4055c8
@@ -1189,3 +1185,9 @@ recon/program/code/simCameraEasy_x1.cpp 40b41c
 recon/program/code/simCameraEasy_x2.cpp 40b570
 recon/program/code/simCameraEasy_x4.cpp 409860
 recon/program/code/waitRoomDelegate_x1.cpp 53def4 6e53d6
+recon/program/code/simGuiPlayerSummaryCtrl.cpp 4da688 6d6273
+recon/program/code/vehicle_p2j.cpp 47dae4
+# parked (2026-12-03: needs @$xt$8StreamIO 460b60 and @$xt$9BitStream 460ae4 from its own range, but pinning them moves the engine files after volstrm by -80/-40 B (retail has a second copy there); preflight PASS, all functions exact): recon/program/code/esCSDelegate_p2.cpp 45fa54 6c442c
+recon/program/code/simCameraOrbit_p2.cpp 405090
+# parked (relink FAILED 2026-11-30: its object lays out 456 B of communals before 0x404dec, trap 18; find_pins.py simCameraOrbit_p8 first; replaces p2 when it works; 2026-12-03: the cast at 0x4052e5 is to Vehicle (descriptor 0x40764c), a SimMovement cast relinks with 2 bytes wrong): recon/program/code/simCameraOrbit_p9.cpp 404fd0 6b508d
+recon/program/code/oneShotScoper.cpp 458824 6ba870
