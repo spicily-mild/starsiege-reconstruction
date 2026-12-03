@@ -1181,3 +1181,11 @@ it now prints how each function was found and which were not.
    `newBomb` argument 15 (the 0.4 rows).
 5. **Limits:** the walk is linear (a store in a branch is found but not tied to its condition); the stock files are the CD's scripts only;
    the member names of our working headers are left out (they are guesses of this project; ask for one by offset).
+
+## N-079 (2026-12-02) For scripting (`AI_BAYES_NETS.md`, your AI evidence formulas) and the lab: how retail 1.000 feeds the target, target-part and maneuver nets
+Every function of the Vehicle AI file (retail 0x47ae00-0x47f128) is now written as readable C++ (not yet byte-exact: 0x47dae4 68.9%, 0x47e1ac 60.9%,
+0x47e7a8 83.4%, 0x47d2c8 91.1% strict). What a script writer or `.ai` editor sees is in `docs/SCRIPT_FACTS_FROM_RECON.md` §28: the inputs of each net,
+their formulas and constants, and the overrides after the evaluation (ram -1000 for a non-vehicle, snipe -1000 beyond the maximum range, no ammo
+forces ram, artillery forces snipe; the Fitness inputs written after the evaluation, one tick late). Limit: read, not run; a lab run of a Herc pilot
+against a turret (ram should never be chosen) would confirm the override. Names are guesses (aiChooseTarget 0.3, aiChooseTargetPart 0.4 = your
+1.004 0x47fefc, aiChooseManeuver 0.4 = your 0x4804f8).

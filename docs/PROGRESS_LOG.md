@@ -6710,3 +6710,16 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Lead: p24's blockers row resolved: 0x42d16c exact (p43) made 0x42d078-0x42d7ec contiguous; p24+p14+p43+p25 merged into aiManeuver_p50.cpp (5 of 5 SAME-SHAPE, swap_preflight: 168 B of data at 0x6b8fa8 equal to retail), three swaps lines -> one; full check passed with p49 (+236 B).
 - Lead: p46 0x42a890 one look: C117 in its wider form (zero xors scheduled early and interleaved; -S 97.0%). Permuter on p44/p45: no gain (logs in recon/notes/permuter/).
 - aiplan2: `recon/notes/vehai_plan_2026-12-02.md` (Vehicle file B, 0x47ae00-0x47f128; 13 functions unstarted, 9,528 B; runs 0-4, checkpoint after run 1). Run 0 part 1 by the lead: functional rows aiTick 0x47b56c (C117) and canSee 0x47e648; vehicle_p2h.cpp compiled no more (stand-in pilotTable.find, renamed in the swapped p2ha to gSaveGame.findPilot): fixed the same way.
+
+## 2026-12-02 (147th, eighth context): vehai plan runs 0-3 (every function of Vehicle file B written); recon/ on GitHub
+- **Run 0 (lead):** name rows 0x47d2c8, 0x47d8cc, 0x47d93c, 0x47dae4, 0x47e1ac (scripting 1.004 0x47fefc, delta 0x1d50), 0x47e648 in
+  function_names_recon.csv; 0x47f0c4 is the type descriptor of `Vehicle::OrderRetreat` (`retdata.py 0x47f0c4 76`; blockers row); the four
+  "helper copies" 0x47ae00-0x47af78 are inline destructors and `return 1000000` of classes file B uses, plus a type descriptor 0x47aecc (84 B,
+  pushed by five SimGui delegates; `xref.py 0x47aecc`), not a Tank/Herc shared form.
+- **Run 1 (vehai1):** 0x47d2c8 aiSetMountInputs 91.1% strict, 0x47d8cc aiRangeScale 58.7%, draft vehicle_p2i.cpp; H-023. Plan checkpoint taken:
+  runs 2-3 became reading runs. **Run 2 (vehai2):** 0x47dae4 68.9%, 0x47e1ac 60.9%, draft vehicle_p2j.cpp; H-024, H-025. **Run 3 (vehai3):**
+  0x47e7a8 aiChooseManeuver 83.4%, draft vehicle_p2k.cpp; H-026. Behaviour in SCRIPT_FACTS §28, N-079. Figures re-checked with strict try_func.py.
+- **GitHub (owner, 2026-12-02):** "Push recon/", then "Branch in existing repo", "do it like they do" (remove the deny rule), "Push it all":
+  recon/ is branch `recon` of the private spicily-mild/starsiege-reconstruction; `Bash(git push*)` removed from .claude/settings.json's deny list.
+  Push after each commit: `git push origin main` and `git -C recon -c credential.helper=$PWD/tools/git_credential_gcm.sh push
+  https://github.com/spicily-mild/starsiege-reconstruction.git HEAD:refs/heads/recon`.

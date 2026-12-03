@@ -659,3 +659,18 @@ The function names are our guesses (0.3); the command names and ids are retail's
 - `hercRot(minRotVel, maxRVSlow, maxRVFast)`, `TankRot`, `droneRot`: values in degrees, stored in radians; the third is stored as the
   difference maxRVFast - maxRVSlow. `hercPos` column 3 (maxForPosVel) is the speed at which the limit reaches maxRVFast.
 - Not checked: the per-vehicle factor (Vehicle +0x388), and whether stock data ever asks for more than 100 degrees (EXCHANGE_NOTES N-076).
+
+## 28. How an AI vehicle picks its target, the part of the target it aims at, and its maneuver (2026-12-02; read in retail 1.000, drafts [D], not run in the game)
+- **Target (0x47dae4):** each hostile vehicle or turret contact on the vehicle's own sensor list is scored by ten terms (§13): the distance
+  against the pilot's activate distance and deactivate buffer (pilot record +0xfc, +0x100), the angle between the line to it and the heading,
+  and the rest; the current target keeps its score, scaled down when it is fleeing. The best score wins and is kept (+0x824).
+- **Part of the target (0x47e1ac, `targetPart.ai`):** the net is told Veteran or Rookie (pilot skill), armed or unarmed (the target's weapons
+  against its mounts), and Straight, Left or Right (the target's heading against the line to it). Retail then tests the outputs in the order
+  weapon, left body, right body, random; a part wins when its output beats the body output; otherwise the body is aimed at.
+- **Maneuver (0x47e7a8, `*maneuver.ai`):** inputs: under fire = 1 - 0.1 x seconds since the last hit (0 after 10 s); the pilot's skill and
+  aggressiveness; own ammunition plus charge (one sum, not clamped); the target armed (an integer weight, 0 for targets with two or more mounts),
+  its damage in steps at 0.33, 0.5, 0.67, its zone class, Frontal or Behind (its velocity against our forward axis); Trgt and Detected from the
+  vehicles that target us. The Fitness inputs are written AFTER the net is evaluated: each decision sees the previous tick's fitness.
+  Then: ram = -1000 when the target is not a vehicle; snipe x3 in one case (a flag, the target not sniping, an angle test), -1000 beyond the
+  weapons' maximum range. The highest of circle, flank, snipe, ram, straffe wins (ties keep the earlier one); straightstop wins when it beats the
+  best. No ammunition forces ram; an artillery vehicle (the vehicle definition's artillery byte) always snipes.
