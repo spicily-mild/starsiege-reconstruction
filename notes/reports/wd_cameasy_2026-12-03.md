@@ -17,8 +17,8 @@ class_run:
   retail_range: 0x4088ec-0x40b74c
   runs: 4
   written: 2
-  exact_swapped: 0
-  exact_waiting: 1
+  exact_swapped: 1
+  exact_waiting: 0
   functional: 0
   diff: 1
   left: 11

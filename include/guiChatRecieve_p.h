@@ -65,7 +65,7 @@ public:
    int value;                              // +0x410 the target id this button stands for
    char pad414[0x41c - 0x414];
    GuiButton();                            // 0x4d6fb8
-   void setStyle(int style);               // 0x4d8878 (GUESS 0.2)
+   void setStyle(Int32 style);             // 0x4d8878 (GUESS 0.2; Int32 as guiButton_p.h: simGuiButton_x2 defines @setStyle$qqrl)
 };
 
 // the chat edit field: SimGui::GuiTextEdit (RTTI 1116 B, base TextEdit 0x43c); only lastKey (+0x458, the DirectInput code of the last key down) is read

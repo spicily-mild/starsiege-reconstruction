@@ -264,10 +264,13 @@ public:
    void applyPending(bool apply);                   // 0x4ee5a4 (was m4ee5a4)
 };
 typedef GuiPlayerInfoController PlayerInfo_g;      // the old stand-in name, kept for the draft
-class VehicleLab_g : public Control
+// was the stand-in VehicleLab_g (kept as a typedef below): retail's class at these addresses is SimGui::GuiVehCustController
+// (vehCustController_p.h; RTTI); 2026-12-03 renamed so the calls into the swapped vehCustController parts resolve. A second, partial
+// view of that class: no TU includes both headers.
+class GuiVehCustController : public Control
 {
 public:
-   virtual ~VehicleLab_g();                                    // declared only (the destructor is out of line in retail)
+   virtual ~GuiVehCustController();                                    // declared only (the destructor is out of line in retail)
    Vehicle *vehicle;                                // +0x1ac: the vehicle being designed / chosen (0 = none)
    int limit1b0, limit1b4, limit1b8, limit1bc, limit1c0;   // +0x1b0..+0x1c0: the server's vehicle limits (GUESS; copied from the globals 0x6b76a4..0x6b76b4)
    char pad1c4[0x1d4 - 0x1c4];
@@ -285,15 +288,16 @@ public:
    void getVehicleData(void **data, int *size);     // 0x4f20fc
    void setEnabled(bool enabled);                   // 0x4f240c
    void setVehicleName(const char *name);           // 0x4ef3ac
-   void setVehicle(void *data, void *extra, bool c);   // 0x4ef5f8
-   void clearVehicle();                             // 0x4f10c0
-   void setTeamFlag(bool flag);                     // 0x4ef844
+   void setVehicleFromMemory(int size, const void *data, bool fromNet);   // 0x4ef5f8 (was setVehicle(void *data, void *extra, bool c))
+   void rebuildAndSelect();                         // 0x4f10c0 (GUESS name, vehCustController_p.h; was clearVehicle)
+   void setTeamMode(bool on);                       // 0x4ef844 (was setTeamFlag)
    void calculateStats();                           // 0x4f0184 (the carried name vehicleLab__calculateVehicleStats)
    bool isModified();                               // 0x4f09d8
    void refresh();                                  // 0x4ef920
    void deleteCustomVehicle();                      // 0x4f0df8 (the carried name vehicleLab__deleteCustomVehicle)
    void setPhase(int phase);                        // 0x4f2084 (GUESS)
 };
+typedef GuiVehCustController VehicleLab_g;         // the old stand-in name
 
 struct GWCanvasPart_g                               // SimCanvas' GWCanvas half: 0x150 bytes, primary vtable of 153 slots (RTTI Canvas)
 {

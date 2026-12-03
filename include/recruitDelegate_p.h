@@ -79,7 +79,7 @@ public:
    int value;                              // +0x410
    char pad414[0x41c - 0x414];
    GuiButton();                         // 0x4d6fb8
-   void setStyle(int style);               // 0x4d8878 (GUESS 0.2)
+   void setStyle(Int32 style);             // 0x4d8878 (GUESS 0.2; Int32 as guiButton_p.h: simGuiButton_x2 defines @setStyle$qqrl)
 };
 // the scrolling container the button builders fill (RTTI GuiActiveArray, 8644 B = 0x21c4, base Control; the four ints at +0x21b0 are its cell size and gaps)
 class GuiActiveArray_hd : public Control

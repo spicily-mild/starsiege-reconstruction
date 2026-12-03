@@ -27,8 +27,8 @@ class_run
   retail_range: 0x50c378-0x50fe6c
   runs: 1
   written: 7
-  exact_swapped: 0
-  exact_waiting: 3
+  exact_swapped: 3
+  exact_waiting: 0
   functional: 1
   diff: 3
   left: 5

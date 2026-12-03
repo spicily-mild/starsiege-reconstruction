@@ -13,8 +13,8 @@ class_run
   retail_range: 0x535478-0x537ea8
   runs: 3
   written: 1
-  exact_swapped: 7
-  exact_waiting: 3
+  exact_swapped: 0
+  exact_waiting: 7
   functional: 1
   diff: 2
   left: 6

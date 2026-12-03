@@ -1,0 +1,8 @@
+start _SimGui_HostDelegate_updateControls_qqrv_0x5331c0: exact False, same size False, -S 92.1%, raw 89.9%
+round 1: 50 candidates
+  better: hoist_decl  exact False same size False -S 92.3 raw 91.0
+  better: inline_var  exact False same size False -S 92.4 raw 86.8
+round 2: 140 candidates
+  better: inline_var+hoist_decl  exact False same size False -S 93.7 raw 92.4
+round 3: 131 candidates
+best: inline_var+hoist_decl -> exact False same size False -S 93.7 raw 92.4 (start -S 92.1 raw 89.9); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HostDelegate_updateControls_qqrv_0x5331c0/best.cpp.txt

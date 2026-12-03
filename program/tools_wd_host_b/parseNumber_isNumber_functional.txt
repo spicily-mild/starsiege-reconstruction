@@ -1,0 +1,34 @@
+#include <windows.h>
+#include "simAction.h"
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "recruitDelegate_p.h"
+namespace SimGui
+{
+bool HostDelegate::parseNumber(const char *text, int *value)
+{
+   int len = strlen(text);
+   bool ok = false;
+   int i = 0;
+   const char *p = text;
+   if (i < len)
+      do { if (!isspace(*p)) break; i++; p++; } while (i < len);
+   p = text + i;
+   if (i < len)
+      do { if (!isdigit(*p)) break; ok = true; i++; p++; } while (i < len);
+   p = text + i;
+   if (i < len)
+      do { if (!isspace(*p)) { ok = false; break; } i++; p++; } while (i < len);
+   if (ok) *value = atoi(text);
+   return ok;
+}
+bool HostDelegate::isNumber(const char *text)
+{
+   int len = strlen(text);
+   int i = 0;
+   const char *p = text;
+   if (i < len)
+      do { if (!isspace(*p)) return false; i++; p++; } while (i < len);
+   return true;
+}
+}

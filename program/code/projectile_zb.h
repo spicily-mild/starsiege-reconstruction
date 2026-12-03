@@ -34,7 +34,8 @@ public:
    float f5c;                // +0x5c (compared with a constant in 0x44a4e8)
    char  pad60[0x64 - 0x60];
    float f64;                // +0x64
-   char  pad68[0x79 - 0x68];
+   char  pad68[0x78 - 0x68];
+   bool  b78;                // +0x78 (loadShape 0x44db44: a client creates the animation thread for it; wd_proj_b)
    bool  b79;                // +0x79
    bool  b7a;                // +0x7a
    char  pad7b[0x101 - 0x7b];
@@ -179,6 +180,7 @@ public:
    void   onRemove();           // 0x44cf60 (virtual slot 14)
    void   stopSound();           // 0x448ab0 (guess)
    void   tick(float dt);        // 0x44a8c8 (guess; the float arrives on the stack)
+   void   loadShape(const char *tag, TS::ShapeInstance **shape, TS::ShapeInstance::Thread **thread, Resource<TS::Shape> *res);   // 0x44db44 (GUESS 0.2)
    void   writeMoveState(Net::GhostManager *gm, BitStream *stream);   // 0x44dc1c (GUESS 0.2)
    void   readMoveState(Net::GhostManager *gm, BitStream *stream);   // 0x44dd5c (GUESS 0.2)
    bool   onKillEvent();                      // 0x44d030 (guess)

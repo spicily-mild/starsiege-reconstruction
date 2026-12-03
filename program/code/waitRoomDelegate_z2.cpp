@@ -54,7 +54,7 @@ void WaitRoomDelegate::onNewContentControl(Control *oldGui, Control *newGui)
    lab->calculateStats();
    if (rep && rep->vehicleData && rep->vehicleExtra)
    {
-      lab->setVehicle(rep->vehicleData, rep->vehicleExtra, true);
+      lab->setVehicleFromMemory((int)rep->vehicleData, rep->vehicleExtra, true);   // +0xdc is the size
       lab->setSaved(Console->getBoolVariable("$Gui::LoadedSavedVehicle", true));
    }
    else
@@ -66,11 +66,11 @@ void WaitRoomDelegate::onNewContentControl(Control *oldGui, Control *newGui)
    }
    if (!lab->vehicle)
    {
-      lab->clearVehicle();
+      lab->rebuildAndSelect();
       Console->setBoolVariable("$Gui::LoadedSavedVehicle", true);
    }
    focusControl(0x1fcdb);
-   lab->setTeamFlag(gFlag_6b76b8);
+   lab->setTeamMode(gFlag_6b76b8);
    GuiButton *cancel = dynamic_cast<GuiButton *>(content->findControlWithTag(0x1fbdd));
    int cancelText = Console->getIntVariable("Gui::WaitRoomCancelText", 0);
    if (cancelText)

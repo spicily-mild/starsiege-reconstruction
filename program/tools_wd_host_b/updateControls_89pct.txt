@@ -1,0 +1,81 @@
+#include <windows.h>
+#include "simAction.h"
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "recruitDelegate_p.h"
+
+namespace SimGui
+{
+void HostDelegate::updateControls()
+{
+   char text[80];
+   Control *content = canvas->getContentControl();
+   if (content->getTag() != 0x1fc0e)
+      return;
+   ComboBox_hd *combo = (ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x1fc0b);
+   combo->getArrayCtrl();
+   ActiveCtrl *start = (ActiveCtrl *) content->findControlWithTag(0x1fbee);
+   ((TextEdit *) content->findControlWithTag(0x1fbe8))->getText(text);
+   combo = (ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x1fc33);
+   TextList_hd *types = combo->getArrayCtrl();
+   const char *type = types->getSelectedText();
+   bool teamPlay = type && !strcmp(type, SimTagDictionary::getString(manager, 0x1fc35));
+   ActiveCtrl *teamCV = (ActiveCtrl *) content->findControlWithTag(0x223b4);
+   teamCV->active = teamPlay;
+   teamCV->setUpdate();
+   ActiveCtrl *teamMass = (ActiveCtrl *) content->findControlWithTag(0x223b5);
+   teamMass->active = teamPlay;
+   teamMass->setUpdate();
+   start->active = types->getSelectedText() != 0;
+   start->setUpdate();
+   combo = (ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x22ea8);
+   TextList_hd *transports = combo->getArrayCtrl();
+   const char *transport = transports->getSelectedText();
+   bool udp = false;
+   bool ipx = false;
+   if (!stricmp(transport, SimTagDictionary::getString(0x1fc64)))
+      udp = true;
+   else if (!stricmp(transport, SimTagDictionary::getString(0x1fc68)))
+      ipx = true;
+   else
+   {
+      udp = true;
+      ipx = true;
+   }
+   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
+   {
+      Control *teams = canvas->getContentControl()->findControlWithTag(0x22ea9);
+      for (Control::iterator i = teams->begin(); i < teams->end(); i++)
+      {
+         GuiButton *b = dynamic_cast<GuiButton *>(*i);
+         if (b)
+         {
+            b->active = teamPlay;
+            if (teamPlay)
+            {
+               switch (b->value)
+               {
+                  case 4: b->active = !Console->getBoolVariable("$server::DisableTeamRed", false); break;
+                  case 1: b->active = !Console->getBoolVariable("$server::DisableTeamYellow", false); break;
+                  case 2: b->active = !Console->getBoolVariable("$server::DisableTeamBlue", false); break;
+                  case 8: b->active = !Console->getBoolVariable("$server::DisableTeamPurple", false); break;
+               }
+            }
+            b->setUpdate();
+         }
+      }
+      ActiveCtrl *udpEdit = (ActiveCtrl *) content->findControlWithTag(0x1fc37);
+      if (udpEdit)
+      {
+         udpEdit->active = udp;
+         udpEdit->setUpdate();
+      }
+      ActiveCtrl *ipxEdit = (ActiveCtrl *) content->findControlWithTag(0x1fd59);
+      if (ipxEdit)
+      {
+         ipxEdit->active = ipx;
+         ipxEdit->setUpdate();
+      }
+   }
+}
+}
