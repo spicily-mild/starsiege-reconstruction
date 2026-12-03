@@ -301,7 +301,7 @@ recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
 # superseded 2026-11-24 by the whole grdRender.cpp (same function, real Tribes names): recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
 recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
-recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
+recon/twins/int/code/GuiCompList_4e99d8b.cpp 4e99d8
 # superseded 2026-11-27 by the whole SplineUpdateEvent file csDelegate_p9 (same functions, inline in the class): recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
 recon/program/code/csDelegate_p9.cpp 4614e8 6c4c48
 recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
@@ -797,9 +797,7 @@ recon/program/code/simGuiHudCommand_p6.cpp 527f58
 recon/program/code/weaponArray_p12.cpp 498a70
 recon/program/code/guiSlider_p1.cpp 4dd854 6d6ce8
 recon/program/code/guiSlider_p2.cpp 4de7b4
-recon/program/code/guiCellList_p1.cpp 4e7198
-recon/program/code/guiCellList_p2.cpp 4e76a0
-recon/program/code/guiCellList_p3.cpp 4e77a0
+recon/program/code/guiCellList_w.cpp 4e7134 6d84dc
 recon/program/code/guiBmpList.cpp 4e7920 6d8648
 recon/program/code/fearGuiIRCJoinControl.cpp 4c24d4 6ce098
 recon/program/code/FearGuiIRCTextEdit_p1a.cpp 4c3c2c
@@ -851,8 +849,7 @@ recon/common/code/simVolumetric2_p5.cpp 6603d8
 recon/common/code/simVolumetric2_p6.cpp 660b58
 recon/common/code/simVolumetric2_p7.cpp 660e50
 recon/common/code/simVolumetric2_p8.cpp 660fd0
-recon/program/code/simGuiHeadAnimate_p1.cpp 501edc 6db490
-recon/program/code/simGuiHeadAnimate_p2.cpp 502624
+recon/program/code/simGuiHeadAnimate_p12.cpp 501edc 6db490
 recon/program/code/simGuiHeadAnimate_p3.cpp 502a90
 recon/program/code/simGuiYNButton_p1.cpp 4db394
 recon/program/code/simGuiYNButton_p2.cpp 4dbcd4 6d675c
@@ -885,7 +882,7 @@ recon/program/code/mainMenuDelegate_p3.cpp 53b13c 6e4dd8
 recon/program/code/fearGuiIRCAwayControl.cpp 4bf698 6cd608
 recon/program/code/simGuiEncyEntry_p1.cpp 500744
 recon/program/code/simGuiEncyEntry_p2.cpp 500eb4
-recon/program/code/playDelegate_p1.cpp 53b32c 6e4e00
+recon/program/code/playDelegate_w.cpp 53b32c 6e4e00
 recon/program/code/guiCanvas.cpp 4be95c 6cd0ec
 recon/program/code/guiEnterTextEdit_p1.cpp 4bee64
 recon/program/code/guiEnterTextEdit_p2.cpp 4bf208 6cd474
@@ -1191,3 +1188,8 @@ recon/program/code/vehicle_p2j.cpp 47dae4
 recon/program/code/simCameraOrbit_p2.cpp 405090
 # parked (relink FAILED 2026-11-30: its object lays out 456 B of communals before 0x404dec, trap 18; find_pins.py simCameraOrbit_p8 first; replaces p2 when it works; 2026-12-03: the cast at 0x4052e5 is to Vehicle (descriptor 0x40764c), a SimMovement cast relinks with 2 bytes wrong): recon/program/code/simCameraOrbit_p9.cpp 404fd0 6b508d
 recon/program/code/oneShotScoper.cpp 458824 6ba870
+recon/program/code/vehicle_p2k.cpp 47e7a8
+recon/program/code/simGuiAdminPlayerList_p0.cpp 506888 6dbc68
+recon/program/code/simGuiShutDownNotifyController.cpp 506668 6dbc34
+recon/program/code/esDamage_p2x2.cpp 462b4c
+recon/program/code/filec40eec8a.cpp 40eec8

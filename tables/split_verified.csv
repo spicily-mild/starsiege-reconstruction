@@ -40,6 +40,7 @@ recon/program/code/ecm_p2.cpp,ecm_p2.obj,0x40e630,0x40ea60,,,1
 recon/program/code/thermalDiffuser_p1.cpp,thermalDiffuser_p1.obj,0x40ea60,0x40eb40,,,2
 recon/program/code/thermalDiffuser_p2.cpp,thermalDiffuser_p2.obj,0x40eb40,0x40eeb0,,,1
 recon/program/code/helperSet_40eeb0.cpp,helperSet_40eeb0.obj,0x40eeb0,0x40eec8,,,1
+recon/program/code/filec40eec8a.cpp,filec40eec8a.obj,0x40eec8,0x40f000,,,1
 recon/program/code/filec40eec8b.cpp,filec40eec8b.obj,0x40f000,0x40f14c,,,1
 recon/program/code/database.cpp,database.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
 recon/program/code/helperSet_40f640.cpp,helperSet_40f640.obj,0x40f640,0x40f734,,,1
@@ -239,6 +240,7 @@ recon/program/code/helperSet_460bd0.cpp,helperSet_460bd0.obj,0x460bd0,0x460cc4,,
 recon/program/code/csDelegate_p9.cpp,csDelegate_p9.obj,0x4614e8,0x461748,0x6c4c48,0x6c4d4c,5
 recon/program/code/ssTimerSet.cpp,ssTimerSet.obj,0x461748,0x462268,,,8
 recon/program/code/esDamage_p1.cpp,esDamage_p1.obj,0x462268,0x4624e0,0x6c4f74,0x6c5a60,1
+recon/program/code/esDamage_p2x2.cpp,esDamage_p2x2.obj,0x462b4c,0x462b94,,,1
 recon/program/code/helperSet_46545c.cpp,helperSet_46545c.obj,0x46545c,0x465474,,,1
 recon/program/code/shieldState_p1.cpp,shieldState_p1.obj,0x465474,0x465564,,,1
 recon/program/code/shieldState_p2.cpp,shieldState_p2.obj,0x465630,0x4656d4,,,1
@@ -297,6 +299,7 @@ recon/program/code/vehicle_p2a.cpp,vehicle_p2a.obj,0x47c498,0x47d2c8,0x6c6500,0x
 recon/program/code/vehicle_p2j.cpp,vehicle_p2j.obj,0x47dae4,0x47e500,,,1
 recon/program/code/vehicle_p2c.cpp,vehicle_p2c.obj,0x47e534,0x47e648,,,1
 recon/program/code/vehicle_p2d.cpp,vehicle_p2d.obj,0x47e744,0x47e7a8,,,1
+recon/program/code/vehicle_p2k.cpp,vehicle_p2k.obj,0x47e7a8,0x47efd4,,,1
 recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
 recon/program/code/helperSet_47f110.cpp,helperSet_47f110.obj,0x47f110,0x47f204,,,1
 recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
@@ -316,9 +319,9 @@ recon/program/code/navigation_p5.cpp,navigation_p5.obj,0x4866d4,0x486818,,,1
 recon/program/code/navigation_p6.cpp,navigation_p6.obj,0x486bb0,0x486c18,,,1
 recon/program/code/helperSet_487cfc.cpp,helperSet_487cfc.obj,0x487cfc,0x487df0,,,1
 recon/program/code/helperSet_488318.cpp,helperSet_488318.obj,0x488318,0x48840c,,,1
-recon/program/code/esNavMarker_p1.cpp,esNavMarker_p1.obj,0x4884c4,0x4885a8,,,1
+recon/program/code/esNavMarker_p1.cpp,esNavMarker_p1.obj,0x4884c4,0x48861c,,,1
 recon/program/code/esNavMarker_p1b.cpp,esNavMarker_p1b.obj,0x48861c,0x48868c,,,1
-recon/program/code/esNavMarker_p2.cpp,esNavMarker_p2.obj,0x488a80,0x488b1c,,,1
+recon/program/code/esNavMarker_p2.cpp,esNavMarker_p2.obj,0x488a80,0x488b60,,,1
 recon/program/code/esNavMarker_p2b.cpp,esNavMarker_p2b.obj,0x488b60,0x488cb0,,,1
 recon/program/code/esNavMarker_p3.cpp,esNavMarker_p3.obj,0x488e48,0x4899b8,0x6c6b74,0x6c6d54,9
 recon/program/code/esNavMarkerFp_p2.cpp,esNavMarkerFp_p2.obj,0x48aae8,0x48ac3c,,,1
@@ -530,9 +533,7 @@ recon/program/code/simGuiServerList_p4.cpp,simGuiServerList_p4.obj,0x4e5d3c,0x4e
 recon/program/code/simGuiServerList_p2.cpp,simGuiServerList_p2.obj,0x4e650c,0x4e6544,,,1
 recon/program/code/simGuiPhoneList_p1.cpp,simGuiPhoneList_p1.obj,0x4e6678,0x4e6734,,,1
 recon/program/code/simGuiPhoneList_p2.cpp,simGuiPhoneList_p2.obj,0x4e6dbc,0x4e7000,0x6d82d0,0x6d82e4,1
-recon/program/code/guiCellList_p1.cpp,guiCellList_p1.obj,0x4e7198,0x4e75b4,,,1
-recon/program/code/guiCellList_p2.cpp,guiCellList_p2.obj,0x4e76a0,0x4e7718,,,1
-recon/program/code/guiCellList_p3.cpp,guiCellList_p3.obj,0x4e77a0,0x4e78d0,,,1
+recon/program/code/guiCellList_w.cpp,guiCellList_w.obj,0x4e7134,0x4e7920,0x6d84dc,0x6d8648,2
 recon/program/code/guiBmpList.cpp,guiBmpList.obj,0x4e7920,0x4e7fc8,0x6d8648,0x6d87b4,1
 recon/program/code/helperSet_4e7fc8.cpp,helperSet_4e7fc8.obj,0x4e7fc8,0x4e80bc,,,1
 recon/program/code/guiCompList_p1.cpp,guiCompList_p1.obj,0x4e8140,0x4e81f4,,,1
@@ -540,7 +541,7 @@ recon/program/code/guiCompList_p2.cpp,guiCompList_p2.obj,0x4e82b4,0x4e83ac,,,1
 recon/program/code/guiCompList_p3.cpp,guiCompList_p3.obj,0x4e85b8,0x4e85f0,,,1
 recon/program/code/guiCompList_p4.cpp,guiCompList_p4.obj,0x4e8698,0x4e87c8,,,1
 recon/program/code/guiCompList_p5.cpp,guiCompList_p5.obj,0x4e9350,0x4e9374,,,1
-recon/twins/int/code/GuiCompList_4e99d8.cpp,GuiCompList_4e99d8.obj,0x4e99d8,0x4e9a48,,,1
+recon/twins/int/code/GuiCompList_4e99d8b.cpp,GuiCompList_4e99d8b.obj,0x4e99d8,0x4e9a48,,,1
 recon/program/code/guiCompList_p6.cpp,guiCompList_p6.obj,0x4e9a48,0x4e9b0c,,,1
 recon/program/code/helperSet_4eab3c.cpp,helperSet_4eab3c.obj,0x4eab3c,0x4eac30,,,1
 recon/program/code/simGuiShapeView_p1.cpp,simGuiShapeView_p1.obj,0x4ead94,0x4eb570,0x6d8a60,0x6d8a7c,1
@@ -607,8 +608,7 @@ recon/program/code/simGuiScanxEntry_p2.cpp,simGuiScanxEntry_p2.obj,0x5016f0,0x50
 recon/program/code/simGuiScanxEntry_p3.cpp,simGuiScanxEntry_p3.obj,0x501aec,0x501ca0,,,1
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_501ca0.obj,0x501ca0,0x501cf0,,,1
 recon/program/code/helperSet_501d40.cpp,helperSet_501d40.obj,0x501d40,0x501e34,,,1
-recon/program/code/simGuiHeadAnimate_p1.cpp,simGuiHeadAnimate_p1.obj,0x501edc,0x502418,0x6db490,0x6db4cc,2
-recon/program/code/simGuiHeadAnimate_p2.cpp,simGuiHeadAnimate_p2.obj,0x502624,0x5029bc,,,1
+recon/program/code/simGuiHeadAnimate_p12.cpp,simGuiHeadAnimate_p12.obj,0x501edc,0x5029bc,0x6db490,0x6db4cc,2
 recon/program/code/simGuiHeadAnimate_p3.cpp,simGuiHeadAnimate_p3.obj,0x502a90,0x502c54,,,1
 recon/program/code/helperSet_502cbc.cpp,helperSet_502cbc.obj,0x502cbc,0x502db0,,,1
 recon/program/code/simGuiVehIcon_p1.cpp,simGuiVehIcon_p1.obj,0x502db0,0x50367c,0x6db640,0x6db674,1
@@ -617,6 +617,8 @@ recon/program/code/guiActionList_p1.cpp,guiActionList_p1.obj,0x5042a0,0x505960,0
 recon/program/code/guiActionList_p2.cpp,guiActionList_p2.obj,0x505b08,0x505d30,,,1
 recon/program/code/guiActionList_p3.cpp,guiActionList_p3.obj,0x505f30,0x506094,,,1
 recon/program/code/guiActionList_p4.cpp,guiActionList_p4.obj,0x5064fc,0x506534,,,1
+recon/program/code/simGuiShutDownNotifyController.cpp,simGuiShutDownNotifyController.obj,0x506668,0x506888,0x6dbc34,0x6dbc68,1
+recon/program/code/simGuiAdminPlayerList_p0.cpp,simGuiAdminPlayerList_p0.obj,0x506888,0x506920,0x6dbc68,0x6dbc68,2
 recon/program/code/simGuiAdminPlayerList_p1.cpp,simGuiAdminPlayerList_p1.obj,0x506920,0x506cf0,0x6dbc74,0x6dbddc,1
 recon/program/code/helperSet_506d40.cpp,helperSet_506d40.obj,0x506d40,0x506e34,,,1
 recon/program/code/helperSet_506f38.cpp,helperSet_506f38.obj,0x506f38,0x50702c,,,1
@@ -761,7 +763,7 @@ recon/program/code/mainMenuDelegate_p1.cpp,mainMenuDelegate_p1.obj,0x53a82c,0x53
 recon/program/code/mainMenuDelegate_p2.cpp,mainMenuDelegate_p2.obj,0x53ad88,0x53afb4,0x6e4c1c,0x6e4d4c,1
 recon/program/code/mainMenuDelegate_p3.cpp,mainMenuDelegate_p3.obj,0x53b13c,0x53b238,0x6e4dd8,0x6e4e00,1
 recon/program/code/helperSet_53b238.cpp,helperSet_53b238.obj,0x53b238,0x53b32c,,,1
-recon/program/code/playDelegate_p1.cpp,playDelegate_p1.obj,0x53b32c,0x53b8fc,0x6e4e00,0x6e5078,5
+recon/program/code/playDelegate_w.cpp,playDelegate_w.obj,0x53b32c,0x53b974,0x6e4e00,0x6e5078,5
 recon/program/code/helperSet_53ba4c.cpp,helperSet_53ba4c.obj,0x53ba4c,0x53bb40,,,1
 recon/program/code/waitRoomDelegate_p1.cpp,waitRoomDelegate_p1.obj,0x53bb40,0x53bbac,,,1
 recon/program/code/waitRoomDelegate_p2.cpp,waitRoomDelegate_p2.obj,0x53c070,0x53c0c0,,,1
