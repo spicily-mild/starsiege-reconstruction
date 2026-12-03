@@ -10,6 +10,32 @@
 //   is set, 0x47af20 is the destructor of a SimMarker-derived object (vtable 0x6c642c, SimCollisionImage at +0x140), 0x47af78 returns 1000000, 0x47afb4.. read floats through
 //   pointers, 0x47b080/0x47b08c are RunTimer::reset/getElapsed): not written, the delinker keeps them from retail (as for Tank/Herc). Then setPilotId 0x47b0a8, loadAIData,
 //   aiTick, aiAcquireNearby, aiUpdateAim, and the veh2 part vehicle_p2a.cpp from 0x47c498 (aiFire ..). The only data of the head is the unreferenced `.dtb .dtf .sae` literal.
+// vehai run 4 (lead, 2026-12-02): aiAcquireNearby two more rounds (12 spellings: getSide through SimObject-style getType() temporaries, `(a = type) & N`,
+//   BitSet32(type) & N, (unsigned)type & N, isHostile(unk428, side) without the named locals, a named id for pushAttack; harness and variants
+//   recon/notes/permuter/vehai4/): none moves -S from 95.9% (strict 73.2% today: the 4-byte stack temporary that retail gives the pushAttack
+//   argument shifts every slot; it read 90.7% before the H-023..H-026 header runs). Retail's side lookup reads `type` through `lea ecx,[esi+0x48]`
+//   hoisted once, `mov eax,ecx / mov edx,[eax] / test dh,2` and stores the copy AFTER the test; no spelling gives that. At its stop rule.
+//
+// FILE B IN RETAIL ADDRESS ORDER (where each function lives; [in] = in the relink, [draft] = written, not swapped, figure = strict try_func):
+//   0x47ae00-0x47afb4  four inline members of other classes (two deleting destructors, a type descriptor (data), `return 1000000`) never written
+//   0x47afb4-0x47b0a8  helper set                      helperSet_47afb4.cpp   [in]
+//   0x47b0a8 setPilotId, 0x47b0bc loadAIData           vehicle_p2ha.cpp       [in]
+//   0x47b56c aiTick                                     vehicle_p2h.cpp        [draft] functional (C117)
+//   0x47ba48 aiAcquireNearby                            vehicle_p2h.cpp        [draft] 73.2%, -S 95.9%, stop rule
+//   0x47bd10 aiUpdateAim (and its helpers)              vehicle_p2hb.cpp       [in]
+//   0x47c498 aiFire, aiSetRange, aiSetReady, aiSpreadFire, nextSameType, loadFireAI, loadTargetPartAI, loadManeuverAI, loadRetreatAI
+//                                                       vehicle_p2a.cpp        [in]
+//   0x47d2c8 aiSetMountInputs                           vehicle_p2i.cpp        [draft] 91.1%, stop rule
+//   0x47d8cc aiRangeScale                               vehicle_p2i.cpp        [draft] 58.7% (the older copy in vehicle_p2z.cpp is superseded)
+//   0x47d93c aiUpdateTarget                             vehicle_p2z.cpp        [draft] -S 97.0%, stop rule
+//   0x47dae4 aiChooseTarget, 0x47e1ac aiChooseTargetPart vehicle_p2j.cpp       [draft] 68.9%, 60.9% (reading run)
+//   0x47e534 wrapAngle, 0x47e588 setAimFromVector       vehicle_p2c.cpp        [in]
+//   0x47e648 canSee                                     vehicle_p2z.cpp        [draft] functional (98.5%, one cmp's operand order; run 4: 6 more spellings)
+//   0x47e744 aiUpdateVisible                            vehicle_p2d.cpp        [in]
+//   0x47e7a8 aiChooseManeuver                           vehicle_p2k.cpp        [draft] 83.4% (reading run)
+//   0x47efd4 aiEvaluateRetreat, 0x47efe8 aiOutOfAmmo    vehicle_p2e.cpp        [in]
+//   0x47f0c4-0x47f110  type descriptor of Vehicle::OrderRetreat (data; blockers.csv)
+//   0x47f110 helper set                                 helperSet_47f110.cpp   [in]
 
 #include "grdBlock.h"
 #include "grdFile.h"

@@ -1,0 +1,33 @@
+@@ old
+   return root->findLOS(query, &info, 2) && objId == info.object->getId();
+}
+@@ swap
+   return root->findLOS(query, &info, 2) && info.object->getId() == objId;
+}
+@@ if_swap
+   if (root->findLOS(query, &info, 2) && info.object->getId() == objId)
+      return true;
+   return false;
+}
+@@ if_orig
+   if (root->findLOS(query, &info, 2) && objId == info.object->getId())
+      return true;
+   return false;
+}
+@@ ne
+   if (!root->findLOS(query, &info, 2))
+      return false;
+   return info.object->getId() == objId;
+}
+@@ id_local
+   if (!root->findLOS(query, &info, 2))
+      return false;
+   int id = info.object->getId();
+   return id == objId;
+}
+@@ objptr
+   if (!root->findLOS(query, &info, 2))
+      return false;
+   SimObject *o = info.object;
+   return objId == o->getId();
+}

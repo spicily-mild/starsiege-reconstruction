@@ -1,0 +1,415 @@
+@@ old
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = o->getSide();
+            char mySide = unk428;
+            if (isHostile(mySide, otherSide) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ E_assign_A
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   BitSet32 a, b;
+   if ((a = o->type) & 0x200)
+      r = o->team428;
+   else if ((b = o->type) & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            if (isHostile(unk428, sideOf(o)) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ E_assign_N
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   BitSet32 a, b;
+   if ((a = o->type) & 0x200)
+      r = o->team428;
+   else if ((b = o->type) & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = sideOf(o);
+            if (isHostile(unk428, otherSide) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ F_ctor_A
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   if (BitSet32(o->type) & 0x200)
+      r = o->team428;
+   else if (BitSet32(o->type) & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            if (isHostile(unk428, sideOf(o)) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ F_ctor_N
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   if (BitSet32(o->type) & 0x200)
+      r = o->team428;
+   else if (BitSet32(o->type) & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = sideOf(o);
+            if (isHostile(unk428, otherSide) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ G_conv_A
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   if ((unsigned)o->type & 0x200)
+      r = o->team428;
+   else if ((unsigned)o->type & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            if (isHostile(unk428, sideOf(o)) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ G_conv_N
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   if ((unsigned)o->type & 0x200)
+      r = o->team428;
+   else if ((unsigned)o->type & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = sideOf(o);
+            if (isHostile(unk428, otherSide) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ H_assign1_A
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   BitSet32 a;
+   if ((a = o->type) & 0x200)
+      r = o->team428;
+   else if ((a = o->type) & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            if (isHostile(unk428, sideOf(o)) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
+@@ H_assign1_N
+inline unsigned char sideOf(Obj604 *o)
+{
+   unsigned char r = 0;
+   BitSet32 a;
+   if ((a = o->type) & 0x200)
+      r = o->team428;
+   else if ((a = o->type) & 0x800000)
+      r = o->team360;
+   return r;
+}
+void Vehicle::aiAcquireNearby()
+{
+   if (unk604 == 0 && !flags750.test(0x10000000))
+   {
+      SimContainerQuery query;
+      query.id = 0;
+      query.type = -1;
+      query.mask = 0x21400100;
+      query.detail = 0;
+      query.box.fMin = getTransform().p;
+      Point3F d(40.0f, 40.0f, 40.0f);
+      query.box.fMin -= d;
+      query.box.fMax = getTransform().p;
+      query.box.fMax += d;
+      SimContainerList list;
+      ((SimContainer *)manager->findObject(7))->findIntersections(query, &list);
+      for (SimContainer **it = list.begin(); it != list.end(); it++)
+      {
+         Obj604 *o = (Obj604 *)manager->findObject(((Vehicle *)*it)->id21c);
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = sideOf(o);
+            if (isHostile(unk428, otherSide) && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0.6f, 0, 0);
+               break;
+            }
+         }
+      }
+   }
+}
+
