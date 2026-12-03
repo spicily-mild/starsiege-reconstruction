@@ -1,0 +1,35 @@
+// 0x532ae4: fills the transport combo with the transports the client delegate has (IP, IPX, both) and selects the ones in use
+void HostDelegate::fillTransportCombo()
+{
+   ComboBox_hd *combo = (ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x22ea8);
+   TextList_hd *list = combo->getArrayCtrl();
+   list->clear();
+   ESCSDelegate *cDel = (ESCSDelegate *) manager->findObject("cDel");
+   bool fl[4];
+   fl[0] = Console->getBoolVariable("$server::UDPActivate", false);
+   fl[1] = Console->getBoolVariable("$server::IPXActivate", false);
+   fl[2] = cDel->findTransport("IPX");
+   fl[3] = cDel->findTransport("IP");
+   if (fl[3])
+   {
+      list->addEntry(SimTagDictionary::getString(0x1fc64));
+      if (fl[0])
+         list->setSelected(list->getNumEntries() - 1);
+   }
+   if (fl[2])
+   {
+      list->addEntry(SimTagDictionary::getString(0x1fc68));
+      if (fl[1])
+         list->setSelected(list->getNumEntries() - 1);
+   }
+   if (fl[3] && fl[2])
+   {
+      list->addEntry(SimTagDictionary::getString(0x1ff0c));
+      if (fl[0] && fl[1])
+         list->setSelected(list->getNumEntries() - 1);
+   }
+   if (list->getSelectedIndex() < 0)
+      list->setSelected(0);
+   combo->updateFromArrayCtrl();
+}
+

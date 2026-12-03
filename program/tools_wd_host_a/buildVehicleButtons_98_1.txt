@@ -1,0 +1,40 @@
+// 0x5319b0: the vehicle buttons of the host screen (one per selectable vehicle, sorted by name; every listed vehicle starts allowed)
+void HostDelegate::buildVehicleButtons()
+{
+   if (!Console->getBoolVariable("Gui::NoAutoCreate", false))
+   {
+      int i;
+      GuiActiveArray_hd *array = (GuiActiveArray_hd *) canvas->getContentControl()->findControlWithTag(0x22ea6);
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      Vector<NamedEntry> entries(5);
+      for (i = 0; i < defs.size(); i++)
+      {
+         if (defs[i]->kind != 2 && defs[i]->selectable && !defs[i]->noSelect)
+         {
+            NamedEntry e;
+            e.id = defs[i]->id;
+            e.name = SimTagDictionary::getString(manager, defs[i]->nameTag);
+            entries.push_back(e);
+            defs[i]->allowed = true;
+         }
+      }
+      sortRecords(entries.address(), entries.size(), sizeof(NamedEntry), compareNames);
+      for (i = 0; i < entries.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(entries[i].name);
+         b->value = entries[i].id;
+         b->message = 0x22ea6;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+   }
+}
+

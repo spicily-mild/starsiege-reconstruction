@@ -1,0 +1,82 @@
+// retail 0x487df0, 96.1% (try_func.py strict). Parameter SimSet* (header request: navigation.h:207 SimGroup -> SimSet).
+// differs only: retail 'mov eax,edi; inc eax' for (last+1), ours 'inc edi; mov eax,edi'.
+// 0x487df0 (GUESS 0.3): put an object at one of the drop points of a group (round robin when the group is an ESDropPointGroup, else by the tick count):
+// ask the drop point for its transform (query 0x401), lift it above the terrain if need be, look straight down for a collision at the spot and
+// try the next drop point when something is there; then post the transform to the object (event 0x405)
+// 2026-12-02 (147th; strict try_func.py: DIFF 45.1%, ours 808 B against 916 B). First differences to work from, all read in retail:
+// (1) XT-MISMATCH: the dynamic_cast source type is SimSet (type descriptor 0x4024d0), so the parameter is a SimSet *, not a SimGroup *;
+// (2) the ESDropPointGroup case comes first (`if (dp) { ... } else` the tick count), reads size() through dp and keeps `start` in a stack slot;
+// (3) the frame is 0x1f0 against our 0x170 (0x80 more: by-value temporaries we do not have);
+// (4) 0x487f25-0x487f2e: the answer of processQuery is tested (`test al, al`) and nothing uses the test: an `if` whose body is not in the
+//     release build (an assert or a warning; EXCHANGE_NOTES N-073: a member that does not answer leaves query.tmat unset, the lab's R-064 fault).
+bool placeAtDropPoint(NavDropTarget *obj, SimSet *group, SimManager *mgr)
+{
+   if (group->size() == 0)
+      return false;
+   unsigned start;
+   ESDropPointGroup *dp = dynamic_cast<ESDropPointGroup *>(group);
+   if (dp)
+   {
+      int last = dp->lastIndex;
+      start = last;
+      if ((int)start >= dp->size())
+         start = 0;
+      dp->lastIndex = (++last) % dp->size();
+   }
+   else
+      start = GetTickCount() % group->size();
+   float up = obj->shape->up;
+   float hi = up;
+   up -= obj->shape->down;
+   hi += obj->shape->down;
+   SimContainer *container = (SimContainer *)mgr->findObject(7);
+   SimTerrain *terr = (SimTerrain *)mgr->findObject(8);
+   TMat3F best;
+   best.identity();
+   unsigned i = start;
+   while (true)
+   {
+      SimObject *dropPoint = (*group)[i];
+      SimObjectTransformQuery query;
+      if (dropPoint->processQuery(&query)) {}
+      if (terr)
+      {
+         Point2F pos0(query.tmat.p.x, query.tmat.p.y);
+         Point2F pos = pos0;
+         CollisionSurface surf;
+         if (terr->getSurfaceInfo(pos, &surf))
+         {
+            float sz = surf.position.z;
+            float pz = query.tmat.p.z;
+            if (pz + hi > sz && pz + up < sz)
+               query.tmat.p.z = (sz - up) + 0.01f;
+         }
+      }
+      SimContainerQuery cq;
+      cq.box.fMin = query.tmat.p;
+      cq.box.fMin.z += 200.0f;
+      cq.box.fMax = query.tmat.p;
+      cq.box.fMax.z -= 100.0f;
+      cq.id = 0;
+      cq.mask = 0x1c200;
+      SimCollisionInfo list;
+      if (container->findLOS(cq, &list, SimCollisionImageQuery::Normal))
+      {
+         i = (int)(i + 1) % group->size();
+         if (i == start)
+         {
+            best = query.tmat;
+            break;
+         }
+      }
+      else
+      {
+         best = query.tmat;
+         break;
+      }
+   }
+   SimObjectTransformEvent ev(best);
+   obj->processEvent(&ev);
+   return true;
+}
+
