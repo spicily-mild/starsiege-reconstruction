@@ -1,0 +1,10 @@
+BLOCKER task. Read recon/notes/batch151/brief_common.txt first; it holds the rules.
+
+The blocker at retail ADDR in FILEDESC. `grep -i "ADDR" tables/blockers.csv | cut -c1-1500` says what differs, what was tried and how
+many exact bytes wait on it. Read that row and the report it names FIRST; do not repeat what was tried. Source: `grep -rln "ADDR" recon/*/code | head`.
+Copy the source into work/AGENT/code/ and work on the copy. Quirks recorded since the row was written may move it
+(`grep -n "C1[0-9][0-9]" docs/BORLAND_QUIRKS.md | cut -c1-160 | tail -25`).
+If the function becomes exact: write the fixed whole file as recon/<same path>.new.cpp beside the original (the lead replaces it) OR, when the
+function and the exact code waiting on it form a self-contained part, a new part PART<N>.cpp with a PREFLIGHT PASS. Say which swaps
+lines the change adds or replaces (`grep STEM tools/swaps.txt`).
+If the row covers several functions or classes, take them smallest first, one at a time, each with its own two rounds.

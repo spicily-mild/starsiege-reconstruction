@@ -107,8 +107,8 @@ bool Vehicle::sub_46f244()
 // 0x46fc4c (GUESS 0.2): the second word of an element of the vector at +0x31c is the id
 bool Vehicle::sub_46fc4c(int id)
 {
-   for (PairB *it = list31c.begin(); it != list31c.end(); it++)
-      if (id == it->b)
+   for (TargetEntry *it = list31c.begin(); it != list31c.end(); it++)
+      if (id == it->value)
          return true;
    return false;
 }
@@ -117,9 +117,9 @@ bool Vehicle::sub_46fc4c(int id)
 int Vehicle::sub_46fc80(int id)
 {
    int i = 0;
-   PairB *it = list31c.begin();
+   TargetEntry *it = list31c.begin();
    for (; i < list31c.size(); i++, it++)
-      if (id == it->a)
+      if (id == it->id)
          return i;
    return -1;
 }

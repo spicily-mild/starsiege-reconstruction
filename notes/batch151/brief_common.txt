@@ -1,0 +1,31 @@
+Common rules of the 151st many-agent run (owner's opt-in 2026-12-03 stands; the lead integrates). They override the matcher done-rule.
+Repo root /home/olli/claude/transfer/linux_kit/starsiege. Skill: starsiege-only (load it; section "When a function is stuck").
+
+1. YOUR OWN FOLDER, in EVERY shell command (shell state does not persist between commands):
+   cd /home/olli/claude/transfer/linux_kit/starsiege && export SS_WORK=work/AGENT && ...
+   First command: mkdir -p work/AGENT/code. Drafts and variants live in work/AGENT/code/ (the folder must be named `code`).
+   try_func.py, port_file.py and swap_preflight.py follow SS_WORK (objects in work/AGENT/tf and work/AGENT); funcdiff.py takes the object path.
+   Never write into work/m4, work/twins or another agent's folder.
+2. NEVER run tools/check_state, tools/check_full, scripts/swap_bisect.py, accept_run.py, commit_both.py or git commands that write.
+   The lead runs the relink. No gate run: `swap_preflight.py` PASS is your proof.
+3. Do NOT edit: any existing recon/ source, anything in recon/include, tools/swaps.txt, tools/*pins*, docs/, tables/.
+   A needed header change, pin, rename of a stand-in or change to an existing file is a REQUEST in the report (exact text of the change).
+   A new private header sits beside your source as recon/<lib>/code/NAME.h and is included as "code/NAME.h".
+4. Sources first: `python3 -I scripts/sources.py WORD [WORD2]` before a declaration, stand-in, cast or raw offset. No inline asm, byte
+   arrays, `__emit__` or absolute addresses. Real names for calls into swapped files (grep the callee's address in
+   tables/function_names_recon.csv and the swapped file that holds it); list every stand-in name you had to use.
+5. Verdicts only from the STRICT compare: `.venv/bin/python -I scripts/try_func.py SRC SYM 0xADDR` (no flag). SAME-SHAPE = exact.
+   -s / -S only to classify what is left (REGISTERS-ONLY / SLOTS-ONLY = `functional`: record, stop). Then `funcdiff.py OBJ SYM ADDR -s`
+   first `+` hunk, `--slots`, docs/BORLAND_QUIRKS.md (grep it, do not read it whole), `python3 -I scripts/inline_helpers.py --file SRC --all`.
+   Stop rule: two rounds of variants that do not move the first difference -> leave the function, say what differs.
+6. EXACT functions go into NEW part files recon/<lib>/code/PART<N>.cpp (PART is given in your task; an N not used yet: `ls`), contiguous
+   functions in retail address order per part, same includes as the family's swapped parts. Then
+   `python3 -I scripts/swap_preflight.py recon/<lib>/code/PART<N>.cpp ADDR [DATA]` must print PREFLIGHT PASS. Only PASS lines count.
+   A part that fails the preflight for a reason outside it (a pin, an overlap, a stand-in in a swapped caller): keep the file, report the reason.
+7. CONTEXT IS THE COST: every tool call re-reads your conversation. Read with grep/sed ranges and tool filters, never whole big files
+   (tables/*.csv, work/*.asm, data/ghidra_export*: `scripts/gfn.py data/ghidra_export_retail 0xADDR`, `scripts/retdis.py`). After about CAP
+   tool calls: start no new function, make sure every reported part still passes the preflight, write the report, return.
+8. Report: recon/notes/reports/AGENT_2026-12-03.md: every function touched as `0xADDR | name | size | VERDICT (tool, %)`, what differs
+   for each DIFF, requests to the lead, new compiler forms seen, names guessed (confidence), and a fenced `records` block
+   (`blocker` rows with the blockers.csv headers; for an area one `class_run` row: file, retail_range, runs, written, exact_swapped,
+   exact_waiting, functional, diff, left, report). Everything here is a reconstruction; names are guesses with a confidence.

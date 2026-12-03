@@ -206,9 +206,9 @@ bool Vehicle::sub_46b4cc(const ContactEvent *ev)
    if (ev->add)
    {
       Vehicle *o = ev->other;
-      PairB p;
-      p.a = o->getId();
-      p.b = o->controlType;
+      TargetEntry p;
+      p.id = o->getId();
+      p.value = o->controlType;
       list31c.push_back(p);
       setMaskBits(8);
       if (ev->other->controlType != 0x800 || (Point3F(ev->other->getTransform().p) -= getTransform().p).len() < 1500.0f)
@@ -220,9 +220,9 @@ bool Vehicle::sub_46b4cc(const ContactEvent *ev)
    else
    {
       int id = ev->other->getId();
-      for (PairB *it = list31c.begin(); it != list31c.end(); it++)
+      for (TargetEntry *it = list31c.begin(); it != list31c.end(); it++)
       {
-         if (id == it->a)
+         if (id == it->id)
          {
             list31c.erase(it);
             if (ev->other->controlType != 0x800 || (Point3F(ev->other->getTransform().p) -= getTransform().p).len() < 1500.0f)

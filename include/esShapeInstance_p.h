@@ -35,7 +35,7 @@ struct TargetObj : public SimMovement
    Damage   obj234;                    // +0x234 (a Vehicle's Damage, vehicle_p.h)
    char     pad2[0x318 - 0x234 - sizeof(Damage)];
    WeaponsRef *weapons318;             // +0x318
-   int      count31c;                  // +0x31c (the Vector<PairB> list31c of vehicle_p.h: its count)
+   int      count31c;                  // +0x31c (the Vector<TargetEntry> list31c of vehicle_p.h: its count)
    char     pad320[0x360 - 0x320];
    unsigned char team360;              // +0x360 (type 0x800000)
    char     pad361[0x428 - 0x361];

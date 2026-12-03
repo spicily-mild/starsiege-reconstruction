@@ -95,12 +95,8 @@ extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *); 
 extern int ssDamageTable;                                                              // 0x6b9cc0 (GUESS 0.2)
 void ssRadiusDamage(const Point3F *pos, const Point3F &dir, int table, float r2, float r1, SimDamageEvent *ev, int src, SimManager *m);   // 0x44bec8 (GUESS 0.2; names guessed: Borland __fastcall pushes the stack parameters left to right, so the retail pushes (radius*1.5, 1000.0, event, -1, manager) give this order)
 
-// the pair the Vector at 0x758 holds (GUESS 0.3): an object id and a value read from that object at +0x314
-struct TargetEntry
-{
-   int id;
-   int value;
-};
+// the pair the Vector at 0x758 holds (GUESS 0.3): an object id and a value read from that object at +0x314 (targetEntry.h: Vehicle +0x31c holds the same type, 151st)
+#include "targetEntry.h"
 
 // StaticShape::SSRenderImage (retail type name; names of its members are GUESSES). 0x230 B at StaticShape +0x364.
 class SSRenderImage : public ShadowRenderImage, public SimShapeImageDet

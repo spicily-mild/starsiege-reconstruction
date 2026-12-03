@@ -113,7 +113,7 @@ Obj604 *Vehicle::aiChooseTarget()
       }
       // 6. +1 when the contact is targeting this vehicle (list31c holds the ids of those that do)
       for (int i = 0; i < list31c.size(); i++)
-         if (list31c[i].a == e->id)
+         if (list31c[i].id == e->id)
             e->score = 1.0f + e->score;
       // 7. line of sight from the object's aim point
       Point3F spot;

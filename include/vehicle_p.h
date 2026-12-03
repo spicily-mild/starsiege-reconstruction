@@ -254,6 +254,7 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
    char    pad1a0[0x308 - 0x1a0];
    float   t308;                         // +0x308
 };
+#include "targetEntry.h"
 class ESShapeInstance;
 struct DamageShapeOwner;   // esDamage.h
 struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of the damage lists of Obj234 (+4: the part code: < 0x33 vehicle parts, 0x38..0x3f weapon mounts, 0x43 ...)
@@ -632,7 +633,7 @@ public:
    char   pad310[0x314 - 0x310];
    int    controlType;                   // +0x314 (0x800 = remote?)
    WeaponArray *weapons;                 // +0x318
-   Vector<PairB> list31c;               // +0x31c (veh8 GUESS 0.2: count +0x31c, array +0x328; 8-byte elements, searched by sub_46fc4c (second word) and sub_46fc80 (first word))
+   Vector<TargetEntry> list31c;         // +0x31c (151st: was Vector<PairB>; retail grows it with StaticShape's Vector<TargetEntry>::resize 0x4575dc, targetEntry.h; veh8 GUESS 0.2: count +0x31c, array +0x328; 8-byte elements, searched by sub_46fc4c (second word) and sub_46fc80 (first word))
    char   scriptsPending;                // +0x32c (veh4 GUESS 0.3: set until the script handler names are looked up: fire_vehicleScriptCallback)
    char   idString[0x338 - 0x32d];       // +0x32d (the id as text, passed to the scripts)
    char  *name338;                       // +0x338 (vehicle-p3: a name string written by write(), writeCharString; GUESS 0.3)

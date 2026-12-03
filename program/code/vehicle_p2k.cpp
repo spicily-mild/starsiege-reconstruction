@@ -140,7 +140,7 @@ int Vehicle::aiChooseManeuver()
    ai_TrgtYes = 0;
    for (int i = 0; i < list31c.size() && ai_TrgtYes == 0 && unk604; i++)
    {
-      if (unk604 && unk604->getId() == list31c[i].a)
+      if (unk604 && unk604->getId() == list31c[i].id)
          ai_TrgtYes = 1.0f;
    }
    ai_TrgtNo = 1.0f - ai_TrgtYes;
