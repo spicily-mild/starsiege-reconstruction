@@ -164,6 +164,8 @@ public:
                                                   // 0x50ff94 and onMouseMove 0x5128a8. sources.py updateHover: only the free stand-in of
                                                   // simGuiHudBase_m6q.cpp; no Tribes/fork/debug-build name)
    bool maskAt(HudMapMask *mask, int rot, int x, int y);   // 0x50e0c8 (GUESS 0.2)
+   void centerInParent();                         // 0x50e35c (GUESS 0.2; 155th R14, from code/hudMapOrd_p.h / hudMapZoom_p.h; sources.py: recon only)
+   void issueOrder(float x, float y);             // 0x512460 (GUESS 0.2: the click acts on the selection; defined in simGuiHudBase_ri3.cpp; 155th R14)
    void centerMap();                              // 0x50e2a4 (GUESS 0.2)
    void clearSelection();                         // 0x50e410 (GUESS 0.2)
    bool fits(Point2I size, Point2I pos);          // 0x50fb7c (GUESS 0.2; the first Point2I is the one tested for < 0)

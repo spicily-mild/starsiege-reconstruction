@@ -441,7 +441,7 @@ Damage::~Damage()
 }
 
 // 0x4630a8: the first material index used by the meshes attached to a node (-1 if none)
-static int firstNodeMaterial(TS::Shape *shape, int node)
+int firstNodeMaterial(TS::Shape *shape, int node)   // 0x4630a8, not static: esDamage_rk1.cpp calls it from another part (155th R19; name GUESS)
 {
    int result = -1;
    for (int i = 0; i < shape->fObjects.size(); i++)
@@ -530,7 +530,7 @@ void Damage::addPart(Component *c)
 }
 
 // 0x463538: makes a part (armorOf >= 0: it is also an armor link of that part)
-Damage::Component *Damage::addPart(int id, int kind, int field8, int armorOf, float health, int tag)
+Damage::Component *Damage::addPart(int id, int kind, int tag, float health, int armorOf, int field8)   // order as esDamage.h (155th R18)
 {
    Component *c = new Component;
    c->id = id;

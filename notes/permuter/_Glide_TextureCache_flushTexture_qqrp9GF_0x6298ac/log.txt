@@ -1,0 +1,9 @@
+start _Glide_TextureCache_flushTexture_qqrp9GF_0x6298ac: exact False, same size False, -S 98.5%, raw 78.0%
+round 1: 131 candidates
+  better: inline_var  exact False same size False -S 98.8 raw 94.3
+  better: for_init  exact False same size False -S 99.0 raw 78.5
+round 2: 389 candidates
+  better: for_init+swap_decls  exact False same size False -S 99.0 raw 80.8
+  better: for_init+inline_var  exact False same size False -S 99.3 raw 94.8
+round 3: 393 candidates
+best: for_init+inline_var -> exact False same size False -S 99.3 raw 94.8 (start -S 98.5 raw 78.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Glide_TextureCache_flushTexture_qqrp9GF_0x6298ac/best.cpp.txt

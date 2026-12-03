@@ -8,14 +8,21 @@
 namespace SimGui
 {
 
+// R13 placement workaround (2026-12-03, tables/workarounds.csv): in the 1999 file `text` below is a local `char text[81] = ""` whose
+// 84-byte initialiser Borland lays at the file's data start (retail 0x6d9098), before the literals of q1/q2/q3 whose code comes
+// before this part. Link order cannot put this part's _DATA there, so the initialiser is a named block that part 1 (code 0x4eea24,
+// the file's first) defines, and the local is copied from it as a struct (same rep movsd/movsb). Name is a stand-in (sources.py: none).
+struct VccSaveText { char c[81]; };
+extern VccSaveText vccSaveTextInit;
+
 // 0x4f1004 (vehicleLab__saveEditFieldFocus): the save button is active when the name field holds more than white space
 void GuiVehCustController::saveEditFieldFocus()
 {
    GuiTextEdit *edit = dynamic_cast<GuiTextEdit *>(findControlWithTag(0x22575));
-   char text[81] = "";
+   VccSaveText text = vccSaveTextInit;
    if (edit)
-      edit->getText(text);
-   char *p = text;
+      edit->getText(text.c);
+   char *p = text.c;
    while (*p && isspace(*p))
       p++;
    SimpleText *button = dynamic_cast<SimpleText *>(findControlWithTag(0x22576));

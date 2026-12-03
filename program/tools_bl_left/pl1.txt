@@ -1,0 +1,17 @@
+@@ old
+      SimMessageEvent::post(this, manager->getCurrentTime() + .03, 1);
+@@ manual
+   {
+      SimMessageEvent *ev = new SimMessageEvent;
+      ev->time = manager->getCurrentTime() + .03;
+      ev->message = 1;
+      postEvent(ev);
+   }
+@@ manual2
+   {
+      SimTime t = manager->getCurrentTime() + .03;
+      SimMessageEvent *ev = new SimMessageEvent;
+      ev->time = t;
+      ev->message = 1;
+      postEvent(ev);
+   }

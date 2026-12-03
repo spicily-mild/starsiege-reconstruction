@@ -181,6 +181,8 @@ public:
    int target;                       // +0x20 (the coordinator's fadeTarget: a fade is meant for one coordinator)
    FadeState fade;                   // +0x24..+0x38
 
+   // 155th C6 (cc_int, fearCC/053_fadeEvent.inc): retail stores the type 0x45a in the inline ctor after the base ctor
+   FadeEvent() { type = 0x45a; }
    void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
    void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
 

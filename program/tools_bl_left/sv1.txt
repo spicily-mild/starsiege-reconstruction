@@ -1,0 +1,21 @@
+@@ old
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+          offset = base;
+@@ vptr
+          TS::VertexIndexPair *vp = vip1;
+          pa->drawPoly(3,vp,offset);
+          pa->drawPoly(3,vp+3,offset);
+@@ assign
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset=offset);
+@@ ternary
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset);
+          offset+=0;
+@@ postinc
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+          offset += 0;

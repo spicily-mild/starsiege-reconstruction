@@ -102,7 +102,7 @@ public:
    bool   b3f4;                  // +0x3f4
    char   pad3f5[3];
    Point3F p3f8;                 // +0x3f8
-   char   pad404[0x408 - 0x404];
+   int    f404;                  // +0x404 (was pad404; the second argument of kill 0x44998c, a mount index: projectile_rd2.cpp passes it to getMountPosition; name GUESS 0.2, 155th R6)
    bool   b408, b409, b40a, b40b, b40c;   // +0x408
    char   pad40d[0x410 - 0x40d];
    float  f410;                  // +0x410
@@ -113,7 +113,7 @@ public:
    bool   b428, b429, b42a;      // +0x428
    char   pad42b[1];
    int    f42c, f430;            // +0x42c
-   char   pad434[0x440 - 0x434];
+   Point3F p434;                 // +0x434 (was pad434; kill 0x44998c fills it with the shooter position through query 0x495, projectile_rd2.cpp; name GUESS 0.2, 155th R6)
    bool   b440;                  // +0x440
    char   pad441[0x464 - 0x441];
    Point3F p464;                 // +0x464

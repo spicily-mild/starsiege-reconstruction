@@ -63,6 +63,8 @@ extern int sub_419414(const char *teamName, SimManager *manager); extern bool si
 #include "m_dot.h"
 #include "m_qsort.h"
 #include "simGuiHudTimerEvent.h"
+#include "soundFX.h"   // cc_s3: Sfx::SoundEvent (case 085 playSound)
+#include <ddraw.h>   // cc_s3: IDirectDraw (case 152 checkDirectXVersion)
 // esNavMarker_p.h cannot be included next to playerPacketStream_p.h (it declares a stand-in PlayerPacketStreamClient): the members the cases use.
 class ESNavMarker : public SimMarker { public: char pad194[0x1f0 - 0x194]; const char *name; /* +0x1f0 */ char pad1f4[0x224 - 0x1f4]; bool enabled; /* +0x224 */
    void setEnabled(bool on); /* 0x488e48 */ void setNavType(unsigned char v); /* 0x488ed0 */ };

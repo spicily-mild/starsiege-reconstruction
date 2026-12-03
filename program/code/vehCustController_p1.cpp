@@ -5,6 +5,11 @@
 namespace SimGui
 {
 
+// R13 placement workaround (2026-12-03): the 84-byte initialiser of saveEditFieldFocus's local `text` (retail 0x6d9098, the
+// file's data start); defined here so it precedes the literals of q1/q2/q3. See vehCustController_p8c.cpp.
+struct VccSaveText { char c[81]; };
+VccSaveText vccSaveTextInit = { "" };
+
 // 0x4eea24
 bool GuiVehCustController::onAdd()
 {

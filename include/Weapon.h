@@ -369,6 +369,9 @@ class WeaponArrayMountEvent : public SimEvent
 public:
    int   mount;                          // +0x20
    int   weaponType;                     // +0x24
+   // inline default ctor (155th R24): retail Flyer::processEvent 0x437b6c and Tank's expand it (type 0x44a, flags bits 1 and 8);
+   // the same as tank_p.h:364 and herc_qa.cpp:19 (sources.py WeaponArrayMountEvent: recon only, no Tribes/fork/msvc hit).
+   WeaponArrayMountEvent() { type = 0x44a; flags.set(1); flags.set(8); }
    DECLARE_PERSISTENT(WeaponArrayMountEvent);                             // slot 5 getClass, retail 0x49a00c
    Persistent::Base::Error read(StreamIO &sio, int version, int user);    // slot 0, retail 0x49a014
    Persistent::Base::Error write(StreamIO &sio, int version, int user);   // slot 1, retail 0x49a070

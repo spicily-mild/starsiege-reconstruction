@@ -487,6 +487,9 @@ public:
    SimTime getTargetTime();
    HANDLE getQueueEventHandle();
    void   signalQueue();
+   // 155th C2: the queue at +0x70 for the fear console callback (fearPlugin_cc.cpp case 004 reads it); Tribes simBase.h:449 keeps
+   // it private with no accessor (sources.py eventQueue). Name a GUESS (0.2); an unused inline emits no bytes.
+   SimEventQueue *getEventQueue() { return &eventQueue; }
 
    bool processEvent(const SimEvent*);
    void postEvent(SimEvent*,bool currentEvent = false);

@@ -168,7 +168,9 @@ public:
    void clearDestroyed() { destroyedParts.clear(); }
    void removePart(int id);                          // 0x463164
    void addPart(Component *);                        // 0x463460
-   Component *addPart(int id, int kind, int field8, int armorOf, float health, int tag);   // 0x463538
+   // 0x463538. Parameter order (155th R18, from esDamage_rk.h/rk1, wf_damage 153rd): Borland __fastcall pushes the stack arguments
+   // left to right, so retail [ebp+8] is the last declared one; was (id, kind, field8, armorOf, health, tag). Names GUESS 0.3.
+   Component *addPart(int id, int kind, int tag, float health, int armorOf, int field8);
    void dump(CMDConsole *, SimManager *);            // 0x463648
    void dumpContains(CMDConsole *, SimManager *);    // 0x46375c
 };

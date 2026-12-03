@@ -32,10 +32,7 @@ bool Flyer::processEvent(const SimEvent *ev)
       if (isGhost())
       {
          const WeaponArrayMountEvent *src = (const WeaponArrayMountEvent *)ev;
-         WeaponArrayMountEvent *me = new WeaponArrayMountEvent;
-         me->type = 0x44a;
-         me->flags.set(1);
-         me->flags.set(8);
+         WeaponArrayMountEvent *me = new WeaponArrayMountEvent;   // the inline ctor (Weapon.h, 155th R24) stores type 0x44a and flags 1, 8
          me->mount = src->mount;
          me->weaponType = src->weaponType;
          me->address.set(0x800, 0x800);
