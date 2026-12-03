@@ -1,0 +1,77 @@
+// Reconstruction (retail 1.000, Starsiege-only; NOT recovered source), PART x1 of the Navigation file: retail 0x484464-0x484624 (draft navigation.cpp; names are GUESSES, see navigation.h).
+// Tank, Flyer, Herc, c0w32), not this file. 0x484464 is the first function that reads Navigation's grid (cell of a world position). The Navigation vtable users
+// are 0x485cec (constructor) and 0x486b04 (destructor); the type-descriptor block 0x487bac-0x487df0 (Navigation, BitVector, Vector<Navigation::SpecialPoint>)
+// follows the template instances (Vector<Point2F> 0x4879e0-0x487ac4, Vector<SpecialPoint> 0x487ac4-0x487bac) and precedes the drop-point function 0x487df0.
+// 0x488184-0x4882e8 is the ESDropPointGroup end block (TaggedClass<ESDropPointGroup>: static initialiser, destructor, create, read/write forwarders); the
+// ESNavMarker file starts at 0x4882f0 (esNavMarker.cpp says: 0x4882e8 is slot 2 of TaggedClass<ESDropPointGroup>, the previous file's end block).
+// The floating constants of each function sit in _TEXT after it (Borland).
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "navigation.h"
+#include <string.h>
+#include <m_base.h>
+#include <console.h>
+#include <math.h>
+
+// 0x484464 (GUESS 0.4): the 192x192 cell of a world position (a cell is 256 units; the map is 49152 units wide, centred on 0)
+Point2I *worldToCell(const Point2F &p, Point2I *out)
+{
+   int cx = ((int)p.x * 0xc0 + 0x480000) / 0xc000;
+   int cy = ((int)p.y * 0xc0 + 0x480000) / 0xc000;
+   out->x = cx;
+   out->y = cy;
+   return out;
+}
+
+// 0x4844b4 (GUESS 0.5): the open list of the search is a binary heap of node indices ordered by f = g + h; heap[0] is unused
+void NavOpenList::push(short dir, int prev, const Point2I &pos, float h, float g, short node)
+{
+   int idx = nodeCount;
+   if (idx != 0x3fff)
+   {
+      int j = nodeCount++;
+      NavSearchNode *n = &nodes[j];
+      n->dir = dir;
+      n->f = g + h;
+      n->g = g;
+      n->pos = pos;
+      n->prev = prev;
+      n->node = node;
+      int i = ++count;
+      while (i > 1)
+      {
+         int p = i >> 1;
+         float pf = nodes[heap[p]].f;
+         if (pf <= nodes[j].f)
+         {
+            float d = pf - nodes[j].f;
+            if (d <= 0.0f) d = -d;
+            if (d >= 0.01f) break;
+         }
+         heap[i] = heap[p];
+         i = p;
+      }
+      heap[i] = idx;
+   }
+}
+
+// 0x4845a4 (GUESS 0.5): sift the entry at i down
+void NavOpenList::sift(int i)
+{
+   int l = i * 2;
+   int small;
+   if (count < l || nodes[heap[l]].f >= nodes[heap[i]].f)
+      small = i;
+   else
+      small = l;
+   l++;
+   if (l <= count && nodes[heap[l]].f < nodes[heap[small]].f)
+      small = l;
+   if (i != small)
+   {
+      int t = heap[i];
+      heap[i] = heap[small];
+      heap[small] = t;
+      sift(small);
+   }
+}

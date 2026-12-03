@@ -1,0 +1,5 @@
+start _SimGui_GuiVehCustController_hasVehExten_0x4f09ec: exact False, same size True, -S 100.0%, raw 91.3%
+round 1: 4 candidates
+round 2: 10 candidates
+round 3: 11 candidates
+best: (none) -> exact False same size True -S 100.0 raw 91.3 (start -S 100.0 raw 91.3); body in -

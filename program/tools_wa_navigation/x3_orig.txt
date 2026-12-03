@@ -1,0 +1,57 @@
+// Reconstruction (retail 1.000, Starsiege-only; NOT recovered source), PART x3: Navigation::removeNode 0x486818 (draft navigation.cpp; names are GUESSES).
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "navigation.h"
+#include <string.h>
+#include <m_base.h>
+#include <console.h>
+#include <math.h>
+
+// 0x486818 (GUESS 0.4): remove a node: unlink it from its four cells and its edges (the last node moves into its place)
+void Navigation::removeNode(int node)
+{
+   SpecialPoint *sp = &points[node];
+   Point2I cell;
+   worldToCell(sp->pos, &cell);
+   unlinkCell(node, &cell);
+   delete sp->link8;
+   Point2I c1 = Point2I(cell.x, cell.y + 1);
+   unlinkCell(node, &c1);
+   delete sp->link2;
+   int ny = cell.y + 1;
+   Point2I c2 = Point2I(cell.x + 1, ny);
+   unlinkCell(node, &c2);
+   delete sp->link4;
+   Point2I c3 = Point2I(cell.x + 1, cell.y);
+   unlinkCell(node, &c3);
+   delete sp->link6;
+   while (sp->edges.size() != 0)
+   {
+      int last = sp->edges.size() - 1;
+      if (node == sp->edges[last]->a)
+         unlinkEdge(node, sp->edges[last]->b);
+      else
+         unlinkEdge(node, sp->edges[last]->a);
+      delete sp->edges[last];
+      sp->edges.erase(sp->edges.begin() + sp->edges.size() - 1);
+   }
+   if (node != points.size() - 1)
+   {
+      int last = points.size() - 1;
+      points[node] = points[last];
+      sp->link8->node = node;
+      sp->link2->node = node;
+      sp->link4->node = node;
+      sp->link6->node = node;
+      for (int i = 0; i < sp->edges.size(); i++)
+      {
+         if (sp->edges[i]->a == last)
+            sp->edges[i]->a = node;
+         else
+            sp->edges[i]->b = node;
+      }
+   }
+   sp->edges.~VectorPtr<NavEdge *>();
+   points.decrement();
+}
+

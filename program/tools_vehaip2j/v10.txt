@@ -1,0 +1,8 @@
+@@ old
+      ahead = Point3F(0, e->dist, 0);
+@@ a
+      ahead.x = 0; ahead.y = e->dist; ahead.z = 0;
+@@ b
+      ahead.set(0, e->dist, 0);
+@@ c
+      ahead.x = ahead.z = 0; ahead.y = e->dist;

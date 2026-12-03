@@ -1,0 +1,28 @@
+{
+   ResourceManager * rm;
+   if (ownsInstance && instance)
+      delete instance;
+   instance = 0;
+   ownsInstance = false;
+   shapeName[0] = 0;
+   if (name && *name)
+   {
+      strcpy(shapeName, name);
+      rm = SimResource::get(manager);
+      if (rm)
+      {
+         rsShape = rm->load(name, true);
+         if (bool(rsShape))
+         {
+            instance = new ESShapeInstance(rsShape, *rm);
+            ownsInstance = true;
+            instance->updateDetail();
+            pitch = 0.15f;
+            yaw = 2.3597f;
+            center = instance->getShape().fCenter;
+            autoRun = true;
+            lastTime = manager->getCurrentTime();
+         }
+      }
+   }
+}

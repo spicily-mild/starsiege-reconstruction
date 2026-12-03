@@ -1,0 +1,41 @@
+@@ old
+      if (!(e->dist < obj9c4->activateDist))
+         if (!(unk604 && unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;
+@@ a
+      if (!(e->dist < obj9c4->activateDist))
+      {
+         bool ok = false;
+         if (unk604)
+            if (unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff)
+               ok = true;
+         if (!ok)
+            continue;
+      }
+@@ b
+      if (!(e->dist < obj9c4->activateDist))
+      {
+         if (unk604)
+         {
+            if (!(unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+               continue;
+         }
+         else
+            continue;
+      }
+@@ c
+      if (!(e->dist < obj9c4->activateDist))
+         if (unk604)
+            if (!(unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+               continue;
+            else;
+         else
+            continue;
+@@ d
+      if (!(e->dist < obj9c4->activateDist))
+         if (!unk604 || !(unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;
+@@ e
+      if (!(e->dist < obj9c4->activateDist))
+         if (unk604 == 0 || !(unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;

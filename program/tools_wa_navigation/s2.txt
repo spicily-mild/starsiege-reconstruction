@@ -1,0 +1,19 @@
+void NavOpenList::sift(int i)
+{
+   int l = i * 2;
+   int small;
+   if (count < l || nodes[heap[l]].f >= nodes[heap[i]].f)
+      small = i;
+   else
+      small = l;
+   l++;
+   if (l <= count && nodes[heap[l]].f < nodes[heap[small]].f)
+      small = l;
+   if (i != small)
+   {
+      int t = heap[i];
+      heap[i] = heap[small];
+      heap[small] = t;
+      sift(small);
+   }
+}

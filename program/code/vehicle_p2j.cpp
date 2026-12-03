@@ -1,4 +1,7 @@
-// Reconstruction (part j of the Vehicle file B, Starsiege-only; retail 1.000 0x47dae4-0x47e4f4: aiChooseTarget and aiChooseTargetPart; NOT swapped; all names GUESSES, see vehicle_p.h).
+// Reconstruction (part j of the Vehicle file B, Starsiege-only; retail 1.000 0x47dae4-0x47e4f4: aiChooseTarget and aiChooseTargetPart; both functions EXACT (vehaip2j, 2026-12-03; swap line `recon/program/code/vehicle_p2j.cpp 47dae4`, preflight PASS); all names GUESSES, see vehicle_p.h).
+// vehaip2j (2026-12-03) findings, all measured: the contacts reference is declared first (kept in a stack slot); `Point3F tf; m.getRow(1,&tf); tf.z=0` (inline row copy) gives retail's copy+zero;
+//   a Point3F r(0,0,0) holds the two dot results of aiChooseTargetPart; locals in retail order toBlip, aheadW, eye, ahead; `ahead.set(0,dist,0)`; a named float for the dot product d;
+//   `RMat3F(getRotation())` as a temporary argument; `x -= 2.0f` (const-first fsubr); flags750 bit 0x10000000 (byte +0x753); the term-4 lines are nested ifs (a flat && chain reloads unk604/obj9c4).
 // Evidence (vehai2, 2026-12-02): sources.py found no Tribes relative (Tribes' Vehicle has no AI). The ten score terms and their constants are those of
 //   docs/SCRIPT_FACTS_FROM_RECON.md section 13; literals 0.95 and 0.01 (doubles), 0.35 (double), 1.0f 2.0f 3.0f 1.5f 0.5f 4.0f, 2^-32 (the random fraction).
 //   Header changes (layout-neutral, listed in the report): Obj9c4 skill/activateDist/deactivateBuff named (vehicle_p.h), Sensor::Blip x/y/z, dist, score named (sensor.h).
@@ -20,6 +23,7 @@ void sub_4bd0d0(SimObject *o, Point3F *out);  // 0x4bd0d0 (the position of an ob
 // the best score is kept at +0x824 (the current target's score between two calls)
 Obj604 *Vehicle::aiChooseTarget()
 {
+   SensorList &l = sensor.contacts;
    if (obj9c4 == 0)
       return 0;
    float best = -1.0f;
@@ -40,7 +44,6 @@ Obj604 *Vehicle::aiChooseTarget()
    }
    else
       targetScore = 0;
-   SensorList &l = sensor.contacts;
    for (SensorEntry *e = l.begin(); e != l.end(); e++)
    {
       if (!e->type.test(0x10000) || !e->type.test(0x800200))
@@ -50,8 +53,15 @@ Obj604 *Vehicle::aiChooseTarget()
       if (sub_479fbc(e->id))
          continue;
       if (!(e->dist < obj9c4->activateDist))
-         if (!(unk604 && unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+      {
+         if (unk604 && unk604->getId() == e->id)
+         {
+            if (!(e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+               continue;
+         }
+         else
             continue;
+      }
       Obj604 *o = (Obj604 *)manager->findObject(e->id);
       if (!o)
          continue;
@@ -61,23 +71,26 @@ Obj604 *Vehicle::aiChooseTarget()
       // 1. proximity
       e->score = (1.0f - e->dist / obj9c4->activateDist) * 2.0f + e->score;
       // 2. bearing: the sine of the angle between the line to the contact and the point straight ahead of the eye
-      TMat3F eye;
-      getEyeTransform(&eye);
-      Point3F toBlip(e->x, e->y, e->z);
-      toBlip -= eye.p;
-      Point3F ahead(0, e->dist, 0);
+      Point3F toBlip;
       Point3F aheadW;
+      TMat3F eye;
+      Point3F ahead;
+      getEyeTransform(&eye);
+      toBlip = *(Point3F *)&e->x;   // HEADER REQUEST (sensor.h): Blip x,y,z as one Point3F pos; the struct copy matches, the three-float ctor does not (vehaip2j)
+      toBlip -= eye.p;
+      ahead.set(0, e->dist, 0);
       m_mul(ahead, eye, &aheadW);
       aheadW -= eye.p;
-      float c = m_dot(toBlip, aheadW) / (toBlip.len() * aheadW.len());
-      float s = m_sqrt(1.0f - c * c);
-      e->score = (1.0f - s * e->dist / (e->dist * 0.35)) + e->score;
+      float d = m_dot(toBlip, aheadW);
+      float c = d / (toBlip.len() * aheadW.len());
+      float off = m_sqrt(1.0f - c * c) * e->dist;
+      e->score = (1.0f - off / (e->dist * 0.35)) + e->score;
       // 3. motion (c + |c|, c = the target's velocity rotated by this vehicle's matrix, dotted with the same matrix's forward row)
-      RMat3F rot = getRotation();
-      Point3F fwd(rot.m[1][0], rot.m[1][1], rot.m[1][2]);
+      Point3F fwd;
+      getTransform().getRow(1, &fwd);
       Point3F rv;
-      m_mul(o->getLinearVelocity(), rot, &rv);
-      float mc = m_dot(rv, fwd);
+      m_mul(o->getLinearVelocity(), RMat3F(getRotation()), &rv);
+      float mc = m_dot(fwd, rv);
       float vl = o->getLinearVelocity().len();
       if (vl != 0.0f)
       {
@@ -94,7 +107,7 @@ Obj604 *Vehicle::aiChooseTarget()
       if (wa)
       {
          if (wa->getCount() == 0)
-            e->score = e->score - 2.0f;
+            e->score -= 2.0f;
          else
             e->score = (float)(wa->getCount() / wa->mounts.size()) + e->score;
       }
@@ -111,7 +124,7 @@ Obj604 *Vehicle::aiChooseTarget()
          e->score = 1.5f * e->score;
       }
       else
-         e->score = e->score - 2.0f;
+         e->score -= 2.0f;
       // 8. noise: the weaker the pilot's skill, the more
       float noise = 1.0f - obj9c4->skill;
       e->score = (float)globalRandom.getInt() * 2.3283064e-10f * noise * 2.0f + e->score;
@@ -119,11 +132,12 @@ Obj604 *Vehicle::aiChooseTarget()
       if (unk604 && unk604->getId() == e->id && unk604->getType().test(0x10000))
          e->score = e->score + 0.5f;
       // 10. HoldPosition: x4 for the object the Navigator points at
-      if (flags750.test(0x10) && nav->target78 && ((Obj604 *)nav->target78)->getId() == e->id)
+      if (flags750.test(0x10000000) && nav->target78 && ((Obj604 *)nav->target78)->getId() == e->id)
          e->score = e->score * 4.0f;
-      if (unk604 && unk604->getId() == e->id && best == targetScore)
-         best = 0;
-      if (best < e->score)
+      if (unk604)
+         if (unk604->getId() == e->id && best == targetScore)
+            best = 0;
+      if (e->score > best)
       {
          best = e->score;
          bestObj = o;
@@ -158,22 +172,28 @@ void Vehicle::aiChooseTargetPart()
    Point3F n(d.y, -d.x, 0);
    // the target's ground-plane forward axis (unit) and this vehicle's (not normalised)
    const TMat3F &tm = t->getTransform();
-   Point3F tf(tm.m[1][0], tm.m[1][1], 0);
+   Point3F tf;
+   tm.getRow(1, &tf);
+   tf.z = 0;
    tf.normalize();
-   Point3F mf(getTransform().m[1][0], getTransform().m[1][1], 0);
+   Point3F mf;
+   getTransform().getRow(1, &mf);
+   mf.z = 0;
    if (m_dot(mf, n) < 0.0f)
       n *= -1.0f;
-   float side = m_dot(n, tf);
-   ai_Straight = fabs(m_dot(d, tf));
-   if (side < 0.0f)
+   Point3F r(0, 0, 0);
+   r.y = m_dot(d, tf);
+   r.x = m_dot(n, tf);
+   ai_Straight = fabs(r.y);
+   if (r.x < 0.0f)
    {
       ai_Left = 0;
-      ai_Right = -side;
+      ai_Right = -r.x;
    }
    else
    {
       ai_Right = 0;
-      ai_Left = side;
+      ai_Left = r.x;
    }
    netTargetPart->evaluateNetwork();
    float body = ai_targetBody;

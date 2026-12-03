@@ -1,0 +1,6 @@
+start _Turret_updateCooldownOk_qqrv_0x4465e4: exact False, same size False, -S 91.7%, raw 56.7%
+round 1: 17 candidates
+  better: reverse_if  exact False same size False -S 96.7 raw 60.0
+round 2: 43 candidates
+round 3: 36 candidates
+best: reverse_if -> exact False same size False -S 96.7 raw 60.0 (start -S 91.7 raw 56.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Turret_updateCooldownOk_qqrv_0x4465e4/best.cpp.txt

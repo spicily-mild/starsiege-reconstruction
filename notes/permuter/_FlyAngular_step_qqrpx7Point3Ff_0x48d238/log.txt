@@ -1,0 +1,4 @@
+start _FlyAngular_step_qqrpx7Point3Ff_0x48d238: exact False, same size True, -S 99.6%, raw 92.3%
+round 1: 20 candidates
+round 2: 54 candidates
+round 3: 51 candidates

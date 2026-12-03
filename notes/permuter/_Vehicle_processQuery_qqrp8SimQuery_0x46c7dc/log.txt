@@ -1,0 +1,5 @@
+start _Vehicle_processQuery_qqrp8SimQuery_0x46c7dc: exact False, same size True, -S 99.0%, raw 95.9%
+round 1: 21 candidates
+round 2: 60 candidates
+round 3: 59 candidates
+best: (none) -> exact False same size True -S 99.0 raw 95.9 (start -S 99.0 raw 95.9); body in -

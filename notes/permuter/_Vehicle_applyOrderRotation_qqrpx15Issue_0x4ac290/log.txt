@@ -1,0 +1,6 @@
+start _Vehicle_applyOrderRotation_qqrpx15Issue_0x4ac290: exact False, same size True, -S 99.0%, raw 76.2%
+round 1: 9 candidates
+round 2: 25 candidates
+  better: split_and+split_and  exact False same size True -S 99.0 raw 78.1
+round 3: 29 candidates
+best: split_and+split_and -> exact False same size True -S 99.0 raw 78.1 (start -S 99.0 raw 76.2); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_applyOrderRotation_qqrpx15Issue_0x4ac290/best.cpp.txt

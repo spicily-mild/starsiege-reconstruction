@@ -1,0 +1,20 @@
+@@ old
+      if (unk604 && unk604->getId() == e->id && best == targetScore)
+         best = 0;
+@@ a
+      if (unk604 && unk604->getId() == e->id)
+         if (best == targetScore)
+            best = 0;
+@@ b
+      if (unk604)
+         if (unk604->getId() == e->id && best == targetScore)
+            best = 0;
+@@ c
+      if (unk604 && best == targetScore && unk604->getId() == e->id)
+         best = 0;
+@@ d
+      if (unk604 && unk604->getId() == e->id && targetScore == best)
+         best = 0;
+@@ e
+      if (unk604 && (best == targetScore) && (unk604->getId() == e->id))
+         best = 0;

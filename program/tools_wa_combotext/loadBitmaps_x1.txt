@@ -1,0 +1,29 @@
+// Reconstruction (retail 1.000), Starsiege-only: part x1: loadBitmaps experiments (wa_combotext).
+// Bounds of the whole 1999 file and the layout evidence: see simGuiCombo.cpp and guiCombo_p.h. Names are GUESSES (0.4).
+#include <string.h>
+#include "simAction.h"
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "guiCombo_p.h"
+
+namespace SimGui
+{
+
+// 0x4dd3dc (same shape as GuiTextEdit::loadBitmaps 0x4e2b44)
+void GuiComboBox::loadBitmaps(Int32 tag)
+{
+   GuiComboBox *self = this;
+   if (self->manager)
+   {
+      ResourceManager *res = SimResource::get(self->manager);
+      if (res)
+      {
+         const char *name = SimTagDictionary::getString(self->manager, tag);
+         self->frameBma = res->load(name, true);
+         for (int i = 0; i < 8; i++)
+            self->frameBma->getBitmap(i)->attribute |= 1;
+      }
+   }
+}
+
+};

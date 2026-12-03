@@ -1,0 +1,4 @@
+FlyAngular::step 0x48d238 best variants (wa_camfly, 2026-12-03), changes to simCameraFly.cpp:
+ - declare `Point3F u;` first in the function; end: `u = w; vel -= Point3F(u);` -> 92.3% (try_func strict), size 772 B = retail.
+ - plus `QuatF dq(EulerF(...));` (no named e) -> 94.9% strict.
+ Remaining: retail copies w into a temp (words stored x->-0x44,y->-0x48,z->-0x4c), then temp->-0xa8 (two copies, no named local).

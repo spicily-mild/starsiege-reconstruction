@@ -1,0 +1,18 @@
+@@ old
+      RMat3F rot = getRotation();
+      Point3F rv;
+      m_mul(o->getLinearVelocity(), rot, &rv);
+@@ a
+      Point3F rv;
+      m_mul(o->getLinearVelocity(), getRotation(), &rv);
+@@ b
+      Point3F rv;
+      m_mul(o->getLinearVelocity(), RMat3F(getRotation()), &rv);
+@@ c
+      RMat3F rot = getRotation();
+      Point3F rv;
+      m_mul(o->getLinearVelocity(), rot, &rv);
+@@ d
+      Point3F rv;
+      RMat3F rot = getRotation();
+      m_mul(o->getLinearVelocity(), rot, &rv);

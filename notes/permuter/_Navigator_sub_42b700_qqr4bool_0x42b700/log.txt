@@ -1,0 +1,13 @@
+start _Navigator_sub_42b700_qqr4bool_0x42b700: exact False, same size False, -S 99.3%, raw 78.3%
+round 1: 60 candidates
+  better: hoist_decl  exact False same size False -S 99.3 raw 82.4
+  better: hoist_decl  exact False same size False -S 99.6 raw 64.5
+  better: ctor_fields  exact False same size True -S 99.1 raw 61.7
+  better: ctor_fields  exact False same size True -S 99.1 raw 62.3
+round 2: 179 candidates
+  better: ctor_fields+hoist_decl  exact False same size True -S 99.3 raw 59.9
+round 3: 177 candidates
+  better: ctor_fields+hoist_decl+hoist_decl  exact False same size True -S 99.3 raw 60.7
+  better: ctor_fields+hoist_decl+hoist_decl  exact False same size True -S 99.3 raw 64.6
+  better: ctor_fields+hoist_decl+hoist_decl  exact False same size True -S 99.3 raw 64.8
+best: ctor_fields+hoist_decl+hoist_decl -> exact False same size True -S 99.3 raw 64.8 (start -S 99.3 raw 78.3); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Navigator_sub_42b700_qqr4bool_0x42b700/best.cpp.txt

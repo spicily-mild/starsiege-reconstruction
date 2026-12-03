@@ -1,0 +1,23 @@
+@@ old
+         char buf[12];
+         itoa(id, buf, 10);
+         executeVehicleScript(this, 3, scriptC, idString, buf);
+         pushAttack(id);
+@@ a
+         int id2 = id;
+         char buf[12];
+         itoa(id2, buf, 10);
+         executeVehicleScript(this, 3, scriptC, idString, buf);
+         pushAttack(id2);
+@@ b
+         char buf[12];
+         int id2 = id;
+         itoa(id2, buf, 10);
+         executeVehicleScript(this, 3, scriptC, idString, buf);
+         pushAttack(id2);
+@@ c
+         char buf[12];
+         int &id2 = id;
+         itoa(id2, buf, 10);
+         executeVehicleScript(this, 3, scriptC, idString, buf);
+         pushAttack(id2);

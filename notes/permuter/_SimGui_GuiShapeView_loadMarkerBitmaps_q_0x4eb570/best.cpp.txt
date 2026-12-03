@@ -1,0 +1,13 @@
+{
+   if (manager)
+   {
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+
+         markerBma = rm->load((SimTagDictionary::getString(manager, tag)), true);
+         for (int i = 0; i < 5; i++)
+            markerBma->getBitmap(i)->attribute |= 1;
+      }
+   }
+}

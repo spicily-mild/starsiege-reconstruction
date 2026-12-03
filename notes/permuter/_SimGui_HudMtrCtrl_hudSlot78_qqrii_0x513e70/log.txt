@@ -1,0 +1,5 @@
+start _SimGui_HudMtrCtrl_hudSlot78_qqrii_0x513e70: exact False, same size True, -S 100.0%, raw 81.3%
+round 1: 7 candidates
+round 2: 21 candidates
+round 3: 25 candidates
+best: (none) -> exact False same size True -S 100.0 raw 81.3 (start -S 100.0 raw 81.3); body in -

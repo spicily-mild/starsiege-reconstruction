@@ -1,0 +1,116 @@
+{
+   Persistent::Base::Error err = SimMovement::read(sio, version, user);
+   if (err == Ok)
+   {
+      int i;
+      Int8 ver;
+      int j;
+      sio.read(&ver);
+      Int8 count = 0;
+      if (ver >= 1)
+      {
+         UInt8 b;
+         sio.read(&b);
+         vehicleId = b;
+         sio.read(&count);
+         for (i = 0; i < count; i++)
+            sio.read(&slotCopy[i]);
+         sio.read(&b);
+         flags5d8.set(0x10, b != 0);
+         sio.read(&b);
+         flags5d8.set(0x20, b != 0);
+         sio.read(&b);
+         flags5d8.set(0x40, b != 0);
+         sio.read(&unk428);
+         sio.readCharString(&name338);
+         if (ver < 4)
+         {
+            Int32 dummy;
+            sio.read(&dummy);
+            sio.read(&dummy);
+            sio.read(&dummy);
+            sio.read(&dummy);
+            sio.read(&dummy);
+            sio.read(&dummy);
+            sio.read(&dummy);
+            sio.read(&dummy);
+         }
+         weapons->readSelection(&sio);
+         Point3F pos;
+         sio.read(12, &pos);
+         RealF heading;
+         sio.read(&heading);
+         SimObjectTransformEvent ev(TMat3F(EulerF(0, 0, heading), pos));
+         processEvent(&ev);
+      }
+      if (ver >= 2)
+      {
+         if (ver < 6)
+         {
+            for (i = 0; i < count; i++)
+            {
+               Int8 m = 0;
+               sio.read(&m);
+               weapons->getGroup(0)->setMember(i, m != 0);
+               m = 0;
+               sio.read(&m);
+               weapons->getGroup(1)->setMember(i, m != 0);
+               m = 0;
+               sio.read(&m);
+               weapons->getGroup(2)->setMember(i, m != 0);
+            }
+         }
+         else
+         {
+            Int8 n;
+            sio.read(&n);
+            for (j = 0; j < n; j++)
+            {
+               Int8 m = 0;
+               sio.read(&m);
+               weapons->getGroup(0)->setMember(j, m != 0);
+               m = 0;
+               sio.read(&m);
+               weapons->getGroup(1)->setMember(j, m != 0);
+               m = 0;
+               sio.read(&m);
+               weapons->getGroup(2)->setMember(j, m != 0);
+            }
+         }
+         Int8 hasName = 0;
+         sio.read(&hasName);
+         int len;
+         if (hasName && (sio.read(&len), len != 0))
+         {
+            delete [] name59c;
+            name59c = new char[len + 1];
+            sio.read(len, (char *)name59c);
+            ((char *)name59c)[len] = 0;
+         }
+      }
+      if (ver < 4 && ver >= 3)
+      {
+         Int32 dummy;
+         sio.read(&dummy);
+      }
+      if (ver >= 4)
+         sio.read(&unk9bc);
+      else
+         unk9bc = 0;
+      if (ver >= 5)
+      {
+         delete [] strB2c;
+         strB2c = 0;
+         int len;
+         sio.read(&len);
+         if (len != 0)
+         {
+            strB2c = new char[len + 1];
+            sio.read(len, strB2c);
+            strB2c[len] = 0;
+         }
+      }
+      err = sio.getStatus() == 0 ? Ok : ReadError;
+   }
+   return err;
+}

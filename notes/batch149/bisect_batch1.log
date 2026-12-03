@@ -1,0 +1,3 @@
+10 candidate(s): simGuiHudCloseBox simGuiPlayerSummaryCtrl vehicle_p2j vehicleOrders_p8 vehicleOrders_p9 vehicleOrders_p10 staticShape_p2d simGuiListLabel guiSlider_p3 esCSDelegate_p2
+  try 1 (1144 swaps, 46 s) [committed only]: VERDICT: file sizes equal; 1452372 bytes differ outside the documented uninitialised set (mask 541 bytes), 1343938 of them outside .reloc; relocation 
+the committed list itself does not pass: fix that first (tools/check_state --full)

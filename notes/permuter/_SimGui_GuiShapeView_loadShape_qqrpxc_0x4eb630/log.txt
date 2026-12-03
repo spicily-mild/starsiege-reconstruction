@@ -1,0 +1,6 @@
+start _SimGui_GuiShapeView_loadShape_qqrpxc_0x4eb630: exact False, same size False, -S 94.6%, raw 78.7%
+round 1: 8 candidates
+  better: hoist_decl  exact False same size False -S 96.2 raw 79.5
+round 2: 22 candidates
+round 3: 23 candidates
+best: hoist_decl -> exact False same size False -S 96.2 raw 79.5 (start -S 94.6 raw 78.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiShapeView_loadShape_qqrpxc_0x4eb630/best.cpp.txt

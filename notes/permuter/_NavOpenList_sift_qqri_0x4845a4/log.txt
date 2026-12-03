@@ -1,5 +1,5 @@
-start _NavOpenList_sift_qqri_0x4845a4: exact False, same size True, -S 93.5%, raw 41.3%
-round 1: 23 candidates
-round 2: 67 candidates
-round 3: 72 candidates
-best: (none) -> exact False same size True -S 93.5 raw 41.3 (start -S 93.5 raw 41.3); body in -
+start _NavOpenList_sift_qqri_0x4845a4: exact False, same size True, -S 93.5%, raw 60.9%
+round 1: 24 candidates
+  better: reverse_if  exact False same size True -S 95.7 raw 63.0
+round 2: 71 candidates
+round 3: 70 candidates

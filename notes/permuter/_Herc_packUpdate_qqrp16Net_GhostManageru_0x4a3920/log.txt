@@ -1,0 +1,4 @@
+start _Herc_packUpdate_qqrp16Net_GhostManageru_0x4a3920: exact False, same size False, -S 99.3%, raw 97.4%
+round 1: 38 candidates
+round 2: 123 candidates
+round 3: 120 candidates

@@ -1,0 +1,181 @@
+{
+   if (obj9c4 == 0)
+      return 0;
+   // TFYes/TFNo ("taking fire"): 1 - t/10 for the t seconds since the vehicle was hit (the timer at +0x8e8), 0 after 10 s
+   float t = timer8e8.getElapsed();
+   ai_TFYes = 0;
+   if (t < 10.0f)
+      ai_TFYes = 1.0f - 0.1L * t;
+   ai_TFNo = 1.0f - ai_TFYes;
+   // Veteran/Rookie from the pilot's skill, AgrHi/AgrLo from its aggressiveness
+   ai_Veteran = obj9c4->skill;
+   ai_Rookie = 1.0f - ai_Veteran;
+   ai_AgrHi = obj9c4->aggressiveness;
+   ai_AgrLo = 1.0f - ai_AgrHi;
+   // imArmed/imUnarmed (for the retreat net): ammunition fraction or reactor charge of each own mount, weighted by (mounts in use / mount slots) / slots; not clamped
+   ai_imArmed = 0;
+   if (weapons)
+   {
+      float f = (float)weapons->getCount() / weapons->mounts.size();
+      for (int i = 0; i < weapons->mounts.size(); i++)
+      {
+         Weapon *w = weapons->getWeapon(i);
+         if (w != 0 && w->data->useAmmo != 0)
+            ai_imArmed = (float)w->ammo * f / w->maxAmmo + ai_imArmed;
+         else if (w)
+            ai_imArmed = w->getChargeFraction() * f + ai_imArmed;
+      }
+   }
+   ai_imUnarmed = 1.0f - ai_imArmed;
+   if (unk604)
+   {
+      Obj604 *target = unk604;
+      // armed/unarmed: the same sum over the target's mounts with the integer weight 1 / slots (0 for two or more slots: retail's quirk, kept)
+      ai_armed = 0;
+      WeaponArray *wa = targetWeapons(target);
+      if (wa)
+      {
+         float n = 1 / wa->mounts.size();
+         for (int i = 0; i < wa->mounts.size(); i++)
+         {
+            Weapon *w = wa->getWeapon(i);
+            if (w)
+            {
+               if (w->data->useAmmo != 0)
+                  ai_armed = (float)w->ammo * n / w->maxAmmo + ai_armed;
+               else
+                  ai_armed = w->getChargeFraction() * n + ai_armed;
+            }
+         }
+      }
+      ai_unarmed = 1.0f - ai_armed;
+      // DmgHi/DmgMed/DmgLo: piecewise ramps of the target's damage d (breakpoints 0.33, 0.5, 0.67); the 0.33..0.5 branch reads DmgLo's old value (a slip in retail)
+      float d = 1.0f - targetHealth(target);
+      if (d >= 0.67f)
+      {
+         ai_DmgHi = (d - 0.67f) * 3.0f * 0.5f + 0.5f;
+         ai_DmgMed = (1.0f - ai_DmgHi) * 0.67f;
+         ai_DmgLo = 1.0f - ai_DmgMed;
+      }
+      else if (d <= 0.33f)
+      {
+         d = 1.0f - d;
+         ai_DmgLo = (d - 0.67f) * 3.0f * 0.5f + 0.5f;
+         ai_DmgMed = (1.0f - ai_DmgLo) * 0.67f;
+         ai_DmgHi = 1.0f - ai_DmgMed;
+      }
+      else if (d >= 0.5f)
+      {
+         ai_DmgMed = (0.5f - d) * 6.0f * 0.5f + 0.5f;
+         ai_DmgLo = (1.0f - ai_DmgMed) * 0.67f;
+         ai_DmgHi = 1.0f - ai_DmgLo;
+      }
+      else
+      {
+         ai_DmgMed = (1.0f - (d - 0.5f) * 6.0f) * 0.5f + 0.5f;
+         ai_DmgHi = (1.0f - ai_DmgMed) * 0.67f;
+         ai_DmgLo = 1.0f - ai_DmgLo;
+      }
+      // Targetuers1/2/n: one-hot on the zone class (how many attack this vehicle)
+      int z = getZoneClass();
+      ai_Targetuers1 = (z == 0) ? 1.0f : 0.0f;
+      ai_Targetuers2 = (z == 1) ? 1.0f : 0.0f;
+      ai_Targetuersn = (z > 1) ? 1.0f : 0.0f;
+      // Frontal/Behind: the target's velocity turned by this vehicle's eye rotation, dotted with this vehicle's forward axis (row 1 of its rotation, retail +0xa4), over the velocity's length
+      Point3F fwd;
+      TMat3F eye;
+      getEyeTransform(&eye);
+      const RMat3F &my = getRotation();
+      fwd.x = my.m[1][0];
+      fwd.y = my.m[1][1];
+      fwd.z = my.m[1][2];
+      Point3F rv;
+      RMat3F rot = eye;
+      m_mul(target->getLinearVelocity(), rot, &rv);
+      float dot = m_dot(fwd, rv);
+      float len = target->getLinearVelocity().len();
+      if (len != 0.0f)
+      {
+         if (-dot > 0.0f)
+         {
+            ai_Frontal = -dot / len;
+            ai_Behind = 1.0f - ai_Frontal;
+         }
+         else
+         {
+            ai_Behind = dot / len;
+            ai_Frontal = 1.0f - ai_Behind;
+         }
+         ai_Detected = ai_Frontal * 0.5f;
+      }
+   }
+   // TrgtYes/TrgtNo: the target is one of those in the list at +0x31c (the vehicles that target this one)
+   ai_TrgtYes = 0;
+   for (int i = 0; i < list31c.size() && ai_TrgtYes == 0 && unk604; i++)
+   {
+      if (unk604 && unk604->getId() == list31c[i].a)
+         ai_TrgtYes = 1.0f;
+   }
+   ai_TrgtNo = 1.0f - ai_TrgtYes;
+   ai_Detected = ai_TrgtYes * 0.5f + ai_Detected;
+   ai_Undetected = 1.0f - ai_Detected;
+   netManeuver->evaluateNetwork();
+   // fitHi/fitLo are written after the evaluation, so the net sees the previous tick's value
+   ai_fitHi = targetHealth(this);
+   int result = 1;
+   ai_fitLo = 1.0f - ai_fitHi;
+   float best = -1.0f;
+   if (unk604 && !unk604->isVehicleType())
+      ai_ram = -1000.0f;
+   Obj604 *t2 = unk604;
+   if (t2 && t2->isVehicleType() && flags5d8.test(0x80))
+   {
+      Navigator *nv = ((Vehicle *)t2)->nav;
+      if (nv->getManeuver() != 2)
+      {
+         if (((const Point3F *)((Vehicle *)t2)->vfunc63())->z < cos(0.38397244f))
+            ai_snipe = 3.0f * ai_snipe;
+      }
+   }
+   if (weapons)
+   {
+      if (weapons->getMaxRange() < aiRangeScale(unk604))
+         ai_snipe = -1000.0f;
+   }
+   if (-1.0f < ai_circle)
+   {
+      best = ai_circle;
+      result = 6;
+   }
+   if (ai_flank > best)
+   {
+      best = ai_flank;
+      result = 5;
+   }
+   if (ai_snipe > best)
+   {
+      best = ai_snipe;
+      result = 2;
+   }
+   if (ai_ram > best)
+   {
+      best = ai_ram;
+      result = 3;
+   }
+   if (best < ai_straffe)
+   {
+      best = ai_straffe;
+      result = 4;
+   }
+   if (best < ai_straightstop)
+      result = 1;
+   if (ai_imUnarmed == 1.0f)
+      result = 3;
+   if (def->smooth)
+   {
+      result = 2;
+      ai_zigzag = 0;
+   }
+   nav->sub_42d834(0.5f < ai_zigzag);
+   return result;
+}

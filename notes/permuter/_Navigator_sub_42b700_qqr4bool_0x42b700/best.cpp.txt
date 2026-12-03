@@ -1,0 +1,118 @@
+{
+   float ang;
+   float dist;
+   Point3F rel;
+   fl194.unk195 = false;
+   switch (man.unkE8)
+   {
+   case 0:
+      if (!sub_42a574())
+      {
+         float dist = clampDist(m_distf(self.vehicle->getTransform().p, ((SimMovement *)tgt.target)->getTransform().p));
+         if (tgt.unk9e)
+         {
+            m_mul(self.vehicle->getTransform().p, ((SimMovement *)tgt.target)->getInvTransform(), &rel);
+            float ang = *(float *)((char *)tgt.target + 0xc88);
+            float sx = m_sin(ang) * dist;
+            float sy = m_cos(ang) * dist;
+            Point3F a;
+            a.x = -sx;
+            a.y = -sy;
+            a.z = 0.0f;
+            Point3F b(sx, sy, 0.0f);
+            if (m_distf(a, rel) < m_distf(b, rel))
+            {
+               tgt.pos80 = a;
+               man.unkF0 = 0;
+            }
+            else
+            {
+               tgt.pos80 = b;
+               man.unkF0 = 1;
+            }
+         }
+         else
+         {
+            Point3F a(-dist, 0.0f, 0.0f);
+            Point3F b(dist, 0.0f, 0.0f);
+            m_mul(self.vehicle->getTransform().p, ((SimMovement *)tgt.target)->getInvTransform(), &rel);
+            tgt.pos80 = *(m_distf(a, rel) < m_distf(b, rel) ? &a : &b);
+         }
+         avoid.unkA4 = 1;
+         avoid.unkAc = 2;
+         goal.unk54 = 3;
+         man.unkE8 = 1;
+         break;
+      }
+   case 1:
+      if (first || sub_42a574())
+      {
+         avoid.unkA4 = 1;
+         avoid.unkAc = 2;
+         man.unkE8 = 2;
+         float ang = tgt.unk8c;
+         if (tgt.unk9e)
+            ang = *(float *)((char *)tgt.target + 0xc88) + ang;
+         float dist = clampDist(m_distf(self.vehicle->getTransform().p, ((SimMovement *)tgt.target)->getTransform().p));
+         tgt.pos80.set(m_sin(ang) * dist, m_cos(ang) * dist, 0.0f);
+      }
+      else if (tgt.unk9e)
+      {
+         float dist = clampDist(m_distf(self.vehicle->getTransform().p, ((SimMovement *)tgt.target)->getTransform().p));
+         ang = *(float *)((char *)tgt.target + 0xc88);
+         if (man.unkF0 == 0)
+            tgt.pos80.set(m_sin(ang) * -dist, m_cos(ang) * -dist, 0.0f);
+         else
+            tgt.pos80.set(m_sin(ang) * dist, m_cos(ang) * dist, 0.0f);
+         m_mul(tgt.pos80, ((SimMovement *)tgt.target)->getTransform(), &goal.pos44);
+      }
+      break;
+   case 2:
+      if (first)
+      {
+         Point3F d = ((SimMovement *)tgt.target)->getTransform().p;
+         d -= self.vehicle->getTransform().p;
+         goal.unk68 = -m_atan(d.y, d.x);
+         avoid.unkA4 = 1;
+         avoid.unkAc = 4;
+         man.unkE8 = 3;
+      }
+      else if (tgt.unk9e)
+      {
+         float ang = tgt.unk8c;
+         ang = *(float *)((char *)tgt.target + 0xc88) + ang;
+         dist = clampDist(m_distf(self.vehicle->getTransform().p, ((SimMovement *)tgt.target)->getTransform().p));
+         tgt.pos80.set(m_sin(ang) * dist, m_cos(ang) * dist, 0.0f);
+         m_mul(tgt.pos80, ((SimMovement *)tgt.target)->getTransform(), &goal.pos44);
+      }
+      break;
+   case 3:
+      if (first)
+      {
+         unk00 = 0;
+         unk04 = 0;
+         sub_4294b8(5, false);
+         LocalNavigationArrivedEvent ev(st170.unk178);
+         self.vehicle->processEvent(&ev);
+         avoid.unkAc = 2;
+         man.unkE8 = 4;
+      }
+      else
+      {
+         Point3F d = ((SimMovement *)tgt.target)->getTransform().p;
+         d -= self.vehicle->getTransform().p;
+         goal.unk68 = -m_atan(d.y, d.x);
+      }
+      break;
+   case 4:
+      if (first)
+      {
+         Point3F d = ((SimMovement *)tgt.target)->getTransform().p;
+         d -= self.vehicle->getTransform().p;
+         goal.unk68 = -m_atan(d.y, d.x);
+         avoid.unkA4 = 1;
+         avoid.unkAc = 4;
+         man.unkE8 = 3;
+      }
+   }
+}

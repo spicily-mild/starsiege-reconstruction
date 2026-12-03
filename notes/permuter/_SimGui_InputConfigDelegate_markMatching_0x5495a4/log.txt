@@ -1,0 +1,6 @@
+start _SimGui_InputConfigDelegate_markMatching_0x5495a4: exact False, same size False, -S 94.8%, raw 57.7%
+round 1: 10 candidates
+  better: split_and  exact False same size False -S 94.8 raw 80.4
+round 2: 26 candidates
+round 3: 31 candidates
+best: split_and -> exact False same size False -S 94.8 raw 80.4 (start -S 94.8 raw 57.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_InputConfigDelegate_markMatching_0x5495a4/best.cpp.txt

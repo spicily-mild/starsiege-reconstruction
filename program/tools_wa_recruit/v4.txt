@@ -1,0 +1,59 @@
+@@ old
+   int len = strlen(text);
+   int i = 0;
+   const char *p = text;
+   while (i < len)
+   {
+      if (!isspace(*p))
+         return false;
+      i++;
+      p++;
+   }
+   return true;
+@@ a
+   int len = strlen(text);
+   const char *p = text;
+   int i = 0;
+   while (i < len)
+   {
+      if (!isspace(*p))
+         return false;
+      i++;
+      p++;
+   }
+   return true;
+@@ b
+   const char *p = text;
+   int len = strlen(text);
+   int i = 0;
+   while (i < len)
+   {
+      if (!isspace(*p))
+         return false;
+      i++;
+      p++;
+   }
+   return true;
+@@ c
+   int len = strlen(text);
+   int i = 0;
+   const char *p = text;
+   while (len > i)
+   {
+      if (!isspace(*p))
+         return false;
+      p++;
+      i++;
+   }
+   return true;
+@@ d
+   int len = strlen(text);
+   const char *p = text;
+   int i = 0;
+   while (i < len)
+   {
+      if (!isspace(*p++))
+         return false;
+      i++;
+   }
+   return true;

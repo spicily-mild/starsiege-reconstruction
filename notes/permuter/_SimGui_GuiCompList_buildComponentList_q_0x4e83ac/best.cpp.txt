@@ -1,0 +1,47 @@
+{
+   m_fpuSetControlState(0xf7f);
+   clearList();
+   techLevel = tech;
+   kind = slotKind;
+   mountedId = (int) p4;
+   mount = p5;
+   skinMode = false;
+   unsigned netFlags = vehicle->getNetFlags();
+   bool lab = root->getContentControl()->getTag() == 0x186b3;
+   unsigned k = kind;
+   if (k < 8)
+   {
+      addCell(0);
+      unsigned mask = allowedTypes(kind);
+      VectorPtr<MountableDefinition *> list = componentDefs;
+      for (int i = 0; i < list.size(); i++)
+      {
+         if ((!lab || (list[i]->techBase & netFlags) != 0) && (!lab || list[i]->fb0 != 0)) if ((list[i]->type & mask) != 0)
+            addCell(list[i]->id);
+      }
+   }
+   else if (k < 14)
+   {
+      addCell(0);
+      VectorPtr<WeaponData *> list = weaponDefs;
+      for (int i = 0; i < list.size(); i++)
+      {
+         if ((!lab || (list[i]->techBase & netFlags) != 0) && (!lab || list[i]->allowed))
+            addCell(list[i]->id);
+      }
+   }
+   else if (k == 14)
+   {
+      int n = buildSkinList();
+      setSelected(n);
+   }
+   if (p5 != 0)
+selectId((int) p5);
+else
+{
+      if (kind != 14)
+         setSelected(0);
+   }
+   resize(position, extent);
+   scrollToSelected();
+}

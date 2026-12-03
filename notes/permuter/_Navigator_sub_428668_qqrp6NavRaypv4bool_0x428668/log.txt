@@ -1,0 +1,5 @@
+start _Navigator_sub_428668_qqrp6NavRaypv4bool_0x428668: exact False, same size True, -S 99.0%, raw 97.3%
+round 1: 76 candidates
+round 2: 224 candidates
+round 3: 221 candidates
+best: (none) -> exact False same size True -S 99.0 raw 97.3 (start -S 99.0 raw 97.3); body in -

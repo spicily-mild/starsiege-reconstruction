@@ -1,0 +1,28 @@
+diff --git a/tools/communal_pins.txt b/tools/communal_pins.txt
+index e674cc6..c6f7f6b 100644
+--- a/tools/communal_pins.txt
++++ b/tools/communal_pins.txt
+@@ -77,3 +77,5 @@
+ @$xt$27LocalNavigationArrivedEvent 42d988
+ @LocalNavigationArrivedEvent@3 6b9084
+ @LocalNavigationArrivedEvent@$bdtr$qqrv 42d9ec
++@$xt$8StreamIO 460b60
++@$xt$9BitStream 460ae4
+diff --git a/tools/swaps.txt b/tools/swaps.txt
+index 46aaa08..16df84c 100644
+--- a/tools/swaps.txt
++++ b/tools/swaps.txt
+@@ -1167,3 +1167,13 @@ recon/program/code/aiManeuver_p40.cpp 428d34
+ recon/program/code/aiManeuver_p47.cpp 42c480
+ recon/program/code/aiManeuver_p49.cpp 42d880
+ recon/program/code/smkCinDelegate_p1.cpp 546fd0 6e66dc
++recon/program/code/simGuiHudCloseBox.cpp 50b8a0 6dcebc
++recon/program/code/simGuiPlayerSummaryCtrl.cpp 4da688 6d6273
++recon/program/code/vehicle_p2j.cpp 47dae4
++recon/program/code/vehicleOrders_p8.cpp 4abe9c
++recon/program/code/vehicleOrders_p9.cpp 4ac1f4
++recon/program/code/vehicleOrders_p10.cpp 4ac80c
++recon/program/code/staticShape_p2d.cpp 454a78
++recon/program/code/simGuiListLabel.cpp 4e1480
++recon/program/code/guiSlider_p3.cpp 4de48c
++recon/program/code/esCSDelegate_p2.cpp 45fa54 6c442c

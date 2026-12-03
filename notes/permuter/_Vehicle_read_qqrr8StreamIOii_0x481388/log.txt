@@ -1,0 +1,5 @@
+start _Vehicle_read_qqrr8StreamIOii_0x481388: exact False, same size False, -S 86.0%, raw 35.1%
+round 1: 79 candidates
+  better: swap_decls  exact False same size False -S 86.0 raw 43.1
+round 2: 251 candidates
+round 3: 229 candidates

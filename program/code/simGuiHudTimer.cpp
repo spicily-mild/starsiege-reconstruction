@@ -91,8 +91,8 @@ bool HudMtrTimer::onAdd()
    int y = 0;
    y = addLine(y);
    y += 4;
-   int y2 = addLine(y);
-   listCtrl->extent.y = y2;
+   int y2;
+   listCtrl->extent.y = y2 = addLine(y);
    y2 += 6;
    extent.y = y2;
    clearDisplay();
@@ -241,21 +241,20 @@ void HudMtrTimer::startFromSlot()
 void HudMtrTimer::showText(const char *s)
 {
    char *old = text;
-   char *p = new char[strlen(s) + 1];
-   text = p;
-   strcpy(p, s);
+   text = new char[strlen(s) + 1];
+   strcpy(text, s);
    Control::iterator it = listCtrl->begin();
    TextWrap *l0 = static_cast<TextWrap *>(nextChild(&it));
    textWidth = font->getStrWidth(text);
-   int w = font->getStrWidth("00:00");
-   textWidth = max(textWidth, w);
+   int w;
+   textWidth = max(textWidth, w = font->getStrWidth("00:00"));
    textWidth += 4;
    l0->extent.x = textWidth;
    l0->setText(text);
-   TextWrap *l1 = static_cast<TextWrap *>(nextChild(&it));
-   l1->extent.x = textWidth;
+   l0 = static_cast<TextWrap *>(nextChild(&it));
+   l0->extent.x = textWidth;
    listCtrl->extent.x = textWidth;
-   extent.x = textWidth + 6;
+   extent.x = listCtrl->extent.x + 6;
    if (old)
       delete[] old;
 }

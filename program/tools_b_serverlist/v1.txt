@@ -1,0 +1,13 @@
+@@ old
+      if (!strcmp(address, servers[i]->address))
+      {
+         int next = i + 1;
+@@ eq
+      if (strcmp(address, servers[i]->address) == 0)
+      {
+         int next = i + 1;
+@@ tern
+      int cmp = strcmp(address, servers[i]->address);
+      if (!cmp)
+      {
+         int next = i + 1;

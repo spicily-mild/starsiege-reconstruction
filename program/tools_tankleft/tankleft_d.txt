@@ -1,0 +1,16 @@
+void Tank::inspectRead(Inspect *insp)
+{
+   char name[Inspect::MAX_STRING_LEN + 1];
+   Int32 id;
+   Point3F pos(0, 0, 0);
+   EulerF eul;
+   eul.x = 0;
+   eul.y = 0;
+   insp->read(0x61a84, name);
+   insp->read(0x61a85, id);
+   insp->read(0x61a86, pos);
+   insp->read(0x61a87, eul.z);
+   Vehicle::inspectRead(insp);
+   SimObjectTransformEvent ev(TMat3F(eul, pos));
+   processEvent(&ev);
+}

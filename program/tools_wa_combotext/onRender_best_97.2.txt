@@ -1,0 +1,49 @@
+// Reconstruction (retail 1.000), Starsiege-only: part x1: loadBitmaps experiments (wa_combotext).
+// Bounds of the whole 1999 file and the layout evidence: see simGuiCombo.cpp and guiCombo_p.h. Names are GUESSES (0.4).
+#include <string.h>
+#include "simAction.h"
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "guiCombo_p.h"
+
+namespace SimGui
+{
+
+// 0x4dc090 (slot 30): the list rows; the text starts 13 pixels in
+void GuiComboTextList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   if (textList.size() != 0)
+   {
+      extent.y = getNumEntries() * cellHeight;
+      int bottomEdge = updateRect.fMax.y - offset.y;
+      int topEdge = updateRect.fMin.y - offset.y;
+      int firstRow = topEdge / cellHeight;
+      int lastRow = bottomEdge / cellHeight;
+      if (textList.size() <= firstRow)
+         firstRow = textList.size() - 1;
+      if (textList.size() <= lastRow)
+         lastRow = textList.size() - 1;
+
+      Point2I cur = Point2I(offset.x, offset.y);
+      cur.y += firstRow * cellHeight;
+
+      for (int row = firstRow; row <= lastRow; row ++)
+      {
+         Point2I textPt(cur.x + 13, cur.y + textVPosDelta + 4);
+         if (row == selectedRow)
+         {
+            if (bool(hFontHL) && textList[row].text)
+               sfc->drawText_p(hFontHL, &textPt, textList[row].text);
+         }
+         else
+         {
+            if (bool(hFont) && textList[row].text)
+               sfc->drawText_p(hFont, &textPt, textList[row].text);
+         }
+         cur.y += cellHeight;
+      }
+   }
+}
+
+
+};

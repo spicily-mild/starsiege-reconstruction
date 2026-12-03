@@ -1,0 +1,6 @@
+start _SimGui_GuiCompList_buildComponentList_q_0x4e83ac: exact False, same size False, -S 92.3%, raw 87.7%
+round 1: 48 candidates
+  better: split_and  exact False same size False -S 93.1 raw 91.4
+  better: reverse_if  exact False same size False -S 94.6 raw 91.1
+round 2: 142 candidates
+  better: reverse_if+split_and  exact False same size False -S 95.4 raw 94.8

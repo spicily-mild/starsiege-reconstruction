@@ -5,6 +5,11 @@
 //   How it decides: every input is a probability written straight into the net's state variables (this vehicle's pilot: skill, aggressiveness; its own ammunition and
 //   reactor charge; the time since it was hit; the target's weapons, damage, bearing and number of attackers; whether the target is among those who target this
 //   vehicle), the net is evaluated, and the outputs circle, flank, snipe, ram, straffe are compared; straightstop wins only by a strictly higher output and does not raise the bar.
+// vehaip2k 2026-12-03 (strict try_func.py): 83.4% -> 99.6% with the shared header as it is, SAME-SHAPE 100% with ONE header change (HEADER REQUEST, vehicle_p.h:527):
+//   `int isVehicleType() { BitSet32 a = type; return a.test(0x200); }` instead of the bool form (retail tests the result as an int: setne cl; and ecx,1; test ecx,ecx).
+//   What moved it: fwd filled member by member (no Point3F ctor temp); `Navigator *nv` local (the inline's this spill); no named doubles/floats for cos/range (the
+//   8-byte temp is shared); cos(0.38397244f) (retail pushes the float 0x3ec49809 widened: 22 degrees, GUESS); rv declared before the rot temporary, rot as RMat3F(eye) in the m_mul call;
+//   comparisons written `ai_x > best` (permuter swap_cmp); int result declared after ai_fitLo; unk604 used instead of the local t2 (lea vs mov+add of the +0x48 base adjust).
 #include "vehicle_p.h"
 #include "Weapon.h"
 #include "BayesNet.h"
@@ -104,13 +109,15 @@ int Vehicle::aiChooseManeuver()
       ai_Targetuers2 = (z == 1) ? 1.0f : 0.0f;
       ai_Targetuersn = (z > 1) ? 1.0f : 0.0f;
       // Frontal/Behind: the target's velocity turned by this vehicle's eye rotation, dotted with this vehicle's forward axis (row 1 of its rotation, retail +0xa4), over the velocity's length
+      Point3F fwd;
       TMat3F eye;
       getEyeTransform(&eye);
       const RMat3F &my = getRotation();
-      Point3F fwd(my.m[1][0], my.m[1][1], my.m[1][2]);
-      RMat3F rot = eye;
+      fwd.x = my.m[1][0];
+      fwd.y = my.m[1][1];
+      fwd.z = my.m[1][2];
       Point3F rv;
-      m_mul(target->getLinearVelocity(), rot, &rv);
+      m_mul(target->getLinearVelocity(), RMat3F(eye), &rv);
       float dot = m_dot(fwd, rv);
       float len = target->getLinearVelocity().len();
       if (len != 0.0f)
@@ -141,54 +148,51 @@ int Vehicle::aiChooseManeuver()
    netManeuver->evaluateNetwork();
    // fitHi/fitLo are written after the evaluation, so the net sees the previous tick's value
    ai_fitHi = targetHealth(this);
-   int result = 1;
    ai_fitLo = 1.0f - ai_fitHi;
+   int result = 1;
    float best = -1.0f;
    if (unk604 && !unk604->isVehicleType())
       ai_ram = -1000.0f;
-   Obj604 *t2 = unk604;
-   if (t2 && t2->isVehicleType() && flags5d8.test(0x80))
+   if (unk604 && unk604->isVehicleType() && flags5d8.test(0x80))
    {
-      if (((Vehicle *)t2)->nav->maneuver != 2)
+      Navigator *nv = ((Vehicle *)unk604)->nav;
+      if (nv->getManeuver() != 2)
       {
-         double c = cos(0.384);
-         const Point3F *v = (const Point3F *)((Vehicle *)t2)->vfunc63();
-         if (v->z < c)
+         if (((const Point3F *)((Vehicle *)unk604)->vfunc63())->z < cos(0.38397244f))
             ai_snipe = 3.0f * ai_snipe;
       }
    }
    if (weapons)
    {
-      float range = aiRangeScale(unk604);
-      if (weapons->getMaxRange() < range)
+      if (weapons->getMaxRange() < aiRangeScale(unk604))
          ai_snipe = -1000.0f;
    }
-   if (-1.0f < ai_circle)
+   if (ai_circle > best)
    {
       best = ai_circle;
       result = 6;
    }
-   if (best < ai_flank)
+   if (ai_flank > best)
    {
       best = ai_flank;
       result = 5;
    }
-   if (best < ai_snipe)
+   if (ai_snipe > best)
    {
       best = ai_snipe;
       result = 2;
    }
-   if (best < ai_ram)
+   if (ai_ram > best)
    {
       best = ai_ram;
       result = 3;
    }
-   if (best < ai_straffe)
+   if (ai_straffe > best)
    {
       best = ai_straffe;
       result = 4;
    }
-   if (best < ai_straightstop)
+   if (ai_straightstop > best)
       result = 1;
    if (ai_imUnarmed == 1.0f)
       result = 3;
@@ -197,6 +201,6 @@ int Vehicle::aiChooseManeuver()
       result = 2;
       ai_zigzag = 0;
    }
-   nav->sub_42d834(0.5f < ai_zigzag);
+   nav->sub_42d834(ai_zigzag > 0.5f);
    return result;
 }

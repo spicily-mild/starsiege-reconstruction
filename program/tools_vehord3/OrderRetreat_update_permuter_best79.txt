@@ -1,0 +1,83 @@
+{
+   int found;
+   SimObject *at = vehicle->attackTarget;
+   if (at)
+      unk10 = at->getId();
+   vehicle->setTarget(0);
+   SimObject *obj = vehicle->getManager()->findObject(target);
+   if (obj == 0 || vehicle->getType().test(0x4000))
+   {
+      groupId = 0;
+      index = 0;
+      vehicle->removeOrder(this);
+      return;
+   }
+   if (obj != 0 && target != 0)
+   {
+      SimSet *set = dynamic_cast<SimSet *>(obj);
+      if (set->size() == 0)
+      {
+         groupId = 0;
+         index = 0;
+         vehicle->removeOrder(this);
+         return;
+      }
+      int sid = set->getId();
+      bool _pc2 = sid != groupId;
+      if (_pc2)
+      {
+         groupId = sid;
+         found = vehicle->nearestGroupMember(set);
+         index = found;
+         if (found == -1)
+         {
+            groupId = 0;
+            index = 0;
+            vehicle->removeOrder(this);
+            return;
+         }
+         obj = (*set)[index];
+      }
+      else
+      {
+         if (vehicle->nav->mode == 5)
+         {
+            index++;
+            index = index % set->size();
+            obj = (*set)[index];
+         }
+         else
+            obj = (*set)[index];
+      }
+      vehicle->nav->moveToObject(obj, &pos, 0);
+      vehicle->nav->setSpeed(2);
+      vehicle->orderChanged();
+   }
+   if (obj == 0 || target == 0 || vehicle->getType().test(0x4000))
+   {
+      if (unk10 != 0)
+      {
+         obj = vehicle->getManager()->findObject(unk10);
+         if (obj == 0 || !obj->getType().test(0x10000))
+         {
+            Vector<Order *> *ov = &vehicle->orders;
+            ov->decrement();
+            delete this;
+            return;
+         }
+         pos = vehicle->getTransform().p;
+         pos -= ((Vehicle *) obj)->getTransform().p;
+      }
+      else
+      {
+         pos = Point3F(globalRandom.getInt() * 2.3283064e-10f, globalRandom.getInt() * 2.3283064e-10f,
+                       globalRandom.getInt() * 2.3283064e-10f);
+      }
+      float k = 100.0f / pos.len();
+      pos *= k;
+      pos += vehicle->getTransform().p;
+      vehicle->nav->moveToPoint(&pos, 0);
+      vehicle->nav->setSpeed(2);
+      vehicle->orderChanged();
+   }
+}

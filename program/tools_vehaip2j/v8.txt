@@ -1,0 +1,20 @@
+@@ old
+         if (!(unk604 && unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;
+@@ a
+         if (!(unk604 && unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;
+@@ b
+         if (unk604)
+            if (unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff)
+               goto near;
+         continue;
+         near:;
+@@ c
+         if (!unk604 || unk604->getId() != e->id)
+            continue;
+         if (!(e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;
+@@ d
+         if (!(unk604 && unk604->getId() == e->id && e->dist < obj9c4->activateDist + obj9c4->deactivateBuff))
+            continue;

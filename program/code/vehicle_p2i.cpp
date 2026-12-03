@@ -15,7 +15,10 @@ void Vehicle::aiSetMountInputs(Weapon *w, int mount)
    mountAI[mount].weaponReady = 0;
    if (w)
    {
-      if (w->isReady() && mountAI[mount].hasAim)
+      // vehaip2i 2026-12-03: isReady() inlined with an int flag: 92.7% strict (isReady() call 91.1%); retail still tests dl after a join (mov edx,1 / test dl,dl)
+      int r = 1;
+      if (!w->ready || w->getManager()->getCurrentTime() < w->nextFireTime) r = 0;
+      if (r && mountAI[mount].hasAim)
       {
          int n = 0;
          float sum = 0;

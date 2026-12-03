@@ -1,0 +1,8 @@
+start _Vehicle_aiChooseManeuver_qqrv_0x47e7a8: exact False, same size False, -S 92.9%, raw 92.2%
+round 1: 123 candidates
+  better: swap_cmp  exact False same size False -S 93.5 raw 92.7
+round 2: 363 candidates
+  better: swap_cmp+swap_cmp  exact False same size False -S 94.1 raw 93.3
+round 3: 360 candidates
+  better: swap_cmp+swap_cmp+swap_cmp  exact False same size False -S 94.6 raw 93.9
+best: swap_cmp+swap_cmp+swap_cmp -> exact False same size False -S 94.6 raw 93.9 (start -S 92.9 raw 92.2); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_aiChooseManeuver_qqrv_0x47e7a8/best.cpp.txt

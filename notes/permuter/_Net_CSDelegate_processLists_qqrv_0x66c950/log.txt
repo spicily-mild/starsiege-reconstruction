@@ -1,9 +1,4 @@
-start _Net_CSDelegate_processLists_qqrv_0x66c950: exact False, same size False, -S 95.7%, raw 83.5%
+start _Net_CSDelegate_processLists_qqrv_0x66c950: exact False, same size False, -S 96.8%, raw 86.7%
 round 1: 83 candidates
-  better: hoist_decl  exact False same size False -S 96.0 raw 83.8
-  better: reverse_if  exact False same size False -S 96.6 raw 88.0
-  better: name_cond  exact False same size True -S 96.0 raw 87.4
-round 2: 249 candidates
-  better:  better: reverse_if+reverse_if  exact True same size True -S 100.0 raw 100.0
-EXACT after reverse_if+reverse_if
-best: reverse_if+reverse_if -> exact True same size True -S 100.0 raw 100.0 (start -S 94.6 raw 82.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Net_CSDelegate_processLists_qqrv_0x66c950/best.cpp.txt
+round 2: 242 candidates
+round 3: 237 candidates

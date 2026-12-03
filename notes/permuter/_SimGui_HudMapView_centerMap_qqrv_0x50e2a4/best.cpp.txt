@@ -1,0 +1,8 @@
+{
+   Point2F c = mapCenter;
+   Point2I o((int)(c.x * pixelsPerUnit), (int)(c.y * pixelsPerUnit));
+   const Point2I &t = o + position;
+   Point2I d = t - position;
+   Point2I h = parent->extent / 2;
+   position = h - d;
+}

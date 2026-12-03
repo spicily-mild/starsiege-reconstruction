@@ -1,0 +1,20 @@
+@@ old
+      Point3F toBlip(e->x, e->y, e->z);
+      toBlip -= eye.p;
+      Point3F ahead(0, e->dist, 0);
+@@ a
+      Point3F toBlip;
+      toBlip.x = e->x; toBlip.y = e->y; toBlip.z = e->z;
+      toBlip -= eye.p;
+      Point3F ahead(0, e->dist, 0);
+@@ b
+      Point3F toBlip;
+      toBlip.x = e->x; toBlip.y = e->y; toBlip.z = e->z;
+      toBlip -= eye.p;
+      Point3F ahead;
+      ahead.x = 0; ahead.y = e->dist; ahead.z = 0;
+@@ c
+      Point3F toBlip(e->x, e->y, e->z);
+      toBlip -= eye.p;
+      Point3F ahead;
+      ahead.x = 0; ahead.y = e->dist; ahead.z = 0;

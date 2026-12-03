@@ -1,0 +1,13 @@
+{
+   int slot = 1;
+   for (SimSetIterator it(group); *it; ++it)
+   {
+      Vehicle *v = dynamic_cast<Vehicle *>(*it);
+      if (v) if ((v->getType() & 0x200)) if (id != v->id)
+      {
+         v->pushFormation(ev->targetId, (int) ev->param, slot);
+         slot++;
+      }
+   }
+   return true;
+}

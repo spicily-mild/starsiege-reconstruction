@@ -1,0 +1,7 @@
+@@ old
+      Point3F toBlip(e->x, e->y, e->z);
+@@ a
+      Point3F toBlip = *(Point3F *)&e->x;
+@@ b
+      Point3F toBlip;
+      toBlip = *(Point3F *)&e->x;
