@@ -6826,3 +6826,21 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   sub_4662f8 -> pack, sub_46565c -> getLevelFraction (shieldState.h). Check PASSED 66.533%, committed 972f422.
 - placeholder_names.csv: 5 rows. Push refused by the auto-mode classifier: the owner pushes main and the recon branch.
 - Left of wi_int's list: STATUS skill line.
+
+## 2026-12-03 (152nd; its commits say "151st"): three blockers of the 150th in (66.533% -> 66.608%); 151st matcher workflow started
+- esDamage_p2x1 (0x462e44 adjustAll, 0x462f20 addProfile, 282 B): the swapped callers used stand-ins for 0x462f20: `Damage::sub_462f20(int,
+  ESShapeInstance*)` in herc_p.h/tank_p.h/vehicle_p.h, the free `hudSetShape(void*,int,TSShapeInstance*)` in Weapon_p5/p1/p1a. Renamed to
+  `Damage::addProfile(int, DamageShapeOwner*)` (esDamage.h; pointer casts, no code); placeholder_names.csv 2 rows. PASS 66.543%, a5bb5f2.
+- vehicle_m4a2 replaces vehicle_m4a: retail 0x46b50a calls 0x4575dc, StaticShape's `Vector<TargetEntry>::resize` (`xref.py 0x4575dc`: callers
+  0x45148a, 0x46b50a only); 0x47a7b0 (the PairB resize) is called from 0x477ce2 on +0x718. So Vehicle +0x31c is a Vector<TargetEntry>
+  ({id, value at obj+0x314} = {id, controlType}); new recon/include/targetEntry.h used by staticShape_p.h and vehicle_p.h; users .a/.b ->
+  .id/.value (vehicle_p2j/p2k/m3c swapped, preflight PASS unchanged). PASS 66.563%, c221be0.
+- vehicleOrders_p16b/p17b (OrderGuard::update 0x4aca9c, OrderAttack::update 0x4ace84, 1243 B): the 150th's +204 B code shift was p8 laying
+  out the type descriptors @$xt$ Order (56 B, 0x47aba0) + OrderAttack (76 B, 0x47abf0) + OrderGuard (72 B, 0x4ad858) once the delinked
+  pieces no longer held them (`find_pins.py vehicleOrders_p8`); the +40 B data step was the vtables OrderFormation@3 0x6c93d8 and
+  OrderGuard@3 0x6c93ec (retail .data right after p17b's 'Att%i'). Six pins in tools/communal_pins.txt (also Order@3 0x6c6208 and
+  OrderAttack@3 0x6c621c: correct addresses by the retail bytes; whether they were needed was not isolated). Two failed checks on the way
+  (+204/+40, then +40). PASS 66.608%, a06c3ec. blockers.csv: the three rows marked RESOLVED.
+- Started the 151st workflow (wf_13cc1dad-d2e; script and briefs recon/notes/batch151/): 11 sonnet matchers wd_turret, wd_proj_a/b,
+  wd_weapon, wd_cameasy, wd_hudbase, wd_host_a/b, wd_joindel (first the gap 0x535f74 and a merged x1+gap+x2 part), wd_waitroom,
+  wd_navigation; reports recon/notes/reports/wd_*_2026-12-03.md.
