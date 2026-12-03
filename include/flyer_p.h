@@ -5,6 +5,7 @@
 #ifndef _FLYER_P_H_
 #define _FLYER_P_H_
 #include "vehicle_p.h"
+#include "soundFX.h"   // R10 (154th): came with flyer_q.h
 
 // the recorded controls (readRecordedControls 0x4427e8 reads six floats to +0xb40..+0xb54; writeRecordedControls 0x4426d4 writes them)
 struct FlyerRecorded { float f40, f44, f48, f4c, f50, f54; };   // +0xb40..+0xb57; then two more floats at +0xb70, +0xb74
@@ -42,14 +43,22 @@ public:
    void   sub_43fc88(SimObject *o, const Point3F *p);   // 0x43fc88 (GUESS 0.1: 376 B, not written)
 };
 
+int sub_4ad0c8(Vehicle *v, SimSet *s);   // 0x4ad0c8 Vehicle::nearestGroupMember (stand-in from flyer_qg.h, R15: that header is vehicleOrders.h)
+
 class Flyer : public Vehicle
 {
 public:
-   char   padB30[0xb40 - 0xb30];         // +0xb30 .. (the Tank twin has a Resource<SimActionMap> at +0xb30 and its recorded block at +0xb34; not yet decided here)
+   // R10 (154th, merged from flyer_q.h of the 152nd we_flyer_a run; sources.py Flyer/watchB: recon only, no Tribes or debug-build name)
+   char   padB30a[0xb34 - 0xb30];       // +0xb30 (the Tank twin has a Resource<SimActionMap> here; not yet decided)
+   int    sndId;                         // +0xb34 (GUESS 0.3: current sound id; evidence 0x4379bc)
+   int    sndHandle;                     // +0xb38 (GUESS 0.3: its Sfx handle)
+   char   padB3c[0xb40 - 0xb3c];
    FlyerRecorded rec;                    // +0xb40 (GUESS 0.3; evidence: 0x4427e8 reads six floats here)
    char   padB58[0xb70 - 0xb58];
    float  recB70, recB74;                // +0xb70, +0xb74 (readRecordedControls reads them last; GUESS 0.3)
-   char   padB78[0xc41 - 0xb78];
+   char   padB78[0xbf4 - 0xb78];
+   Timer  watchB;                        // +0xbf4 (GUESS 0.3: the 7 s mask-update timer of tick, Tank watchB; R10)
+   char   padBC[0xc41 - 0xbf4 - sizeof(Timer)];
    char   flagC41;                       // +0xc41 (set to 1 by readRecordedControls; GUESS 0.2)
    char   padC42[0xc7c - 0xc42];
    float  stepDelta;                     // +0xc7c (time since the last step, set by stepGate 0x4376bc; Herc +0xcb4, Tank +0xc2c)
@@ -57,7 +66,14 @@ public:
    float  prevStep;                      // +0xc84
    char   padC88[0xce4 - 0xc88];
    FlyerTrack notifyCE4;                // +0xce4
-   char   padCE8[0xd68 - 0xce4 - sizeof(FlyerTrack)];   // was [0xd68 - 0xce8]: put flagD68 0x30 B too far (flyer run report 2026-11-26)
+   // R15 (154th, merged from flyer_qg.h of the 152nd we_flyer_b run): four members out of the pad
+   char   padCE8[0xd1c - 0xce4 - sizeof(FlyerTrack)];   // was [0xd68 - 0xce8]: put flagD68 0x30 B too far (flyer run report 2026-11-26)
+   int    modeD1c;                       // +0xd1c (GUESS 0.2: 0..2, set by event kind 0x10)
+   char   padD20;
+   char   flagD21;                       // +0xd21 (GUESS 0.2: event kind 0x100)
+   char   padD22[2];
+   float  fD24, fD28;                    // +0xd24, +0xd28 (GUESS 0.2: event kind 0x80 converts two ints)
+   char   padD2c[0xd68 - 0xd2c];
    char   flagD68;                       // +0xd68 (cleared by setVehicleType; GUESS 0.2)
    char   padD69[0xd74 - 0xd69];
    int podPart[4];            // +0xd74 (Damage parts found by id table 0x6b9704; 0 when the shape has none; GUESS 0.3)
@@ -93,7 +109,22 @@ public:
    bool   stepGate(float interval);      // 0x4376bc (GUESS names of the four, as Herc/Tank: herc_p.h; twins of Herc 0x49aefc..)
    void   onSimTimerEvent();             // 0x437718
    void   stepIfDue();                   // 0x437734
-   void   tick();                        // 0x43777c (not written)
+   void   tick();                        // 0x43777c
+   // R10 (154th): from flyer_q.h
+   virtual bool processQuery(SimQuery *);                   // slot 9, 0x438d0c
+   virtual void inspectRead(Inspect *);                     // slot 11, 0x4381cc
+   virtual void inspectWrite(Inspect *);                    // slot 12, 0x438348
+   bool   onSimRenderQueryImage(SimRenderQueryImage *q);    // 0x4386e4 (processQuery case 0x402; not written)
+   bool   sub_438f94(SimQuery *q);                          // 0x438f94 (processQuery case 0x401; Tank onSimObjectTransformQuery twin)
+   bool   sub_438dc8(SimCameraQuery *q);                    // 0x438dc8 (processQuery case 0x400; Tank onSimCameraQuery twin)
+   void   sub_43d068();                  // 0x43d068 (GUESS 0.1, called by tick: ghost, flagC41 set)
+   void   sub_43cce8();                  // 0x43cce8 (GUESS 0.1, called by tick: ghost, flagC41 clear)
+   void   sub_4404ac();                  // 0x4404ac (GUESS 0.1, called by tick: simple mode, not ghost)
+   void   sub_43bd18();                  // 0x43bd18 (GUESS 0.1, called by tick when enabled and playable)
+   void   sub_439438();                  // 0x439438 (GUESS 0.1, called by tick before the aim)
+   // R15 (154th): from flyer_qg.h (drafts 0x4400a0 98.2% -S, 0x440234 98.3% -S)
+   bool   sub_4400a0(const SimEvent *ev);                   // 0x4400a0 (GUESS 0.2)
+   void   sub_440234(unsigned id);                          // 0x440234 (GUESS 0.2)
    virtual bool processArguments(int argc, const char **argv);   // 0x442618
    virtual void writeRecordedControls();                    // slot 75, 0x4426d4
    virtual void readRecordedControls(StreamIO *stream);     // slot 76, 0x4427e8
@@ -101,6 +132,7 @@ public:
    Persistent::Base::Error write(StreamIO &sio, int version, int user);  // slot 1, 0x442148
    DECLARE_PERSISTENT(Flyer);            // slot 5 getClass 0x4420ac, retail static 0x6b966c (TaggedClass<Flyer>, 'FLYR')
 };
+typedef char Flyer_size_check[sizeof(Flyer) == 0xf50 ? 1 : -1];   // retail RTTI 3,920 B
 
 // the global Vector<int> of the Flyer file that starts at 0x43b080 (retail 0x71e4b4, startup anchor INIT 20; GUESS name 0.2, twin of
 // tankDamageLists 0x71e494 in tank_p.h); used by flyer_p5b.cpp slot 59

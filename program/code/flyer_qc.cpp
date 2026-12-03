@@ -1,6 +1,6 @@
 // Reconstruction (partial file of the Flyer head; retail 1.000 0x43777c: tick). Twin of Tank::tick 0x42ef94 / Herc::tick 0x49afbc
 // (tank_p1a.cpp); names are GUESSES (see flyer_q.h).
-#include "code/flyer_q.h"
+#include "flyer_p.h"   // was code/flyer_q.h (merged into flyer_p.h, 154th R10)
 
 extern bool hercSimpleMode;                      // 0x6c9a1c (GUESS 0.2; the same flag Herc::tick reads)
 extern bool timerStep(void *timer, float dt);    // 0x54cbf0 (GUESS 0.2)

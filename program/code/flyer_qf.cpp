@@ -1,6 +1,6 @@
 // Reconstruction (partial file of the Flyer; retail 1.000 0x4381cc-0x438348: inspectRead). Twin of Tank::inspectRead 0x42fce8 (tank_p1.cpp) with the
 // base call first. Names are GUESSES (see flyer_q.h).
-#include "code/flyer_q.h"
+#include "flyer_p.h"   // was code/flyer_q.h (merged into flyer_p.h, 154th R10)
 
 // 0x4381cc (vtable slot 11): the inspector changed name, id, position or heading: move the vehicle there
 void Flyer::inspectRead(Inspect *insp)

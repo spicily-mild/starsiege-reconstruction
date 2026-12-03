@@ -5,7 +5,7 @@
 //   (the -S compare is not "identical after normalisation": the prologue order differs). Tried: declaration order, a temp for the set member, cases with own breaks
 //   (needed: retail does not merge cases 1/2), the temporary Point3F as call argument (needed), scalar math instead of operators (needed: no 0x2c copy).
 // Call 0x4ad0c8 is Vehicle::nearestGroupMember (vehicleOrders.h's Vehicle): stand-in free function sub_4ad0c8(Vehicle*, SimSet*) here.
-#include "code/flyer_qg.h"
+#include "flyer_p.h"   // was code/flyer_qg.h (merged into flyer_p.h, 154th R15)
 
 // 0x440234 (GUESS 0.2: the vehicle picks a point to look at: a member of the group named by the order, else a random point 250 m away)
 void Flyer::sub_440234(unsigned id)

@@ -1,5 +1,5 @@
 // Reconstruction (partial file of the Flyer head; retail 1.000 0x4379bc: sub_4379bc). Names are GUESSES (see flyer_q.h).
-#include "code/flyer_q.h"
+#include "flyer_p.h"   // was code/flyer_q.h (merged into flyer_p.h, 154th R10)
 
 // 0x4379bc (GUESS 0.3: switch the vehicle's looping sound to sound `id`; a disabled vehicle or a negative id stops it)
 void Flyer::sub_4379bc(int id)
