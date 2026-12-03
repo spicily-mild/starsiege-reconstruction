@@ -6940,3 +6940,27 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   sx_static spawnExplosion 0x451aa8 63.6% (92.0% -S, stop rule, staticShape_sx1.cpp); sx_herc permuter on onSimActionEvent: no gain
   (functional), onSimRenderQueryImage 0x49be28 drafted herc_sx1.cpp 91.3%; lead_c: R13 vehCustController_q1/q2/q3 fail placement
   (p8c's file-scope data 0x6d9098 precedes theirs; fix: define it in an earlier part), re-parked; R47 not swapped; R9/R31/R51 done.
+
+## 2026-12-03 (155th): four workflows; R13, flyer_rb5, simVolumetric_bp in (67.507% -> 67.579%, 1277 files); Borland kit
+- wf_c5fde643-6c1 (main, 8 agents, 534k; recon/notes/batch155/workflow_155.js): tri155 re-checked the 153rd triage with tools
+  (recon/notes/batch155/requests_verified.md: APPLY-NOW 7, RISKY 5, DONE 7, DROP 5, NEEDS-AGENT 19); apply155 applied R6 (projectile_p.h
+  f404/p434, guesses 0.2), R17 (BORLAND_QUIRKS C129), R18 (esDamage.h addPart order), R19, R24 (Weapon.h WeaponArrayMountEvent inline ctor ->
+  flyer_rb5 Flyer::processEvent 0x437b6c 927 B in), C2 (SimManager::getEventQueue, guess 0.2), C6 (inline default ctors), R14 (hudBase_p.h decls).
+  r13_155: 0x6d9098 is the 84-byte initialiser of the local `char text[81] = ""` of saveEditFieldFocus 0x4f1004 (Borland puts it at the file's
+  data start); p1 now defines it (stand-in vccSaveTextInit, W-068), vehCustController_q1/q2/q3 in, three passing checks. joinDelegate_p4 pin
+  not needed (ro1 holds it; blocker RESOLVED). cc: focusCamera/smoothCameraPath/checkDirectXVersion exact by case score; createServer 99.2%
+  (verifier; the agent said 91.9%), playSound 96.3%. sx_show: showList 0x536214 EXACT with a plain `GuiServerList *servers` (no volatile).
+- wf_38731c24-f63 (side, 5 agents, 300k): bp_volum simVolumetric_bp1 (0x65f5d4, 3 fn) + bp2 (0x65f7fc) in; the BLIND 0x65cfa4-0x65f690 is the
+  DisplayOptionsDlg tail to 0x65d5a0, then simVolumetric. bp_glide: 0x62976c-0x62ad0c is glidetx.cpp, 4 fn drafted glidetx_bp1-4 (78-99.3%,
+  stop rule). bp_main: ESMain::start spill slot fixed with SimGroup addObject overloads; 97.1% strict on a Box3F copy temp register. x1_155:
+  nothing new in; R-047 answers recorded.
+- wf_88b7ff32-ed9 (side 2, 4 agents, 254k): st_int cut debriefDelegate_st1 (972 B) and PlayerManager_st2 (547 B); renaming
+  PlayerMgrObj::sub_420a18 -> PlayerManager::onPlayerKilled in vehicle_p0a frees 1,451 B; guiTabCtrl::loadTabBitmaps (regs only) holds 2,516 B.
+  bl_left: netCSDelegate processLists 95.7%, no part. box3f: ~20 spellings, stop rule.
+- Lead relink: joinDelegate_sx2 (replacing x1) and debriefDelegate_st1 FAILED the relink: literals end mid-dword in retail (next literal starts
+  at 0x6e36d1 / 0x6e6573; relink pads 00) although swap_preflight said PASS; PlayerManager_st2 shifted code +120 B before 0x4201bc (trap 18).
+  All three parked with reasons; §4a blocker line. check_state --full ALL CHECKS PASSED, 1277 files, 67.579%.
+- wf_38fbba16-a4c (582k): share/borland_kit/ (cleaned Borland C++ 5.x kit for an outside project: toolchain identification, 129 quirks in
+  generic form, matching method, standalone try_func/funcdiff/objdis + borland_omf.py; two leak/accuracy reviews applied). Local only; owner
+  decisions open (STATUS). Not shared anywhere. swarm_cost.py: counts a list-valued `exact` (155th schema).
+- Push: main pushed; the recon push was refused by the auto-mode classifier twice (owner to run it).

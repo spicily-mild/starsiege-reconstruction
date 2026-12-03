@@ -68,7 +68,7 @@ def main():
         note = ('not in the list: ' + ', '.join(left)) if left else ''
         rows.append(dict(date=date or (s['start'] or '')[:10], run_id=run_id, name=name, model=s['model_id'], tokens=s['last'], requests=s['requests'],
                          out_tokens=s['out'], cache_read=s['cr'], cache_written=s['cw'], units_k=round(s['units'] / 1000), tool_uses=s['tool_uses'],
-                         minutes='%.1f' % s['minutes'], exact=r.get('exact', ''), bytes_in_parts=r.get('bytes_in_parts', ''),
+                         minutes='%.1f' % s['minutes'], exact=(len(r['exact']) if isinstance(r.get('exact'), list) else r.get('exact', '')), bytes_in_parts=(r.get('bytes_in_parts', '') if not isinstance(r.get('bytes_in_parts'), list) else ''),  # 155th: a schema with exact as a list counts its rows
                          lines_in='%d of %d' % (len(inn), len(lines)), bytes_in=('%d' % bytes_in) + ('?' if unk else ''), gate=gate, note=note, _b=bytes_in, _u=s['units'], _m=s['minutes']))
     print('%-10s %-18s %8s %4s %7s %10s %9s %7s %5s %6s %5s %7s %8s %8s %-6s %7s %7s' % ('name', 'model', 'tokens', 'req', 'out', 'cache read', 'written', 'units k', 'tools', 'min',
           'exact', 'claimed', 'lines in', 'bytes in', 'gate', 'B/ktok', 'B/kunit'))
