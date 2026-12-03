@@ -1,0 +1,137 @@
+// Reconstruction (Starsiege-only; retail 1.000 0x471854-0x471ee4: the damage event handler of a vehicle, slot-called for event 0x433; agent we_veh_b).
+// Names are GUESSES (0.2-0.3). Needs the real Damage class (esDamage.h) in vehicle_p.h: see the report (header request).
+#include "code/vehicle_m3.h"
+#include <m_dot.h>
+#include <m_mul.h>
+#include <m_random.h>
+#include "code/esDamage.h"
+extern Random shakeRandom;
+struct ShieldHit;
+
+inline bool systemUp(unsigned bit, Damage::Component *c)
+{
+   bool r;
+   if (!bit || c->destroyed)
+      r = false;
+   else
+      r = true;
+   return r;
+}
+
+// 0x471854 (GUESS name Vehicle::sub_471854, declared in vehicle_p.h): the vehicle takes a damage event
+bool Vehicle::sub_471854(const SimEvent *e)
+{
+   SimDamageEvent *ev = (SimDamageEvent *)e;
+   Vehicle *att = (Vehicle *)manager->findObject(ev->origin);
+   if (att)
+   {
+      BitSet32 t = att->getType();
+      if (t & 0x200)
+      {
+         if (att->def->smooth && this == (Vehicle *)att->unk604)
+         {
+            SimMessageEvent msg;
+            msg.message = 0x12;
+            att->processEvent(&msg);
+         }
+         if (ev->origin != id)
+         {
+            if (!isHostile(unk428, ev->team) && this != (Vehicle *)att->unk604)
+               ev->damageValue = 0.1f * ev->damageValue;
+         }
+      }
+   }
+   if (isHostile(unk428, ev->team))
+      timer8e8.reset();
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (isHostile(unk428, ev->team))
+         timer8e8.reset();
+   }
+   int before = obj234.computeStates();
+   bool changed = false;
+   if (ev->damageType == 6)
+   {
+      if (ev->damageValue < 0.0f)
+      {
+         Damage::Component *c = obj234.getPart(unk660);
+         if (c)
+         {
+            obj234.destroyedParts.clear();
+            float amt = -ev->damageValue;
+            obj234.damage(c, 0, amt, 0, 1);
+            changed = true;
+         }
+      }
+      else
+         changed = obj234.adjustAll(true, ev->damageValue);
+   }
+   else
+   {
+      float absorbed = sub0a04.hit((ShieldHit *)ev, (TMat3F *)&getTransform());
+      if (ev->projectileId == 0x2b && absorbed > 0.0f)
+      {
+         if (systemUp(flags714 & 0x20000, (Damage::Component *)unkB10))
+         {
+            float k = 0.100000024f;
+            f3a8 = (shakeRandom.getFloat() * k + 0.7f) * f3a8;
+         }
+         else
+         {
+            float k = 0.3f;
+            f3a8 = (shakeRandom.getFloat() * k + 0.2f) * f3a8;
+         }
+      }
+      float hitHealth = -1.0f;
+      if (ev->projectileId == 0x2a && (!(flags714 & 0x200000) || ((Damage::Component *)unkB14)->destroyed) && ptrB04 != 0)
+      {
+         if (obj234.findPart((DamageHit *)ev, -1) == unk660)
+            hitHealth = obj234.getPart(unk660)->health;
+      }
+      changed = obj234.applyHit((DamageHit *)ev, -1, absorbed);
+      if (hitHealth > 0.0f && ptrB04 != 0)
+      {
+         hitHealth = hitHealth - obj234.getPart(unk660)->health;
+         float k1 = 0.5f;
+         hitHealth = (shakeRandom.getFloat() * k1 + 0.5f) * hitHealth;
+         float k2 = 0.05f;
+         float amount = (shakeRandom.getFloat() * k2 + 0.05f) * absorbed + hitHealth;
+         obj234.damage((Damage::Component *)ptrB04, 0, amount, 0, 1);
+         changed = true;
+         setMaskBits(4);
+         sub_46d208(7);
+         if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+            playOrderSound(0x1e, 1, 0.1f, 0.0f, 0);
+      }
+   }
+   if (changed)
+   {
+      float m = getMass();
+      Point3F impulse = ev->mv;
+      impulse.x = impulse.x / m;
+      impulse.y = impulse.y / m;
+      impulse.z = impulse.z / m;
+      impulse.x = 0.0069444445f * impulse.x;
+      impulse.y = 0.0069444445f * impulse.y;
+      impulse.z = 0.0069444445f * impulse.z;
+      float len2 = m_dot(impulse, impulse);
+      if (len2 > 36.0f)
+      {
+         impulse.normalize();
+         impulse.x = 6.0f * impulse.x;
+         impulse.y = 6.0f * impulse.y;
+         impulse.z = 6.0f * impulse.z;
+         len2 = 36.0f;
+      }
+      float along = m_dot(impulse, lVelocity);
+      if (len2 > 0.1f && along * along < len2 * 10.0f * 10.0f)
+         applyImpulse(impulse);
+      if (len2 > 25.0f)
+         vfunc58(&impulse);
+      sub_4740c8(ev);
+      setMaskBits(4);
+      if (obj234.computeStates() != before)
+         setMaskBits(8);
+   }
+   return true;
+}

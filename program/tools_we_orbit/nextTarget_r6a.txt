@@ -1,0 +1,181 @@
+// loadSae 95.9%, onSimCameraOrbitEvent 98.4%, updateAxes 95.2% (retail keeps `this` in ebx and the axis pointer in esi), SimCameraOrbitEvent::unpack 76.7%
+// (retail copies &p.x into ecx through eax), sub_40741c 93.3%, sub_406504 56% (retail's Point3F comparison is nested one-by-one), sub_40682c 72%, sub_406a6c not written.
+// Not written (what they do, from the decompilation; the retail bytes are in the exe): drawHud 0x4049e0 (736 B: sets the HUD status lines 0 and 1 of the camera: texts from the
+// tag dictionary (tags 0x2002f-0x20035) formatted with sprintf, depending on mode/disabled of the target and the scene state 0x88), update 0x40565c (2,712 B: the per-frame step: the
+// axes (updateAxes), the target's transform (query 0x401 on the target), the speeds (axis values times the gains) into accelerations, the orbit matrix 0x4060f4, a terrain/ground
+// test of the camera position (terrainHeight, groundHeight 0x406a6c: a downward line-of-sight query on the container with mask 0x2000), the collision of the camera sphere with
+// SimCollideable::setPosition (0x680d48) in a SimCollisionInfoList (the Vector instances 0x40776c/0x40779c/0x4077b8 belong to it), the distance pulled in when the camera is blocked),
+// orbitMatrix 0x4060f4 (972 B: dist/azimuth/elevation advance by the accelerations times dt, dist limited to minDist..maxDist, elevation to 1.0476 rad; the matrix is the eye offset
+// rotated about X by -elevation and about Z by azimuth (plus the target's heading unless the variable lockOrbit is false), then moved by the target's position),
+// groundHeight 0x406a6c (392 B), the Vector<SimCollisionInfo> instances 0x40776c-0x4077b8, the typed finder's type descriptors 0x4075e8-0x40776c and 0x407888-0x4079a0,
+// the end block 0x407540-0x4075cc (static initialiser/destructor of the two registration objects), 0x4079a0-0x407a2c (deleting destructors), 0x407a60-0x407ff4 (16 type
+// descriptors, the members of Vehicle), 0x407ff4-0x408138 (TaggedClass create/dump/initFields), 0x408150-0x4087a8 (type descriptors) and 0x4087a8-0x408800 (inline destructors).
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simCameraOrbit.h"
+#include <string.h>
+// the real classes the camera uses (W-049, 2026-11-28: were stand-ins in simCameraOrbit.h)
+#include "vehicle_p.h"
+#include "hudManager_p.h"
+#include "PlayerManager.h"
+#include "playerPacketStream_p.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
+
+// inline in the 1999 source (GUESS): clears a vector through a reference (retail: lea + stores through the pointer)
+static inline void zero3(Point3F &p) { p.x = p.y = p.z = 0.0f; }
+
+// ---- the two events -------------------------------------------------------------------------------------------------------------------------------------
+
+
+// 0x40454c
+void SimCameraOrbit::loadSae()
+{
+   if (!bool(sae))
+   {
+      SimManager *m = manager;
+      SimObject *o = m->findObject(2);
+      ResourceManager *rm = o ? ((ResHolder *)o)->rm : 0;
+      sae = rm->load("cameraOrbit.sae", true);
+   }
+   if (bool(sae))
+   {
+      SimManager *m = manager;
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
+   }
+   ActionCoordinator::find(manager)->cameraState = 1;
+}
+
+// 0x406cc0 (GUESS name 0.2; the Vehicle/Tank/Herc files call it by this name, as a free function): follow a vehicle; without one (or a removed one) the first
+// vehicle that is controlled from another machine, then any vehicle; the orbit limits come from the size of the shape
+void vehicleAttachCamera(SimObject *cam, Vehicle *v)
+{
+   SimCameraOrbit *c = (SimCameraOrbit *)cam;
+   if (v == (Vehicle *)c->target && v)
+      return;
+   if (c->target)
+      c->clearNotify(c->target);
+   if (v && !v->isRemoved())
+   {
+      c->deleteNotify(v);
+      c->target = v;
+   }
+   else
+   {
+      c->target = 0;
+      {
+         SimSetIterator it(c->getMgr());
+         for (; *it; ++it)
+         {
+            Vehicle *cand = dynamic_cast<Vehicle *>(*it);
+            if (cand && !cand->isRemoved() && cand->isRemote() == true)
+            {
+               c->deleteNotify(c->target = cand);
+               break;
+            }
+         }
+         if (!c->target)
+         {
+            SimSetIterator it2(c->getMgr());
+            for (; *it2; ++it2)
+            {
+               Vehicle *cand = dynamic_cast<Vehicle *>(*it2);
+               if (cand && !cand->isRemoved())
+               {
+                  c->deleteNotify(c->target = cand);
+                  break;
+               }
+            }
+         }
+         if (!c->target)
+            return;
+      }
+   }
+   ShapeInstQuery q;
+   q.type = 0x494;
+   q.flag8 = 0;
+   q.unk10 = 0;
+   q.unk14 = 0;
+   if (c->target->processQuery(&q) && q.inst)
+   {
+      c->eyeOffset.z = q.inst->shape->center.z;
+      c->minDist = 1.75f + q.inst->shape->radius + 0.5f;
+   }
+   else
+   {
+      c->eyeOffset.z = 5.0f;
+      c->minDist = 5.0f;
+   }
+}
+
+// 0x406f34 (GUESS): an empty function
+void sub_406f34() {}
+
+// 0x406f38 (GUESS name 0.3): switch to the next vehicle of the GhostGroup (the direction argument of the callers is not read): own vehicle first when there
+// is none, otherwise the next one after the current target whose side is in the player's mask (in the observer mode any controlled vehicle)
+void SimCameraOrbit::nextTarget(int dir)
+{
+   SimSet *group = (SimSet *)manager->findObject("GhostGroup");
+   if (!group)
+      return;
+   PlayerPacketStreamClient *ppc = (PlayerPacketStreamClient *)manager->findObject(0x27c);
+   if (ppc->isPlayback() || !group->size())
+      return;
+   Vehicle *own = ppc->vehicle();
+   if (!target && own)
+   {
+      vehicleAttachCamera(this, own);
+      return;
+   }
+   unsigned int mask;
+   if (!hudExtra)
+   {
+      PlayerManager *plm = (PlayerManager *)manager->findObject(0x273);
+      PlayerManager::PlayerRep *rep = plm->findClient(manager->getId());
+      if (!rep)
+         return;
+      mask = rep->team;
+      if (!observerView)
+      {
+         if (own && own->isPlayable())
+         {
+            vehicleAttachCamera(this, own);
+            return;
+         }
+         mask = 0xf;
+      }
+   }
+   int start = 0;
+   int i;
+   for (i = 0; i < group->size(); i++)
+      if ((*group)[i] == target)
+      {
+         start = i;
+         break;
+      }
+   while (++i != start)
+   {
+      if (i >= group->size())
+      {
+         if (start == 0)
+            return;
+         i = 0;
+      }
+      Vehicle *v = (Vehicle *)(*group)[i];
+      if (v->getType() & 0x4200)
+      {
+         if (!hudExtra)
+         {
+            if (v->unk428 & mask)
+            {
+               vehicleAttachCamera(this, v);
+               return;
+            }
+         }
+         else if (v->flag20d || (v->isRemote() != false) != false)
+         {
+            vehicleAttachCamera(this, v);
+            return;
+         }
+      }
+   }
+}

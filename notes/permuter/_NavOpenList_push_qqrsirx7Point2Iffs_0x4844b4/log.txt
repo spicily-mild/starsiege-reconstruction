@@ -1,0 +1,8 @@
+start _NavOpenList_push_qqrsirx7Point2Iffs_0x4844b4: exact False, same size False, -S 83.2%, raw 59.0%
+round 1: 31 candidates
+  better: swap_decls  exact False same size True -S 80.0 raw 54.9
+round 2: 90 candidates
+  better: swap_decls+swap_decls  exact False same size True -S 80.0 raw 57.1
+round 3: 87 candidates
+  better: swap_decls+swap_decls+hoist_decl  exact False same size True -S 80.0 raw 58.3
+best: swap_decls+swap_decls+hoist_decl -> exact False same size True -S 80.0 raw 58.3 (start -S 83.2 raw 59.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_NavOpenList_push_qqrsirx7Point2Iffs_0x4844b4/best.cpp.txt

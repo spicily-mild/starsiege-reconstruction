@@ -1,0 +1,87 @@
+// loadSae 95.9%, onSimCameraOrbitEvent 98.4%, updateAxes 95.2% (retail keeps `this` in ebx and the axis pointer in esi), SimCameraOrbitEvent::unpack 76.7%
+// (retail copies &p.x into ecx through eax), sub_40741c 93.3%, sub_406504 56% (retail's Point3F comparison is nested one-by-one), sub_40682c 72%, sub_406a6c not written.
+// Not written (what they do, from the decompilation; the retail bytes are in the exe): drawHud 0x4049e0 (736 B: sets the HUD status lines 0 and 1 of the camera: texts from the
+// tag dictionary (tags 0x2002f-0x20035) formatted with sprintf, depending on mode/disabled of the target and the scene state 0x88), update 0x40565c (2,712 B: the per-frame step: the
+// axes (updateAxes), the target's transform (query 0x401 on the target), the speeds (axis values times the gains) into accelerations, the orbit matrix 0x4060f4, a terrain/ground
+// test of the camera position (terrainHeight, groundHeight 0x406a6c: a downward line-of-sight query on the container with mask 0x2000), the collision of the camera sphere with
+// SimCollideable::setPosition (0x680d48) in a SimCollisionInfoList (the Vector instances 0x40776c/0x40779c/0x4077b8 belong to it), the distance pulled in when the camera is blocked),
+// orbitMatrix 0x4060f4 (972 B: dist/azimuth/elevation advance by the accelerations times dt, dist limited to minDist..maxDist, elevation to 1.0476 rad; the matrix is the eye offset
+// rotated about X by -elevation and about Z by azimuth (plus the target's heading unless the variable lockOrbit is false), then moved by the target's position),
+// groundHeight 0x406a6c (392 B), the Vector<SimCollisionInfo> instances 0x40776c-0x4077b8, the typed finder's type descriptors 0x4075e8-0x40776c and 0x407888-0x4079a0,
+// the end block 0x407540-0x4075cc (static initialiser/destructor of the two registration objects), 0x4079a0-0x407a2c (deleting destructors), 0x407a60-0x407ff4 (16 type
+// descriptors, the members of Vehicle), 0x407ff4-0x408138 (TaggedClass create/dump/initFields), 0x408150-0x4087a8 (type descriptors) and 0x4087a8-0x408800 (inline destructors).
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simCameraOrbit.h"
+#include <string.h>
+// the real classes the camera uses (W-049, 2026-11-28: were stand-ins in simCameraOrbit.h)
+#include "vehicle_p.h"
+#include "hudManager_p.h"
+#include "PlayerManager.h"
+#include "playerPacketStream_p.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
+
+// inline in the 1999 source (GUESS): clears a vector through a reference (retail: lea + stores through the pointer)
+static inline void zero3(Point3F &p) { p.x = p.y = p.z = 0.0f; }
+
+// ---- the two events -------------------------------------------------------------------------------------------------------------------------------------
+
+
+// 0x40454c
+static inline bool nearEq(float a, float b) { float d = a - b; return d * d < 1e-6f; }
+static inline bool nearP(const Point3F &a, const Point3F &b) { return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z); }
+void sub_406504(SimObject *cam, StreamIO *sio)
+{
+   SimCameraOrbit *c = (SimCameraOrbit *)cam;
+   c->updateAxes();
+   unsigned char mask = 0;
+   int id = c->target ? ((SimNetObject *)c->target)->getNetIndex() : 0;
+   if (id != c->targetId && id != -1)
+   {
+      mask = 1;
+      c->targetId = id;
+   }
+   if (!nearP(c->eyeOffset, c->sentPos))
+   {
+      mask |= 2;
+      c->sentPos = c->eyeOffset;
+   }
+   Point3F sent = c->sentSpeed;
+   if (!(c->speed == sent))
+   {
+      mask |= 4;
+      c->sentSpeed = c->speed;
+   }
+   sent = c->sentAccel;
+   if (!(c->accel == sent))
+   {
+      mask |= 8;
+      c->sentAccel = c->accel;
+   }
+   sent = c->sentAngles;
+   if (c->dist != sent.x || c->azimuth != sent.y || c->elevation != sent.z)
+   {
+      mask |= 0x10;
+      c->sentAngles.x = c->dist;
+      c->sentAngles.y = c->azimuth;
+      c->sentAngles.z = c->elevation;
+   }
+   unsigned char mb = mask;
+   sio->write(1, &mb);
+   if (mask & 1)
+   {
+      int v = id;
+      sio->write(4, &v);
+   }
+   if (mask & 2)
+      sio->write(0xc, &c->eyeOffset);
+   if (mask & 4)
+      sio->write(0xc, &c->speed);
+   if (mask & 8)
+      sio->write(0xc, &c->accel);
+   if (mask & 0x10)
+      sio->write(0xc, &c->dist);
+}
+
+// 0x40682c (GUESS name 0.3; playerPacketStream calls it by this name): reads what sub_406504 wrote. In the recorded-only mode (a global flag) the values are only stored
+// (recorded = true) and applied by the next call in the normal mode, the angles are then limited to a small step around the recorded ones

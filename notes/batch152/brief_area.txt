@@ -1,0 +1,18 @@
+AREA task (second pass on a file family with open functions). Read recon/notes/batch152/brief_common.txt first; it holds the rules.
+
+Family CLASS, retail range RANGE, about OPEN B unstarted in the status table.
+1. What is open: `python3 -I scripts/range_state.py RANGE` (holes = not in the relink). Drafts that exist: `grep -il "GREP" recon/*/code/*.cpp | head -20`.
+   Function list with strings and callees for a hole: `.venv/bin/python -I scripts/blockmap.py START END`.
+2. What was tried: PREV (earlier reports; `ls recon/notes/reports | grep -i WORD` for older ones) and
+   `grep -i "WORD" tables/blockers.csv | cut -c1-400`. Functions those reports put at the stop rule or call `functional`: SKIP them.
+   Functions they call NOT WORKED, first drafts, or never mention: these are yours.
+3. Order: the smallest open functions first (under about 400 B), then drafts closest to 100%, then larger ones. Matched siblings
+   (Tank/Herc/Flyer, another delegate, another HUD control: `grep -i NAME tools/swaps.txt`) give the spellings; Tribes relatives:
+   `python3 -I scripts/tribes_relatives.py CLASS 2>/dev/null | head -30` and `python3 -I scripts/fork_names.py CLASS --body | head -60`.
+4. New parts: PART<N>.cpp per rule 6.
+5. (152nd) This family had one to three earlier passes. Read their reports' function tables first (grep the `| ` rows), not the whole reports.
+   A function an earlier report marks DIFF at the stop rule or `functional` is NOT yours; NOT WORKED, never mentioned, or "first draft" are.
+   Before any part: `grep -n "STEM" tools/swaps.txt` so a new part does not overlap a swapped one (range_state.py holes are the free ranges).
+6. (152nd) PART names end in _q (e.g. vehicle_qa1.cpp). When the range holds several swapped stems (a HUD file, Weapon/weaponArray),
+   name the part after the swapped part right before it in retail order, plus _q. Before the first part: `ls recon/*/code/ | grep PART`.
+   Another agent may work the same class in the next range: stay inside RANGE (a function that starts in it is yours).

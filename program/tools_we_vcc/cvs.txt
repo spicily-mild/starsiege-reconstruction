@@ -1,0 +1,528 @@
+4f0184  push ebx
+4f0185  push esi
+4f0186  push edi
+4f0187  push ebp
+4f0188  add esp, -0x1c
+4f018b  mov edi, eax
+4f018d  push 0xf7f
+4f0192  call 0x64d6a0  ; m_fpuSetControlState
+4f0197  pop ecx
+4f0198  mov edx, 0x22557
+4f019d  mov eax, edi
+4f019f  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f01a4  mov ebx, eax
+4f01a6  push 0
+4f01a8  push 0x4c8ca8
+4f01ad  push 0x40bcd0
+4f01b2  test ebx, ebx
+4f01b4  je 0x4f01ba
+4f01b6  mov ecx, dword ptr [ebx]
+4f01b8  jmp 0x4f01bc
+4f01ba  xor ecx, ecx
+4f01bc  push ecx
+4f01bd  push ebx
+4f01be  call 0x6a9464
+4f01c3  add esp, 0x14
+4f01c6  mov esi, dword ptr [eax + 0x2c8]
+4f01cc  mov edx, 0x1fcc2
+4f01d1  mov eax, edi
+4f01d3  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f01d8  mov ebx, eax
+4f01da  push 0
+4f01dc  push 0x4c911c
+4f01e1  push 0x40bcd0
+4f01e6  test ebx, ebx
+4f01e8  je 0x4f01ee
+4f01ea  mov ecx, dword ptr [ebx]
+4f01ec  jmp 0x4f01f0
+4f01ee  xor ecx, ecx
+4f01f0  push ecx
+4f01f1  push ebx
+4f01f2  call 0x6a9464
+4f01f7  add esp, 0x14
+4f01fa  mov ebx, eax
+4f01fc  test ebx, ebx
+4f01fe  je 0x4f0229
+4f0200  test esi, esi
+4f0202  je 0x4f020c
+4f0204  mov ecx, dword ptr [esi + 0x41c]
+4f020a  jmp 0x4f020e
+4f020c  xor ecx, ecx
+4f020e  xor edx, edx
+4f0210  mov eax, ebx
+4f0212  call 0x4f2878  ; SimGui::GuiStatusDisp::setIntValue
+4f0217  mov ecx, dword ptr [edi + 0x1b0]
+4f021d  mov edx, 1
+4f0222  mov eax, ebx
+4f0224  call 0x4f2878  ; SimGui::GuiStatusDisp::setIntValue
+4f0229  mov edx, 0x1fedb
+4f022e  mov eax, edi
+4f0230  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f0235  mov ebx, eax
+4f0237  push 0
+4f0239  push 0x4c911c
+4f023e  push 0x40bcd0
+4f0243  test ebx, ebx
+4f0245  je 0x4f024b
+4f0247  mov ecx, dword ptr [ebx]
+4f0249  jmp 0x4f024d
+4f024b  xor ecx, ecx
+4f024d  push ecx
+4f024e  push ebx
+4f024f  call 0x6a9464
+4f0254  add esp, 0x14
+4f0257  mov ebx, eax
+4f0259  test ebx, ebx
+4f025b  je 0x4f03bd
+4f0261  test esi, esi
+4f0263  je 0x4f0381
+4f0269  lea edx, [esi + 0x374]
+4f026f  lea ebp, [esi + 0x374]
+4f0275  mov eax, dword ptr [ebp]
+4f0278  test eax, eax
+4f027a  jne 0x4f0284
+4f027c  fld dword ptr [0x4f0808]
+4f0282  jmp 0x4f02ab
+4f0284  mov ecx, dword ptr [ebp + 0x24]
+4f0287  test ecx, ecx
+4f0289  jne 0x4f0293
+4f028b  fld qword ptr [0x4f080c]
+4f0291  jmp 0x4f02ab
+4f0293  mov eax, dword ptr [ebp + 0x24]
+4f0296  fld dword ptr [eax + 0x1c]
+4f0299  fmul dword ptr [ebp + 0x28]
+4f029c  fadd dword ptr [0x4f0814]
+4f02a2  fmul dword ptr [ebp + 4]
+4f02a5  fmul dword ptr [0x4f0818]
+4f02ab  mov ecx, dword ptr [esi + 0x204]
+4f02b1  fcomp dword ptr [ecx + 0x7c]
+4f02b4  fnstsw ax
+4f02b6  sahf 
+4f02b7  jbe 0x4f02c4
+4f02b9  mov ecx, dword ptr [esi + 0x204]
+4f02bf  fld dword ptr [ecx + 0x7c]
+4f02c2  jmp 0x4f0317
+4f02c4  lea eax, [esi + 0x374]
+4f02ca  mov dword ptr [esp + 4], eax
+4f02ce  mov ecx, dword ptr [esp + 4]
+4f02d2  mov eax, dword ptr [ecx]
+4f02d4  test eax, eax
+4f02d6  jne 0x4f02e0
+4f02d8  fld dword ptr [0x4f0808]
+4f02de  jmp 0x4f0317
+4f02e0  mov ecx, dword ptr [esp + 4]
+4f02e4  mov eax, dword ptr [ecx + 0x24]
+4f02e7  test eax, eax
+4f02e9  jne 0x4f02f3
+4f02eb  fld qword ptr [0x4f080c]
+4f02f1  jmp 0x4f0317
+4f02f3  mov ecx, dword ptr [esp + 4]
+4f02f7  mov eax, dword ptr [ecx + 0x24]
+4f02fa  mov ecx, dword ptr [esp + 4]
+4f02fe  fld dword ptr [eax + 0x1c]
+4f0301  fmul dword ptr [ecx + 0x28]
+4f0304  fadd dword ptr [0x4f0814]
+4f030a  mov eax, dword ptr [esp + 4]
+4f030e  fmul dword ptr [eax + 4]
+4f0311  fmul dword ptr [0x4f0818]
+4f0317  fstp dword ptr [esp]
+4f031a  mov ecx, dword ptr [edx]
+4f031c  test ecx, ecx
+4f031e  jne 0x4f0328
+4f0320  fld dword ptr [0x4f0808]
+4f0326  jmp 0x4f0387
+4f0328  fld dword ptr [esp]
+4f032b  fcomp dword ptr [0x4f0808]
+4f0331  fnstsw ax
+4f0333  sahf 
+4f0334  jbe 0x4f033b
+4f0336  fld dword ptr [esp]
+4f0339  jmp 0x4f0340
+4f033b  fld dword ptr [esp]
+4f033e  fchs 
+4f0340  fmul dword ptr [edx + 8]
+4f0343  fstp dword ptr [esp + 8]
+4f0347  fld dword ptr [0x4f0814]
+4f034d  fsub dword ptr [esp + 8]
+4f0351  mov ecx, dword ptr [edx]
+4f0353  fld dword ptr [esp + 8]
+4f0357  fmul dword ptr [ecx + 0xbc]
+4f035d  faddp st(1)
+4f035f  fstp dword ptr [esp + 0xc]
+4f0363  mov eax, dword ptr [edx + 0x24]
+4f0366  fld dword ptr [eax + 0x1c]
+4f0369  fmul dword ptr [edx + 0x28]
+4f036c  fadd dword ptr [0x4f0814]
+4f0372  fmul dword ptr [esp + 0xc]
+4f0376  fmul dword ptr [0x4f0818]
+4f037c  fmul dword ptr [edx + 0xc]
+4f037f  jmp 0x4f0387
+4f0381  fld dword ptr [0x4f0808]
+4f0387  add esp, -4
+4f038a  xor edx, edx
+4f038c  mov eax, ebx
+4f038e  fstp dword ptr [esp]
+4f0391  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f0396  test esi, esi
+4f0398  je 0x4f03a5
+4f039a  mov ecx, dword ptr [esi + 0x204]
+4f03a0  fld dword ptr [ecx + 0x70]
+4f03a3  jmp 0x4f03ab
+4f03a5  fld dword ptr [0x4f0808]
+4f03ab  add esp, -4
+4f03ae  mov edx, 1
+4f03b3  mov eax, ebx
+4f03b5  fstp dword ptr [esp]
+4f03b8  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f03bd  mov edx, 0x1fcc0
+4f03c2  mov eax, edi
+4f03c4  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f03c9  mov ebx, eax
+4f03cb  push 0
+4f03cd  push 0x4c911c
+4f03d2  push 0x40bcd0
+4f03d7  test ebx, ebx
+4f03d9  je 0x4f03df
+4f03db  mov ecx, dword ptr [ebx]
+4f03dd  jmp 0x4f03e1
+4f03df  xor ecx, ecx
+4f03e1  push ecx
+4f03e2  push ebx
+4f03e3  call 0x6a9464
+4f03e8  add esp, 0x14
+4f03eb  mov ebx, eax
+4f03ed  test ebx, ebx
+4f03ef  je 0x4f048b
+4f03f5  test esi, esi
+4f03f7  je 0x4f0401
+4f03f9  fld dword ptr [esi + 0x414]
+4f03ff  jmp 0x4f0407
+4f0401  fld dword ptr [0x4f0808]
+4f0407  add esp, -4
+4f040a  xor edx, edx
+4f040c  mov eax, ebx
+4f040e  fstp dword ptr [esp]
+4f0411  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f0416  test esi, esi
+4f0418  je 0x4f047d
+4f041a  fld dword ptr [edi + 0x1b8]
+4f0420  fcomp dword ptr [0x4f081c]
+4f0426  fnstsw ax
+4f0428  sahf 
+4f0429  jbe 0x4f045b
+4f042b  mov eax, dword ptr [esi + 0x200]
+4f0431  call 0x4670c0
+4f0436  mov edx, dword ptr [eax + 0x5c]
+4f0439  mov dword ptr [esp + 0x10], edx
+4f043d  lea ebp, [edi + 0x1b8]
+4f0443  fld dword ptr [esp + 0x10]
+4f0447  fcomp dword ptr [ebp]
+4f044a  fnstsw ax
+4f044c  sahf 
+4f044d  jae 0x4f0455
+4f044f  lea edx, [esp + 0x10]
+4f0453  jmp 0x4f0457
+4f0455  mov edx, ebp
+4f0457  fld dword ptr [edx]
+4f0459  jmp 0x4f0469
+4f045b  mov eax, dword ptr [esi + 0x200]
+4f0461  call 0x4670c0
+4f0466  fld dword ptr [eax + 0x5c]
+4f0469  add esp, -4
+4f046c  mov edx, 1
+4f0471  mov eax, ebx
+4f0473  fstp dword ptr [esp]
+4f0476  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f047b  jmp 0x4f048b
+4f047d  push 0
+4f047f  mov edx, 1
+4f0484  mov eax, ebx
+4f0486  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f048b  mov edx, 0x1fcc1
+4f0490  mov eax, edi
+4f0492  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f0497  mov ebx, eax
+4f0499  push 0
+4f049b  push 0x4c911c
+4f04a0  push 0x40bcd0
+4f04a5  test ebx, ebx
+4f04a7  je 0x4f04ad
+4f04a9  mov ecx, dword ptr [ebx]
+4f04ab  jmp 0x4f04af
+4f04ad  xor ecx, ecx
+4f04af  push ecx
+4f04b0  push ebx
+4f04b1  call 0x6a9464
+4f04b6  add esp, 0x14
+4f04b9  mov ebx, eax
+4f04bb  test ebx, ebx
+4f04bd  je 0x4f04f2
+4f04bf  test esi, esi
+4f04c1  je 0x4f04cb
+4f04c3  fld dword ptr [esi + 0x418]
+4f04c9  jmp 0x4f04d1
+4f04cb  fld dword ptr [0x4f0808]
+4f04d1  add esp, -4
+4f04d4  xor edx, edx
+4f04d6  mov eax, ebx
+4f04d8  fstp dword ptr [esp]
+4f04db  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f04e0  push dword ptr [edi + 0x1b4]
+4f04e6  mov edx, 1
+4f04eb  mov eax, ebx
+4f04ed  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f04f2  mov edx, 0x1fd81
+4f04f7  mov eax, edi
+4f04f9  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f04fe  mov ebx, eax
+4f0500  push 0
+4f0502  push 0x4c911c
+4f0507  push 0x40bcd0
+4f050c  test ebx, ebx
+4f050e  je 0x4f0514
+4f0510  mov edx, dword ptr [ebx]
+4f0512  jmp 0x4f0516
+4f0514  xor edx, edx
+4f0516  push edx
+4f0517  push ebx
+4f0518  call 0x6a9464
+4f051d  add esp, 0x14
+4f0520  mov ebx, eax
+4f0522  test ebx, ebx
+4f0524  je 0x4f0617
+4f052a  xor eax, eax
+4f052c  xor ecx, ecx
+4f052e  mov dword ptr [esp + 0x14], eax
+4f0532  mov dword ptr [esp + 0x18], ecx
+4f0536  test esi, esi
+4f0538  je 0x4f05fa
+4f053e  lea edx, [esi + 0x374]
+4f0544  mov eax, dword ptr [edx]
+4f0546  test eax, eax
+4f0548  jne 0x4f0552
+4f054a  fld dword ptr [0x4f0808]
+4f0550  jmp 0x4f0579
+4f0552  mov eax, dword ptr [edx + 0x24]
+4f0555  test eax, eax
+4f0557  jne 0x4f0561
+4f0559  fld qword ptr [0x4f080c]
+4f055f  jmp 0x4f0579
+4f0561  mov eax, dword ptr [edx + 0x24]
+4f0564  fld dword ptr [eax + 0x1c]
+4f0567  fmul dword ptr [edx + 0x28]
+4f056a  fadd dword ptr [0x4f0814]
+4f0570  fmul dword ptr [edx + 4]
+4f0573  fmul dword ptr [0x4f0818]
+4f0579  mov edx, dword ptr [esi + 0x204]
+4f057f  fcomp dword ptr [edx + 0x7c]
+4f0582  fnstsw ax
+4f0584  sahf 
+4f0585  jbe 0x4f0592
+4f0587  mov edx, dword ptr [esi + 0x204]
+4f058d  fld dword ptr [edx + 0x7c]
+4f0590  jmp 0x4f05cd
+4f0592  lea ecx, [esi + 0x374]
+4f0598  mov eax, dword ptr [ecx]
+4f059a  test eax, eax
+4f059c  jne 0x4f05a6
+4f059e  fld dword ptr [0x4f0808]
+4f05a4  jmp 0x4f05cd
+4f05a6  mov edx, dword ptr [ecx + 0x24]
+4f05a9  test edx, edx
+4f05ab  jne 0x4f05b5
+4f05ad  fld qword ptr [0x4f080c]
+4f05b3  jmp 0x4f05cd
+4f05b5  mov eax, dword ptr [ecx + 0x24]
+4f05b8  fld dword ptr [eax + 0x1c]
+4f05bb  fmul dword ptr [ecx + 0x28]
+4f05be  fadd dword ptr [0x4f0814]
+4f05c4  fmul dword ptr [ecx + 4]
+4f05c7  fmul dword ptr [0x4f0818]
+4f05cd  fstp dword ptr [esp + 0x14]
+4f05d1  mov edx, dword ptr [esi + 0x204]
+4f05d7  mov ecx, dword ptr [edx + 0x7c]
+4f05da  mov dword ptr [esp + 0x18], ecx
+4f05de  fld dword ptr [0x4f0820]
+4f05e4  fmul dword ptr [esp + 0x14]
+4f05e8  fstp dword ptr [esp + 0x14]
+4f05ec  fld dword ptr [0x4f0820]
+4f05f2  fmul dword ptr [esp + 0x18]
+4f05f6  fstp dword ptr [esp + 0x18]
+4f05fa  push dword ptr [esp + 0x14]
+4f05fe  xor edx, edx
+4f0600  mov eax, ebx
+4f0602  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f0607  push dword ptr [esp + 0x18]
+4f060b  mov edx, 1
+4f0610  mov eax, ebx
+4f0612  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f0617  mov edx, 0x1fd82
+4f061c  mov eax, edi
+4f061e  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f0623  mov ebx, eax
+4f0625  push 0
+4f0627  push 0x4c911c
+4f062c  push 0x40bcd0
+4f0631  test ebx, ebx
+4f0633  je 0x4f0639
+4f0635  mov ecx, dword ptr [ebx]
+4f0637  jmp 0x4f063b
+4f0639  xor ecx, ecx
+4f063b  push ecx
+4f063c  push ebx
+4f063d  call 0x6a9464
+4f0642  add esp, 0x14
+4f0645  mov ebx, eax
+4f0647  test ebx, ebx
+4f0649  je 0x4f06a9
+4f064b  test esi, esi
+4f064d  je 0x4f0658
+4f064f  mov eax, esi
+4f0651  call 0x478de0  ; Vehicle::weaponMass
+4f0656  jmp 0x4f065e
+4f0658  fld dword ptr [0x4f0808]
+4f065e  add esp, -4
+4f0661  xor edx, edx
+4f0663  mov eax, ebx
+4f0665  fstp dword ptr [esp]
+4f0668  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f066d  test esi, esi
+4f066f  je 0x4f0691
+4f0671  mov edx, dword ptr [esi + 0x9c8]
+4f0677  test edx, edx
+4f0679  je 0x4f0689
+4f067b  mov ecx, dword ptr [esi + 0x9c8]
+4f0681  fld dword ptr [ecx + 0xb4]
+4f0687  jmp 0x4f0697
+4f0689  fld dword ptr [0x4f0808]
+4f068f  jmp 0x4f0697
+4f0691  fld dword ptr [0x4f0808]
+4f0697  add esp, -4
+4f069a  mov edx, 1
+4f069f  mov eax, ebx
+4f06a1  fstp dword ptr [esp]
+4f06a4  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f06a9  mov cl, byte ptr [edi + 0x1dc]
+4f06af  test cl, cl
+4f06b1  je 0x4f0765
+4f06b7  mov edx, 0x1fd40
+4f06bc  mov eax, edi
+4f06be  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f06c3  mov ebx, eax
+4f06c5  push 0
+4f06c7  push 0x4c911c
+4f06cc  push 0x40bcd0
+4f06d1  test ebx, ebx
+4f06d3  je 0x4f06d9
+4f06d5  mov ecx, dword ptr [ebx]
+4f06d7  jmp 0x4f06db
+4f06d9  xor ecx, ecx
+4f06db  push ecx
+4f06dc  push ebx
+4f06dd  call 0x6a9464
+4f06e2  add esp, 0x14
+4f06e5  test eax, eax
+4f06e7  je 0x4f070e
+4f06e9  test esi, esi
+4f06eb  je 0x4f06f5
+4f06ed  fld dword ptr [esi + 0x414]
+4f06f3  jmp 0x4f06fb
+4f06f5  fld dword ptr [0x4f0808]
+4f06fb  fadd dword ptr [edi + 0x1c8]
+4f0701  add esp, -4
+4f0704  fstp dword ptr [esp]
+4f0707  xor edx, edx
+4f0709  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f070e  mov edx, 0x1fd3f
+4f0713  mov eax, edi
+4f0715  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f071a  mov ebx, eax
+4f071c  push 0
+4f071e  push 0x4c911c
+4f0723  push 0x40bcd0
+4f0728  test ebx, ebx
+4f072a  je 0x4f0730
+4f072c  mov ecx, dword ptr [ebx]
+4f072e  jmp 0x4f0732
+4f0730  xor ecx, ecx
+4f0732  push ecx
+4f0733  push ebx
+4f0734  call 0x6a9464
+4f0739  add esp, 0x14
+4f073c  test eax, eax
+4f073e  je 0x4f0765
+4f0740  test esi, esi
+4f0742  je 0x4f074c
+4f0744  fld dword ptr [esi + 0x418]
+4f074a  jmp 0x4f0752
+4f074c  fld dword ptr [0x4f0808]
+4f0752  fadd dword ptr [edi + 0x1c4]
+4f0758  add esp, -4
+4f075b  fstp dword ptr [esp]
+4f075e  xor edx, edx
+4f0760  call 0x4f289c  ; SimGui::GuiStatusDisp::setValue
+4f0765  mov edx, 0x3abf8
+4f076a  mov eax, edi
+4f076c  call 0x5ba768  ; SimGui::Control::findControlWithTag
+4f0771  mov ebx, eax
+4f0773  push 0
+4f0775  push 0x4cc5a0
+4f077a  push 0x40bcd0
+4f077f  test ebx, ebx
+4f0781  je 0x4f0787
+4f0783  mov ecx, dword ptr [ebx]
+4f0785  jmp 0x4f0789
+4f0787  xor ecx, ecx
+4f0789  push ecx
+4f078a  push ebx
+4f078b  call 0x6a9464
+4f0790  add esp, 0x14
+4f0793  mov ebx, eax
+4f0795  test ebx, ebx
+4f0797  je 0x4f07ff
+4f0799  xor eax, eax
+4f079b  test esi, esi
+4f079d  je 0x4f07eb
+4f079f  fild dword ptr [edi + 0x1b0]
+4f07a5  add esp, -4
+4f07a8  fstp dword ptr [esp]
+4f07ab  push dword ptr [edi + 0x1b8]
+4f07b1  push dword ptr [edi + 0x1b4]
+4f07b7  mov eax, esi
+4f07b9  call 0x4789c8
+4f07be  test eax, eax
+4f07c0  jne 0x4f07eb
+4f07c2  mov dl, byte ptr [edi + 0x1dc]
+4f07c8  test dl, dl
+4f07ca  je 0x4f07eb
+4f07cc  push dword ptr [edi + 0x1c0]
+4f07d2  push dword ptr [edi + 0x1c8]
+4f07d8  push dword ptr [edi + 0x1bc]
+4f07de  push dword ptr [edi + 0x1c4]
+4f07e4  mov eax, esi
+4f07e6  call 0x478bb0
+4f07eb  test eax, eax
+4f07ed  je 0x4f07f3
+4f07ef  mov edx, eax
+4f07f1  jmp 0x4f07f8
+4f07f3  mov edx, 0x6d9289
+4f07f8  mov eax, ebx
+4f07fa  call 0x5cc5b8  ; SimGui::TextWrap::setText
+4f07ff  add esp, 0x1c
+4f0802  pop ebp
+4f0803  pop edi
+4f0804  pop esi
+4f0805  pop ebx
+4f0806  ret 
+4f0807  add byte ptr [eax], al
+4f0809  add byte ptr [eax], al
+4f080b  add byte ptr [eax], al
+4f080d  add byte ptr [eax], al
+4f080f  add byte ptr [eax], al
+4f0811  add byte ptr [eax], al
+4f0813  add byte ptr [eax], al
+4f0815  add byte ptr [eax + 0x3f], al
+4f081b  aas 
+4f081c  int 0xcc
+4f081e  int3 
+4f081f  cmp eax, 0x40666666

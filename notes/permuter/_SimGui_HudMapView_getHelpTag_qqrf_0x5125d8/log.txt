@@ -1,0 +1,5 @@
+start _SimGui_HudMapView_getHelpTag_qqrf_0x5125d8: exact False, same size True, -S 100.0%, raw 94.9%
+round 1: 13 candidates
+round 2: 32 candidates
+round 3: 27 candidates
+best: (none) -> exact False same size True -S 100.0 raw 94.9 (start -S 100.0 raw 94.9); body in -

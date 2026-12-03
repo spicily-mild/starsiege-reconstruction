@@ -1,0 +1,30 @@
+{
+   int idx;
+   if (nodeCount != 0x3fff)
+   {
+      int j = nodeCount++;
+      NavSearchNode *n = &nodes[j];
+      idx = nodeCount;
+      n->dir = dir;
+      n->f = g + h;
+      n->g = g;
+      n->pos = pos;
+      n->prev = prev;
+      n->node = node;
+      int i = ++count;
+      while (i > 1)
+      {
+         int p = i >> 1;
+         float pf = nodes[heap[p]].f;
+         if (pf <= nodes[j].f)
+         {
+            float d = pf - nodes[j].f;
+            if (d <= 0.0f) d = -d;
+            if (d >= 0.01f) break;
+         }
+         heap[i] = heap[p];
+         i = p;
+      }
+      heap[i] = idx;
+   }
+}

@@ -1,0 +1,8 @@
+126c126
+< protected:
+---
+> public:
+163c163
+<    bool adjustAll(bool flag, int unused, float amount);   // 0x462e44
+---
+>    bool adjustAll(bool flag, float amount);   // 0x462e44

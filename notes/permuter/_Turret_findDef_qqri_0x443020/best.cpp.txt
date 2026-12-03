@@ -1,0 +1,10 @@
+{
+   for (int i = 0; i < turretDefCount; i++)
+   {
+      int t = turretDefArray;
+      bool _pc1 = id == (*(TurretDef **)(i * 4 + t))->id;
+      if (_pc1)
+         return *(TurretDef **)(i * 4 + t);
+   }
+   return 0;
+}

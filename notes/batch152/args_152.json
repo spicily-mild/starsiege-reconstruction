@@ -1,0 +1,169 @@
+{
+ "items": [
+  {
+   "name": "we_veh_a",
+   "cls": "Vehicle (+VehicleCollisionImage), Starsiege-only vehicle.cpp",
+   "range": "0x4679ec-0x470e00",
+   "open": "about 30000",
+   "grep": "Vehicle::",
+   "part": "vehicle_qa",
+   "prev": "recon/notes/reports/veh1..veh10_2026-11-21.md, recon/notes/reports/vehaleft_2026-12-03.md, recon/notes/reports/vehcleft_2026-12-03.md, recon/notes/reports/vehcunpack_2026-12-03.md"
+  },
+  {
+   "name": "we_veh_b",
+   "cls": "Vehicle (+VehicleCollisionImage), Starsiege-only vehicle.cpp",
+   "range": "0x470e00-0x47a7b0",
+   "open": "about 30000",
+   "grep": "Vehicle::",
+   "part": "vehicle_qb",
+   "prev": "recon/notes/reports/veh1..veh10_2026-11-21.md, recon/notes/reports/vehai1..3_2026-12-02.md, recon/notes/reports/vehaip2i/j/k_2026-12-03.md, recon/notes/reports/vehord1..4_2026-12-03.md"
+  },
+  {
+   "name": "we_flyer_a",
+   "cls": "Flyer",
+   "range": "0x43705c-0x43cd00",
+   "open": "about 22000",
+   "grep": "Flyer::",
+   "part": "flyer_qa",
+   "prev": "recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/flyerleft_2026-12-03.md"
+  },
+  {
+   "name": "we_flyer_b",
+   "cls": "Flyer",
+   "range": "0x43cd00-0x44295c",
+   "open": "about 22000",
+   "grep": "Flyer::",
+   "part": "flyer_qb",
+   "prev": "recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/flyerleft_2026-12-03.md"
+  },
+  {
+   "name": "we_tank",
+   "cls": "Tank",
+   "range": "0x42dafc-0x436914",
+   "open": "27340",
+   "grep": "Tank::",
+   "part": "tank_q",
+   "prev": "recon/notes/reports/tank1..tank4_2026-11-20.md, recon/notes/reports/tankleft_2026-12-03.md"
+  },
+  {
+   "name": "we_hudmtr",
+   "cls": "SimGui::HudMtrCtrl and its HudMtr* siblings (radar, damage, shields, target, weapon display)",
+   "range": "0x513e70-0x524008",
+   "open": "43860",
+   "grep": "HudMtr",
+   "part": "(stem of the swapped part before it)_q",
+   "prev": "recon/notes/reports/hudmtr_2026-11-25.md, recon/notes/reports/hudmtrpart_2026-12-03.md, recon/notes/reports/mtrctrl_2026-12-01.md, recon/notes/reports/b_hudmtrctrl_2026-12-03.md, recon/notes/reports/hudtimer_2026-12-03.md"
+  },
+  {
+   "name": "we_hudbase",
+   "cls": "SimGui::HudBaseCtrl and siblings (HudSimpleText ...)",
+   "range": "0x50c378-0x5134b8",
+   "open": "24300",
+   "grep": "HudBase",
+   "part": "simGuiHudBase_q",
+   "prev": "recon/notes/reports/wd_hudbase_2026-12-03.md, recon/notes/reports/simgui_2026-12-01.md, recon/notes/reports/simgui2_2026-12-01.md, recon/notes/reports/simgui3_2026-12-01.md"
+  },
+  {
+   "name": "we_proj",
+   "cls": "Projectile",
+   "range": "0x4487dc-0x44f2b8",
+   "open": "22488",
+   "grep": "Projectile::",
+   "part": "projectile_q",
+   "prev": "recon/notes/reports/wa_projectile_2026-12-03.md, recon/notes/reports/wb_projectile_2026-12-03.md, recon/notes/reports/wb_projectile2_2026-12-03.md, recon/notes/reports/wd_proj_a_2026-12-03.md, recon/notes/reports/wd_proj_b_2026-12-03.md"
+  },
+  {
+   "name": "we_escs",
+   "cls": "ESCSDelegate (+ESCSDelegate::Net)",
+   "range": "0x45c838-0x4609f0",
+   "open": "14788",
+   "grep": "ESCSDelegate",
+   "part": "esCSDelegate_q",
+   "prev": "recon/notes/reports/escs_2026-11-22.md, recon/notes/reports/csdelegate_2026-11-27f.md, recon/notes/reports/csdelegate_2026-12-03.md, recon/notes/reports/b_csdelp2_2026-12-03.md"
+  },
+  {
+   "name": "we_turret",
+   "cls": "Turret (+HercPlugin)",
+   "range": "0x442d7c-0x446a84",
+   "open": "12512",
+   "grep": "Turret::",
+   "part": "turret_q",
+   "prev": "recon/notes/reports/turret_2026-11-24.md, recon/notes/reports/wb_turret_2026-12-03.md, recon/notes/reports/wd_turret_2026-12-03.md"
+  },
+  {
+   "name": "we_weapon",
+   "cls": "WeaponArray, WeaponCollisionImage, Weapon, WeaponMount",
+   "range": "0x496204-0x499b0c",
+   "open": "10780",
+   "grep": "WeaponArray",
+   "part": "(Weapon or weaponArray, the stem before it)_q",
+   "prev": "recon/notes/reports/wa_weaponarray_2026-12-03.md, recon/notes/reports/wb_weaponarray_2026-12-03.md, recon/notes/reports/wd_weapon_2026-12-03.md, recon/notes/reports/b_weapon_2026-12-03.md"
+  },
+  {
+   "name": "we_damage",
+   "cls": "SSTimerSet::FullSet, Damage, ESDamage",
+   "range": "0x4624e0-0x464958",
+   "open": "9008",
+   "grep": "Damage::",
+   "part": "esDamage_q",
+   "prev": "recon/notes/reports/sstimer_2026-11-22.md, recon/notes/reports/sstimersetfu_2026-12-01.md, recon/notes/reports/damagechange_2026-12-01.md"
+  },
+  {
+   "name": "we_orbit",
+   "cls": "SimCameraOrbit",
+   "range": "0x404988-0x4070d0",
+   "open": "9340",
+   "grep": "SimCameraOrbit",
+   "part": "simCameraOrbit_q",
+   "prev": "recon/notes/reports/b_camorbit_2026-12-03.md"
+  },
+  {
+   "name": "we_vcc",
+   "cls": "SimGui::GuiVehCustController",
+   "range": "0x4eeb04-0x4f26d0",
+   "open": "11932",
+   "grep": "VehCust",
+   "part": "vehCustController_q",
+   "prev": "recon/notes/reports/vehcust_2026-11-22.md, recon/notes/reports/wa_vehcust_2026-12-03.md, recon/notes/reports/wb_vehcust_2026-12-03.md, recon/notes/reports/wi_int_2026-12-03.md (x3/x4/x6 are the lead's: skip them)",
+   "note": "vehCustController_x3/x4/x6 and their data overlap with p8c are the lead's; do not touch them"
+  },
+  {
+   "name": "we_herc",
+   "cls": "Herc (the class; NOT the blocked Herc float file 0x49c4c4-0x4a1bfc)",
+   "range": "0x49ae98-0x4a4730",
+   "open": "11504",
+   "grep": "Herc::",
+   "part": "herc_q",
+   "prev": "recon/notes/reports/herc1_2026-11-20.md, recon/notes/reports/herc2_2026-11-20.md, recon/notes/reports/hercleft_2026-12-03.md, recon/notes/reports/hercheadwrite_2026-12-03.md, recon/notes/reports/b_hercp1_2026-12-03.md, recon/notes/reports/b_hercp2_2026-12-03.md",
+   "note": "the Herc float file 0x49c4c4-0x4a1bfc is blocked: skip every function inside it"
+  },
+  {
+   "name": "we_nav",
+   "cls": "Navigation",
+   "range": "0x484464-0x488184",
+   "open": "13876",
+   "grep": "Navigation",
+   "part": "navigation_q",
+   "prev": "recon/notes/reports/wa_navigation_2026-12-03.md, recon/notes/reports/wb_navigation_2026-12-03.md, recon/notes/reports/wd_navigation_2026-12-03.md, recon/notes/reports/b_navigation_2026-12-03.md"
+  },
+  {
+   "name": "we_static",
+   "cls": "StaticShape",
+   "range": "0x45082c-0x4576e4",
+   "open": "11324",
+   "grep": "StaticShape",
+   "part": "staticShape_q",
+   "prev": "none found by name: ls recon/notes/reports | grep -i static"
+  },
+  {
+   "name": "we_join",
+   "cls": "SimGui::JoinDelegate",
+   "range": "0x535478-0x537ea0",
+   "open": "6388",
+   "grep": "JoinDelegate",
+   "part": "joinDelegate_q",
+   "prev": "recon/notes/reports/joindel_2026-11-22.md, recon/notes/reports/wa_joindel_2026-12-03.md, recon/notes/reports/wb_joindel_2026-12-03.md, recon/notes/reports/wd_joindel_2026-12-03.md",
+   "note": "joinDelegate_z1 (x1 + ctor + x2) waits for the function after 0x536214 to join it (its _DATA ends mid-dword at 0x6e36be): that function first, as a part that could merge with z1; report it"
+  }
+ ]
+}

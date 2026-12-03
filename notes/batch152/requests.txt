@@ -1,0 +1,55 @@
+# 152nd workflow: requests to the lead, from the agents structured results (unreviewed)
+REQUEST we_hudmtr: recon/include/simGuiHudAimRet.h: AimQuery494 should be SimQuery base + int d04; unsigned char d08; char pad[7]; int d10,d14; AimBox *box (0x1c B, ctor sets type, d08, d10, d14 only), evidence 0x51e8b0 prologue
+REQUEST we_hudmtr: recon/program/code/simGuiHudAimRet.cpp does not compile as it stands (HudManager undefined in onRender): add #include "hudManager_p.h" after console.h
+REQUEST we_hudmtr: targetBox draft in simGuiHudAimRet.cpp: replace the body with the variant file recon/program/tools_we_hudmtr/simGuiHudAimRet_targetBox_variant.txt (uses TWC/TCS matrices, Point2F pts[8], ctr.y test)
+REQUEST we_tank: Header change for VehicleDef in tank_p.h and vehicle_p.h: name the floats treadScaleA and treadScaleB at +0x18c and +0x190. They are now inside slotsTail[10]; keep soundId at +0x1a0. Retail reads them as `fmul [def+0x18c]` and `fmul [def+0x190]`. tank_q1.cpp uses a local overlay struct TankDefTreadView until then.
+REQUEST we_tank: Preflight lists the externals TS::Shape::Sequence::getIndex, Thread::AdvanceTime and Thread::SetSequence as unchecked (work/we_tank/ts_shape.obj and ts_shapeInst.obj are missing). The mangled names are the real ones.
+REQUEST we_tank: The ts_shape.h include in tank_q1.cpp is a guess that compiled; it is not tied to a swapped part.
+REQUEST we_veh_a: Accept swaps line for vehicle_qa; run name_conflicts.py --list on it, since Vehicle ctor/dtor callers may use another stand-in for VehicleCollisionImage
+REQUEST we_veh_a: Earlier name Sub518::sub_46d460 (AimObj*, bool, Point3F, float) should be VehicleCollisionImage::setup(TSShapeInstance*, bool, Point3F, float); a new function setupCapsule starts at 0x46d630 (146 B)
+REQUEST we_flyer_a: Merge the flyer_q.h additions into recon/include/flyer_p.h: sndId at +0xb34, sndHandle at +0xb38, Timer watchB at +0xbf4, virtual processQuery/inspectRead/inspectWrite, and the declarations of sub_43d068, sub_43cce8, sub_4404ac, sub_43bd18, sub_439438, sub_438f94, sub_438dc8 and onSimRenderQueryImage. The parts include code/flyer_q.h until then.
+REQUEST we_flyer_a: tick calls the stand-ins hercSimpleMode, timerStep, sub_468e78 and vehicleFinishStep. They are the same externs as tank_p1a.cpp; the real name for 0x468e78 is in vehicle_m5b.cpp.
+REQUEST we_flyer_a: Flyer::onPreLoad 0x438fcc is blocked on a header conflict: vehicle_p.h has VehicleDef +0x188 as the float aimRate, but onPreLoad reads it as a string.
+REQUEST we_vcc: Add the three swaps lines. Check the p8c data crossing first (data 0x6d9163/0x6d928a/0x6d9302 after p8c's 0x6d9098, code before 0x4f1004), the same crossing that got x3/x4/x6 removed.
+REQUEST we_vcc: vehCustController_q4.cpp (calculateVehicleStats, 86.6%) is a draft and stays out of the swaps. Retail calls m_fpuSetControlState(0xf7f) first, as the other vehicle functions do.
+REQUEST we_flyer_b: Merge flyer_q.h additions into recon/include/flyer_p.h: members Flyer::sub_4400a0(const SimEvent*) and Flyer::sub_440234(unsigned); fields modeD1c +0xd1c, flagD21 +0xd21, fD24/fD28 +0xd24/+0xd28 split out of padCE8.
+REQUEST we_flyer_b: Stand-in sub_4ad0c8(Vehicle*, SimSet*) in flyer_q.h is Vehicle::nearestGroupMember 0x4ad0c8 (declared only in vehicleOrders.h).
+REQUEST we_flyer_b: Flyer::processEvent 0x437b6c last case should call sub_4400a0.
+REQUEST we_flyer_b: 0x4400a0 is 76.1% (try_func), 98.2% with -S; 0x440234 is 88.0%, 98.3% with -S. Neither prints 'identical after normalisation', so I did not call them functional.
+REQUEST we_weapon: Pin the Vector<const char*> communals for Weapon_p10_q, Weapon_p17_q, Weapon_p17_qb (Weapon.h includes console.h).
+REQUEST we_weapon: recon/program/code/Weapon_p1.cpp: delete the esDamage.h include; it conflicts with vehicle_p.h (Damage, ESDamage, sub_4487dc).
+REQUEST we_hudbase: hudBase_p.h: the header puts selIcon at 0x24c, but retail 0x5112b4 uses the pointer at +0x248 (hoverIcon).
+REQUEST we_hudbase: hudBase_p.h: add members at 0x19c/0x1a0 (map position ints saved to $Gui::MapViewPosX/Y) and 0x1a4/0x1a8, so onRemove 0x51201c and onWake 0x511f34 can be written.
+REQUEST we_hudbase: Rename: 0x50dce8 is a hover update (this, a bool in dl, Point2I on the stack), not maskAt (0x50e0c8). The stand-ins updateHover and drawIconLabel (0x51137c) are used until then.
+REQUEST we_hudbase: getHelpTag 0x5125d8 and drawAllIcons 0x5112b4 are functional (registers only): draft files exist but are not swappable.
+REQUEST we_damage: recon/include/esDamage.h: change slot 6 to `virtual void setHealth(Component *, unsigned char fraction);` and slot 7 to `virtual void setHealthColor(Component *, unsigned char fraction, unsigned char other);`. Evidence: `test cl,cl` at 0x463cfc and `mov cl, 0x3f` before the virtual call at 0x46478f. The q parts can then include esDamage.h instead of esDamage_q.h.
+REQUEST we_damage: recon/include/esDamage.h: DamageBytes gets `unsigned char count` and an out-of-line ctor `DamageBytes(int n)`, defined with `inline` after its first use. Detail in recon/program/tools_we_damage/esDamageq_h.txt.
+REQUEST we_damage: The swapped parts that include esDamage.h (p2x1, p2x2) are untouched. The esDamage_q parts include their own header copy, so they build with or without the shared header change.
+REQUEST we_escs: In tools/swaps.txt remove the esCSDelegate_p4.cpp (45e444 6c3e66) and esCSDelegate_p5.cpp (45e8e0 6c40b5) lines: esCSDelegate_q4.cpp replaces both and adds onAdd.
+REQUEST we_escs: Add the four PASS lines. I checked them against a copy of tools/swaps.txt with the p4 and p5 lines removed (work/we_escs/swaps.txt); no full check was run.
+REQUEST we_escs: The main esCSDelegate.cpp is unchanged. The onAdd fix (setAllowedTeams before the Point2F origin) and the serverPingTimeout rewrite exist only in q4 and q5.
+REQUEST we_escs: BORLAND_QUIRKS: a helper declared static but not defined in the TU gives raw call bytes that differ from retail; declaring it non-static (as p3 does) matches. A comma expression (sprintf(...), Console->getVariable(var)) changes the load order of the Console global.
+REQUEST we_veh_b: vehicle_p.h: replace the Damage/ESDamage stand-in (lines 259-271) with #include "esDamage.h" and typedef ESDamage Obj234. Also drop FxData *sub_4487dc(int), which conflicts with esDamage.h.
+REQUEST we_veh_b: vehicle_p.h: the ShieldState stand-in (Sub0a04) has no hit(ShieldHit*, TMat3F*) (0x4658a4). Use the real class from shieldState.h.
+REQUEST we_veh_b: vehicle_p.h: Sub04 (what +0xb04 points to) is Damage::Component, with destroyed at +0x20. Type ptrB04, unkB10 and unkB14 as Damage::Component*.
+REQUEST we_veh_b: esDamage.h: adjustAll must be (bool flag, float amount), with no int unused; retail never sets ecx. Also needed: a public way to clear destroyedParts (retail does mov [edi+0x26c],0).
+REQUEST we_veh_b: RunTimer::reset 0x466fe8 (helperSet_466f1c.cpp, namespace hs466f1c::HsRunTimer) has no name a Vehicle caller can link to. vehicle_p.h's RunTimer::reset is the 0x47b080 copy.
+REQUEST we_orbit: Add the three PASS swaps lines to tools/swaps.txt.
+REQUEST we_orbit: simCameraOrbit_q3.cpp is a functional draft: leave unswapped.
+REQUEST we_orbit: p9.new.cpp (0x404fd0) from b_camorbit is untouched here: the lead decides.
+REQUEST we_proj: projectile_p.h: change `extern Vector<ProjDef *> projDefs;` to `extern VectorPtr<ProjDef *> projDefs;` (H-032). Verified exact with a free-function test and in q1; then projectile_q1.cpp can include projectile_p.h and projectile_q.h can be deleted.
+REQUEST we_proj: projectile_p.h ProjDef: replace pad120[0x129-0x120] with pad120[8]; bool b128; (+0x128). Needed by q4 (onHit).
+REQUEST we_proj: projectile_p.h: bounce is called at 0x44b6b7 with a second argument in ecx (surface+4), but the header declares bounce(Point3F *n) with one parameter. Check whether it needs a second parameter before onHit 0x44b5b8 can match.
+REQUEST we_proj: Status table: add a function start at 0x44b9ec (134 B). The false start at 0x44b9ee is the middle of the prologue.
+REQUEST we_turret: Header simBase.h: SimObject::flags (+0x48) is private and StaticShape::flags hides it; add an accessor or friend Turret so SimObject::flags.set(0x10000) compiles. That makes processArguments 0x443054 exact (turret_q4.cpp).
+REQUEST we_turret: Merge turret_q.h additions (onAdd, onRemove, fnResolve, sub_4431b0, sub_4461e0, range1/range2, sensorEnd, Obj54cbf0::sub_54d06c, float fld_1024) into wa_turret_p.h if wanted.
+REQUEST we_turret: Shared string pool: onAdd/onRemove (q1) and fnResolve (q2) are exact but cannot be swapped alone. A merged part 0x442e20-0x4435dc, replacing turret_p3a, x15 and p5a, needs findDef, processArguments and 0x4431b0 exact first.
+REQUEST we_static: staticShape_q2.cpp (0x457518, exact) is kept but not swapped: its preflight fails because 11 B of the template dump literal (.sae and %8d %s) trail t's data. The lead should decide whether to merge it with p3e or pin it.
+REQUEST we_static: spawnExplosion 0x451aa8 is left for a fresh agent; the report holds the ctor overload and argument mapping. The member at this+0x188 (a Point3F position) still has to be identified.
+REQUEST we_herc: herc_p.h: declare `virtual void setMode(int newMode);` in Herc (slot 55, 0x4a27e0), add `int unkCd0;` at +0xcd0 and `float unkCf0;` at +0xcf0 in place of the pads, and declare the members sub_471854, sub_475b18, sub_49ded4, sub_489c3c and sub_49f438. herc_qa.cpp calls them as free fastcall externs.
+REQUEST we_herc: herc_qa.cpp repeats the WeaponArrayMountEvent class from tank_p.h, because including Weapon.h clashes with herc_p.h. herc_p.h should include it the way tank_p.h does.
+REQUEST we_herc: herc_qa.cpp stand-ins: sub_471854, sub_475b18, sub_49ded4, sub_465e34, sub_489c3c (names are retail addresses, guess 0.2).
+REQUEST we_herc: herc_qd.cpp (setMode, 89.5%) and herc_qh.h are drafts only and are not in the swaps list.
+REQUEST we_herc: The cpp_permuter run on onSimActionEvent had not returned when I stopped, so that function got no permuter round.
+REQUEST we_join: No lead change needed. A Vector<T> member type (or inline size()/operator[]) for GuiServerList::servers and GuiPhoneList::phones in joinDelegate_p.h might make showList's inline-call pattern natural; untested in the header.
+REQUEST we_join: Send showList (best draft at recon/program/tools_we_join/showList_best_80pct.txt) to a fresh agent. Idea not tried: fewer references to `servers`.

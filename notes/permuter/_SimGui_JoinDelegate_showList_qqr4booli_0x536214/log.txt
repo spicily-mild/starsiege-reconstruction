@@ -1,0 +1,4 @@
+start _SimGui_JoinDelegate_showList_qqr4booli_0x536214: exact False, same size False, -S 93.8%, raw 80.2%
+round 1: 64 candidates
+round 2: 186 candidates
+round 3: 183 candidates

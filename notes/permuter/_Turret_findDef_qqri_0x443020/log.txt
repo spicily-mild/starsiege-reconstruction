@@ -1,0 +1,6 @@
+start _Turret_findDef_qqri_0x443020: exact False, same size False, -S 76.2%, raw 61.9%
+round 1: 7 candidates
+  better: name_cond  exact False same size True -S 69.4 raw 49.0
+round 2: 19 candidates
+round 3: 25 candidates
+best: name_cond -> exact False same size True -S 69.4 raw 49.0 (start -S 76.2 raw 61.9); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Turret_findDef_qqri_0x443020/best.cpp.txt

@@ -1,0 +1,8 @@
+start _WeaponArray_selectBest_qqrc_0x496870: exact False, same size False, -S 92.1%, raw 60.5%
+round 1: 50 candidates
+  better: swap_cmp  exact False same size False -S 93.0 raw 63.2
+round 2: 156 candidates
+  better: swap_cmp+hoist_decl  exact False same size False -S 93.0 raw 65.8
+  better: swap_cmp+hoist_decl  exact False same size False -S 93.0 raw 68.4
+  better: swap_cmp+hoist_decl  exact False same size False -S 93.0 raw 71.1
+round 3: 159 candidates

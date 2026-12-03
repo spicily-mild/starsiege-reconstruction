@@ -1,0 +1,25 @@
+#include "Weapon.h"
+void WeaponArray::inspectRead(Inspect *inspector)
+{
+   WeaponList list;
+   list.count = mounts.size();
+   int i = 0;
+   unsigned char *p = list.ids;
+   int *counts = inspectCounts;
+   for (; i < mounts.size(); i++, p++, counts++)
+   {
+      int n = *counts;
+      int val;
+      inspector->read(i + 0x3f805, val, n, (Inspect::SimTagValPair *)0);
+      *p = 0;
+      for (int j = 0; j < weaponDataCount; j++)
+      {
+         if (val == weaponDataList[j]->shortNameTag || val == weaponDataList[j]->longNameTag)
+         {
+            *p = weaponDataList[j]->id;
+            break;
+         }
+      }
+   }
+   applyList(&list);
+}
