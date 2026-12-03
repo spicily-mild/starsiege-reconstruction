@@ -1864,8 +1864,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x462b4c,Damage::vfunc_4,class:SSTimerSet::FullSet+Damage+ESDamage,72,matching,100.0,0,,integration-relink,0
 0x462b94,,class:SSTimerSet::FullSet+Damage+ESDamage,496,unstarted,,0,,,0
 0x462d84,,class:SSTimerSet::FullSet+Damage+ESDamage,192,unstarted,,0,,,0
-0x462e44,,class:SSTimerSet::FullSet+Damage+ESDamage,220,unstarted,,0,,,0
-0x462f20,,class:SSTimerSet::FullSet+Damage+ESDamage,64,unstarted,,0,,,0
+0x462e44,,class:SSTimerSet::FullSet+Damage+ESDamage,220,matching,100.0,0,,integration-relink,0
+0x462f20,,class:SSTimerSet::FullSet+Damage+ESDamage,64,matching,100.0,0,,integration-relink,0
 0x462f60,,class:SSTimerSet::FullSet+Damage+ESDamage,112,unstarted,,0,,,0
 0x462fd0,,class:SSTimerSet::FullSet+Damage+ESDamage,216,unstarted,,0,,,0
 0x4630a8,,class:SSTimerSet::FullSet+Damage+ESDamage,188,unstarted,,0,,,0

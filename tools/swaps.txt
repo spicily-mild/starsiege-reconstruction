@@ -1191,6 +1191,7 @@ recon/program/code/vehicle_p2k.cpp 47e7a8
 recon/program/code/simGuiAdminPlayerList_p0.cpp 506888 6dbc68
 recon/program/code/simGuiShutDownNotifyController.cpp 506668 6dbc34
 recon/program/code/esDamage_p2x2.cpp 462b4c
+recon/program/code/esDamage_p2x1.cpp 462e44
 recon/program/code/filec40eec8a.cpp 40eec8
 recon/program/code/simGuiHudBase_w1.cpp 50f804
 recon/program/code/simGuiHudBase_w2.cpp 50fa54
