@@ -169,9 +169,9 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
       if (mask & 0x200)
          sub0a04.markAll();
       if ((flags714 & 0x2000) || (mask & 1))
-         sub0a04.sub_4662f8(stream, 4, 7, 5);
+         sub0a04.pack(stream, 4, 7, 5);
       else
-         sub0a04.sub_4662f8(stream, 0, 7, 0);
+         sub0a04.pack(stream, 0, 7, 0);
       stream->writeFlag(toggle0ad0.on);
       stream->writeFloat(f3a8, 3);
       if (flag2fc)
@@ -181,7 +181,7 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
    {
       stream->writeFlag(probe3e4.sub_47f140());
       stream->writeFlag(probe3fc.sub_47f184());
-      stream->writeFlag(sub0a04.sub_46565c() > 0.4f);
+      stream->writeFlag(sub0a04.getLevelFraction() > 0.4f);
       bool w = ((mask & 8) && sub_46fc4c(gm->getOwner()->getId())) || (mask & 0x10);
       if (stream->writeFlag(w))
          obj234.writeStates(stream);

@@ -7,6 +7,7 @@
 #include "simAction.h"
 #include "actionCoordinator.h"
 #include <math.h>
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (was the stand-in hudExtra, placeholder_names.csv; 2026-12-03)
 
 static inline ResourceManager *getResMgr(SimManager *m)
 {
@@ -15,7 +16,7 @@ static inline ResourceManager *getResMgr(SimManager *m)
 }
 void SimCameraFly::loadSae()
 {
-   if (!hudExtra)
+   if (!gSaveGame.flag16f0)
    {
       if (!pm)
          return;
