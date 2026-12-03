@@ -189,6 +189,7 @@ recon/program/code/flyer_p4a.cpp,flyer_p4a.obj,0x4420ac,0x4421d4,,,1
 recon/program/code/helperSet_4429c8.cpp,helperSet_4429c8.obj,0x4429c8,0x442abc,,,1
 recon/program/code/turret_p3a.cpp,turret_p3a.obj,0x442ee8,0x442f84,,,1
 recon/program/code/turret_x15.cpp,turret_x15.obj,0x442f84,0x443020,,,1
+recon/program/code/turret_q4.cpp,turret_q4.obj,0x443054,0x443094,0x6b9910,0x6b993c,1
 recon/program/code/turret_q3.cpp,turret_q3.obj,0x443094,0x4431b0,,,1
 recon/program/code/turret_p5a.cpp,turret_p5a.obj,0x443458,0x44347c,,,1
 recon/program/code/turret_p6.cpp,turret_p6.obj,0x4435dc,0x443694,,,1

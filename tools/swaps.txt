@@ -1276,6 +1276,7 @@ recon/program/code/simCameraOrbit_q2.cpp 406f34
 recon/program/code/projectile_q2.cpp 448ab0
 recon/program/code/projectile_q3.cpp 44b9ec
 recon/program/code/turret_q3.cpp 443094
+recon/program/code/turret_q4.cpp 443054 6b9912
 recon/program/code/staticShape_q1.cpp 4508a4 6ba310
 recon/program/code/staticShape_q3.cpp 450b0c
 recon/program/code/herc_qa.cpp 49b26c

@@ -1242,7 +1242,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x442ee8,Turret::SimShape_vfunc_56,class:Turret+HercPlugin,156,matching,100.0,0,,integration-relink,0
 0x442f84,,class:Turret+HercPlugin,156,matching,100.0,0,,integration-relink,0
 0x443020,,class:Turret+HercPlugin,52,unstarted,,0,,,0
-0x443054,Turret::processArguments,class:Turret+HercPlugin,64,unstarted,,0,,,0
+0x443054,Turret::processArguments,class:Turret+HercPlugin,64,matching,100.0,0,,integration-relink,0
 0x443094,,class:Turret+HercPlugin,284,matching,100.0,0,,integration-relink,0
 0x4431b0,,class:Turret+HercPlugin,680,unstarted,,0,,,0
 0x443458,Turret::StaticShape_vfunc_66,class:Turret+HercPlugin,36,matching,100.0,0,,integration-relink,0

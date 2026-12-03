@@ -354,3 +354,4 @@ VehicleLab_g::setVehicle,GuiVehCustController::setVehicleFromMemory,method,waitR
 VehicleLab_g::clearVehicle,GuiVehCustController::rebuildAndSelect,method,waitRoomDelegate_p.h,0x4f10c0,"waitRoomDelegate_z2, waitRoomDelegate.cpp",called when the client has no vehicle,2026-12-03,152nd
 VehicleLab_g::setTeamFlag,GuiVehCustController::setTeamMode,method,waitRoomDelegate_p.h,0x4ef844,"waitRoomDelegate_z2, waitRoomDelegate.cpp",a team flag passed from a global,2026-12-03,152nd
 axisReset,CamAxis::sub_4843b0,function,flyer_rb1.cpp (local declaration),0x4843b0,flyer_rb1,a free reset of an Axis (tank_p1/herc_p1 stand-in); the relink binds only the member name of taggedClassESDestroyEvent.cpp,2026-12-03,153rd
+"SimGui::updateHover(HudMapView *, bool, Point2I)",SimGui::HudMapView::updateHover,function,SimGui,0x50dce8,simGuiHudBase_m6q.cpp,free stand-in of the 152nd we_hudbase run for the hover update (GUESS 0.2),154th R23: member declared in hudBase_p.h,
