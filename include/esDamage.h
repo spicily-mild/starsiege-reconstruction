@@ -178,7 +178,7 @@ struct DamageBytes
 {
    // R26 (154th): retail ctor 0x463904 stores bl to [esi] and passes `xor eax,eax; mov al,bl` to new: the count is unsigned char and
    // new takes the stored count; the caller packBytes 0x4645c8 passes a whole int in edx. The ctor is out of line in retail
-   // (called, not expanded): it is defined `inline` in esDamage.cpp after its first use (packBytes), so Borland cannot expand it
+   // (called, not expanded): it is defined `inline` in esDamage.cpp (the guessed 1999 file; in recon: esDamage_p2.cpp) after its first use (packBytes), so Borland cannot expand it
    // (sources.py DamageBytes: recon only, no Tribes/fork/debug-build name)
    unsigned char count;
    char *bytes;
