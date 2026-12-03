@@ -6865,3 +6865,10 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Second check FAILED by 2 bytes: joinDelegate_z1's _DATA ends mid-dword at 0x6e36be, where the next literals ('$G...', the unswapped
   JoinDelegate functions after 0x536214) begin; the relink pads with 00. The x1 line is back; z1 waits until the function after it joins
   the part (blockers.csv).
+
+## 2026-12-03 (153rd): 152nd matcher workflow (18 sonnet matchers we_*)
+- Owner: "Lets do more swarm style runs". Full check PASSED first (66.827%). Started wf_750ef26a-f70 (script, briefs and items
+  `recon/notes/batch152/`: workflow_152.js, brief_common/area.txt, args_152.json): 18 sonnet matchers, cap about 60 calls, one per
+  family range: we_veh_a/b (Vehicle split at 0x470e00), we_flyer_a/b (split at 0x43cd00), we_tank, we_hudmtr, we_hudbase, we_proj,
+  we_escs, we_turret, we_weapon, we_damage, we_orbit, we_vcc, we_herc, we_nav, we_static, we_join. New parts end in `_q`.
+  Reports recon/notes/reports/we_*_2026-12-03.md. Families chosen by `class_queue.py --all` (small open bytes, largest first).
