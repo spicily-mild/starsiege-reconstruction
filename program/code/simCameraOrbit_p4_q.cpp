@@ -19,12 +19,16 @@ static inline void zero3(Point3F &p) { p.x = p.y = p.z = 0.0f; }
 
 // 0x40454c
 // 0x405610 (GUESS name 0.3): the three axis values (times their gains) become the speeds
+// R37 (154th): the call goes to this file's own copy of the axis get, 0x404460 in the header helper set 0x404458 (helperSet_404458.cpp,
+// swapped, namespace hs404458): CamAxis::get is 0x4839ec's name, so the copy is called by its W-054 name, as simCameraEasy_p2 does
+// (sources.py CamAxis: recon only; workaround W-054)
+namespace hs404458 { struct HsAxis { char pad[0x44]; float value; void clear(); float get(); }; }
 void SimCameraOrbit::updateAxes()
 {
    CamAxis *a = &axisA;
-   speed.x = a->get() * a->scale;
+   speed.x = ((hs404458::HsAxis *) a)->get() * a->scale;
    CamAxis *b = &axisB;
-   speed.y = b->get() * b->scale;
+   speed.y = ((hs404458::HsAxis *) b)->get() * b->scale;
    CamAxis *c = &axisC;
-   speed.z = c->get() * c->scale;
+   speed.z = ((hs404458::HsAxis *) c)->get() * c->scale;
 }
