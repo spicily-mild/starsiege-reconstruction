@@ -6700,3 +6700,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   settings refused `git push`; the owner runs `git push -u origin main` (no token needed now, the helper signs in). `recon/` has no remote.
 - aiman11 2026-12-02: p42 0x4294e8 raised from 50.9% to 95.0% strict (try_func.py); open: edi/vt->p spill after the goal point, BitSet32 type test via
   pointer slots, f4f4 pointer spill; ttg now takes const float&
+- aiman12 2026-12-02: AI pilot run 6: p44 0x42af98 68.3 to 98.0, p45 0x42cb64 94.7 to 97.9, p46 0x42a890 93.8 to 97.2 (strict try_func.py); none
+  swapped
+  Lead after it: p44/p45 spelled pi `3.14159265358979`, a different double in the literal pool (0x...2D11 vs retail 0x400921FB54442D18, seen as garbage instructions after `ret`); `M_PI` from <math.h> -> p44 98.4%, p45 98.5% strict, both 100% -S (registers only, C117).
+- aiman13 2026-12-02: AI pilot run 7: p47 0x42c480 exact and swapped (1,764 B); p48 0x42b700 at 78.3 percent strict

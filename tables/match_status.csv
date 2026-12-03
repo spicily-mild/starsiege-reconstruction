@@ -869,12 +869,12 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42a77c,,class:Redbook,276,matching,100.0,0,,integration-relink,0
 0x42a890,,class:Redbook,1768,unstarted,,0,,,0
 0x42af78,,class:Redbook,32,matching,100.0,0,,integration-relink,0
-0x42af98,,class:Redbook,1204,unstarted,,0,,,0
+0x42af98,,class:Redbook,1204,functional,,0,,functional.csv,0
 0x42b44c,,class:Redbook,20,matching,100.0,0,,integration-relink,0
 0x42b460,,class:Redbook,672,matching,100.0,0,,integration-relink,0
 0x42b700,,class:Redbook,3456,unstarted,,0,,,0
-0x42c480,,class:Redbook,1764,unstarted,,0,,,0
-0x42cb64,,class:Redbook,1300,unstarted,,0,,,0
+0x42c480,,class:Redbook,1764,matching,100.0,0,,integration-relink,0
+0x42cb64,,class:Redbook,1300,functional,,0,,functional.csv,0
 0x42d078,,class:Redbook,104,unstarted,,0,,,0
 0x42d0e0,,class:Redbook,140,matching,100.0,0,,integration-relink,0
 0x42d16c,,class:Redbook,1324,matching,100.0,0,,integration-relink,0
