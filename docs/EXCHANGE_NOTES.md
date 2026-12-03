@@ -1196,3 +1196,13 @@ against a turret (ram should never be chosen) would confirm the override. Names 
 Guessed names (0.2-0.3) at retail addresses in `tables/function_names_recon.csv` (0x546fd0-0x547080 and 0x5470bc onNewContentControl); in the
 draft only, not yet in the table: 0x546f20 onMessage, 0x546f58 skipCinematic (reads the campaign object at 0x74c2fc and the flag byte 0x74d85c).
 Limit: names are guesses; behaviour read, not run.
+
+## N-081 (2026-12-03) For all (tools): `try_func.py` follows `SS_WORK`; two things the relink showed that the per-function compare cannot
+- `scripts/try_func.py` now writes its objects to `$SS_WORK/tf/` when `SS_WORK` is set (before: always `work/twins/obj/`, where the objects
+  of parallel agents overwrote each other, also by letter case). Measured: 29 agents with one folder each ran beside three full relink
+  checks without a collision; the night before, without it, a check failed on an unchanged list. Limit: `funcdiff.py` takes the object
+  path as before; `port_file.py` already followed `SS_WORK`.
+- A type descriptor that retail holds in two places cannot be pinned to one of them: pinning `StreamIO`'s and `BitStream`'s descriptors
+  into a game file moved every later engine file by 80 and 40 bytes in the relink. If you place data by name, check for a second copy.
+- The strict per-function compare masks call and cast targets: two parts that read 100% relinked with a wrong callee and a wrong cast
+  class. Only the relink (or a look at the fixup target) shows it. Figures: relink at 1,827,564 of 2,774,280 bytes (65.875%).
