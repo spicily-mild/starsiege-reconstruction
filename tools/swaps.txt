@@ -1231,3 +1231,19 @@ recon/program/code/recruitDelegate_x1.cpp 530dc0 6e2220
 recon/program/code/hostDelegate_x1b.cpp 531110
 recon/program/code/simCameraFly_x2.cpp 48cda8 6c6f66
 recon/program/code/vehicle_y.cpp 47f4b0
+recon/program/code/Weapon_z.cpp 498080
+recon/program/code/Weapon_z2.cpp 497a78
+recon/program/code/simCameraEasy_z1.cpp 4088ec
+recon/program/code/turret_z2.cpp 444c78
+recon/program/code/simGuiHudBase_x1.cpp 50d2b8
+recon/program/code/simGuiHudBase_z1.cpp 50fbbc
+recon/program/code/simGuiHudBase_z2.cpp 50d6a4
+recon/program/code/waitRoomDelegate_z2.cpp 53c834 6e527c
+recon/program/code/hostDelegate_z1.cpp 532964 6e2a07
+# parked (152nd relink: code 100 B short at 0x530f68-0x530fcc (triage step -100); the static qsort comparator compareNames is not linked in (unreferenced in its object?); try a public name): recon/program/code/hostDelegate_z2.cpp 530f68
+recon/program/code/projectile_x1.cpp 44cfa8
+recon/program/code/projectile_zb2.cpp 44db44
+recon/program/code/projectile_zb1.cpp 44dc1c
+recon/program/code/projectile_zb.cpp 44ee04
+recon/program/code/hostDelegate_zb.cpp 532d54
+recon/program/code/hostDelegate_zd.cpp 5334cc 6e2b5d

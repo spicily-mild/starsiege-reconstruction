@@ -2855,3 +2855,4 @@ addr,name,confidence,evidence
 0x547060,SimGui::SmkCinDelegate::preRender,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
 0x547080,SimGui::SmkCinDelegate::onAdd,30,exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use
 0x5470bc,SimGui::SmkCinDelegate::onNewContentControl,20,"draft, not exact recon (recon/program/code/smkCinDelegate.cpp); guess from retail use"
+0x44db44,Projectile::loadShape,30,exact recon (recon/program/code/projectile_zb2.cpp); guess from retail use

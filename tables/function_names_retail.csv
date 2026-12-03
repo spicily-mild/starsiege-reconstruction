@@ -2186,7 +2186,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x47d8cc,112,,start:status,,,,
 0x47d93c,424,,start:status,,,,
 0x47dae4,1736,,,,,,
-0x47e1ac,904,,start:status,,,,
+0x47e1ac,852,,start:status,,,,
+0x47e500,52,,start:status,,,,
 0x47e534,84,wrapAngle,recon:exact recon (recon/program/code/vehicle_p2c.cpp); guess from retail use,30,,,
 0x47e588,192,Vehicle::setAimFromVector,recon:exact recon (recon/program/code/vehicle_p2c.cpp); guess from retail use,30,0x4802d8,vtable Herc#70 [same-size],Vehicle#70
 0x47e648,252,,,,,,

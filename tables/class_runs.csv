@@ -253,3 +253,14 @@ vehCustController.cpp,0x4ee000-0x4f26d8,"2 (45 requests, 2.5M read, 25k out)",3,
 Weapon_p1.cpp,0x496204-0x499ff4,"2 (66 requests, 4.3M read, 37k out)",4,0,4,0,4,20,recon/notes/reports/wb_weaponarray_2026-12-03.md
 simGuiHudWeapDisp.cpp,0x51fab4-0x520c00,"1 (25 requests, 1.0M read, 11k out)",0,0,0,0,2,"onPreRender 86.5% (try_func), render 0x51fea8 not written; Timer onAdd 97.9%",recon/notes/reports/wg_51fab4_2026-12-03.md
 glidetx,0x62977c-0x62aa08,"1 (23 requests, 0.8M read, 10k out)",5,0,1,0,4,"flushTexture, downloadTranslucentBitmap, activate, ctor",recon/notes/reports/wg_62977c_2026-12-03.md
+recon/program/code/joinDelegate.cpp,0x535478-0x537ea8,3,1,0,7,1,2,6,recon/notes/reports/wd_joindel_2026-12-03.md
+Weapon_z.cpp,0x496204-0x499ff4,1,2,2,0,0,0,35,recon/notes/reports/wd_weapon_2026-12-03.md
+projectile,0x4487dc-0x44c000,3 (wd_proj_a),1,0,0,0,1,40,recon/notes/reports/wd_proj_a_2026-12-03.md
+simCameraEasy,0x4088ec-0x40b74c,4,2,1,0,0,1,11,recon/notes/reports/wd_cameasy_2026-12-03.md
+Turret,0x442d7c-0x446c90,1,3,1,0,0,2,25,recon/notes/reports/wd_turret_2026-12-03.md
+recon/program/code/simGuiHudBase_z1.cpp,0x50c378-0x50fe6c,1,7,3,0,1,3,5,recon/notes/reports/wd_hudbase_2026-12-03.md
+waitRoomDelegate,0x53bc08-0x53ebc0,4,2,2,4,0,2,1,recon/notes/reports/wd_waitroom_2026-12-03.md
+navigation.cpp,0x484464-0x48818c,4,0,0,0,0,4,6,recon/notes/reports/wd_navigation_2026-12-03.md
+hostDelegate.cpp,0x530dc0-0x532d54,1,2,1,1,1,5,0,recon/notes/reports/wd_host_a_2026-12-03.md
+projectile (0x44c000 half),0x44c000-0x44f2d8,3 (wd_proj_b),5,5,0,0,0,17,recon/notes/reports/wd_proj_b_2026-12-03.md
+recon/program/code/hostDelegate_zb.cpp,0x532d54-0x535400,1,10,3,2,2,2,1,recon/notes/reports/wd_host_b_2026-12-03.md

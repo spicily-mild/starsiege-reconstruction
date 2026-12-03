@@ -6844,3 +6844,24 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Started the 151st workflow (wf_13cc1dad-d2e; script and briefs recon/notes/batch151/): 11 sonnet matchers wd_turret, wd_proj_a/b,
   wd_weapon, wd_cameasy, wd_hudbase, wd_host_a/b, wd_joindel (first the gap 0x535f74 and a merged x1+gap+x2 part), wd_waitroom,
   wd_navigation; reports recon/notes/reports/wd_*_2026-12-03.md.
+- 151st workflow accepted (lead, 152nd): 10 of 11 matchers returned; 15 parts by the reports, each preflight re-run by the lead. Three
+  failed it and were fixed by the lead: joinDelegate_z1 (x1 + ctor 0x535f74 + x2) REPLACES the joinDelegate_x1 line (same address and
+  data); hostDelegate_z1 called `GuiButton::setStyle(int)` while simGuiButton_x2 defines `setStyle(long)`: recruitDelegate_p.h and
+  guiChatRecieve_p.h now declare `Int32` as guiButton_p.h; waitRoomDelegate_z2 called the stand-in VehicleLab_g's clearVehicle /
+  setTeamFlag / setVehicle at 0x4f10c0 / 0x4ef844 / 0x4ef5f8, inside the swapped vehCustController_p9/p6/p5: waitRoomDelegate_p.h's
+  class is now `GuiVehCustController` (typedef VehicleLab_g kept) with rebuildAndSelect / setTeamMode /
+  setVehicleFromMemory(int size, const void *data, bool fromNet) (so PlayerRep_g +0xdc is the size; call sites cast).
+  Lines: joinDelegate_z1 (535b58 6e33bb), Weapon_z (498080), Weapon_z2 (497a78), simCameraEasy_z1 (4088ec), turret_z2 (444c78),
+  simGuiHudBase_x1/z1/z2 (50d2b8, 50fbbc, 50d6a4), waitRoomDelegate_z2 (53c834 6e527c), hostDelegate_z1/z2 (532964 6e2a07, 530f68),
+  projectile_x1/zb2/zb1/zb (44cfa8, 44db44, 44dc1c, 44ee04). wd_proj_a and wd_navigation: nothing exact (navigation: placeAtDropPoint
+  96.1%, a header request in its report).
+- wd_host_b (reported late; recon/notes/reports/wd_host_b_2026-12-03.md): hostDelegate_zd (onMessage 0x5334cc, _DATA 6e2b5d) is in too; hostDelegate_zb (setWeaponFilter, setItemFilter, 0x532d54-0x533084)
+  passes the preflight and is in; hostDelegate_zc (fillGameTypeCombo, updatePreview 0x533084) fails it (no _DATA from the fixups; the
+  stand-in `ComboBox_hd::updateFromArrayCtrl` 0x4dd3b8; the agent: updatePreview's buffer 0x6e234c is not next to the literals at
+  0x6e2aae, a data-split decision). parseNumber/isNumber functional; updateControls DIFF (permuter best -S 93.7%), validate DIFF.
+- First check FAILED: code 100 B short at 0x530f68 (relink_triage: one step -100 after helperSet_530e74 / hostDelegate_z2): z2's only
+  function is the file-local `static int __cdecl compareNames` (qsort comparator, 100 B) and was not linked at its place. hostDelegate_z2
+  parked with that reason (`swaps.py list`); a public name is the next try.
+- Second check FAILED by 2 bytes: joinDelegate_z1's _DATA ends mid-dword at 0x6e36be, where the next literals ('$G...', the unswapped
+  JoinDelegate functions after 0x536214) begin; the relink pads with 00. The x1 line is back; z1 waits until the function after it joins
+  the part (blockers.csv).

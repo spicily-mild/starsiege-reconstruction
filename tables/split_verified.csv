@@ -15,6 +15,7 @@ recon/program/code/simCameraOrbit_p5.cpp,simCameraOrbit_p5.obj,0x4064c0,0x406504
 recon/program/code/simCameraOrbit_p6.cpp,simCameraOrbit_p6.obj,0x406a30,0x406a6c,,,1
 recon/program/code/simCameraOrbit_p7.cpp,simCameraOrbit_p7.obj,0x407854,0x4078e0,,,1
 recon/program/code/helperSet_4087f8.cpp,helperSet_4087f8.obj,0x4087f8,0x4088ec,,,2
+recon/program/code/simCameraEasy_z1.cpp,simCameraEasy_z1.obj,0x4088ec,0x40898c,,,1
 recon/program/code/simCameraEasy_p1.cpp,simCameraEasy_p1.obj,0x40898c,0x4089ac,,,1
 recon/program/code/simCameraEasy_p2.cpp,simCameraEasy_p2.obj,0x409430,0x4095a8,,,1
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp,SimCameraEasy_g_4095a8.obj,0x4095a8,0x4095c8,,,1
@@ -182,6 +183,7 @@ recon/program/code/turret_x2.cpp,turret_x2.obj,0x443b38,0x443b78,,,1
 recon/program/code/turret_x9.cpp,turret_x9.obj,0x443b78,0x443bb4,,,1
 recon/program/code/turret_x10.cpp,turret_x10.obj,0x443c38,0x443c74,,,1
 recon/program/code/turret_x11.cpp,turret_x11.obj,0x443c74,0x443cc8,,,1
+recon/program/code/turret_z2.cpp,turret_z2.obj,0x444c78,0x444da4,,,1
 recon/program/code/turret_p2a.cpp,turret_p2a.obj,0x444da4,0x444dd8,,,1
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
 recon/program/code/turret_x13.cpp,turret_x13.obj,0x445960,0x445a58,,,1
@@ -206,8 +208,12 @@ recon/program/code/projectile_p5.cpp,projectile_p5.obj,0x44a630,0x44a71c,,,1
 recon/program/code/projectile_p6.cpp,projectile_p6.obj,0x44ba74,0x44bc0c,,,1
 recon/program/code/projectile_p7.cpp,projectile_p7.obj,0x44cbd0,0x44cc60,,,1
 recon/program/code/projectile_p8.cpp,projectile_p8.obj,0x44cf60,0x44cfa8,,,1
+recon/program/code/projectile_x1.cpp,projectile_x1.obj,0x44cfa8,0x44d030,,,1
 recon/program/code/projectile_p9.cpp,projectile_p9.obj,0x44d030,0x44d050,,,1
+recon/program/code/projectile_zb2.cpp,projectile_zb2.obj,0x44db44,0x44dc14,,,1
+recon/program/code/projectile_zb1.cpp,projectile_zb1.obj,0x44dc1c,0x44deb0,,,1
 recon/program/code/projectile_p12.cpp,projectile_p12.obj,0x44ed00,0x44ee04,,,1
+recon/program/code/projectile_zb.cpp,projectile_zb.obj,0x44ee04,0x44eee0,,,1
 recon/program/code/smokePuff.cpp,smokePuff.obj,0x44f340,0x44fa18,0x6b9ed0,0x6b9ed8,2
 recon/program/code/helperSet_44fa18.cpp,helperSet_44fa18.obj,0x44fa18,0x44fa30,,,1
 recon/program/code/shapeGroupRep_p1.cpp,shapeGroupRep_p1.obj,0x44fa84,0x44fb40,,,1
@@ -391,7 +397,9 @@ recon/program/code/Weapon_p17.cpp,Weapon_p17.obj,0x49736c,0x4973b0,,,1
 recon/program/code/helperSet_4977b0.cpp,helperSet_4977b0.obj,0x4977b0,0x4978a4,,,1
 recon/program/code/Weapon_p18.cpp,Weapon_p18.obj,0x497958,0x49797c,,,1
 recon/program/code/weaponArray_p3.cpp,weaponArray_p3.obj,0x49797c,0x497a78,,,1
+recon/program/code/Weapon_z2.cpp,Weapon_z2.obj,0x497a78,0x497b2c,,,1
 recon/program/code/Weapon_p19.cpp,Weapon_p19.obj,0x497d4c,0x497d98,,,1
+recon/program/code/Weapon_z.cpp,Weapon_z.obj,0x498080,0x49813c,,,1
 recon/program/code/Weapon_p20.cpp,Weapon_p20.obj,0x49813c,0x498188,,,1
 recon/program/code/weaponArray_p4.cpp,weaponArray_p4.obj,0x498360,0x4983d0,,,1
 recon/program/code/Weapon_p21.cpp,Weapon_p21.obj,0x4983d0,0x498420,,,1
@@ -689,6 +697,8 @@ recon/program/code/simGuiHudBase_p6e.cpp,simGuiHudBase_p6e.obj,0x50cb70,0x50cbe4
 recon/program/code/simGuiHudBase_p6f.cpp,simGuiHudBase_p6f.obj,0x50cbe4,0x50ccac,,,1
 recon/program/code/simGuiHudBase_p6g.cpp,simGuiHudBase_p6g.obj,0x50ccac,0x50d160,,,1
 recon/program/code/helperSet_50d1c4.cpp,helperSet_50d1c4.obj,0x50d1c4,0x50d2b8,,,1
+recon/program/code/simGuiHudBase_x1.cpp,simGuiHudBase_x1.obj,0x50d2b8,0x50d31c,,,1
+recon/program/code/simGuiHudBase_z2.cpp,simGuiHudBase_z2.obj,0x50d6a4,0x50d6b8,,,1
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0x50dc4c,0x50dc80,,,1
 recon/program/code/simGuiHudBase_m1.cpp,simGuiHudBase_m1.obj,0x50dc80,0x50dce8,,,1
 recon/program/code/simGuiHudBase_m2.cpp,simGuiHudBase_m2.obj,0x50e29c,0x50e2a4,,,1
@@ -696,6 +706,7 @@ recon/program/code/simGuiHudBase_m3.cpp,simGuiHudBase_m3.obj,0x50e410,0x50e41c,,
 recon/program/code/simGuiHudBase_w1.cpp,simGuiHudBase_w1.obj,0x50f804,0x50f894,,,1
 recon/program/code/simGuiHudBase_w2.cpp,simGuiHudBase_w2.obj,0x50fa54,0x50fb7c,,,1
 recon/program/code/simGuiHudBase_m4.cpp,simGuiHudBase_m4.obj,0x50fb7c,0x50fbbc,,,1
+recon/program/code/simGuiHudBase_z1.cpp,simGuiHudBase_z1.obj,0x50fbbc,0x50fc7c,,,1
 recon/program/code/simGuiHudBase_m5.cpp,simGuiHudBase_m5.obj,0x512190,0x5121bc,,,1
 recon/program/code/simGuiHudBase_m6.cpp,simGuiHudBase_m6.obj,0x512714,0x51279c,,,1
 recon/program/code/simGuiHudBase_m7.cpp,simGuiHudBase_m7.obj,0x5129b8,0x512a88,,,1
@@ -781,7 +792,10 @@ recon/program/code/helperSet_530a30.cpp,helperSet_530a30.obj,0x530a30,0x530b24,,
 recon/program/code/recruitDelegate_x1.cpp,recruitDelegate_x1.obj,0x530dc0,0x530e6c,0x6e2220,0x6e2234,1
 recon/program/code/helperSet_530e74.cpp,helperSet_530e74.obj,0x530e74,0x530f68,,,1
 recon/program/code/hostDelegate_x1b.cpp,hostDelegate_x1b.obj,0x531110,0x531650,0x6e244c,0x6e26f0,1
+recon/program/code/hostDelegate_z1.cpp,hostDelegate_z1.obj,0x532964,0x532ae4,0x6e2a04,0x6e2a78,1
 recon/program/code/hostDelegate_p2.cpp,hostDelegate_p2.obj,0x532c30,0x532d54,,,1
+recon/program/code/hostDelegate_zb.cpp,hostDelegate_zb.obj,0x532d54,0x533084,,,1
+recon/program/code/hostDelegate_zd.cpp,hostDelegate_zd.obj,0x5334cc,0x5339d4,0x6e2b5c,0x6e2bc0,1
 recon/program/code/hostDelegate_p1.cpp,hostDelegate_p1.obj,0x534df8,0x535314,0x6e317c,0x6e32b8,1
 recon/program/code/joinDelegate_p1.cpp,joinDelegate_p1.obj,0x535400,0x535478,,,2
 recon/program/code/joinDelegate_p2.cpp,joinDelegate_p2.obj,0x535574,0x535b58,,,1
@@ -805,6 +819,7 @@ recon/program/code/playDelegate_w.cpp,playDelegate_w.obj,0x53b32c,0x53b974,0x6e4
 recon/program/code/helperSet_53ba4c.cpp,helperSet_53ba4c.obj,0x53ba4c,0x53bb40,,,1
 recon/program/code/waitRoomDelegate_p1.cpp,waitRoomDelegate_p1.obj,0x53bb40,0x53bbac,,,1
 recon/program/code/waitRoomDelegate_p2.cpp,waitRoomDelegate_p2.obj,0x53c070,0x53c0c0,,,1
+recon/program/code/waitRoomDelegate_z2.cpp,waitRoomDelegate_z2.obj,0x53c834,0x53cd00,0x6e527c,0x6e53a0,1
 recon/program/code/waitRoomDelegate_p3.cpp,waitRoomDelegate_p3.obj,0x53dbc8,0x53dcf4,,,1
 recon/program/code/waitRoomDelegate_p4.cpp,waitRoomDelegate_p4.obj,0x53de1c,0x53de84,,,1
 recon/program/code/waitRoomDelegate_x3.cpp,waitRoomDelegate_x3.obj,0x53def4,0x53e3bc,0x6e53d4,0x6e5438,1

@@ -1,18 +1,18 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-03, 152nd): esDamage_p2x1, vehicle_m4a2 (Vehicle +0x31c = Vector<TargetEntry>) and vehicleOrders_p16b/p17b (six Order* pins) are in; check PASSED 66.608%, committed a06c3ec; NOT pushed. RUNNING: the 151st workflow wf_13cc1dad-d2e (11 sonnet matchers wd_*; recon/notes/batch151/). When it has ended (reports recon/notes/reports/wd_*_2026-12-03.md; results also in the journal of its transcript dir, PROGRESS_LOG 152nd): per agent its PASS lines into tools/swaps.txt, one check, `record_run.py` per report, then commit.**
+**State (2026-12-03, 152nd): the 151st workflow (11 sonnet matchers wd_*) is accepted: 16 new parts in (Weapon_z/z2, simCameraEasy_z1, turret_z2, simGuiHudBase_x1/z1/z2, waitRoomDelegate_z2, hostDelegate_z1/zb/zd, projectile_x1/zb/zb1/zb2), check PASSED 66.827% (from 66.608%); lead fixes: GuiButton::setStyle(Int32) in recruitDelegate_p.h/guiChatRecieve_p.h, waitRoomDelegate_p.h's VehicleLab_g is GuiVehCustController (typedef kept). Out, in blockers.csv: joinDelegate_z1 (data ends mid-dword at 0x6e36be: the next function must join), hostDelegate_z2 (static comparator not linked; parked), hostDelegate_zc (data placement). Agents' header REQUESTs are in their reports (recon/notes/reports/wd_*_2026-12-03.md).**
 **Owner, 2026-12-03: the many-agent opt-in stands.** The next run after the 151st: `recon/notes/batch151/workflow_151.js` with new items, on families whose wd_ report says NOT WORKED.
-**Skill to load:** `starsiege-only` (first: accept the 151st run (State line); then one at a time: 1. left of wi_int's list (`recon/notes/reports/wi_int_2026-12-03.md`): turret_x5 (bss overlap with aiManeuver_p49), vehCustController_x3/x4/x6 (data overlap with p8c), guiTabCtrl_x2 (shares a literal dword with x1; gap 0x4f3a20 only `functional`), simGuiCombo_x1 (GuiComboBox dtor/getClass names, data +664), simCameraFly_x3 (linked 88 B early); 2. blockers.csv: joinDelegate_p4 with its pin; 3. the `REQUEST:` lines of `recon/notes/batch150/candidates.txt`; 4. `record_run.py` refused vehaip2j, wb_projectile2; wi_int has no row; 5. lab R-054 (0x51ca50 drawing).
+**Skill to load:** `starsiege-only` (one at a time: 0. the wd_* reports' REQUEST lines (header changes, pins) and the two new blockers rows; 1. left of wi_int's list (`recon/notes/reports/wi_int_2026-12-03.md`): turret_x5 (bss overlap with aiManeuver_p49), vehCustController_x3/x4/x6 (data overlap with p8c), guiTabCtrl_x2 (shares a literal dword with x1; gap 0x4f3a20 only `functional`), simGuiCombo_x1 (GuiComboBox dtor/getClass names, data +664), simCameraFly_x3 (linked 88 B early); 2. blockers.csv: joinDelegate_p4 with its pin; 3. the `REQUEST:` lines of `recon/notes/batch150/candidates.txt`; 4. `record_run.py` refused vehaip2j, wb_projectile2; wi_int has no row; 5. lab R-054 (0x51ca50 drawing).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1206 active, 5 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-03 13:25, 1207 swapped files): PASS, identical outside .reloc
-- from source: 1207 files: 1846471 B = 66.55% of game code, 254591 B = 60.78% of game data from source
-- status table: functions: functional 75, lib 701, matching 11790, unstarted 3490
-- status table: BYTES matching: 1847888 of 2774280 reconstructable (66.608%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1221 active, 6 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-03 13:49, 1222 swapped files): PASS, identical outside .reloc
+- from source: 1222 files: 1852537 B = 66.77% of game code, 255099 B = 60.91% of game data from source
+- status table: functions: functional 75, lib 701, matching 11808, unstarted 3472
+- status table: BYTES matching: 1853968 of 2774280 reconstructable (66.827%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-02): recon files 153 functions, 39876 B; twins (same shape) 18 functions, 1184 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 144 functions, 37129 B; twins (same shape) 15 functions, 1049 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 170, same order as retail: 166
 <!-- figures:end -->
