@@ -2208,7 +2208,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x47f1e8,,class:Vehicle,28,matching,100.0,0,,integration-relink,0
 0x47f204,,class:Vehicle,240,matching,100.0,0,,integration-relink,0
 0x47f2f4,,class:Vehicle,444,matching,100.0,0,,integration-relink,0
-0x47f4b0,Vehicle::packUpdate,class:Vehicle,2220,unstarted,,0,,,0
+0x47f4b0,Vehicle::packUpdate,class:Vehicle,2220,matching,100.0,0,,integration-relink,0
 0x47fd5c,Vehicle::unpackUpdate,class:Vehicle,5668,unstarted,,0,,,0
 0x481380,,class:Vehicle,8,matching,100.0,0,,integration-relink,0
 0x481388,,class:Vehicle,1476,unstarted,,0,,,0
@@ -2425,7 +2425,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x48ca0c,,class:SimCameraFly,392,unstarted,,0,,,0
 0x48cb94,,class:SimCameraFly,100,matching,100.0,0,,integration-relink,0
 0x48cbf8,,class:SimCameraFly,432,unstarted,,0,,,0
-0x48cda8,,class:SimCameraFly,252,unstarted,,0,,,0
+0x48cda8,,class:SimCameraFly,252,matching,100.0,0,,integration-relink,0
 0x48cea4,,class:SimCameraFly,60,matching,100.0,0,,integration-relink,0
 0x48cee0,,class:SimCameraFly,40,matching,100.0,0,,integration-relink,0
 0x48cf08,,class:SimCameraFly,40,matching,100.0,0,,integration-relink,0

@@ -313,6 +313,7 @@ recon/program/code/vehicle_p2k.cpp,vehicle_p2k.obj,0x47e7a8,0x47efd4,,,1
 recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
 recon/program/code/helperSet_47f110.cpp,helperSet_47f110.obj,0x47f110,0x47f204,,,1
 recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
+recon/program/code/vehicle_y.cpp,vehicle_y.obj,0x47f4b0,0x47fd5c,,,1
 recon/program/code/vehicle_p3c.cpp,vehicle_p3c.obj,0x481380,0x481388,,,1
 recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x6c67a0,3
 recon/program/code/helperSet_481e40.cpp,helperSet_481e40.obj,0x481e40,0x481f34,,,1
@@ -341,6 +342,7 @@ recon/program/code/helperSet_48b5a0.cpp,helperSet_48b5a0.obj,0x48b5a0,0x48b694,,
 recon/program/code/simCameraFly_p1.cpp,simCameraFly_p1.obj,0x48c0dc,0x48c330,,,1
 recon/program/code/simCameraFly_p2.cpp,simCameraFly_p2.obj,0x48c948,0x48ca0c,,,1
 recon/program/code/simCameraFly_p3.cpp,simCameraFly_p3.obj,0x48cb94,0x48cbf8,,,1
+recon/program/code/simCameraFly_x2.cpp,simCameraFly_x2.obj,0x48cda8,0x48cea4,0x6c6f64,0x6c6f74,1
 recon/program/code/simCameraFly_p4.cpp,simCameraFly_p4.obj,0x48cea4,0x48cf60,,,1
 recon/program/code/simCameraFly_p5.cpp,simCameraFly_p5.obj,0x48d1c0,0x48d238,,,1
 recon/program/code/simCameraWaypoint.cpp,simCameraWaypoint.obj,0x48d53c,0x48eb88,0x6c7034,0x6c74a4,3

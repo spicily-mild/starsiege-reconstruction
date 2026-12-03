@@ -1226,3 +1226,5 @@ recon/program/code/dropPod_x1.cpp 4add4c
 recon/program/code/esShapeInstance_x2.cpp 4bc248
 recon/program/code/recruitDelegate_x1.cpp 530dc0 6e2220
 recon/program/code/hostDelegate_x1b.cpp 531110
+recon/program/code/simCameraFly_x2.cpp 48cda8 6c6f66
+recon/program/code/vehicle_y.cpp 47f4b0
