@@ -152,7 +152,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x405518,,class:SimCameraOrbit,176,matching,100.0,0,,integration-relink,0
 0x4055c8,,class:SimCameraOrbit,24,matching,100.0,0,,integration-relink,0
 0x4055e0,,class:SimCameraOrbit,48,matching,100.0,0,,integration-relink,0
-0x405610,,class:SimCameraOrbit,76,unstarted,,0,,,0
+0x405610,,class:SimCameraOrbit,76,matching,100.0,0,,integration-relink,0
 0x40565c,,class:SimCameraOrbit,2712,unstarted,,0,,,0
 0x4060f4,,class:SimCameraOrbit,972,unstarted,,0,,,0
 0x4064c0,,class:SimCameraOrbit,68,matching,100.0,0,,integration-relink,0

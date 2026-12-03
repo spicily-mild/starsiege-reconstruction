@@ -12,6 +12,7 @@ recon/program/code/simCameraOrbit_p3.cpp,simCameraOrbit_p3.obj,0x4053d4,0x4054ac
 recon/program/code/simCameraOrbit_p3_q.cpp,simCameraOrbit_p3_q.obj,0x4054ac,0x405518,,,1
 recon/program/code/simCameraOrbit_p3b.cpp,simCameraOrbit_p3b.obj,0x405518,0x4055c8,,,1
 recon/program/code/simCameraOrbit_p4.cpp,simCameraOrbit_p4.obj,0x4055c8,0x405610,,,1
+recon/program/code/simCameraOrbit_p4_q.cpp,simCameraOrbit_p4_q.obj,0x405610,0x40565c,,,1
 recon/program/code/simCameraOrbit_p5.cpp,simCameraOrbit_p5.obj,0x4064c0,0x406504,,,1
 recon/program/code/simCameraOrbit_p6.cpp,simCameraOrbit_p6.obj,0x406a30,0x406a6c,,,1
 recon/program/code/simCameraOrbit_q2.cpp,simCameraOrbit_q2.obj,0x406f34,0x406f38,,,1

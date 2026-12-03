@@ -1270,7 +1270,7 @@ recon/program/code/esCSDelegate_q1.cpp 45c838
 recon/program/code/esCSDelegate_q3.cpp 45dff8 6c3d46
 recon/program/code/esCSDelegate_q5.cpp 4604cc 6c42e1
 recon/program/code/simCameraOrbit_p3_q.cpp 4054ac
-# parked 152nd: calls 0x404460 (the orbit file's own copy of the axis getter, unswapped) but the name CamAxis::get binds to 0x4839ec (taggedClassESDestroyEvent); needs its own name recon/program/code/simCameraOrbit_p4_q.cpp 405610
+recon/program/code/simCameraOrbit_p4_q.cpp 405610
 recon/program/code/simCameraOrbit_q2.cpp 406f34
 # parked (154th: 0x4487dc has two caller names (Projectile::findDef in DatPlugin_p1b/flyer/herc, free sub_4487dc in vehicle_p.h/esDamage.h/esBeamRenderImage users); retarget sub_4487dc callers first): recon/program/code/projectile_q1.cpp 4487dc
 recon/program/code/projectile_q2.cpp 448ab0
