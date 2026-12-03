@@ -6771,3 +6771,39 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `try_func.py` object names collide case-insensitively across agents). Next multi-agent run: one SS_WORK per agent, no agent check_state.
 - Stop-rule verdicts and new forms (nested if/else loads a member once where `&&` loads twice; `Vehicle *self = this` before an inlined
   push; iterator copy before erase; `char` switch local; BYTE-parameter inline helper) are in the reports; BORLAND_QUIRKS rows still to write.
+## 2026-12-03 (150th): the 149th batch integrated in three rounds (65.275% -> 65.875%); the agent work restarted with one folder per agent
+- **Cause of the 149th batch failure found:** the two pins asked for esCSDelegate_p2 (`@$xt$8StreamIO 460b60`, `@$xt$9BitStream 460ae4`). With them
+  `relink_triage.py` shows every file after volstrm 0x562568 at -80 B and after 0x5cabec at a further -40 B (1,452,233 bytes differ); without
+  them the same list is identical but for one part. Not the twin rename, not the agents' compiles. The pins are out (note in
+  tools/communal_pins.txt), esCSDelegate_p2 is parked with the reason.
+- **Round 1 (commit b4571b7, 1166 files, 65.542%):** 22 parts that pass `swap_preflight.py` again: simGuiHudCloseBox, simGuiListLabel, guiSlider_p3,
+  vehicleOrders_p8/p9/p10, staticShape_p2d, simGuiHudTimer_p3/p4, simGuiHudMtrCtrl_p7/p8, vehicle_x1/x2, Weapon_p1a (was Weapon_p1_fire.new),
+  esShapeInstance_x1, inputConfigDelegate_x1/x2/x3, simCameraEasy_x1/x2/x4, waitRoomDelegate_x1. First relink: `Unresolved external
+  SimCameraEasy_g::onB` from the twin SimCameraEasy_g_4095a8 (x4 now defines 0x409860 under its real name). The twin is rewritten on the real
+  class (`SimCameraEasy::processQuery(SimQuery*)`, try_func strict SAME-SHAPE; declaration added to simCameraEasy_p.h; placeholder_names row).
+- **Round 2 (ae1788a, 65.711%):** simGuiPlayerSummaryCtrl, vehicle_p2j (aiChooseTarget, aiChooseTargetPart; the 0x479fbc twin is now
+  `Vehicle::sub_479fbc(int)`, placeholder_names row), oneShotScoper whole (replaces p1/p2). Left out: simCameraOrbit_p9.new (the relink showed
+  retail 0x4052e5 references 0x40764c = Vehicle's type descriptor, not SimMovement 0x4075e8: the agent's SimMovement cast is wrong, the strict
+  compare masks fixup targets; p2 stays, p9 stays parked, note in the .new file).
+- **Round 3 (aee42f6, 65.875%, BYTES matching 1827564):** esNavMarker_p1/p2 and vehicle_m5d with the real ESNavMarker members (b_navmarker),
+  vehicle_p2k (aiChooseManeuver 2,092 B: vehicle_p.h `int isVehicleType()` through a BitSet32 copy; the timer call goes to this file's helper copy
+  `hs47afb4::HsRunTimer::getElapsed`, W-054), and agent wc_cuts' parts: playDelegate_w (whole, replaces p1), simGuiHeadAnimate_p12 (replaces
+  p1+p2), guiCellList_w (whole, replaces p1-p3) with the twin GuiCompList_4e99d8b, simGuiAdminPlayerList_p0, simGuiShutDownNotifyController
+  (waited on onWake), esDamage_p2x2, filec40eec8a. Left out, each with a blockers.csv row: esDamage_p2x1 (callers herc_p2g, tank_p3d
+  `Damage::sub_462f20` and Weapon_p5 `hudSetShape` use stand-in names for 0x462f20), vehicle_m4a2 (0x46b50b: retail call target 0x4575dc,
+  relink 0x47a7b0: a wrong callee in 0x46b4cc), vehicleOrders_p16b/p17b (taken out together with esDamage_p2x1 when the relink showed +204 B
+  from 0x4ac1d4 on; which of the three caused the shift is not isolated).
+- **Restart run (owner 2026-12-03 "restart it after clear"):** workflow `starsiege-restart-150`, 27 sonnet matchers (6 blockers, 21 file families),
+  29 agents with wc_cuts and wd_quirks, 16 minutes, 2,041,684 subagent tokens (the harness's count), 46 PASS lines; briefs, script, journal and
+  `candidates.txt` in recon/notes/batch150/. Each agent had `SS_WORK=work/<name>`; none ran a check. `scripts/try_func.py` now writes to
+  `$SS_WORK/tf` (it shared work/twins/obj; `port_file.py` without SS_WORK wrote into work/m4). Agent wi_int proves the 46 lines in its own
+  folder (report recon/notes/reports/wi_int_2026-12-03.md).
+- BORLAND_QUIRKS C120-C124 new, C32/C67/C85/C113 extended (agent wd_quirks, from the reports; rows say what was not re-checked).
+- Run records: `record_run.py` for 39 reports; refused for vehaip2j and wb_projectile2 (work/record150.log said why; not looked at).
+- aimanp42 2026-12-03: p42 0x4294e8 stays 95.0% strict; 8 more spellings of the dist line (best 95.6% but wrong shape); stop rule
+- closebox 2026-12-03: HudCloseBox (= stand-in HudPopTitle) 4 functions exact in one file, preflight PASS; names setTargetTag/onAction/onRender
+  guesses 0.3
+- sshape2fix 2026-12-03: StaticShape::sub_454a78 exact (inline BYTE helper + char local for the switch); partial p2d proposed
+- wa_hudbutton 2026-12-03: HudButton::onMouseEnter 0x50a57c and HudForceExitButton::onAction 0x50abe0 exact in new parts simGuiHudButton_x1/x2
+  (minimal views); onRender 0x50a5b4 not worked
+- wb_huddlg 2026-12-03: HudDlgChat::onKeyDown at stop rule 98.5% try_func, manager load order before xor ecx; permuter 73 candidates no gain
