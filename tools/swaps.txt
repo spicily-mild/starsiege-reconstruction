@@ -1165,6 +1165,8 @@ recon/program/code/guiSlider_p3.cpp 4de48c
 recon/program/code/vehicleOrders_p8.cpp 4abe9c
 recon/program/code/vehicleOrders_p9.cpp 4ac1f4
 recon/program/code/vehicleOrders_p10.cpp 4ac80c
+recon/program/code/vehicleOrders_p16b.cpp 4aca9c
+recon/program/code/vehicleOrders_p17b.cpp 4ace84 6c93cf
 recon/program/code/staticShape_p2d.cpp 454a78
 recon/program/code/simGuiHudTimer_p3.cpp 526710 6df1cc
 recon/program/code/simGuiHudTimer_p4.cpp 526310 6df1c6

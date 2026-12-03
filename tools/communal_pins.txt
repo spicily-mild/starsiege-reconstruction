@@ -80,3 +80,13 @@
 # @$xt$8StreamIO 460b60 / @$xt$9BitStream 460ae4 (2026-12-03, 150th; asked for esCSDelegate_p2): left out. With them the relink moved every
 # file after volstrm 0x562568 by -80 B and after 0x5cabec by a further -40 B (relink_triage: 1.45 M bytes differ): retail keeps a copy of
 # each in the engine range too, as with @$xt$8GWWindow above. This was also the cause of the failed batch relink of the 149th.
+# 151st (2026-12-03): the Vehicle::Order* type descriptors; without them vehicleOrders_p8 lays out Order+OrderGuard+OrderAttack (56+72+76 = 204 B) once p16b/p17b take the delinked pieces' place (retail bytes read at each address: name string and base pointer 0x47aba0)
+@$xt$13Vehicle@Order 47aba0
+@$xt$19Vehicle@OrderAttack 47abf0
+@$xt$22Vehicle@OrderFormation 4ad80c
+@$xt$18Vehicle@OrderGuard 4ad858
+# 151st: their vtables (20 B each, retail .data): p17b lays out Order@3 + OrderAttack@3 = 40 B without these (data step +40 at 0x6c93d8)
+@Vehicle@Order@3 6c6208
+@Vehicle@OrderAttack@3 6c621c
+@Vehicle@OrderFormation@3 6c93d8
+@Vehicle@OrderGuard@3 6c93ec

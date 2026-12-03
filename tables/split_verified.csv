@@ -444,6 +444,8 @@ recon/program/code/vehicleOrders_p9.cpp,vehicleOrders_p9.obj,0x4ac1f4,0x4ac4f4,,
 recon/program/code/vehicleOrders_p3.cpp,vehicleOrders_p3.obj,0x4ac4f4,0x4ac80c,,,1
 recon/program/code/vehicleOrders_p10.cpp,vehicleOrders_p10.obj,0x4ac80c,0x4ac884,,,1
 recon/program/code/vehicleOrders_p4.cpp,vehicleOrders_p4.obj,0x4ac884,0x4aca9c,,,1
+recon/program/code/vehicleOrders_p16b.cpp,vehicleOrders_p16b.obj,0x4aca9c,0x4acd9c,,,1
+recon/program/code/vehicleOrders_p17b.cpp,vehicleOrders_p17b.obj,0x4ace84,0x4ad060,0x6c93cc,0x6c93d8,1
 recon/program/code/vehicleOrders_p6.cpp,vehicleOrders_p6.obj,0x4ad648,0x4ad80c,,,1
 recon/program/code/helperSet_4ad8a0.cpp,helperSet_4ad8a0.obj,0x4ad8a0,0x4ad994,,,1
 recon/program/code/dropPod_x1.cpp,dropPod_x1.obj,0x4add4c,0x4adfbc,,,1
