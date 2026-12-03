@@ -59,7 +59,6 @@ addr,size,source,file,symbol
 0x4214d8,117,recon,PlayerManager,@MissionInfoEvent@$bctr$qqripxc
 0x421608,180,recon,PlayerManager,@PlayerInfoEvent@$bctr$qqriipxct3uc
 0x423234,29,twin,job11,J11P423234::step
-0x42d8f0,18,twin,job03,findInt_guess
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x45bc90,19,twin,job08,DustManager_g::onRemove

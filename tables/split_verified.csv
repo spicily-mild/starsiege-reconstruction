@@ -111,11 +111,10 @@ recon/program/code/aiManeuver_p7.cpp,aiManeuver_p7.obj,0x42af78,0x42af98,,,1
 recon/program/code/aiManeuver_p8.cpp,aiManeuver_p8.obj,0x42b44c,0x42b460,,,1
 recon/program/code/aiManeuver_p34.cpp,aiManeuver_p34.obj,0x42b460,0x42b700,,,1
 recon/program/code/aiManeuver_p47.cpp,aiManeuver_p47.obj,0x42c480,0x42cb64,,,1
-recon/program/code/aiManeuver_p14.cpp,aiManeuver_p14.obj,0x42d0e0,0x42d16c,,,1
-recon/program/code/aiManeuver_p43.cpp,aiManeuver_p43.obj,0x42d16c,0x42d698,,,1
-recon/program/code/aiManeuver_p25.cpp,aiManeuver_p25.obj,0x42d698,0x42d800,0x6b8fe8,0x6b9050,1
+recon/program/code/aiManeuver_p50.cpp,aiManeuver_p50.obj,0x42d078,0x42d800,0x6b8fa8,0x6b9050,1
 recon/program/code/aiManeuver_p10.cpp,aiManeuver_p10.obj,0x42d800,0x42d834,,,1
 recon/program/code/aiManeuver_p9.cpp,aiManeuver_p9.obj,0x42d834,0x42d880,,,1
+recon/program/code/aiManeuver_p49.cpp,aiManeuver_p49.obj,0x42d880,0x42d904,,,1
 recon/program/code/helperSet_42da08.cpp,helperSet_42da08.obj,0x42da08,0x42dafc,,,1
 recon/program/code/helperSet_42e960.cpp,helperSet_42e960.obj,0x42e960,0x42ea54,,,1
 recon/program/code/tank_p1a.cpp,tank_p1a.obj,0x42eed4,0x42f510,,,1

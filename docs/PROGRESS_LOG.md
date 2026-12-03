@@ -6704,3 +6704,4 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   swapped
   Lead after it: p44/p45 spelled pi `3.14159265358979`, a different double in the literal pool (0x...2D11 vs retail 0x400921FB54442D18, seen as garbage instructions after `ret`); `M_PI` from <math.h> -> p44 98.4%, p45 98.5% strict, both 100% -S (registers only, C117).
 - aiman13 2026-12-02: AI pilot run 7: p47 0x42c480 exact and swapped (1,764 B); p48 0x42b700 at 78.3 percent strict
+- 147th: aiman14 run 8b: aiManeuver_p49 0x42d880-0x42d904 (statics, push/clear, init/exit, communal find) exact and swapped; ALL CHECKS PASSED

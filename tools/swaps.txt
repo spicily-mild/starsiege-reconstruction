@@ -870,7 +870,7 @@ recon/program/code/esBeamRenderImage_p6.cpp 493a98
 recon/program/code/esBeamRenderImage_p8.cpp 493aa0
 recon/program/code/aiManeuver_p10.cpp 42d800
 recon/program/code/aiManeuver_p13.cpp 426710
-recon/program/code/aiManeuver_p14.cpp 42d0e0
+recon/program/code/aiManeuver_p50.cpp 42d078 6b8fa8
 recon/program/code/simGuiSquadController.cpp 50368c 6db674
 recon/program/code/missionBrief_p2.cpp 552f78
 recon/program/code/simGuiEncyList_p1.cpp 507f60
@@ -1151,7 +1151,6 @@ recon/program/code/introDelegate.cpp 540824 6e5ea0
 recon/program/code/loadingDelegate.cpp 540af4 6e5ec4
 recon/program/code/vehLabDelegate.cpp 540d68 6e5f08
 recon/program/code/vehDepotDelegate_p2.cpp 541260 6e60c8
-recon/program/code/aiManeuver_p25.cpp 42d698 6b8fe9
 recon/program/code/aiManeuver_p26.cpp 426310
 recon/program/code/aiManeuver_p27.cpp 42a30c
 recon/program/code/aiManeuver_p28.cpp 42a574
@@ -1165,5 +1164,5 @@ recon/program/code/aiManeuver_p34.cpp 42b460
 recon/program/code/aiManeuver_p36.cpp 42752c
 recon/program/code/aiManeuver_p38.cpp 427d30
 recon/program/code/aiManeuver_p40.cpp 428d34
-recon/program/code/aiManeuver_p43.cpp 42d16c
 recon/program/code/aiManeuver_p47.cpp 42c480
+recon/program/code/aiManeuver_p49.cpp 42d880
