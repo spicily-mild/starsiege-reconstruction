@@ -7,8 +7,7 @@ if (argc != 2)
    return (char *)this + 0xe;
 }
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
-   PlayerManager::PlayerRep *rep = p->findClient(atoi(argv[1]));
+   PlayerManager::PlayerRep *rep = findPlayerManager(manager)->findClient(atoi(argv[1]));
    if (rep && rep->playerObj)
       sprintf((char *)this + 0xe, "%d", rep->playerObj->getId());
    else

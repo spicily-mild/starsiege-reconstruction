@@ -880,7 +880,7 @@ public:
    void   aiArtilleryFired(int shell);   // 0x4798f4 (veh4 GUESS 0.3: ArtilleryFired script event)
    int    getUnk1fc();                   // 0x479ed4 (veh4 GUESS 0.1)
    int    getNetFlags();                 // 0x47a068 (veh4 GUESS 0.3: 1..3 | 4)
-   void   clearAmmo(int a, int b);       // 0x47a090 (veh4 GUESS 0.3: empties the weapons, the +0xa04 and +0x9c8 objects)
+   void   clearAmmo();                   // 0x47a090 (veh4 GUESS 0.3: empties the weapons, the +0xa04 and +0x9c8 objects; no arguments: retail writes edx/ecx before any read, callers 0x46b44e and 0x4a8e8d pass only eax; was (int a, int b), 161st)
    void   sub_46d208(int a);             // 0x46d208 (veh4 GUESS 0.1: called with 0x18 on the server)
    void   addIgnoredId(int id);          // 0x479edc (veh4 GUESS 0.3: id 0 clears the list; an id that is the current target drops the target through an attack-order event)
    void   removeIgnoredId(int id);       // 0x479ff0 (veh4 GUESS 0.3)

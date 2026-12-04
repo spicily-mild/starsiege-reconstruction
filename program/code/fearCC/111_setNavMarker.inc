@@ -15,7 +15,7 @@ if (argc != 3 && argc != 4)
    nm->setEnabled(c == '1' || c == 't' || c == 'T');
    if (argc == 4)
    {
-      PlayerManager *pmx = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      PlayerManager *pmx = findPlayerManager(manager);
       if (argv[3][0] == '-' && pmx->clients.begin() != pmx->clients.end())
       {
          for (PlayerRep **it = pmx->clients.begin(); it != pmx->clients.end(); it++)

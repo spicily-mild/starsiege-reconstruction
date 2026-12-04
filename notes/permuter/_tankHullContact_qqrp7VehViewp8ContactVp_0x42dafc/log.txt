@@ -1,0 +1,4 @@
+start _tankHullContact_qqrp7VehViewp8ContactVp_0x42dafc: exact False, same size False, -S 97.0%, raw 66.1%
+round 1: 54 candidates
+  better: name_cond  exact False same size True -S 96.2 raw 65.5
+round 2: 159 candidates

@@ -1,6 +1,6 @@
 // order 069 getTeamAvgPing, retail 0x4b4e37, 409 B (copies the client Vector (0x423500 = Vector copy ctor, 0x4234b4 = dtor) and averages ping +0xb4 of the clients of one team mask)
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *p = findPlayerManager(manager);
    if (argc != 2 || !p)
    {
       con->printf("getTeamAvgPing( id );");

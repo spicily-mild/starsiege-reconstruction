@@ -1,7 +1,7 @@
 // order 125 cdAudioCycle, retail 0x4b970d, 533 B. Each argument is a track number or a registered name (cdTrackNames, case 124).
 if (argc >= 2)
 {
-   PlayerManager *cdpm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *cdpm = findPlayerManager(manager);
    if (cdpm)
    {
       CDAudioCommandEvent ev;

@@ -1,13 +1,15 @@
 // order 030 damageDetail (id 19), retail 0x4b15e4, 254 B: for every Vehicle of the manager (SimSetIterator, out-of-line as in retail) with
 // flags5d8 bit 1 set, Damage::dumpContains(con, vehicle->manager) on the Vehicle +0x234 object (esDamage.h Damage::dumpContains, 0x46375c).
-// NOT CALLED YET: vehicle_p.h's struct Damage/ESDamage has no dumpContains and esDamage.h's Damage clashes with it; SimObject::manager is private: header request.
+// fc_dump: called through a STAND-IN free function (register convention eax=this, edx=con, ecx=mgr = Damage::dumpContains 0x46375c; the mangled name is wrong until the
+// header request 'vehicle_p.h Damage view: add void dumpContains(CMDConsole *, SimManager *)' is done). WAS: NOT CALLED YET: vehicle_p.h's struct Damage/ESDamage has no dumpContains and esDamage.h's Damage clashes with it; SimObject::manager is private: header request.
 {
+   extern void dmg_dumpContains(Damage *d, CMDConsole *c, SimManager *m);   // STAND-IN 0x46375c
    for (SimSetIterator it(manager); *it; ++it)
    {
       Vehicle *veh = dynamic_cast<Vehicle *>(*it);
-      if (veh && veh->flags5d8.test(1))
+      if (veh && veh->isFlagged())
       {
-         // veh->obj234.dumpContains(con, veh->manager);
+         dmg_dumpContains(&veh->obj234, con, veh->getManager());
       }
    }
    break;

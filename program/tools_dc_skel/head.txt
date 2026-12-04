@@ -1,0 +1,21 @@
+// Reconstruction (dc_skel, 2026-12-03): DatPlugin::consoleCallback, retail 1.000 0x41092c-0x4188d4 (ONE function of 32,680 B).
+// SKELETON: the head and the case labels in retail SOURCE (address) order; every case body is an include file datCC/NNN_name.inc
+// (NNN = source order of recon/notes/datplug_cases_2026-12-03.csv). Stubs are `break;`. How to score a case: datCC/README.txt.
+// Names of the commands: the addCommand(id, "name") calls of DatPlugin::init (DatPlugin_p1.cpp, 1.000 ids). Other names are GUESSES.
+// Head from retail 0x41092c: no manager locals (unlike ESBasePlugin): this=eax->esi, console=edx [ebp-4], id=ecx, argc [ebp+8]->ebx,
+// argv [ebp+0xc]; frame 0x6a0 B (locals of the bodies); `cmp ecx,0x78; ja default; jmp [ecx*4+0x410950]`. Default 0x418881 returns "".
+// NOT a swap candidate until every case is written (frame size, registers and literal order are function-wide).
+#include <grdBlock.h>
+#include <grdFile.h>
+#include <simAction.h>
+#include "code/datCC/standins.h"
+#include <string.h>
+#include <stdlib.h>
+
+const char *DatPlugin::consoleCallback(CMDConsole *con, int id, int argc, const char *argv[])
+{
+   switch (id)
+   {
+@CASES@   }
+   return 0;
+}

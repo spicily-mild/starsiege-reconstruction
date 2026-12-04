@@ -6,7 +6,7 @@ if (argc != 2)
    break;
 }
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *p = findPlayerManager(manager);
    Vector<PlayerManager::PlayerRep *> *list = &p->clients;
    int index = atoi(argv[1]);
    if (index < 0 || list->size() <= index)

@@ -24,7 +24,7 @@ if (argc != 3)
    Vehicle *veh = dynamic_cast<Vehicle *>(obj);
    if (veh)
    {
-      PlayerManager *tpm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      PlayerManager *tpm = findPlayerManager(manager);
       PlayerManager::PlayerRep *rep = tpm->findClient(veh);
       if (rep)
       {

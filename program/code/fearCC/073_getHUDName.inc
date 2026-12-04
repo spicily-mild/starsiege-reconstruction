@@ -1,7 +1,8 @@
 // order 073 getHUDName, retail 0x4b534a, 395 B (type bits 0x4200 = vehicle kinds: Vehicle::sub_46fca4(-1); bit 0x1000 = shape: StaticShape::sub_454a78(-1))
 if (argc == 2)
 {
-   SimObject *obj = manager->findObject(atoi(argv[1]));
+   int objId = atoi(argv[1]);   // fc_int2: retail keeps the id in a local
+   SimObject *obj = manager->findObject(objId);
    if (obj)
    {
       if (obj->getType() & 0x4200)

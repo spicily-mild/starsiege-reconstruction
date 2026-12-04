@@ -23,7 +23,7 @@ const char *componentTypeLabel(unsigned mask);   // 0x419278 (compType_p1.cpp; w
 
 // 0x47a090 (GUESS name Vehicle::clearAmmo): sets the ammunition of every weapon (+0x1a0, +0x1a8) to 0, resets the +0xa04 object and the +0x9c8 object, and on the
 // server queues an update
-void Vehicle::clearAmmo(int a, int b)
+void Vehicle::clearAmmo()
 {
    if (weapons)
    {

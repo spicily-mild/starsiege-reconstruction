@@ -1,6 +1,6 @@
 // order 071 getTeamDeaths, retail 0x4b5129, 345 B (as getTeamKills with deaths +0xac; retail's usage text is "getTeamKills( id );", a copy-and-paste slip kept as is)
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *p = findPlayerManager(manager);
    if (argc != 2 || !p)
    {
       con->printf("getTeamKills( id );");

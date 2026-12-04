@@ -5,8 +5,7 @@ if (argc != 2 || SimGame::get()->getManager(SimGame::SERVER) != manager)
    break;
 }
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
-   PlayerManager::PlayerRep *rep = p->findClient(atoi(argv[1]));
+   PlayerManager::PlayerRep *rep = findPlayerManager(manager)->findClient(atoi(argv[1]));
    if (rep)
       strcpy((char *)this + 0xe, rep->address);
    else

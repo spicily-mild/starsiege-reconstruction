@@ -26,7 +26,7 @@ if (argc < 2)
       else
          setHostility(team, other, 1);
    }
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *p = findPlayerManager(manager);
    SimMessageEvent *ev = new SimMessageEvent;
    ev->message = 10;
    p->processEvent(ev);

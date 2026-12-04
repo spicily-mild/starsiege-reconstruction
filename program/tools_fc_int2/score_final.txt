@@ -1,0 +1,74 @@
+DIFF 71.1%
+@ESBasePlugin@consoleCallback$qqrp10CMDConsoleiippxc  compiled 47228 B (12078 insns) | retail 4afd38, 47668 B (12164 insns)  similarity 71.1%
+xt   Vehicle                                  at +0x44d0: instruction not paired with retail (in a hunk)
+@ESBasePlugin@consoleCallback$qqrp10CMDConsoleiippxc: ours 47228 B, table at +0x16a, 167 entries, bias 0 | retail 0x4afd38: 47668 B, table 0x4afe7d, 167 entries, bias 0
+names: 164 addCommand calls of recon/program/code/fearPlugin.cpp (1.000 ids)
+values         command                retail   ours  verdict equal instr
+5              getPosition               789    761  DIFF     83.6%
+6              setPosition              1516   1420  DIFF     93.5%
+11             warpObject                451    427  DIFF     90.6%
+13             tagGetString              166    150  DIFF     88.9%
+18             damage                    254    216  DIFF     80.0%
+19             damageDetail              254    216  DIFF     80.0%
+20             dropPod                   826    805  DIFF     91.7%
+21             setDropPodParams          699    691  DIFF     92.9%
+30             GoToShellRes              381    364  DIFF     96.6%
+31             GoToSimRes                557    581  DIFF     95.5%
+32             ForceToShellRes           222    205  DIFF     94.4%
+33             record                    493    480  DIFF     88.6%
+34             fadeEvent                 751    799  DIFF     92.3%
+35             ffEvent                  1231   1265  DIFF     94.7%
+36             editWG                    497    489  DIFF     88.9%
+39             toggleFPS                  43     43  SIZE=    53.8%
+44             getMarkerName             199    189  DIFF     90.6%
+45             getObjectName             105    100  DIFF     89.7%
+46             getObjectId               111    106  DIFF     90.6%
+48             getTeam                   575    582  DIFF     95.9%
+49             getTeamNameFromTeamId      88     76  DIFF     91.3%
+50             getTeamColorFromBits      109     97  DIFF     93.3%
+51             getTeamBitsFromColor      137    147  DIFF     97.6%
+52             setTeam                   698    685  DIFF     89.8%
+60             getDistance               324    318  DIFF     83.6%
+61             getGroupDistance         1550   1530  DIFF     77.1%
+62             randomInt                 290    278  DIFF     91.5%
+63             randomfloat               275    263  DIFF     90.8%
+66             damageArea                688    682  DIFF     98.2%
+67             reloadObject              211    212  DIFF     97.8%
+71             messageBox                390    388  DIFF     95.4%
+74             isSafe                    308    306  DIFF     92.9%
+76             setNavMarker              774    778  DIFF     96.9%
+87             getDate                   118    109  DIFF     79.5%
+90             setHostile                582    582  SIZE=    99.3%
+93             getFancyDeathMessage      664    661  DIFF     96.0%
+95             strlen                     75     57  DIFF     78.3%
+96             strAlign                  360    372  DIFF     92.8%
+101            playAnimSequence          352    364  DIFF     93.5%
+102            stopAnimSequence          285    297  DIFF     91.5%
+103            setAnimSequence           223    207  DIFF     85.0%
+104            isGroupDestroyed          644    643  DIFF     78.7%
+112            SquadVictoryYell          124    124  SIZE=    93.1%
+113            squawkEnabled             189    190  DIFF     92.7%
+114            squawkChatEnabled          51     50  DIFF    100.0%
+118            setGameInfo               168    156  DIFF     95.7%
+119,120,121    Pick                      422    425  DIFF     99.1%
+123            copyVolToDisk             131    126  DIFF     92.5%
+124            flushVolFromDisk          131    126  DIFF     92.5%
+125            loadMissionSoundVolume     52     47  DIFF     86.7%
+127            cdAudioCycle              533    533  SIZE=    99.2%
+131            cdAudioGetVolume           35     32  DIFF     87.5%
+137            PreLoadExplosionTables    247    235  DIFF     87.1%
+139            roundingErrorTest         246    246  SIZE=    92.5%
+142            isMultiplayer              30     30  SIZE=    85.7%
+145            lockUserInput             304    282  DIFF     82.1%
+146            getVehicleNavMarkerLoc    316    308  DIFF     90.4%
+147            getVehicleNavMarkerId     222    219  DIFF     98.3%
+148            dist                      270    267  DIFF     98.5%
+149            stopPlayerVehicle         231    228  DIFF     92.9%
+152            heapCheck                  76     73  DIFF     89.5%
+154            getCurrentTargetID        222    219  DIFF     98.3%
+155            getShieldDirStr           212    209  DIFF     98.2%
+161            getWindowTitle             43     31  DIFF     75.0%
+164            regOk                     597    542  DIFF     82.0%
+165            checkDiskFreeSpace        420    418  DIFF     94.6%
+166            createSSMutex              47     51  DIFF     92.3%
+cases 159 (retail distinct bodies, default aside): EXACT 92 of 159 present; 0 missing; bytes in EXACT cases 22012 of 46596 (47.2%)

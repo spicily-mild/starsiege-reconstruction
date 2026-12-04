@@ -1,0 +1,11 @@
+start _SimGui_HudMtrAimReticle_drawNavPoint_qq_0x51d428: exact False, same size False, -S 41.0%, raw 21.6%
+round 1: 203 candidates
+  better: swap_cmp  exact False same size False -S 41.0 raw 21.7
+  better: swap_cmp  exact False same size False -S 41.0 raw 21.8
+  better: swap_cmp  exact False same size False -S 41.1 raw 21.5
+  better: swap_decls  exact False same size False -S 41.7 raw 22.9
+  better: reverse_if  exact False same size False -S 47.9 raw 26.3
+  better: name_cond  exact False same size False -S 68.5 raw 21.5
+round 2: 605 candidates
+  better: name_cond+swap_cmp  exact False same size False -S 68.6 raw 21.7
+  better: name_cond+swap_decls  exact False same size False -S 69.0 raw 22.8

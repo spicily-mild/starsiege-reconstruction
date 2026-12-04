@@ -24,10 +24,13 @@ if (argc > 1)
 {
    strcpy(name, argv[1]);
    int n = 0;
-   for (char *p = name; (int)strlen(name) > n; n++, p++)
+   char *p = name;
+   while ((int)strlen(name) > n)
    {
       if (*p == '\\' || *p == ' ')
          *p = '_';
+      n++;
+      p++;
    }
 }
 else

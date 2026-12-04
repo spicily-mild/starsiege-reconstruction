@@ -8,14 +8,22 @@ if (argc == 2 && serverManager)
       SimSet *set = dynamic_cast<SimSet *>(obj);
       if (set)
       {
-         // retail walks the group inline (a copy of the set pointer and the begin pointer, the entry of SimSetIterator without its stack; cond: it == end ? 0 : *it)
-         SimSet *grp = set;
-         SimSet::iterator it = set->begin();
-         for (; (it == grp->end() ? (SimObject *)0 : *it); it++)
+         // retail walks the group inline: SimSetIterator's Entry {set, itr} on the stack frame, operator* = (stack.empty() ? 0 : ...) reduced to itr == end ? 0 : *itr
+         // (reconstruction; the struct is a local stand-in for the inlined iterator, name GUESS 0.3)
+         struct SetCursor
          {
-            if ((*it)->getType().test(0x10200))
+            SimSet *set;
+            SimSet::iterator itr;
+            SetCursor(SimSet *s) : set(s), itr(s->begin()) {}
+            SimObject *operator++() { return set->end() == ++itr ? (SimObject *)0 : *itr; }
+            SimObject *operator*() { return itr == set->end() ? (SimObject *)0 : *itr; }
+         };
+         SetCursor c(set);
+         for (; *c; ++c)
+         {
+            if ((*c)->getType().test(0x10200))
             {
-               itoa((*it)->getId(), (char *)this + 0xe, 10);   // retBuf (header request: named member)
+               itoa((*c)->getId(), (char *)this + 0xe, 10);   // retBuf (header request: named member)
                return (char *)this + 0xe;
             }
          }

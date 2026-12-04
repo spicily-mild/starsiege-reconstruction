@@ -10,7 +10,7 @@ if (argc != 2)
    break;
 }
 {
-   PlayerManager *playerMgr = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *playerMgr = findPlayerManager(manager);
    if (playerMgr)
       playerMgr->missionEndNotify(argv[1]);
 }

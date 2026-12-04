@@ -9,8 +9,9 @@
    char serverName[0x400];  // GUESS size: retail buffer at [ebp-0xd98]
    strcpy(serverName, argv[1]);
    int nameLen = (int)strlen(serverName);
-   int ci = 0;
-   for (char *cp = serverName; ci < nameLen; ci++, cp++)
+   char *cp;
+   int ci;
+   for (ci = 0, cp = serverName; ci < nameLen; ci++, cp++)
       *cp = toupper(*cp);
    int noPlayers = 5;
    if (argc > 2)

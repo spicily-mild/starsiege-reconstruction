@@ -118,6 +118,14 @@ BYTE PlayerManager::chooseTeam(BYTE team)
 // stand-in names there replaced by Sfx::Manager::play, DustManager::get/clearPools, focusControl, gSaveGame.flag16f0)
 
 // reconstruction (retail 1.000, 0x41e00c, 6,660 B). Name: retail (vtable override). Structure from Tribes' sibling.
+// pm_rest model (2026-12-03, probes in recon/program/tools_pm_rest/): retail keeps in registers the squad loop's `i` and `j` (ebp) and
+// `mate` (edi) and has PlayerAdd's `ev` and the CDAudio/preload indices on the stack (8 B less frame = i, j). Candidates are ranked by
+// weight; `i` of the squad loop (all its uses are strength-reduced into stack pointer temps, so only counter uses remain) falls under
+// the cut here. With `volatile` on PlayerAdd `ev` and the CDAudio `i` (NOT source: model only) plus early breaks for vehicleData and
+// vehicle: strict 85.9%; plus a real extra use of the squad `i` (it gets ebp): 87.2%. Legit forms: early break for vehicleDataSize/
+// vehicleData (this file): 78.4%; also the `vehicle` break registers `vehicle` (retail: stack). Remaining -S hunks (5) are four
+// "manager/Console loaded before vs after clients[i]->field" argument-order sites (tried: temp, (*c).id, this->manager, begin()+i)
+// and the ScoreColumnInfo/ScoreRowInfo case order.
 // OPEN (thirteenth session): register choice only (funcdiff -S 97.1%). BCC32 registers only the ~30 best-weighted candidates of
 // the whole function (BORLAND_QUIRKS C25), so the squad loop losing edi/ebp is decided by variables of other cases. Probes in
 // PROGRESS_LOG "thirteenth session": early `break`s for `rep->vehicleData`/`vehicle` move the ranking (-S 97.6%, 6,606 B) but
@@ -420,7 +428,8 @@ bool PlayerManager::processEvent(const SimEvent *event)
                manager->postCurrentEvent(ready);
                break;
             }
-            if (rep->vehicleDataSize && rep->vehicleData)
+            if (!rep->vehicleDataSize || !rep->vehicleData)
+               break;                    // early exit (pm_rest 2026-12-03: raises strict try_func 74.7% -> 78.4%; changes the C25 ranking)
             {
                Vehicle *vehicle = loadVehicleFromMemory(rep->vehicleDataSize, rep->vehicleData);
                if (vehicle)

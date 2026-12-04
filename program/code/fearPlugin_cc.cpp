@@ -84,7 +84,7 @@ void vehPlayAnim(SimObject *obj, int seq, char forward);   // 0x479640 (stand-in
 void vehStopAnim(SimObject *obj, int seq);                 // 0x479718 (stand-in)
 class ObjPos : public SimObject { public: char pad[0xbc - sizeof(SimObject)]; Point2F pos; };   // stand-in, typeid 0x4075e8 class unknown
 class NavHolder : public SimObject { public: char pad[0x68 - sizeof(SimObject)]; void *nav; };  // stand-in, typeid 0x41b388
-void dropNavMarker(void *nav, float x, float y);           // 0x4692b0 (stand-in)
+void dropNavMarker(void *nav, Point2F p);   // fc_int2: by-value Point2F (retail add esp,-8 + two stores), was (float,float)          // 0x4692b0 (stand-in)
 extern unsigned char sub_4194f0(unsigned char team);   // 0x4194f0 (old marker kind -> side code)
 void clearHostility(BYTE team); void setHostility(BYTE a, BYTE b, char on);
 void shapePlayAnim(SimObject *s, int seq, char forward);   // 0x4508a4

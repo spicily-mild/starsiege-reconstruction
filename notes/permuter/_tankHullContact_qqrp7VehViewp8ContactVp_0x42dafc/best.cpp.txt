@@ -1,0 +1,52 @@
+{
+   float pen;
+   float dist;
+   Point3F x;
+   m_cross(v->rec564->v44, *(Point3F *)c, &x);
+   dist = (float)fabs(d - m_dot(*n, x));
+   bool _pc1 = dist > v->rec564->limit50;
+   if (_pc1)
+      return false;
+   Point3F a, b, cc;
+   a.x = c->a.x; a.y = c->a.y; a.z = c->a.z;
+   b.x = c->b.x; b.y = c->b.y; b.z = c->b.z;
+   cc.x = c->c.x; cc.y = c->c.y; cc.z = c->c.z;
+   Point3F s;
+   v->sub_42e070(&s);
+   pen = (float)(fabs(m_dot(*n, a) * s.x) + fabs(m_dot(*n, b) * s.y) + fabs(m_dot(*n, cc) * s.z)) - dist;
+   if (pen < 0.0f)
+      return false;
+   v->flag1f4 = 1;
+   if (v->flags164.test(0x80))
+   {
+      v->v194.set(0, 0, 0);
+      v->v1b8.set(0, 0, 0);
+      *(TMat3F *)c = v->xf94;
+      return true;
+   }
+   SurfList list;
+   Point3F sg;
+   if (m_dot(a, *n) < 0.0f) sg.x = s.x; else sg.x = -s.x;
+   if (m_dot(b, *n) < 0.0f) sg.y = s.y; else sg.y = -s.y;
+   if (m_dot(cc, *n) < 0.0f) sg.z = s.z; else sg.z = -s.z;
+   Point3F p;
+   m_cross(sg, *(Point3F *)c, &p);
+   v->collide(&p, n);
+   p -= c->pos;
+   Point3F vel;
+   v->getVelocity(&p, &vel);
+   float k = m_dot(vel, *n);
+   vel.x -= k * n->x; vel.y -= k * n->y; vel.z -= k * n->z;
+   float m = -v->f180 * v->f170;
+   vel.x *= m; vel.y *= m; vel.z *= m;
+   v->applyImpulse(&p, &vel);
+   if (pen > 0.0f)
+   {
+      Point3F dl = *n;
+      float e = pen;
+      dl.x *= e; dl.y *= e; dl.z *= e;
+      v->v188 += dl;
+      c->pos += dl;
+   }
+   return true;
+}

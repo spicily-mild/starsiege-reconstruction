@@ -38,7 +38,7 @@ if (argc < 4 && argc != 5 && argc != 7)   // retail: argc < 4, argc != 5, argc !
    }
    if (!strcmp(argv[1], "0"))
    {
-      PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      PlayerManager *p = findPlayerManager(manager);
       if (p->clients.end() != p->clients.begin())
       {
          for (PlayerManager::PlayerRep **it = p->clients.begin(); it != p->clients.end(); it++)
@@ -59,7 +59,7 @@ if (argc < 4 && argc != 5 && argc != 7)   // retail: argc < 4, argc != 5, argc !
    else
    {
       int clientId = atoi(argv[1]);
-      PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      PlayerManager *p = findPlayerManager(manager);
       PlayerManager::PlayerRep *rep = p->findClient(clientId);
       if (!rep)
          break;

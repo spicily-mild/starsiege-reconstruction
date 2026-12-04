@@ -1,0 +1,99 @@
+case_values,command_1000_name_from_init,source_order(address order),retail_start,bytes,running_total_in_value_order(map of 2026-11-30),callees,strings
+104,newFormation,1,0x410b34,413,24963,"0x6b01ec, 0x6a6894, printf, 0x6ae168 +1",newFormation: formation name|newFormation: formation |
+105,inventoryComponentSet,2,0x410cd1,218,25181,"printf, 0x40fe7c, 0x6ae17c, getInventory +1",inventoryComponentSet: no sa|inventoryComponentSet(planet
+106,inventoryComponentAdju,3,0x410dab,218,25399,"printf, 0x40fe7c, 0x6ae17c, getInventory +1",inventoryComponentAdjust: no|inventoryComponentAdjust(pla
+107,inventoryWeaponSet,4,0x410e85,218,25617,"printf, 0x40fe7c, 0x6ae17c, getInventory +1","inventoryWeaponSet: no save |inventoryWeaponSet(planet, w"
+108,inventoryWeaponAdjust,5,0x410f5f,218,25835,"printf, 0x40fe7c, 0x6ae17c, getInventory +1",inventoryWeaponAdjust: no sa|inventoryWeaponAdjust(planet
+109,inventoryVehicleSet,6,0x411039,218,26053,"printf, 0x40fe7c, 0x6ae17c, getInventory +1","inventoryVehicleSet: no save|inventoryVehicleSet(planet, "
+110,inventoryVehicleAdjust,7,0x411113,224,26277,"printf, 0x40fe7c, 0x6ae17c, getInventory +1",inventoryVehicleAdjust: no s|inventoryVehicleAdjust(plane
+111,inventoryPilotSet,8,0x4111f3,348,26625,"printf, 0x40fe7c, getInventory, 0x6ae17c +3","inventoryPilotSet: no save g|inventoryPilotSet(planet, pi"
+112,inventoryList,9,0x41134f,441,27066,"printf, 0x6ae17c, getInventory","inventoryList: no save game |inventoryList(planet, compon"
+113,getPlanet,10,0x411508,27,27093,,
+115,addWeaponToPlanetSalva,11,0x411523,142,27376,"printf, 0x40fe7c, 0x6ae17c, addA",AddWeaponToSalvage: no save |AddWeaponToPlanetSalvage(wea
+114,addComponentToPlanetSa,12,0x4115b1,141,27234,"printf, 0x40fe7c, 0x6ae17c, addB",AddComponentToPlanetSalvage:|AddComponentToSalvage(compon
+117,addWeaponToStashSalvag,13,0x41163e,141,27658,"printf, 0x40fe7c, 0x6ae17c, addA",AddWeaponToStashSalvage: no |AddWeaponToStashSalvage(weap
+116,addComponentToStashSal,14,0x4116cb,141,27517,"printf, 0x40fe7c, 0x6ae17c, addB",AddComponentToStashSalvage: |AddComponentToStashSalvage(c
+42,defaultWeapons,15,0x411758,61,7084,0x6ae17c,
+43,defaultMountables,16,0x411795,62,7146,0x6ae17c,
+44,newTurret,17,0x4117d3,276,7422,"printf, 0x6ae17c, 0x443020, 0x448474 +2",newTurret: baseId
+45,turretBase,18,0x4118e7,503,7925,"printf, 0x6ae17c, 0x6a6894, 0x4484b8 +1",Must use 'newTurret turretId|turretBase: idTag shapeName 
+46,turretAI,19,0x411ade,157,8082,"printf, 0x6a6894, 0x4484b8",Must use 'newTurret turretId|turretAI: fireBayesNetName
+64,newBullet,20,0x411b7b,971,15858,"0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8",none
+63,newMissile,21,0x411f46,2010,14887,"0x6ae17c, 0x4108a0, 0x6ae168, m_sqrt_RealF +1",none
+65,newEnergy,22,0x412720,1005,16863,"0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8",none
+66,newBeam,23,0x412b0d,1215,18078,"0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8",none
+67,newMine,24,0x412fcc,1153,19231,"0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8",none
+68,newBomb,25,0x41344d,848,20079,"0x6ae17c, 0x4108a0, 0x6ae168, 0x671af8",none
+55,newWeapon,26,0x41379d,712,11386,"0x6ae17c, findWeaponData, 0x448474, 0x6b01ec +3",internal
+56,weaponInfo1,27,0x413a65,302,11688,"printf, 0x6ae17c",Give me all arguments dave.|must do newWeapon first
+57,weaponInfo2,28,0x413b93,124,11812,"printf, 0x6ae17c, 0x6ae168",Give me all arguments dave.|must do newWeapon first
+58,weaponMuzzle,29,0x413c0f,387,12199,"printf, 0x671af8, 0x6ae168",must do newWeapon first|none
+59,weaponGeneral,30,0x413d92,203,12402,"printf, 0x6ae168",must do newWeapon first
+60,weaponShot,31,0x413e5d,252,12654,"printf, 0x6ae168",must do newWeapon first|no room for more shots on th
+61,weaponAmmo,32,0x413f59,139,12793,0x6ae17c,
+62,weaponEnergy,33,0x413fe4,84,12877,"0x6ae17c, 0x6ae168",
+1,newHerc,34,0x414038,833,833,"0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5",
+2,hercBase,35,0x414379,226,1059,"0x6ae17c, 0x6ae168",
+3,hercPos,36,0x41445b,164,1223,"printf, 0x6ae168",must do newHerc first
+4,hercRot,37,0x4144ff,89,1312,0x6ae168,
+5,hercAnim,38,0x414558,87,1399,0x6ae168,
+6,hercFootprint,39,0x4145af,36,1435,0x6ae17c,
+7,hercCpit,40,0x4145d3,53,1488,0x6ae168,
+8,hercColl,41,0x414608,69,1557,0x6ae168,
+9,hercAI,42,0x41464d,255,1812,,
+21,newDrone,43,0x41474c,757,4461,"0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5",
+10,newTank,44,0x414a41,846,2658,"0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5",
+29,droneExplosion,45,0x414d8f,134,4595,"printf, 0x6ae168",no vehicle defined|droneExplosion allwaysFieryD
+47,vehiclePilotable,46,0x414e15,107,8189,printf,no vehicle defined
+"11,22",TankBase,47,0x414e80,213,2871,"0x6ae17c, 0x6ae168",
+"12,23",TankPos,48,0x414f55,160,3031,"printf, 0x6ae168",must do newTank first
+"13,24",TankRot,49,0x414ff5,114,3145,0x6ae168,
+14,TankCpit,50,0x415067,53,3198,0x6ae168,
+"15,25",TankColl,51,0x41509c,69,3267,0x6ae168,
+"16,26",tankAnim,52,0x4150e1,43,3310,0x6ae168,
+"17,27",tankSound,53,0x41510c,99,3409,0x6ae17c,
+"18,28",tankSlide,54,0x41516f,24,3433,0x6ae168,
+19,tankAI,55,0x415187,256,3689,,
+20,vehicleArtillery,56,0x415287,15,3704,,
+30,newFlyer,57,0x415296,787,5382,"0x6ae17c, 0x4670c0, 0x448474, 0x418f14 +5",
+31,FlyerBase,58,0x4155a9,213,5595,"0x6ae17c, 0x6ae168",
+32,FlyerPos,59,0x41567e,160,5755,"printf, 0x6ae168",must do newFlyer first
+33,FlyerRot,60,0x41571e,80,5835,0x6ae168,
+34,FlyerCpit,61,0x41576e,53,5888,0x6ae168,
+35,FlyerColl,62,0x4157a3,72,5960,0x6ae168,
+36,FlyerExhaust,63,0x4157eb,299,6259,"printf, 0x6ae17c, 0x6a6714","flyerExhaust(shapeT,shapeNT,"
+37,FlyerExhaustOffset,64,0x415916,147,6406,"0x6ae17c, 0x6ae168",
+38,FlyerAI,65,0x4159a9,255,6661,,
+39,FlyerNav,66,0x415aa8,159,6820,"printf, 0x6ae168",flyerNav: maxlean maxBank|must do new flyer first
+40,FlyerSound,67,0x415b47,188,7008,"printf, 0x6ae17c",flyerSound: startup shutdown|must do new flyer first
+41,translucentCockpit,68,0x415c03,15,7023,,
+49,newMountPoint,69,0x415c12,439,9336,"printf, 0x6ae17c, 0x418f30, 0x6a6714 +2",newMountPoint: vehicle alrea
+48,newHardPoint,70,0x415dc9,708,8897,"damagePartId, 0x6ae17c, 0x418e48, 0x6a6714 +1",
+51,hardPointDamage,71,0x41608d,21,9390,0x6ae168,
+50,hardPointSpecial,72,0x4160a2,33,9369,0x6ae17c,
+52,newHardPointExt,73,0x4160c3,761,10151,"damagePartId, 0x6ae17c, 0x418e48, 0x6a6714 +2",none
+53,newComponent,74,0x4163bc,288,10439,"damagePartId, 0x40dd3c, 0x6ae168, 0x6ae17c +1",NewComponent:: no id tag on 
+54,newConfiguration,75,0x4164dc,235,10674,"damagePartId, 0x40de24, 0x6ae168",
+97,newArmor,76,0x4165c7,337,23837,"0x6ae17c, 0x40d9d8, 0x6ae168, 0x4192dc",
+100,armorInfoSpecial,77,0x416718,125,23962,"0x6ae17c, 0x6ae168",
+94,newECM,78,0x416795,194,23178,"0x6ae17c, 0x40e8e4, 0x6ae168, 0x4192dc",
+96,newBattery,79,0x416857,128,23500,"0x6ae17c, 0x54d1a8, 0x6ae168, 0x4192dc",
+95,newThermal,80,0x4168d7,194,23372,"0x6ae17c, 0x40edf4, 0x6ae168, 0x4192dc",
+69,newMountable,81,0x416999,157,20236,"0x6ae17c, 0x448474, componentTypeFromName, 0x4192dc",
+"71,74,77,81,84,92,98,102",mountInfo1,82,0x416a36,360,20596,"printf, 0x6ae17c",mountableInfo1 shortNameTag |must do newWeapon first
+"72,75,78,82,85,93,99,103",mountInfo2,83,0x416b9e,388,20984,"printf, 0x6ae17c, 0x6ae168, getString",mountableInfo2 techLevel tec|must do newMountable first
+91,newCloak,84,0x416d22,224,22984,"0x6ae17c, 0x40fa04, 0x6ae168, 0x4192dc",
+73,newEngine,85,0x416e02,172,21156,"0x6ae17c, 0x40fc84, 0x6ae168, 0x4192dc",
+80,newReactor,86,0x416eae,231,21777,"0x6ae17c, 0x54d0e0, 0x6ae168, 0x4192dc",
+83,newShield,87,0x416f95,203,21980,"0x6ae17c, findShieldDefinition, 0x6ae168, 0x4192dc",
+86,newModulator,88,0x417060,128,22108,"0x6ae17c, findShieldModulatorDefinition, 0x6ae168, 0x4192dc",
+87,newAmplifier,89,0x4170e0,128,22236,"0x6ae17c, findShieldAmplifierDefinition, 0x6ae168, 0x4192dc",
+88,newCapacitor,90,0x417160,176,22412,"0x6ae17c, 0x40e420, componentTypeFromName, 0x6ae168 +1",
+101,newComputer,91,0x417210,588,24550,"0x6ae17c, 0x40e0f8, componentTypeFromName, 0x6ae168 +2",
+89,newBooster,92,0x41745c,198,22610,"0x6ae17c, 0x40dc44, componentTypeFromName, 0x6ae168 +1",
+90,newRepair,93,0x417522,150,22760,"0x6ae17c, 0x40f0a0, 0x6ae168, 0x4192dc",
+76,newSensor,94,0x4175b8,110,21266,"0x6ae17c, 0x54df08, 0x6ae168, 0x4192dc",
+79,sensorMode,95,0x417626,280,21546,0x6ae168,
+118,allowVehicle,96,0x41773e,1202,28860,"printf, 0x671af8, 0x6ae17c, 0x4670c0 +1",allowVehicle(<short name or |  keywords:
+119,allowComponent,97,0x417bf0,1341,30201,"printf, 0x671af8, 0x6ae17c, 0x4192a8 +1",allowComponent(<short name o|  keywords:
+120,allowWeapon,98,0x41812d,1876,32077,"printf, 0x671af8, 0x6ae17c, findWeaponData +1",allowWeapon(<short name or k|  keywords:

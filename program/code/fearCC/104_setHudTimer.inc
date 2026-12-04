@@ -1,19 +1,18 @@
 // order 104 setHudTimer, retail 0x4b7dba, 715 B (HudTimerEvent: simGuiHudTimerEvent.h; names of locals GUESS 0.3)
-// NEEDS: HudTimerEvent default constructor (retail inlines: type 0x46a, slot = 7, label[0] = 0) = header request; address 0x275 = PlayerManagerId
+// HudTimerEvent's inline default ctor is in simGuiHudTimerEvent.h already (155th C6); fc_dump: loop is a for (retail jumps to the test), not a do-while; address 0x275 = PlayerManagerId
 if (argc != 5 && argc != 6)
 {
    globalConsole->printf("setHudTimer: elapse direction header timerSet [playerId]");
    break;
 }
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *p = findPlayerManager(manager);
    Vector<PlayerManager::PlayerRep *> &clients = p->clients;
    bool single = argc == 6;
    int id;
-   int i = 0;
    if (single)
       id = atoi(argv[5]);
-   do
+   for (int i = 0; i < clients.size(); i++)
    {
       if (!single)
          id = clients[i]->id;
@@ -31,8 +30,9 @@ if (argc != 5 && argc != 6)
             ev->countUp = 1;
       }
       strcpy(ev->label, argv[3]);
+      int len = strlen(argv[4]);
       ev->slot = 0;
-      for (int k = 0; k < (int)strlen(argv[4]); k++)
+      for (int k = 0; k < len; k++)
       {
          switch (argv[4][k])
          {
@@ -46,7 +46,6 @@ if (argc != 5 && argc != 6)
       manager->postCurrentEvent(ev);
       if (single)
          break;
-      i++;
-   } while (i < clients.size());
+   }
 }
 break;

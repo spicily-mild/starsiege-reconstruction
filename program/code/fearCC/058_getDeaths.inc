@@ -2,8 +2,8 @@
 // (findClient(SimObject *), cast typeid 0x40246c -> 0x40764c, Vehicle). Retail copies argv[1] into a frame temporary before atoi: the argument of an
 // inline helper in the 1999 source (not reproducible in a case body; the spill hunks of the score are that).
 {
-   PlayerManager *playerMgr = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
-   if (argc != 2 || !playerMgr)
+   PlayerManager *playerMgr = findPlayerManager(manager);
+   if (argc != 2)   // fc_int2: retail tests only argc here
    {
       con->printf("getDeaths( id );");
       return "0";
@@ -13,7 +13,10 @@
    if (objId < 0xc00)
       rep = playerMgr->findClient(objId);
    else
-      rep = playerMgr->findClient(dynamic_cast<Vehicle *>(manager->findObject(objId)));
+      {
+      Vehicle *veh = dynamic_cast<Vehicle *>(manager->findObject(objId));   // fc_int2: retail stores the cast result in a frame temp
+      rep = playerMgr->findClient(veh);
+   }
    if (!rep)
       return "0";
    sprintf((char *)this + 0xe, "%d", rep->deaths);

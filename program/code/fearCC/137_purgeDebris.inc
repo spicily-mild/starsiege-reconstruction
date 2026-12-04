@@ -12,7 +12,7 @@ for (int w = 1; w <= 2; w++)
       for (int i = 0; i < mgr->size(); i++)
       {
          SimObject *obj = (*mgr)[i];
-         if (!dynamic_cast<SimDebrisCloud *>(obj) && !dynamic_cast<SimExplosionCloud *>(obj) && obj->getType().test(0x40000000))
+         if (!dynamic_cast<SimDebrisCloud *>(obj) && !dynamic_cast<SimExplosionCloud *>(obj) && (obj->getType() & 0x40000000))
          {
             mgr->unregisterObject(obj);
             delete obj;

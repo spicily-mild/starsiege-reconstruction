@@ -1137,7 +1137,7 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                if (!veh)
                   Console->printf("ERROR --- VIOLATE only works on vehicles");
                else
-                  ((Vehicle *) obj)->clearAmmo(0, 0);   // retail passes only `this` (eax) = the first findObject result; the (int,int) of vehicle_p.h is a guess
+                  ((Vehicle *) obj)->clearAmmo();   // retail passes only `this` (eax) = the first findObject result (no arguments, 161st)
             }
             else
                Console->printf("violate(%vehicle); causes %vehicle to shutdown, lose ammo, and other bad stuff");

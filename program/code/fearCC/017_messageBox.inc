@@ -12,6 +12,7 @@ if (argc != 3 && argc != 4)
    con->printf("messageBox( id, mesg ); - id of 0 implies broadcast");
    return "false";
 }
+PlayerManager::PlayerRep *rep;   // fc_int2: declared first (retail slot [ebp-0xe0] above excl [ebp-0xe1])
 bool excl = false;
 if (argc == 4)
    excl = !stricmp(argv[3], "true");
@@ -21,11 +22,12 @@ if (target == 0)
    serverPM->sendPriorityMessage(argv[2], 0xf, 0, excl);
    break;
 }
-PlayerManager::PlayerRep *rep;
 if (target < 0xc00)
    rep = serverPM->findClient(target);
-else
-   rep = serverPM->findClient(dynamic_cast<Vehicle *>(manager->findObject(target)));
+{
+   Vehicle *veh = dynamic_cast<Vehicle *>(manager->findObject(target));   // fc_int2: retail stores the cast result in [ebp-0xf0]
+   rep = serverPM->findClient(veh);
+}
 if (!rep)
    return "false";
 serverPM->sendPriorityMessage(argv[2], 0, rep->id, excl);

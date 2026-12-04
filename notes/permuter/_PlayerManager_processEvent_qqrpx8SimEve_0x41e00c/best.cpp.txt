@@ -1,0 +1,462 @@
+{
+   Vehicle * mate;
+   switch (event->type)
+   {
+      case SimCameraOrbitEventType:
+         return onSimCameraOrbitEvent((const SimCameraOrbitEvent *) event);
+      case SimCameraEasyEventType:
+         return onSimCameraEasyEvent((const SimCameraEasyEvent *) event);
+      case SimMessageEventType:
+      {
+         int msg = ((const SimMessageEvent *) event)->message;
+         switch (msg & 0xffff)
+         {
+            case 0xe:
+            {
+               char path[256];
+               setGuiFlags(true, false);
+               SimResource::get(manager)->getFullPath(gMissionBriefInfo->debriefCinematic, path);
+               stopShellMusic();
+               Console->setVariable("$temp", path);
+               Console->setBoolVariable("$Gui::playingPreDebriefCin", true);
+               Console->evaluate("playDemo($temp);", true);
+               return true;
+            }
+            case 0xd:
+               if (((msg & ~0xffff) >> 16) == messageCounter)
+                  exitToShell(false);
+               return true;
+            case 0xc:
+               Console->evaluate("forceToDebrief(*IDSTR_PLAYER_KILLED);", true);
+               return true;
+            case HostilitiesChangedEventType:
+               if (gHostilitiesChanged)
+               {
+                  for (int i = 0; i < clients.size(); i++)
+                     HostilitiesChangedEvent::post(manager, clients[i]->id);
+                  gHostilitiesChanged = false;
+               }
+               break;
+            case 7:
+               if (flag4a5)
+               {
+                  flag4a5 = false;
+                  sendScoreInfoRequest(0);
+               }
+               break;
+            case 5:
+            {
+               Console->printf("automatic shutdown in 30 seconds");
+               for (int i = 0; i < clients.size(); i++)
+               {
+                  char buf[512];
+                  sprintf(buf, "kick(%d, \"%s\");", clients[i]->id, SimTagDictionary::getString(IDSTR_SERVER_RESET));
+                  Console->printf("kicking %d", clients[i]->id);
+                  Console->evaluate("focusServer();", false);
+                  Console->evaluate(buf, true);
+               }
+               break;
+            }
+            case 6:
+               Console->evaluate("quit();", true);
+               break;
+            case 0:
+               missionReset();
+               break;
+            case 3:
+               if (((msg & ~0xffff) >> 16) == missionSequence)
+                  missionEnd();
+               break;
+            case 1:
+               if (((msg & ~0xffff) >> 16) == missionSequence)
+               {
+                  char buf[256];
+                  const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_END_WARN);
+                  sprintf(buf, fmt, 60);
+                  broadcastSound(manager, 0xf, 0, buf, IDCV_60SEC_WARN);
+               }
+               break;
+            case 2:
+               if (((msg & ~0xffff) >> 16) == missionSequence)
+               {
+                  char buf[256];
+                  const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_END_WARN);
+                  sprintf(buf, fmt, 30);
+                  broadcastSound(manager, 0xf, 0, buf, IDCV_30SEC_WARN);
+               }
+               break;
+            case 4:
+               enterWaitRoom();
+               break;
+            case 8:
+               showPriorityMessageDialog();
+               break;
+            case 9:
+               for (int i = 0; i < clients.size(); i++)
+                  if (clients[i]->playerObj)
+                  {
+                     manager->unregisterObject(clients[i]->playerObj);
+                     delete clients[i]->playerObj;
+                     clients[i]->playerObj = NULL;
+                  }
+               break;
+         }
+         break;
+      }
+      case HudMapViewOffsetEventType:
+      {
+         const HudMapViewOffsetEvent *ev = (const HudMapViewOffsetEvent *) event;
+         setMapViewOffset(ev->offset);
+         break;
+      }
+      case PlayerAddEventType:
+      {
+         const PlayerAddEvent *ev = (const PlayerAddEvent *) event;
+         PlayerRep *rep = new PlayerRep;
+         rep->scores.alloc(numPlayerColumns);
+         rep->id = ev->pid;
+         strcpy(rep->name, ev->name);
+         strcpy(rep->squad, ev->name2);
+         if (Console->getBoolVariable("$pref::ChatCensor", false))
+         {
+            censorString(rep->name);
+            censorString(rep->squad);
+         }
+         rep->team = ev->byteValue;
+         rep->kills = ev->value1;
+         rep->deaths = ev->value2;
+         rep->ping = 0;
+         rep->playerObj = NULL;
+         rep->vehicleDataSize = 0;
+         rep->vehicleData = NULL;
+         clients.push_back(rep);
+         if (ev->pid != manager->getId())
+         {
+            char buf[256];
+            const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_JOINED);
+            sprintf(buf, fmt, rep->name);
+            chat41b59cSendDelayed(manager, manager->getId(), 0, buf, 0, 0);
+         }
+         wait_42055c(rep->id);
+         break;
+      }
+      case PlayerRemoveEventType:
+      {
+         int id = ((const PlayerRemoveEvent *) event)->pid;
+         for (Vector<PlayerRep *>::iterator i = clients.begin(); i != clients.end(); i++)
+            if ((*i)->id == id)
+            {
+               char buf[256];
+               const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_LEFT);
+               sprintf(buf, fmt, (*i)->name);
+               chat41b59cSendDelayed(manager, manager->getId(), 0, buf, 0, 0);
+               delete *i;
+               clients.erase(i);
+               break;
+            }
+         wait_4205d4(id);
+         break;
+      }
+      case PlayerSelectVehicleEventType:
+      {
+         const PlayerSelectVehicleEvent *ev = (const PlayerSelectVehicleEvent *) event;
+         setPlayerVehicle(ev->data, ev->dataSize, ev->vehicle);
+         break;
+      }
+      case PlayerInfoEventType:
+      {
+         const PlayerInfoEvent *ev = (const PlayerInfoEvent *) event;
+         PlayerRep *rep = findClient(ev->playerId);
+         if (rep)
+         {
+            if (!manager->isServer())
+               strcpy(rep->name, ev->name);
+            else
+               rep->name[0] = 0;
+            strcpy(rep->squad, ev->name2);
+            if (manager->isServer() && teamPlay)
+            {
+               if (teamMask() & ev->byteValue)
+                  rep->team = ev->byteValue;
+               else
+                  for (int i = 0; i < 4; i++)
+                     if ((1 << i) & teamMask())
+                     {
+                        rep->team = 1 << i;
+                        break;
+                     }
+            }
+            else
+               rep->team = ev->byteValue;
+            wait_4204f0(rep->id);
+            if (manager->isServer())
+            {
+               if (stricmp(ev->name, rep->name) || !ev->name || !ev->name[0])
+                  makeUniqueName(ev->name, rep->name);
+               if (rep->playerObj)
+                  rep->playerObj->sub_4692dc();
+               for (int i = 0; i < clients.size(); i++)
+               {
+                  PlayerRep *cl = clients[i];
+                  PlayerInfoEvent *pie = new PlayerInfoEvent(cl->id, rep->id, rep->name, rep->squad, rep->team);
+                  manager->postCurrentEvent(pie);
+               }
+            }
+         }
+         break;
+      }
+      case MissionEndNotifyEventType:
+      {
+         const MissionEndNotifyEvent *ev = (const MissionEndNotifyEvent *) event;
+         const char *msg;
+         int tag = SimTagDictionary::getDefine(manager, ev->message);
+         if (tag)
+            msg = SimTagDictionary::getString(manager, tag);
+         else
+            msg = ev->message;
+         if (msg)
+         {
+            SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
+            SimGui::PlayDelegate *del = dynamic_cast<SimGui::PlayDelegate *>(canvas->getDelegate());
+            Console->setVariable("Dlg::Exit", msg);
+            if (del)
+               del->onEscape();
+         }
+         break;
+      }
+      case MissionInfoEventType:
+      {
+         const MissionInfoEvent *ev = (const MissionInfoEvent *) event;
+         setCurMission(ev->name);
+         wait_4206ac();
+         break;
+      }
+      case GameStatusEventType:
+      {
+         const GameStatusEvent *ev = (const GameStatusEvent *) event;
+         missionStartRun = true;
+         break;
+      }
+      case GameInfoEventType:
+      {
+         const GameInfoEvent *ev = (const GameInfoEvent *) event;
+         setText(ev->text);
+         break;
+      }
+      case PlayerSuicideEventType:
+      {
+         const PlayerSuicideEvent *ev = (const PlayerSuicideEvent *) event;
+         for (int i = 0; i < clients.size(); i++)
+            if (clients[i]->id == ev->playerId && clients[i]->playerObj)
+            {
+               clients[i]->playerObj->sub_477ac8();
+               clearNotify(clients[i]->playerObj);
+               manager->unregisterObject(clients[i]->playerObj);
+               delete clients[i]->playerObj;
+               clients[i]->playerObj = NULL;
+            }
+         break;
+      }
+      case PlayerReadyEventType:
+      {
+         const PlayerReadyEvent *ev = (const PlayerReadyEvent *) event;
+         if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+            onPlayerReady(ev);
+         else
+         {
+            PlayerRep *rep = findClient(ev->playerId);
+            if (rep)
+            {
+               rep->ready = ev->ready;
+               wait_4203f0(rep->id, ev->value);
+            }
+         }
+         break;
+      }
+      case PlayerResumeEventType:
+         ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->onGameResume();
+         break;
+      case VehicleCreateRequestEventType:
+         if (!missionEnded)
+         {
+            const VehicleCreateRequestEvent *ev = (const VehicleCreateRequestEvent *) event;
+            PlayerRep *rep = findClient(ev->sourceId);
+            if (rep->playerObj)
+            {
+               rep->playerObj->sub_477ac8();
+               clearNotify(rep->playerObj);
+               manager->unregisterObject(rep->playerObj);
+               delete rep->playerObj;
+               rep->playerObj = NULL;
+            }
+            if (spawnLimit && rep->spawns >= spawnLimit)
+            {
+               PlayerReadyEvent *ready = new PlayerReadyEvent(rep->id, rep->id, true);
+               ready->value = 3;
+               manager->postCurrentEvent(ready);
+               break;
+            }
+            if (rep->vehicleDataSize && rep->vehicleData)
+            {
+               Vehicle *vehicle = loadVehicleFromMemory(rep->vehicleDataSize, rep->vehicleData);
+               if (vehicle)
+               {
+                  vehicle->setOwner(ev->sourceId);
+                  vehicle->setTeam(rep->team);
+                  vehicle->sub_4692dc();
+                  vehicle->setUnknown42c(!gFlag_74d85c ? ev->vehicleId : 0);
+                  rep->playerObj = vehicle;
+                  manager->addObject(vehicle);
+                  rep->psc->setControlObject(vehicle);
+                  deleteNotify(vehicle);
+                  vehicle->setPilotId(-1);
+                  if (gFlag_74d85c)
+                  {
+                     SimGroup *squad = dynamic_cast<SimGroup *>(manager->findObject("PlayerSquad"));
+                     if (squad)
+                     {
+                        manager->unregisterObject(squad);
+                        delete squad;
+                        squad = NULL;
+                     }
+                     squad = new SimGroup;
+                     manager->addObject(squad, "PlayerSquad");
+                     squad->addObject(vehicle);
+                     vehicle->assignName("player");
+                     VectorPtr<Vehicle *> squadmates;
+                     for (int i = 1; i < 4; i++)
+                     {
+                        const char *names[4] = { "", "squadmate1", "squadmate2", "squadmate3" };
+                        if (squadDefs[i] && squadVehicles[i].size)
+                        {
+                           mate = loadVehicleFromMemory(squadVehicles[i].size, squadVehicles[i].data);
+                           manager->addObject(mate);
+                           squad->addObject(mate);
+                           mate->setTeam(rep->team);
+                           mate->sub_4692dc();
+                           mate->setUnknown42c(0);
+                           mate->setPilotId(squadDefs[i]->aiData);
+                           mate->assignName(names[i]);
+                           mate->flag20d = true;
+                           squadmates.push_back(mate);
+                           ForceScopeHandler::find(manager)->addSquadMember(mate);
+                        }
+                     }
+                     Console->evaluate("order(\"PlayerSquad\\\\Player\", MakeLeader, true);", false);
+                     Console->evaluate("order(\"PlayerSquad\", Formation, delta);", false);
+                     for (int j = 0; j < squadmates.size(); j++)
+                     {
+                        squadmates[j]->sub_4793c4();
+                        squadmates[j]->clearAIUnknown();
+                     }
+                  }
+                  SimGroup *group = (SimGroup *) manager->findObject(rep->id);
+                  GhostManagerStub *gm = (GhostManagerStub *) group->findObject("GhostManager");
+                  gm->setScopeObject(vehicle);
+               }
+            }
+         }
+         break;
+      case ScoreInfoRequestEventType:
+      {
+         const ScoreInfoRequestEvent *ev = (const ScoreInfoRequestEvent *) event;
+         if (!ev->value2)
+            sendScoreBoard(ev->value1);
+         sendScores(ev->value1);
+         break;
+      }
+      case ScoreColumnInfoEventType:
+         if (!flag4a5)
+         {
+            const ScoreColumnInfoEvent *ev = (const ScoreColumnInfoEvent *) event;
+            onScoreBoardEvent(ev);
+         }
+         break;
+      case ScoreRowInfoEventType:
+         if (!flag4a5)
+         {
+            const ScoreRowInfoEvent *ev = (const ScoreRowInfoEvent *) event;
+            onScoreEvent(ev);
+         }
+         break;
+      case ServerPriorityMessageEventType:
+      {
+         Object27c *obj = (Object27c *) manager->findObject(0x27c);
+         if (obj && obj->isBusy())
+            break;
+         const ServerPriorityMessageEvent *ev = (const ServerPriorityMessageEvent *) event;
+         queueMessage(ev->message);
+         showPriorityMessageDialog();
+         break;
+      }
+      case PreLoadEventType:
+         if (Console->getBoolVariable("$pref::preLoad", true))
+         {
+            const PreLoadEvent *ev = (const PreLoadEvent *) event;
+            SimPreLoadManager *plm = SimPreLoadManager::get(manager);
+            if (plm)
+            {
+               if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+               {
+                  Vector<StringTableEntry> list;
+                  plm->getPreLoadedList(list);
+                  for (int i = 0; i < list.size(); i++)
+                  {
+                     PreLoadEvent *pe = new PreLoadEvent(manager->getId(), list[i]);
+                     pe->address.set(PlayerManagerId, ev->value);
+                     manager->postCurrentEvent(pe);
+                  }
+                  PreLoadEvent *pe = new PreLoadEvent(manager->getId(), "");
+                  pe->address.set(PlayerManagerId, ev->value);
+                  manager->postCurrentEvent(pe);
+               }
+               else if (ev->name[0])
+                  plm->preLoad(ev->name, true);
+               else
+                  plm->preLoadDelayed();
+            }
+         }
+         break;
+      case CDAudioCommandEventType:
+      {
+         const CDAudioCommandEvent *ev = (const CDAudioCommandEvent *) event;
+         if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+         {
+            cdTracks.clear();
+            int i;
+            for (i = 0; i < ev->count; i++)
+               cdTracks.push_back(ev->ids[i]);
+            for (int j = 0; j < clients.size(); j++)
+            {
+               PlayerRep *cl = clients[j];
+               CDAudioCommandEvent *ce = new CDAudioCommandEvent;
+               ce->command = ev->command;
+               ce->count = ev->count;
+               memcpy(ce->ids, ev->ids, sizeof(ce->ids));
+               ce->flags.set(SimEvent::Guaranteed);
+               ce->flags.set(SimEvent::Ordered);
+               ce->address.set(PlayerManagerId, cl->id);
+               manager->postCurrentEvent(ce);
+            }
+         }
+         else
+         {
+            if (!Console->getBoolVariable("$pref::CDAudioOn", true))
+               return true;
+            CDAudio *cd = dynamic_cast<CDAudio *>(manager->findObject(0x28a));
+            if (cd)
+               switch (ev->command)
+               {
+                  case 0: cd->playTracks(ev->count, (const UInt32 *) ev->ids); break;
+                  case 1: cd->stop(); break;
+                  case 2: cd->stopFaded(); break;
+                  case 3: cd->clearPlaylist(); break;
+               }
+         }
+         break;
+      }
+      default:
+         return false;
+   }
+   return true;
+}

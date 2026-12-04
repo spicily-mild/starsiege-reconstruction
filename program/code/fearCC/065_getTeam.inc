@@ -1,6 +1,6 @@
 // order 065 getTeam, retail 0x4b4aaa, 575 B (same id split as getSquad; objects are looked up in the SERVER manager [ebp-0x14])
 {
-   PlayerManager *p = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   PlayerManager *p = findPlayerManager(manager);
    if (argc != 2 || !p)
    {
       con->printf("getTeam( id );");
