@@ -215,6 +215,7 @@ Gate: a fresh session given only the start page reaches ALL CHECKS PASSED and na
 owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
+- (167th) **blocker** (2a guiPersTags) A relink-layout question costs a 5-minute `check_state --full` per try: a small ILINK32 link of one rewritten object (work/retail_relink/sNNN.obj) with a map, to see each communal's room, would answer "why 0 B" in seconds (omf_test has the pattern).
 - (164th) `find_pins.py --apply` writes only the shared `tools/communal_pins.txt` (a relink input); a test of pins in a private SS_WORK needs a copy path (e.g. env SS_PINS read by delink_retail.py) so the main list is untouched while a trial runs; 164th tried 256 guiPersTags pins and reverted by git checkout.
 - (154th) A workflow's long sequential chain shows nothing on the lead's screen for 40 min (owner noticed): say the expected length and point to `/workflows` at launch; chain header agents only when they share headers.
 - DONE 2026-12-03 (150th): one SS_WORK per agent (`try_func.py` follows SS_WORK; briefs recon/notes/batch150/brief_*.txt; 29 agents ran beside the lead's checks without a collision).
