@@ -168,7 +168,7 @@ namespace SimGui
 class WaitRoomDelegate : public Delegate     // retail RTTI name; member-function names GUESSES (0.1-0.3)
 {
 public:
-   void wr_53de1c(int tag);              // 0x53de1c (selects a tab by its tag)
+   void focusControl(int tag);           // 0x53de1c (selects a tab by its tag; the name waitRoomDelegate_p4.cpp defines; was wr_53de1c, 160th)
    void wr_53def4(int id, int state);    // 0x53def4
    void wr_53e040(int id);               // 0x53e040
    void wr_53e0c0(int id);               // 0x53e0c0

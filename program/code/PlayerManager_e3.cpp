@@ -2,12 +2,19 @@
 // (file name "PlayerManager.cpp" is a GUESS, see PlayerManager_p3.cpp). The class name is from the retail vtable-override
 // names; data member names, ScoreRow, getRow and the event-type name are guesses (PlayerManager_e3.h).
 // Partial-file note: getClass is written out; the static `t` stays in the delinked part until the file is whole.
-#include "PlayerManager_e3.h"
+// 160th: declarations now from PlayerManager_p.h (PlayerManager.h; was PlayerManager_e3.h with the stand-in ScoreRow), so the
+// cut parts pa/pb call these functions by the names the draft uses (PlayerManager *, ScoreRep *, const).
+#include "simBase.h"
+#include "grdFile.h"
+#include "PlayerManager_p.h"
+// Partial file: IMPLEMENT_PERSISTENT_TAG without the definition of `t` (as PlayerManagerEvents.h, which conflicts with PlayerManager.h)
+#define IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(aClass) \
+   Persistent::AbstractTaggedClass * aClass::getClass() { return &aClass::t; }
 
 IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(ScoreRowInfoEvent)
 
 // reconstruction (retail 1.000, 0x42201c): packs the row's column strings into text, stopping at 800 bytes.
-ScoreRowInfoEvent::ScoreRowInfoEvent(int destManagerId, bool in_isPlayer, int in_id, ScoreRow *row)
+ScoreRowInfoEvent::ScoreRowInfoEvent(int destManagerId, bool in_isPlayer, int in_id, ScoreRep *row)
 {
    isPlayer = in_isPlayer;
    id = in_id;
@@ -19,11 +26,11 @@ ScoreRowInfoEvent::ScoreRowInfoEvent(int destManagerId, bool in_isPlayer, int in
 
    for (int i = 0; i < row->numColumns; i++)
    {
-      int len = row->columns[i] ? strlen(row->columns[i]) : 0;
+      int len = row->scoreColumns[i] ? strlen(row->scoreColumns[i]) : 0;
       if (textSize + len + 1 > MaxTextSize)
          break;
       if (len)
-         strcpy(text + textSize, row->columns[i]);
+         strcpy(text + textSize, row->scoreColumns[i]);
       else
          text[textSize] = 0;
       textSize += len + 1;
@@ -31,7 +38,7 @@ ScoreRowInfoEvent::ScoreRowInfoEvent(int destManagerId, bool in_isPlayer, int in
 }
 
 // reconstruction (retail 1.000, 0x422114): the reverse of the ctor's loop.
-void ScoreRowInfoEvent::getRow(ScoreRow *row)
+void ScoreRowInfoEvent::getRow(ScoreRep *row) const
 {
    int pos = 0;
    for (int i = 0; i < row->numColumns; i++)
@@ -39,12 +46,12 @@ void ScoreRowInfoEvent::getRow(ScoreRow *row)
       if (pos >= textSize)
          break;
       int len = strlen(text + pos);
-      delete [] row->columns[i];
-      row->columns[i] = NULL;
+      delete [] row->scoreColumns[i];
+      row->scoreColumns[i] = NULL;
       if (len)
       {
-         row->columns[i] = new char[len + 1];
-         strcpy(row->columns[i], text + pos);
+         row->scoreColumns[i] = new char[len + 1];
+         strcpy(row->scoreColumns[i], text + pos);
       }
       pos += len + 1;
    }

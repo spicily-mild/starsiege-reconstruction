@@ -3,14 +3,21 @@
 // from the retail vtable-override names; the name addColumns, the PlayerManager view and all data member names are guesses.
 // Layout from retail: SimEvent is 0x20 B; the event's own members start at +0x20 (see PlayerManager_e2.h).
 // Partial-file note: getClass is written out and the static `t` stays in the delinked part until the file is whole.
-#include "PlayerManager_e2.h"
+// 160th: declarations now from PlayerManager_p.h (PlayerManager.h; was PlayerManager_e2.h with the stand-in PlayerManagerScoreColumns), so the
+// cut parts pa/pb call these functions by the names the draft uses (PlayerManager *, ScoreRep *, const).
+#include "simBase.h"
+#include "grdFile.h"
+#include "PlayerManager_p.h"
+// Partial file: IMPLEMENT_PERSISTENT_TAG without the definition of `t` (as PlayerManagerEvents.h, which conflicts with PlayerManager.h)
+#define IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(aClass) \
+   Persistent::AbstractTaggedClass * aClass::getClass() { return &aClass::t; }
 
 IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(ScoreColumnInfoEvent)
 
 // reconstruction (retail 1.000, 0x421cf0): packs as many column texts as fit in 400 bytes, starting at in_firstColumn.
-ScoreColumnInfoEvent::ScoreColumnInfoEvent(int destManagerId, PlayerManagerScoreColumns *pm, bool in_team, int in_firstColumn)
+ScoreColumnInfoEvent::ScoreColumnInfoEvent(int destManagerId, PlayerManager *pm, bool in_isPlayer, int in_firstColumn)
 {
-   team = in_team;
+   isPlayer = in_isPlayer;
    firstColumn = in_firstColumn;
    columnCount = 0;
    type = ScoreColumnInfoEventType;
@@ -19,7 +26,7 @@ ScoreColumnInfoEvent::ScoreColumnInfoEvent(int destManagerId, PlayerManagerScore
    address.set(PlayerManagerId, destManagerId);
    dataSize = 0;
 
-   Vector<char *> *columns = team ? &pm->teamColumns : &pm->playerColumns;
+   Vector<char *> *columns = isPlayer ? &pm->playerColumnHeaders : &pm->teamColumnHeaders;
    numColumns = columns->size();
    for (int i = firstColumn; i < numColumns; i++)
    {
@@ -33,10 +40,10 @@ ScoreColumnInfoEvent::ScoreColumnInfoEvent(int destManagerId, PlayerManagerScore
 }
 
 // reconstruction (retail 1.000, 0x421df0): the receiving side. The count read into `num` is not used in retail.
-void ScoreColumnInfoEvent::addColumns(PlayerManagerScoreColumns *pm)
+void ScoreColumnInfoEvent::addColumns(PlayerManager *pm) const
 {
-   Vector<char *> *columns = team ? &pm->teamColumns : &pm->playerColumns;
-   int num = team ? pm->numTeamColumns : pm->numPlayerColumns;
+   Vector<char *> *columns = isPlayer ? &pm->playerColumnHeaders : &pm->teamColumnHeaders;
+   int num = isPlayer ? pm->numPlayerColumns : pm->numTeamColumns;
    int end = firstColumn + columnCount;
    int offset = 0;
    for (int i = firstColumn; i < end; i++)
@@ -52,7 +59,7 @@ void ScoreColumnInfoEvent::addColumns(PlayerManagerScoreColumns *pm)
 void ScoreColumnInfoEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
    SimEvent::pack(manager, ps, bs);
-   bs->writeFlag(team);
+   bs->writeFlag(isPlayer);
    bs->write(numColumns);
    bs->write(firstColumn);
    bs->write(columnCount);
@@ -63,10 +70,11 @@ void ScoreColumnInfoEvent::pack(SimManager *manager, Net::PacketStream *ps, BitS
 void ScoreColumnInfoEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
    SimEvent::unpack(manager, ps, bs);
-   team = bs->readFlag();
+   isPlayer = bs->readFlag();
    bs->read(&numColumns);
    bs->read(&firstColumn);
    bs->read(&columnCount);
    bs->read(&dataSize);
    bs->read(dataSize, data);
 }
+
