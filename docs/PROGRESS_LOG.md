@@ -7109,3 +7109,9 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Exchange: nothing new for us, no open requests; import unchanged; export refreshed, check RESULT: OK. Archive's replaced Players Council SOUND.VOL: not held here, no table names the bad hash.
 - Lead's gate of guiPersTags on the gen3 state (own SS_WORK/SS_SWAPS work/pt3, log work/pt3/check.log): placement check PASS (0 of 1307 fail), relink FAILED: ILINK32 dropped s568.obj (GuiButton's $xt$, trap 17); relink_triage: text shift +472 at 0x4c9044 (span helperSet_4c5898, guiPersTags; trap 18). Next: find_pins.py guiPersTags.
 - Second lead gate with `find_pins.py guiPersTags --apply` (256 pins: 201 PIN plus TaggedClass members; 27 descriptors with 0 hits, 13 "drop case" inside the swap's own range): same verdict (s568.obj dropped, +472 at 0x4c9044) plus a new step -152 at 0x5a0614 (WinTools..filwstrm span): pins reverted (git checkout tools/communal_pins.txt). s568.obj is guiPersTags itself (569th swap by text address; delinker range text [0x4c598c,0x4c9044) data [0x6ced48,0x6d3c18)). Stop rule reached for this session (four gate runs in all); next is a toolchain-agent question: which segment of the swap ILINK32 drops and why the object is 472 B larger than its range. Log: recon/notes/reports/pertag_gate_164_check2.log.
+- 2026-12-04 pertag: guiPersTags generator (tools_pertag/gen2.py): 119 getClass thunks + static init 120/120 exact, data equal; gate fails (trap
+  17/18) because placeholder classes lack the members retail's typeinfo lists
+- 2026-12-04 pertag2: guiPersTags member lists via gen3.py: xt exact 268 of 286, preflight PASS; gate not passed (remaining communals need exact bytes
+  or pins)
+- fearcc2 2026-12-04: consoleCallback frame temps second pass: 95 -> 101 of 159 cases exact, frame gap 68 -> 44 B, whole 72.8% -> 72.5% (strict
+  try_func.py; peak 73.8%); rule: named locals for atoi/findObject/new results; getDate uses time/ctime

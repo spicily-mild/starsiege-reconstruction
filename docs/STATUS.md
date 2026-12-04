@@ -1,7 +1,7 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-12-04, 164th): workflow wf_96bcdc51-a07 (2a + 4b, verified): nothing swapped, 68.688% (PROGRESS_LOG 164th). guiPersTags: 268 of 286 type descriptors exact (gen3.py), gate not yet run on that state.**
 **Many-agent opt-in stands (owner, 2026-12-03).** Nothing running.
-**Skill to load:** `starsiege-only` (2a guiPersTags member lists; then 4b fearPlugin_cc region A temps).
+**Skill to load:** `starsiege-only` (2a: ONE `toolchain` agent on guiPersTags' dropped object s568 and +472 B; then 4b).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
@@ -12,7 +12,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - status table: functions: functional 34, lib 701, matching 11973, unstarted 3351
 - status table: BYTES matching: 1905592 of 2774280 reconstructable (68.688%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-04): recon files 92 functions, 23804 B; twins (same shape) 14 functions, 1021 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-04): recon files 99 functions, 25995 B; twins (same shape) 14 functions, 1021 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 171, same order as retail: 166
 <!-- figures:end -->

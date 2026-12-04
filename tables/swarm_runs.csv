@@ -194,3 +194,7 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-04,wf_5c2bf810-f9a,item:fearcc,claude-sonnet-5-5,121678,70,45827,5124166,121676,985,72,12.6,95,0,0 of 0,0,failed,
 2026-12-04,wf_5c2bf810-f9a,item:callers1b,claude-sonnet-5-5,59699,22,12311,955999,48563,254,23,2.5,0,0,0 of 0,0,failed,
 2026-12-04,wf_5c2bf810-f9a,item:pmproc,claude-sonnet-5-5,97139,45,35083,2787019,86003,626,46,9.7,,,0 of 0,0,failed,
+2026-12-04,wf_96bcdc51-a07,work:fearcc2,claude-sonnet-5-5,90773,64,27980,3811138,79598,680,65,20.3,,,0 of 0,0,none,
+2026-12-04,wf_96bcdc51-a07,work:pertag2,claude-sonnet-5-5,112819,66,38793,4630892,285088,1227,67,40.2,,,0 of 0,0,none,
+2026-12-04,wf_96bcdc51-a07,verify:pertag2,claude-haiku-5-5,44867,17,20142,464336,44865,237,19,2.6,,,0 of 0,0,failed,
+2026-12-04,wf_96bcdc51-a07,verify:fearcc2,claude-haiku-5-5,47459,19,20423,593358,47457,256,21,3.8,,,0 of 0,0,failed,
