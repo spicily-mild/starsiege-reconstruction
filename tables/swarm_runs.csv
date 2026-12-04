@@ -198,3 +198,7 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-04,wf_96bcdc51-a07,work:pertag2,claude-sonnet-5-5,112819,66,38793,4630892,285088,1227,67,40.2,,,0 of 0,0,none,
 2026-12-04,wf_96bcdc51-a07,verify:pertag2,claude-haiku-5-5,44867,17,20142,464336,44865,237,19,2.6,,,0 of 0,0,failed,
 2026-12-04,wf_96bcdc51-a07,verify:fearcc2,claude-haiku-5-5,47459,19,20423,593358,47457,256,21,3.8,,,0 of 0,0,failed,
+2026-12-04,wf_fc2911e2-c09,fearcc3,claude-sonnet-5-5,82397,52,20695,2894203,82395,558,53,9.5,,,0 of 0,0,none,
+2026-12-04,wf_fc2911e2-c09,pertag3,claude-opus-5-5,100633,75,37859,4459398,100631,837,78,13.9,,,0 of 0,0,none,
+2026-12-04,wf_fc2911e2-c09,verify:pertag3,claude-haiku-5-5,63000,25,28286,1044545,58746,363,27,2.8,,,0 of 0,0,none,
+2026-12-04,wf_fc2911e2-c09,verify:fearcc3,claude-haiku-5-5,32064,12,13015,273227,32062,157,14,2.6,,,0 of 0,0,none,
