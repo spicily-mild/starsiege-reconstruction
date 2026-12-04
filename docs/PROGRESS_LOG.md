@@ -7049,3 +7049,4 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   PlayerManager_e2.h/e3.h, which nothing includes now). pb: Sfx::Manager::play (was ClientObject15::fn5af408), DustManager::get /
   clearPools (was Object28e::find / fn45c3d0), WaitRoomDelegate::focusControl (was wr_53de1c, renamed in PlayerManager_p.h), gSaveGame.flag16f0
   (was gFlag_74d85c). All names remain guesses as before. check_state --full: ALL CHECKS PASSED, 1280 files, 1,889,260 B (68.099%, +9,984 B).
+- Push recipe (recon has no remote; the helper is set in the main repo only): `git push origin main`, then `git -C recon -c credential.helper=tools/git_credential_gcm.sh-ABSOLUTE push https://github.com/spicily-mild/starsiege-reconstruction.git main:recon` (helper path from `git config --get credential.helper`). Pushed: main 004a188, recon a62df5b.
