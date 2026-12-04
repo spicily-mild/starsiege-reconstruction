@@ -90,3 +90,7 @@
 @Vehicle@OrderAttack@3 6c621c
 @Vehicle@OrderFormation@3 6c93d8
 @Vehicle@OrderGuard@3 6c93ec
+# 159th: PlayerResumeEvent (PlayerManager_p0b laid them out, +120 B code / +52 B data, once p0c held onDeleteNotify+onPlayerKilled); retail RTTI table (vtable 0x6b8d68 = symbol + 12), vtable slot 9 = dtor
+@$xt$17PlayerResumeEvent 423634
+@PlayerResumeEvent@$bdtr$qqrv 423f3c
+@PlayerResumeEvent@3 6b8d5c

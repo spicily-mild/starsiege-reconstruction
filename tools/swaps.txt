@@ -1087,7 +1087,7 @@ recon/program/code/hudManager_p5b.cpp 509dfc 6dc73d
 recon/program/code/debriefDelegate_p1b.cpp 542554 6e6507
 recon/program/code/simGuiPopUpMenu.cpp 4d5770 6d5c9c
 recon/program/code/PlayerManager_p0b.cpp 41fbd8
-recon/program/code/PlayerManager_p0c.cpp 420778
+recon/program/code/PlayerManager_p0c.cpp 420778 6b8828
 recon/program/code/simGuiPlayerInfoController_p1.cpp 4ee1b4 6d8da4
 recon/program/code/simGuiPlayerInfoController_p2.cpp 4ee510 6d8e5c
 recon/program/code/ssircClient.cpp 559fe4 6e8e88
