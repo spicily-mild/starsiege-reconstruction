@@ -1023,7 +1023,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43372c,,class:Tank,412,unstarted,,0,,,0
 0x4338c8,,class:Tank,1236,unstarted,,0,,,0
 0x433d9c,,class:Tank,1688,unstarted,,0,,,0
-0x434434,,class:Tank,848,unstarted,,0,,,0
+0x434434,,class:Tank,848,matching,100.0,0,,integration-relink,0
 0x434784,,class:Tank,4,matching,100.0,0,,integration-relink,0
 0x434788,,class:Tank,544,unstarted,,0,,,0
 0x4349a8,,class:Tank,584,unstarted,,0,,,0
@@ -1117,9 +1117,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x439308,,class:Vehicle,12,matching,100.0,0,,integration-relink,0
 0x439314,,class:Vehicle,28,matching,100.0,0,,integration-relink,0
 0x439330,Flyer::Vehicle_vfunc_72,class:Flyer,56,matching,100.0,0,,integration-relink,0
-0x439368,Flyer::Vehicle_vfunc_62,class:Flyer,208,unstarted,,0,,,0
+0x439368,Flyer::Vehicle_vfunc_62,class:Flyer,208,matching,100.0,0,,integration-relink,0
 0x439438,,class:Flyer,112,matching,100.0,0,,integration-relink,0
-0x4394a8,,class:Flyer,940,unstarted,,0,,,0
+0x4394a8,,class:Flyer,940,matching,100.0,0,,integration-relink,0
 0x439854,,class:Flyer,108,matching,100.0,0,,integration-relink,0
 0x4398c0,,class:Flyer,8,matching,100.0,0,,integration-relink,0
 0x4398c8,,class:Flyer,16,matching,100.0,0,,integration-relink,0
@@ -1138,7 +1138,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43a9f0,,class:Flyer,368,unstarted,,0,,,0
 0x43ab60,,class:Flyer,8,matching,100.0,0,,integration-relink,0
 0x43ab68,,class:Flyer,64,matching,100.0,0,,integration-relink,0
-0x43aba8,,class:Flyer,640,unstarted,,0,,,0
+0x43aba8,,class:Flyer,640,matching,100.0,0,,integration-relink,0
 0x43ae28,,class:Flyer,424,matching,100.0,0,,integration-relink,0
 0x43afd0,Flyer::Vehicle_vfunc_71,class:Flyer,40,matching,100.0,0,,integration-relink,0
 0x43aff8,,class:Flyer,40,matching,100.0,0,,integration-relink,0
@@ -1176,10 +1176,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43cce8,,class:Flyer,460,unstarted,,0,,,0
 0x43ceb4,,class:Flyer,436,unstarted,,0,,,0
 0x43d068,,class:Flyer,1480,unstarted,,0,,,0
-0x43d630,,class:Flyer,724,unstarted,,0,,,0
+0x43d630,,class:Flyer,724,matching,100.0,0,,integration-relink,0
 0x43d904,,class:Flyer,3224,unstarted,,0,,,0
-0x43e59c,,class:Flyer,1156,unstarted,,0,,,0
-0x43ea20,,class:Flyer,520,unstarted,,0,,,0
+0x43e59c,,class:Flyer,1156,matching,100.0,0,,integration-relink,0
+0x43ea20,,class:Flyer,520,matching,100.0,0,,integration-relink,0
 0x43ec28,,class:Flyer,2252,unstarted,,0,,,0
 0x43f4f4,,class:Flyer,1108,unstarted,,0,,,0
 0x43f948,,class:Flyer,136,matching,100.0,0,,integration-relink,0
@@ -1206,10 +1206,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x440470,,class:Flyer,20,matching,100.0,0,,integration-relink,0
 0x440484,,class:Flyer,12,matching,100.0,0,,integration-relink,0
 0x440490,,class:Flyer,28,matching,100.0,0,,integration-relink,0
-0x4404ac,,class:Flyer,1328,unstarted,,0,,,0
-0x4409dc,,class:Flyer,852,unstarted,,0,,,0
+0x4404ac,,class:Flyer,1328,matching,100.0,0,,integration-relink,0
+0x4409dc,,class:Flyer,852,matching,100.0,0,,integration-relink,0
 0x440d30,,class:Flyer,2796,unstarted,,0,,,0
-0x44181c,,class:Flyer,1256,unstarted,,0,,,0
+0x44181c,,class:Flyer,1256,matching,100.0,0,,integration-relink,0
 0x441d04,Flyer::readPacketControlled,class:Flyer,936,unstarted,,0,,,0
 0x4420ac,,class:Flyer,8,matching,100.0,0,,integration-relink,0
 0x4420b4,Flyer::read,class:Flyer,148,matching,100.0,0,,integration-relink,0
@@ -1421,7 +1421,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x44d030,,class:Projectile,8,matching,100.0,0,,integration-relink,0
 0x44d038,,class:Projectile,12,matching,100.0,0,,integration-relink,0
 0x44d044,,class:Projectile,12,matching,100.0,0,,integration-relink,0
-0x44d050,,class:Projectile,2804,unstarted,,0,,,0
+0x44d050,,class:Projectile,2804,matching,100.0,0,,integration-relink,0
 0x44db44,,class:Projectile,208,matching,100.0,0,,integration-relink,0
 0x44dc14,Projectile::Persistent::Base_vfunc_5,class:Projectile::Persistent,8,matching,100.0,0,,integration-relink,0
 0x44dc1c,,class:Projectile,320,matching,100.0,0,,integration-relink,0
@@ -1883,7 +1883,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x463b08,,class:SSTimerSet::FullSet+Damage+ESDamage,500,unstarted,,0,,,0
 0x463cfc,ESDamage::vfunc_6,class:SSTimerSet::FullSet+Damage+ESDamage,108,matching,100.0,0,,integration-relink,0
 0x463d68,ESDamage::vfunc_7,class:SSTimerSet::FullSet+Damage+ESDamage,820,unstarted,,0,,,0
-0x46409c,,class:SSTimerSet::FullSet+Damage+ESDamage,528,unstarted,,0,,,0
+0x46409c,,class:SSTimerSet::FullSet+Damage+ESDamage,528,matching,100.0,0,,integration-relink,0
 0x4642ac,,class:SSTimerSet::FullSet+Damage+ESDamage,1060,unstarted,,0,,,0
 0x4646d0,,class:SSTimerSet::FullSet+Damage+ESDamage,32,matching,100.0,0,,integration-relink,0
 0x4646f0,,class:SSTimerSet::FullSet+Damage+ESDamage,32,matching,100.0,0,,integration-relink,0
@@ -6117,7 +6117,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x510fb8,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,764,unstarted,,0,,,0
 0x5112b4,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,200,unstarted,,0,,,0
 0x51137c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,512,unstarted,,0,,,0
-0x51157c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,2488,unstarted,,0,,,0
+0x51157c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,2488,matching,100.0,0,,integration-relink,0
 0x511f34,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,232,unstarted,,0,,,0
 0x51201c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,92,unstarted,,0,,,0
 0x512078,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,104,unstarted,,0,,,0

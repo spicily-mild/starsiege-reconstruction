@@ -7050,3 +7050,33 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   clearPools (was Object28e::find / fn45c3d0), WaitRoomDelegate::focusControl (was wr_53de1c, renamed in PlayerManager_p.h), gSaveGame.flag16f0
   (was gFlag_74d85c). All names remain guesses as before. check_state --full: ALL CHECKS PASSED, 1280 files, 1,889,260 B (68.099%, +9,984 B).
 - Push recipe (recon has no remote; the helper is set in the main repo only): `git push origin main`, then `git -C recon -c credential.helper=tools/git_credential_gcm.sh-ABSOLUTE push https://github.com/spicily-mild/starsiege-reconstruction.git main:recon` (helper path from `git config --get credential.helper`). Pushed: main 004a188, recon a62df5b.
+- **161st exchange pass (X1, 23:30):** nothing new for reconstruction, no requests to us; ours open: R-015, R-050 (archive), R-047 (partly), R-054, R-056, R-058 (lab). Export refreshed (2,578 files, 0 refused; swarm_cost.py and TOOL_INDEX.md changed); check `--mark` RESULT: OK. No new N-note: the 160th data-order rule (globals, then every static of the file, then literals) is matching-only. R-056 (the lead reticle 0x51b85c) is in bf_hudmtr_a's list in wf_f442baa4-da6: answer it from that report.
+- **161st cheap item: `Vehicle::clearAmmo` 0x47a090 takes no arguments** (retdis: edx/ecx written before any read; xref: callers 0x46b44e in 0x46ab2c, not reconstructed, and 0x4a8e8d HercPlugin::consoleCallback, a draft, both pass only eax). vehicle_p.h, vehicle_p1i.cpp (swapped), vehicle_p1.cpp and hercPlugin_p3.cpp changed; try_func: `@Vehicle@clearAmmo$qqrv` SAME-SHAPE 100%. No swapped object calls it, so the relink is unchanged; confirmed by the full check at the wave wrap-up. bf_veh's private copy vehicle_vm_p.h still says (int a, int b): fix at its acceptance.
+- **161st cheap item: `Control::setUpdate` parameter CLOSED, no change.** retdis 0x4ee6b4: edx at the call 0x4ee6f9 is left over from `combo->active = !locked` (or the teamPlay byte 0x6b76b8 on the `on && !teamPlay` path), not an argument; Tribes simGuiCtrl.h:155, Tribes 2 guiControl.h:158 and recon simGuiCtrl.h all declare `setUpdate()`. The 129th reading (playerinfoctrl report) was wrong. GuiPlayerInfoController::setEditable is DIFF 51.8% strict (try_func): retail holds `locked` in [esp] (push ecx; mov [esp],dl) and re-derives `!locked` per use; ours keeps it in bl.
+- dc_skel 2026-12-03: DatPlugin::consoleCallback skeleton: 98 case bodies (119 labels) in source order, jump table pairs (121 entries, bias 0), 12
+  cases exact, 21 DIFF (atoi spills), 65 stubs in 6 batches.
+- 160th: dc03 wrote DatPlugin::consoleCallback cases 63 newMissile, 65 newEnergy, 66 newBeam, 67 newMine (datCC 021-024, 5383 B retail): no case EXACT
+  (atoi spills, locals of retail in stack slots); with #pragma option -r- on the scoring copy they read 91-95% (switch_cases --frame --regs); bool
+  'T'/'t' needs the ternary spelling.
+- dc04 2026-12-03: 19 DatPlugin::consoleCallback cases written (hercAI, FlyerNav exact; hercBase, TankBase, FlyerSound, weaponInfo1 atoi-spill only);
+  rest regs/pointer-CSE/bool-pattern differences; score.sh in tools_dc04
+- dc05 2026-12-03: consoleCallback cases 70,78-80,84-90,92 drafted (DIFF 63-83 percent, retail 0x415dc9-0x4174f8); drafts kept in tools_dc05/inc,
+  datCC stubs restored; 73-76,81-83,91 not worked
+- dc06 2026-12-03: datCC cases 93-98 written (newRepair, newSensor, sensorMode, allowVehicle, allowComponent, allowWeapon); strings exact; only frame-
+  slot/register hunks left; score06.sh in tools_dc06
+- fc_play 2026-12-03: playSound (0x4b67a2) body present, 96.3% (switch_cases.py); only differences are two this->manager spill temps before
+  findObject(0x273) and the resulting jump displacements; no edits.
+- fc_dx 2026-12-03: consoleCallback case 159 checkDirectXVersion (0x4bac6e, 1108 B) verified EXACT 100.0% (switch_cases.py --frame --regs); body
+  already present, no edit
+- fc_cam 2026-12-03: consoleCallback cases focusCamera (691 B) and smoothCameraPath (159 B) read EXACT 100.0 percent (switch_cases.py --frame --regs)
+  with the existing .inc bodies; no edit needed
+- fc_srv 2026-12-03: fearCC cases createServer 0x4b2eb5, GetLeader 0x4b030d, purgeDebris 0x4ba062 EXACT (switch_cases --frame --regs); GetLeader via
+  an inline SimSetIterator-like local struct (set->end() == ++itr), purgeDebris via getType() & mask
+- fc_int2 2026-12-03: consoleCallback second integration: 92 of 159 cases exact (47.2% of bytes, switch_cases.py), whole 71.6% (try_func.py strict,
+  98.2% funcdiff -S); findPlayerManager inline spelling moved 15 cases; remaining gap is frame layout (record's p slot), not registers
+- pm_rest 2026-12-03: PlayerManager processEvent 0x41e00c strict 74.7% -> 78.4% (try_func) by an early break for vehicleData; C25 model: retail
+  registers squad i/j (ebp) and mate (edi), PlayerAdd ev and CDAudio i on stack; volatile-model variants reach 85.9-87.2% but are not source.
+  missionStart stays 96.6% (inline ctor zero-store register rotation, five more spellings). chooseTeam exact as function (SAME-SHAPE); single-part
+  PlayerManager_vc.cpp fails preflight (template at 0x6b76e0 + header literals in _DATA), needs the whole file
+- **161st cheap item: loadFields permuter CLOSED.** `cpp_permuter.py` on GuiPlayerInfoController::loadFields 0x4ee3c0 (simGuiPlayerInfoController.cpp): 3 rounds, 32+102+100 candidates, no variant above the start (same size, 98.0% strict and -S). Stop rule; candidate for `functional`. Log work/perm_loadfields.log (summary here).
+- **161st wave wf_f442baa4-da6 (28 agents, 3.13M tokens) wrapped up:** 15 PASS lines claimed; 4 failed the lead's preflight on stand-in names whose swapped definers use other names (projectile_vf1 `softwareTranslucency` = SimExplosion::SoftwareTranslucency; flyer_vh3/tank_vj3 `sub_586878` = SimMovement::setPosition; tank_vj3 `axisReset` = CamAxis::sub_4843b0; flyer_vg4 `Sub518::sub_46d460` = VehicleCollisionImage::setup), fixed by the lead; simGuiHudBase_vc1 parked (`static bool mapCheat` 0x6dd775 lands in BSS; placement check). 13 parts in: 68.150% -> 68.665%. DatPlugin::consoleCallback whole draft (DatPlugin_cc.cpp + datCC/, 98 cases, 66 exact, whole 73.7% strict; 16 B frame difference: newFormation's spill words). fearPlugin_cc 45.4% -> 71.6% strict, 92 of 159 cases exact, -S 98.2%: frame slot order (case 021's `p`), not register ranking. pm_rest: chooseTeam exact as a function (needs the whole file), processEvent 78.4%, missionStart 96.6% at stop rule. 27 runs recorded (dc02 refused: dc_skel's row). New probe `scripts/probes/standin_names.py` (owner: "a lot of pointers to wrong swap files"): 294 hits in 93 files, 120 (address, name) pairs; gate 5 of 5 known cases.

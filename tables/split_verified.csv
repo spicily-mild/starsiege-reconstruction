@@ -148,6 +148,7 @@ recon/program/code/tank_p2f.cpp,tank_p2f.obj,0x43296c,0x432ae0,,,1
 recon/program/code/helperSet_432be4.cpp,helperSet_432be4.obj,0x432be4,0x432cd8,,,1
 recon/program/code/tank_p4a.cpp,tank_p4a.obj,0x433154,0x43337c,,,1
 recon/program/code/tank_p4b.cpp,tank_p4b.obj,0x4336e8,0x43372c,,,1
+recon/program/code/tank_vj3.cpp,tank_vj3.obj,0x434434,0x434784,,,1
 recon/program/code/tank_p4c.cpp,tank_p4c.obj,0x434784,0x434788,,,1
 recon/program/code/tank_q1.cpp,tank_q1.obj,0x435110,0x435478,,,1
 recon/program/code/helperSet_4356a8.cpp,helperSet_4356a8.obj,0x4356a8,0x43579c,,,1
@@ -176,11 +177,14 @@ recon/program/code/flyer_ub2.cpp,flyer_ub2.obj,0x4391ac,0x4391c8,,,1
 recon/program/code/flyer_p3c.cpp,flyer_p3c.obj,0x4391c8,0x4391dc,,,1
 recon/program/code/helperSet_43923c.cpp,helperSet_43923c.obj,0x43923c,0x439330,,,1
 recon/program/code/flyer_p3d.cpp,flyer_p3d.obj,0x439330,0x439368,,,1
+recon/program/code/flyer_vg3.cpp,flyer_vg3.obj,0x439368,0x439438,,,1
 recon/program/code/flyer_ub6.cpp,flyer_ub6.obj,0x439438,0x4394a8,,,1
+recon/program/code/flyer_vg2.cpp,flyer_vg2.obj,0x4394a8,0x439854,0x6b95b4,0x6b95e0,1
 recon/program/code/flyer_ub7.cpp,flyer_ub7.obj,0x439854,0x4398c0,,,1
 recon/program/code/helperSet_4398c0.cpp,helperSet_4398c0.obj,0x4398c0,0x4399b4,,,1
 recon/program/code/flyer_p4c.cpp,flyer_p4c.obj,0x43ab60,0x43ab68,,,1
 recon/program/code/flyer_ub5.cpp,flyer_ub5.obj,0x43ab68,0x43aba8,,,1
+recon/program/code/flyer_vg4.cpp,flyer_vg4.obj,0x43aba8,0x43ae28,,,1
 recon/program/code/flyer_p5b.cpp,flyer_p5b.obj,0x43ae28,0x43b080,,,1
 recon/program/code/helperSet_43b0a0.cpp,helperSet_43b0a0.obj,0x43b0a0,0x43b194,,,1
 recon/program/code/flyer_p5a.cpp,flyer_p5a.obj,0x43b194,0x43b1c4,,,1
@@ -188,6 +192,9 @@ recon/twins/int/code/clampedScale_43b1c4.cpp,clampedScale_43b1c4.obj,0x43b1c4,0x
 recon/program/code/flyer_ub3.cpp,flyer_ub3.obj,0x43b204,0x43b290,,,1
 recon/program/code/flyer_ub4.cpp,flyer_ub4.obj,0x43b4f4,0x43b53c,,,1
 recon/program/code/flyer_qb.cpp,flyer_qb.obj,0x43c3cc,0x43c410,,,1
+recon/program/code/flyer_vh3.cpp,flyer_vh3.obj,0x43d630,0x43d904,,,1
+recon/program/code/flyer_vh2.cpp,flyer_vh2.obj,0x43e59c,0x43ea20,,,1
+recon/program/code/flyer_vh1.cpp,flyer_vh1.obj,0x43ea20,0x43ec28,,,1
 recon/program/code/flyer_rc1.cpp,flyer_rc1.obj,0x43f948,0x43f9d0,,,1
 recon/program/code/flyer_uc1.cpp,flyer_uc1.obj,0x43f9d0,0x43fa3c,0x6b961c,0x6b9668,1
 recon/program/code/flyer_rc3.cpp,flyer_rc3.obj,0x43fa3c,0x43fc88,,,1
@@ -196,6 +203,9 @@ recon/program/code/flyer_p6a.cpp,flyer_p6a.obj,0x43ff3c,0x440008,,,1
 recon/program/code/flyer_p6b.cpp,flyer_p6b.obj,0x440008,0x44006c,,,1
 recon/program/code/flyer_p6c.cpp,flyer_p6c.obj,0x44006c,0x4400a0,,,1
 recon/program/code/helperSet_4403b8.cpp,helperSet_4403b8.obj,0x4403b8,0x4404ac,,,1
+recon/program/code/flyer_vi2.cpp,flyer_vi2.obj,0x4404ac,0x4409dc,,,1
+recon/program/code/flyer_vi1.cpp,flyer_vi1.obj,0x4409dc,0x440d30,,,1
+recon/program/code/flyer_vi3.cpp,flyer_vi3.obj,0x44181c,0x441d04,,,1
 recon/program/code/flyer_p4a.cpp,flyer_p4a.obj,0x4420ac,0x4421d4,,,1
 recon/program/code/helperSet_4429c8.cpp,helperSet_4429c8.obj,0x4429c8,0x442abc,,,1
 recon/program/code/turret_p3a.cpp,turret_p3a.obj,0x442ee8,0x442f84,,,1
@@ -247,6 +257,7 @@ recon/program/code/projectile_p7.cpp,projectile_p7.obj,0x44cbd0,0x44cc60,,,1
 recon/program/code/projectile_p8.cpp,projectile_p8.obj,0x44cf60,0x44cfa8,,,1
 recon/program/code/projectile_x1.cpp,projectile_x1.obj,0x44cfa8,0x44d030,,,1
 recon/program/code/projectile_p9.cpp,projectile_p9.obj,0x44d030,0x44d050,,,1
+recon/program/code/projectile_vf1.cpp,projectile_vf1.obj,0x44d050,0x44db44,,,1
 recon/program/code/projectile_zb2.cpp,projectile_zb2.obj,0x44db44,0x44dc14,,,1
 recon/program/code/projectile_ue1.cpp,projectile_ue1.obj,0x44dc14,0x44dc1c,,,1
 recon/program/code/projectile_zb1.cpp,projectile_zb1.obj,0x44dc1c,0x44deb0,,,1
@@ -307,6 +318,7 @@ recon/program/code/esDamage_p2x1.cpp,esDamage_p2x1.obj,0x462e44,0x462f60,,,1
 recon/program/code/esDamage_uk1.cpp,esDamage_uk1.obj,0x463920,0x463aac,,,1
 recon/program/code/esDamage_q3.cpp,esDamage_q3.obj,0x463aac,0x463b08,,,1
 recon/program/code/esDamage_q1.cpp,esDamage_q1.obj,0x463cfc,0x463d68,,,1
+recon/program/code/esDamage_vk1.cpp,esDamage_vk1.obj,0x46409c,0x4642ac,,,1
 recon/program/code/esDamage_q2.cpp,esDamage_q2.obj,0x4646d0,0x4647e4,,,1
 recon/program/code/helperSet_46545c.cpp,helperSet_46545c.obj,0x46545c,0x465474,,,1
 recon/program/code/shieldState_p1.cpp,shieldState_p1.obj,0x465474,0x465564,,,1
@@ -767,6 +779,7 @@ recon/program/code/simGuiHudBase_w2.cpp,simGuiHudBase_w2.obj,0x50fa54,0x50fb7c,,
 recon/program/code/simGuiHudBase_m4.cpp,simGuiHudBase_m4.obj,0x50fb7c,0x50fbbc,,,1
 recon/program/code/simGuiHudBase_z1.cpp,simGuiHudBase_z1.obj,0x50fbbc,0x50fc7c,,,1
 recon/program/code/simGuiHudBase_z1q.cpp,simGuiHudBase_z1q.obj,0x50fec0,0x50ff94,,,1
+recon/program/code/simGuiHudBase_vd1.cpp,simGuiHudBase_vd1.obj,0x51157c,0x511f34,0x6dd894,0x6dd994,1
 recon/program/code/simGuiHudBase_m5.cpp,simGuiHudBase_m5.obj,0x512190,0x5121bc,,,1
 recon/program/code/simGuiHudBase_ri3.cpp,simGuiHudBase_ri3.obj,0x512460,0x5125d8,0x6dda24,0x6ddb24,1
 recon/program/code/simGuiHudBase_m6.cpp,simGuiHudBase_m6.obj,0x512714,0x51279c,,,1
