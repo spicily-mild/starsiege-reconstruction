@@ -51,9 +51,10 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
 - **Tribes is the main reference for developer intent:** Tribes and Starsiege were developed at the same time on the shared
   engine, and some Starsiege-only files were lost. Read it, compile it locally, base reconstruction files on it inside `recon/`,
   and quote it in local `docs/` and `tables/` where that records evidence. Tribes source is copyrighted: the tree lives in
-  `tribes/` (git-ignored), and nothing from `tribes/` or `recon/` leaves this machine (never push `recon/` or `tribes/`, never
-  publish docs that quote them) without asking the owner.
-- **The `recon/` C++ tree is private.** One exception: **outside runs** (`docs/OUTSIDE_RUNS.md`) go to a PRIVATE, invite-only
+  `tribes/` (git-ignored) and is never pushed or published itself.
+- **The repository is public (owner, 2026-12-03: "3 and you can do it i give permission"):** `main` and `recon/` (branch `recon`) of
+  spicily-mild/starsiege-reconstruction, with the README's reconstruction and Dynamix copyright notice. Never push the exe, game
+  data, a compiler, retail bytes, `.obj` files, `data/`, `work/` or `tribes/`. Earlier rule, kept for the record: **outside runs** (`docs/OUTSIDE_RUNS.md`) go to a PRIVATE, invite-only
   GitHub repository that the owner pushes himself; it may hold `recon/include`, the recon files of each run, our tools and task
   cards; never the exe, a compiler, disassembly or retail bytes, `data/` or the `tribes/` tree. Returned work is confirmed here
   by `tools/check_state --full`; its licence is decided later.
