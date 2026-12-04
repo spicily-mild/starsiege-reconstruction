@@ -11,11 +11,11 @@ if (argc == 2)
          sprintf((char *)this + 0xe, "%f %f %f", q.tmat.p.x, q.tmat.p.y, q.tmat.p.z);
          return (char *)this + 0xe;
       }
-      con->printf("getVehicleNavMarkerLocation: could not process query");
+      globalConsole->printf("getVehicleNavMarkerLocation: could not process query");
    }
    else
-      con->printf("getVehicleNavMarkerLocation: could not locate vehicle");
+      globalConsole->printf("getVehicleNavMarkerLocation: could not locate vehicle");
 }
 else
-   con->printf("getVehicleNavMarkerLocation(<Vehicle ID>);");
+   globalConsole->printf("getVehicleNavMarkerLocation(<Vehicle ID>);");
 return "false";

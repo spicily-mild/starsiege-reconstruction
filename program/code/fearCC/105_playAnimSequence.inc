@@ -21,9 +21,9 @@ if (argc != 3 && argc != 4)
             forward = 0;
       }
    }
-   if (obj->getType().test(1 << 12))
+   if ((obj->getType() & (1 << 12)))
       ((StaticShape *) obj)->playAnimSequence(seq, forward);   // was shapePlayAnim (stand-in), 2026-12-04
-   else if (obj->getType().test(1 << 9))
+   else if ((obj->getType() & (1 << 9)))
       ((Vehicle *) obj)->sub_479640(seq, forward);   // was vehPlayAnim (stand-in), 2026-12-04
    else
       globalConsole->printf("playAnimSequence: \"%s\" is neither a StaticShape nor Vehicle", argv[1]);

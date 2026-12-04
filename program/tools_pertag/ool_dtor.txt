@@ -1,0 +1,19 @@
+# classes whose destructor is an out-of-line PUBLIC of the class's own swapped object (pertag3, 2026-12-04): guiPersTags_p.h must declare
+# ~X(); (no body), as the real headers do, or this TU emits a communal copy that ILINK32 lays out after guiPersTags (5 of them = +472 B at 0x4c9044).
+# Found by comparing guiPersTags.obj communals with the non-communal publics of every other object in the swap list.
+BulletSimpleText simGuiBulletSimpleText
+GuiActiveTextEdit fearGuiIRCActiveTextEdit
+GuiIRCActiveTextFormat fearGuiIRCActiveFormat
+GuiIRCAwayControl fearGuiIRCAwayControl
+GuiIRCBanControl fearGuiIRCBanControl
+GuiIRCChannelFancyList fearGuiIRCChannelList
+GuiIRCChannelPropsControl fearGuiIRCChannelPropsCtrl
+GuiIRCConnectControl fearGuiIRCConnect
+GuiIRCHelpCtrl fearGuiIRCHelp
+GuiIRCJoinControl fearGuiIRCJoinControl
+GuiIRCView guiIRCView
+GuiPlayerSummaryCtrl simGuiPlayerSummaryCtrl
+GuiPopUpMenu simGuiPopUpMenu
+GuiSquadMissionHistoryCtrl simGuiSquadSummaryCtrl2
+GuiVehicleSummaryCtrl simGuiVehicleSummaryCtrl
+RecordingController recordingController

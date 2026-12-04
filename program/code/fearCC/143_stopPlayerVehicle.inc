@@ -17,5 +17,5 @@ if (argc == 2)
    }
 }
 else
-   con->printf("stopPlayerVehicle(<Player ID>);");
+   globalConsole->printf("stopPlayerVehicle(<Player ID>);");
 return "false";

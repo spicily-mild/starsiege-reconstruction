@@ -16,7 +16,8 @@ if (argc >= 4 && serverManager)
             return "True";
          return "False";
       }
-      globalConsole->printf("error: isSafe, param 2 must be object: %s;", argv[2]);
+      else   // retail: dead `jmp` after the returns = the else skip (fearcc3)
+         globalConsole->printf("error: isSafe, param 2 must be object: %s;", argv[2]);
    }
    else
       globalConsole->printf("error: isSafe, param 1 must be team other than Neutral: %s;", argv[1]);

@@ -1,0 +1,19 @@
+== 1 compile and placement
+  PREP: 0 of 1307 swaps fail
+== 2 verdict
+  VERDICT: ILINK32 DROPPED 1 listed object(s) or segment(s), nothing references them: s568.obj (SimGui::GuiButton::t(). See HANDOFF_MATCHING.md §8 trap 17.
+  guiPersTags: 5 byte(s) differ inside its code, first at 0x4c9004 (retail 18000000, relink 17000000), 0x4c9008 (retail 18000000, relink 17000000), 0x4c9040 (retail 74cc4c00, relink 00000000)
+  simGuiPlayerList_p1: 2 byte(s) differ inside its data, first at 0x6d7e94 (retail fc594c00, relink e45a4c00), 0x6d7e95 (retail 594c00d8, relink 5a4c00d8)
+  p_scane: 4623 byte(s) differ inside its data, first at 0x7049b8 (retail 44445241, relink 00000000), 0x7049b9 (retail 44524157, relink 00000000), 0x7049ba (retail 5241572e, relink 00000000)
+  p_rastdc: 1578 byte(s) differ inside its data, first at 0x70dba0 (retail 44445241, relink 00000000), 0x70dba1 (retail 44524157, relink 00000000), 0x70dba2 (retail 5241572e, relink 00000000)
+== 3 code: swapped files that moved
+  every swapped file is at its retail address
+== 4 anchors: steps in the shift (new shift, change, retail address, swapped files in the span before it)
+  text 695 anchors, 0 misplaced, 0 steps
+  data 200 anchors, 0 misplaced, 0 steps
+  bss  142 anchors, 0 misplaced, 0 steps
+== 5 next
+  - guiPersTags is at its address but 5 byte(s) inside its code differ: a constant or a fixup target. A dword that is a class size (in a type descriptor `@$xt$`, before the class name) means a class layout is not the 1999 one: `grep ,CLASS, tables/rtti_classes_retail.csv`, `scripts/sizeof_probe.py`
+  - simGuiPlayerList_p1 is at its address but 2 byte(s) inside its data differ: a constant or a fixup target. A dword that is a class size (in a type descriptor `@$xt$`, before the class name) means a class layout is not the 1999 one: `grep ,CLASS, tables/rtti_classes_retail.csv`, `scripts/sizeof_probe.py`
+  - p_scane is at its address but 4623 byte(s) inside its data differ: a constant or a fixup target. A dword that is a class size (in a type descriptor `@$xt$`, before the class name) means a class layout is not the 1999 one: `grep ,CLASS, tables/rtti_classes_retail.csv`, `scripts/sizeof_probe.py`
+  - p_rastdc is at its address but 1578 byte(s) inside its data differ: a constant or a fixup target. A dword that is a class size (in a type descriptor `@$xt$`, before the class name) means a class layout is not the 1999 one: `grep ,CLASS, tables/rtti_classes_retail.csv`, `scripts/sizeof_probe.py`

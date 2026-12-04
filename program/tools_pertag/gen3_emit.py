@@ -6,6 +6,8 @@ H=['// Reconstruction (retail 1.000), Starsiege-only: private header of guiPersT
 '#include "simBase.h"','#include "console.h"','#include "tVector.h"','#include "simGuiBase.h"','#include "simGuiCtrl.h"','#include "persist.h"',
 ]+['#include "%s"'%h for h in "simGuiSimpleText.h simGuiTextEdit.h simGuiBitmapCtrl.h simGuiActiveCtrl.h SimGuiHelpCtrl.h simGuiPaletteCtrl.h simGuiArrayCtrl.h simGuiScrollCtrl.h SimGuiTextFormat.h simGuiTextWrap.h simGuiTSCtrl.h simGuiTextList.h simGuiCanvas.h SaveGame.h esCSDelegate.h Weapon.h esShapeInstance.h".split()]
 H+=['','typedef void* SFX_HANDLE;   // soundFX.h (not included: its inlines pull typeinfo::name)','struct Smack;','class Vehicle;','','namespace SimGui','{','class GuiComboPopUp;']+['class %s;'%x for x in FWD]
+OOL=dict(l.split()[:2] for l in open(R+'recon/program/tools_pertag/ool_dtor.txt') if l.strip() and not l.startswith('#'))   # pertag3: out-of-line dtors
+DT=lambda n: ('   ~%s();   // out of line in %s.cpp (public there, retail 1.000)\n'%(n,OOL[n])) if n in OOL else ''
 for n in order:
     b=base[n]
     for nm in list(PRE):
@@ -14,9 +16,9 @@ for n in order:
         fn,ms=MEM[n]
         body='\n'.join('   '+x for x in ms)+'\n'
         if n in PAD: body+='   char body[0x%x - sizeof(%s) - 0x%x];   // pad: members unknown\n'%(size[n],b,PAD[n])
-        H.append('class %s : public %s\n{\npublic:   // members copied from %s\n%s   %s();\n   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file\n   DECLARE_PERSISTENT(%s);\n};\ntypedef char sz_%s[sizeof(%s)==0x%x?1:-1];'%(n,b,fn,body,n,n,n,n,size[n]))
+        H.append(('class %s : public %s\n{\npublic:   // members copied from %s\n%s   %s();\n'+DT(n)+'   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file\n   DECLARE_PERSISTENT(%s);\n};\ntypedef char sz_%s[sizeof(%s)==0x%x?1:-1];')%(n,b,fn,body,n,n,n,n,size[n]))
     else:
-        H.append('class %s : public %s\n{\npublic:\n   char body[0x%x - sizeof(%s)];   // +sizeof(%s): members unknown (size from the constructor call in retail create())\n   %s();\n   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file\n   DECLARE_PERSISTENT(%s);\n};'%(n,b,size[n],b,b,n,n))
+        H.append(('class %s : public %s\n{\npublic:\n   char body[0x%x - sizeof(%s)];   // +sizeof(%s): members unknown (size from the constructor call in retail create())\n   %s();\n'+DT(n)+'   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file\n   DECLARE_PERSISTENT(%s);\n};')%(n,b,size[n],b,b,n,n))
 H.append('class GuiCanvas : public Canvas   // retail RTTI 832 B = Canvas, no members (guiCanvas_p.h); its thunk 0x4c5c3c sits between GuiIRCServerScrollList and GuiPauseCtrl\n{\npublic:\n   GuiCanvas();\n   ~GuiCanvas();   // out of line (0x4be984)\n   DECLARE_PERSISTENT(GuiCanvas);\n};')
 H+=['};','','#endif']
 open(R+'recon/include/guiPersTags_p.h','w').write('\n'.join(H)+'\n')

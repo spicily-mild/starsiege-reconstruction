@@ -34,6 +34,7 @@ typedef void* SFX_HANDLE;   // soundFX.h (not included: its inlines pull typeinf
 struct Smack;
 class Vehicle;
 
+namespace Hud { enum MeterType { MeterTypeUnknown = 0 }; };   // retail descriptor 0x430a7c "Vector<Hud::MeterType>" (hudManager_p.h)
 namespace SimGui
 {
 class GuiComboPopUp;
@@ -689,16 +690,26 @@ public:   // members copied from guiFireChainController_p.h
 typedef char sz_GuiFireChainController[sizeof(GuiFireChainController)==0x2224?1:-1];
 class GuiScoreList : public GuiFancyList
 {
-public:
-   char body[0x378 - sizeof(GuiFancyList)];   // +sizeof(GuiFancyList): members unknown (size from the constructor call in retail create())
+public:   // members from guiScoreList.h; the row struct is nested: retail type descriptor 0x4ccc74 "Vector<SimGui::GuiScoreList::Row>" (RTTI, verified name)
+   struct Row { UInt32 id; char *text; };   // 8 B (guiScoreList.h: ScoreRow)
+   Vector<Row> rows;                    // +0x360
+   int hudSize;                         // +0x370
+   int isTeam;                          // +0x374
    GuiScoreList();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiScoreList);
 };
-class GuiScoreBoardController : public ActiveCtrl
+typedef char sz_GuiScoreList[sizeof(GuiScoreList)==0x378?1:-1];
+class GuiScoreBoardController : public SimpleText
 {
-public:   // members copied from simGuiHud2.h
-   char padL[0x2f8 - 0x1bc];
+public:   // members from guiScoreList.h; base SimpleText: retail type descriptor 0x4c904c (size 0x2f8) names base 0x4bdf88 (SimpleText)
+   typedef SimpleText Parent;
+   GuiFancyScrollList *playerScroll;    // +0x2e0
+   GuiFancyScrollList *teamScroll;      // +0x2e4
+   GuiScoreList *playerList;            // +0x2e8
+   GuiScoreList *teamList;              // +0x2ec
+   int hudSize;                         // +0x2f0
+   float lastRequest;                   // +0x2f4
    GuiScoreBoardController();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiScoreBoardController);
@@ -784,14 +795,24 @@ public:   // members copied from guiLoadDisplay_p.h
    DECLARE_PERSISTENT(GuiLoadDisplay);
 };
 typedef char sz_GuiLoadDisplay[sizeof(GuiLoadDisplay)==0x2f4?1:-1];
-class GuiBmaAnimate : public Control
+class GuiBmaAnimate : public SimpleText
 {
-public:
-   char body[0x2fc - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
+public:   // members copied from SimGuiGuiBmaAnimate.cpp (the class has no header); retail type descriptor 0x4c92ac: base 0x4bdf88 (SimpleText),
+          // member descriptor 0x47ae74 (Resource<GFXBitmapArray>) at +0x2e0, size 0x2fc
+   typedef SimpleText Parent;
+   Resource<GFXBitmapArray> hBma;
+   SimTime lastFrameTime;
+   Int32 frame;
+   Int32 bmaTag;
+   float timePerFrame;
+   Int32 sleepBetweenLoop;
+   bool animating;
+   bool looping;
    GuiBmaAnimate();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiBmaAnimate);
 };
+typedef char sz_GuiBmaAnimate[sizeof(GuiBmaAnimate)==0x2fc?1:-1];
 class GuiChatRecieve : public SimpleText
 {
 public:   // members copied from guiChatRecieve_p.h
@@ -989,6 +1010,7 @@ public:   // members copied from guiVehicleSummaryCtrl_p.h
    SimpleText *mass;
    TextWrap *name;
    GuiVehicleSummaryCtrl();
+   ~GuiVehicleSummaryCtrl();   // out of line in simGuiVehicleSummaryCtrl.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiVehicleSummaryCtrl);
 };
@@ -998,6 +1020,7 @@ class GuiPlayerSummaryCtrl : public Control
 public:
    char body[0x1ac - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    GuiPlayerSummaryCtrl();
+   ~GuiPlayerSummaryCtrl();   // out of line in simGuiPlayerSummaryCtrl.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiPlayerSummaryCtrl);
 };
@@ -1056,6 +1079,7 @@ class GuiSquadMissionHistoryCtrl : public Control
 public:
    char body[0x1ac - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    GuiSquadMissionHistoryCtrl();
+   ~GuiSquadMissionHistoryCtrl();   // out of line in simGuiSquadSummaryCtrl2.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiSquadMissionHistoryCtrl);
 };
@@ -1076,6 +1100,7 @@ public:   // members copied from simGuiBulletSimpleText.h
    typedef SimpleText Parent;
    Resource<GFXBitmap> bullet;
    BulletSimpleText();
+   ~BulletSimpleText();   // out of line in simGuiBulletSimpleText.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(BulletSimpleText);
 };
@@ -1088,6 +1113,7 @@ public:   // members copied from recordingController.h
    TextEdit   *nameEdit;
    SimpleText *timeoutText;
    RecordingController();
+   ~RecordingController();   // out of line in recordingController.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(RecordingController);
 };
@@ -1137,6 +1163,7 @@ class GuiIRCView : public ActiveCtrl
 public:
    char body[0x1d4 - sizeof(ActiveCtrl)];   // +sizeof(ActiveCtrl): members unknown (size from the constructor call in retail create())
    GuiIRCView();
+   ~GuiIRCView();   // out of line in guiIRCView.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCView);
 };
@@ -1145,6 +1172,7 @@ class GuiIRCConnectControl : public Control
 public:   // members copied from ircConnect_p.h
    typedef Control Parent;
    GuiIRCConnectControl();
+   ~GuiIRCConnectControl();   // out of line in fearGuiIRCConnect.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCConnectControl);
 };
@@ -1182,6 +1210,7 @@ public:   // members copied from ircChannelList_p.h
    Resource<GFXFont> fontSelected;
    Resource<GFXFont> fontInactive;
    GuiIRCChannelFancyList();
+   ~GuiIRCChannelFancyList();   // out of line in fearGuiIRCChannelList.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCChannelFancyList);
 };
@@ -1191,7 +1220,8 @@ class GuiIRCChannelScrollList : public GuiFancyScrollList
 public:   // members copied from ircChannelList_p.h
    typedef GuiFancyScrollList Parent;
    GuiIRCChannelScrollList();
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   ~GuiIRCChannelScrollList() {}   // retail deleting dtor stores both vptrs (0x4cbca8 / 0x4cbd94): a user-declared inline dtor (165th)
+   void onWake();   // slot 44, 0x4c0864 in fearGuiIRCChannelList.cpp; retail vtable overrides only slots 5, 7, 44 (no onAdd)
    DECLARE_PERSISTENT(GuiIRCChannelScrollList);
 };
 typedef char sz_GuiIRCChannelScrollList[sizeof(GuiIRCChannelScrollList)==0x1dc?1:-1];
@@ -1200,6 +1230,7 @@ class GuiIRCJoinControl : public Control
 public:
    char body[0x2b0 - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    GuiIRCJoinControl();
+   ~GuiIRCJoinControl();   // out of line in fearGuiIRCJoinControl.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCJoinControl);
 };
@@ -1208,6 +1239,7 @@ class GuiIRCAwayControl : public Control
 public:
    char body[0x1b0 - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    GuiIRCAwayControl();
+   ~GuiIRCAwayControl();   // out of line in fearGuiIRCAwayControl.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCAwayControl);
 };
@@ -1219,6 +1251,7 @@ public:   // members copied from fearGuiIRCActiveTextEdit.h
    Timer timer;
    bool fListGenerated;
    GuiActiveTextEdit();
+   ~GuiActiveTextEdit();   // out of line in fearGuiIRCActiveTextEdit.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiActiveTextEdit);
 };
@@ -1228,6 +1261,7 @@ class GuiIRCActiveTextFormat : public GuiTextFormat
 public:
    char body[0x3fc - sizeof(GuiTextFormat)];   // +sizeof(GuiTextFormat): members unknown (size from the constructor call in retail create())
    GuiIRCActiveTextFormat();
+   ~GuiIRCActiveTextFormat();   // out of line in fearGuiIRCActiveFormat.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCActiveTextFormat);
 };
@@ -1239,6 +1273,7 @@ public:   // members copied from ircHelp_p.h
    TextFormat format;
    const char *lpszIRCHelpText;
    GuiIRCHelpCtrl();
+   ~GuiIRCHelpCtrl();   // out of line in fearGuiIRCHelp.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCHelpCtrl);
 };
@@ -1269,6 +1304,7 @@ public:   // members copied from simGuiPopUpMenu.h
    Point2I ext;
    Vector<PopUpMenuEntry *> menuItems;
    GuiPopUpMenu();
+   ~GuiPopUpMenu();   // out of line in simGuiPopUpMenu.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiPopUpMenu);
 };
@@ -1296,6 +1332,7 @@ class GuiIRCBanControl : public Control
 public:
    char body[0x1c4 - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    GuiIRCBanControl();
+   ~GuiIRCBanControl();   // out of line in fearGuiIRCBanControl.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCBanControl);
 };
@@ -1304,6 +1341,7 @@ class GuiIRCChannelPropsControl : public Control
 public:
    char body[0x1b4 - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    GuiIRCChannelPropsControl();
+   ~GuiIRCChannelPropsControl();   // out of line in fearGuiIRCChannelPropsCtrl.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCChannelPropsControl);
 };
@@ -1327,7 +1365,8 @@ class GuiIRCServerScrollList : public GuiFancyScrollList
 public:   // members copied from fearGuiIRCHelpControl_p.h
    typedef GuiFancyScrollList Parent;
    GuiIRCServerScrollList();
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   ~GuiIRCServerScrollList() {}   // retail deleting dtor stores both vptrs (0x4cbca8 / 0x4cbd94): a user-declared inline dtor (165th)
+   void onWake();   // slot 44, 0x4c377c in fearGuiIRCHelpControl.cpp; retail vtable overrides only slots 5, 7, 44 (no onAdd)
    DECLARE_PERSISTENT(GuiIRCServerScrollList);
 };
 typedef char sz_GuiIRCServerScrollList[sizeof(GuiIRCServerScrollList)==0x1dc?1:-1];
@@ -1470,12 +1509,14 @@ public:   // members copied from simGuiHudCloseBox.h
 typedef char sz_HudCloseBox[sizeof(HudCloseBox)==0x27c?1:-1];
 class HudManager : public TSControl
 {
-public:
-   char body[0x288 - sizeof(TSControl)];   // +sizeof(TSControl): members unknown (size from the constructor call in retail create())
+public:   // retail descriptor 0x4309e0: +0x260 Vector<Hud::MeterType> (0x430a7c; hudManager_p.h: meters)
+   Vector<Hud::MeterType> meters;     // 0x260
+   char body[0x288 - 0x270];
    HudManager();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudManager);
 };
+typedef char sz_HudManager[sizeof(HudManager)==0x288?1:-1];
 class HudMeterCheckBox : public HudSimpleText
 {
 public:   // members copied from simGuiHud.h
@@ -1498,34 +1539,47 @@ public:   // members copied from simGuiHud.h
    DECLARE_PERSISTENT(HudPalModCtrl);
 };
 typedef char sz_HudPalModCtrl[sizeof(HudPalModCtrl)==0x27c?1:-1];
-struct HudMapIcon
-{
-   Int32 id;                // +0
-   unsigned flags;          // +4
-   float x, y;              // +8, +0xc
-   Int32 pad10, pad14;      // +0x10, +0x14
-   Int32 screenX, screenY;  // +0x18, +0x1c
-   Int32 visible;           // +0x20
-   Int32 int24, int28;      // +0x24, +0x28
-   Int32 labelX, labelY;    // +0x2c, +0x30
-   Int32 labelW, labelH;    // +0x34, +0x38
-   Int32 pad3c, pad40;      // +0x3c, +0x40
-   Int32 kind;              // +0x44
-   bool flag48;             // +0x48
-   Int32 int4c;             // +0x4c
-   Int32 int50;             // +0x50
-   void *bmp54, *bmp58;     // +0x54, +0x58
-   Int32 pad5c;             // +0x5c
-};
 class HudMapView : public Control
 {
 public:   // members copied from hudBase_p.h
    typedef Control Parent;
-   Vector<HudMapIcon> icons;
-   Vector<HudMapIcon *> iconPtrs;
+   struct Icon              // retail descriptors 0x4cb508 "Vector<SimGui::HudMapView::Icon>", 0x4cb568 (Icon *) (RTTI, verified name; hudBase_p.h: HudMapIcon)
+      {
+      Int32 id;                // +0
+      unsigned flags;          // +4
+      float x, y;              // +8, +0xc
+      Int32 pad10, pad14;      // +0x10, +0x14
+      Int32 screenX, screenY;  // +0x18, +0x1c
+      Int32 visible;           // +0x20
+      Int32 int24, int28;      // +0x24, +0x28
+      Int32 labelX, labelY;    // +0x2c, +0x30
+      Int32 labelW, labelH;    // +0x34, +0x38
+      Int32 pad3c, pad40;      // +0x3c, +0x40
+      Int32 kind;              // +0x44
+      bool flag48;             // +0x48
+      Int32 int4c;             // +0x4c
+      Int32 int50;             // +0x50
+      void *bmp54, *bmp58;     // +0x54, +0x58
+      Int32 pad5c;             // +0x5c
+   };
+   Vector<Icon> icons;
+   Vector<Icon *> iconPtrs;
    bool flag1cc;
-   Resource<GFXBitmap> res1d0;
-   char pad1d4[0x204 - 0x1d4];
+   // +0x1d0..0x200: 13 separate members (retail descriptor 0x4ca3fc lists 13 Resource<GFXBitmapArray> entries, 0x47ae74; an array would be one entry);
+   // onAdd 0x51157c loads mapIconNav.pba ... into them by name (hudBase_p.h). Names: offsets (stand-ins).
+   Resource<GFXBitmapArray> bma1d0;
+   Resource<GFXBitmapArray> bma1d4;
+   Resource<GFXBitmapArray> bma1d8;
+   Resource<GFXBitmapArray> bma1dc;
+   Resource<GFXBitmapArray> bma1e0;
+   Resource<GFXBitmapArray> bma1e4;
+   Resource<GFXBitmapArray> bma1e8;
+   Resource<GFXBitmapArray> bma1ec;
+   Resource<GFXBitmapArray> bma1f0;
+   Resource<GFXBitmapArray> bma1f4;
+   Resource<GFXBitmapArray> bma1f8;
+   Resource<GFXBitmapArray> bma1fc;
+   Resource<GFXBitmapArray> bma200;
    bool flag204;
    char pad205[0x210 - 0x205];
    Int32 zoom;
@@ -1539,12 +1593,14 @@ public:   // members copied from hudBase_p.h
    Resource<GFXFont> fontLarge;
    Resource<GFXFont> fontSmall;
    char pad240[0x248 - 0x240];
-   HudMapIcon *hoverIcon;
-   HudMapIcon *selIcon;
+   Icon *hoverIcon;
+   Icon *selIcon;
    HudMapView();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudMapView);
 };
+typedef HudMapView::Icon HudMapIcon;
+typedef char sz_HudMapView[sizeof(HudMapView)==0x250?1:-1];
 typedef char sz_HudMapView[sizeof(HudMapView)==0x250?1:-1];
 class HudComboBox : public GuiComboBox
 {
@@ -1555,22 +1611,44 @@ public:   // members copied from hudComboBox_p.h
    DECLARE_PERSISTENT(HudComboBox);
 };
 typedef char sz_HudComboBox[sizeof(HudComboBox)==0x308?1:-1];
+enum OptionType { OptionTypeUnknown = 0 };   // retail descriptor 0x45b76c "Vector<SimGui::OptionType>" (RTTI, verified name; simGuiHud.h: HudSetId)
 class HudMtrCtrl : public HudBaseCtrl
 {
-public:
-   char body[0x298 - sizeof(HudBaseCtrl)];   // +sizeof(HudBaseCtrl): members unknown (size from the constructor call in retail create())
+public:   // members from simGuiHud.h; retail descriptor 0x45b20c: base 0x45b710 (HudBaseCtrl), +0x238 Vector<SimGui::OptionType> (0x45b76c),
+          // +0x248 SimGui::HudMtrCtrl::ResourceSet[2] (0x45b7c4; element 0x45b7f8, 0x28 B: Resource<GFXFont> +4, Resource<GFXBitmap> +0xc/+0x14/+0x1c)
+   typedef HudBaseCtrl Parent;
+   struct ResourceSet
+   {
+      Int32 tag0;
+      Resource<GFXFont> res0;
+      Int32 tag1;
+      Resource<GFXBitmap> res1;
+      Int32 tag2;
+      Resource<GFXBitmap> res2;
+      Int32 tag3;
+      Resource<GFXBitmap> res3;
+      Point2I size;
+   };
+   char body[0x238 - sizeof(HudBaseCtrl)];   // 0x1e8..0x238: scalars and a HudVehicle* (simGuiHud.h), no destructible members
+   Vector<OptionType> setIds;   // 0x238
+   ResourceSet resourceSets[2]; // 0x248
    HudMtrCtrl();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudMtrCtrl);
 };
+typedef char sz_HudMtrCtrl[sizeof(HudMtrCtrl)==0x298?1:-1];
 class HudMtrRadar : public HudMtrCtrl
 {
 public:
-   char body[0x304 - sizeof(HudMtrCtrl)];   // +sizeof(HudMtrCtrl): members unknown (size from the constructor call in retail create())
+   // retail descriptor 0x4ca53c: one member descriptor, 0x4cb0e0 "Resource<GFXBitmapArray>[2]" at +0x2f4 (simGuiHudRadar.h: bmps[2]); size 0x304
+   char body[0x2f4 - sizeof(HudMtrCtrl)];
+   Resource<GFXBitmapArray> bmps[2];    // 0x2f4
+   char tail[0x304 - 0x2fc];
    HudMtrRadar();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudMtrRadar);
 };
+typedef char sz_HudMtrRadar[sizeof(HudMtrRadar)==0x304?1:-1];
 class HudMtrShields : public HudMtrCtrl
 {
 public:   // members copied from simGuiHudShields.h
@@ -1591,12 +1669,23 @@ public:   // members copied from simGuiHudShields.h
 typedef char sz_HudMtrShields[sizeof(HudMtrShields)==0x408?1:-1];
 class HudMtrAimReticle : public HudMtrCtrl
 {
-public:
-   char body[0x344 - sizeof(HudMtrCtrl)];   // +sizeof(HudMtrCtrl): members unknown (size from the constructor call in retail create())
+public:   // retail descriptor 0x4ca600: +0x298 SimGui::HudMtrAimReticle::DisplayItems[2] (0x4cafe8; element 0x4d53bc, 0x48 B, Resource<GFXBitmapArray> +8/+0xc)
+          // (RTTI, verified name; simGuiHudAimRet.h: AimMode)
+   struct DisplayItems
+   {
+      Int32 tagA, tagB;
+      Resource<GFXBitmapArray> arrA;   // +0x08
+      Resource<GFXBitmapArray> arrB;   // +0x0c
+      char rest[0x48 - 0x10];
+      DisplayItems() {}
+   };
+   DisplayItems mode[2];              // 0x298
+   char tail[0x344 - 0x328];
    HudMtrAimReticle();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudMtrAimReticle);
 };
+typedef char sz_HudMtrAimReticle[sizeof(HudMtrAimReticle)==0x344?1:-1];
 class HudMtrWeapDisplay : public HudMtrCtrl
 {
 public:   // members copied from simGuiHud.h
@@ -1618,12 +1707,15 @@ public:   // members copied from simGuiHud.h
 typedef char sz_HudMtrWeapDisplay[sizeof(HudMtrWeapDisplay)==0x2f4?1:-1];
 class HudMtrDamage : public HudMtrCtrl
 {
-public:
-   char body[0x30c - sizeof(HudMtrCtrl)];   // +sizeof(HudMtrCtrl): members unknown (size from the constructor call in retail create())
+public:   // retail descriptor 0x4ca6d8: +0x2bc TS::RenderContext (0x40bd34; simGuiHud.h: region)
+   char body[0x2bc - sizeof(HudMtrCtrl)];
+   TS::RenderContext region;          // 0x2bc
+   char tail[0x30c - 0x2bc - sizeof(TS::RenderContext)];
    HudMtrDamage();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudMtrDamage);
 };
+typedef char sz_HudMtrDamage[sizeof(HudMtrDamage)==0x30c?1:-1];
 class HudMtrTarget : public HudMtrDamage
 {
 public:
@@ -1655,7 +1747,7 @@ public:   // members copied from simGuiHud.h
    struct IntConsts { Int32 fontTag; Point2I size; Int32 extra; Int32 unk; IntConsts() {} };
    IntConsts ic[2];
    Control *listCtrl;
-   Vector<Int32> sysIds;
+   Vector<int> sysIds;   // retail descriptor 0x4ca804 names Vector<int> (0x40c374), not Vector<long>
    bool idsDirty;
    HudMtrIntDamage();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
@@ -1664,12 +1756,15 @@ public:   // members copied from simGuiHud.h
 typedef char sz_HudMtrIntDamage[sizeof(HudMtrIntDamage)==0x2d8?1:-1];
 class HudMtrTimer : public HudMtrCtrl
 {
-public:
-   char body[0x2ec - sizeof(HudMtrCtrl)];   // +sizeof(HudMtrCtrl): members unknown (size from the constructor call in retail create())
+public:   // retail descriptor 0x4ca86c: +0x2c4 Resource<GFXFont> (simGuiHud2.h: font)
+   char body[0x2c4 - sizeof(HudMtrCtrl)];
+   Resource<GFXFont> font;            // 0x2c4
+   char tail[0x2ec - 0x2c8];
    HudMtrTimer();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudMtrTimer);
 };
+typedef char sz_HudMtrTimer[sizeof(HudMtrTimer)==0x2ec?1:-1];
 struct HudCmdConsts
 {
    Point2I pad;      // +0x00 (0x298/0x29c; set through one pointer by the constructor, as Point2I::set; x: text column x and the left/right padding: widths add x * 2,
@@ -1720,12 +1815,16 @@ public:
 };
 class HudDlgObjectives : public HudTitleWin
 {
-public:
-   char body[0x2fc - sizeof(HudTitleWin)];   // +sizeof(HudTitleWin): members unknown (size from the constructor call in retail create())
+public:   // retail descriptor 0x4caa58: +0x2c8 Vector<SimpleText *>, +0x2d8 Vector<GuiTextWrap *> (simGuiHudDlgObjectives.h)
+   char body[0x2c8 - sizeof(HudTitleWin)];
+   Vector<SimpleText *> labels;       // 0x2c8
+   Vector<GuiTextWrap *> rows;        // 0x2d8
+   char tail[0x2fc - 0x2e8];
    HudDlgObjectives();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(HudDlgObjectives);
 };
+typedef char sz_HudDlgObjectives[sizeof(HudDlgObjectives)==0x2fc?1:-1];
 class GuiCanvas : public Canvas   // retail RTTI 832 B = Canvas, no members (guiCanvas_p.h); its thunk 0x4c5c3c sits between GuiIRCServerScrollList and GuiPauseCtrl
 {
 public:

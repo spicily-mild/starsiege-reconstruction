@@ -9,5 +9,8 @@ if (!serverManager)
    con->printf("setGameInfo requires a server");
    break;
 }
-findPlayerManager(serverManager)->setText(argv[1]);
+{
+   PlayerManager *spm = findPlayerManager(serverManager);   // retail: the cast result is a named slot (fearcc3)
+   spm->setText(argv[1]);
+}
 break;

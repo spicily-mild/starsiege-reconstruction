@@ -8,5 +8,5 @@ if (argc == 3)
    sprintf((char *)this + 0xe, "%f", (d -= b).lenf());
    return (char *)this + 0xe;
 }
-con->printf("dist(<x y z>, <x y z>);");
+globalConsole->printf("dist(<x y z>, <x y z>);");
 return "false";

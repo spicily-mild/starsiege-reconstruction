@@ -5,6 +5,8 @@
       return "false";
    canvas->setClientSize(Point2I(640, 480));
    canvas->lockSize();
-   SetWindowLong(canvas->getHandle(), GWL_STYLE, GetWindowLong(canvas->getHandle(), GWL_STYLE) | WS_MAXIMIZEBOX);
+   LONG style = GetWindowLong(canvas->getHandle(), GWL_STYLE);   // retail: named local, `or [slot],0x10000` (fearcc3)
+   style |= WS_MAXIMIZEBOX;
+   SetWindowLong(canvas->getHandle(), GWL_STYLE, style);
    break;
 }

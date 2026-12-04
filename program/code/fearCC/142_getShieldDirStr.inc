@@ -10,5 +10,5 @@ if (argc == 2)
    }
    return "0.0";
 }
-con->printf("getShieldDirStr(<Vehicle ID>);");
+globalConsole->printf("getShieldDirStr(<Vehicle ID>);");
 return "0.0";

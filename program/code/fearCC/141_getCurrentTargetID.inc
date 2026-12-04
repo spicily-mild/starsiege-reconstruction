@@ -9,5 +9,5 @@ if (argc == 2)
    }
    return "0";
 }
-con->printf("getCurrentTargetID(<Vehicle ID>);");
+globalConsole->printf("getCurrentTargetID(<Vehicle ID>);");
 return "0";

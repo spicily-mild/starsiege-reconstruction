@@ -12,9 +12,9 @@ if (argc != 3)
       break;
    }
    int seq = atoi(argv[2]);
-   if (obj->getType().test(1 << 12))
+   if ((obj->getType() & (1 << 12)))
       ((StaticShape *) obj)->stopAnimSequence(seq);   // was shapeStopAnim (stand-in), 2026-12-04
-   else if (obj->getType().test(1 << 9))
+   else if ((obj->getType() & (1 << 9)))
       ((Vehicle *) obj)->sub_479718(seq);   // was vehStopAnim (stand-in), 2026-12-04
    else
       globalConsole->printf("stopAnimSequence: \"%s\" is neither a StaticShape nor Vehicle", argv[1]);

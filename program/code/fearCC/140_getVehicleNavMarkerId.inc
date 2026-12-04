@@ -9,5 +9,5 @@ if (argc == 2)
    }
    return "0";
 }
-con->printf("getVehicleNavMarkerId(<Vehicle ID>);");
+globalConsole->printf("getVehicleNavMarkerId(<Vehicle ID>);");
 return "false";

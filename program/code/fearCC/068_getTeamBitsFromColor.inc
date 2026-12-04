@@ -7,6 +7,7 @@ if (argc != 2)
 {
    int color = atoi(argv[1]);
    BYTE bits = (color >= 0 && color < 4) ? (BYTE)(1 << color) : 0;
+   // fearcc3: the direct-argument spelling (no named BYTE) makes 51 exact but removes a 4-byte frame slot, so 127 and 139 lose their frame offset (net -1); kept the named BYTE
    sprintf((char *)this + 0xe, "%d", bits);
 }
 return (char *)this + 0xe;

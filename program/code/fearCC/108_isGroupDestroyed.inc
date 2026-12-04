@@ -15,17 +15,17 @@ for (int i = 1; i < argc; i++)
       {
          for (SimSetIterator it(set); *it; ++it)
          {
-            if ((*it)->getType().test(1 << 9))
+            if (((*it)->getType() & (1 << 9)))
                return "False";
-            if ((*it)->getType().test(1 << 12) && ((ObjHazard *)*it)->notBit2())
+            if (((*it)->getType() & (1 << 12)) && ((ObjHazard *)*it)->notBit2())
                return "False";
          }
       }
       else
       {
-         if (obj->getType().test(1 << 9))
+         if ((obj->getType() & (1 << 9)))
             return "False";
-         if (obj->getType().test(1 << 12) && ((ObjHazard *)obj)->notBit2())
+         if ((obj->getType() & (1 << 12)) && ((ObjHazard *)obj)->notBit2())
             return "False";
       }
    }

@@ -1,0 +1,10 @@
+setup (exe hash, tribes commit, bcc32)        OK    bcc32: Borland C++ 5.2 for Win32 Copyright (c) 1993, 1997 Borland International
+OMF writer -> ILINK32 smoke test              stage 1 (OMF writer -> ILINK32): PASS
+stage 2: delink a TU, relink, compare         PASS: relinked exe == t.exe except the 69 bytes ILINK32 leaves uninitialised
+match status (bytes matching)                   byte-identical whole modules (split map confidence=exact; the function-level count above misses functions that straddl
+tables well-formed (table_lint.py)            table lint: 130 tables, 0 bad
+stage 3: retail relink                        VERDICT: file sizes equal; 120013 bytes differ outside the documented uninitialised set (mask 541 bytes), 0 of them outside .reloc; relocation entries: same set True (73434), same order False
+M4+ placement check                           PREP: 0 of 1307 swaps fail
+M4+: 1307 recon files swapped in at once      VERDICT: ILINK32 DROPPED 1 listed object(s) or segment(s), nothing references them: s568.obj (SimGui::GuiButton::t(). See HANDOFF_MATCHING.md §8 trap 17.
+INTEGRATION FAILED (run: python3 -I scripts/relink_triage.py)
+SOME CHECKS FAILED (see above)
