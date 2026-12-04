@@ -1,7 +1,7 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-04, 161st): 160th wave (11 parts) and 161st wave wf_f442baa4-da6 (13 parts) in: 68.665%, ALL CHECKS PASSED, committed (01c4d76 / recon 75e5958). Parked: simCameraOrbit_um1 (dtor emits the vtable), simGuiHudBase_vc1 (static global in BSS). Earlier sessions: PROGRESS_LOG 157th-160th.**
+**State (2026-12-04, 162nd): 1b first pass and wave wf_13c001e3-f97 in: 68.688%, 1306 files, ALL CHECKS PASSED, committed and pushed (520b836 / recon 11f8e0d). New leads (PROGRESS_LOG 162nd): whole-file runs 0x4cad64-0x4d54fc (persist-tag file) and ~0x4c598c-0x4d576c (before simGuiPopUpMenu); the class queue's small rows are mostly tails. Parked: simCameraOrbit_um1, simGuiHudBase_vc1.**
 **Many-agent opt-in stands (owner, 2026-12-03).** Nothing running.
-**Skill to load:** `starsiege-only` (1b first: stand-in names; then 4b/4c consoleCallbacks: frame slot order; 6 PlayerManager).
+**Skill to load:** `starsiege-only` (1b second pass: one `headers` agent on `recon/notes/standin_1b_requests_2026-12-04.md`; then 4b fearPlugin_cc, 6 PlayerManager).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
