@@ -1102,7 +1102,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4390e4,,class:SimRenderDefaultImage,84,unstarted,,0,,,0
 0x439138,,class:Flyer,112,unstarted,,0,,,0
 0x4391a8,Flyer::Vehicle_vfunc_61,class:Flyer,4,matching,100.0,0,,integration-relink,0
-0x4391ac,Vehicle::vfunc_63,class:Vehicle,28,unstarted,,0,,,0
+0x4391ac,Vehicle::vfunc_63,class:Vehicle,28,matching,100.0,0,,integration-relink,0
 0x4391c8,Flyer::Vehicle_vfunc_65,class:Flyer,20,matching,100.0,0,,integration-relink,0
 0x4391dc,,class:Vehicle,12,unstarted,,0,,,0
 0x4391e8,,class:Vehicle,84,unstarted,,0,,,0
@@ -1118,9 +1118,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x439314,,class:Vehicle,28,matching,100.0,0,,integration-relink,0
 0x439330,Flyer::Vehicle_vfunc_72,class:Flyer,56,matching,100.0,0,,integration-relink,0
 0x439368,Flyer::Vehicle_vfunc_62,class:Flyer,208,unstarted,,0,,,0
-0x439438,,class:Flyer,112,unstarted,,0,,,0
+0x439438,,class:Flyer,112,matching,100.0,0,,integration-relink,0
 0x4394a8,,class:Flyer,940,unstarted,,0,,,0
-0x439854,,class:Flyer,108,unstarted,,0,,,0
+0x439854,,class:Flyer,108,matching,100.0,0,,integration-relink,0
 0x4398c0,,class:Flyer,8,matching,100.0,0,,integration-relink,0
 0x4398c8,,class:Flyer,16,matching,100.0,0,,integration-relink,0
 0x4398d8,,class:Flyer,24,matching,100.0,0,,integration-relink,0
@@ -1137,7 +1137,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43a1a4,,class:Flyer,2124,unstarted,,0,,,0
 0x43a9f0,,class:Flyer,368,unstarted,,0,,,0
 0x43ab60,,class:Flyer,8,matching,100.0,0,,integration-relink,0
-0x43ab68,,class:Flyer,64,unstarted,,0,,,0
+0x43ab68,,class:Flyer,64,matching,100.0,0,,integration-relink,0
 0x43aba8,,class:Flyer,640,unstarted,,0,,,0
 0x43ae28,,class:Flyer,424,matching,100.0,0,,integration-relink,0
 0x43afd0,Flyer::Vehicle_vfunc_71,class:Flyer,40,matching,100.0,0,,integration-relink,0
@@ -1160,10 +1160,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43b1a4,,class:Flyer,16,matching,100.0,0,,integration-relink,0
 0x43b1b4,,class:Flyer,16,matching,100.0,0,,integration-relink,0
 0x43b1c4,,class:Flyer,64,matching,100.0,0,,integration-relink,0
-0x43b204,,class:Flyer,72,unstarted,,0,,,0
-0x43b24c,,class:Flyer,68,unstarted,,0,,,0
+0x43b204,,class:Flyer,72,matching,100.0,0,,integration-relink,0
+0x43b24c,,class:Flyer,68,matching,100.0,0,,integration-relink,0
 0x43b290,,class:Flyer,612,unstarted,,0,,,0
-0x43b4f4,,class:Flyer,72,unstarted,,0,,,0
+0x43b4f4,,class:Flyer,72,matching,100.0,0,,integration-relink,0
 0x43b53c,,class:Flyer,1576,unstarted,,0,,,0
 0x43bb64,,class:Flyer,292,unstarted,,0,,,0
 0x43bc88,,class:Flyer,144,unstarted,,0,,,0
@@ -1183,7 +1183,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43ec28,,class:Flyer,2252,unstarted,,0,,,0
 0x43f4f4,,class:Flyer,1108,unstarted,,0,,,0
 0x43f948,,class:Flyer,136,matching,100.0,0,,integration-relink,0
-0x43f9d0,,class:Flyer,108,unstarted,,0,,,0
+0x43f9d0,,class:Flyer,108,matching,100.0,0,,integration-relink,0
 0x43fa3c,,class:Flyer,588,matching,100.0,0,,integration-relink,0
 0x43fc88,,class:Flyer,376,matching,100.0,0,,integration-relink,0
 0x43fe00,,class:Flyer,316,matching,100.0,0,,integration-relink,0
@@ -1423,7 +1423,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x44d044,,class:Projectile,12,matching,100.0,0,,integration-relink,0
 0x44d050,,class:Projectile,2804,unstarted,,0,,,0
 0x44db44,,class:Projectile,208,matching,100.0,0,,integration-relink,0
-0x44dc14,Projectile::Persistent::Base_vfunc_5,class:Projectile::Persistent,8,unstarted,,0,,,0
+0x44dc14,Projectile::Persistent::Base_vfunc_5,class:Projectile::Persistent,8,matching,100.0,0,,integration-relink,0
 0x44dc1c,,class:Projectile,320,matching,100.0,0,,integration-relink,0
 0x44dd5c,,class:Projectile,340,matching,100.0,0,,integration-relink,0
 0x44deb0,,class:Projectile,1692,unstarted,,0,,,0
@@ -1763,9 +1763,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x45fbf8,ESCSDelegate::gotPingInfo,class:ESCSDelegate+ESCSDelegate::Net,512,unstarted,,0,,,0
 0x45fdf8,ESCSDelegate::getPingInfo,class:ESCSDelegate+ESCSDelegate::Net,324,unstarted,,0,,,0
 0x45ff3c,ESCSDelegate::gotMasterServer,class:ESCSDelegate+ESCSDelegate::Net,352,unstarted,,0,,,0
-0x46009c,ESCSDelegate::Net::CSDelegate_vfunc_37,class:ESCSDelegate+ESCSDelegate::Net,228,unstarted,,0,,,0
+0x46009c,ESCSDelegate::Net::CSDelegate_vfunc_37,class:ESCSDelegate+ESCSDelegate::Net,228,matching,100.0,0,,integration-relink,0
 0x460180,,class:ESCSDelegate+ESCSDelegate::Net,312,unstarted,,0,,,0
-0x4602b8,,class:ESCSDelegate+ESCSDelegate::Net,152,unstarted,,0,,,0
+0x4602b8,,class:ESCSDelegate+ESCSDelegate::Net,152,matching,100.0,0,,integration-relink,0
 0x460350,,class:ESCSDelegate+ESCSDelegate::Net,120,matching,100.0,0,,integration-relink,0
 0x4603c8,,class:ESCSDelegate+ESCSDelegate::Net,68,matching,100.0,0,,integration-relink,0
 0x46040c,,class:ESCSDelegate+ESCSDelegate::Net,72,matching,100.0,0,,integration-relink,0
@@ -1876,9 +1876,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x463648,,class:SSTimerSet::FullSet+Damage+ESDamage,276,unstarted,,0,,,0
 0x46375c,,class:SSTimerSet::FullSet+Damage+ESDamage,424,unstarted,,0,,,0
 0x463904,,class:SSTimerSet::FullSet+Damage+ESDamage,28,unstarted,,0,,,0
-0x463920,ESDamage::Damage_vfunc_1,class:SSTimerSet::FullSet+Damage+ESDamage,92,unstarted,,0,,,0
-0x46397c,ESDamage::Damage_vfunc_5,class:SSTimerSet::FullSet+Damage+ESDamage,92,unstarted,,0,,,0
-0x4639d8,,class:SSTimerSet::FullSet+Damage+ESDamage,212,unstarted,,0,,,0
+0x463920,ESDamage::Damage_vfunc_1,class:SSTimerSet::FullSet+Damage+ESDamage,92,matching,100.0,0,,integration-relink,0
+0x46397c,ESDamage::Damage_vfunc_5,class:SSTimerSet::FullSet+Damage+ESDamage,92,matching,100.0,0,,integration-relink,0
+0x4639d8,,class:SSTimerSet::FullSet+Damage+ESDamage,212,matching,100.0,0,,integration-relink,0
 0x463aac,ESDamage::Damage_vfunc_0,class:SSTimerSet::FullSet+Damage+ESDamage,92,matching,100.0,0,,integration-relink,0
 0x463b08,,class:SSTimerSet::FullSet+Damage+ESDamage,500,unstarted,,0,,,0
 0x463cfc,ESDamage::vfunc_6,class:SSTimerSet::FullSet+Damage+ESDamage,108,matching,100.0,0,,integration-relink,0

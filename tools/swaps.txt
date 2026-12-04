@@ -1311,3 +1311,16 @@ recon/program/code/flyer_rb5.cpp 437b6c
 recon/common/code/simVolumetric_bp1.cpp 65f5d4
 recon/common/code/simVolumetric_bp2.cpp 65f7fc
 recon/program/code/debriefDelegate_st1.cpp 5430ac 6e656b
+# 160th: wave wf_67c83cd4-50c (wg_*): 12 parts, preflight PASS rerun by the lead
+recon/program/code/esCSDelegate_ul1.cpp 46009c
+recon/program/code/esCSDelegate_ul2.cpp 4602b8
+recon/program/code/flyer_uc1.cpp 43f9d0 6b961c
+recon/program/code/projectile_ue1.cpp 44dc14
+# parked (160th: dtor emits the SimCameraOrbit vtable; relink data +192 B at 0x6b5088, unresolved virtual; needs the vtable as _DATA or joins with the vtable owner): recon/program/code/simCameraOrbit_um1.cpp 404988
+recon/program/code/esDamage_uk1.cpp 463920
+recon/program/code/flyer_ub2.cpp 4391ac
+recon/program/code/flyer_ub3.cpp 43b204
+recon/program/code/flyer_ub4.cpp 43b4f4
+recon/program/code/flyer_ub5.cpp 43ab68
+recon/program/code/flyer_ub6.cpp 439438
+recon/program/code/flyer_ub7.cpp 439854

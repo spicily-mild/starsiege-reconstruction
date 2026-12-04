@@ -302,3 +302,12 @@ recon/program/code/simCameraEasy_rt1.cpp,0x40bef4-0x40c06c,"1 (37 requests, 2.5M
 recon/program/code/Weapon_rt1.cpp,0x49a6b8-0x49a8f4,"1 (37 requests, 2.5M read, 19k out)",0,0,0,0,0,static init 0x49a6b8 / exit 0x49a720 and TaggedClass communals; BSS ownership of 0x7204c4/0x7208c0,recon/notes/reports/wf_tagged_2026-12-03.md
 "Herc herc_qb (onSimActionEvent permuter), herc_sx1 (onSimRenderQueryImage)",0x49bae0-0x49c148,"sx_herc 2026-12-03 (52 requests, 3.2M read, 33k out)",1,0,0,1,1,none,recon/notes/reports/sx_herc_2026-12-03.md
 recon/program/code/staticShape_sx1.cpp,0x451aa8-0x4522a4,"1 (60 requests, 4.5M read, 35k out)",1,0,0,0,1,"spawnExplosion 0x451aa8 DIFF 63.6% (port_file n/a, try_func strict), 92.0% (try_func -S)",recon/notes/reports/sx_static_2026-12-03.md
+recon/program/code/tank_ua1.cpp,0x42dafc-0x436914,1,1,0,0,0,1,7,recon/notes/reports/wg_tank_2026-12-03.md
+flyer_ub,0x43705c-0x43cd00,1,8,0,7,0,1,30,recon/notes/reports/wg_flyer_a_2026-12-03.md
+Flyer (0x43cd00-0x44295c),0x43cd00-0x44295c,wg_flyer_b 2026-12-03,2,0,1,0,1,0x43d068 0x43d630 0x43d904 0x43e59c 0x43ea20 0x43ec28 0x4404ac-0x4420ac (5) setVehicleType,recon/notes/reports/wg_flyer_b_2026-12-03.md
+"projectile (0x44bd00-0x44f2b8 fifth pass, wg_proj_b)",0x44bd00-0x44f2b8,1,2,0,1,0,1,5,recon/notes/reports/wg_proj_b_2026-12-03.md
+Weapon_uf1.cpp,0x496204-0x497e00,1,1,0,0,0,1,10,recon/notes/reports/wg_weapon_a_2026-12-03.md
+weaponArray_ug1 (Weapon/WeaponArray 0x497e00-0x499b0c),0x497e00-0x499b0c,1,1,0,0,0,1,5,recon/notes/reports/wg_weapon_b_2026-12-03.md
+esDamage,0x4624e0-0x464958,4,11,3,0,0,3,10,recon/notes/reports/wg_damage_2026-12-03.md
+esCSDelegate,0x45c838-0x4609f0,160th wg_escs,3,2,0,0,1,onConnectionAccepted simConnect gotMasterServer getPingInfo sendConnectInfo banKick; tail ctor/dtor (C30),recon/notes/reports/wg_escs_2026-12-03.md
+recon/program/tools_wg_veh/vehicle_pos.draft.txt,0x4679ec-0x47a7b0,wg_veh 2026-12-03,1,0,0,0,1,0x46cdc0 and 0x478f90 not worked,recon/notes/reports/wg_veh_2026-12-03.md
