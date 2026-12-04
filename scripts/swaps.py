@@ -16,6 +16,6 @@ elif a[:1] == ['park'] and len(a) == 3:
 elif a[:1] == ['unpark'] and len(a) == 2:
     n = [i for i, l in enumerate(L) if l.startswith('# parked') and hit(l, a[1])]
     if len(n) != 1: sys.exit('%d parked lines match %s' % (len(n), a[1]))
-    L[n[0]] = L[n[0]][L[n[0]].index('recon/'):]; print('unparked', a[1], '- now run tools/check_state --full')
+    L[n[0]] = L[n[0]][L[n[0]].rindex('): recon/') + 3:]   # the reason may hold paths and ')' (167th: index('recon/') cut inside the reason); print('unparked', a[1], '- now run tools/check_state --full')
 else: sys.exit(__doc__)
 open(P, 'w').write('\n'.join(L))

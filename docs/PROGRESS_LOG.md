@@ -7130,3 +7130,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Relink with guiPersTags: its communals come out in another order than retail (Vector<long> descriptor early, ArrayCtrl descriptor 0 B, TickerEntry nested name):
   line parked, GuiPlayerList DECLARE_PERSISTENT back in the .diff; ALL CHECKS PASSED without it. Next steps: report "Open".
 
+
+## 167th session (2026-12-04): lead on 2a guiPersTags (recon/notes/reports/pertag6_2026-12-04.md)
+- Retail type names (RTTI, verified), all as reconstruction guesses for members: TickerEntry nested in GuiTickerControl; GuiScoreList::Row (was ScoreRow) and
+  GuiServerInfoList::Row (was ServerInfo), typedefs kept; GuiCompList::Component (was SimGui::Component); GuiIRCListBox::iconTags1/2 are Vector<int>
+  (retail descriptor 0x4c562c). Every relinked includer byte-identical (header_change.py). Rows in placeholder_names.csv (also the 166th Category/CellItem).
+- With these, guiPersTags' descriptor order matches retail. Relink: without the Component name 27 B differ (that descriptor); with it the delinker extends
+  the file's range past 0x4cd1ac and ILINK gives the ArrayCtrl and Vector<TickerEntry *> descriptors 0 B (-200 B shift). Unique placeholder names
+  changed nothing (reverted). Stop rule: line parked again; ALL CHECKS PASSED without it (1306 files).
+- Tool fix: `swaps.py unpark` cut a reason holding `recon/` paths at the wrong place; now cuts at the last `): recon/`.
