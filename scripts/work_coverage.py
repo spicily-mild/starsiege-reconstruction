@@ -31,7 +31,7 @@ verified), 34 flagged (76%), 11 missed (files with many inline/template function
 Round 2 (2026-11-30, 134th): a not-swapped file whose named functions all lie in swapped files' split_verified ranges is not flagged
 (mislabelled `tu` in match_status.csv): --gate output byte-identical before/after; not-swapped flags 7 -> 1 (main.cpp, a real case).
 A hint list to look at, not a size."""
-import csv, os, re, sys, collections
+import csv, io, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts'); import gap_owner as G
 SKIP = [(0x4c598c, 0x4cac64)]          # as class_queue.py
@@ -173,7 +173,7 @@ def gate():
           'false flags %d of %d not cut short' % (tp + fn, tp, 100.0 * tp / max(tp + fn, 1), fn, fp, fp + tn))
     for m in miss[:6]: print('  missed:', m)
 
-def reports_without_row(table=None):
+def reports_without_row(table=None, later=None):
     """Part 3 (2026-11-26): class-run reports (recon/notes/reports/*.md with a ```records block, the form since 2026-11-25) whose file name
     is in no cell of tables/class_runs.csv. class_queue.py decides "worked" from that table's ranges alone, so a run without a row stays in the
     queue as not worked (found 2026-11-26: Flyer, HudBase, FearPlugin and 11 more headed the queue after their runs; record_run.py writes
@@ -182,20 +182,29 @@ def reports_without_row(table=None):
     same 14 reports a shell loop found (datreg actev camEasy hudbase intdmg ircconn camfly chatsch fearplug flyer weaparr combo ticker
     textedit); on the table with the rows: none. 14 of 14, no false name.
     2026-12-01 (140th): reports with only a `not_run` record are left out (renderimage_2026-12-01.md was a false flag; it is in
-    tables/not_class_runs.csv). Check: 1 flagged before, 0 after; the 14-report gate is unchanged (each of those has a class_run record)."""
+    tables/not_class_runs.csv). Check: 1 flagged before, 0 after; the 14-report gate is unchanged (each of those has a class_run record).
+    2026-12-03 (158th): a report whose class_run `file:` (path and " (...)" note dropped, case kept) already names a row's file is a later
+    pass of that row (STATUS 157th: "later passes, no new row") and goes into `later` (printed by name), not the list. Check: 4 flagged
+    before (vehaip2j, wb_projectile2, wf_hudmtr, wf_nav), 0 after, the same 4 named as later passes; on the 213ebcb table the old and new
+    code both name the same 140 reports, 0 later passes (that table's 14 gate names no longer come up with either code)."""
     import glob
     t = open(table or ROOT + '/tables/class_runs.csv', errors='replace').read()
     out = []
+    key = lambda f: os.path.basename(f.split(' (')[0].strip())
+    rowfiles = {key(r['file']) for r in csv.DictReader(io.StringIO(t))}
     for p in sorted(glob.glob(ROOT + '/recon/notes/reports/*.md')):
         txt = open(p, errors='replace').read()
         # a report whose records hold no `class_run` (only `not_run`, which record_run.py writes to tables/not_class_runs.csv) needs no row
-        if os.path.basename(p) not in t and re.search(r'^```records', txt, re.M) and re.search(r'^class_run\s*$', txt, re.M): out.append(os.path.basename(p))
+        if os.path.basename(p) not in t and re.search(r'^```records', txt, re.M) and re.search(r'^class_run\s*$', txt, re.M):
+            m = re.search(r'^class_run\s*\n(?:  .*\n)*?  file:\s*(.+)$', txt, re.M)
+            (later if later is not None and m and key(m.group(1)) in rowfiles else out).append(os.path.basename(p))
     return out
 
 if __name__ == '__main__':
     if '--reports' in sys.argv:                                   # --reports [TABLE]: the list alone (seconds; no audit)
-        i = sys.argv.index('--reports'); nr = reports_without_row(sys.argv[i + 1] if len(sys.argv) > i + 1 else None)
-        print('run reports without a tables/class_runs.csv row: %d%s' % (len(nr), (' (%s)' % ', '.join(nr)) if nr else '')); sys.exit()
+        i = sys.argv.index('--reports'); lt = []; nr = reports_without_row(sys.argv[i + 1] if len(sys.argv) > i + 1 else None, lt)
+        print('run reports without a tables/class_runs.csv row: %d%s; later passes of a row (left out): %d%s' % (len(nr), (' (%s)' % ', '.join(nr)) if nr else '',
+              len(lt), (' (%s)' % ', '.join(lt)) if lt else '')); sys.exit()
     if '--gate' in sys.argv: gate(); sys.exit()
     B, blind, tot, rows, sw = audit()
     bb = sum(v[1] for k, v in B.items() if k.startswith('BLIND')); br = blind_ranges(blind, rows, sw)
@@ -204,7 +213,7 @@ if __name__ == '__main__':
         print('unstarted %d B: BLIND (in no work list) %d B in %d ranges, largest %d B%s; class runs: queue %d B, worked with code left %d B; '
               'Tribes files flagged CUT SHORT? %d (%s); run reports without a class_runs.csv row: %s' % (tot[1], bb, len(br), br[0][0] if br else 0,
               (' (%s)' % br[0][3][3][:60]) if br else '', B['class run, not worked yet (queue)'][1], B['class run, worked before, code left'][1], len(fl),
-              ', '.join(os.path.basename(f[0]) for f in fl[:6]), (lambda nr: '%d%s' % (len(nr), (' (%s)' % ', '.join(nr)) if nr else ''))(reports_without_row())))
+              ', '.join(os.path.basename(f[0]) for f in fl[:6]), (lambda lt: (lambda nr: '%d%s; later passes of a row (left out): %d' % (len(nr), (' (%s)' % ', '.join(nr)) if nr else '', len(lt)))(reports_without_row(None, lt)))([])))
         sys.exit()
     print('== unstarted code by the work list that shows it (%d functions, %d B; the buckets add up to it)' % tuple(tot))
     for k, v in B.items(): print('  %-52s %5d %9d B  %5.1f%%' % (k, v[0], v[1], 100.0 * v[1] / max(tot[1], 1)))

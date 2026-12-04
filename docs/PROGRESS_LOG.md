@@ -7005,3 +7005,15 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   docs/HARNESS.md "Mid-dword _DATA"). Side relink (SS_WORK=work/mdw, x1 -> sx2): 3 B outside .reloc before, 0 after.
 - tools/swaps.txt: joinDelegate_x1 parked (replaced), joinDelegate_sx2 (9 of 9, showList) and debriefDelegate_st1 (5 of 5, 972 B)
   unparked. check_state --full ALL CHECKS PASSED, 1278 lines. §4a line narrowed to PlayerManager_st2's communal shift (trap 18).
+
+## 2026-12-03 (158th): tool check after the 155th-157th sessions (owner: "Fix any broken tools from last session")
+- Transcripts of the 155th-157th sessions: no project tool crashed (only the kit's git identity and the refused recon push). Agent
+  reports of 2026-12-03: no tool fault named (cc03's XT-MISMATCH on a stubbed function is the known pairing-by-position limit).
+- Gates re-run: demangle_gate A 10,975/10,976, B 24,058/24,064 (the same 1 + 6 linker-garbage names; counts moved with the relink);
+  funcdiff_pad_gate against funcdiff.py of a24f049~1 (the old copy must sit in scripts/, it finds ROOT from its own path): 2,000 EXACT
+  same, DIFF 499 same / 24 up / 0 down, as logged. omf_communal's fix stands on the 157th check_state PASS.
+- next_targets.py calling main.cpp 0x4019c4 unstarted is right by its definition (the draft is not in the relink); not changed.
+- scripts/work_coverage.py: the 4 run reports flagged every session (vehaip2j, wb_projectile2, wf_hudmtr, wf_nav) are later passes of
+  an existing class_runs row (STATUS 157th decision: no new row); reports_without_row now puts a report whose class_run `file:` already
+  names a row into a "later passes" count, `--reports` lists them by name. Current table 4 -> 0 (+4 later); 213ebcb table 140 = 140.
+

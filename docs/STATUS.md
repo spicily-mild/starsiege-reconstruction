@@ -1,5 +1,5 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-03, 157th): mid-dword tail fix in omf_communal.borrow_data_edges (tail LEDATA after _DATA's own records; ILINK32 ignored it before MODEND); joinDelegate_sx2 (replaces x1) and debriefDelegate_st1 in; 1278 lines, check PASSED. Parked: PlayerManager_st2 (code shift, trap 18). 4 old reports (vehaip2j, wb_projectile2, wf_hudmtr, wf_nav) conflict with class_runs rows: later passes, no new row.**
+**State (2026-12-03, 157th): mid-dword tail fix in omf_communal.borrow_data_edges (tail LEDATA after _DATA's own records; ILINK32 ignored it before MODEND); joinDelegate_sx2 (replaces x1) and debriefDelegate_st1 in; 1278 lines, check PASSED. Parked: PlayerManager_st2 (code shift, trap 18). 158th: tools checked (demangle and funcdiff gates reproduce; no crashes in the 155th-157th transcripts); work_coverage.py counts later passes of a class_runs row apart (4, named by `--reports`).**
 **Owner, 2026-12-03: the many-agent opt-in stands.** Next run: `recon/notes/batch153/workflow_153.js` + args_153.json-style items.
 **Skill to load:** `starsiege-only` (1. rename PlayerMgrObj::sub_420a18 -> PlayerManager::onPlayerKilled in vehicle_p0a (frees 1,451 B, st_int report) and PlayerManager_st2 pins; 2. consoleCallback: drop EQ() cast/manual stores now headers exist, createServer/playSound, register ranking; 3. batch155/requests_verified.md NEEDS-AGENT rows; 4. glidetx_bp1-4 and ESMain::start Box3F temp at stop rule (functional candidates)).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
@@ -7,7 +7,7 @@
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1277 active, 10 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-03 21:16, 1278 swapped files): PASS, identical outside .reloc
+- last relink (2026-12-03 21:38, 1278 swapped files): PASS, identical outside .reloc
 - from source: 1278 files: 1876332 B = 67.63% of game code, 256783 B = 61.31% of game data from source
 - status table: functions: functional 75, lib 701, matching 11899, unstarted 3384
 - status table: BYTES matching: 1877824 of 2774280 reconstructable (67.687%); libraries (linked from the original .lib) 54008 B excluded
