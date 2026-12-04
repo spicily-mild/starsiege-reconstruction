@@ -16,8 +16,8 @@
 //   inline (the three font resources at +0x1cc/+0x1d0/+0x1d4, the Vector at +0x2e0, the handle at +0x2f4) and then Control::~Control.
 // GuiIRCListBox layout (ctor 0x4c4a30; the three Vectors use chunk 5):
 //   +0x300 Int32 iconColumns   (GUESS: the text starts at x + 5 + 12 * iconColumns; icons are drawn at x + 5 and x + 17)
-//   +0x304 Vector<Int32> iconTags1   (per row: the bitmap tag of the first icon column, 0 = none; array +0x310)
-//   +0x314 Vector<Int32> iconTags2   (per row: the bitmap tag of the second icon column; array +0x320)
+//   +0x304 Vector<int> iconTags1   (per row: the bitmap tag of the first icon column, 0 = none; array +0x310)
+//   +0x314 Vector<int> iconTags2   (per row: the bitmap tag of the second icon column; array +0x320)
 //   +0x324 Vector<UInt32> rowFlags   (per row: the person's IRC flags, PERSON_SPEAKER 1, OPERATOR 2, IGNORE 4, AWAY 8 for the people
 //          list; array +0x330, read by the people popup menu; its Vector instance 0x4c5548/0x4c5578/0x4c5594 is in this file, the
 //          other two Vectors are the Vector<Int32> instances of 0x4232ec/0x42331c)   = 0x334.
@@ -54,8 +54,8 @@ private:
 
 public:
    Int32 iconColumns;               // +0x300
-   Vector<Int32> iconTags1;         // +0x304
-   Vector<Int32> iconTags2;         // +0x314
+   Vector<int> iconTags1;           // +0x304 (retail 1.000: int, not Int32: descriptor 0x4c562c lists Vector<int> 0x40c374 for +0x304/+0x314, 167th)
+   Vector<int> iconTags2;           // +0x314
    Vector<UInt32> rowFlags;         // +0x324
 
    GuiIRCListBox();                 // 0x4c4a30

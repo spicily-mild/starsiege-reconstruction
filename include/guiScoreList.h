@@ -38,11 +38,6 @@ extern BYTE allowedTeams;              // 0x6b76bb (PlayerManager.cpp)
 
 inline PlayerManager *getPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }
 
-struct ScoreRow                        // 8 B (GUESS 0.4)
-{
-   UInt32 id;                          // +0 (compared unsigned by the row callback)
-   char *text;                         // +4
-};
 
 namespace SimGui
 {
@@ -81,7 +76,13 @@ class GuiScoreList : public GuiFancyList
 {
    typedef GuiFancyList Parent;
 public:
-   Vector<ScoreRow> rows;               // +0x360
+   // retail 1.000: nested Row (RTTI 0x4ccc74 Vector<SimGui::GuiScoreList::Row>, verified name; was ::ScoreRow, 167th)
+   struct Row                        // 8 B (GUESS 0.4)
+   {
+      UInt32 id;                          // +0 (compared unsigned by the row callback)
+      char *text;                         // +4
+   };
+   Vector<Row> rows;                    // +0x360
    int hudSize;                         // +0x370
    int isTeam;                          // +0x374
 
@@ -96,5 +97,7 @@ public:
 };
 
 };
+
+typedef SimGui::GuiScoreList::Row ScoreRow;   // was the stand-in name (placeholder_names.csv)
 
 #endif //_GUISCORELIST_H_

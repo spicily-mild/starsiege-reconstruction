@@ -41,23 +41,23 @@
 namespace SimGui
 {
 
-struct TickerEntry
-{
-   Int32 id;                     // +0 (renderEntries passes it to makeFileName: the date/time label; onWake: the event's +0x24)
-   Int32 icon;                   // +4 index 0..16 into icons[]
-   const char *text;             // +8 the event's message (+0xc of the event)
-   Vector<Int32> starts;         // +0xc line start offsets (the wrapText output vector that the Tribes name calls lineLen)
-   Vector<Int32> lens;           // +0x1c line lengths
-   Int32 height;                 // +0x2c
-   TickerEntry() : starts(5), lens(5) {}
-};
-
 class GuiTickerControl : public ActiveCtrl
 {
 private:
    typedef ActiveCtrl Parent;
 
 public:
+   // retail 1.000: nested (RTTI 0x4cc3d8 Vector<SimGui::GuiTickerControl::TickerEntry *>; was SimGui::TickerEntry)
+   struct TickerEntry
+   {
+      Int32 id;                     // +0 (renderEntries passes it to makeFileName: the date/time label; onWake: the event's +0x24)
+      Int32 icon;                   // +4 index 0..16 into icons[]
+      const char *text;             // +8 the event's message (+0xc of the event)
+      Vector<Int32> starts;         // +0xc line start offsets (the wrapText output vector that the Tribes name calls lineLen)
+      Vector<Int32> lens;           // +0x1c line lengths
+      Int32 height;                 // +0x2c
+      TickerEntry() : starts(5), lens(5) {}
+   };
    Int32 lastTick;                       // +0x1bc (signed: the elapsed-time quotient is an idiv)
    Int32 scrollY;                        // +0x1c0
    Resource<GFXFont> font;               // +0x1c4

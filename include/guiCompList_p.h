@@ -35,44 +35,44 @@ CompRec *findComponent(int id);               // 0x4192a8 (component record by i
 namespace SimGui
 {
 
-// 0x38 B, the cell record (constructor inlined at 0x4e87c8 / 0x4e8c84; destructor inlined at 0x4e82b4)
-struct Component
-{
-   int id;                        // +0 (component or weapon id; 0 = the empty cell)
-   bool unavailable;              // +4 (the cell is drawn greyed: over the limits)
-   int techLevel;                 // +8
-   float combatValue;             // +0xc
-   float mass;                    // +0x10
-   int flags;                     // +0x14 (ctor 7: the tech base mask)
-   int size;                      // +0x18
-   int spec;                      // +0x1c
-   Resource<GFXBitmap> small;     // +0x20
-   Resource<GFXBitmap> smallDis;  // +0x24
-   Resource<GFXBitmap> large;     // +0x28
-   Resource<GFXBitmap> largeDis;  // +0x2c
-   StringTableEntry label;        // +0x30
-   StringTableEntry name;         // +0x34
-   Component()
-   {
-      id = 0;
-      unavailable = false;
-      techLevel = 0;
-      combatValue = 0;
-      mass = 0;
-      flags = 7;
-      size = 0;
-      spec = 0;
-      label = 0;
-      name = 0;
-   }
-};
-
 class GuiCompList : public GuiCellList
 {
 private:
    typedef GuiCellList Parent;
 
 public:
+   // retail 1.000: nested (RTTI 0x4cd154 Vector<SimGui::GuiCompList::Component *>; was SimGui::Component, 167th)
+   // 0x38 B, the cell record (constructor inlined at 0x4e87c8 / 0x4e8c84; destructor inlined at 0x4e82b4)
+   struct Component
+   {
+      int id;                        // +0 (component or weapon id; 0 = the empty cell)
+      bool unavailable;              // +4 (the cell is drawn greyed: over the limits)
+      int techLevel;                 // +8
+      float combatValue;             // +0xc
+      float mass;                    // +0x10
+      int flags;                     // +0x14 (ctor 7: the tech base mask)
+      int size;                      // +0x18
+      int spec;                      // +0x1c
+      Resource<GFXBitmap> small;     // +0x20
+      Resource<GFXBitmap> smallDis;  // +0x24
+      Resource<GFXBitmap> large;     // +0x28
+      Resource<GFXBitmap> largeDis;  // +0x2c
+      StringTableEntry label;        // +0x30
+      StringTableEntry name;         // +0x34
+      Component()
+      {
+         id = 0;
+         unavailable = false;
+         techLevel = 0;
+         combatValue = 0;
+         mass = 0;
+         flags = 7;
+         size = 0;
+         spec = 0;
+         label = 0;
+         name = 0;
+      }
+   };
    Int32 mountedId;                      // +0x2f4
    Int32 kind;                           // +0x2f8
    MountInfo *mount;                     // +0x2fc

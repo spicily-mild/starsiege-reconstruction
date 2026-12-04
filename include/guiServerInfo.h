@@ -36,20 +36,6 @@
 #include <stdio.h>
 #include "m_qsort.h"
 
-struct ServerInfo                  // 0x9c B (names GUESSES 0.3)
-{
-   UInt32 id;                      // +0 (compared unsigned by the row callback)
-   char ready;                     // +4 (a signed char: the row callback compares it as one)
-   char name[64];                  // +5
-   char squad[64];                 // +0x45
-   char pad85[3];
-   char *vehicleName;              // +0x88
-   int level;                      // +0x8c
-   float f90;                      // +0x90
-   float f94;                      // +0x94
-   BYTE team;                      // +0x98
-   char pad99[3];
-};
 
 // light views of other files' classes (their own files are not reconstructed here)
 struct SIPlayerRep { int id; char name[64]; char address[32]; char squad[64]; BYTE team; char pad_a5[0xc8 - 0xa5]; bool ready;
@@ -104,7 +90,22 @@ class GuiServerInfoList : public GuiFancyList
 {
    typedef GuiFancyList Parent;
 public:
-   Vector<ServerInfo> servers;              // +0x360
+   // retail 1.000: nested Row (RTTI 0x4cce20 Vector<SimGui::GuiServerInfoList::Row>, verified name; was ::ServerInfo, 167th)
+   struct Row                  // 0x9c B (names GUESSES 0.3)
+   {
+      UInt32 id;                      // +0 (compared unsigned by the row callback)
+      char ready;                     // +4 (a signed char: the row callback compares it as one)
+      char name[64];                  // +5
+      char squad[64];                 // +0x45
+      char pad85[3];
+      char *vehicleName;              // +0x88
+      int level;                      // +0x8c
+      float f90;                      // +0x90
+      float f94;                      // +0x94
+      BYTE team;                      // +0x98
+      char pad99[3];
+   };
+   Vector<Row> servers;                     // +0x360
 
    GuiServerInfoList();                     // 0x4fb21c
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5 (0x4c5a7c, another file)
@@ -142,5 +143,7 @@ public:
 };
 
 };
+
+typedef SimGui::GuiServerInfoList::Row ServerInfo;   // was the stand-in name (placeholder_names.csv)
 
 #endif //_GUISERVERINFO_H_

@@ -456,40 +456,41 @@ public:   // members copied from guiCellList_p.h
    DECLARE_PERSISTENT(GuiBmpList);
 };
 typedef char sz_GuiBmpList[sizeof(GuiBmpList)==0x358?1:-1];
-struct Component
-{
-   int id;                        // +0 (component or weapon id; 0 = the empty cell)
-   bool unavailable;              // +4 (the cell is drawn greyed: over the limits)
-   int techLevel;                 // +8
-   float combatValue;             // +0xc
-   float mass;                    // +0x10
-   int flags;                     // +0x14 (ctor 7: the tech base mask)
-   int size;                      // +0x18
-   int spec;                      // +0x1c
-   Resource<GFXBitmap> small;     // +0x20
-   Resource<GFXBitmap> smallDis;  // +0x24
-   Resource<GFXBitmap> large;     // +0x28
-   Resource<GFXBitmap> largeDis;  // +0x2c
-   StringTableEntry label;        // +0x30
-   StringTableEntry name;         // +0x34
-   Component()
-   {
-      id = 0;
-      unavailable = false;
-      techLevel = 0;
-      combatValue = 0;
-      mass = 0;
-      flags = 7;
-      size = 0;
-      spec = 0;
-      label = 0;
-      name = 0;
-   }
-};
 class GuiCompList : public GuiCellList
 {
 public:   // members copied from guiCompList_p.h
    typedef GuiCellList Parent;
+   // retail 1.000: nested (RTTI 0x4cd154 Vector<SimGui::GuiCompList::Component *>; was SimGui::Component, 167th)
+   struct Component
+   {
+      int id;                        // +0 (component or weapon id; 0 = the empty cell)
+      bool unavailable;              // +4 (the cell is drawn greyed: over the limits)
+      int techLevel;                 // +8
+      float combatValue;             // +0xc
+      float mass;                    // +0x10
+      int flags;                     // +0x14 (ctor 7: the tech base mask)
+      int size;                      // +0x18
+      int spec;                      // +0x1c
+      Resource<GFXBitmap> small;     // +0x20
+      Resource<GFXBitmap> smallDis;  // +0x24
+      Resource<GFXBitmap> large;     // +0x28
+      Resource<GFXBitmap> largeDis;  // +0x2c
+      StringTableEntry label;        // +0x30
+      StringTableEntry name;         // +0x34
+      Component()
+      {
+         id = 0;
+         unavailable = false;
+         techLevel = 0;
+         combatValue = 0;
+         mass = 0;
+         flags = 7;
+         size = 0;
+         spec = 0;
+         label = 0;
+         name = 0;
+      }
+   };
    Int32 mountedId;
    Int32 kind;
    MountInfo *mount;
@@ -630,20 +631,6 @@ public:   // members copied from guiChatRecieve_p.h
    DECLARE_PERSISTENT(GuiChatController);
 };
 typedef char sz_GuiChatController[sizeof(GuiChatController)==0x1b0?1:-1];
-struct ServerInfo                  // 0x9c B (names GUESSES 0.3)
-{
-   UInt32 id;                      // +0 (compared unsigned by the row callback)
-   char ready;                     // +4 (a signed char: the row callback compares it as one)
-   char name[64];                  // +5
-   char squad[64];                 // +0x45
-   char pad85[3];
-   char *vehicleName;              // +0x88
-   int level;                      // +0x8c
-   float f90;                      // +0x90
-   float f94;                      // +0x94
-   BYTE team;                      // +0x98
-   char pad99[3];
-};
 class GuiServerInfoController : public Control
 {
 public:   // members copied from guiServerInfo.h
@@ -659,7 +646,22 @@ class GuiServerInfoList : public GuiFancyList
 {
 public:   // members copied from guiServerInfo.h
    typedef GuiFancyList Parent;
-   Vector<ServerInfo> servers;
+   // retail RTTI 0x4cce20 Vector<SimGui::GuiServerInfoList::Row> (167th)
+   struct Row                  // 0x9c B (names GUESSES 0.3)
+   {
+      UInt32 id;                      // +0 (compared unsigned by the row callback)
+      char ready;                     // +4 (a signed char: the row callback compares it as one)
+      char name[64];                  // +5
+      char squad[64];                 // +0x45
+      char pad85[3];
+      char *vehicleName;              // +0x88
+      int level;                      // +0x8c
+      float f90;                      // +0x90
+      float f94;                      // +0x94
+      BYTE team;                      // +0x98
+      char pad99[3];
+   };
+   Vector<Row> servers;
    GuiServerInfoList();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiServerInfoList);
@@ -898,20 +900,21 @@ public:   // members copied from guiEncyEntry_p.h
    DECLARE_PERSISTENT(GuiEncyEntry);
 };
 typedef char sz_GuiEncyEntry[sizeof(GuiEncyEntry)==0x214?1:-1];
-struct TickerEntry
-{
-   Int32 id;                     // +0 (renderEntries passes it to makeFileName: the date/time label; onWake: the event's +0x24)
-   Int32 icon;                   // +4 index 0..16 into icons[]
-   const char *text;             // +8 the event's message (+0xc of the event)
-   Vector<Int32> starts;         // +0xc line start offsets (the wrapText output vector that the Tribes name calls lineLen)
-   Vector<Int32> lens;           // +0x1c line lengths
-   Int32 height;                 // +0x2c
-   TickerEntry() : starts(5), lens(5) {}
-};
 class GuiTickerControl : public ActiveCtrl
 {
 public:   // members copied from tickerCtrl_p.h
    typedef ActiveCtrl Parent;
+   // retail 1.000: nested (RTTI 0x4cc3d8 Vector<SimGui::GuiTickerControl::TickerEntry *>; was SimGui::TickerEntry)
+   struct TickerEntry
+   {
+      Int32 id;                     // +0 (renderEntries passes it to makeFileName: the date/time label; onWake: the event's +0x24)
+      Int32 icon;                   // +4 index 0..16 into icons[]
+      const char *text;             // +8 the event's message (+0xc of the event)
+      Vector<Int32> starts;         // +0xc line start offsets (the wrapText output vector that the Tribes name calls lineLen)
+      Vector<Int32> lens;           // +0x1c line lengths
+      Int32 height;                 // +0x2c
+      TickerEntry() : starts(5), lens(5) {}
+   };
    Int32 lastTick;
    Int32 scrollY;
    Resource<GFXFont> font;
@@ -1152,8 +1155,8 @@ class GuiIRCListBox : public GuiTextList
 public:   // members copied from guiIRCListBox.h
    typedef GuiTextList Parent;
    Int32 iconColumns;
-   Vector<Int32> iconTags1;
-   Vector<Int32> iconTags2;
+   Vector<int> iconTags1;   // retail descriptor 0x4c562c: Vector<int> (167th)
+   Vector<int> iconTags2;
    Vector<UInt32> rowFlags;
    GuiIRCListBox();
    ~GuiIRCListBox();   // out of line, 0x4c4a80 (guiIRCListBox.h); the derived deleting dtors 0x4cbcdc/0x4cbd04 call it (166th)
