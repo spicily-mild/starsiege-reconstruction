@@ -387,6 +387,12 @@ if len(swap_args) > 1:
             for n, v in _oe.resolve(o, {k_: a_ for k_, a_ in pl.items() if a_}, pe)[0].items(): _all[n] |= v
         except Exception: pass
     KNOWN = {n: min(v) for n, v in _all.items() if len(v) == 1}
+# A pinned communal's retail address is known too (165th: guiPersTags' copy of @$xt$8SimEvent, referenced by no swap's fixup, matched by bytes
+# at 0x4c9d18, another descriptor's place, while retail's is 0x4079bc): the byte fill must not place a pinned name anywhere else.
+if os.path.exists(ROOT + '/tools/communal_pins.txt'):
+    for l in open(ROOT + '/tools/communal_pins.txt'):
+        f_ = l.split('#')[0].split()
+        if len(f_) == 2: KNOWN.setdefault(f_[0], int(f_[1], 16))
 if '--prep-only' in sys.argv:                                        # check every swap's placement, report all failures, do not link
     bad_ = 0
     ok_ = []
@@ -609,7 +615,8 @@ def _publics(path):
             q = n[1:].split('$')[0].split('@'); sp = n.split('$')[1] if '$' in n else ''
             if q and q[-1] == '' and len(q) >= 2 and sp in ('bctr', 'bdtr'):   # @A@$bctr -> A::A(, @A@$bdtr -> A::~A(
                 cls = q[-2]; out.append('::'.join(q[:-1]) + '::' + ('~' if sp == 'bdtr' else '') + cls + '(')
-            elif q and q[-1] and not q[-1].isdigit() and not q[-1].startswith('%'): out.append('::'.join(q) + '(')
+            elif q and q[-1] and not q[-1].isdigit() and not q[-1].startswith('%'):   # data publics (no $) print without '(' (165th: s568 guiPersTags)
+                out.append('::'.join(q) + ('(' if '$' in n else ''))
         else: out.append(n)
     return out
 _map = open(W + '/x.map', errors='replace').read()

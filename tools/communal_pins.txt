@@ -94,3 +94,5 @@
 @$xt$17PlayerResumeEvent 423634
 @PlayerResumeEvent@$bdtr$qqrv 423f3c
 @PlayerResumeEvent@3 6b8d5c
+# guiPersTags (165th): SimEvent type descriptor (tables/rtti_classes_retail.csv tpid); without it the byte fill placed our copy on GuiIRCChannelScrollList 0x4c9d18
+@$xt$8SimEvent 4079bc

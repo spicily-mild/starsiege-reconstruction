@@ -7115,3 +7115,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   or pins)
 - fearcc2 2026-12-04: consoleCallback frame temps second pass: 95 -> 101 of 159 cases exact, frame gap 68 -> 44 B, whole 72.8% -> 72.5% (strict
   try_func.py; peak 73.8%); rule: named locals for atoi/findObject/new results; getDate uses time/ctime
+
+## 165th session (2026-12-04): workflow wf_fc2911e2-c09 (pertag3 toolchain, fearcc3 matcher, two verifiers), then the lead on guiPersTags
+- pertag3 (recon/notes/reports/pertag3_2026-12-04.md, verified): guiPersTags' +472 B at 0x4c9044 were five dtors the private header did not declare (16 out-of-line dtor lines now); "ILINK32 DROPPED s568.obj" was a false alarm of delink_retail.py `_publics` (data publics print without "("): fixed.
+- fearcc3 (recon/notes/reports/fearcc3_2026-12-04.md, verified): consoleCallback 101 -> 122 of 159 cases exact (30,136 B), whole 72.5% -> 76.2% try_func strict (score.sh header 75.8%: two builds differ by 40 B), frame gap -24 B. Report mixes file-order and case numbers (verifier).
+- Lead (recon/notes/reports/pertag4_2026-12-04.md): guiPersTags type descriptors 292 of 292 exact (nested RTTI types GuiScoreList::Row, HudMapView::Icon, HudMtrAimReticle::DisplayItems, SimGui::OptionType, Hud::MeterType; 13 BMA members; SimpleText bases); pin @$xt$8SimEvent 4079bc and pins seed delink_retail's KNOWN. Placement chain now stops in the inline dtors 0x4cbca8.. (IRC scroll-list vptr addends, list-box member vectors). Not swapped; main check ALL CHECKS PASSED, 68.688%. New probe recon/program/tools_pertag/xtdump.py.
