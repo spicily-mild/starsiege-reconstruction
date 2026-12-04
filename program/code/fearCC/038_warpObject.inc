@@ -10,7 +10,11 @@ if (argc == 2)
       if (camera->processQuery(&query))
       {
          if (target)
-            target->postCurrentEvent(new SimObjectTransformEvent(query.tmat));
+         {
+            SimObject *t = target;   // frame round (2026-12-04): same temps as setPosition (copy of the object pointer, event pointer local)
+            SimEvent *ev = new SimObjectTransformEvent(query.tmat);
+            t->postCurrentEvent(ev);
+         }
          else
             con->printf("Object %s not found", argv[1]);
       }

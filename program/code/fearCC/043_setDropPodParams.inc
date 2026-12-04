@@ -25,16 +25,17 @@
    if (argc > 6)
       dropPodNearDist = atof(argv[6]);
    PlayerManager *players = findPlayerManager(manager);
-   for (int i = 0; i < players->clients.size(); i++)
+   Vector<PlayerManager::PlayerRep *> *list = &players->clients;   // frame round (2026-12-04): retail keeps &clients in a slot (add 0x468, then +0xc size), as getPlayer
+   for (int i = 0; i < list->size(); i++)
    {
-      PlayerManager::PlayerRep *rep = players->clients[i];
+      int repId = (*list)[i]->id;   // frame round: retail reads the client id before the event is allocated (slot [ebp-0x284])
       DropPodParamEvent *ev = new DropPodParamEvent;
       ev->type = 0x470;
       ev->pos = dropPodDir;
       ev->p1 = dropPodHeight;
       ev->p2 = dropPodSpeed;
       ev->p3 = dropPodNearDist;
-      ev->address.set(0x275, rep->id);
+      ev->address.set(0x275, repId);
       manager->postCurrentEvent(ev);
    }
 }

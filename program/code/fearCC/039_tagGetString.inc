@@ -2,7 +2,8 @@
 // (SimDefaultTagDictionaryId, simEvDcl.h, retail 0x1a).
 if (argc == 2)
 {
-   if (manager->findObject(SimDefaultTagDictionaryId))
+   SimObject *dict = manager->findObject(SimDefaultTagDictionaryId);   // frame round (2026-12-04): retail stores the lookup result in a slot, then tests it
+   if (dict)
    {
       int tag = atoi(argv[1]);
       con->printf("%d: %s", tag, SimTagDictionary::getString(manager, tag));

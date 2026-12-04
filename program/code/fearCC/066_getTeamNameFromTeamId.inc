@@ -4,4 +4,7 @@ if (argc != 2)
    con->printf("getTeamNameFromTeamId( id );");
    return "Neutral";
 }
-return getTeamName((BYTE)atoi(argv[1]), manager);
+{
+int teamId = atoi(argv[1]);   // frame round (2026-12-04): retail keeps the atoi result in a slot ([ebp-0x4c0]), then loads its low byte
+return getTeamName((BYTE)teamId, manager);
+}

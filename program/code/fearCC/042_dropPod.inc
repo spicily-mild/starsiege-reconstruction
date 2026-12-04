@@ -57,17 +57,16 @@
       if (argc == 8)
          vehicle = argv[7];
    }
-   DropPod *pod = (DropPod *)operator new(0x134);
+   // frame round (2026-12-04): retail has two `manager->addObject(new DropPod(...))` expressions, one per branch (argc < 7 else), each with its own new-result slot
    if (argc < 7)
    {
-      if (pod)
-         pod = dropPodCtorPos(pod, &pos, vehicle);
+      DropPod *pod;
+      manager->addObject((pod = (DropPod *)operator new(0x134)) ? dropPodCtorPos(pod, &pos, vehicle) : pod);
    }
    else
    {
-      if (pod)
-         pod = dropPodCtorSeg(pod, &a, &b, vehicle);
+      DropPod *pod;
+      manager->addObject((pod = (DropPod *)operator new(0x134)) ? dropPodCtorSeg(pod, &a, &b, vehicle) : pod);
    }
-   manager->addObject(pod);
 }
 break;

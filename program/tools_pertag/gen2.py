@@ -11,7 +11,7 @@ size.update(GuiHiddenButton=0x1c0,GuiPreviewWin=0x2ec,GuiTabList=0x2e0,GuiPriori
 names=[r[1].split('::')[-1] for r in rows]
 hs={os.path.basename(f):open(f,errors='ignore').read() for f in glob.glob(R+'recon/include/*.h')}
 over=dict(GuiComboBox='SimpleText',GuiButton='SimpleText',GuiScoreBoardController='ActiveCtrl',GuiActiveTextEdit='GuiTextEdit',HudManager='TSControl',
-  GuiBmaAnimate='Control',GuiPriorityDlgCtrl='Control',GuiPauseCtrl='Control',HudButton='HudSimpleText',HudForceExitButton='HudButton',
+  GuiBmaAnimate='Control',GuiPriorityDlgCtrl='Control',GuiPauseCtrl='Control',HudButton='SimpleText',HudForceExitButton='HudButton',
   GuiShutDownNotifyController='Control')   # GUESS bases (0.3): GuiBmaAnimate has no header; the retail ctor of the three Control ones is Control::Control itself
 base={}
 for n in names:
@@ -33,8 +33,8 @@ H=['// Reconstruction (retail 1.000), Starsiege-only: private header of guiPersT
 '#ifndef _GUIPERSTAGS_P_H_','#define _GUIPERSTAGS_P_H_',
 '#include "grdBlock.h"    // default-argument literals in retail order ".dtb", ".dtf", ".sae" (C38)','#include "grdFile.h"','#include "simAction.h"',
 '#include "simBase.h"','#include "console.h"','#include "tVector.h"','#include "simGuiBase.h"','#include "simGuiCtrl.h"','#include "persist.h"',
-]+['#include "%s"'%h for h in "simGuiSimpleText.h simGuiTextEdit.h simGuiBitmapCtrl.h simGuiActiveCtrl.h SimGuiHelpCtrl.h simGuiPaletteCtrl.h simGuiArrayCtrl.h simGuiScrollCtrl.h SimGuiTextFormat.h simGuiTextWrap.h simGuiTSCtrl.h simGuiTextList.h simGuiCanvas.h".split()]
-H+=['','namespace SimGui','{']
+]+['#include "%s"'%h for h in "simGuiSimpleText.h simGuiTextEdit.h simGuiBitmapCtrl.h simGuiActiveCtrl.h SimGuiHelpCtrl.h simGuiPaletteCtrl.h simGuiArrayCtrl.h simGuiScrollCtrl.h SimGuiTextFormat.h simGuiTextWrap.h simGuiTSCtrl.h simGuiTextList.h simGuiCanvas.h SaveGame.h esCSDelegate.h Weapon.h esShapeInstance.h".split()]
+H+=['','struct Smack;','class Vehicle;','','namespace SimGui','{','class GuiComboPopUp;']
 for n in order:
     b=base[n]
     H.append('class %s : public %s\n{\npublic:\n   char body[0x%x - sizeof(%s)];   // +sizeof(%s): members unknown (size from the constructor call in retail create())\n   %s();\n   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file\n   DECLARE_PERSISTENT(%s);\n};'%(n,b,size[n],b,b,n,n))

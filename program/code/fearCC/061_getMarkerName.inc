@@ -5,7 +5,8 @@ if (argc != 2)
    return "";
 }
 {
-   ESNavMarker *marker = dynamic_cast<ESNavMarker *>(manager->findObject(atoi(argv[1])));
+   int markerId = atoi(argv[1]);   // frame round (2026-12-04): retail keeps the atoi result in a slot ([ebp-0x458]) before the lookup
+   ESNavMarker *marker = dynamic_cast<ESNavMarker *>(manager->findObject(markerId));
    if (!marker)
    {
       con->printf("not a valid nav marker");

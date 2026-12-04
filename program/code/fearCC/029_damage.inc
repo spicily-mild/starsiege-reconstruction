@@ -6,10 +6,12 @@
    extern void dmg_dump(Damage *d, CMDConsole *c, SimManager *m);   // STAND-IN 0x463648
    for (SimSetIterator it(manager); *it; ++it)
    {
+      // frame round (2026-12-04): retail keeps *it in a slot ([ebp-0x15c]) across the cast; a named SimObject *o = *it did not make the slot (2 rounds, stop rule)
       Vehicle *veh = dynamic_cast<Vehicle *>(*it);
       if (veh && veh->isFlagged())
       {
-         dmg_dump(&veh->obj234, con, veh->getManager());
+         CMDConsole *c = con;   // retail copies con into [ebp-0x160] (by-value parameter of the dump call)
+         dmg_dump(&veh->obj234, c, veh->getManager());
       }
    }
    break;

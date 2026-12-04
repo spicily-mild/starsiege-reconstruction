@@ -9,7 +9,8 @@
       Vehicle *veh = dynamic_cast<Vehicle *>(*it);
       if (veh && veh->isFlagged())
       {
-         dmg_dumpContains(&veh->obj234, con, veh->getManager());
+         CMDConsole *c = con;   // retail copies con into a slot (by-value parameter), as in damage
+         dmg_dumpContains(&veh->obj234, c, veh->getManager());
       }
    }
    break;
