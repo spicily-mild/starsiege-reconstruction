@@ -6996,3 +6996,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   linker, 1,737 not paired); B, relink oracle of every public/communal/external plus 183 probes, 24,038 of 24,044 equal (313 cut off,
   all returned as unknown). The 1 + 6 left are linker garbage (e.g. `$v` printed inside a member-pointer argument list). Kit TOOLS.md
   row added; kit committed and pushed.
+
+## 2026-12-03 (157th): mid-dword tail fix; joinDelegate_sx2 and debriefDelegate_st1 in
+- The §4a blocker was not a missing preflight test: preflight already ran MIDDW on both parts and their `_DATA` copies held retail's
+  tail bytes (sx2 `cDe` at 0x6e36d1, st1 `$` at 0x6e6573; work/mdw/relink/s852.obj ends `toCreate\0cDe`), yet the relink had 00
+  there. borrow_data_edges wrote the tail LEDATA just before MODEND, after ~230 LEDATA records of the object's communal code
+  segments; ILINK32 ignored it. Now it goes right after `_DATA`'s last LEDATA and its fixups (scripts/omf_communal.py, docstring;
+  docs/HARNESS.md "Mid-dword _DATA"). Side relink (SS_WORK=work/mdw, x1 -> sx2): 3 B outside .reloc before, 0 after.
+- tools/swaps.txt: joinDelegate_x1 parked (replaced), joinDelegate_sx2 (9 of 9, showList) and debriefDelegate_st1 (5 of 5, 972 B)
+  unparked. check_state --full ALL CHECKS PASSED, 1278 lines. §4a line narrowed to PlayerManager_st2's communal shift (trap 18).

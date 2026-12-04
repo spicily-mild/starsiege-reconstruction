@@ -851,7 +851,7 @@ recon/program/code/hostDelegate_zd.cpp,hostDelegate_zd.obj,0x5334cc,0x5339d4,0x6
 recon/program/code/hostDelegate_p1.cpp,hostDelegate_p1.obj,0x534df8,0x535314,0x6e317c,0x6e32b8,1
 recon/program/code/joinDelegate_p1.cpp,joinDelegate_p1.obj,0x535400,0x535478,,,2
 recon/program/code/joinDelegate_p2.cpp,joinDelegate_p2.obj,0x535574,0x535b58,,,1
-recon/program/code/joinDelegate_x1.cpp,joinDelegate_x1.obj,0x535b58,0x535f74,0x6e33b8,0x6e3634,1
+recon/program/code/joinDelegate_sx2.cpp,joinDelegate_sx2.obj,0x535b58,0x536758,0x6e33b8,0x6e36d4,1
 recon/program/code/joinDelegate_x4.cpp,joinDelegate_x4.obj,0x536a44,0x536ad0,0x6e3758,0x6e3760,1
 recon/program/code/joinDelegate_p3.cpp,joinDelegate_p3.obj,0x536da0,0x536eac,,,1
 recon/program/code/joinDelegate_x5.cpp,joinDelegate_x5.obj,0x536eac,0x537104,0x6e3810,0x6e38b8,1
@@ -897,6 +897,7 @@ recon/program/code/saveLoadDelegate_p3.cpp,saveLoadDelegate_p3.obj,0x541cd4,0x54
 recon/program/code/helperSet_5423f0.cpp,helperSet_5423f0.obj,0x5423f0,0x5424e4,,,1
 recon/program/code/debriefDelegate_p1b.cpp,debriefDelegate_p1b.obj,0x542554,0x542600,0x6e6504,0x6e651c,2
 recon/program/code/debriefDelegate_p2.cpp,debriefDelegate_p2.obj,0x542600,0x542738,,,1
+recon/program/code/debriefDelegate_st1.cpp,debriefDelegate_st1.obj,0x5430ac,0x543478,0x6e6568,0x6e6574,1
 recon/program/code/helperSet_546e2c.cpp,helperSet_546e2c.obj,0x546e2c,0x546f20,,,1
 recon/program/code/smkCinDelegate_p1.cpp,smkCinDelegate_p1.obj,0x546fd0,0x5470bc,0x6e66dc,0x6e6708,3
 recon/program/code/mapViewDelegate.cpp,mapViewDelegate.obj,0x5471dc,0x547b64,0x6e6708,0x6e68e4,6

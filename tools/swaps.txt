@@ -1206,8 +1206,8 @@ recon/program/code/Weapon_x3.cpp 497230
 recon/program/code/Weapon_x4.cpp 496368
 recon/gfx/code/glidetx_y.cpp 62977c
 recon/program/code/esShapeInstance_x3.cpp 4bc574
-recon/program/code/joinDelegate_x1.cpp 535b58 6e33bb
-# parked (155th: showList exact, 9 of 9 functions, would replace joinDelegate_x1 above; relink: data ends mid-dword at 0x6e36d4 (retail "Del..." of the next literal from 0x6e36d1, relink 00)): recon/program/code/joinDelegate_sx2.cpp 535b58 6e33bb
+# parked (156th: replaced by joinDelegate_sx2 (showList, 9 of 9 exact) once the mid-dword tail fix in omf_communal.borrow_data_edges let sx2 relink): recon/program/code/joinDelegate_x1.cpp 535b58 6e33bb
+recon/program/code/joinDelegate_sx2.cpp 535b58 6e33bb
 recon/program/code/joinDelegate_x4.cpp 536a44 6e375a
 recon/program/code/joinDelegate_x5.cpp 536eac 6e3813
 recon/program/code/joinDelegate_x6.cpp 53780c 6e3920
@@ -1308,5 +1308,5 @@ recon/program/code/flyer_rb5.cpp 437b6c
 # 155th: bp_volum (simVolumetric ctor/dtor parts) and st_int (second tier cuts); preflight PASS against the 155th list
 recon/common/code/simVolumetric_bp1.cpp 65f5d4
 recon/common/code/simVolumetric_bp2.cpp 65f7fc
-# parked (155th: relink: data ends mid-dword (retail 0x6e6573 = '$' of the next literal, relink 00); preflight PASS missed it): recon/program/code/debriefDelegate_st1.cpp 5430ac 6e656b
+recon/program/code/debriefDelegate_st1.cpp 5430ac 6e656b
 # parked (155th: relink FAIL: code +120 B before 0x4201bc, data +52 B before 0x6b88a0, unresolved virtual via its vtable (relink_triage; find_pins.py PlayerManager_p0b)): recon/program/code/PlayerManager_st2.cpp 420d6c 6b8862

@@ -313,7 +313,10 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     Gate (2026-11-24): fired on none of the 613 swapped files (relink unchanged, ALL CHECKS PASSED); with staticShape_p2c
     (inspectRead/inspectWrite, 5,581 B, run 0x6ba3da-0x6ba46d), staticShape_p1h, vehicle_m3d and simCameraOrbit_p8 (end only) added,
     4 of 4 matched retail: ALL CHECKS PASSED, 618 lines. First round (SEGDEF byte alignment) failed: ILINK32 still dword-aligns.
-    2026-11-30: also fires on an aligned run of odd length whose retail tail is not 0x90 (dustManager_p1c); 1064 lines ALL CHECKS PASSED."""
+    2026-11-30: also fires on an aligned run of odd length whose retail tail is not 0x90 (dustManager_p1c); 1064 lines ALL CHECKS PASSED.
+    2026-12-03 (156th): the tail LEDATA goes right after SEG's last LEDATA and its fixups, not before MODEND: after other segments'
+    records ILINK32 ignored it (joinDelegate_sx2 'cDe', debriefDelegate_st1 '$' came out 00 although the copy held them). Gate: both
+    in, 1278 lines ALL CHECKS PASSED."""
     import obj_externs
     lens, pubs = obj_externs.layout(path)
     L = lens.get(seg)
@@ -345,16 +348,18 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     hb = bytes(retail[:head]); tb = bytes(retail[head + N:T])
     out = []; segnames = ['']; nseg = 0; si = None; k_fix = 0; pend = None   # pend: [type, prefix, seg index, offset, body]
     big_ = True; hb_done = b''
-    pend_fix = []
+    pend_fix = []; last_si = [None]                                     # out index just after SEG's last LEDATA and its fixups
     def flush():
         nonlocal pend
         if pend and pend[0] == 'drop': pend = None
+        own = False
         if pend:
             t, pre, v, off, body = pend
-            if v == si: off += head
+            if v == si: off += head; own = True
             out.append(omf.encode(t, pre + struct.pack('<I' if t == 0xA1 else '<H', off) + bytes(body)))
             pend = None
         out.extend(pend_fix); pend_fix.clear()
+        if own: last_si[0] = len(out)
     for t, b, _ in omf.records(data):
         if t in (0x98, 0x99):
             nseg += 1; w = 2 if t == 0x98 else 4; j = 1 + w
@@ -396,8 +401,12 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
                 out.append(omf.encode(t, bytes(nb))); continue
             out.append(omf.encode(t, b)); continue
         flush()
-        if t in (0x8A, 0x8B):
-            if tb: out.append(omf.ledata(si, head + N, tb, big=big_))    # the record type of the segment's own LEDATA (0xA0 in a SEGDEF 0x98 object)
+        if t in (0x8A, 0x8B) and tb:                                      # the record type of the segment's own LEDATA (0xA0 in a SEGDEF 0x98
+            # object), right after SEG's last LEDATA and its fixups (2026-12-03, 156th: before MODEND, after other segments' LEDATA, ILINK32
+            # dropped it: joinDelegate_sx2 / debriefDelegate_st1 got 00 where the borrowed tail bytes were)
+            rec = omf.ledata(si, head + N, tb, big=big_)
+            if last_si[0] is None: out.append(rec)
+            else: out.insert(last_si[0], rec)
         out.append(omf.encode(t, b))
     flush()
     assert si is not None and k_fix == len(fx) and not hb, (si, k_fix, len(fx))
