@@ -290,6 +290,8 @@ for k, x in enumerate(sys.argv):
         for l in open(sys.argv[k + 1]):
             f = l.split('#')[0].split()
             if f: swap_args.append((f[0], {y.split('=')[0]: int(y.split('=')[1], 16) for y in f[1:]}))
+# PADEXT=hex on a swaps line (quirk L9, 168th): N extra EXTDEF entries in that object's rewritten copy (omf_communal.pad_externals); not a placement.
+PAD_EXT = {os.path.basename(o): pl.pop('PADEXT') for o, pl in swap_args if 'PADEXT' in pl}
 # Quirk O3 (docs/BORLAND_QUIRKS.md; owner's decision 2026-11-18): retail has no _DATA for an object whose _DATA nothing references (an
 # unused header literal such as ".sae"); bcc32 5.02 + ILINK32 keep it. Model of the 1999 toolchain: such a swapped object is linked from a
 # copy without that segment (work/m4/o3/NAME.obj; the compiled object is not changed). Its swaps line gives no _DATA, or the address of
@@ -554,6 +556,7 @@ else:
         if p_[0] == 'SWAP':
             ob = open(p_[1]['obj'], 'rb').read()
             if p_[1]['obj'] in drop_from: ob = omf_communal.drop_communals(ob, drop_from[p_[1]['obj']])[0]
+            if os.path.basename(p_[1]['obj']) in PAD_EXT: ob = omf_communal.pad_externals(ob, PAD_EXT[os.path.basename(p_[1]['obj'])])
             objs.append(('s%02d.obj' % sum(1 for f, _ in objs if f.startswith('s')), ob)); continue
         fname, (t0, t1), (d0_, d1_), (b0, b1) = p_
         inr = lambda a: t0 <= a < t1 or d0_ <= a < d1_ or b0 <= a < b1

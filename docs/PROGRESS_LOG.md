@@ -7139,3 +7139,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   the file's range past 0x4cd1ac and ILINK gives the ArrayCtrl and Vector<TickerEntry *> descriptors 0 B (-200 B shift). Unique placeholder names
   changed nothing (reverted). Stop rule: line parked again; ALL CHECKS PASSED without it (1306 files).
 - Tool fix: `swaps.py unpark` cut a reason holding `recon/` paths at the wrong place; now cuts at the last `): recon/`.
+
+## 168th session (2026-12-04): lead on 2a guiPersTags (recon/notes/reports/pertag7_2026-12-04.md)
+- **Quirk L9 found and handled (W-069).** The -200 B of pertag6 was ILINK32 laying out NO data for two kept communals of guiPersTags'
+  rewritten object s568 (ArrayCtrl xt, Vector<TickerEntry*> xt: bytes and name string absent from the exe; the symbols get the next
+  communal's address). Shown by 16-second hand links of a copy of the relink folder (`tools/ilink32 @x.rsp`): the object's external
+  count alone decides (plain filler EXTDEFs with an unrelated name toggle it; +30 fixed both). New `PADEXT=hex` swaps-line key
+  (`omf_communal.pad_externals`, delink_retail.py); probes `communal_room_bisect.py` (gate met), `extdef_pad_sweep.py`, `whodef.py`.
+  With PADEXT=1e every swapped file sat at its retail address; 7 code bytes differed.
+- **Inline constructors:** retail TaggedClass<X>::create inlines the (empty or small) constructor of 18 classes; our guiPersTags_p.h
+  declared them out of line. Fixed with retail evidence per class (GuiVehIcon, three scroll lists' `tag = 0x230fx`, GuiHiddenButton
+  `active = true; consoleOnAction = false;`), plus the virtual slots the +0x6c vtable offset needs (copied from the matched headers;
+  GuiPriorityDlgCtrl slot 51 named onMessage, GUESS 0.6). Preflight 120/120 exact, placement OK.
+- **Parked again:** with inline ctors this TU emits those vtables (as retail did), and their slots do not all match yet
+  (becomeFirstResponder overrides, a Resource<GFXBitmap> descriptor at two addresses); pertag7 "Open". guiPlayerList declaration back
+  to its .diff. `tools/check_state --full`: ALL CHECKS PASSED, 68.688% (unchanged).

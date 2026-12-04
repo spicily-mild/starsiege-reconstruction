@@ -47,6 +47,26 @@ def _extdef_records(names, limit=1000):
     if body: recs.append(omf.encode(0x8C, body))
     return recs
 
+def pad_externals(data, n):
+    """Append N EXTDEF entries (copies of the object's first external name) after its last external-defining record: the external
+    count changes, nothing else (indices of existing externals and virtual segments stay). Quirk L9 (docs/BORLAND_QUIRKS.md, 168th,
+    2026-12-04): ILINK32 silently lays out NO data for some kept communals of a big rewritten object (s568, guiPersTags: 1,759
+    externals, 681 kept communals) and gives their names the next communal's address; which ones depends on the object's external
+    count alone (measured, scripts/probes/communal_room_bisect.py and pertag7: +0 loses the ArrayCtrl and Vector<TickerEntry*>
+    descriptors, +1..+19 ArrayCtrl only, +21 TickerEntry only, +30 neither). Set per swaps line as PADEXT=hex (tools/swaps.txt)."""
+    if not n: return data
+    recs = omf.records(data)
+    last = max(k for k, (t, b, _) in enumerate(recs) if t in (0x8C, 0xB0))
+    first = None
+    for t, b, _ in recs:
+        if t == 0x8C and b: first = b[1:1 + b[0]].decode('latin-1'); break
+        if t == 0xB0 and b: first = _comdef_entries(b)[0][0]; break
+    out = []
+    for k, (t, b, _) in enumerate(recs):
+        out.append(omf.encode(t, b))
+        if k == last: out.extend(_extdef_records([first] * n))
+    return b''.join(out)
+
 def drop_communals(data, names):
     names = set(names)
     recs = omf.records(data)

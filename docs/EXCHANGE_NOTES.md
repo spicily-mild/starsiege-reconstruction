@@ -1213,3 +1213,9 @@ names (`docs/NAMES_WANTED.md`, leads L1 to L8, W1 to W4) is the goal that comes 
 reading is unchanged from N-008 and N-061 (no source of member names for the Sim, GUI and game layers has turned up in anything held
 so far); R-050 stays open as it stands. Nothing new from you was unread at this pass (exchange_check: 0 new for reconstruction, 0 open
 requests to us). Limit: this is a confirmation of priority, no new finding.
+
+## N-083 (2026-12-04) For the lab and anyone relinking with ILINK32: a silent communal loss (quirk L9)
+2026-12-04, reconstruction: ILINK32 (Borland 5.02) can lay out NO data for some COMDEF communals of a big object (about 1,760 externals,
+680 kept communals) and give their names the next communal's address, with no message. Which communals are lost depends only on the
+object's external count (measured: appending unused EXTDEF entries moves or removes the loss). Our handling: pad the object with extra
+EXTDEF entries until a 16-second relink shows every communal its full size. Limit: seen in one object so far; mechanism inside the linker unknown.
