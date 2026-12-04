@@ -6983,3 +6983,9 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Licence changed on his word ("1"; MIT let changes stay closed): tools GPL-3.0-or-later (LICENSE from /usr/share/common-licenses/GPL-3,
   SPDX headers), docs CC BY-SA 4.0 (LICENSE-docs, notice + legal-code link), README asks for improvements back. Kit commit 2a27a3c.
 - Pushed: https://github.com/spicily-mild/borland-cpp5-matching-kit (public, main = 2a27a3c).
+- scripts/funcdiff.py padding fix (the kit review's finding, ours had it too): padding stripped only down to the last fixup byte, retail 00
+  under a compiled fixup kept, read up to 3 B past a tu_report size when the function ends in a fixup, a trailing table (>= 8 fixup
+  bytes) cut from both sides. Gate scripts/probes/funcdiff_pad_gate.py (3 rounds): 2,000 EXACT unchanged, 523 DIFF: 499 same, 24 up,
+  0 down; _GFXRenderSpanUV/UVA/S and _clip_intersect now identical. tu_report's retail_size column still counts after strip_pad (left
+  as is: it feeds the figures). Same logic ported to the kit (pushed); kit vs ours on 300 functions: 5 differ by <= 1.2 points (its
+  image-range normalisation and communal lookup).

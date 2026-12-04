@@ -244,6 +244,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `funcdiff_norm_gate.py`: Gate for the funcdiff.py -1 immediate normalisation (2026-11-30)
+- `funcdiff_pad_gate.py`: Gate for the funcdiff.py padding fix (2026-12-03
 - `header_clash.py`: header_clash.py: compile each pair of recon headers in one probe TU and print the "Multiple declaration" pairs.
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
 - `inline_emit.py`: Which header-inline forms does bcc32 5.02 emit as an out-of-line copy when NOTHING in the file calls them? (W-054, the helper sets) Retail opens 114+ game files with the same block of out-of-line inline helpers that nothing calls,
@@ -297,7 +298,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)
 
 ## tools/ (toolchain wrappers and checks)
-- `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.
+- `backup_repos.sh`: Back up the committed history of the repos (this one, the private recon/ and ../borland_kit, the Borland kit split out 2026-12-03) as git bundles outside the WSL disk image.
 - `bcc32`: Borland C++ compiler under Wine.
 - `bcwine`: Run a Borland C++ 5.0x tool under Wine.
 - `bsim_build`: Build the local BSim database of retail 1.000 (about 40 s)
@@ -307,6 +308,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `check_target`: Verify the matching-build setup.
 - `ghidra_export`: Headless Ghidra: import + analyse the RETAIL 1.000 exe (first run), apply the retail names, export decompiled C with retail addresses.
 - `ghidra_typed`: Headless Ghidra on the COPY project ghidra/proj_retail_typed
+- `git_credential_gcm.sh`: Git credential helper for this repo's GitHub remote (`origin`, private; the owner, 2026-12-02
 - `ilink32`: Borland ILINK32 (the linker named in darkstar/makes/BORLAND.MAK; it reproduces the retail PE layout) under Wine.
 - `make_transfer_bundle.sh`: Pack everything needed to continue the project on another machine (Windows PC with WSL2
 - `setup_linux.sh`: One-time setup on Debian/Ubuntu.

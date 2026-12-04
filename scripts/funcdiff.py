@@ -20,7 +20,14 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
   guess): XT-MISMATCH at the same 98.5% similarity, 1 of 1. port_file.py and accept_run.py do not run it yet.
   2026-11-30: a negative immediate (>= 0xffff0000: `mov dword ptr [X], 0xffffffff`) is compared as a value on both sides; it was
   normalised to an address on the retail side only. Gate (scripts/probes/funcdiff_norm_gate.py, old vs new on 109 DIFF functions of the
-  swapped files, similarity >= 90): 108 identical, 1 changed (simGuiHudRadar HudMtrRadar ctor 75.6 -> 78.0, upward only)."""
+  swapped files, similarity >= 90): 108 identical, 1 changed (simGuiHudRadar HudMtrRadar ctor 75.6 -> 78.0, upward only).
+  2026-12-03: padding is stripped only down to the last fixup byte; on the retail side a 00 under a compiled fixup byte is kept; when
+  the compiled function ends in a fixup (or a table), retail is read up to 3 bytes past the given size (tu_report's retail size is
+  after strip_pad); a trailing table of >= 8 fixup bytes is cut from both sides (it was stripped as zeros before). A function ending
+  in an address (`jmp [table]`, high byte 00) was cut short on both sides: _GFXRenderSpanUV 98.9% -> 100%. Gate
+  (scripts/probes/funcdiff_pad_gate.py, old vs new, sizes from work/unplaced_gate/before.csv): 2,000 EXACT rows unchanged,
+  523 DIFF rows: 499 unchanged, 24 up, 0 down (round 3; rounds 1-2 lowered 19 and 26: retail sizes one byte short,
+  retail nop padding kept)."""
 import difflib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -62,7 +69,17 @@ else:
     addr, rsize = int(row[0][1], 16), int(row[0][4])
 exe = c.load_exe()
 if rsize is None: rsize = (c.retail_sizes() or {}).get(addr, len(cb))
-ret = c.strip_pad(c.retail_bytes(exe, addr, rsize)); cb = c.strip_pad(cb)
+n = len(cb)                                   # strip padding, never a fixup byte (a function ending in `jmp [table]`, 2026-12-03)
+while n and cb[n - 1] in (0xCC, 0x90, 0x00) and n - 1 not in mask: n -= 1
+cb = cb[:n]; t = n
+while t and t - 1 in mask: t -= 1
+tbl = n - t if n - t >= 8 else 0                  # a trailing table of addresses (>= 2 dwords, all fixups): compared as fixups, not code
+if tbl: cb = cb[:t]
+if tbl and rsize > tbl: rsize -= tbl                # the same table at retail's end (its code may be longer or shorter)
+if (tbl or len(cb) - 1 in mask) and rsize < len(cb) <= rsize + 3: rsize = len(cb)  # tu_report's size is after strip_pad: an address's final 00 lost
+ret = c.retail_bytes(exe, addr, rsize); n = len(ret)  # retail: padding off, but not a 00 where the compiled side has a fixup byte
+while n and ret[n - 1] in (0xCC, 0x90, 0x00) and not (ret[n - 1] == 0 and n - 1 in mask and n - 1 < len(cb)): n -= 1
+ret = ret[:n]
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
 
 def dis(b, base, fixups=(), rawb=None):
