@@ -6989,3 +6989,10 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   0 down; _GFXRenderSpanUV/UVA/S and _clip_intersect now identical. tu_report's retail_size column still counts after strip_pad (left
   as is: it feeds the figures). Same logic ported to the kit (pushed); kit vs ours on 300 functions: 5 differ by <= 1.2 points (its
   image-range normalisation and communal lookup).
+- scripts/borland_demangle.py (new, = the kit's tools/borland_demangle.py, byte-identical): bcc32 5.0x names demangled into exactly the
+  form ILINK32 1.0 prints in its map, linker quirks included (a nested type name eats one following character per `@`; template ctor
+  names); unknown forms come back unchanged, flagged `?`. Gate scripts/probes/demangle_gate.py (6 rounds; oracle cached in
+  work/demangle_gate_oracle.json, --fresh relinks): A, retail relink map paired by address, 10,977 of 10,978 equal (135 cut off by the
+  linker, 1,737 not paired); B, relink oracle of every public/communal/external plus 183 probes, 24,038 of 24,044 equal (313 cut off,
+  all returned as unknown). The 1 + 6 left are linker garbage (e.g. `$v` printed inside a member-pointer argument list). Kit TOOLS.md
+  row added; kit committed and pushed.

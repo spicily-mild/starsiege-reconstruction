@@ -18,6 +18,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `backup_data.py`: Copy the irreplaceable git-ignored inputs to a backup folder and verify every copy by sha256.
 - `batch_swap.py`: Bring a batch of new swaps.txt lines to a passing integration relink, parking the files that break it (one round = one tools/check_state --m4, about 70-100 s).
 - `blockmap.py`: Per retail function in [START,END) [venv]
+- `borland_demangle.py`: Demangle Borland C++ 5.0x (bcc32 5.0x) mangled names into the form ILINK32 1.0 prints in its map file.
 - `build_master.py`: Merge all naming evidence into one row per function we can say something about.
 - `build_vehicle_config.py`: Build Starsiege vehicle files (.veh / .fvh
 - `calibrate.py`: Toolchain calibration (M0)
@@ -235,6 +236,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `compiler_compare.py`: Probe: which Borland compiler made which Dynamix build? Compiles recon files with each installed compiler and counts how many of their functions are found whole in each reference binary (tool_compare.py's search
 - `darkstar_accounting.py`: Probe (2026-11-28): account for EVERY Tribes darkstar source (.cpp/.c/.asm, the obs/Unused folders included; Tools and 3DMax are separate programs and only counted) against retail 1.000, and print the files nothing accounts for.
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
+- `demangle_gate.py`: Gate for scripts/borland_demangle.py (= the kit's tools/borland_demangle.py)
 - `double_loads.py`: Probe: back-to-back double loads of one member in retail 1.000 (`mov r1,[rb+D]` directly followed by `mov r2,[rb+D]`, r1 != r2)
 - `drawframe_variants.py`: Round of spellings for drawFrame 0x4bf000 (guiEnterTextEdit.cpp, 2026-12-01)
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
