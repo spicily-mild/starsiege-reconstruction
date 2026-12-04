@@ -1,0 +1,5 @@
+start _SimCameraOrbit_processEvent_qqrpx8SimEv_0x404dec: exact False, same size False, -S 99.3%, raw 98.0%
+round 1: 14 candidates
+round 2: 48 candidates
+round 3: 52 candidates
+best: (none) -> exact False same size False -S 99.3 raw 98.0 (start -S 99.3 raw 98.0); body in -

@@ -1,0 +1,22 @@
+{"big": [
+ {"name":"bf_hudmtr_a","cls":"SimGui::HudMtr* (hudmtr file)","fns":"drawNavPoint 0x51d428 (5256 B), drawLead 0x51b85c (3096 B)","prev":"recon/notes/reports/wg_hudmtr_2026-12-03.md, recon/notes/reports/wf_hudmtr_2026-12-03.md","part":"(stem of the swapped part before it)_va"},
+ {"name":"bf_hudmtr_b","cls":"SimGui::HudMtrDamage, HudMtrWeapDisplay","fns":"HudMtrDamage::renderShape 0x521678 (5188 B), WeapDisplay::render 0x51fea8 (3676 B)","prev":"recon/notes/reports/wg_hudmtr_2026-12-03.md, recon/notes/reports/wf_hudmtr_2026-12-03.md","part":"(stem of the swapped part before it)_vb"},
+ {"name":"bf_hudbase_a","cls":"SimGui::HudBaseCtrl and siblings","fns":"0x50e8ec (3864 B), 0x50e648 (676 B), 0x50e500 (328 B)","prev":"recon/notes/reports/wg_hudbase_a_2026-12-03.md, recon/notes/reports/wf_hudbase_a_2026-12-03.md","part":"simGuiHudBase_vc"},
+ {"name":"bf_hudbase_b","cls":"SimGui::HudBaseCtrl and siblings","fns":"the block 0x50ff94-0x512190 (13 functions, 8700 B), largest first; then 0x5121bc, 0x5125d8, 0x512a88","prev":"recon/notes/reports/wg_hudbase_b_2026-12-03.md, recon/notes/reports/wf_hudbase_b_2026-12-03.md","part":"simGuiHudBase_vd"},
+ {"name":"bf_proj_a","cls":"Projectile","fns":"0x448e5c, 0x449b70, 0x44a8c8, 0x44b1fc (largest first; skip 0x4487dc findDef, the lead's)","prev":"recon/notes/reports/wg_proj_a_2026-12-03.md, recon/notes/reports/wf_proj_a_2026-12-03.md","part":"projectile_ve"},
+ {"name":"bf_proj_b","cls":"Projectile","fns":"0x44d050 (2804 B), 0x44e54c (1972 B), 0x44deb0 (1692 B), 0x44bfc8 (1564 B), 0x44c83c (916 B)","prev":"recon/notes/reports/wg_proj_b_2026-12-03.md, recon/notes/reports/wf_proj_b_2026-12-03.md","part":"projectile_vf"},
+ {"name":"bf_flyer_a","cls":"Flyer","fns":"0x4386e4 (1576 B; its callee 0x439854 is flyer_ub7), 0x4394a8 (940 B), 0x439368 vfunc_62 (208 B), 0x43aba8, 0x43b290, 0x43b53c.., 0x43bb64..","prev":"recon/notes/reports/wg_flyer_a_2026-12-03.md, recon/notes/reports/wf_flyer_a_2026-12-03.md","part":"flyer_vg"},
+ {"name":"bf_flyer_b","cls":"Flyer","fns":"0x43d068, 0x43d630, 0x43d904, 0x43e59c, 0x43ea20, 0x43ec28 (all over 1 KB), largest first","prev":"recon/notes/reports/wg_flyer_b_2026-12-03.md, recon/notes/reports/wf_flyer_b_2026-12-03.md","part":"flyer_vh"},
+ {"name":"bf_flyer_c","cls":"Flyer","fns":"0x4404ac.., 0x4409dc, 0x440d30, 0x44181c, 0x441d04, setVehicleType 0x4421d4","prev":"recon/notes/reports/wg_flyer_b_2026-12-03.md, recon/notes/reports/wf_flyer_b_2026-12-03.md","part":"flyer_vi"},
+ {"name":"bf_tank","cls":"Tank","fns":"0x42dafc, 0x4316a4, 0x43337c, 0x433d9c, 0x434434, 0x434bf0, 0x435e5c (largest first)","prev":"recon/notes/reports/wg_tank_2026-12-03.md, recon/notes/reports/wf_tank_2026-12-03.md","part":"tank_vj"},
+ {"name":"bf_damage","cls":"Damage, ESDamage","fns":"0x462b94 applyHit, 0x4625e8 damage, 0x462954 repair, 0x46409c packUpdate, 0x4642ac unpackUpdate, 0x463164 removePart, 0x4645b0 packBytes","prev":"recon/notes/reports/wg_damage_2026-12-03.md, recon/notes/reports/wf_damage_2026-12-03.md","part":"esDamage_vk"},
+ {"name":"bf_orbit","cls":"SimCameraOrbit","fns":"update 0x40565c (2712 B), orbitMatrix 0x4060f4 (972 B)","prev":"recon/notes/reports/wg_orbit_2026-12-03.md, recon/notes/reports/wf_orbit_2026-12-03.md (simCameraOrbit_um1, the dtor, is parked by the lead: it emits the vtable)","part":"simCameraOrbit_vl"},
+ {"name":"bf_veh","cls":"Vehicle (vehicle.cpp)","fns":"0x478f90 placeAtNavigatorClear (876 B), 0x46cdc0 (768 B)","prev":"recon/notes/reports/wg_veh_2026-12-03.md, recon/notes/reports/wf_veh_2026-12-03.md","part":"vehicle_vm"}
+],
+"fear": [
+ {"tag":"fc_play","cases":"playSound (1505 B)"},
+ {"tag":"fc_dx","cases":"checkDirectXVersion (1108 B; strings 'Service Pack ' etc.)"},
+ {"tag":"fc_cam","cases":"focusCamera (691 B), smoothCameraPath (159 B)"},
+ {"tag":"fc_srv","cases":"createServer (444 B; the draft elsewhere reached 99.2%), GetLeader (422 B, ours 269 B: partial), purgeDebris (354 B, ours 215 B: partial)"},
+ {"tag":"fc_dump","cases":"damage and damageDetail (Damage::dump 0x463648 / dumpContains 0x46375c calls commented out), the case calling SmokePuff::preLoad 0x44f910 (commented out), setHudTimer (64%: HudTimerEvent needs an inline default ctor: retail type 0x46a, slot 7, label[0]=0)"}
+]}

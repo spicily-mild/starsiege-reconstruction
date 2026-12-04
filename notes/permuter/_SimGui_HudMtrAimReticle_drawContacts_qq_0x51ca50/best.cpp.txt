@@ -1,0 +1,111 @@
+{
+   Vector<Sensor::Blip> &sn = reinterpret_cast<Vehicle *>(target)->sensor.contacts;
+   Vehicle &vr = *reinterpret_cast<Vehicle *>(target);
+   bool on = vr.obj0af8.sub_40df6c() && vr.pad9b9[0];
+   if (!on)
+      return;
+   Point3F self = cam->getTCW().p;
+   const TMat3F &tcw = cam->getTCW();
+   Point3F fwd;
+   fwd.x = tcw.m[1][0];
+   fwd.y = tcw.m[1][1];
+   fwd.z = tcw.m[1][2];
+   Resource<GFXFont> &font = resourceSets[hudMode].res0;
+   int size = (font->getHeight() * mode[hudMode].c18) >> 16;       // (retail: two fields of the font record multiplied, >> 16)
+   if ((size & 0x80000001) == 1)
+      size++;
+   int lineH = font->getHeight() * 2;
+   SimObject *pm = manager->findObject(0x273);
+   if (!dynamic_cast<SimObject *>(pm))
+      return;
+   Point3F vp = vr.getTransform().p;
+   for (int i = 0; i < sn.size(); i++)
+   {
+      Sensor::Blip *b = &sn[i];
+      SimMovement *o = static_cast<SimMovement *>(manager->findObject(b->id));
+      if (!o || !(reinterpret_cast<Obj604 *>(o)->getType() & 0x200))
+         continue;
+      Point3F lo = reinterpret_cast<Obj604 *>(o)->getTransform().p;
+      Point3F centre;
+      centre.x = (lo.x + lo.x) * 0.5f;
+      centre.y = (lo.y + lo.y) * 0.5f;
+      centre.z = lo.z;
+      Point3F d(centre.x - self.x, centre.y - self.y, centre.z - self.z);
+      if (!(m_dot(d, d) > 0.0f))
+         continue;
+      TS::TransformedVertex tv;
+      cam->transformProject(centre, &tv);
+      if (!(tv.fStatus & TS::TransformedVertex::Projected))
+         continue;
+      int px = (int)tv.fPoint.x;
+      int tx = px - (size >> 2);
+      int py = (int)tv.fPoint.y;
+      const char *nm = 0;
+      bool named = Console->getBoolVariable("$Gui::DebugAI", false);
+      if (!named)
+      {
+         Point3F dd;
+         dd.x = vp.x - centre.x;
+         dd.y = vp.y - centre.y;
+         dd.z = vp.z - centre.z;
+         named = dd.lenf() <= 250;
+         if (!named)
+            nm = 0;
+      }
+      if (named)
+      {
+         nm = reinterpret_cast<const char *>(reinterpret_cast<Vehicle *>(o)->sub_46fca4(vr.unk428));
+         tx = tx - (font->getStrWidth(nm) >> 1) - (lineH >> 1);
+      }
+      int col;
+      switch (b->team)
+      {
+         case 0: col = 0xf9; break;
+         case 1: col = 0xf0; break;
+         case 2: col = 0xf1; break;
+         case 4: col = 0xf2; break;
+         case 8: col = 0xf3; break;
+      }
+      int half = size >> 1;
+      if (!(b->type & 4))
+      {
+         Point3F p0, p1, p2;
+         p0.set((float)tx, (float)py, 1.0f);
+         p1.set((float)(tx + size), (float)py, 1.0f);
+         p2.set((float)(half + tx), (float)(py + size), 1.0f);
+         sfc->setFillMode(GFX_FILL_CONSTANT);
+         sfc->setFillColor(col);
+         sfc->addVertex(&p0);
+         sfc->addVertex(&p1);
+         sfc->addVertex(&p2);
+         sfc->emitPoly();
+      }
+      else
+      {
+         int cx = tx + half;
+         int cy = half + py;
+         Point3F p0, p1, p2;
+         p0.set((float)(cx - size), (float)(cy - size), 1.0f);
+         p1.set((float)(cx + size), (float)(cy - size), 1.0f);
+         p2.set((float)cx, (float)(cy + size), 1.0f);
+         sfc->setFillMode(GFX_FILL_CONSTANT);
+         sfc->setFillColor(col);
+         sfc->addVertex(&p0);
+         sfc->addVertex(&p1);
+         sfc->addVertex(&p2);
+         sfc->emitPoly();
+         sfc->setAlphaSource(GFX_ALPHA_NONE);
+         drawPulse(sfc, b, hudMode, cy, cx, (float)(size / 2), manager->getCurrentTime());
+         sfc->setAlphaSource(GFX_ALPHA_NONE);
+      }
+      tx = tx + size;
+      if (nm)
+      {
+         tx = tx + lineH;
+         Point2I tp;
+         tp.x = tx;
+         tp.y = py;
+         sfc->drawText_p(font, &tp, nm);
+      }
+   }
+}

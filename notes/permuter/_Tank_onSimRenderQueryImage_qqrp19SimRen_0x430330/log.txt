@@ -1,0 +1,5 @@
+start _Tank_onSimRenderQueryImage_qqrp19SimRen_0x430330: exact False, same size True, -S 98.3%, raw 97.4%
+round 1: 39 candidates
+round 2: 115 candidates
+round 3: 114 candidates
+best: (none) -> exact False same size True -S 98.3 raw 97.4 (start -S 98.3 raw 97.4); body in -

@@ -1,0 +1,51 @@
+// Reconstruction draft (wg_veh, 160th): Vehicle::playOrderSound 0x4799f8 (GUESS name kept; vehicle_p1.cpp comment). Retail stack order: unk (+8), a (+0xc), b (+0x10).
+#include "code/vehicle_pw.h"
+#include "PlayerManager.h"
+#include "SaveGame.h"
+extern bool gSquawkEnabled;                 // 0x6c5b11 (fearPlugin_cc.cpp squawkAll, GUESS)
+struct VoiceSlot { char pad[0x10]; char active; };
+extern VoiceSlot *gVoice0, *gVoice1, *gVoice2;   // 0x74c2d0/d4/d8 STAND-INS (GUESS 0.2)
+void sendPilotChat(SimManager *m, int client, int tag, float delay, int sound, int zero);   // 0x467010 STAND-IN (unstarted, 60 B)
+
+static inline int activeVoices()
+{
+   int n = 0;
+   if (gVoice0 && gVoice0->active) n++;
+   if (gVoice1 && gVoice1->active) n++;
+   if (gVoice2 && gVoice2->active) n++;
+   return n;
+}
+
+static inline float randScaled(float s) { return globalRandom.getInt() * 2.3283064e-10f * s; }
+
+bool Vehicle::playOrderSound(int sound, int prio, float b, float a, int unk)
+{
+   if (!(gSaveGame.flag16f0 && b != 0.0f && gSquawkEnabled && pilotActiveB18))
+      return false;
+   Obj9c4 *p = obj9c4;
+   if (p && p->id && p->id < 16)
+   {
+      if (activeVoices() && b != 1.0f)
+         b = b / activeVoices();
+      float roll;
+      float chance = (float)prio / b;
+      roll = globalRandom.getInt() * 2.3283064e-10f * chance;
+      if ((float)prio > roll)
+      {
+         int base = (int)roll;
+         SimManager *m = manager;
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(m->findObject(0x273));
+         PlayerManager::PlayerRep **it = pm->clients.begin();
+         if (it != pm->clients.end())
+         {
+            int client = (*it)->id;
+            float delay = randScaled(a);
+            sendPilotChat(manager, client, unk ? unk : id, delay, obj9c4->tab[sound + base], 0);
+            timer994.reset();
+            timer94c.reset();
+            return true;
+         }
+      }
+   }
+   return false;
+}

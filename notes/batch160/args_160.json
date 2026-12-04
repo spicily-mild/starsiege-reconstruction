@@ -1,0 +1,132 @@
+{
+ "items": [
+  {
+   "name": "wg_tank",
+   "cls": "Tank",
+   "range": "0x42dafc-0x436914",
+   "open": "27340",
+   "grep": "Tank::",
+   "part": "tank_ua",
+   "prev": "recon/notes/reports/tank1..tank4_2026-11-20.md, recon/notes/reports/tankleft_2026-12-03.md, recon/notes/reports/we_tank_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_tank_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_flyer_a",
+   "cls": "Flyer",
+   "range": "0x43705c-0x43cd00",
+   "open": "about 22000",
+   "grep": "Flyer::",
+   "part": "flyer_ub",
+   "prev": "recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/flyerleft_2026-12-03.md, recon/notes/reports/we_flyer_a_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_flyer_a_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_flyer_b",
+   "cls": "Flyer",
+   "range": "0x43cd00-0x44295c",
+   "open": "about 22000",
+   "grep": "Flyer::",
+   "part": "flyer_uc",
+   "prev": "recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/flyerleft_2026-12-03.md, recon/notes/reports/we_flyer_b_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_flyer_b_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_proj_a",
+   "cls": "Projectile",
+   "range": "0x4487dc-0x44bd00",
+   "open": "22488",
+   "grep": "Projectile::",
+   "part": "projectile_ud",
+   "prev": "recon/notes/reports/wa_projectile_2026-12-03.md, recon/notes/reports/wb_projectile_2026-12-03.md, recon/notes/reports/wb_projectile2_2026-12-03.md, recon/notes/reports/wd_proj_a_2026-12-03.md, recon/notes/reports/wd_proj_b_2026-12-03.md, recon/notes/reports/we_proj_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_proj_a_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)",
+   "note": "0x4487dc Projectile::findDef is the lead's (parked projectile_q1: stand-in rename in swapped callers); skip it"
+  },
+  {
+   "name": "wg_proj_b",
+   "cls": "Projectile",
+   "range": "0x44bd00-0x44f2b8",
+   "open": "22488",
+   "grep": "Projectile::",
+   "part": "projectile_ue",
+   "prev": "recon/notes/reports/wa_projectile_2026-12-03.md, recon/notes/reports/wb_projectile_2026-12-03.md, recon/notes/reports/wb_projectile2_2026-12-03.md, recon/notes/reports/wd_proj_a_2026-12-03.md, recon/notes/reports/wd_proj_b_2026-12-03.md, recon/notes/reports/we_proj_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_proj_b_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_weapon_a",
+   "cls": "WeaponArray, WeaponCollisionImage, Weapon, WeaponMount",
+   "range": "0x496204-0x497e00",
+   "open": "10780",
+   "grep": "WeaponArray",
+   "part": "(Weapon or weaponArray, the stem of the swapped part before it)_uf",
+   "prev": "recon/notes/reports/wa_weaponarray_2026-12-03.md, recon/notes/reports/wb_weaponarray_2026-12-03.md, recon/notes/reports/wd_weapon_2026-12-03.md, recon/notes/reports/b_weapon_2026-12-03.md, recon/notes/reports/we_weapon_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_weapon_a_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_weapon_b",
+   "cls": "WeaponArray, WeaponCollisionImage, Weapon, WeaponMount",
+   "range": "0x497e00-0x499b0c",
+   "open": "10780",
+   "grep": "WeaponArray",
+   "part": "(Weapon or weaponArray, the stem of the swapped part before it)_ug",
+   "prev": "recon/notes/reports/wa_weaponarray_2026-12-03.md, recon/notes/reports/wb_weaponarray_2026-12-03.md, recon/notes/reports/wd_weapon_2026-12-03.md, recon/notes/reports/b_weapon_2026-12-03.md, recon/notes/reports/we_weapon_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_weapon_b_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_hudbase_a",
+   "cls": "SimGui::HudBaseCtrl and siblings (HudSimpleText ...)",
+   "range": "0x50c378-0x50fa00",
+   "open": "24300",
+   "grep": "HudBase",
+   "part": "simGuiHudBase_uh",
+   "prev": "recon/notes/reports/wd_hudbase_2026-12-03.md, recon/notes/reports/simgui_2026-12-01.md, recon/notes/reports/simgui2_2026-12-01.md, recon/notes/reports/simgui3_2026-12-01.md, recon/notes/reports/we_hudbase_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_hudbase_a_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_hudbase_b",
+   "cls": "SimGui::HudBaseCtrl and siblings (HudSimpleText ...)",
+   "range": "0x50fa00-0x5134b8",
+   "open": "24300",
+   "grep": "HudBase",
+   "part": "simGuiHudBase_ui",
+   "prev": "recon/notes/reports/wd_hudbase_2026-12-03.md, recon/notes/reports/simgui_2026-12-01.md, recon/notes/reports/simgui2_2026-12-01.md, recon/notes/reports/simgui3_2026-12-01.md, recon/notes/reports/we_hudbase_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_hudbase_b_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_hudmtr",
+   "cls": "SimGui::HudMtrCtrl and its HudMtr* siblings (radar, damage, shields, target, weapon display)",
+   "range": "0x513e70-0x524008",
+   "open": "43860",
+   "grep": "HudMtr",
+   "part": "(stem of the swapped part before it)_uj",
+   "prev": "recon/notes/reports/hudmtr_2026-11-25.md, recon/notes/reports/hudmtrpart_2026-12-03.md, recon/notes/reports/mtrctrl_2026-12-01.md, recon/notes/reports/b_hudmtrctrl_2026-12-03.md, recon/notes/reports/hudtimer_2026-12-03.md, recon/notes/reports/we_hudmtr_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_hudmtr_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_damage",
+   "cls": "SSTimerSet::FullSet, Damage, ESDamage",
+   "range": "0x4624e0-0x464958",
+   "open": "9008",
+   "grep": "Damage::",
+   "part": "esDamage_uk",
+   "prev": "recon/notes/reports/sstimer_2026-11-22.md, recon/notes/reports/sstimersetfu_2026-12-01.md, recon/notes/reports/damagechange_2026-12-01.md, recon/notes/reports/we_damage_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_damage_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_escs",
+   "cls": "ESCSDelegate (+ESCSDelegate::Net)",
+   "range": "0x45c838-0x4609f0",
+   "open": "14788",
+   "grep": "ESCSDelegate",
+   "part": "esCSDelegate_ul",
+   "prev": "recon/notes/reports/escs_2026-11-22.md, recon/notes/reports/csdelegate_2026-11-27f.md, recon/notes/reports/csdelegate_2026-12-03.md, recon/notes/reports/b_csdelp2_2026-12-03.md, recon/notes/reports/we_escs_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_escs_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  },
+  {
+   "name": "wg_orbit",
+   "cls": "SimCameraOrbit",
+   "range": "0x404988-0x4070d0",
+   "open": "9340",
+   "grep": "SimCameraOrbit",
+   "part": "simCameraOrbit_um",
+   "prev": "recon/notes/reports/b_camorbit_2026-12-03.md, recon/notes/reports/we_orbit_2026-12-03.md (the last pass: its NOT WORKED rows are yours), recon/notes/reports/wf_orbit_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)",
+   "note": "the parked simCameraOrbit_p4_q (calls 0x404460, needs its own name) is the lead's"
+  },
+  {
+   "name": "wg_veh",
+   "cls": "Vehicle (+VehicleCollisionImage), Starsiege-only vehicle.cpp",
+   "range": "0x4679ec-0x47a7b0",
+   "open": "about 30000",
+   "grep": "Vehicle::",
+   "part": "vehicle_un",
+   "prev": "recon/notes/reports/veh1..veh10_2026-11-21.md, recon/notes/reports/vehaleft_2026-12-03.md, recon/notes/reports/vehcleft_2026-12-03.md, recon/notes/reports/vehcunpack_2026-12-03.md, recon/notes/reports/veh1..veh10_2026-11-21.md, recon/notes/reports/vehai1..3_2026-12-02.md, recon/notes/reports/vehaip2i/j/k_2026-12-03.md, recon/notes/reports/vehord1..4_2026-12-03.md, recon/notes/reports/we_veh_a_2026-12-03.md, recon/notes/reports/we_veh_b_2026-12-03.md (the last pass), recon/notes/reports/wf_veh_2026-12-03.md (the 153rd pass; its NOT WORKED rows are yours, smallest first; its DIFF/functional rows are not)"
+  }
+ ]
+}

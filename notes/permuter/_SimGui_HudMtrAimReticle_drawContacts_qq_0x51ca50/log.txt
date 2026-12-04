@@ -1,0 +1,17 @@
+start _SimGui_HudMtrAimReticle_drawContacts_qq_0x51ca50: exact False, same size False, -S 65.2%, raw 31.0%
+round 1: 113 candidates
+  better: swap_decls  exact False same size False -S 65.2 raw 31.4
+  better: swap_decls  exact False same size False -S 65.2 raw 31.9
+  better: swap_decls  exact False same size False -S 65.4 raw 35.0
+  better: swap_decls  exact False same size False -S 65.6 raw 34.9
+  better: ctor_fields  exact False same size False -S 65.7 raw 35.4
+  better: fields_ctor  exact False same size False -S 66.0 raw 32.3
+round 2: 333 candidates
+  better: fields_ctor+swap_decls  exact False same size False -S 66.2 raw 32.8
+  better: fields_ctor+swap_decls  exact False same size False -S 66.4 raw 34.8
+  better: fields_ctor+swap_decls  exact False same size False -S 66.6 raw 34.6
+round 3: 329 candidates
+  better: fields_ctor+swap_decls+swap_decls  exact False same size False -S 66.6 raw 35.0
+  better: fields_ctor+swap_decls+hoist_decl  exact False same size False -S 66.6 raw 35.2
+  better: fields_ctor+swap_decls+ctor_fields  exact False same size False -S 67.0 raw 32.3
+best: fields_ctor+swap_decls+ctor_fields -> exact False same size False -S 67.0 raw 32.3 (start -S 65.2 raw 31.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudMtrAimReticle_drawContacts_qq_0x51ca50/best.cpp.txt
