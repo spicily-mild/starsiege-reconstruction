@@ -6,11 +6,11 @@
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1277 active, 10 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-03 22:16, 1278 swapped files): PASS, identical outside .reloc
-- from source: 1278 files: 1877237 B = 67.66% of game code, 256815 B = 61.32% of game data from source
-- status table: functions: functional 73, lib 701, matching 11901, unstarted 3384
-- status table: BYTES matching: 1878728 of 2774280 reconstructable (67.719%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1277 active, 9 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-03 22:18, 1278 swapped files): PASS, identical outside .reloc
+- from source: 1278 files: 1877786 B = 67.68% of game code, 256871 B = 61.33% of game data from source
+- status table: functions: functional 70, lib 701, matching 11904, unstarted 3384
+- status table: BYTES matching: 1879276 of 2774280 reconstructable (67.739%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 0 functions, 0 B; twins (same shape) 15 functions, 1049 B
 - compile coverage: 307 of 372 Tribes files compile
