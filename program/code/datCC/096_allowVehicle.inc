@@ -40,13 +40,12 @@
    VectorPtr<VehicleDefinition *> *list = &vehicleDefs;
    for (int i = 0; i < list->size(); i++)
    {
-      VehicleF *v = (VehicleF *)(*list)[i];
-      if (v->w6c == 2 || !v->pilotable || v->flag0c)
+      if (((VehicleF *)(*list)[i])->w6c == 2 || !((VehicleF *)(*list)[i])->pilotable || ((VehicleF *)(*list)[i])->flag0c)
          continue;
       switch (mode)
       {
          case 1:
-            v->flag17c = allow;
+            ((VehicleF *)(*list)[i])->flag17c = allow;
             break;
          case 2:
             if (((VehicleF *)(*list)[i])->w6c == 1)

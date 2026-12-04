@@ -74,7 +74,7 @@ extern const char *redbookName;      // 0x6c9a34
 #include "cdInfo_p.h"
 #include <alloc.h>
 extern float cdAudioVolumeGetter();   // 0x4bb9c0 (stand-in name, GUESS 0.3: Redbook::desiredVolume getter, one line fld [0x6f4bc4])
-extern float shieldGetFocus(ShieldState *s);   // 0x465840 ShieldState::getFocus (stand-in free function: eax = this). Still a stand-in: vehicle_p.h declares its own ShieldState without getFocus (REQUEST headers: add `float getFocus();` // 0x465840); then call veh->sub0a04.getFocus(), 2026-12-04
+// was extern float shieldGetFocus(ShieldState *s);   // 0x465840 (stand-in free function, now ShieldState::getFocus of vehicle_p.h, callers1b 2026-12-04)
 extern char cdTrackNames[32][32];    // 0x720900 (GUESS)
 extern int _USERENTRY compareNames(const void *a, const void *b);   // 0x4aedb4 (fearPlugin_p1.cpp)
 extern void collectObjects(SimObject *obj, VectorPtr<SimObject *> &list, int mode);   // 0x4bb76c (fearPlugin_p1.cpp)

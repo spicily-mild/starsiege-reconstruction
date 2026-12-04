@@ -83,7 +83,7 @@ public:
    char pad418[4];
    bool flag418;                                       // +0x418
    GuiButton();                                        // 0x4d6fb8
-   void setLook(int look);                             // 0x4d8878 (GUESS 0.2)
+   void setStyle(Int32 newStyle);                      // 0x4d8878 (name and Int32 as guiButton_p.h / swapped simGuiButton_x2.cpp @setStyle$qqrl; was setLook(int look), stand-in, 2026-12-04)
    int getTextWidth();                                 // 0x4d87d0 (GUESS 0.3)
 };
 class GuiTextList : public SimpleText              // RTTI 0x4c56fc, 768 B (members of the stand-in TextList_g moved here)

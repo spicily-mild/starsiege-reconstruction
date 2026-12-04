@@ -158,12 +158,12 @@ void Herc::tick()
 }
 
 extern void vehicleBaseInit(Vehicle *v);                    // 0x468078 (Vehicle::initialize base part, GUESS 0.2)
-extern void navInit(void *nav, Vehicle *v, int a, float b);   // 0x42a0f4 (Navigator, GUESS 0.2)
+extern void navInit(void *nav, Vehicle *v, int a, float b);   // 0x42a0f4 (Navigator::sub_42a0f4, GUESS 0.2; KEPT as a stand-in 2026-12-04: the real member takes (bool, int x) and retail pushes def->unk54 from memory, the int cast loads it into a register first, 388 B vs 387 B. REQUEST: Navigator::sub_42a0f4 third parameter float, if aiManeuver_p23 allows)
 // was extern void axisReset(void *axis, float a, float b);          // 0x4843b0 (GUESS 0.2)   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 // was extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (the real name and signature, vehicleOrders.h / vehicle_p1d.cpp; was the stand-in vehicleEvent, 2026-12-04)
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
-extern void vehicleGhostInit(Vehicle *v);                   // 0x46ff84 (GUESS 0.2)
+// was extern void vehicleGhostInit(Vehicle *v);   // 0x46ff84 (GUESS 0.2)   // (stand-in, now Vehicle::sub_46ff84, callers1b 2026-12-04)
 extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0 (GUESS 0.2)
 
 // 0x49b5ec (vtable slot 67, retail name Vehicle::initialize / Herc::Vehicle_vfunc_67): the vehicle is in the world; set it up
@@ -200,7 +200,7 @@ void Herc::initialize()
       SimObject *cam = manager->findObject("orbitCamera");
       if (cam)
          vehicleAttachCamera(cam, this);
-      vehicleGhostInit(this);
+      sub_46ff84();
    }
    ready = true;
 }

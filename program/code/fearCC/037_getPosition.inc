@@ -20,7 +20,7 @@
       break;
    }
    TMat3F mat;
-   if ((obj->typeMask() & 0x3200))
+   if ((obj->typeMask() & 0x3200))   // fearcc: a BitSet32 copy + (& 0x3200), a ref temp and .test() were tried: retail copies through two temps (mov R,[tmp]; test R,0x32), all variants read worse whole-function (68.9%)
       mat = obj->tm;
    else
    {

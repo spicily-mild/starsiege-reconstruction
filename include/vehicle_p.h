@@ -231,8 +231,8 @@ struct HercImage
    Vector<int> cockpitNodes;             // +0x2c0 (veh7 GUESS 0.2: the indices of the shape nodes "cockpit", "cockpit1", ... found by Vehicle::initShapeNodes)
    Vector<int> headNodes;                // +0x2d0 (veh7 GUESS 0.2: the nodes "head", "head0", "head1", ...)
    int    unk2e0;                        // +0x2e0 (veh7 GUESS 0.2: the result of the virtual 61 when a cockpit node exists, else -1)
-   void   sub_4831bc();                  // 0x4831bc (veh6 GUESS 0.1)
-   void   sub_482b60();                  // 0x482b60 (veh7 GUESS 0.1: clears the byte at +0x239, as sub_4831bc does)
+   // was void sub_4831bc(); and void sub_482b60(); (veh6/veh7 stand-ins, 2026-12-04): VehicleRenderImage::clearSkin 0x4831bc / clearSkinned 0x482b60
+   // (vehicleRenderImage_p.h); vehicle_m1/m2 call them through a cast to VehicleRenderImage, so the stand-ins have no users.
 
 };
 
@@ -263,7 +263,7 @@ struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of th
 // defines them, so a swapped vehicle file reaches the same mangled name as the swapped esDamage part; sub_ names wait for their function.
 struct Damage { struct Component { char pad00[0x18]; float maxHealth; float health; bool destroyed; };   /* the part (esDamage.h Damage::Component, 80 B; only the members the
       vehicle subsystems read: the `extra` of initComponentState and ProbeA::r14 are this, +0x18 / +0x1c / +0x20, headers 2026-11-29) */ char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58];
-   char hasPart(int a); char sub_462e44(int a, float v); /* 0x462e44 adjustAll (veh9 GUESS 0.2) */ float getHealthFraction(int a); void removePart(int a);
+   char hasPart(int a); bool adjustAll(bool flag, float amount); /* 0x462e44 (esDamage.h name and signature; was char sub_462e44(int a, float v), stand-in, 2026-12-04) */ float getHealthFraction(int a); void removePart(int a);
    int sub_463538(int a, int b, const char *label, float f8, float health, int tag); /* 0x463538 addPart (esDamage.h addPart(id, kind, field8, armorOf, health, tag); 4 stack arguments: retail mountComponent 0x478128 pushes longNameTag, damage, the slot's +8, then the componentTypeLabel result; headers H-003 2026-11-30) */ unsigned char *getPart(int a); void addProfile(int key, DamageShapeOwner *owner); /* 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st) */
    void collectIds(int lo, int hi, Vector<int> *out); };
 struct ESDamage : Damage { int computeStates();   /* return type as the callers were matched with */ void sub_463b08(bool a, bool b, void *l1, void *l2); /* 0x463b08 build */ void packUpdate(BitStream *s);
@@ -351,7 +351,8 @@ typedef char BoosterState_size_check[sizeof(BoosterState) == 0x14 ? 1 : -1];
 typedef BoosterState ToggleB;   // placeholder name
 class Vehicle;
 struct TeamMarker { char pad00[4]; char hidden; char pad05[0x48 - 5]; Point3F color48; char pad54[0xa4 - 0x54]; Point3F pos; };   // veh4 GUESS 0.2
-void sub_419558(int team, Point3F *out);   // 0x419558 (veh4 GUESS 0.2: the colour of a team)
+struct TeamColor;   // teamHost_p1.cpp (r, g, b)
+TeamColor *teamColor(int team, TeamColor *out);   // 0x419558 (the swapped teamHost_p1.cpp defines it, GUESS 0.3; was void sub_419558(int team, Point3F *out), stand-in, 2026-12-04)
 // The engine (+0x374) and the cloak (+0x3ac): layouts from the overlays EngineMem / CloakMem of the run vehsys40f644 (vehsys40f644_p.h, removed by
 // headers109 2026-11-29). GUESS names EngineState / CloakState (0.3, as the XxxState objects above; records EngineDefinition / CloakDefinition, 1.004 RTTI).
 struct EngineState                                     // 0x30 B at Vehicle +0x374 (ctor 0x40fac8; was C374, pad[0x14]; component type 4)
@@ -445,8 +446,14 @@ struct Rec424 { char pad00[0x14]; int f14; };
 struct Ref424 { Rec424 *p; bool ok() { if (p == 0 || p->f14 == 0) return false; return true; } int val() { if (p) return p->f14; return 0; } };
 // 0x58b2f8 (veh7 GUESS 0.1: the object with id 1 of the manager is told about the vehicle and a value)
 struct Obj1Sink : public SimObject { void sub_58b2f8(class Vehicle *v, int val); };   // veh6: +0xafc is a pointer (still 0xc bytes)   // 0x40e084 (veh4 GUESS 0.1)
-struct C04 { char pad[0xc]; void sub_466c84(int a, int b); };   // 0x466c84 (veh4 GUESS 0.1)
-struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (veh4 GUESS 0.1)
+struct ShieldComponentPart;   // shieldState.h (the part the modulator/amplifier reads)
+struct ShieldPart;            // shieldState.h
+// names and signatures from shieldState.h (run shield; swapped shieldState_p11.cpp defines all three initialise); was struct C04 { pad[0xc]; sub_466c84(int, int) } and
+// struct C10 { pad[0x10]; sub_466dc8(int, int) } (veh4 stand-ins, 2026-12-04). shieldState.h and this header both define ShieldState, so they are never included together.
+struct ShieldModulatorState { char pad[0xc]; void initialise(int id, ShieldComponentPart *p); };    // 0x466c84
+struct ShieldAmplifierState { char pad[0x10]; void initialise(int id, ShieldComponentPart *p); };   // 0x466dc8
+typedef ShieldModulatorState C04;   // placeholder names, kept for the other users
+typedef ShieldAmplifierState C10;
 typedef ArmorState C44;   // placeholder name; was struct C44 { rec (pad[0x154], float v); pad4[4] }: ArmorState of mountable_p.h, = esDamage.h DamageSink (2026-11-29)
 struct CapacitorState                                  // 0x10 B at Vehicle +0xab0 and +0xac0 (ctor 0x40e1bc; was PartBC, pad[0x10]; component types 0x8000 / 0x100000)
 {
@@ -489,9 +496,10 @@ struct ShieldState                                      // (was Sub0a04; the fir
    void   packRecord(ShieldUpdate *out, int a, int c, int b);   // 0x466680 (name: shieldState.h; was sub_466680)
    float  getCapacity();                               // 0x4656d4 (name: shieldState.h; was sub_4656d4)
    float  getLevelFraction();                          // 0x46565c (name: shieldState.h; was sub_46565c, 2026-12-03)
-   void   sub_466b74(int a, int b);                    // 0x466b74 (veh4 GUESS 0.1)
+   void   initialise(int id, ShieldPart *p);           // 0x466b74 (shieldState.h; was sub_466b74(int a, int b), veh4 stand-in, 2026-12-04)
+   float  getFocus();                                  // 0x465840 (shieldState.h; asked for by fearPlugin_cc 142_getShieldDirStr.inc, 2026-12-04)
    void   pack(BitStream *stream, int a, int c, int b);   // 0x4662f8 (name: shieldState.h; was sub_4662f8, 2026-12-03; retail pushes the last two arguments in the order 7, 5)
-   void   sub_466438(BitStream *stream, int a, int c, int b);   // 0x466438 (the reader twin)
+   void   unpack(BitStream *stream, int a, int c, int b);   // 0x466438 (the reader twin; shieldState.h name; was sub_466438, 2026-12-04)
    void   setLevel(float c);                           // name: shieldState.h; was sub_465704                         // 0x465704 (GUESS 0.1; veh4: the one stack argument of the call in 0x47a090 is the float 0)
    float  getTargetF() { return ref.p ? ((FloatTarget *)ref.p)->f0b4 : 0.0f; }   // inline in retail (GUESS: reads +0xb4 of what the pointer at +0 refers to)
    void   markAll() { f3c = f3d = f3e = 1; }          // inline in retail (lea eax,[this]; mov dl,1; three byte stores)

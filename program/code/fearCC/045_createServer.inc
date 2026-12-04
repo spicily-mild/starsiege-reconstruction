@@ -6,7 +6,7 @@
       con->printf("createServer serverName [noPlayers] [password]");
       break;
    }
-   char serverName[0x400];  // GUESS size: retail buffer at [ebp-0xd98]
+   char serverName[0x40];  // GUESS size 0x40 (was 0x400): retail buffer at [ebp-0xd98] lies inside the 0x400 span, the frame (0x3e4 + 2 probe pages) allows < 0x2b0 B
    strcpy(serverName, argv[1]);
    int nameLen = (int)strlen(serverName);
    char *cp;

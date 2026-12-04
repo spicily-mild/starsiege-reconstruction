@@ -687,7 +687,7 @@ void InputConfigDelegate::layoutOptionButtons(Control *dlg, int count)
    {
       GuiButton *button = new GuiButton;
       manager->addObject(button);
-      button->setLook(8);
+      button->setStyle(8);   // was setLook(8) (stand-in), 2026-12-04
       button->flag418 = true;
       panel->addObject(button);
    }

@@ -295,7 +295,7 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
    case 3:
       {
          int before = obj234.computeStates();
-         if (obj234.sub_462e44(0, ev->value))
+         if (obj234.adjustAll(0, ev->value))
          {
             setMaskBits(4);
             sub_4740c8(0);

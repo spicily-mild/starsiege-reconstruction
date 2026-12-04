@@ -69,7 +69,7 @@ void Vehicle::initComponentState(int type, int comp, int extra)
       case 0x10:     obj9c8.sub_54d06c(comp, extra); break;
       case 0x4000:   obj9c8.sub_54cb74(comp); break;
       case 0x200:    sensor.sub_54de0c(comp, extra); break;
-      case 0x8:      sub0a04.sub_466b74(comp, extra); break;
+      case 0x8:      sub0a04.initialise(comp, (ShieldPart *)extra); break;   // was sub_466b74(comp, extra) (stand-in), 2026-12-04
       case 0x4:      obj374.sub_40fc08(comp, extra); break;
       case 0x40:     obj3ac.sub_40f924(comp, extra); break;
       case 0x80:     probe3e4.sub_40e898(comp, extra); break;
@@ -78,8 +78,8 @@ void Vehicle::initComponentState(int type, int comp, int extra)
       case 0x10000:
       case 0x40000:  toggle0ad0.sub_40dba0(comp, extra, &obj9c8); break;
       case 0x1000:   obj0ae4.sub_40f000(comp, extra, &obj9c8); break;
-      case 0x2000:   sub0a04.o04.sub_466c84(comp, extra); break;
-      case 0x80000:  sub0a04.o10.sub_466dc8(comp, extra); break;
+      case 0x2000:   sub0a04.o04.initialise(comp, (ShieldComponentPart *)extra); break;   // was sub_466c84 (stand-in), 2026-12-04
+      case 0x80000:  sub0a04.o10.initialise(comp, (ShieldComponentPart *)extra); break;   // was sub_466dc8 (stand-in), 2026-12-04
       case 0x100000: part0ac0.sub_40e37c(comp, extra, &obj9c8); break;
       case 0x8000:   part0ab0.sub_40e37c(comp, extra, &obj9c8); break;
       case 0x20:     obj0af8.sub_40e084(comp, extra); break;
@@ -411,7 +411,7 @@ void Vehicle::sub_478d0c(char a, int b)
       if (a)
       {
          Point3F t, c;
-         sub_419558(b, &c);
+         teamColor(b, (TeamColor *)&c);   // was sub_419558(b, &c) (stand-in), 2026-12-04
          TeamMarker *m = marker218;
          t = c;
          m->color48 = t;

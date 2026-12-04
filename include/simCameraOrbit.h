@@ -79,6 +79,8 @@ struct CamAxis
    void sub_483b04(bool b, float x, float y, float z); // 0x483b04
    void sub_484428();                                  // 0x484428 (clear)
    void sub_4843b0(float a, float b);                  // 0x4843b0 (reset)
+   void sub_483fa4(float v);                           // 0x483fa4 (as taggedClassESDestroyEvent_p.h CamAxis / swapped taggedClassESDestroyEvent.cpp; was the free stand-in axisSetClamped(Axis*, float) in tank_p1, 2026-12-04)
+   void sub_4843e0(float a, float b);                  // 0x4843e0 (as taggedClassESDestroyEvent_p.h; was the free stand-in axisFade(Axis*, float, float) in tank_p1, 2026-12-04)
    float get();                                        // 0x404460 (this file's copy: refreshes the value, returns it)
 };
 extern void axisSet(CamAxis *axis, int device, float value);   // 0x483d68

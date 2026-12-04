@@ -15,7 +15,7 @@ extern bool hercAimMode;       // 0x6c7d70 (= ssAimMode of staticShape_p.h, GUES
 extern int  hercGlobA, hercGlobB;   // 0x6c5b08, 0x6c5b0c (GUESS 0.1: two dwords copied into the image)
 extern int  hercGlobC;         // 0x6c67a0 (GUESS 0.1)
 
-extern void sub_496168(WeaponArray *w);   // 0x496168 (WeaponArray::updateAll in Weapon.h; REQUEST: herc_p.h/tank_p.h WeaponArray lacks it, 2026-12-04)
+// was extern void sub_496168(WeaponArray *w);   // 0x496168 (stand-in, now WeaponArray::updateAll, callers1b 2026-12-04)
 struct TwoP3 { Point3F a, b; };
 struct Obj60 { char pad[0x60]; int v60; };
 struct HercImageV   // the fields of the +0x598 record this query writes, at their retail offsets
@@ -90,7 +90,7 @@ bool Herc::onSimRenderQueryImage(SimRenderQueryImage *q)
       IM->f2b0 = def->pos48;
       IM->f2bc = def->unk54;
    }
-   sub_496168(weapons);
+   weapons->updateAll();
    SimContainer *cnt = getContainer();
    if (cnt)
       IM->hazeValue = cnt->getHazeValue(*q->renderContext, *(Point3F *)((char *)IM + 0x80));

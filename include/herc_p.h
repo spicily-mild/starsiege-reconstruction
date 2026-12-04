@@ -39,6 +39,7 @@ public:
    int    getCount();                    // 0x495b28 (Weapon.h)
    void   aimAll(float *angles, TMat3F *base, char force);   // 0x496128 (Weapon.h)
    void   sub_4964f4(void *list);        // 0x4964f4 (tank3 GUESS 0.2: sets up the weapons from the definition's list at +0x128)
+   void   updateAll();                   // 0x496168 (as Weapon.h, swapped Weapon_p7/flyer_vg1/turret_p8 use it; was the free stand-in sub_496168(WeaponArray*) in herc_sx1/tank_ua1, 2026-12-04)
 };
 // (was the stand-in class EffectManager, the simulation object 0x15: it is Sfx::Manager of soundFX.h; 2026-11-26, 74th session the
 // drafts use soundFX.h: isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play 0x5af408/0x5af5d0)
@@ -71,6 +72,7 @@ struct IntRef
 };
 struct Sub04 { char pad[0x20]; char f20; };   // what +0xb04 points to (GUESS 0.2: a flag byte at +0x20 blocks the controls)
 struct NavTarget { char pad[0x48]; BitSet32 flags48; char pad4c[0x214 - 0x4c]; int unk214; };   // tank4 GUESS 0.2 (a Vehicle)
+class Vehicle;
 struct Navigator
 {
    char   pad[0x78];
@@ -82,6 +84,7 @@ struct Navigator
    char   pade8[0x195 - 0xe8];
    char   flag195;                       // +0x195 (set to the same value navInit was given)
    void   sub_429e54(int a, int b);      // 0x429e54 (tank4 GUESS 0.2)
+   void   sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (aiManeuver_p.h / swapped aiManeuver_p23.cpp, GUESS 0.2: attach to a vehicle; was the free stand-in navInit(nav, v, a, b) in herc_p1/tank_p1, 2026-12-04)
    int    getManeuver() { return maneuver; }   // inline in retail (tank4 GUESS: sub_432cd8 reloads the navigator pointer for each)
    NavTarget *getTarget() { return target78; }
 };
@@ -181,6 +184,7 @@ class Vehicle : public SimMovement
 {
 public:
    float  sub_471734();                  // 0x471734 (vehicle_p.h: veh7 GUESS 0.2, steps the smoothed level toward its goal; moved here from the subclass 2026-11-30)
+   void   sub_46ff84();                  // 0x46ff84 (as vehicle_p.h, veh8 GUESS 0.3: loads the $hudPref:: variables; was the free stand-in vehicleGhostInit(Vehicle*) in herc_p1/tank_p1, 2026-12-04)
    Vehicle();                            // 0x4670f8
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor
    char   pad1fc[4];
@@ -322,15 +326,8 @@ public:
 
 
 
-// The 0x18-byte timer object at Herc +0xbc0 and +0xbd8 (constructor 0x55dcb8, restart 0x55dcf4, elapsed 0x55dd14). GUESS (0.2).
-class StopWatch
-{
-public:
-   char   pad[0x18];
-   StopWatch();                          // 0x55dcb8
-   void   restart();                     // 0x55dcf4
-   float  elapsed();                     // 0x55dd14
-};
+// was class StopWatch { pad[0x18]; StopWatch() 0x55dcb8; restart() 0x55dcf4; elapsed() 0x55dd14 } (placeholder; unused since 2026-11-21, the members
+// at +0xbc0/+0xbd8 are Timer: ctor/reset/getElapsed; removed 2026-12-04 as in herc_qh.h)
 
 struct EmptyMember
 {

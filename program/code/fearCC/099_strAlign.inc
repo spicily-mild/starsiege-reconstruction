@@ -16,7 +16,7 @@ if (argc != 4)
    }
    else
    {
-      char fmt[0x100];
+      char fmt[0x20];   // size GUESS 0.4 (was 0x100): retail buffer at [ebp-0x120c] is only 0x20 below the previous frame maximum 0x11ec
       if (argv[2][0] == 'l' || argv[2][0] == 'L')
          sprintf(fmt, "%%-%ds", width);
       else

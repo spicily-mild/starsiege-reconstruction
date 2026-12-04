@@ -3,7 +3,7 @@
 // STAND-INS: view of the weapon definition (id +0, techBase +0x94, ammo flag +0xd4, locking flag +0xd5, name tag +0xa0, allowed +0x178), globalConsole,
 // dcGetString (SimTagDictionary::getString 0x591378), findWeaponData 0x49839c (void * return here).
 {
-   struct WeapViewDC06 { int id; char pad04[0x94 - 4]; int techBase; char pad98[0xa0 - 0x98]; int nameTag; char pada4[0xd4 - 0xa4]; char ammo, locking; char padd6[0x178 - 0xd6]; char allowed; };
+   struct WeapViewDC06 { int id; char pad04[0x94 - 4]; int techBase; char pad98[0xa0 - 0x98]; int nameTag; char pada4[0xd4 - 0xa4]; char ammo, locking; char padd6[0x178 - 0xd6]; bool allowed; };
    extern CMDConsole *globalConsole;
    extern const char *dcGetString(int id);
    if (argc != 3)

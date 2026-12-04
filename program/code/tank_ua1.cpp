@@ -17,7 +17,7 @@ extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *); 
 extern bool hercAimMode;       // 0x6c7d70 (GUESS 0.2)
 extern int  hercGlobA, hercGlobB;   // 0x6c5b08, 0x6c5b0c (GUESS 0.1)
 extern int  hercGlobC;         // 0x6c67a0 (GUESS 0.1)
-extern void sub_496168(WeaponArray *w);   // 0x496168 (WeaponArray::updateAll in Weapon.h; REQUEST: herc_p.h/tank_p.h WeaponArray lacks it, 2026-12-04)
+// was extern void sub_496168(WeaponArray *w);   // 0x496168 (stand-in, now WeaponArray::updateAll, callers1b 2026-12-04)
 inline ResourceManager *getResourceManager(SimManager *m)   // the inline helper of tank_p3d.cpp / SaveGame.cpp (retail copies the manager pointer)
 {
    ResHolder *holder = (ResHolder *)m->findObject(2);
@@ -98,7 +98,7 @@ bool Tank::onSimRenderQueryImage(SimRenderQueryImage *q)
       IM->f2b0 = def->pos48;
       IM->f2bc = def->unk54;
    }
-   sub_496168(weapons);
+   weapons->updateAll();
    SimContainer *cnt = getContainer();
    if (cnt)
       IM->hazeValue = cnt->getHazeValue(*q->renderContext, *(Point3F *)((char *)IM + 0x80));

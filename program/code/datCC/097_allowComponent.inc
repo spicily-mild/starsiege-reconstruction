@@ -3,7 +3,7 @@
 // Shape as allowVehicle (096). STAND-INS: view of the component definition (id +0, techBase +0x14 (MountableDefinition), name tag +0xac, flag +0xb0),
 // globalConsole 0x6fb57c, dcGetString = SimTagDictionary::getString 0x591378, findComponentDefinition 0x4192a8 (compType_p1.cpp; returns a MountableDefinition *).
 {
-   struct CompViewDC06 { int id; char pad04[0x14 - 4]; int techBase; char pad18[0xac - 0x18]; int nameTag; char allowed; };
+   struct CompViewDC06 { int id; char pad04[0x14 - 4]; int techBase; char pad18[0xac - 0x18]; int nameTag; bool allowed; };
    extern CMDConsole *globalConsole;
    extern const char *dcGetString(int id);
    extern void *findComponentDefinition(int id);

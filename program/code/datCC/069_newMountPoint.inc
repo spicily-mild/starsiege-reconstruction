@@ -9,9 +9,10 @@
       con->printf("newMountPoint: vehicle already has the max # of mount points (%d)", 12);
       break;
    }
-   MountPointDefinition *rec = 0;
    int defId = atoi(argv[1]);
-   for (int i = 0; i < vec->size(); i++)
+   int i;
+   MountPointDefinition *rec = 0;
+   for (i = 0; i < vec->size(); i++)
       if ((*vec)[i].w[0] == defId)
          rec = &(*vec)[i];
    if (!rec)
@@ -28,8 +29,10 @@
       case 'L': case 'l': rec->w[1] = 2; break;
       default: rec->w[1] = 3; break;
    }
-   rec->w[3] = rec->w[2] = damagePartId(argv[3]);
-   for (int j = 4; j < argc; j++)
+   rec->w[2] = damagePartId(argv[3]);
+   rec->w[3] = 0;
+   int j;
+   for (j = 4; j < argc; j++)
       rec->w[3] |= componentTypeFromName(argv[j]);
    *(MountPointDefinition **)((char *)this + 0x14) = rec;
 }

@@ -5,7 +5,7 @@ if (argc == 2)
    Vehicle *veh = dynamic_cast<Vehicle *>(serverManager->findObject(atoi(argv[1])));
    if (veh)
    {
-      sprintf((char *)this + 0xe, "%f", shieldGetFocus(&veh->sub0a04));   // retail: eax = &veh->sub0a04, result as a double
+      sprintf((char *)this + 0xe, "%f", veh->sub0a04.getFocus());   // retail: eax = &veh->sub0a04, result as a double
       return (char *)this + 0xe;
    }
    return "0.0";

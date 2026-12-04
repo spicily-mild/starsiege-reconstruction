@@ -1,0 +1,12 @@
+GuiComboBox guiCombo_p.h
+GuiTitleWin tickerCtrl_p.h
+GuiTextList guiTextEdit_p.h
+GuiPlayerScrollList guiPlayerList_p.h
+GuiServerScrollList simGuiServerList.h
+GuiPhoneScrollList guiPhoneList_p.h
+GuiServerInfoController guiServerInfo.h
+GuiScoreBoardController guiScoreList.h
+GuiActiveArray guiActiveList.h
+GuiTextWrap fearGuiTextFormat_p.h
+GuiIRCServerFancyList fearGuiIRCHelpControl_p.h
+HudMapView hudBase_p.h

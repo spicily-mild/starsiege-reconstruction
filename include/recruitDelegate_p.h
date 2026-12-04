@@ -62,12 +62,17 @@ public:
    void setText(const char *text);         // 0x4d9cd0 (GUESS 0.3)
 };
 
-class ComboBox_hd : public SimpleText       // the combo box of the host screens (retail 0x4dd3a8 / 0x4dd3b8; the twin ComboBox_g of optionsDelegate_p.h): GUESS
+// The combo box of the host screens was the stand-in class ComboBox_hd (placeholder_names.csv, 163rd 2026-12-04): the real class is
+// SimGui::GuiComboBox (guiCombo_p.h; simGuiCombo_p9.cpp defines getArrayCtrl 0x4dd3a8, the swapped twin ComboBox_g_4dd3b8.cpp updateFromArrayCtrl).
+// Only the members these files call, as GuiTextList above (guiCombo_p.h would redeclare GuiTextList); the real getArrayCtrl returns
+// GuiComboTextList *, a GuiTextList: Borland names leave the return type out, so the mangled names are the real ones.
+class GuiComboBox : public SimpleText
 {
 public:
-   TextList_hd *getArrayCtrl();            // 0x4dd3a8
+   GuiTextList *getArrayCtrl();            // 0x4dd3a8
    void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
 };
+typedef GuiComboBox ComboBox_hd;           // was the stand-in class ComboBox_hd
 // GuiButton (RTTI 0x4c834c, 1052 B = 0x41c, base SimpleText 736 B): the check-box style toggle buttons the host screen builds for vehicles and weapons.
 // +0x3d8 the toggled state, +0x410 the value it stands for (a vehicle/team/weapon id); GUESS names (0.3)
 class GuiButton : public SimpleText

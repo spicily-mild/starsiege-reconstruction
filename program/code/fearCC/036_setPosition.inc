@@ -20,8 +20,12 @@ if (argc > 4)
       mat.identity();
       mat.postRotateX(xrot);
       mat.postRotateZ(zrot);
-      mat.postTranslate(pos);
-      obj->postCurrentEvent(new SimObjectTransformEvent(mat));
+      Point3F pcopy = pos;   // round 1 (fearcc): retail copies pos into a named temp [ebp-0x1ec] first
+      Point3F pcopy2 = pcopy;   // round 2: retail postTranslate takes the point by value (second copy, [ebp-0xc6c])
+      mat.postTranslate(pcopy2);
+      SimObject *target = obj;   // round 3: retail copies the object pointer into [ebp-0x1f8] before the event is built
+      SimEvent *ev = new SimObjectTransformEvent(mat);   // round 4: the new-expression result is stored in a temp [ebp-0x1fc] before the virtual call
+      target->postCurrentEvent(ev);
    }
    else
       con->printf("setPosition: could not find object '%s'", argv[1]);

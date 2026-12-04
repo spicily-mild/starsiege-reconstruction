@@ -366,11 +366,11 @@ bool Tank::processEvent(const SimEvent *ev)
 }
 
 extern void vehicleBaseInit(Vehicle *v);                    // 0x468078 (Vehicle::initialize base part, GUESS 0.2)
-extern void navInit(Navigator *nav, Vehicle *v, bool a, float b);   // 0x42a0f4 (Navigator, GUESS 0.2)
+extern void navInit(Navigator *nav, Vehicle *v, bool a, float b);   // 0x42a0f4 (Navigator::sub_42a0f4, GUESS 0.2; KEPT as a stand-in 2026-12-04: the real member takes int x and the cast costs a register load, see herc_p1.cpp)
 // was extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (the real name and signature, vehicleOrders.h / vehicle_p1d.cpp; was the stand-in vehicleEvent, 2026-12-04)
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
-extern void vehicleGhostInit(Vehicle *v);                   // 0x46ff84 (GUESS 0.2)
+// was extern void vehicleGhostInit(Vehicle *v);   // 0x46ff84 (GUESS 0.2)   // (stand-in, now Vehicle::sub_46ff84, callers1b 2026-12-04)
 extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0 (GUESS 0.2)
 
 // 0x42f884 (vtable slot 67, retail name Vehicle::initialize / Tank::Vehicle_vfunc_67): the vehicle is in the world; set it up
@@ -408,7 +408,7 @@ void Tank::initialize()
       SimObject *cam = manager->findObject("orbitCamera");
       if (cam)
          vehicleAttachCamera(cam, this);
-      vehicleGhostInit(this);
+      sub_46ff84();
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
    {
@@ -551,9 +551,9 @@ void Tank::inspectWrite(Inspect *insp)
 
 
 extern void axisSet(Axis *axis, int device, float value);   // 0x483d68 (GUESS 0.2)
-extern void axisSetClamped(Axis *axis, float value);        // 0x483fa4 (GUESS 0.2)
+// was extern void axisSetClamped(Axis *axis, float value);   // 0x483fa4 (GUESS 0.2)   // (stand-in, now CamAxis::sub_483fa4, callers1b 2026-12-04)
 // was extern void axisClear(Axis *axis);                          // 0x484428 (GUESS 0.2)   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
-extern void axisFade(Axis *axis, float a, float b);         // 0x4843e0 (GUESS 0.2)
+// was extern void axisFade(Axis *axis, float a, float b);   // 0x4843e0 (GUESS 0.2)   // (stand-in, now CamAxis::sub_4843e0, callers1b 2026-12-04)
 extern bool throttleReverse;                                // 0x6c5b10 (GUESS 0.2)
 
 // 0x42ff44 (processEvent case 0x40b; GUESS 0.4: the actions 0x7a121.. are the vehicle controls)
@@ -602,7 +602,7 @@ bool Tank::onSimActionEvent(const SimActionEvent *ev)
          float neg = -1.0f;
          if (!(*p > neg))
             p = &neg;
-         axisSetClamped(axisC, *p * 300.0f);
+         ((CamAxis *)axisC)->sub_483fa4(*p * 300.0f);
       }
       else
          axisSet(axisC, ev->device, ev->fValue);
@@ -616,14 +616,14 @@ bool Tank::onSimActionEvent(const SimActionEvent *ev)
          float neg = -1.0f;
          if (!(*p > neg))
             p = &neg;
-         axisSetClamped(axisD, *p * 300.0f);
+         ((CamAxis *)axisD)->sub_483fa4(*p * 300.0f);
       }
       else
          axisSet(axisD, ev->device, ev->fValue);
       break;
    case 0x7a12c:
-      axisFade(axisC, 0.0f, 0.25f);
-      axisFade(axisD, 0.0f, 0.25f);
+      ((CamAxis *)axisC)->sub_4843e0(0.0f, 0.25f);
+      ((CamAxis *)axisD)->sub_4843e0(0.0f, 0.25f);
       break;
    case 0x7a121:
       if (ev->fValue > 0.0f)
