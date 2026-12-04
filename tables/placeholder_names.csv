@@ -357,3 +357,8 @@ axisReset,CamAxis::sub_4843b0,function,flyer_rb1.cpp (local declaration),0x4843b
 "SimGui::updateHover(HudMapView *, bool, Point2I)",SimGui::HudMapView::updateHover,function,SimGui,0x50dce8,simGuiHudBase_m6q.cpp,free stand-in of the 152nd we_hudbase run for the hover update (GUESS 0.2),154th R23: member declared in hudBase_p.h,
 PlayerMgrObj::sub_420a18,PlayerManager::onPlayerKilled,method,vehicle_p.h,0x420a18,"vehicle_p0a (vehicle_p0, vehicle_m1 drafts keep the stand-in)",address-only stand-in for the player manager's kill handler (object 0x273),2026-12-03,recon cb66fec
 gFlag_74d85c,gSaveGame.flag16f0,global,PlayerManager_p.h,0x74d85c,"PlayerManager_p0c setText (PlayerManager.cpp, esCSDelegate drafts keep the extern)",address-only placeholder (campaign flag guess),2026-12-03,recon 526b233
+PlayerManagerScoreColumns,PlayerManager,class,PlayerManager_e2.h,PlayerManager +0x478..+0x4a0,"PlayerManager_e2 (header kept, unused)",a view of the manager's column vectors the event reads,2026-12-03,
+ScoreRow,ScoreRep,struct,PlayerManager_e3.h,12 B row,"PlayerManager_e3 (header kept, unused)",a scoreboard row as the event reads it,2026-12-03,
+ClientObject15::fn5af408,Sfx::Manager::play,method,PlayerManager_p.h,0x5af408,PlayerManager_pb clientAdded (draft and wpm files keep it),object 0x15 of the client manager,2026-12-03,
+Object28e::find / fn45c3d0,DustManager::get / clearPools,method,PlayerManager_p.h,0x45bbb8 / 0x45c3d0,PlayerManager_pb enterWaitRoom (draft keeps it),object 0x28e of the manager,2026-12-03,
+SimGui::WaitRoomDelegate::wr_53de1c,SimGui::WaitRoomDelegate::focusControl,method,PlayerManager_p.h,0x53de1c,"PlayerManager_pb, PlayerManager.cpp (wpm files keep it)",address-only (selects a tab by its tag),2026-12-03,

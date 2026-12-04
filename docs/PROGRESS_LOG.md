@@ -7034,3 +7034,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   stays with its holders; no exe/data/compiler; no licence chosen yet), recon's test object notes/variants/tc_dataorder/p13_o3.obj
   removed and `*.obj` ignored (it stays in older history: our own compiler's output, no retail bytes), CLAUDE.md rule rewritten.
   spicily-mild/starsiege-reconstruction set public by the API (PATCH private=false); anonymous API read of branch recon: 200.
+
+## 2026-12-03 (160th): PlayerManager 0x41b64c-0x41cac7 and 0x41cd88-0x41e00b in (STATUS skill line item 3)
+- Cut from the draft PlayerManager.cpp (port_file: all 36 functions EXACT/CALLS strict): PlayerManager_pa.cpp (ScoreRep::alloc ..
+  onScoreBoardEvent, 23 fn, 5,241 B; `41b64c 6b83b7`) and PlayerManager_pb.cpp (clientAdded .. cycleToNextMission, 13 fn, 4,740 B;
+  `41cd88 6b8481`). missionStart 0x41cac8 (register rotation, stop rule), chooseTeam 0x41ccc0 and processEvent 0x41e00c stay in the draft.
+- **Retail data order of a Borland file:** globals, then EVERY function-static/aggregate template of the whole file (chooseTeam's
+  `int count[4] = {0}` template 0x6b76e0, processEvent's name tables "player"/"squadmate1".. from 0x6b76f0), then the literal pool
+  (header literals ".dtb/.dtf/.sae", the global's "V %d.%d", then per function). So a first part cannot own the file's globals and its
+  literals: pa declares the globals extern (lastScoreTime, teamIds too; static in the draft) and owns only its literals, real start
+  after O3b's header strip + "V %d.%d" = 0x6b83b7 (mid-dword device). chooseTeam cannot join pb (its template is far from pb's literals).
+- Names: e2/e3 (swapped) now compile from PlayerManager_p.h with the draft's types (ScoreColumnInfoEvent(int, PlayerManager *, ..),
+  addColumns const, ScoreRowInfoEvent(.., ScoreRep *), getRow const; were the stand-ins PlayerManagerScoreColumns / ScoreRow of
+  PlayerManager_e2.h/e3.h, which nothing includes now). pb: Sfx::Manager::play (was ClientObject15::fn5af408), DustManager::get /
+  clearPools (was Object28e::find / fn45c3d0), WaitRoomDelegate::focusControl (was wr_53de1c, renamed in PlayerManager_p.h), gSaveGame.flag16f0
+  (was gFlag_74d85c). All names remain guesses as before. check_state --full: ALL CHECKS PASSED, 1280 files, 1,889,260 B (68.099%, +9,984 B).

@@ -1,20 +1,20 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-03, 157th): mid-dword tail fix in omf_communal.borrow_data_edges (tail LEDATA after _DATA's own records; ILINK32 ignored it before MODEND); joinDelegate_sx2 (replaces x1) and debriefDelegate_st1 in; 1278 lines, check PASSED. 158th: tools checked (demangle and funcdiff gates reproduce; no crashes in the 155th-157th transcripts); work_coverage.py counts later passes of a class_runs row apart (4, named by `--reports`). 159th: vehicle_p0a calls PlayerManager::onPlayerKilled by name; PlayerManager_p0c = 0x420778-0x420f8f (6 fn, 2,071 B; st2 merged in, 3 PlayerResumeEvent pins; a vtable pin = RTTI vtable - 12).**
+**State (2026-12-03, 157th): mid-dword tail fix (omf_communal.borrow_data_edges); joinDelegate_sx2, debriefDelegate_st1 in. 158th: tools checked. 159th: vehicle_p0a calls PlayerManager::onPlayerKilled by name; PlayerManager_p0c = 0x420778-0x420f8f (6 fn, 2,071 B; st2 merged in, 3 PlayerResumeEvent pins; a vtable pin = RTTI vtable - 12). 160th: PlayerManager_pa (0x41b64c-0x41cac7, 23 fn) and _pb (0x41cd88-0x41e00b, 13 fn) in, +9,984 B; a first part owns its literals only (retail: globals, then all statics of the file, then literals; PROGRESS_LOG 160th).**
 **Owner, 2026-12-03: the many-agent opt-in stands.** Next run: `recon/notes/batch153/workflow_153.js` + args_153.json-style items.
-**Skill to load:** `starsiege-only` (1. consoleCallback: drop EQ() cast/manual stores now headers exist, createServer/playSound, register ranking; 2. batch155/requests_verified.md NEEDS-AGENT rows; 3. PlayerManager 0x41b64c-0x41e00c (~8.5 KB exact in the draft, st_int report: cut from PlayerManager.cpp, _DATA from the preflight); 4. glidetx_bp1-4 and ESMain::start Box3F temp at stop rule (functional candidates)).
+**Skill to load:** `starsiege-only` (1. consoleCallback: drop EQ() cast/manual stores now headers exist, createServer/playSound, register ranking; 2. batch155/requests_verified.md NEEDS-AGENT rows; 3. PlayerManager left in the draft: missionStart 0x41cac8 (register), chooseTeam 0x41ccc0 (its template sits after the globals: joins only with the whole file), processEvent; 4. glidetx_bp1-4 and ESMain::start Box3F temp at stop rule (functional candidates)).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1277 active, 9 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-03 22:20, 1278 swapped files): PASS, identical outside .reloc
-- from source: 1278 files: 1877786 B = 67.68% of game code, 256871 B = 61.33% of game data from source
-- status table: functions: functional 70, lib 701, matching 11904, unstarted 3384
-- status table: BYTES matching: 1879276 of 2774280 reconstructable (67.739%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1279 active, 9 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-03 22:45, 1280 swapped files): PASS, identical outside .reloc
+- from source: 1280 files: 1887767 B = 68.04% of game code, 257391 B = 61.45% of game data from source
+- status table: functions: functional 34, lib 701, matching 11940, unstarted 3384
+- status table: BYTES matching: 1889260 of 2774280 reconstructable (68.099%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-03): recon files 0 functions, 0 B; twins (same shape) 15 functions, 1049 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 170, same order as retail: 166
+- reloc pages fully inside recon files 171, same order as retail: 166
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 on. Records: `tables/workarounds.csv`, `placeholder_names.csv`, `blockers.csv`, `class_runs.csv`.
 **Hardware (N-014):** this PC flips bits. Copies count only after a read-back from disk; a `check_state` failure without a code change: run it once more.
