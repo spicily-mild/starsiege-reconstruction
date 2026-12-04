@@ -8,7 +8,7 @@ namespace SimGui
 {
 
 // 0x505f30: add the binding of the event in one map, if it has one, to the list (GUESS 0.3)
-void GuiActionList::collect(ActionListMap *m, Vector<ActionBinding> &out, const SimInputEvent *ev)
+void GuiActionList::collect(GuiActionList::Category *m, Vector<ActionBinding> &out, const SimInputEvent *ev)
 {
    ActionBinding b;
    SimActionMap::Node *node = m->map->findMatch(ev, false);

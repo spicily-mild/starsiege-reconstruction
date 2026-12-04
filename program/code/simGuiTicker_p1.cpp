@@ -293,6 +293,6 @@ void GuiTitleWin::inspectWrite(Inspect *insp)
    insp->write(0x62251, topDelta);
 }
 
-IMPLEMENT_PERSISTENT(GuiTitleWin);
+// IMPLEMENT_PERSISTENT(GuiTitleWin);   // retail 1.000: emitted by guiPersTags.cpp (IMPLEMENT_PERSISTENT_TAG, 0x4c598c..), not here (166th)
 
 };

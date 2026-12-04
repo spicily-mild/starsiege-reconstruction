@@ -38,13 +38,14 @@ class GuiProfilePack : public ArrayCtrl
 private:
    typedef ArrayCtrl Parent;
 public:
-   struct Entry
+   struct CellItem
+   // retail RTTI: Vector<SimGui::GuiProfilePack::CellItem *> (descriptor 0x4cc0d8); was Entry (166th)
    {
       StringTableEntry name;
       Resource<GFXBitmap> bitmap;
    };
    Resource<GFXBitmapArray> frameBitmaps;   // +0x1e4
-   Vector<Entry *> entries;                  // +0x1e8
+   Vector<CellItem *> entries;                  // +0x1e8
    bool ascending;                           // +0x1f8
    Int32 profileType;                        // +0x1fc
 

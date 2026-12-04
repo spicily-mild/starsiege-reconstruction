@@ -5,13 +5,13 @@
 // vtable 0x6dbac4 (73 slots; Responder vtable 0x6dbbf0 at +0x6c, ten thunks "add eax,-0x6c" 0x506618-0x506660).
 //
 // Layout evidence (retail 1.000, constructor 0x5046ec, onAdd 0x504784, 0x505734, 0x505960, 0x505b08):
-//   +0x360 ActionListMap *defaultMap   the entry whose name is tag 0x7a443's string (0x505734 sets it; 0x5055bc reads it)
-//   +0x364 Vector<ActionListMap*> maps (0x10 B: count, capacity, chunk 5 (ctor 0x5046ec), array at +0x370), one entry per
+//   +0x360 Category *defaultMap   the entry whose name is tag 0x7a443's string (0x505734 sets it; 0x5055bc reads it)
+//   +0x364 Vector<Category*> maps (0x10 B: count, capacity, chunk 5 (ctor 0x5046ec), array at +0x370), one entry per
 //          InputConfig::Plugin::actionMapTypes element (global Vector 0x71d3d0, elements ActionMapType: name, description)
-//   +0x374 ActionListMap *current       the displayed entry (0x5055bc sets it from the combo's selection)
+//   +0x374 Category *current       the displayed entry (0x5055bc sets it from the combo's selection)
 //   total 0x378. Constructor also sets inherited members: numColumns (0x2e4) = 8, fixedSize (0x2f0) = (1, 0), tags at 0x1c0/0x1c4
 //   (SimpleText fonts, 0x251de/0x251df), varPrefix (0x33c) = "$client::GFLAction", 0x84/0x1b8 = 0x234df (tag of the control).
-//   ActionListMap (0x10 B, allocated by operator new at 0x505734): Resource<SimActionMap> +0, int unpairedCount +4 (row count
+//   Category (0x10 B, allocated by operator new at 0x505734): Resource<SimActionMap> +0, int unpairedCount +4 (row count
 //   shown: bindings minus the make/break pairs folded into one row), StringTableEntry name +8 (actionMapTypes[i]->name),
 //   const char *file +0xc (->description, the .sae file name given to ResourceManager::load).
 //   Row = SimActionMap::Node (0x74 B, tribes simAction.h: BitSet32 flags, SimActionEvent action 0x38 B, SimInputEvent event 0x30 B at
@@ -56,29 +56,23 @@ public:
 namespace SimGui
 {
 
-struct ActionListMap                 // 0x10 B (names GUESSES 0.4)
-{
-   Resource<SimActionMap> map;       // +0
-   int unpaired;                     // +4
-   StringTableEntry name;            // +8
-   const char *file;                 // +0xc
-};
-
-struct ActionBinding                 // 0x3c B element of the list findBindings() fills: one binding that uses an event (GUESS 0.4)
-{
-   StringTableEntry name;            // +0 the action map's name
-   int tag;                          // +4 the action tag
-   ActionListMap *map;               // +8
-   SimInputEvent event;              // +0xc (0x30 B)
-};
+struct ActionBinding;
 
 class GuiActionList : public GuiFancyList
 {
    typedef GuiFancyList Parent;
 public:
-   ActionListMap *defaultMap;               // +0x360
-   Vector<ActionListMap *> maps;            // +0x364
-   ActionListMap *current;                  // +0x374
+   struct Category                   // 0x10 B
+   // retail RTTI: Vector<SimGui::GuiActionList::Category *> (descriptor 0x4cc014): nested; was ActionListMap (166th; member names still GUESSES 0.4)
+   {
+      Resource<SimActionMap> map;       // +0
+      int unpaired;                     // +4
+      StringTableEntry name;            // +8
+      const char *file;                 // +0xc
+   };
+   Category *defaultMap;               // +0x360
+   Vector<Category *> maps;            // +0x364
+   Category *current;                  // +0x374
 
    GuiActionList();                         // 0x5046ec
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5 (0x4c5b64, another file)
@@ -98,9 +92,17 @@ public:
    SimActionMap::Node *getSelected();       // 0x505b08
    const char *getMapName();                // 0x505b40 (GUESS 0.3)
    void setBinding(SimActionMap::Node *node, bool axial, float value);   // 0x505b4c (GUESS 0.3)
-   void pairNodes(ActionListMap *m);        // 0x505d30 (GUESS 0.3)
-   void collect(ActionListMap *m, Vector<ActionBinding> &out, const SimInputEvent *ev);   // 0x505f30 (GUESS 0.3)
+   void pairNodes(Category *m);        // 0x505d30 (GUESS 0.3)
+   void collect(Category *m, Vector<ActionBinding> &out, const SimInputEvent *ev);   // 0x505f30 (GUESS 0.3)
    bool findBindings(const SimInputEvent *ev, Vector<ActionBinding> &out);   // 0x506094 (GUESS 0.3)
+};
+
+struct ActionBinding                 // 0x3c B element of the list findBindings() fills: one binding that uses an event (GUESS 0.4)
+{
+   StringTableEntry name;            // +0 the action map's name
+   int tag;                          // +4 the action tag
+   GuiActionList::Category *map;          // +8
+   SimInputEvent event;              // +0xc (0x30 B)
 };
 
 // 0x5064fc is the onWake of SimGui::GuiActionScrollList (RTTI 476 B, vtable 0x6d54ec slot 44; class code in another file)

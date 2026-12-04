@@ -1,8 +1,8 @@
 // Reconstruction (retail 1.000), Starsiege form of Tribes FearGui::FGPopUpMenu (tribes/program/code/fearGuiPopUpMenu.cpp): SimGui::GuiPopUpMenu.
 // File name is a GUESS (0.4). Layout and evidence: recon/include/simGuiPopUpMenu.h.
 // BOUNDS (evidence 2026-11-30, run popupmenu): code 0x4d5770-0x4d63d4. 0x4d54fc-0x4d576c are the 8-byte Responder thunks of the previous file;
-// 0x4d5770 is the constructor (first vtable user of 0x6d5ca8); 0x4d6288-0x4d6314 are the file's own helpers (PopUpMenuEntry ctor 0x4d6288 and dtor 0x4d6298,
-// Vector<PopUpMenuEntry *> dtor/ctor/resize 0x4d62c8/0x4d62f8/0x4d6314), 0x4d63ac-0x4d63d3 the five Responder thunks (add eax,-0x6c; jmp);
+// 0x4d5770 is the constructor (first vtable user of 0x6d5ca8); 0x4d6288-0x4d6314 are the file's own helpers (MenuEntry ctor 0x4d6288 and dtor 0x4d6298,
+// Vector<MenuEntry *> dtor/ctor/resize 0x4d62c8/0x4d62f8/0x4d6314), 0x4d63ac-0x4d63d3 the five Responder thunks (add eax,-0x6c; jmp);
 // 0x4d63d4 is GuiProfilePack (simGuiProfilePack_p0.cpp). Tribes differences (retail 1.000): onMouseUp pops the dialog with popDialogControl and sends the tag
 // to onMessage (no makeFirstResponder / handleDLGClose); no root->handleDLGClose; check bitmap drawn at offset.y + 7 (Tribes + 5).
 // The ctor/dtor lay out a Control subclass with no DECLARE_PERSISTENT here: getClass (slot 5) is in another file.
@@ -33,7 +33,7 @@ GuiPopUpMenu::~GuiPopUpMenu()
 // 0x4d5918
 void GuiPopUpMenu::appendMenu(int flags, int id, const char *text)
 {
-   PopUpMenuEntry *menuEntry = new PopUpMenuEntry;
+   MenuEntry *menuEntry = new MenuEntry;
 
    if ((flags & MENU_STRING) && text)
    {
@@ -223,7 +223,7 @@ void GuiPopUpMenu::onRender(GFXSurface *sfc, Point2I, const Box2I &)
 }
 
 // 0x4d6288
-PopUpMenuEntry::PopUpMenuEntry()
+GuiPopUpMenu::MenuEntry::MenuEntry()
 {
    dwFlags = 0;
    fTargeted = false;
@@ -231,7 +231,7 @@ PopUpMenuEntry::PopUpMenuEntry()
 }
 
 // 0x4d6298 (out of line: ~GuiPopUpMenu calls it with delete flags 3)
-PopUpMenuEntry::~PopUpMenuEntry()
+GuiPopUpMenu::MenuEntry::~MenuEntry()
 {
    if (lpszText)
    {

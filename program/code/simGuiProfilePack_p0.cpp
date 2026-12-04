@@ -15,8 +15,8 @@ namespace SimGui
 // 0x4d63d4: qsort compare of two Entry pointers by name (GUESS name compareEntries)
 int __cdecl compareEntries(const void *a, const void *b)
 {
-   GuiProfilePack::Entry *ea = *(GuiProfilePack::Entry **) a;   // both loaded first, as the twin's two locals (retail order)
-   GuiProfilePack::Entry *eb = *(GuiProfilePack::Entry **) b;
+   GuiProfilePack::CellItem *ea = *(GuiProfilePack::CellItem **) a;   // both loaded first, as the twin's two locals (retail order)
+   GuiProfilePack::CellItem *eb = *(GuiProfilePack::CellItem **) b;
    return stricmp(ea->name, eb->name);
 }
 

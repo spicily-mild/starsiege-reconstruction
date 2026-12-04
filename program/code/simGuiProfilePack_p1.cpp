@@ -76,7 +76,7 @@ void GuiProfilePack::loadProfiles(Int32 type)
       do
       {
          sprintf(buffer, "%s%s", dir, findData.cFileName);
-         Entry *entry = new Entry;
+         CellItem *entry = new CellItem;
          entry->bitmap = SimResource::loadByName(manager, buffer, true);
          if (bool(entry->bitmap) && entry->bitmap->getBitDepth() == 8)
          {
@@ -87,7 +87,7 @@ void GuiProfilePack::loadProfiles(Int32 type)
       while (FindNextFile(hFind, &findData));
       FindClose(hFind);
    }
-   qsort(entries.address(), entries.size(), sizeof(Entry *), compareEntries);
+   qsort(entries.address(), entries.size(), sizeof(CellItem *), compareEntries);
    size.y = entries.size() / size.x;
    if (entries.size() % size.x)
       size.y++;
@@ -106,7 +106,7 @@ void GuiProfilePack::setAscending(bool asc)
    int half = entries.size() / 2;
    for (int i = 0; i < half; i++)
    {
-      Entry *swap = entries[i];
+      CellItem *swap = entries[i];
       entries[i] = entries[entries.size() - i - 1];
       entries[entries.size() - i - 1] = swap;
    }

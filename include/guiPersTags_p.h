@@ -362,6 +362,15 @@ public:   // members copied from simGuiFancyList.h
    Int32 pbaTag;
    GuiFancyScrollList();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   virtual void resizeChildren();   // slot 51, 0x4fa0c4 (simGuiFancyList.h; retail vtables 52 slots, 166th)
+   void onPreRender();   // overrides as in simGuiFancyList.h (retail slots 0,1,11,12,30,31,32,43 name GuiFancyScrollList, 166th)
+   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+   void resize(const Point2I &newPosition, const Point2I &newExtent);
+   void editResized();
+   void inspectRead(Inspect *insp);
+   void inspectWrite(Inspect *insp);
+   Persistent::Base::Error write( StreamIO &sio, int, int );
+   Persistent::Base::Error read( StreamIO &sio, int, int );
    DECLARE_PERSISTENT(GuiFancyScrollList);
 };
 typedef char sz_GuiFancyScrollList[sizeof(GuiFancyScrollList)==0x1dc?1:-1];
@@ -980,13 +989,14 @@ class GuiProfilePack : public ArrayCtrl
 {
 public:   // members copied from guiProfilePack_p.h
    typedef ArrayCtrl Parent;
-   struct Entry
+   struct CellItem
+   // retail RTTI: Vector<SimGui::GuiProfilePack::CellItem *> (descriptor 0x4cc0d8); was Entry (166th)
    {
       StringTableEntry name;
       Resource<GFXBitmap> bitmap;
    };
    Resource<GFXBitmapArray> frameBitmaps;
-   Vector<Entry *> entries;
+   Vector<CellItem *> entries;
    bool ascending;
    Int32 profileType;
    GuiProfilePack();
@@ -1047,20 +1057,21 @@ public:   // members copied from simGui_p.h
    DECLARE_PERSISTENT(GuiSPHelpCtrl);
 };
 typedef char sz_GuiSPHelpCtrl[sizeof(GuiSPHelpCtrl)==0x1cc?1:-1];
-struct ActionListMap                 // 0x10 B (names GUESSES 0.4)
-{
-   Resource<SimActionMap> map;       // +0
-   int unpaired;                     // +4
-   StringTableEntry name;            // +8
-   const char *file;                 // +0xc
-};
 class GuiActionList : public GuiFancyList
 {
 public:   // members copied from guiActionList.h
    typedef GuiFancyList Parent;
-   ActionListMap *defaultMap;
-   Vector<ActionListMap *> maps;
-   ActionListMap *current;
+   struct Category                   // 0x10 B
+   // retail RTTI: Vector<SimGui::GuiActionList::Category *> (descriptor 0x4cc014): nested; was ActionListMap (166th; member names still GUESSES 0.4)
+   {
+      Resource<SimActionMap> map;       // +0
+      int unpaired;                     // +4
+      StringTableEntry name;            // +8
+      const char *file;                 // +0xc
+   };
+   Category *defaultMap;
+   Vector<Category *> maps;
+   Category *current;
    GuiActionList();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiActionList);
@@ -1145,6 +1156,7 @@ public:   // members copied from guiIRCListBox.h
    Vector<Int32> iconTags2;
    Vector<UInt32> rowFlags;
    GuiIRCListBox();
+   ~GuiIRCListBox();   // out of line, 0x4c4a80 (guiIRCListBox.h); the derived deleting dtors 0x4cbcdc/0x4cbd04 call it (166th)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
    DECLARE_PERSISTENT(GuiIRCListBox);
 };
@@ -1278,21 +1290,21 @@ public:   // members copied from ircHelp_p.h
    DECLARE_PERSISTENT(GuiIRCHelpCtrl);
 };
 typedef char sz_GuiIRCHelpCtrl[sizeof(GuiIRCHelpCtrl)==0x4b8?1:-1];
-struct PopUpMenuEntry
-{
-   DWORD dwFlags;          // +0
-   DWORD dwTag;            // +4
-   bool fTargeted;         // +8
-   char *lpszText;         // +0xc
-   Point2I offset;         // +0x10
-   Point2I extent;         // +0x18
-
-   PopUpMenuEntry();       // 0x4d6288 (out of line, defined in simGuiPopUpMenu.cpp)
-   ~PopUpMenuEntry();      // 0x4d6298
-};
 class GuiPopUpMenu : public Control
 {
 public:   // members copied from simGuiPopUpMenu.h
+   struct MenuEntry   // retail RTTI: Vector<SimGui::GuiPopUpMenu::MenuEntry *> (descriptor 0x4cbd2c), nested as in the fork header (AlexHuck); was PopUpMenuEntry (166th)
+   {
+      DWORD dwFlags;          // +0
+      DWORD dwTag;            // +4
+      bool fTargeted;         // +8
+      char *lpszText;         // +0xc
+      Point2I offset;         // +0x10
+      Point2I extent;         // +0x18
+
+      MenuEntry();       // 0x4d6288 (out of line, defined in simGuiPopUpMenu.cpp)
+      ~MenuEntry();      // 0x4d6298
+   };
    typedef Control Parent;
    Resource<GFXBitmap> rsCheck;
    Resource<GFXBitmap> rsCheckHL;
@@ -1302,7 +1314,7 @@ public:   // members copied from simGuiPopUpMenu.h
    Resource<GFXFont> rsFontDS;
    Point2I pos;
    Point2I ext;
-   Vector<PopUpMenuEntry *> menuItems;
+   Vector<MenuEntry *> menuItems;
    GuiPopUpMenu();
    ~GuiPopUpMenu();   // out of line in simGuiPopUpMenu.cpp (public there, retail 1.000)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file

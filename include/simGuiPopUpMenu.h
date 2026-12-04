@@ -29,24 +29,24 @@ namespace SimGui
 // MENU_* values from the flags retail passes (MENU_STRING 1 | CHECKED 2 | DISABLED 4; 8 = a separator).
 enum { MENU_STRING = 1, MENU_CHECKED = 2, MENU_DISABLED = 4, MENU_SEPARATOR = 8 };
 
-struct PopUpMenuEntry
-{
-   DWORD dwFlags;          // +0
-   DWORD dwTag;            // +4
-   bool fTargeted;         // +8
-   char *lpszText;         // +0xc
-   Point2I offset;         // +0x10
-   Point2I extent;         // +0x18
-
-   PopUpMenuEntry();       // 0x4d6288 (out of line, defined in simGuiPopUpMenu.cpp)
-   ~PopUpMenuEntry();      // 0x4d6298
-};
 
 class GuiPopUpMenu : public Control
 {
 private:
    typedef Control Parent;
 public:
+   struct MenuEntry   // retail RTTI: Vector<SimGui::GuiPopUpMenu::MenuEntry *> (descriptor 0x4cbd2c), nested as in the fork header (AlexHuck); was PopUpMenuEntry (166th)
+   {
+      DWORD dwFlags;          // +0
+      DWORD dwTag;            // +4
+      bool fTargeted;         // +8
+      char *lpszText;         // +0xc
+      Point2I offset;         // +0x10
+      Point2I extent;         // +0x18
+
+      MenuEntry();       // 0x4d6288 (out of line, defined in simGuiPopUpMenu.cpp)
+      ~MenuEntry();      // 0x4d6298
+   };
    Resource<GFXBitmap> rsCheck;               // +0x1ac
    Resource<GFXBitmap> rsCheckHL;             // +0x1b0
    Resource<GFXBitmap> rsCheckDS;             // +0x1b4
@@ -55,7 +55,7 @@ public:
    Resource<GFXFont> rsFontDS;                // +0x1c0
    Point2I pos;                               // +0x1c4
    Point2I ext;                               // +0x1cc
-   Vector<PopUpMenuEntry *> menuItems;        // +0x1d4
+   Vector<MenuEntry *> menuItems;        // +0x1d4
 
    GuiPopUpMenu();                                                // 0x4d5770
    virtual ~GuiPopUpMenu();                                       // slot 7, 0x4d57fc

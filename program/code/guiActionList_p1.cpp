@@ -563,7 +563,7 @@ void GuiActionList::loadMaps()
 {
    for (int i = 0; i < InputConfig::Plugin::actionMapTypes.size(); i++)
    {
-      ActionListMap *m = new ActionListMap;
+      GuiActionList::Category *m = new GuiActionList::Category;
       m->file = InputConfig::Plugin::actionMapTypes[i]->description;
       m->map = SimResource::get(manager)->load(m->file, true);
       if (!(bool) m->map)

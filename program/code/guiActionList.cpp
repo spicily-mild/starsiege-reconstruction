@@ -5,7 +5,7 @@
 // 8-byte 0x504298 before it is the last vtable thunk of GuiSquadController, the file before: its vtable user 0x503780). Data starts
 // at 0x6db87c (two statics: the sort key and direction used by that callback; 0x6db880 holds a bool, then the ".dtb" ".dtf" ".sae"
 // header literals (C38) and the file's literals up to 0x6dbab4, the type descriptor pointer 0x6dbab8, vtable 0x6dbac4, Responder
-// vtable 0x6dbbf0). The file ends with the Vector<ActionListMap *> triple (0x506534 destructor, 0x506564 constructor, 0x506580
+// vtable 0x6dbbf0). The file ends with the Vector<GuiActionList::Category *> triple (0x506534 destructor, 0x506564 constructor, 0x506580
 // setSize) and the ten Responder thunks 0x506618-0x506660; 0x506668 (12 B, `mov edx,0x223be / call 0x506674`) and 0x506674
 // (findControlWithTag loop) belong to SimGui::GuiShutDownNotifyController, the next file. 0x5064fc is GuiActionScrollList::onWake
 // (slot 44 of vtable 0x6d54ec; no other caller): this file holds that one function of the scroll-list class.
@@ -572,7 +572,7 @@ void GuiActionList::loadMaps()
 {
    for (int i = 0; i < InputConfig::Plugin::actionMapTypes.size(); i++)
    {
-      ActionListMap *m = new ActionListMap;
+      GuiActionList::Category *m = new GuiActionList::Category;
       m->file = InputConfig::Plugin::actionMapTypes[i]->description;
       m->map = SimResource::get(manager)->load(m->file, true);
       if (!(bool) m->map)
@@ -732,7 +732,7 @@ namespace SimGui
 
 // 0x505d30: pair the make and break events of the buttons of a map (the pair is shown as one row: extraDataA points at the
 // partner), count the rows left and set every row's text (GUESS 0.3)
-void GuiActionList::pairNodes(ActionListMap *m)
+void GuiActionList::pairNodes(GuiActionList::Category *m)
 {
    SimActionMap *map = m->map;
    int count = map->map.size();
@@ -777,7 +777,7 @@ void GuiActionList::pairNodes(ActionListMap *m)
 }
 
 // 0x505f30: add the binding of the event in one map, if it has one, to the list (GUESS 0.3)
-void GuiActionList::collect(ActionListMap *m, Vector<ActionBinding> &out, const SimInputEvent *ev)
+void GuiActionList::collect(GuiActionList::Category *m, Vector<ActionBinding> &out, const SimInputEvent *ev)
 {
    ActionBinding b;
    SimActionMap::Node *node = m->map->findMatch(ev, false);
