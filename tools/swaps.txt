@@ -1339,3 +1339,6 @@ recon/program/code/flyer_vg3.cpp 439368
 recon/program/code/flyer_vg4.cpp 43aba8
 recon/program/code/tank_vj3.cpp 434434
 recon/program/code/esDamage_vk1.cpp 46409c
+# 2026-12-04 (162nd, wave wf_13c001e3-f97): simgui4 GuiSPHelpCtrl 2 functions; tutorialdele TutorialDelegate 4 functions
+recon/program/code/simGui.cpp 4e2574
+recon/program/code/tutorialDelegate.cpp 54abe4 6e6e58

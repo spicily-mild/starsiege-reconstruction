@@ -7,6 +7,7 @@ export const meta = {
 // args.items: one object per agent (independent classes only: no two items share a range, a private header or a class family):
 //   {name, what, range, limits, brief, header, stem, lib?, facts?, tribes?, model?, effort?}
 //   tribes  (2026-11-27) a Tribes file path or a list of them: the item is a BACK-PORT; the prompt says to start from them (skill backport)
+//   args.nogate (2026-12-04) true: agents never run check_state (another job edits shared headers); swap_preflight only, the lead gates
 //   cap     (2026-11-27, a trial) about how many tool calls the agent may make before it reports and returns (default 60)
 //   model   reaches the agent call below (default sonnet); scripts/swarm_cost.py prints the model the replies name, per agent
 //   name    short, unique, letters/digits: the agent's work folder work/<name>, its tools folder and its report file
@@ -42,7 +43,7 @@ YOUR FILES: the private header recon/include/${it.header} (new; nothing else inc
 ${it.facts ? 'KNOWN: ' + it.facts : ''}
 ${it.tribes ? 'BACK-PORT: this item is a Tribes file, not a file to write from nothing. Start from ' + [].concat(it.tribes).join(', ') + ' with the skill .claude/skills/backport/SKILL.md (copy it into YOUR FILES, then change it to the retail 1.000 form); the brief is the retail evidence.' : ''}
 RULES OF A PARALLEL RUN (they override the standing rules where they differ)
-- tools/check_state is serialised across all agents: a run waits for the others, and while ANY check runs the guard hook refuses writes into recon/include. A refused header edit is not an error: wait 60 seconds and repeat it. Iterate with scripts/port_file.py and scripts/funcdiff.py (your own folder, no lock).
+${args.nogate ? '- NO GATE IN THIS RUN (overrides every gate line below): another job is editing shared headers at the same time. Never run tools/check_state. Prove each part with scripts/swap_preflight.py SRC ADDR [DATA] (strict compare, ownership, data placement, externals) and list its line under swaps_lines with the suffix " # unproven: lead gates"; the lead runs the one full check after the run.\n' : ''}- tools/check_state is serialised across all agents: a run waits for the others, and while ANY check runs the guard hook refuses writes into recon/include. A refused header edit is not an error: wait 60 seconds and repeat it. Iterate with scripts/port_file.py and scripts/funcdiff.py (your own folder, no lock).
 - Run the gate (tools/check_state --full > work/${it.name}/check_full.log 2>&1, then read its last 5 lines) only when parts are ready to prove, at most three times in the whole run.
 - Never edit an existing header in recon/include, tools/swaps.txt, tools/communal_pins.txt, docs/, tables/ or a recon file that is not yours; never commit; never run git checkout, stash, reset or clean. A needed change outside your files is a line under requests (file, member or line, the retail evidence).
 - If your gate fails only for a reason the lead must fix (a communal pin, a shared header, a swapped caller's name), keep the part, list its line under swaps_lines with the suffix " # unproven: <reason>" and say so under gate.

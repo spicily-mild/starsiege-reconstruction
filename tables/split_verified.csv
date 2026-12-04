@@ -613,6 +613,7 @@ recon/program/code/FearGuiPaletteCtrl_p1.cpp,FearGuiPaletteCtrl_p1.obj,0x4e12e4,
 recon/program/code/FearGuiPaletteCtrl_p2.cpp,FearGuiPaletteCtrl_p2.obj,0x4e1404,0x4e1454,0x6d737c,0x6d7434,1
 recon/program/code/simGuiListLabel.cpp,simGuiListLabel.obj,0x4e1480,0x4e15d4,,,1
 recon/program/code/fearGuiSmacker.cpp,fearGuiSmacker.obj,0x4e1624,0x4e250c,0x6d75a8,0x6d7840,4
+recon/program/code/simGui.cpp,simGui.obj,0x4e2574,0x4e269c,,,1
 recon/program/code/simGuiTextEdit_p0a.cpp,simGuiTextEdit_p0a.obj,0x4e270c,0x4e2800,,,1
 recon/program/code/simGuiTextEdit_p0b.cpp,simGuiTextEdit_p0b.obj,0x4e2ae0,0x4e2c38,,,1
 recon/twins/int/code/GuiTextList_4e2c90.cpp,GuiTextList_4e2c90.obj,0x4e2c90,0x4e2d84,,,1
@@ -933,6 +934,7 @@ recon/program/code/inputConfigDelegate_x2.cpp,inputConfigDelegate_x2.obj,0x54948
 recon/program/code/inputConfigDelegate_x6.cpp,inputConfigDelegate_x6.obj,0x549d4c,0x54a1d8,0x6e6ab0,0x6e6b74,1
 recon/program/code/helperSet_54a2c8.cpp,helperSet_54a2c8.obj,0x54a2c8,0x54a3bc,,,1
 recon/program/code/trainingDelegate.cpp,trainingDelegate.obj,0x54a408,0x54aa48,0x6e6c50,0x6e6e30,2
+recon/program/code/tutorialDelegate.cpp,tutorialDelegate.obj,0x54abe4,0x54ad2c,0x6e6e58,0x6e6e68,2
 recon/program/code/snowfall_p1.cpp,snowfall_p1.obj,0x54ad2c,0x54b3b4,0x6e6e68,0x6e6e70,1
 recon/program/code/snowfall_p2a.cpp,snowfall_p2a.obj,0x54b440,0x54b7c8,,,1
 recon/program/code/snowfall_p2b.cpp,snowfall_p2b.obj,0x54b8d0,0x54bf24,0x6e6e70,0x6e6ecc,1

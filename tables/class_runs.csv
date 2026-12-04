@@ -330,3 +330,5 @@ recon/program/code/tank_vj3.cpp,0x42dafc-0x435e5c,"1 (73 requests, 6.4M read, 44
 esDamage,0x4625e8-0x4646d0,"1 (64 requests, 4.9M read, 38k out)",7,1,0,0,5,1,recon/notes/reports/bf_damage_2026-12-03.md
 simCameraOrbit_vl1/vl2,0x40565c-0x4064c0,"bf_orbit 2026-12-03 (61 requests, 4.5M read, 39k out)",2,0,1,0,1,0,recon/notes/reports/bf_orbit_2026-12-03.md
 vehicle.cpp,0x46cdc0-0x479c2c,"1 (62 requests, 4.3M read, 33k out)",2,0,0,0,2,0,recon/notes/reports/bf_veh_2026-12-03.md
+recon/program/code/hudMtrCtrl2_p1.cpp,0x524008-0x5241a8,"1 (18 requests, 0.8M read, 12k out)",1,0,0,0,1,0,recon/notes/reports/mtrctrl2_2026-12-04.md
+"(none: Responder thunk tail of the file before simGuiPopUpMenu.cpp, ~0x4c598c-0x4d576c)",0x4d55ec-0x4d5770,1,0,0,0,0,0,50 thunks (404 B) need that file's ctors (C30); whole-file run incl. GuiVehIcon factory 0x4d1700,recon/notes/reports/vehicon2_2026-12-04.md
