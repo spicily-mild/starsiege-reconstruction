@@ -754,6 +754,7 @@ recon/program/code/simGuiCombo_p6.cpp 4dd49c
 recon/program/code/simGuiCombo_p7.cpp 4dc22c
 recon/program/code/simGuiCombo_p8.cpp 4dca3c
 recon/program/code/simGuiCombo_p4.cpp 4dcae4
+# parked (163rd, 2026-12-04: 9/9 exact, preflight PASS, unresolved ComboBox_hd fixed; relink: text +28 at 0x4a9aa8 and +80 at 0x4dc488 before it, data +304 after it; recon/notes/combo_p9_2026-12-04.md): recon/program/code/simGuiCombo_p9.cpp 4dca3c 6d68cc
 recon/program/code/simGuiHudBase_p1.cpp 50c174
 recon/program/code/simGuiHudBase_p2.cpp 50c484
 recon/program/code/simGuiHudBase_p3.cpp 50c4e8

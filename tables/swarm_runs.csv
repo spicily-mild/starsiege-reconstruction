@@ -188,3 +188,9 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-03,wf_f442baa4-da6,dc01,claude-sonnet-5-5,72682,28,21105,1516308,61486,380,29,3.2,,,0 of 0,0,failed,
 2026-12-03,wf_f442baa4-da6,bf_proj_b,claude-sonnet-5-5,155634,82,50375,7231373,144479,1264,83,7.8,3,,0 of 0,0,failed,
 2026-12-03,wf_f442baa4-da6,dc_skel,claude-sonnet-5-5,160566,58,57340,6078295,160564,1216,60,10.7,,,0 of 0,0,failed,
+2026-12-04,wf_5c2bf810-f9a,headers:1b,claude-opus-5-5,80565,35,25851,1780938,80563,469,35,12.9,0,0,0 of 0,0,passed,
+2026-12-04,wf_5c2bf810-f9a,item:pertag,claude-sonnet-5-5,133173,57,45588,4646523,245654,1184,58,26.8,120,0,0 of 1,0,failed,not in the list: guiPersTags.cpp
+2026-12-04,wf_5c2bf810-f9a,item:datcc,claude-sonnet-5-5,101864,57,30376,3645804,90728,698,59,12.9,66,0,0 of 0,0,failed,
+2026-12-04,wf_5c2bf810-f9a,item:fearcc,claude-sonnet-5-5,121678,70,45827,5124166,121676,985,72,12.6,95,0,0 of 0,0,failed,
+2026-12-04,wf_5c2bf810-f9a,item:callers1b,claude-sonnet-5-5,59699,22,12311,955999,48563,254,23,2.5,0,0,0 of 0,0,failed,
+2026-12-04,wf_5c2bf810-f9a,item:pmproc,claude-sonnet-5-5,97139,45,35083,2787019,86003,626,46,9.7,,,0 of 0,0,failed,
