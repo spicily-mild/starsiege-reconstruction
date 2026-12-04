@@ -1343,3 +1343,4 @@ recon/program/code/esDamage_vk1.cpp 46409c
 # 2026-12-04 (162nd, wave wf_13c001e3-f97): simgui4 GuiSPHelpCtrl 2 functions; tutorialdele TutorialDelegate 4 functions
 recon/program/code/simGui.cpp 4e2574
 recon/program/code/tutorialDelegate.cpp 54abe4 6e6e58
+# parked (166th: preflight PASS and descriptors exact, but the relink lays out its communals in another order than retail (Vector<long> xt at 0x4cbee8, retail 0x4cc38c; ArrayCtrl xt zero-length at 0x4cc07c; nested TickerEntry name); recon/notes/reports/pertag5_2026-12-04.md): recon/program/code/guiPersTags.cpp 4c598c 6ced48

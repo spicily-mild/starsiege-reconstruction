@@ -4262,8 +4262,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4d5cb0,12,SimGui::GuiPopUpMenu::onMouseDragged,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#52
 0x4d5cbc,208,SimGui::GuiPopUpMenu::onMouseMove,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#51
 0x4d5d8c,1276,SimGui::GuiPopUpMenu::onRender,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,SimGui::GuiPopUpMenu#30
-0x4d6288,16,SimGui::PopUpMenuEntry::PopUpMenuEntry,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
-0x4d6298,48,SimGui::PopUpMenuEntry::~PopUpMenuEntry,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d6288,16,SimGui::GuiPopUpMenu::MenuEntry::MenuEntry,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
+0x4d6298,48,SimGui::GuiPopUpMenu::MenuEntry::~MenuEntry,recon:exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use,30,,,
 0x4d62c8,48,,,,,,
 0x4d62f8,28,,,,,,
 0x4d6314,152,,,,,,

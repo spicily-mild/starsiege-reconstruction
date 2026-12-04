@@ -2496,8 +2496,8 @@ addr,name,confidence,evidence
 0x4d5cb0,SimGui::GuiPopUpMenu::onMouseDragged,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
 0x4d5cbc,SimGui::GuiPopUpMenu::onMouseMove,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
 0x4d5d8c,SimGui::GuiPopUpMenu::onRender,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
-0x4d6288,SimGui::PopUpMenuEntry::PopUpMenuEntry,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
-0x4d6298,SimGui::PopUpMenuEntry::~PopUpMenuEntry,30,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use
+0x4d6288,SimGui::GuiPopUpMenu::MenuEntry::MenuEntry,80,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use; type name from retail RTTI Vector<SimGui::GuiPopUpMenu::MenuEntry *> (0x4cbd2c) 166th
+0x4d6298,SimGui::GuiPopUpMenu::MenuEntry::~MenuEntry,80,exact recon (recon/program/code/simGuiPopUpMenu.cpp); guess from retail use; type name from retail RTTI Vector<SimGui::GuiPopUpMenu::MenuEntry *> (0x4cbd2c) 166th
 0x4ee184,SimGui::GuiPlayerInfoController::GuiPlayerInfoController,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
 0x4ee1b4,SimGui::GuiPlayerInfoController::onAdd,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use
 0x4ee1cc,SimGui::GuiPlayerInfoController::onRemove,30,exact recon (recon/program/code/simGuiPlayerInfoController.cpp); guess from retail use

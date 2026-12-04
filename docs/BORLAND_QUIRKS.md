@@ -101,7 +101,7 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 | L5 | The output has uninitialised bytes (541-byte mask): compare with the mask, never by raw hash. | `TOOLCHAIN.md` |
 | L6 | Objects after `c0w32.obj+` on the command line are dropped: always use a response file. Long object names past a total limit misorder objects: keep names short. The export name must equal the output file name. | traps 1, 9 |
 | L7 | An `EXTDEF` between `COMDEF` records crashes ILINK32: a dropped communal stays as a zero-length placeholder. | `scripts/omf_communal.py` |
-| L8 | A record of 32,768 bytes or more makes ILINK32 stop with `Error processing module X.OBJ` and no other message. The delinker writes EXTDEF and PUBDEF records of at most about 1,000 bytes. | eighth session: `g00.obj`'s single EXTDEF reached 32,903 B when simGuiArrayCtrl added 15 names; `scripts/delink.py` |
+| L8 | A record of 32,768 bytes or more makes ILINK32 stop with `Error processing module X.OBJ` and no other message. The delinker writes EXTDEF and PUBDEF records of at most about 1,000 bytes; so does `omf_communal.drop_communals` for the EXTDEF of a swapped object's dropped communals (166th: guiPersTags, about 230 names, 34,091 B). | eighth session: `g00.obj`'s single EXTDEF reached 32,903 B when simGuiArrayCtrl added 15 names; `scripts/delink.py` |
 
 ## 4. Toolchain history seen in the builds
 | # | Observation | Evidence |

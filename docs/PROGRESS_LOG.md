@@ -7120,3 +7120,13 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - pertag3 (recon/notes/reports/pertag3_2026-12-04.md, verified): guiPersTags' +472 B at 0x4c9044 were five dtors the private header did not declare (16 out-of-line dtor lines now); "ILINK32 DROPPED s568.obj" was a false alarm of delink_retail.py `_publics` (data publics print without "("): fixed.
 - fearcc3 (recon/notes/reports/fearcc3_2026-12-04.md, verified): consoleCallback 101 -> 122 of 159 cases exact (30,136 B), whole 72.5% -> 76.2% try_func strict (score.sh header 75.8%: two builds differ by 40 B), frame gap -24 B. Report mixes file-order and case numbers (verifier).
 - Lead (recon/notes/reports/pertag4_2026-12-04.md): guiPersTags type descriptors 292 of 292 exact (nested RTTI types GuiScoreList::Row, HudMapView::Icon, HudMtrAimReticle::DisplayItems, SimGui::OptionType, Hud::MeterType; 13 BMA members; SimpleText bases); pin @$xt$8SimEvent 4079bc and pins seed delink_retail's KNOWN. Placement chain now stops in the inline dtors 0x4cbca8.. (IRC scroll-list vptr addends, list-box member vectors). Not swapped; main check ALL CHECKS PASSED, 68.688%. New probe recon/program/tools_pertag/xtdump.py.
+
+## 166th session (2026-12-04): lead on 2a guiPersTags (recon/notes/reports/pertag5_2026-12-04.md)
+- guiPersTags preflight PASS (120/120 exact, 20,176 B data equal): GuiFancyScrollList lacked `virtual void resizeChildren()` (slot 51, retail 52 slots; IRC scroll-list
+  vptr addends 4 B off) and the overrides of simGuiFancyList.h; GuiIRCListBox lacked its out-of-line dtor 0x4c4a80 (derived dtors 0x4cbcdc/0x4cbd04 call it).
+- Three retail RTTI type names (verified from descriptors) replace stand-ins: GuiPopUpMenu::MenuEntry (was PopUpMenuEntry), GuiActionList::Category (was
+  ActionListMap), GuiProfilePack::CellItem (was GuiProfilePack::Entry); the swapped files stay exact. placeholder_names.csv, function_names_recon.csv.
+- Tool: omf_communal.drop_communals wrote one EXTDEF of 34,091 B (quirk L8, ILINK32 "Error processing module"): split at about 1,000 B (`_extdef_records`).
+- Relink with guiPersTags: its communals come out in another order than retail (Vector<long> descriptor early, ArrayCtrl descriptor 0 B, TickerEntry nested name):
+  line parked, GuiPlayerList DECLARE_PERSISTENT back in the .diff; ALL CHECKS PASSED without it. Next steps: report "Open".
+

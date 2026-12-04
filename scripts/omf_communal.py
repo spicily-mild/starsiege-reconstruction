@@ -35,6 +35,18 @@ def _is_vtable(nm):
     strip) crashes ILINK32 (IMPORT.CPP 1565 lsegs [seg]); sizes 1, 4 and the real size link (measured)."""
     return nm.endswith('@3') and not nm.startswith('@$xt$')
 
+def _extdef_records(names, limit=1000):
+    """EXTDEF records for NAMES in order, each body at most about LIMIT bytes: ILINK32 stops with `Error processing module X.OBJ` on a
+    record of 32,768 B or more (quirk L8; delink.py splits the same way). 166th (2026-12-04): guiPersTags drops about 230 communals,
+    whose single EXTDEF reached 34,091 B and failed the relink; split, the relink passed."""
+    recs = []; body = b''
+    for nm in names:
+        e = omf.name(nm) + omf.index(0)
+        if body and len(body) + len(e) > limit: recs.append(omf.encode(0x8C, body)); body = b''
+        body += e
+    if body: recs.append(omf.encode(0x8C, body))
+    return recs
+
 def drop_communals(data, names):
     names = set(names)
     recs = omf.records(data)
@@ -78,10 +90,10 @@ def drop_communals(data, names):
                     body += omf.name('@$dropped$%d' % n) + omf.index(ti) + bytes([dt]) + (b'\x00\x00' if dt == 0x61 else b'\x01' if _is_vtable(nm) else b'\x00')
                 else: body += raw
             out.append(omf.encode(0xB0, body))
-            if k_rec == last_ext: out.append(omf.encode(0x8C, b''.join(omf.name(virt[n]) + omf.index(0) for n in sorted(gone))))
+            if k_rec == last_ext: out.extend(_extdef_records([virt[n] for n in sorted(gone)]))
             continue
         if t == 0x8C and k_rec == last_ext:
-            out.append(omf.encode(t, b)); out.append(omf.encode(0x8C, b''.join(omf.name(virt[n]) + omf.index(0) for n in sorted(gone))))
+            out.append(omf.encode(t, b)); out.extend(_extdef_records([virt[n] for n in sorted(gone)]))
             continue
         if t in (0xA0, 0xA1, 0xA2, 0xA3):
             si, k = _idx(b, 0); kind, v = seg(si)
