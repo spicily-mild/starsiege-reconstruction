@@ -6980,3 +6980,5 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Owner (same day): "Github, remove my email and stuff"; public, MIT. The kit is one fresh commit (97f7c28) by `spicily-mild
   <spicily-mild@users.noreply.github.com>`, old commits pruned, LICENSE (MIT, copyright "spicily-mild"), README licence line updated.
   No `gh` here: he creates the empty repo on github.com, then the push.
+- Licence changed on his word ("1"; MIT let changes stay closed): tools GPL-3.0-or-later (LICENSE from /usr/share/common-licenses/GPL-3,
+  SPDX headers), docs CC BY-SA 4.0 (LICENSE-docs, notice + legal-code link), README asks for improvements back. Kit commit 2a27a3c.
