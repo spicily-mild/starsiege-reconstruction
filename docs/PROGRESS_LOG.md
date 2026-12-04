@@ -7029,3 +7029,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - The parked st2 (listPlayers, missionEndNotify, setText) shares a literal dword with p0c: merged into p0c, setText reads
   gSaveGame.flag16f0 (was gFlag_74d85c, unresolved inside SaveGameRest_p3's BSS). p0c = 0x420778-0x420f8f, 6 functions, 2,071 B;
   st2 file and its parked line removed. Both checks ALL CHECKS PASSED (recon cb66fec, 526b233). Names are guesses as before.
+- **Public (owner, 2026-12-03: "We need to push to github, recon branch / And then make the branch public / The whole project actually";
+  after the survey: "3 and you can do it i give permission"):** README.md on both branches (reconstruction, not source; Dynamix copyright
+  stays with its holders; no exe/data/compiler; no licence chosen yet), recon's test object notes/variants/tc_dataorder/p13_o3.obj
+  removed and `*.obj` ignored (it stays in older history: our own compiler's output, no retail bytes), CLAUDE.md rule rewritten.
+  spicily-mild/starsiege-reconstruction set public by the API (PATCH private=false); anonymous API read of branch recon: 200.
