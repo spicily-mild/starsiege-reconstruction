@@ -7017,3 +7017,15 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   an existing class_runs row (STATUS 157th decision: no new row); reports_without_row now puts a report whose class_run `file:` already
   names a row into a "later passes" count, `--reports` lists them by name. Current table 4 -> 0 (+4 later); 213ebcb table 140 = 140.
 
+
+## 2026-12-03 (159th): PlayerManager 0x4209e4-0x420f8f in (STATUS Next 1)
+- vehicle_p0a `Vehicle::sub_477ac8` now calls `PlayerManager::onPlayerKilled` (includes PlayerManager.h) instead of the stand-in
+  `PlayerMgrObj::sub_420a18`; its 7 functions stay exact. onDeleteNotify 0x4209e4 and onPlayerKilled 0x420a18 moved into
+  PlayerManager_p0c (`part_move.py`, _DATA 6b8828).
+- The first relink failed as st2 had (155th): PlayerManager_p0b laid out PlayerResumeEvent's type descriptor (92 B) + dtor (28 B) and
+  vtable (52 B data) itself once the delinked block between them was gone. Pins in tools/communal_pins.txt: `@$xt$17PlayerResumeEvent
+  423634`, `@PlayerResumeEvent@$bdtr$qqrv 423f3c` (vtable 0x6b8d68 slot 9), `@PlayerResumeEvent@3 6b8d5c`. A vtable pin is the RTTI
+  table's vtable address minus 12 (the first try at 0x6b8d68 shifted p0b's two references by +12; PlayerPacketStreamClient: 6b7550/6b7544).
+- The parked st2 (listPlayers, missionEndNotify, setText) shares a literal dword with p0c: merged into p0c, setText reads
+  gSaveGame.flag16f0 (was gFlag_74d85c, unresolved inside SaveGameRest_p3's BSS). p0c = 0x420778-0x420f8f, 6 functions, 2,071 B;
+  st2 file and its parked line removed. Both checks ALL CHECKS PASSED (recon cb66fec, 526b233). Names are guesses as before.
