@@ -6982,3 +6982,4 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   No `gh` here: he creates the empty repo on github.com, then the push.
 - Licence changed on his word ("1"; MIT let changes stay closed): tools GPL-3.0-or-later (LICENSE from /usr/share/common-licenses/GPL-3,
   SPDX headers), docs CC BY-SA 4.0 (LICENSE-docs, notice + legal-code link), README asks for improvements back. Kit commit 2a27a3c.
+- Pushed: https://github.com/spicily-mild/borland-cpp5-matching-kit (public, main = 2a27a3c).
