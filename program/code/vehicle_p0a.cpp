@@ -17,6 +17,7 @@
 #include "simTerrain.h"
 #include "simDamageEv.h"
 #include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (was the stand-in hudExtra)
+#include "PlayerManager.h"             // PlayerManager::onPlayerKilled 0x420a18 (was the stand-in PlayerMgrObj::sub_420a18, 159th)
 #include <m_dot.h>
 #include <m_mul.h>
 
@@ -192,9 +193,9 @@ void Vehicle::sub_477ac8()
    if (mode == 0)
    {
       sub_472724(2);
-      PlayerMgrObj *pm = (PlayerMgrObj *)manager->findObject(0x273);
+      PlayerManager *pm = (PlayerManager *)manager->findObject(0x273);   // was the stand-in PlayerMgrObj (159th)
       int killer = sub_46fd84();
-      pm->sub_420a18(killer, id);
+      pm->onPlayerKilled(killer, id);   // was the stand-in sub_420a18
       char buf[8];
       itoa(killer, buf, 10);
       promoteLeader();

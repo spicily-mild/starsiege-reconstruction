@@ -1640,108 +1640,13 @@ void PlayerManager::wait_420710()
 // 0x420778 setPlayerVehicle: exact since 2026-11-30 (stand-in names fixed 2026-11-30), moved to PlayerManager_p0c.cpp
 
 // reconstruction (retail 1.000, 0x4209e4, 52 B; retail name): forgets a deleted player object (no Parent call in retail).
-void PlayerManager::onDeleteNotify(SimObject *obj)
-{
-   for (int i = 0; i < clients.size(); i++)
-      if (clients[i]->playerObj == obj)
-      {
-         clients[i]->playerObj = NULL;
-         return;
-      }
-}
+// 0x4209e4 onDeleteNotify: exact since 2026-12-03 (follows setPlayerVehicle (159th)), moved to PlayerManager_p0c.cpp
 
 // reconstruction (retail 1.000, 0x420a18, 852 B): counts a kill (killer and victim are object ids), prints the console line
 // for it, and ends the mission when the frag limit or the spawn limit is reached. Name GUESS (0.4). Matching needed the
 // declaration order victimTeam, victimManager, and (whole file, 2026-11-19) one index `i` declared in the team-play block for
 // both of its loops, with teamsIn declared between them: byte-equal (funcdiff raw 100%; PlayerManager_wpme.cpp had 97.8%).
-// 0x420a18
-void PlayerManager::onPlayerKilled(int killerId, int victimId)
-{
-   BYTE victimTeam = 0;
-   int victimManager = 0x800;
-   Vehicle *victimVehicle = dynamic_cast<Vehicle *>(manager->findObject(victimId));
-   if (victimVehicle)
-   {
-      victimTeam = victimVehicle->unk428;
-      PlayerRep *victim = findClient(victimVehicle);
-      if (victim)
-      {
-         victimManager = victim->id;
-         victim->deaths++;
-         victim->spawns++;
-      }
-   }
-   const char *killerName = NULL;
-   PlayerRep *killer = NULL;
-   Vehicle *killerVehicle = dynamic_cast<Vehicle *>(manager->findObject(killerId));
-   if (killerVehicle)
-   {
-      killerName = (const char *) killerVehicle->sub_46fca4(-1);
-      killer = findClient(killerVehicle);
-   }
-   if (killer)
-   {
-      if (killerId == victimId)
-         Console->printf("%s %d %d", SimTagDictionary::getString(IDSTR_CONSOLE_KILL), killer->id, victimManager);
-      else if (!isFriendly(victimTeam, killer->team))
-      {
-         killer->kills++;
-         Console->printf("%s %d %d", SimTagDictionary::getString(IDSTR_CONSOLE_KILL), killer->id, victimManager);
-      }
-      else
-      {
-         killer->kills--;
-         Console->printf("%s %d %d", SimTagDictionary::getString(IDSTR_CONSOLE_TEAMKILL), killer->id, victimManager);
-      }
-   }
-   if (fragLimit && killer && killer->kills >= fragLimit)
-   {
-      char buf[256];
-      if (!killerName)
-         killerName = SimTagDictionary::getString(IDSTR_UNKNOWN);
-      sprintf(buf, SimTagDictionary::getString(manager, IDSTR_FRAG_LIMIT_REACHED), killerName, killer->kills);
-      chat41b59cSendDelayed(manager, 0xf, 0, buf, 0, 0);
-      missionEnd();
-   }
-   if (spawnLimit && clients.size())
-   {
-      int count = 0;
-      bool limitReached = false;
-      if (teamPlay)
-      {
-         int teamOut[4] = { 1, 1, 1, 1 };
-         int i;
-         for (i = 0; i < clients.size(); i++)
-            if (clients[i]->spawns < spawnLimit)
-            {
-               int t = sub_4194c4(clients[i]->team);
-               if (t >= 0 && t <= 3)
-                  teamOut[t] = 0;
-            }
-         int teamsIn = 0;
-         for (i = 0; i < 4; i++)
-            if (!teamOut[i])
-               teamsIn++;
-         if (teamsIn <= 1)
-            limitReached = true;
-      }
-      else
-      {
-         for (int i = 0; i < clients.size(); i++)
-            if (clients[i]->spawns >= spawnLimit)
-               count++;
-         if (clients.size() == 1 && count)
-            limitReached = true;
-         else if (clients.size() > 1 && count >= clients.size() - 1)
-            limitReached = true;
-      }
-      if (limitReached)
-      {
-         chat41b59cSendDelayed(manager, 0xf, 0, SimTagDictionary::getString(manager, IDSTR_SPAWN_LIMIT_REACHED), 0, 0);
-         missionEnd();
-      }
-   }
-}
+// 0x420a18 onPlayerKilled: exact since 2026-12-03 (vehicle_p0a calls it by name now (159th)), moved to PlayerManager_p0c.cpp
 
 // reconstruction (retail 1.000, 0x420d6c): name GUESS 0.4 (console listing of the players)
 void PlayerManager::listPlayers()
