@@ -1,8 +1,9 @@
-// Reconstruction (Starsiege-only; a partial file cut from PlayerManager.cpp, retail 1.000 0x420778-0x420d6a; every name is a GUESS). Its three functions are exact (setPlayerVehicle; onDeleteNotify and onPlayerKilled added 159th, once vehicle_p0a called onPlayerKilled by name)
+// Reconstruction (Starsiege-only; a partial file cut from PlayerManager.cpp, retail 1.000 0x420778-0x420f8f; every name is a GUESS). Its six functions are exact (setPlayerVehicle; onDeleteNotify and onPlayerKilled added 159th, once vehicle_p0a called onPlayerKilled by name; listPlayers, missionEndNotify, setText from the parked part st2, whose literals share a dword with these)
 // (scripts/part_move.py, 2026-11-30: stand-in names fixed 2026-11-30). Bounds and evidence of the whole file: PlayerManager.cpp.
 #include "simBase.h"
 #include "grdFile.h"                       // for its literals only: retail _DATA has ".dtb", ".dtf", ".sae" first (header inlines; the 1999 file
 #include "PlayerManager_p.h"     // the declarations (moved there 2026-11-30, so single functions can go into parts)
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (setText; was the stand-in gFlag_74d85c, 159th)
 
 // 0x420778
 void PlayerManager::setPlayerVehicle(const void *data, int size, int playerId)
@@ -163,4 +164,56 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
          missionEnd();
       }
    }
+}
+
+// ---- from PlayerManager_st2.cpp (159th; retail 0x420d6c-0x420f8f)
+// reconstruction (retail 1.000, 0x420d6c): name GUESS 0.4 (console listing of the players)
+void PlayerManager::listPlayers()
+{
+   Console->printf("Id Name Team Kills Deaths Ping");
+   for (int i = 0; i < clients.size(); i++)
+   {
+      PlayerRep *cl = clients[i];
+      Console->printf("%d %-25s %-25s %3d %3d %3d", cl->id, cl->name, getTeamName(cl->team, manager), cl->kills, cl->deaths, cl->ping);
+   }
+}
+
+// reconstruction (retail 1.000, 0x420de0): name GUESS 0.4 (one MissionEndNotifyEvent per player)
+void PlayerManager::missionEndNotify(const char *msg)
+{
+   for (int i = 0; i < clients.size(); i++)
+   {
+      PlayerRep *cl = clients[i];
+      MissionEndNotifyEvent *evt = new MissionEndNotifyEvent(cl->id, msg);
+      manager->postCurrentEvent(evt);
+   }
+}
+
+// reconstruction (retail 1.000, 0x420e34): keeps a text of up to 0x3ff characters at +0x58; on the server manager it is
+// sent to every player as an event (type 0x46f), elsewhere the wait room delegate is told (0x420710). Name GUESS 0.2.
+void PlayerManager::setText(const char *in_text)
+{
+   if (gSaveGame.flag16f0)   // was the stand-in gFlag_74d85c
+   {
+      gameInfo[0] = 0;
+      return;
+   }
+   if (in_text)
+   {
+      strncpy(gameInfo, in_text, 0x3ff);
+      gameInfo[0x3ff] = 0;
+   }
+   else
+      gameInfo[0] = 0;
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      for (int i = 0; i < clients.size(); i++)
+      {
+         PlayerRep *cl = clients[i];
+         GameInfoEvent *evt = new GameInfoEvent(cl->id, gameInfo);
+         manager->postCurrentEvent(evt);
+      }
+   }
+   else
+      wait_420710();
 }

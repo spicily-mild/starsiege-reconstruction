@@ -1649,55 +1649,8 @@ void PlayerManager::wait_420710()
 // 0x420a18 onPlayerKilled: exact since 2026-12-03 (vehicle_p0a calls it by name now (159th)), moved to PlayerManager_p0c.cpp
 
 // reconstruction (retail 1.000, 0x420d6c): name GUESS 0.4 (console listing of the players)
-void PlayerManager::listPlayers()
-{
-   Console->printf("Id Name Team Kills Deaths Ping");
-   for (int i = 0; i < clients.size(); i++)
-   {
-      PlayerRep *cl = clients[i];
-      Console->printf("%d %-25s %-25s %3d %3d %3d", cl->id, cl->name, getTeamName(cl->team, manager), cl->kills, cl->deaths, cl->ping);
-   }
-}
-
-// reconstruction (retail 1.000, 0x420de0): name GUESS 0.4 (one MissionEndNotifyEvent per player)
-void PlayerManager::missionEndNotify(const char *msg)
-{
-   for (int i = 0; i < clients.size(); i++)
-   {
-      PlayerRep *cl = clients[i];
-      MissionEndNotifyEvent *evt = new MissionEndNotifyEvent(cl->id, msg);
-      manager->postCurrentEvent(evt);
-   }
-}
-
-// reconstruction (retail 1.000, 0x420e34): keeps a text of up to 0x3ff characters at +0x58; on the server manager it is
-// sent to every player as an event (type 0x46f), elsewhere the wait room delegate is told (0x420710). Name GUESS 0.2.
-void PlayerManager::setText(const char *in_text)
-{
-   if (gFlag_74d85c)
-   {
-      gameInfo[0] = 0;
-      return;
-   }
-   if (in_text)
-   {
-      strncpy(gameInfo, in_text, 0x3ff);
-      gameInfo[0x3ff] = 0;
-   }
-   else
-      gameInfo[0] = 0;
-   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
-   {
-      for (int i = 0; i < clients.size(); i++)
-      {
-         PlayerRep *cl = clients[i];
-         GameInfoEvent *evt = new GameInfoEvent(cl->id, gameInfo);
-         manager->postCurrentEvent(evt);
-      }
-   }
-   else
-      wait_420710();
-}
+// 0x420d6c listPlayers, 0x420de0 missionEndNotify, 0x420e34 setText: exact (st_int 2026-12-03, part st2), moved to PlayerManager_p0c.cpp (159th;
+// setText reads gSaveGame.flag16f0 there, which this draft still calls gFlag_74d85c)
 
 // ======== the events (retail 0x420f90-0x422974)
 
