@@ -6977,3 +6977,6 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   (generic), a figure source. Open for the owner: the bcc32 base switch line is the same makefile's CPPFLAGS (minus -v/-D); kept,
   the kit now says which switches were pinned and that -V -P -tWE were not measured.
 - docs/BORLAND_QUIRKS.md C67: the merged row repaired (the "Further example" had landed in the id cell).
+- Owner (same day): "Github, remove my email and stuff"; public, MIT. The kit is one fresh commit (97f7c28) by `spicily-mild
+  <spicily-mild@users.noreply.github.com>`, old commits pruned, LICENSE (MIT, copyright "spicily-mild"), README licence line updated.
+  No `gh` here: he creates the empty repo on github.com, then the push.
