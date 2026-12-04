@@ -24,19 +24,20 @@
 #include "Weapon.h"
 #include "esDamage.h"
 #include "vehicle_p.h"             // Vehicle (W-060: was the stub in Weapon.h)
+#include "vehicleRenderImage_p.h"   // VehicleRenderImage::clearSkinned (was notifyVehicle, 2026-12-04)
 #include <string.h>
 #include <stdlib.h>
 
-extern void detachMountedShape(TSShapeInstance *parent, WeaponMount *mount, TSShapeInstance *child);   // 0x4bc924 (GUESS 0.2)
-extern void attachMountedShape(TSShapeInstance *parent, WeaponMount *mount, TSShapeInstance *child, const TMat3F &tm);   // 0x4bc858 (GUESS 0.2)
+// was extern void detachMountedShape(TSShapeInstance *parent, WeaponMount *mount, TSShapeInstance *child);   // 0x4bc924 (GUESS 0.2)   // (stand-in, 2026-12-04; real name above)
+// was extern void attachMountedShape(TSShapeInstance *parent, WeaponMount *mount, TSShapeInstance *child, const TMat3F &tm);   // 0x4bc858 (GUESS 0.2)   // (stand-in, 2026-12-04; real name above)
 
-extern void animateDetail0(TSShapeInstance *s);   // 0x61e5b8 (TS::ShapeInstance::animateDetail)
+// was extern void animateDetail0(TSShapeInstance *s);   // 0x61e5b8 (TS::ShapeInstance::animateDetail)   // (stand-in, 2026-12-04; real name above)
 extern WeaponData *findWeaponData(int id);        // 0x49839c (below)
 // 0x462f20 is Damage::addProfile (esDamage.h; was the stand-in free function hudSetShape(void *hud, int slot, TSShapeInstance *s), 151st)
 extern void hudAdd(void *hud, WeaponHudItem *item);                   // 0x463460 (GUESS 0.2)
 extern void hudRemove(void *hud, int slot);                           // 0x463164 (GUESS 0.2)
 extern void flushWeaponEffects();
-extern void notifyVehicle(void *unk598);                              // 0x482b60 (GUESS 0.1)
+// was extern void notifyVehicle(void *unk598);                              // 0x482b60 (GUESS 0.1)   // (stand-in, 2026-12-04; real name above)
 
 // 0x4943d0
 void WeaponMount::setShape(TSShapeInstance *s)
@@ -186,7 +187,7 @@ bool WeaponMount::setWeapon(Weapon *w, Weapon **old)
    if (weapon)
    {
       if (shapeInst && !weapon->noShape)
-         detachMountedShape(shapeInst, this, weapon->shapeInst);
+         ((ESShapeInstance *)shapeInst)->RemovePluginObject(name, (ESShapeInstance *)weapon->shapeInst);   // was detachMountedShape(shapeInst, this, child) (stand-in, 2026-12-04): ESShapeInstance::RemovePluginObject 0x4bc924
       weapon->setMount(0);
    }
    *old = weapon;
@@ -199,7 +200,7 @@ bool WeaponMount::setWeapon(Weapon *w, Weapon **old)
       TSShapeInstance *si = shapeInst;
       if (si)
       {
-         attachMountedShape(si, this, cur->shapeInst, getLocalTransform());
+         ((ESShapeInstance *)si)->AddPluginObject(name, (ESShapeInstance *)cur->shapeInst, getLocalTransform());   // was attachMountedShape(si, this, child, tm) (stand-in, 2026-12-04): ESShapeInstance::AddPluginObject 0x4bc858
       }
       image.shapeInst = weapon->shapeInst;
       image.collisionDetail = image.shapeInst->getShape().findDetail("coll0");
@@ -443,7 +444,7 @@ void WeaponArray::applyList(WeaponList *list)
                {
                   Vehicle *v = (Vehicle *)manager->findObject(ownerId);
                   if ((v->getType() & SimVehicleObjectType) && v->isFlag20())
-                     notifyVehicle(v->image);
+                     ((VehicleRenderImage *)v->image)->clearSkinned();   // was notifyVehicle(v->image) (stand-in, 2026-12-04): VehicleRenderImage::clearSkinned 0x482b60
                }
             }
             if (old && !neww && owner && owner->isFlagged())

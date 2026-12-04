@@ -21,6 +21,7 @@
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "herc_p.h"
+#include "code/vehicleCollImg_q.h"   // VehicleCollisionImage::setup 0x46d460 (was Sub518::sub_46d460, stand-in, 2026-12-04)
 #include <string.h>
 #include <m_mul.h>
 #include "console.h"
@@ -56,7 +57,7 @@ extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *); 
 void Herc::sub_4a298c()
 {
    VehicleDef *d = def;
-   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
    float r = obj594->getShape().fRadius;
    Point3F c = obj594->getShape().fCenter;
    boundingBox.fMin.set(-r, -r, -r);

@@ -15,7 +15,7 @@ extern bool hercAimMode;       // 0x6c7d70 (= ssAimMode of staticShape_p.h, GUES
 extern int  hercGlobA, hercGlobB;   // 0x6c5b08, 0x6c5b0c (GUESS 0.1: two dwords copied into the image)
 extern int  hercGlobC;         // 0x6c67a0 (GUESS 0.1)
 
-extern void sub_496168(WeaponArray *w);   // 0x496168 (WeaponArray::updateAll in Weapon.h, which clashes with herc_p.h; REQUEST)
+extern void sub_496168(WeaponArray *w);   // 0x496168 (WeaponArray::updateAll in Weapon.h; REQUEST: herc_p.h/tank_p.h WeaponArray lacks it, 2026-12-04)
 struct TwoP3 { Point3F a, b; };
 struct Obj60 { char pad[0x60]; int v60; };
 struct HercImageV   // the fields of the +0x598 record this query writes, at their retail offsets

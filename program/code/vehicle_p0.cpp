@@ -16,6 +16,7 @@
 //   the heading (EulerF(0,0,a).makeMatrix, flags |= 2, sub_586878) when the navigator (+0x2f4)->+0xa4 is 0, the +0xa04 record (0x4669cc, 0x466800), flags 0x40/0x10 bookkeeping with
 //   setMaskBits(0x40), setPowered (slot 57), a ScanEvent (event 0x469, 0x24 B, address = the target's id) posted to the manager, 0x4693b8, and the onSpot script call.
 #include "vehicle_p.h"
+#include "PlayerManager.h"   // PlayerManager::onPlayerKilled 0x420a18 (was PlayerMgrObj::sub_420a18, 2026-12-04)
 #include <string.h>
 #include <stdlib.h>
 #include "console.h"
@@ -549,7 +550,7 @@ void Vehicle::sub_477ac8()
       sub_472724(2);
       PlayerMgrObj *pm = (PlayerMgrObj *)manager->findObject(0x273);
       int killer = sub_46fd84();
-      pm->sub_420a18(killer, id);
+      ((PlayerManager *)pm)->onPlayerKilled(killer, id);   // was PlayerMgrObj::sub_420a18 (stand-in), 2026-12-04
       char buf[8];
       itoa(killer, buf, 10);
       promoteLeader();

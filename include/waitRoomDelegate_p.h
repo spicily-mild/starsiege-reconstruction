@@ -347,9 +347,9 @@ extern void __cdecl releaseVehicleData(void *data);          // 0x44854c (GUESS 
 extern void startShellMusic();                       // 0x55ac00
 extern void stopShellMusic();                        // 0x55ac80
 extern void setMusicList(const char *list);          // 0x460e10 (GUESS 0.3: takes the ";"-separated track-set names)
-extern void setMenuMode(bool a, bool b);             // 0x509350 (GUESS 0.2)
+namespace SimGui { void hudSetMode(bool a, bool b); }   // 0x509350 (hudManager_p3.cpp, swapped; was setMenuMode (stand-in), 2026-12-04)
 extern int isDemoPlaying(SimManager *mgr);          // 0x45bbb8 (GUESS 0.2)
-extern void stopDemo();                              // 0x45c3d0 (GUESS 0.2)
+// 0x45c3d0 is DustManager::clearPools() (dustManager.h, dustManager_p2.cpp swapped; isDemoPlaying 0x45bbb8 is DustManager::get): was extern void stopDemo() (stand-in), 2026-12-04
 
 
 // the three record lists the wait room shows (retail globals; record layouts from the member accesses of 0x53cd00, names GUESSES)

@@ -604,7 +604,7 @@ Int32 HudMapView::hitKind()
    if (sk == 0 || hk == 0)
       hit = false;
    else
-      hit = (hostileMask[mapKindIndex(sk)] & hk) != 0;
+      hit = (hostileMask[sub_4194c4(sk)] & hk) != 0;
    if (hit)
       return 6;
    if (hoverIcon->int4c == 0)

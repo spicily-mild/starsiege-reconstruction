@@ -44,7 +44,7 @@ void Tank::sub_43337c()
    }
    else
    {
-      sub_586878(tm, true);
+      setPosition(tm, true);
       xform = getTransform();
    }
    soundUpdate(&xform, lVelocity);

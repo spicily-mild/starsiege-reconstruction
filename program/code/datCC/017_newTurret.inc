@@ -14,6 +14,9 @@
    if (!def)
    {
       def = new TurretDefinition;
+      def->name8 = 0;   // retail inlines a constructor here (+8, +0xc, +0x24 = 0); DatPlugin_p.h has none
+      def->nameC = 0;
+      def->name24 = 0;
       def->w0 = id;
       turretDefs.push_back(def);
    }

@@ -99,8 +99,8 @@ extern VectorPtr<VehicleDefinition *> vehicleDefs;      // 0x71f860 (count; arra
 extern VectorPtr<ComponentDefinition *> componentDefs;  // 0x71e064 (array 0x71e070)
 extern VectorPtr<WeaponDefinition *> weaponDefs;        // 0x7208c0 (array 0x7208cc; Weapon.h calls them weaponDataCount / weaponDataList)
 extern VehicleDefinition *findVehicleDefinition(int id);      // 0x4670c0
-extern ComponentDefinition *findComponentDefinition(int id);  // 0x4192a8
-extern WeaponDefinition *findWeaponDefinition(int id);        // 0x49839c
+extern ComponentDefinition *findComponent(int id);  // 0x4192a8 (compType_p1.cpp, returns MountableDefinition *: the return type is not mangled; was findComponentDefinition (stand-in), 2026-12-04)
+extern WeaponDefinition *findWeaponData(int id);        // 0x49839c (weaponArray_p4.cpp, returns WeaponData *: the return type is not mangled; was findWeaponDefinition (stand-in), 2026-12-04)
 extern bool gFlag_74d85c;                // 0x74d85c (as in PlayerManager.cpp, GUESS 0.1)
 extern int maxPlayers;                   // 0x6b7694 ... the PlayerManager file's globals (PlayerManager.cpp, GUESS names there)
 extern int spawnLimit, fragLimit, timeLimit, techLevelLimit;
@@ -113,8 +113,8 @@ struct MapViewOffset { float x, y; };
 extern MapViewOffset mapViewOffset;
 extern void packHostilities(BitStream *bs);
 extern void unpackHostilities(BitStream *bs);
-extern void setHostilityMode();          // 0x4195d4 / 0x4195f4 (called by onAdd depending on teamPlay; GUESS 0.1)
-extern void setHostilityModeTeams();
+extern void setHostilityAll();          // 0x4195f4, teamHost_p1.cpp (onAdd: teamPlay false); was the stand-in setHostilityMode, 2026-12-04
+extern void setHostilityTeamPlay();     // 0x4195d4, teamHost_p1.cpp (onAdd: teamPlay true); was setHostilityModeTeams (stand-in), 2026-12-04
 
 #include "actionCoordinator.h"   // ActionCoordinator (was a partial declaration here with only the members this file calls, W-046 2026-11-28)
 class Object27c : public SimObject       // the object 0x27c of the manager (GUESS 0.1): +0x84 gets the manager's current time
@@ -125,7 +125,7 @@ public:
 };
 #include "playerPacketStream_p.h"   // PlayerPacketStreamClient (2026-11-29: was the stand-in `class PlayerPSC` with PlayerPSC(bool) 0x4199e4 and sub_41a4dc 0x41a4dc;
                                     // beginRecording 0x41a4dc is swapped as playerPacketStream_p3b; tables/placeholder_names.csv)
-extern void sub_4022d4();                // 0x4022d4 (called after the loading screen is set; GUESS 0.1)
+extern void clearObject3();                // 0x4022d4 (netStats_p4.cpp; was the stand-in sub_4022d4, 2026-12-04) (called after the loading screen is set)
 
 // ---- the banned-address list (retail 0x71eee8, a global Vector of {address, expiry time}; its static constructor is 0x460630)
 struct BanEntry { char *address; float expires; };
@@ -294,7 +294,7 @@ bool ESCSDelegate::playDemo(const char *fileName)
    Console->evaluate("clientCursorOff();", true);
    Console->setBoolVariable("$Gui::PlayingDemo", true);
    canvas->onMessage(NULL, IDGUI_LOADING);
-   sub_4022d4();
+   clearObject3();
    playerManager->removeAllClients();
    if (!Parent::playDemo(fileName))
       return false;
@@ -498,7 +498,7 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
    bs.read(&count);
    for (i = 0; i < count; i++)
-      findComponentDefinition(pairs[i].id)->allowed = bs.readFlag();
+      findComponent(pairs[i].id)->allowed = bs.readFlag();
    pairs.clear();
    for (i = 0; i < weaponDefs.size(); i++)
    {
@@ -509,7 +509,7 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
    bs.read(&count);
    for (i = 0; i < count; i++)
-      findWeaponDefinition(pairs[i].id)->allowed = bs.readFlag();
+      findWeaponData(pairs[i].id)->allowed = bs.readFlag();
    playerManager->removeAllClients();
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    if (!gFlag_74d85c)
@@ -588,7 +588,7 @@ bool ESCSDelegate::simConnect(const char *transportAddress)
    if (canvas->getContentControl()->getTag() != IDBMP_LOADING)
    {
       canvas->onMessage(NULL, IDGUI_LOADING);
-      sub_4022d4();
+      clearObject3();
    }
    if (connect(transportAddress, buffer, bs.getBytePtr() - buffer))
    {
@@ -692,9 +692,9 @@ bool ESCSDelegate::onAdd()
       setAllowedTeams(teams);
       setOffset(origin);
       if (teamPlay)
-         setHostilityModeTeams();
+         setHostilityTeamPlay();
       else
-         setHostilityMode();
+         setHostilityAll();
    }
    else
       clientDelegate = this;

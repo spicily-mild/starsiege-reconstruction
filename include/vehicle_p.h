@@ -889,8 +889,8 @@ public:
    bool   sub_46cd58(SimQuery *q);       // 0x46cd58 (veh9 GUESS 0.2: processQuery case 0x495; one name for every caller since 2026-11-21, Tank/Herc call it too)
    void   buildDamageLookup(int a, int b, bool c);   // 0x468950 (retail name Vehicle::buildDamageLookup)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
-   void   sub_586878(TMat3F tm, bool flag);   // 0x586878 (tank4 GUESS 0.2: a SimMovement member taking the transform by value)
-   void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
+   // 0x586878 / 0x586508 are the inherited SimMovement::setPosition(TMat3F, bool) / setTransform(const TMat3F &) (simMovement.h, simMovement.cpp swapped):
+   // were the stand-ins void sub_586878(TMat3F tm, bool flag) and void setTransformMat(TMat3F *tm) declared here, 2026-12-04
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
    // veh2: the AI net loaders (0x47c9d8-0x47d2c8; retail names, scripting tables) and the other members of the file before the net file (GUESS names 0.2)

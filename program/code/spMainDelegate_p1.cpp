@@ -12,6 +12,7 @@
 //  * the 17 functions of the brief; 0x53fdf4 / 0x53fe7c / 0x53feb4 (plain functions: inventory name registration, "tech level seen" book-keeping,
 //    tally of the pilots' vehicles) belong to the file by reference order: they sit between the vtable functions 0x53fde8 and 0x5400a0.
 #include "spMainDelegate_p.h"
+#include "dustManager.h"   // DustManager::get 0x45bbb8 / clearPools 0x45c3d0
 
 // other files' functions (retail addresses; names GUESSES 0.2-0.3, as the other delegate files)
 extern void startShellMusic();          // 0x55ac00
@@ -19,8 +20,7 @@ extern void stopShellMusic();           // 0x55ac80
 extern void shellMusicDuck(bool on);    // 0x55ad70 (guiMisBriefController_p.h)
 extern void setMusicList(const char *list);   // 0x460e10 (GUESS 0.3)
 namespace SimGui { void hudSetMode(bool a, bool b); }   // 0x509350 (hudManager_p.h, GUESS 0.3; was setMenuMode, GUESS 0.2: the swapped hudManager_p3 defines it under this name)
-extern int isDemoPlaying(SimManager *mgr);    // 0x45bbb8 (GUESS 0.2)
-extern void stopDemo();                       // 0x45c3d0 (GUESS 0.2)
+// was extern int isDemoPlaying(SimManager *) 0x45bbb8 / extern void stopDemo() 0x45c3d0 (stand-ins, 2026-12-04): now DustManager::get / clearPools (dustManager.h)
 extern void scanXFlush();                     // 0x52cb48 (FearDynamicDataPlugin_p.h)
 extern void encyclopediaFlush();              // 0x552608
 extern void missionBriefFlush();              // 0x552b34

@@ -309,8 +309,8 @@ public:
    bool   sub_46cd58(SimQuery *q);       // 0x46cd58 (Vehicle processQuery case 0x495, vehicle_m4b.cpp)
    void   buildDamageLookup(int a, int b, int c);   // 0x468950 (retail name Vehicle::buildDamageLookup; retail pushes 2 for c in Herc, 1 in Tank)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
-   void   sub_586878(TMat3F tm, bool flag);   // 0x586878 (tank4 GUESS 0.2: a SimMovement member taking the transform by value)
-   void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
+   // 0x586878 / 0x586508 are the inherited SimMovement::setPosition(TMat3F, bool) / setTransform(const TMat3F &) (simMovement.h, simMovement.cpp swapped):
+   // were the stand-ins void sub_586878(TMat3F tm, bool flag) and void setTransformMat(TMat3F *tm) declared here, 2026-12-04
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
    bool   isFlagged() const { return flags5d8.test(1); }

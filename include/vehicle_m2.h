@@ -6,5 +6,5 @@
 extern Obj9c4 *pilotGlobal;      // 0x74c2cc (veh7 GUESS 0.2: the global pilot record the player's vehicle clears the +0x10 flag of)
 // the class of the object 0x273 of the client manager (retail type descriptor 0x40246c, RTTI name NetStats per tables/rtti_classes_retail.csv; GUESS 0.2: only its base SimObject is known)
 class NetStats : public SimObject { public: virtual ~NetStats(); };
-unsigned __cdecl sub_64dbf7(unsigned a, unsigned b, unsigned c);   // 0x64dbf7 (veh7 GUESS 0.3: a * b / c on 64 bits: a random number scaled to 0..b-1 with c = 0xffffffff)
+// 0x64dbf7 is m_muludiv32 (m_base.h: Int32 __cdecl m_muludiv32(Int32, Int32, UInt32); m_mdiv.asm, swapped); was unsigned __cdecl sub_64dbf7(unsigned, unsigned, unsigned) (stand-in), 2026-12-04. // 0x64dbf7 (veh7 GUESS 0.3: a * b / c on 64 bits: a random number scaled to 0..b-1 with c = 0xffffffff)
 #endif

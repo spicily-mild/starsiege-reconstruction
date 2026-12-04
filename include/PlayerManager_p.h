@@ -54,10 +54,10 @@ extern BYTE hostileMask[4];            // 0x71e074 (the table HostilitiesChanged
 extern int sub_4194c4(char team);        // 0x4194c4 (1, 2, 4, 8 -> 0..3, else -1; the name teamHost_p1.cpp defines; was teamIndex, GUESS 0.4)
 const char *getTeamName(BYTE team, SimManager *manager);   // 0x4193d0 (GUESS 0.4)
 extern void chat41b59cSendDelayed(SimManager *manager, int sender, int target, const char *text, int x2, float delay);   // 0x41b59c (chatHelpers_41b59c.cpp; was broadcastMessage, GUESS 0.2)
-extern void broadcastSound(SimManager *manager, int channel, int a, const char *msg, int sound);       // 0x41b5d8 (GUESS 0.2)
+extern void chat41b5d8SendB(SimManager *manager, int channel, int a, const char *msg, int sound);       // 0x41b5d8 (the name chatHelpers_41b59c.cpp defines, swapped; was broadcastSound (stand-in), 2026-12-04)
 extern void flushMapView();              // 0x512b94 (in the HudMapView file; GUESS 0.2)
 extern void censorString(char *text);    // 0x5596a4 ($pref::ChatCensor; in the chat file; GUESS 0.3)
-extern void setGuiFlags(bool a, bool b); // 0x509350 (GUESS 0.1)
+namespace SimGui { void hudSetMode(bool a, bool b); }   // 0x509350 (hudManager_p3.cpp, swapped; as hudManager_p.h; was setGuiFlags (stand-in), 2026-12-04)
 // 0x55ac80 is stopShellMusic() of cdAudio_p.h (was the stand-in fn55ac80 here; H-006, 2026-12-01)
 extern void exitToShell(bool abortCampaign);   // 0x53b7ec (playDelegate_p.h; was the stand-in closeDialog53b7ec)
 
@@ -113,13 +113,9 @@ typedef char PM_Tank_size_check[sizeof(Tank) == 3312 ? 1 : -1];   // retail RTTI
 extern Vehicle *loadVehicleFromMemory(int size, const void *data);           // 0x467da0 (retail name)
 namespace SimGui { void labUnsuitable(SimManager *manager, Vehicle *v, bool silent); }   // 0x4eedb4 (vehCustController_p.h; was configureVehicle, GUESS 0.2)
 
-class SquadTable                         // object at 0x74c16c
-{
-public:
-   void clear(int index);                // 0x556fd4
-   void set(int index, Vehicle *vehicle);    // 0x557000
-};
-extern SquadTable gSquadTable;
+// was class SquadTable / gSquadTable (stand-in, 2026-12-04): the object at 0x74c16c is gSaveGame (SaveGame.h); clear 0x556fd4 is
+// SaveGame::clearBlob, set 0x557000 is SaveGame::saveVehicle (SaveGameRest_p2.cpp, swapped). SaveGame.h is included by the files that
+// call them (PlayerManager.cpp), not here: through this header it drops the Vector<const char *> communals of PlayerManager_e2/e3/pa/p0b.
 
 class PlayerPSC : public SimObject
 {
@@ -145,18 +141,8 @@ public:
    bool isBusy() { return !unknown54 && info->state == 3; }
 };
 #include "forceScopeHandler_p.h"     // ForceScopeHandler (was the stand-in Object289 declared here; H-018)
-class Object28e : public SimObject       // object 0x28e of the manager (placeholder names, GUESS 0.1)
-{
-public:
-   static Object28e *find(SimManager *manager);   // 0x45bbb8: manager->findObject(0x28e)
-   void fn45c3d0();                               // 0x45c3d0
-};
-// object 0x15 of a client-side manager (placeholder names, GUESS 0.1)
-class ClientObject15 : public SimObject
-{
-public:
-   void fn5af408(int arg);               // 0x5af408
-};
+// was class Object28e (find 0x45bbb8, fn45c3d0 0x45c3d0) and class ClientObject15 (fn5af408 0x5af408), stand-ins (2026-12-04): they are
+// DustManager::get / DustManager::clearPools (dustManager.h) and Sfx::Manager::play (soundFX.h), as the swapped PlayerManager_pb.cpp uses them.
 
 // CDAudio: the stand-in here (base SimObject; play 0x55a69c, stop slot 25, fn55a7d4, fn55a7bc) was replaced by cdAudio_p.h (H-006, 2026-12-01;
 // sources.py CDAudio stopShellMusic: no Tribes, fork or June 1999 debug build name; retail RTTI CDAudio 136 B, base Redbook; cdAudio.cpp swapped whole):
@@ -169,13 +155,13 @@ class WaitRoomDelegate : public Delegate     // retail RTTI name; member-functio
 {
 public:
    void focusControl(int tag);           // 0x53de1c (selects a tab by its tag; the name waitRoomDelegate_p4.cpp defines; was wr_53de1c, 160th)
-   void wr_53def4(int id, int state);    // 0x53def4
-   void wr_53e040(int id);               // 0x53e040
-   void wr_53e0c0(int id);               // 0x53e0c0
-   void wr_53e130(int id);               // 0x53e130
-   void wr_53e188(int id);               // 0x53e188
-   void wr_53e1d0();                     // 0x53e1d0
-   void wr_53e1ec(void *data);           // 0x53e1ec
+   void checkVehicleAllowed(int id, int state);   // 0x53def4 (waitRoomDelegate_x3.cpp, swapped; was wr_53def4 (stand-in), 2026-12-04)
+   void setTabA(int id);                 // 0x53e040 (waitRoomDelegate_x3.cpp; was wr_53e040 (stand-in), 2026-12-04)
+   void setTabB(int id);                 // 0x53e0c0 (waitRoomDelegate_x3.cpp; was wr_53e0c0 (stand-in), 2026-12-04)
+   void setTabC(int id);                 // 0x53e130 (waitRoomDelegate_x3.cpp; was wr_53e130 (stand-in), 2026-12-04)
+   void setTabD(int id);                 // 0x53e188 (waitRoomDelegate_x3.cpp; was wr_53e188 (stand-in), 2026-12-04)
+   void setTabE();                       // 0x53e1d0 (waitRoomDelegate_x3.cpp; was wr_53e1d0 (stand-in), 2026-12-04)
+   void setHelpTagText(const char *text);   // 0x53e1ec (waitRoomDelegate_x3.cpp; was wr_53e1ec(void *) (stand-in), 2026-12-04)
 };
 // SimGui::PlayDelegate: playDelegate_p.h (through actionCoordinator.h; was a stand-in with only onEscape here, W-046 2026-11-28)
 };

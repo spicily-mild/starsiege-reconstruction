@@ -313,7 +313,7 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
                if (i != wa->mounts.size() && weapons && weapons->hasSel)
                {
                   int id = weapons->sel.ids[i];
-                  if (sub_49839c(id))
+                  if (findWeaponData(id))
                   {
                      Weapon *w = new Weapon(id);
                      Weapon *old = 0;

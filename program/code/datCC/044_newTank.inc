@@ -11,10 +11,10 @@
       ((VehicleF *)tank)->techBase = 7;
       switch (argv[2][0])
       {
-         case 'A': case 'a': ((VehicleF *)tank)->techBase = 7; break;
          case 'C': case 'c': ((VehicleF *)tank)->techBase = 1; break;
          case 'H': case 'h': ((VehicleF *)tank)->techBase = 2; break;
          case 'X': case 'x': ((VehicleF *)tank)->techBase = 4; break;
+         case 'A': case 'a': ((VehicleF *)tank)->techBase = 7; break;
       }
       ((VehicleF *)tank)->w6c = 1;
       tankDefs.push_back(tank);

@@ -23,10 +23,11 @@
 #include <stdlib.h>
 #include <m_trig.h>
 #include <tVector.h>
+#include "code/projectile_rd.h"   // Projectile::findDef (was sub_4487dc, 2026-12-04)
 #include <math.h>
 
 struct ShieldHitSource { char pad[0x154]; float f154; float f158; float f15c; };
-ShieldHitSource *sub_4487dc(int id);   // 0x4487dc (as esDamage.h)
+// was ShieldHitSource *sub_4487dc(int id);   // 0x4487dc (stand-in, 2026-12-04; now Projectile::findDef, code/projectile_rd.h)
 
 // the three lists the static initialiser at the end builds (0x71f434 / 0x71f444 / 0x71f454); filled by the find-or-create functions
 VectorPtr<ShieldDefinition *> shieldDefinitions;                      // 0x71f434 (the dat plugin 0x4188d4 sets its fields)
@@ -250,7 +251,7 @@ float ShieldState::absorb(ShieldHit *h, float factor)
    avail = strength * avail;
    if (h->count > 0)
    {
-      ShieldHitSource *src = sub_4487dc(h->count);
+      ShieldHitSource *src = (ShieldHitSource *)Projectile::findDef(h->count);
       float absorbed = amount * src->f154;
       amount -= absorbed;
       rest += absorbed;

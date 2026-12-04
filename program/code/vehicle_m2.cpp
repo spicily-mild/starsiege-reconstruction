@@ -30,6 +30,8 @@
 //  0x472688  156 B  sub_472688: DIFF (-S 98.1%: `this` in esi and the loop counter in ebx in retail, the reverse here)
 //  0x472724  472 B  sub_472724: DIFF (-S 95.2% over its 467 bytes: the manager copy in esi where retail reloads [ebx+0x44], one register order in the channel event); owns a literal
 #include "vehicle_m2.h"
+#include "vehicleRenderImage_p.h"   // VehicleRenderImage (clearSkin 0x4831bc, clearSkinned 0x482b60; was HercImage::sub_4831bc/sub_482b60, 2026-12-04)
+#include "simAction.h"   // SimActionHandler::pop 0x58b2f8 (was Obj1Sink::sub_58b2f8, 2026-12-04)
 #include <string.h>
 #include <stdlib.h>
 #include "console.h"
@@ -65,7 +67,7 @@ void Vehicle::sub_4701c4()
 {
    if (ref424.ok())
    {
-      (getSink(manager))->sub_58b2f8(this, ref424.val());
+      ((SimActionHandler *)getSink(manager))->pop(this, (SimActionMap *)ref424.val());   // was Obj1Sink::sub_58b2f8(this, int) (stand-in), 2026-12-04: SimActionHandler::pop 0x58b2f8
    }
 }
 
@@ -175,7 +177,7 @@ void Vehicle::sub_472688(int part)
       sub_472368(part);
       obj594->clearThreadOptimizations();   // +0x44 fThreadList.forceListDirty = 1 (esShapeInstance.h)
       if (isFlag5d4_20())
-         image->sub_482b60();
+         ((VehicleRenderImage *)image)->clearSkinned();   // was image->sub_482b60() (stand-in), 2026-12-04
    }
 }
 
@@ -204,8 +206,8 @@ void Vehicle::sub_472724(int newMode)
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
    {
       ChannelEvent *ce = new ChannelEvent;
-      ce->senderId = 0x6f158;
-      ce->kind = 2;
+      ce->channelId = 0x6f158;   // was senderId (stand-in field name, 2026-12-04)
+      ce->command = 2;   // was kind (stand-in field name, 2026-12-04)
       ce->flags |= 1;
       ce->flags |= 8;
       ce->time = manager->getCurrentTime();
@@ -415,7 +417,7 @@ void Vehicle::sub_472394(int part, const Point3F &at, const Point3F &vel, char w
       int n = obj594->getShape().fDetails.size() - 2;
       if (whole)
       {
-         image->sub_4831bc();
+         ((VehicleRenderImage *)image)->clearSkin();   // was image->sub_4831bc() (stand-in), 2026-12-04
          SimObject *root = manager->findObject(7);
          float light;
          char lit = sub_482b68(&light, &xform, obj594, root);

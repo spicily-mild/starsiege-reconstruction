@@ -12,6 +12,7 @@
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "waitRoomDelegate_p.h"
+#include "dustManager.h"               // DustManager::get 0x45bbb8 / clearPools 0x45c3d0 (were the stand-ins isDemoPlaying / stopDemo, 2026-12-04)
 #include <windows.h>
 
 namespace SimGui
@@ -72,9 +73,10 @@ void RecPlayerDelegate::onNewContentControl(Control *oldGui, Control *newGui)
          button->active = false;
          button->setUpdate();
       }
-      setMenuMode(true, false);
-      if (isDemoPlaying(manager))
-         stopDemo();
+      SimGui::hudSetMode(true, false);
+      DustManager *dust = DustManager::get(manager);   // 0x45bbb8 (was isDemoPlaying / stopDemo, stand-ins, 2026-12-04)
+      if (dust)
+         dust->clearPools();
    }
 }
 
@@ -123,7 +125,7 @@ DWORD RecPlayerDelegate::onMessage(SimObject *sender, DWORD msg)
    case 0x186ad:
       Console->getIntVariable("$Gui::MainMenuTab", 0x22ab1);
       Console->setBoolVariable("$Gui::RecLoading", false);
-      setMenuMode(false, false);
+      SimGui::hudSetMode(false, false);
       break;
    }
    return Parent::onMessage(sender, msg);

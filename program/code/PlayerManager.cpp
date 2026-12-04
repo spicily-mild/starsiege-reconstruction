@@ -9,6 +9,7 @@
 #include "simBase.h"
 #include "grdFile.h"                       // for its literals only: retail _DATA has ".dtb", ".dtf", ".sae" first (header inlines; the 1999 file
                                            // probably got them through a vehicle or terrain header, GUESS)
+#include "SaveGame.h"                  // gSaveGame.clearBlob / saveVehicle (was the stand-in gSquadTable of PlayerManager_p.h, 2026-12-04)
 #include "PlayerManager_p.h"     // the declarations (moved there 2026-11-30, so single functions can go into parts)
 
 // ---- the file's globals, in retail _DATA order (0x6b764c-0x6b76df). Other files read most of them, so they are not static.
@@ -146,7 +147,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             case 0xe:
             {
                char path[256];
-               setGuiFlags(true, false);
+               SimGui::hudSetMode(true, false);
                SimResource::get(manager)->getFullPath(gMissionBriefInfo->debriefCinematic, path);
                stopShellMusic();
                Console->setVariable("$temp", path);
@@ -205,7 +206,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                   char buf[256];
                   const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_END_WARN);
                   sprintf(buf, fmt, 60);
-                  broadcastSound(manager, 0xf, 0, buf, IDCV_60SEC_WARN);
+                  chat41b5d8SendB(manager, 0xf, 0, buf, IDCV_60SEC_WARN);
                }
                break;
             case 2:
@@ -214,7 +215,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                   char buf[256];
                   const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_END_WARN);
                   sprintf(buf, fmt, 30);
-                  broadcastSound(manager, 0xf, 0, buf, IDCV_30SEC_WARN);
+                  chat41b5d8SendB(manager, 0xf, 0, buf, IDCV_30SEC_WARN);
                }
                break;
             case 4:
@@ -655,19 +656,19 @@ void PlayerManager::refreshSquad()
          if (vehicle)
          {
             vehicle->sub_47826c();
-            gSquadTable.set(i, vehicle);
+            gSaveGame.saveVehicle(i, vehicle);
          }
          else
          {
             squadDefs[i]->active = false;
             squadDefs[i] = NULL;
-            gSquadTable.clear(i);
+            gSaveGame.clearBlob(i);
          }
       }
       else
       {
          squadDefs[i] = NULL;
-         gSquadTable.clear(i);
+         gSaveGame.clearBlob(i);
       }
    }
 }
@@ -711,8 +712,8 @@ void PlayerManager::wait_4203f0(int id, int state)
    }
    if (del)
    {
-      del->wr_53def4(id, state);
-      del->wr_53e040(id);
+      del->checkVehicleAllowed(id, state);
+      del->setTabA(id);
    }
 }
 
@@ -725,7 +726,7 @@ void PlayerManager::wait_4204f0(int id)
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e040(id);
+      del->setTabA(id);
 }
 
 void PlayerManager::wait_42055c(int id)
@@ -736,8 +737,8 @@ void PlayerManager::wait_42055c(int id)
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
    {
-      del->wr_53e0c0(id);
-      del->wr_53e188(id);
+      del->setTabB(id);
+      del->setTabD(id);
    }
 }
 
@@ -748,7 +749,7 @@ void PlayerManager::wait_4205d4(int id)
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e130(id);
+      del->setTabC(id);
 }
 
 void PlayerManager::wait_420640(int id)
@@ -758,7 +759,7 @@ void PlayerManager::wait_420640(int id)
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e188(id);
+      del->setTabD(id);
 }
 
 void PlayerManager::wait_4206ac()
@@ -768,7 +769,7 @@ void PlayerManager::wait_4206ac()
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e1d0();
+      del->setTabE();
 }
 
 void PlayerManager::wait_420710()
@@ -778,7 +779,7 @@ void PlayerManager::wait_420710()
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e1ec(gameInfo);
+      del->setHelpTagText((const char *)gameInfo);
 }
 
 // reconstruction (retail 1.000, 0x420778, 620 B; retail name). Keeps a player's saved vehicle: on the server with

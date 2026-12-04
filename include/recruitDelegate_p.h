@@ -137,10 +137,12 @@ SimGui::VehDef_rd *findVehicleDefinition(int id);      // 0x4670c0 (the name Pla
 SimGui::WeaponDef_rd *findWeaponData(int id);            // 0x49839c (the name the Weapon parts use)
 SimGui::ItemDef_rd *findComponent(int id);              // 0x4192a8 (GUESS 0.2)
 const char *getTeamName(BYTE team, SimManager *manager);   // 0x4193d0 (PlayerManager.cpp)
+void m_qsort(void *base, unsigned count, unsigned size, int (__cdecl *compare)(const void *, const void *));   // 0x55ced4 (m_qsort.cpp, swapped; was SimGui::sortRecords (stand-in), 2026-12-04)
+extern void clearObject3();   // 0x4022d4 (netStats_p4.cpp, swapped; as spMainDelegate_p2.cpp; was SimGui::dismissLoading_4022d4 (stand-in), 2026-12-04)
 namespace SimGui
 {
-void __fastcall sortRecords(void *base, int count, int size, int (__cdecl *compare)(const void *, const void *));   // 0x55ced4 (GUESS 0.3: Starsiege's own qsort, register convention)
-void dismissLoading_4022d4();                          // 0x4022d4 (GUESS 0.2: SimGame::get()->getManager(2) ... object 3, a virtual call; called before the server is built)
+// was: void __fastcall sortRecords(void *base, int count, int size, int (__cdecl *compare)(const void *, const void *));   // 0x55ced4 (GUESS 0.3: Starsiege's own qsort, register convention)
+// was: void dismissLoading_4022d4();                          // 0x4022d4 (GUESS 0.2: SimGame::get()->getManager(2) ... object 3, a virtual call; called before the server is built)
 
 class RecruitDelegate : public Delegate
 {

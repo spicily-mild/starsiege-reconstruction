@@ -28,7 +28,7 @@ public:
 };
 
 extern bool gFlag_74d85c;                // retail 0x74d85c (another file's global; GUESS 0.1, as in PlayerManager_wpmt.cpp)
-extern int teamIndex(BYTE team);         // 0x4194c4 (the file before this one: 1, 2, 4, 8 -> 0..3, else -1; name GUESS 0.4)
+extern int sub_4194c4(char team);     // 0x4194c4, as teamHost_p1.cpp declares it (was teamIndex (GUESS 0.4), 2026-12-04; 1, 2, 4, 8 -> 0..3, else -1)
 
 static bool teamPlay = false;            // 0x6b76b8: $server::TeamPlay (ESCSDelegate::onAdd; name GUESS 0.6)
 static bool dropInProgress = true;       // 0x6b76b9: $server::DropInProgress (name GUESS 0.6)
@@ -47,7 +47,7 @@ BYTE PlayerManager::chooseTeam(BYTE team)
    int count[4] = { 0, 0, 0, 0 };
    int i;
    for (i = 0; i < clients.size(); i++)
-      count[teamIndex(clients[i]->team)]++;
+      count[sub_4194c4(clients[i]->team)]++;
    BYTE mask = !teamPlay ? 0xf : allowedTeams;
    for (i = 0; i < 4; i++)
       if (!((1 << i) & mask))

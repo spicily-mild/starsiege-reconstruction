@@ -29,6 +29,8 @@
 #include "PlayerManager.h"
 #include "simGuiHudTimerEvent.h"
 #include "actionCoordinator.h"
+#include "soundFX.h"            // Sfx::Manager::play 0x5af408 (was the stand-in ClientObject15::fn5af408, 2026-12-04)
+#include "simCameraEasy_p.h"     // SimCameraEasy::clearMode 0x40a1ac, loadSae 0x4090f8 (were the stand-ins CameraEasyStub::sub_40a1ac / sub_4090f8, 2026-12-04)
 #include "vehicle_p.h"           // Vehicle (the dynamic_cast in onSimActionEvent); was the stub of hudManager_p.h (W-046)
 #include <string.h>
 #include <stdio.h>
@@ -50,10 +52,10 @@ struct VehicleModeView
    bool isAlive() { return mode210 == 0 && !flag430; }   // GUESS name
 };
 // the other objects of the manager that this file reaches by id (stand-ins; GUESS 0.1)
-struct CameraEasyStub : public SimObject { char pad[0xb5 - sizeof(SimObject)]; bool flagB5; void sub_40a1ac(); void sub_4090f8(); };   // 0x40a1ac, 0x4090f8
+// CameraEasyStub (0x40a1ac sub_40a1ac, 0x4090f8 sub_4090f8) was replaced by the real SimCameraEasy (clearMode, loadSae; flagB5 = active), 2026-12-04
 struct CameraOrbitStub : public SimObject { char pad[0xec - sizeof(SimObject)]; bool flagEC; void sub_406bf4(); };                       // 0x406bf4
-struct ClientObject15 : public SimObject { void fn5af408(int arg); };          // 0x5af408 (as in PlayerManager.cpp)
-struct DelegateObject : public SimObject { void sub_53b518(); };                // 0x53b518 (GUESS 0.1)
+// was ClientObject15::fn5af408 (stand-in, 0x5af408): now Sfx::Manager::play(DWORD), 2026-12-04
+// was DelegateObject::sub_53b518 (stand-in, 0x53b518; unused here): now PlayDelegate::onEscape (playDelegate_p.h), 2026-12-04
 
 namespace SimGui { bool hudSetTimer(SimManager *m, int slot, const char *label, float seconds, int countUp); }   // 0x52614c (simGuiHudTimer_p1.cpp)
 
@@ -391,11 +393,11 @@ bool ActionCoordinator::onSimActionEvent(const SimActionEvent *event)
             pb2 = false;
          if (consoleEnabled && (gFlag_74d85c || pb2))
          {
-            CameraEasyStub *cam = (CameraEasyStub *) manager->findObject("easyCamera");
-            if (cam && cam->flagB5)
+            SimCameraEasy *cam = (SimCameraEasy *) manager->findObject("easyCamera");
+            if (cam && cam->active)
             {
-               cam->sub_40a1ac();
-               cam->sub_4090f8();
+               cam->clearMode();
+               cam->loadSae();
             }
             Console->evaluate("playerFocusCamera(\"easyCamera\");", false, 0, 0);
          }
@@ -491,9 +493,9 @@ bool ActionCoordinator::onSimActionEvent(const SimActionEvent *event)
                   }
                }
             }
-            ClientObject15 *o15 = (ClientObject15 *) manager->findObject(0x15);
+            Sfx::Manager *o15 = (Sfx::Manager *) manager->findObject(0x15);
             if (o15)
-               o15->fn5af408(IDSFX_NO_TARGET);
+               o15->play((DWORD)IDSFX_NO_TARGET);
             break;
          }
          if (top->getTag() != IDDLG_CHAT)

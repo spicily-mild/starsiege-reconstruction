@@ -115,7 +115,7 @@ void labAddInventory(SaveGame::Inventory *inv, int level)
       int n = inv->a[i];
       if (n > 0)
       {
-         LabWeaponView *w = (LabWeaponView *) sub_49839c(i);
+         LabWeaponView *w = (LabWeaponView *) findWeaponData(i);
          if (w)
             if (w->level <= level)
                labInventory.a[i] += n;
@@ -403,7 +403,7 @@ bool GuiVehCustController::loadVehicleFile(const char *name)
    strcpy(oldName, vehicle->getDisplayName());
    vehicle->setDisplayName(name);
    sprintf(path, "vehicles\\%s", vehicle->getDisplayName());
-   if (persistSaveFile(vehicle, path, 0) != 0)
+   if (vehicle->fileStore(path, 0) != 0)
    {
       if (hasVehExtension(oldName))
       {

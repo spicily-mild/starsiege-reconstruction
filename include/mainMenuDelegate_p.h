@@ -31,14 +31,14 @@
 extern void startShellMusic();          // 0x55ac00
 extern void stopShellMusic();           // 0x55ac80
 extern void setMusicList(const char *list);   // 0x460e10 (GUESS 0.3)
-extern void setMenuMode(bool a, bool b);      // 0x509350 (GUESS 0.2)
+namespace SimGui { void hudSetMode(bool a, bool b); }   // 0x509350 (hudManager_p3.cpp, swapped; was setMenuMode (stand-in), 2026-12-04)
 
 // GWCanvas' fullscreenDevice (+0x13c) and Canvas' cursorON (+0x1a8) / cursorPt (+0x1fc) are read through their own inline accessors
 // (gwCanvas.h getFullScreenDevice, simGuiCanvas.h isCursorON / getCursorPos; offsets checked with class_layout.py 2026-11-28); the stand-ins
 // GWCanvasView_g and CanvasView_g are gone.
-extern Redbook *getRedbook();           // 0x55aa48 (SimGame::get()->getManager(2): the CD audio object; GUESS name 0.3)
+extern Redbook *getRedbookObj();        // 0x55aa48 (SimGame::get()->getManager(2): the CD audio object; the name cdAudio.cpp defines, swapped; was getRedbook (stand-in), 2026-12-04)
 extern float gCDVolumeBias;             // 0x6f4bc4 (float, value 0 in the exe at load; GUESS 0.1)
-extern void stopRedbook();             // 0x5a4b20 (GUESS 0.2: Redbook::stop of the object getRedbook returns)
+// 0x5a4b20 is Redbook::close() (redbook.cpp, swapped): call it on getRedbookObj(); was extern void stopRedbook() (stand-in), 2026-12-04
 extern bool gConsoleHooked;             // 0x75796c (GUESS 0.1: tested before the console plugin)
 
 // (gMenuMode 0x71d394, gMenuMask 0x71d398, gMenuBusy 0x71d3a8 were unused stand-ins: they are cdInfo.f0, .type and .flag, cdInfo_p.h)

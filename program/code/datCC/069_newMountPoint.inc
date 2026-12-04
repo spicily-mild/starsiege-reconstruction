@@ -9,8 +9,8 @@
       con->printf("newMountPoint: vehicle already has the max # of mount points (%d)", 12);
       break;
    }
-   int defId = atoi(argv[1]);
    MountPointDefinition *rec = 0;
+   int defId = atoi(argv[1]);
    for (int i = 0; i < vec->size(); i++)
       if ((*vec)[i].w[0] == defId)
          rec = &(*vec)[i];

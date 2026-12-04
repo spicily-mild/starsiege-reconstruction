@@ -27,7 +27,7 @@ public:
    bool unknown430;                      // +0x430
    char pad431[0x9b8 - 0x431];
    bool unknown9b8;                      // +0x9b8
-   void unknown47b0a8(int value);        // 0x47b0a8
+   void setPilotId(int value);           // 0x47b0a8 (was unknown47b0a8 (stand-in), 2026-12-04; vehicle_p2ha.cpp)
    void saveToMemory(char **data, int *size);   // 0x479468 (retail name)
 };
 class Herc : public Vehicle              // retail RTTI: Herc 3360 B (stub)
@@ -108,7 +108,7 @@ void PlayerManager::setPlayerVehicle(const void *data, int size, int playerId)
                int newSize;
                vehicle->unknown430 = true;
                vehicle->unknown9b8 = true;
-               vehicle->unknown47b0a8(-1);
+               vehicle->setPilotId(-1);
                vehicle->setOwner(manager->getId());
                manager->addObject(vehicle);
                configureVehicle(manager, vehicle, true);

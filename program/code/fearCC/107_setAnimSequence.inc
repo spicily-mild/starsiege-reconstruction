@@ -12,6 +12,6 @@ if (argc != 4)
       globalConsole->printf("setAnimSequence:  not a static shape id");
       break;
    }
-   shapeSetAnim(shape, atoi(argv[2]), atof(argv[3]));
+   shape->setAnimSequence(atoi(argv[2]), atof(argv[3]));   // was shapeSetAnim (stand-in), 2026-12-04
 }
 break;

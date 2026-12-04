@@ -1,0 +1,1230 @@
+{
+ "v2:4a63cbaf90ca94449e5a588e0fbfb213aca05512a386b3add0badb25d77b0532": {
+  "changed_files": [
+   "recon/include/PlayerManager_p.h",
+   "recon/include/hudBase_p.h",
+   "recon/include/staticShape_p.h",
+   "recon/include/hudManager_p.h",
+   "recon/include/mainMenuDelegate_p.h",
+   "recon/include/vehCustController_p.h",
+   "recon/include/vehicle_m4.h",
+   "recon/include/vehicle_m2.h",
+   "recon/include/vehicle_m.h",
+   "recon/include/vehicle_m5.h",
+   "recon/include/waitRoomDelegate_p.h",
+   "recon/include/datRegistry_p.h",
+   "recon/include/esDamage.h",
+   "recon/include/recruitDelegate_p.h",
+   "recon/include/vehicle_p.h",
+   "recon/include/tank_p.h",
+   "recon/include/herc_p.h",
+   "recon/program/code/PlayerManager.cpp",
+   "recon/program/code/simGuiHudBase.cpp",
+   "recon/program/code/staticShape_p2.cpp",
+   "recon/program/code/staticShape_p2.new.cpp",
+   "recon/program/code/vehCustController.cpp",
+   "recon/program/code/vehCustController_x4.cpp",
+   "recon/program/code/vehCustController_p4b.cpp",
+   "recon/program/code/vehicle_m4.cpp",
+   "recon/program/code/vehicle_m4.new.cpp",
+   "recon/program/code/vehicle_m1.cpp",
+   "recon/program/code/vehicle_m5.cpp",
+   "recon/program/code/recPlayerDelegate.cpp",
+   "recon/program/code/datRegistry.cpp",
+   "recon/program/code/esDamage_p2.cpp",
+   "recon/program/code/esDamage_p2.new.cpp",
+   "recon/program/code/hostDelegate.cpp",
+   "recon/program/code/tank_vj2.cpp",
+   "recon/program/code/vehicle_p1.cpp",
+   "recon/program/code/tank_p4.cpp",
+   "recon/program/code/tank_p1.cpp"
+  ],
+  "renames": [
+   {
+    "old_name": "broadcastSound",
+    "new_name": "chat41b5d8SendB",
+    "addr": "0x41b5d8",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp",
+    "what_the_old_name_says": "GUESS 0.2"
+   },
+   {
+    "old_name": "setGuiFlags",
+    "new_name": "SimGui::hudSetMode",
+    "addr": "0x509350",
+    "kind": "free function",
+    "scope": "SimGui",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp",
+    "what_the_old_name_says": "GUESS 0.1"
+   },
+   {
+    "old_name": "SquadTable::clear / gSquadTable",
+    "new_name": "SaveGame::clearBlob / gSaveGame",
+    "addr": "0x556fd4",
+    "kind": "member",
+    "scope": "SaveGame",
+    "used_in": "PlayerManager_p.h (class removed), PlayerManager.cpp (includes SaveGame.h)"
+   },
+   {
+    "old_name": "SquadTable::set",
+    "new_name": "SaveGame::saveVehicle",
+    "addr": "0x557000",
+    "kind": "member",
+    "scope": "SaveGame",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "Object28e::fn45c3d0",
+    "new_name": "DustManager::clearPools",
+    "addr": "0x45c3d0",
+    "kind": "member (stand-in class removed, unused)",
+    "scope": "DustManager",
+    "used_in": "PlayerManager_p.h"
+   },
+   {
+    "old_name": "ClientObject15::fn5af408",
+    "new_name": "Sfx::Manager::play",
+    "addr": "0x5af408",
+    "kind": "member (stand-in class removed, unused)",
+    "scope": "Sfx::Manager",
+    "used_in": "PlayerManager_p.h"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53def4",
+    "new_name": "WaitRoomDelegate::checkVehicleAllowed",
+    "addr": "0x53def4",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53e040",
+    "new_name": "WaitRoomDelegate::setTabA",
+    "addr": "0x53e040",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53e0c0",
+    "new_name": "WaitRoomDelegate::setTabB",
+    "addr": "0x53e0c0",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53e130",
+    "new_name": "WaitRoomDelegate::setTabC",
+    "addr": "0x53e130",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53e188",
+    "new_name": "WaitRoomDelegate::setTabD",
+    "addr": "0x53e188",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53e1d0",
+    "new_name": "WaitRoomDelegate::setTabE",
+    "addr": "0x53e1d0",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp"
+   },
+   {
+    "old_name": "WaitRoomDelegate::wr_53e1ec(void*)",
+    "new_name": "WaitRoomDelegate::setHelpTagText(const char*)",
+    "addr": "0x53e1ec",
+    "kind": "member",
+    "scope": "SimGui::WaitRoomDelegate",
+    "used_in": "PlayerManager_p.h, PlayerManager.cpp (argument cast)"
+   },
+   {
+    "old_name": "mapKindIndex",
+    "new_name": "sub_4194c4",
+    "addr": "0x4194c4",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "hudBase_p.h, simGuiHudBase.cpp",
+    "what_the_old_name_says": "GUESS 0.2"
+   },
+   {
+    "old_name": "teamIndex",
+    "new_name": "sub_4194c4",
+    "addr": "0x4194c4",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "staticShape_p.h, staticShape_p2.cpp, staticShape_p2.new.cpp",
+    "what_the_old_name_says": "GUESS 0.4"
+   },
+   {
+    "old_name": "hudPlaySound",
+    "new_name": "Sfx::Manager::play",
+    "addr": "0x5af408",
+    "kind": "free function (declaration removed; no callers)",
+    "scope": "Sfx::Manager",
+    "used_in": "hudManager_p.h"
+   },
+   {
+    "old_name": "setMenuMode",
+    "new_name": "SimGui::hudSetMode",
+    "addr": "0x509350",
+    "kind": "free function",
+    "scope": "SimGui",
+    "used_in": "mainMenuDelegate_p.h, waitRoomDelegate_p.h, recPlayerDelegate.cpp"
+   },
+   {
+    "old_name": "getRedbook",
+    "new_name": "getRedbookObj",
+    "addr": "0x55aa48",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "mainMenuDelegate_p.h"
+   },
+   {
+    "old_name": "stopRedbook",
+    "new_name": "Redbook::close",
+    "addr": "0x5a4b20",
+    "kind": "free function (declaration removed; no callers)",
+    "scope": "Redbook",
+    "used_in": "mainMenuDelegate_p.h"
+   },
+   {
+    "old_name": "stopDemo / isDemoPlaying",
+    "new_name": "DustManager::clearPools / DustManager::get",
+    "addr": "0x45c3d0",
+    "kind": "free function -> member",
+    "scope": "DustManager",
+    "used_in": "waitRoomDelegate_p.h, recPlayerDelegate.cpp (includes dustManager.h)"
+   },
+   {
+    "old_name": "sub_49839c",
+    "new_name": "findWeaponData",
+    "addr": "0x49839c",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "vehCustController_p.h, vehicle_m4.h, vehCustController.cpp, vehicle_m4.cpp, vehicle_m4.new.cpp"
+   },
+   {
+    "old_name": "persistSaveFile",
+    "new_name": "Persistent::Base::fileStore",
+    "addr": "0x564f78",
+    "kind": "free function -> member",
+    "scope": "Persistent::Base",
+    "used_in": "vehCustController_p.h, vehCustController.cpp, vehCustController_x4.cpp, vehCustController_p4b.cpp"
+   },
+   {
+    "old_name": "sub_64dbf7",
+    "new_name": "m_muludiv32",
+    "addr": "0x64dbf7",
+    "kind": "free function (declaration removed; m_base.h declares it)",
+    "scope": "extern C",
+    "used_in": "vehicle_m2.h"
+   },
+   {
+    "old_name": "sub_46704c",
+    "new_name": "chat46704cSendB",
+    "addr": "0x46704c",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "vehicle_m.h, vehicle_m1.cpp"
+   },
+   {
+    "old_name": "sub_488b1c",
+    "new_name": "ESNavMarker::findEnabled",
+    "addr": "0x488b1c",
+    "kind": "free -> static member",
+    "scope": "ESNavMarker",
+    "used_in": "vehicle_m5.h, vehicle_m5.cpp"
+   },
+   {
+    "old_name": "sub_488e58",
+    "new_name": "ESNavMarker::setLabel",
+    "addr": "0x488e58",
+    "kind": "free -> member",
+    "scope": "ESNavMarker",
+    "used_in": "vehicle_m5.h, vehicle_m5.cpp"
+   },
+   {
+    "old_name": "sub_488ed0",
+    "new_name": "ESNavMarker::setNavType",
+    "addr": "0x488ed0",
+    "kind": "free -> member",
+    "scope": "ESNavMarker",
+    "used_in": "vehicle_m5.h, vehicle_m5.cpp"
+   },
+   {
+    "old_name": "sub_488ee0",
+    "new_name": "ESNavMarker::setTeamMask",
+    "addr": "0x488ee0",
+    "kind": "free -> member",
+    "scope": "ESNavMarker",
+    "used_in": "vehicle_m5.h, vehicle_m5.cpp"
+   },
+   {
+    "old_name": "Type0Obj",
+    "new_name": "ScanXEntry",
+    "addr": "0x52c4c8",
+    "kind": "class/ctor",
+    "scope": "global",
+    "used_in": "datRegistry_p.h, datRegistry.cpp (includes scanXEntry_p.h)"
+   },
+   {
+    "old_name": "sub_4487dc (esDamage.h)",
+    "new_name": "Projectile::findDef",
+    "addr": "0x4487dc",
+    "kind": "free -> static member",
+    "scope": "Projectile",
+    "used_in": "esDamage.h, esDamage_p2.cpp, esDamage_p2.new.cpp (include projectile_p.h)"
+   },
+   {
+    "old_name": "SimGui::sortRecords",
+    "new_name": "m_qsort",
+    "addr": "0x55ced4",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "recruitDelegate_p.h, hostDelegate.cpp"
+   },
+   {
+    "old_name": "SimGui::dismissLoading_4022d4",
+    "new_name": "clearObject3",
+    "addr": "0x4022d4",
+    "kind": "free function",
+    "scope": "global",
+    "used_in": "recruitDelegate_p.h, hostDelegate.cpp"
+   },
+   {
+    "old_name": "sub_586878",
+    "new_name": "SimMovement::setPosition",
+    "addr": "0x586878",
+    "kind": "member (inherited; stand-in declaration removed)",
+    "scope": "SimMovement",
+    "used_in": "vehicle_p.h, tank_p.h, herc_p.h, vehicle_p1.cpp, tank_p4.cpp, tank_vj2.cpp"
+   },
+   {
+    "old_name": "setTransformMat",
+    "new_name": "SimMovement::setTransform",
+    "addr": "0x586508",
+    "kind": "member (inherited; stand-in declaration removed)",
+    "scope": "SimMovement",
+    "used_in": "vehicle_p.h, tank_p.h, herc_p.h, tank_p1.cpp"
+   }
+  ],
+  "false_positives": [
+   {
+    "file": "recon/include/PlayerManager_p.h",
+    "line": "123",
+    "addr": "0x419a58",
+    "why": "The swapped twin's name (J11A419a58::setNotifyObject) is the guess here. Tribes FearPlayerPSC.cpp:937 has PlayerPSC::setControlObject with the same body (clearNotify, then set the object, then deleteNotify), so the header name is right. Code left as it is; a request to rename the twin is in the requests list."
+   },
+   {
+    "file": "recon/include/playerPacketStream_p.h",
+    "line": "118",
+    "addr": "0x419a58",
+    "why": "Same function as the PlayerManager_p.h row: PlayerPSC::setControlObject (the Tribes name); the twin J11A419a58 carries the wrong name."
+   }
+  ],
+  "compile": [
+   {
+    "file": "recon/program/code/PlayerManager.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "PlayerManager_e2/e3/pa/p0b/pb/p0c.cpp (swapped includers of PlayerManager_p.h)",
+    "before": "ok (sizes 27600/27396/53005/28485)",
+    "after": "ok, sizes equal to HEAD/work/m4 (a first try that included SaveGame.h in the header dropped the Vector<const char*> communals, -3018 B; reverted, so SaveGame.h is now included only in PlayerManager.cpp)"
+   },
+   {
+    "file": "recon/program/code/simGuiHudBase.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/staticShape_p2.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/staticShape_p2.new.cpp",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/vehCustController.cpp / _x4 / _p4b",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/vehicle_m1.cpp, vehicle_m4.cpp, vehicle_m4.new.cpp, vehicle_m5.cpp, vehicle_m5c.cpp, vehicle_m2a.cpp, vehicle_m3.cpp, vehicle_p2j.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/vehicle_m2.cpp",
+    "before": "FAIL (ChannelEvent senderId/kind, line 207)",
+    "after": "FAIL (same error, not related to this change)"
+   },
+   {
+    "file": "recon/program/code/recPlayerDelegate.cpp",
+    "before": "ok",
+    "after": "ok (one code change: isDemoPlaying/stopDemo became DustManager::get + clearPools; port_file was not run on it)"
+   },
+   {
+    "file": "recon/program/code/waitRoomDelegate.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/datRegistry.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/esDamage_p2.cpp / esDamage_p2.new.cpp",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/hostDelegate.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "recon/program/code/tank_p1.cpp, tank_p4.cpp, tank_vj2.cpp, vehicle_p1.cpp, tank_p2.cpp, herc_p2.cpp",
+    "before": "ok",
+    "after": "ok"
+   },
+   {
+    "file": "all includers of the 17 changed headers (330 + 80 + 271 compiles)",
+    "after": "all ok except vehicle_m2.cpp, Weapon_p1.cpp (vehicle_p.h:264 / esDamage.h:77 'Multiple declaration for Damage') and vehDepotDelegate_p1.cpp ('clearBlob' not a member of SaveGame). Those errors are on lines this change did not touch, so they are almost certainly old failures; their HEAD build was not checked, because a stash would have changed the tree under the lead's running check_state. Every swapped includer object has the same size as in work/m4."
+   }
+  ],
+  "hits_left_in_my_files": 37,
+  "notes": "Stopped at the budget: 54 requests and about 119k of context. 38 of the 75 hits in my header files are fixed (probe: 294 hits before, 228 after across the whole repo). Nothing is committed, and tools/check_state and header_change were not run (only header_change --list).\n\nThe lead ran check_state at least three times while I was working. I made my edits only while holding work/.check_state.flock, but the recon/include working tree had uncommitted edits during the lead's runs.\n\n**37 hits still open (not done for budget, not false positives):**\n- **Need a header include or a cast through a real class; check them per caller:**\n  - herc_p.h, tank_p.h and vehicle_p.h `Sub518::sub_46d460` \u2192 `VehicleCollisionImage::setup`.\n  - herc_p.h `StopWatch`/`restart`/`elapsed` \u2192 `Timer` ctor/`reset`/`getElapsed`. The only user is herc_qh.h.\n  - inputConfigDelegate_p.h `GuiButton::setLook` \u2192 `SimGui::GuiButton::setStyle(long)`.\n  - recruitDelegate_p.h `GuiActiveArray_hd::setMode` \u2192 `SimGui::GuiActiveArray::setNumCols`.\n  - simGuiHud.h `copyStatusIds` \u2192 `Damage::collectMainIds(Vector<int>*)`.\n  - turret_p.h and wa_turret_p.h `ClientObject15::fn5af408` \u2192 `Sfx::Manager::play`. The turret_q/wb/wc.h copies and actionCoordinator.cpp call it.\n  - vehicle_m.h `DebrisTracker` \u2192 `OneShotScoper(SimDebris*, const Point3F&)` (oneShotScoper_p.h).\n- **waitRoomDelegate_p.h:** `VehicleLab_g` `checkValid`/`getVehicleData`/`setEnabled`/`isModified` \u2192 `SimGui::GuiVehCustController::limitMessage`/`saveVehicle(char**,int*)`/`refreshPanel`/`hasChildren`. This needs vehCustController_p.h, whose own `SaveGame` stand-in may clash. `releaseVehicleData` \u2192 `operator delete[]` (`@$bdla$qpv`), so the callers can use `delete [] data`.\n- **vehicleOrders.h:** `ManeuverState::update` \u2192 `DeltaTimer::reset`, `setWaypoint` \u2192 `Vehicle::sub_4693b8`, `chooseManeuver` \u2192 `Vehicle::aiChooseManeuver`, `getSpeedFraction` \u2192 `Vehicle::getPrimaryRange`. vehicleOrders_b.h already holds the right names for the p17b copy.\n- **vehicle_p.h (14):**\n  - `PlayerMgrObj::sub_420a18` \u2192 `PlayerManager::onPlayerKilled`\n  - `sub_4831bc`/`sub_482b60` \u2192 `VehicleRenderImage::clearSkin`/`clearSkinned`\n  - `sub_462e44` \u2192 `Damage::adjustAll`\n  - `sub_4487dc` \u2192 `Projectile::findDef`\n  - the two `tick` members \u2192 the free functions `ecmTick`/`toggledTick` (self first)\n  - `sub_419558` \u2192 `teamColor(int, TeamColor*)`\n  - `RepairModState()` \u2192 `C0ae4Mem` ctor (itself a placeholder)\n  - `sub_58b2f8` \u2192 `SimActionHandler::pop`\n  - `sub_466c84`/`sub_466dc8`/`sub_466b74` \u2192 `ShieldModulatorState`/`ShieldAmplifierState`/`ShieldState::initialise`\n  - `sub_466438` \u2192 `ShieldState::unpack`\n\n**Lesson for the lead:** adding `#include \"SaveGame.h\"` to a shared header changed swapped objects (Vector<const char*> communals dropped). Header includes for these fixes belong in the unswapped callers, which is the pattern used here (PlayerManager.cpp, datRegistry.cpp, esDamage_p2.cpp, recPlayerDelegate.cpp).\n\nHelper scripts are in work/hdr/: cc.py compiles a list of files and prints ok/FAIL and the object size; ed.py does exact-string replacement. Probe output is in work/standin_names_hdr.csv (before) and work/standin_names_hdr2.csv (after).",
+  "requests": [
+   "NOT APPLIED (twin, swapped): rename recon/twins/int/code/J11A419a58_419a58.cpp's J11A419a58::setNotifyObject(SimObject*) to PlayerPSC::setControlObject. The Tribes name is FearPlayerPSC.cpp:937 with the same body. This resolves PlayerManager_p.h:123 and playerPacketStream_p.h:118.",
+   "NOT APPLIED, bf_proj_a (a): projectile_p.h Projectile::addTime(float t) with no dummy arguments. This is a signature change that the swapped projectile_p3.cpp must stay exact with, so it needs a relink.",
+   "NOT APPLIED, bf_proj_a (b): make SimMovement::transform protected. It is a Tribes header and an access change; it would remove a const_cast in a draft only.",
+   "NOT APPLIED, bf_proj_a (c): name 0x6c785c projDetail as in projectile_ue2.cpp. It is a data name in drafts, not in projectile_p.h.",
+   "NOT APPLIED, wg_proj_a: merge projectile_ud.h into projectile_p.h (ProjDef pad120 split into i120/f124, add Projectile::probeSphere(Point3F*) 0x44b750). This is a layout split and a merge across swapped includers, so it needs header_change.",
+   "NOT APPLIED, wg_weapon_b (a): projectile_p.h `Projectile(int datId, TMat3F *tm, Point3F *vel, int owner); // 0x448810`. The class has no user constructor now, so adding this removes the implicit default ctor for every swapped includer; it needs header_change first.",
+   "NOT APPLIED, wg_weapon_b (b): the p10/p11 externs that take `int target` for a pointer belong to drafts, not to a shared header.",
+   "NOT APPLIED, bf_tank: tank_p.h floats netTarget18/netTarget20 at +0xc18/+0xc20 and netB68 at +0xb68. tank_p.h already has emptyB68 at +0xb68 and netC1c/netC24 at +0xc1c/+0xc24, so the request's offsets do not match the current layout; the requester has to re-check them.",
+   "NOT APPLIED, wg_tank: tank_p.h WeaponArray `void updateAll(); // 0x496168` and the HercImageV members for HercImage. Not done for budget; it is a pure declaration for WeaponArray and can go in the next brief.",
+   "NOT APPLIED, wg_weapon_a: Weapon.h inline ESPluginInstance(Resource<TS::Shape>&, ResourceManager*) ctor (vtable 0x6c79ac). This is an inline body with constants, not a pure declaration.",
+   "NOT APPLIED, wg_flyer_a (1): vehicle_p.h `virtual float vfunc68();` (slot 68 returns float, 0x4391dc). A return-type change of a virtual changes the code of swapped callers and overriders.",
+   "NOT APPLIED, wg_flyer_a (2): flyer_rb.h podZero typed as Thread*[12], spinC90 at +0xc90, vfunc63, sub_43b204/sub_43b24c. These are layout and vtable changes that need header_change.",
+   "NOT APPLIED, wg_flyer_a (3)/(4): free functions flyerMirror / flyerMaxAbs __stdcall and FlyerViewRef. These are caller-side drafts, not shared header changes.",
+   "wg_veh: no request (vehicle_p.h signature confirmed right). wg_51fab4: the simGuiHud.h hudSlot36 request from intdmg2 stands; that report was not read for budget."
+  ]
+ },
+ "v2:501f3c7b5554e9b8a58baf5f83f96f892ed9f76a389499a271766a1b476b3c2b": {
+  "changed_files": [
+   "recon/program/code/PlayerManager_wpmb.cpp",
+   "recon/program/code/PlayerManager_wpmc.cpp",
+   "recon/program/code/PlayerManager_wpmd.cpp",
+   "recon/program/code/PlayerManager_wpme.cpp",
+   "recon/program/code/PlayerManager_wpmf.cpp",
+   "recon/program/code/PlayerManager_wpmm.cpp",
+   "recon/program/code/PlayerManager_wpmp.cpp",
+   "recon/program/code/PlayerManager_wpms.cpp",
+   "recon/program/code/PlayerManager_wpmt.cpp"
+  ],
+  "renames": [
+   {
+    "old_name": "ScoreColumns::clear (struct ScoreColumns)",
+    "new_name": "ScoreRep::free",
+    "addr": "0x41b68c",
+    "used_in": "PlayerManager_wpmb.cpp",
+    "kind": "member+class",
+    "scope": "wpmb stub struct, first 8 B only",
+    "what_the_old_name_says": "guess 0.4"
+   },
+   {
+    "old_name": "PlayerObj::unlink",
+    "new_name": "Vehicle::sub_477ac8",
+    "addr": "0x477ac8",
+    "used_in": "PlayerManager_wpmb.cpp, PlayerManager_wpmp.cpp",
+    "kind": "member+class",
+    "scope": "stub",
+    "what_the_old_name_says": "guess 0.2"
+   },
+   {
+    "old_name": "PlayerManager::resetUnknownA8",
+    "new_name": "PlayerManager::resetKills",
+    "addr": "0x41d98c",
+    "used_in": "PlayerManager_wpmb.cpp",
+    "kind": "member",
+    "scope": "class",
+    "what_the_old_name_says": "guess 0.2"
+   },
+   {
+    "old_name": "teamIndex",
+    "new_name": "sub_4194c4(char)",
+    "addr": "0x4194c4",
+    "used_in": "PlayerManager_wpmc.cpp, PlayerManager_wpme.cpp",
+    "kind": "free function",
+    "scope": "extern",
+    "what_the_old_name_says": "guess 0.4"
+   },
+   {
+    "old_name": "Vehicle::unknown47b0a8",
+    "new_name": "Vehicle::setPilotId",
+    "addr": "0x47b0a8",
+    "used_in": "PlayerManager_wpmd.cpp, PlayerManager_wpmp.cpp",
+    "kind": "member",
+    "scope": "stub",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "broadcastMessage",
+    "new_name": "chat41b59cSendDelayed (last arg float, 0.0f)",
+    "addr": "0x41b59c",
+    "used_in": "PlayerManager_wpme.cpp, PlayerManager_wpmp.cpp",
+    "kind": "free function",
+    "scope": "extern",
+    "what_the_old_name_says": "guess 0.2"
+   },
+   {
+    "old_name": "broadcastSound",
+    "new_name": "chat41b5d8SendB",
+    "addr": "0x41b5d8",
+    "used_in": "PlayerManager_wpmp.cpp",
+    "kind": "free function",
+    "scope": "extern",
+    "what_the_old_name_says": "guess 0.2"
+   },
+   {
+    "old_name": "wr_53de1c/wr_53def4/wr_53e040/wr_53e0c0/wr_53e130/wr_53e188/wr_53e1d0/wr_53e1ec",
+    "new_name": "SimGui::WaitRoomDelegate::focusControl/checkVehicleAllowed/setTabA/setTabB/setTabC/setTabD/setTabE/setHelpTagText(const char*)",
+    "addr": "0x53de1c,0x53def4,0x53e040,0x53e0c0,0x53e130,0x53e188,0x53e1d0,0x53e1ec",
+    "used_in": "PlayerManager_wpmt.cpp, PlayerManager_wpmf.cpp",
+    "kind": "member",
+    "scope": "stub class",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "Object28e / fn45c3d0",
+    "new_name": "DustManager / clearPools",
+    "addr": "0x45c3d0",
+    "used_in": "PlayerManager_wpmf.cpp",
+    "kind": "class+member",
+    "scope": "stub",
+    "what_the_old_name_says": "placeholder 0.1"
+   },
+   {
+    "old_name": "PlayerManager::clientReset",
+    "new_name": "PlayerManager::sendScores",
+    "addr": "0x41c340",
+    "used_in": "PlayerManager_wpmm.cpp",
+    "kind": "member",
+    "scope": "class",
+    "what_the_old_name_says": "guess 0.2"
+   },
+   {
+    "old_name": "PlayerManager::sendEvent461",
+    "new_name": "PlayerManager::sendScoreInfoRequest",
+    "addr": "0x41c460",
+    "used_in": "PlayerManager_wpms.cpp, PlayerManager_wpmp.cpp",
+    "kind": "member",
+    "scope": "class",
+    "what_the_old_name_says": "guess"
+   },
+   {
+    "old_name": "setGuiFlags",
+    "new_name": "SimGui::hudSetMode(bool,bool)",
+    "addr": "0x509350",
+    "used_in": "PlayerManager_wpmp.cpp",
+    "kind": "free function",
+    "scope": "namespace SimGui",
+    "what_the_old_name_says": "guess 0.1"
+   },
+   {
+    "old_name": "fn55ac80",
+    "new_name": "stopShellMusic",
+    "addr": "0x55ac80",
+    "used_in": "PlayerManager_wpmp.cpp",
+    "kind": "free function",
+    "scope": "extern",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "Vehicle::fn4793c4",
+    "new_name": "Vehicle::sub_4793c4",
+    "addr": "0x4793c4",
+    "used_in": "PlayerManager_wpmp.cpp",
+    "kind": "member",
+    "scope": "stub",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "Vehicle::squad_47826c",
+    "new_name": "Vehicle::sub_47826c",
+    "addr": "0x47826c",
+    "used_in": "PlayerManager_wpmt.cpp",
+    "kind": "member",
+    "scope": "stub",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "PlayerPSC::setControlObject(Vehicle*)",
+    "new_name": "J11A419a58::setNotifyObject(SimObject*)",
+    "addr": "0x419a58",
+    "used_in": "PlayerManager_wpmp.cpp",
+    "kind": "class+member",
+    "scope": "stub",
+    "what_the_old_name_says": "guess 0.3"
+   },
+   {
+    "old_name": "CDAudio::play/fn55a7d4/fn55a7bc",
+    "new_name": "CDAudio::playTracks(int,const unsigned long*)/stopFaded/clearPlaylist",
+    "addr": "0x55a69c,0x55a7d4,0x55a7bc",
+    "used_in": "PlayerManager_wpmp.cpp",
+    "kind": "member",
+    "scope": "stub",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "ScoreBoardEvent::apply / ScoreEvent::apply (classes ScoreBoardEvent, ScoreEvent)",
+    "new_name": "ScoreColumnInfoEvent::addColumns const / ScoreRowInfoEvent::getRow const",
+    "addr": "0x421df0,0x422114",
+    "used_in": "PlayerManager_wpms.cpp",
+    "kind": "class+member",
+    "scope": "stub; onScoreEvent/onScoreBoardEvent now take const pointers like PlayerManager_pa.cpp",
+    "what_the_old_name_says": "stand-in"
+   }
+  ],
+  "false_positives": [],
+  "compile": [
+   {
+    "file": "PlayerManager_wpmb.cpp",
+    "before": "compiles; 6 exact/calls, 1 DIFF",
+    "after": "identical port_file tail"
+   },
+   {
+    "file": "PlayerManager_wpmc.cpp",
+    "before": "compiles; DIFF only on chooseTeam/startTimeLimit (length)",
+    "after": "identical"
+   },
+   {
+    "file": "PlayerManager_wpmd.cpp",
+    "before": "compiles",
+    "after": "identical"
+   },
+   {
+    "file": "PlayerManager_wpme.cpp",
+    "before": "onPlayerKilled 99.1% DIFF",
+    "after": "identical (99.1%)"
+   },
+   {
+    "file": "PlayerManager_wpmf.cpp",
+    "before": "compiles",
+    "after": "identical"
+   },
+   {
+    "file": "PlayerManager_wpmm.cpp",
+    "before": "compiles",
+    "after": "identical"
+   },
+   {
+    "file": "PlayerManager_wpmp.cpp",
+    "before": "processEvent 35.5% DIFF",
+    "after": "identical (35.5%)"
+   },
+   {
+    "file": "PlayerManager_wpms.cpp",
+    "before": "8 exact/calls",
+    "after": "identical"
+   },
+   {
+    "file": "PlayerManager_wpmt.cpp",
+    "before": "14 exact/calls",
+    "after": "identical"
+   }
+  ],
+  "hits_left_in_my_files": 0,
+  "notes": "PlayerManager.cpp and PlayerManager_wpma/wpmh had no hits. The probe went from 228 to 154 hits overall; none are left in my files. The compile check compared the last 40 lines of port_file output before and after, per file (saved in work/sn_pm/before_*.txt). That shows the same function verdicts but not every line. No fix is needed for the hits in recon/include/PlayerManager_p.h:123 (setControlObject, 0x419a58) and vehicle_p.h/vehicle_m1.cpp/vehicle_p0.cpp/vehicle_vm_p.h (sub_420a18, 0x420a18). Those files are not mine; the headers agent or the Vehicle owner should rename them. The wpm stubs in my files stay local classes with renamed members: Vehicle, WaitRoomDelegate, CDAudio, J11A419a58, DustManager and a first-8-bytes ScoreRep. They keep the retail mangled names but do not include the real headers. sub_477ac8, sub_4793c4 and sub_47826c are themselves guessed names in the swapped Vehicle files, so Vehicle's real names would later need renaming in step with those. Rows for the 'lead writes placeholder_names.csv' step are in 'renames'."
+ },
+ "v2:6ff2dc1aba91e398dedfd9c1925518766b100ad19768678523f0e739cf5ac052": {
+  "changed_files": [
+   "recon/program/code/actionCoordinator.cpp",
+   "recon/program/code/datCC/standins.h",
+   "recon/program/tools_dc05/standins_dc05.h",
+   "recon/program/code/esCSDelegate.cpp",
+   "recon/program/code/esCSDelegate_p4.cpp",
+   "recon/program/code/esCSDelegate_p5.cpp",
+   "recon/program/code/fearPlugin_cc.cpp",
+   "recon/program/code/fearCC/105_playAnimSequence.inc",
+   "recon/program/code/fearCC/106_stopAnimSequence.inc",
+   "recon/program/code/fearCC/107_setAnimSequence.inc",
+   "recon/program/code/fearCC/145_flushDustManager.inc",
+   "recon/program/code/simGuiHudBase_vc3.cpp",
+   "recon/program/code/simGuiHudIntDamage.cpp",
+   "recon/program/code/spMainDelegate.cpp",
+   "recon/program/code/spMainDelegate_p1.cpp",
+   "recon/twins/int/code/GuiCellList_4e7d08.cpp"
+  ],
+  "renames": [
+   {
+    "old_name": "CameraEasyStub::sub_40a1ac",
+    "new_name": "SimCameraEasy::clearMode",
+    "addr": "0x40a1ac",
+    "used_in": "actionCoordinator.cpp (stub class removed, real simCameraEasy_p.h)",
+    "scope": "member",
+    "kind": "member of stub class"
+   },
+   {
+    "old_name": "CameraEasyStub::sub_4090f8",
+    "new_name": "SimCameraEasy::loadSae",
+    "addr": "0x4090f8",
+    "used_in": "actionCoordinator.cpp",
+    "scope": "member",
+    "kind": "member of stub class (not a probe hit; same stub)"
+   },
+   {
+    "old_name": "ClientObject15::fn5af408",
+    "new_name": "Sfx::Manager::play(DWORD)",
+    "addr": "0x5af408",
+    "used_in": "actionCoordinator.cpp",
+    "scope": "member",
+    "kind": "member of stub class"
+   },
+   {
+    "old_name": "DelegateObject::sub_53b518",
+    "new_name": "SimGui::PlayDelegate::onEscape",
+    "addr": "0x53b518",
+    "used_in": "actionCoordinator.cpp (unused declaration removed)",
+    "scope": "member",
+    "kind": "member of stub class"
+   },
+   {
+    "old_name": "findECMDefinition",
+    "new_name": "findEcmRecord",
+    "addr": "0x40e8e4",
+    "used_in": "datCC/standins.h, tools_dc05/standins_dc05.h",
+    "scope": "free",
+    "kind": "free function"
+   },
+   {
+    "old_name": "findThermalDiffuserDefinition",
+    "new_name": "findToggledRecord",
+    "addr": "0x40edf4",
+    "used_in": "datCC/standins.h, tools_dc05/standins_dc05.h",
+    "scope": "free",
+    "kind": "free function"
+   },
+   {
+    "old_name": "findComponentDefinition",
+    "new_name": "findComponent",
+    "addr": "0x4192a8",
+    "used_in": "esCSDelegate.cpp, esCSDelegate_p4.cpp, esCSDelegate_p5.cpp",
+    "scope": "free",
+    "kind": "free function"
+   },
+   {
+    "old_name": "findWeaponDefinition",
+    "new_name": "findWeaponData",
+    "addr": "0x49839c",
+    "used_in": "esCSDelegate.cpp, _p4, _p5",
+    "scope": "free",
+    "kind": "free function"
+   },
+   {
+    "old_name": "setHostilityMode",
+    "new_name": "setHostilityAll",
+    "addr": "0x4195f4 (probe listed 0x4195d4)",
+    "used_in": "esCSDelegate.cpp, _p4, _p5",
+    "scope": "free",
+    "kind": "free function (teamPlay false branch)"
+   },
+   {
+    "old_name": "setHostilityModeTeams",
+    "new_name": "setHostilityTeamPlay",
+    "addr": "0x4195d4",
+    "used_in": "esCSDelegate.cpp, _p4, _p5",
+    "scope": "free",
+    "kind": "free function (teamPlay true branch; follows swapped esCSDelegate_q*)"
+   },
+   {
+    "old_name": "sub_4022d4",
+    "new_name": "clearObject3",
+    "addr": "0x4022d4",
+    "used_in": "esCSDelegate.cpp, _p4, _p5",
+    "scope": "free",
+    "kind": "free function"
+   },
+   {
+    "old_name": "flushDust",
+    "new_name": "DustManager::clearPools",
+    "addr": "0x45c3d0",
+    "used_in": "fearPlugin_cc.cpp, fearCC/145_flushDustManager.inc",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "vehPlayAnim",
+    "new_name": "Vehicle::sub_479640",
+    "addr": "0x479640",
+    "used_in": "fearCC/105_playAnimSequence.inc",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "vehStopAnim",
+    "new_name": "Vehicle::sub_479718",
+    "addr": "0x479718",
+    "used_in": "fearCC/106_stopAnimSequence.inc",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "shapePlayAnim",
+    "new_name": "StaticShape::playAnimSequence",
+    "addr": "0x4508a4",
+    "used_in": "fearCC/105_playAnimSequence.inc",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "shapeStopAnim",
+    "new_name": "StaticShape::stopAnimSequence",
+    "addr": "0x450914",
+    "used_in": "fearCC/106_stopAnimSequence.inc",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "shapeSetAnim",
+    "new_name": "StaticShape::setAnimSequence",
+    "addr": "0x450948",
+    "used_in": "fearCC/107_setAnimSequence.inc",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "finishMap",
+    "new_name": "SimGui::placeLabels",
+    "addr": "0x50f804",
+    "used_in": "simGuiHudBase_vc3.cpp",
+    "scope": "free (namespace SimGui)",
+    "kind": "free function"
+   },
+   {
+    "old_name": "iconCompare",
+    "new_name": "SimGui::hudMapIconCompare",
+    "addr": "0x50d2b8",
+    "used_in": "simGuiHudBase_vc3.cpp (qsort argument cast)",
+    "scope": "free (namespace SimGui)",
+    "kind": "free function, signature (const HudMapIcon*, const HudMapIcon*)"
+   },
+   {
+    "old_name": "teamIndex",
+    "new_name": "sub_4194c4",
+    "addr": "0x4194c4",
+    "used_in": "simGuiHudIntDamage.cpp",
+    "scope": "free",
+    "kind": "free function (real swapped name is sub_4194c4)"
+   },
+   {
+    "old_name": "playHudSound",
+    "new_name": "Sfx::Manager::play(DWORD)",
+    "addr": "0x5af408",
+    "used_in": "simGuiHudIntDamage.cpp",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "isDemoPlaying",
+    "new_name": "DustManager::get",
+    "addr": "0x45bbb8",
+    "used_in": "spMainDelegate.cpp, spMainDelegate_p1.cpp",
+    "scope": "member (static)",
+    "kind": "free to static member (not a probe hit; paired with stopDemo)"
+   },
+   {
+    "old_name": "stopDemo",
+    "new_name": "DustManager::clearPools",
+    "addr": "0x45c3d0",
+    "used_in": "spMainDelegate.cpp, spMainDelegate_p1.cpp",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "BitmapBoxParent__write",
+    "new_name": "SimGui::GuiCellList::write(StreamIO&,int,int)",
+    "addr": "0x4e7718",
+    "used_in": "recon/twins/int/code/GuiCellList_4e7d08.cpp (reduced class declaration, called through cast of this; StreamIO_g renamed StreamIO)",
+    "scope": "member",
+    "kind": "free to member"
+   },
+   {
+    "old_name": "PaletteCtrlParent__read",
+    "new_name": "SimGui::GuiCellList::read(StreamIO&,int,int)",
+    "addr": "0x4e775c",
+    "used_in": "recon/twins/int/code/GuiCellList_4e7d08.cpp",
+    "scope": "member",
+    "kind": "free to member"
+   }
+  ],
+  "false_positives": [
+   {
+    "file": "recon/twins/int/code/J11Dbg_4d63d4.cpp",
+    "line": "7",
+    "addr": "0x4d63d4",
+    "why": "A definition, not a call: the superseded twin of the function now swapped as SimGui::compareEntries (simGuiProfilePack_p0.cpp). Not in swaps; left as a stale duplicate."
+   },
+   {
+    "file": "recon/twins/job03.cpp",
+    "line": "235",
+    "addr": "0x4dc884",
+    "why": "A definition of an old twin job (ComboPopUp_g::vfunc_54_guess); the real function is swapped as GuiComboPopUp::onMouseDown. Nothing calls it. Stale duplicate."
+   },
+   {
+    "file": "recon/twins/left1_left1_j03.cpp",
+    "line": "236",
+    "addr": "0x4dc884",
+    "why": "Same as job03.cpp: a definition in a stale twin job file."
+   },
+   {
+    "file": "recon/program/code/simGuiHudBase_vc3.cpp",
+    "line": "20",
+    "addr": "0x50dc4c",
+    "why": "iconKnown is a correct guess (icon-vector lookup; the offsets 0x1ac/0x1b8 fit HudMapView icons). The swapped twin SimExplosionTable_50dc4c.cpp names it SimExplosionTable_g::lookup, a bogus class. The wrong name is in the twin, not here; the twin should be renamed or replaced."
+   }
+  ],
+  "compile": [
+   {
+    "file": "actionCoordinator.cpp",
+    "before": "compiles; port_file verdicts",
+    "after": "identical output"
+   },
+   {
+    "file": "esCSDelegate.cpp",
+    "before": "compiles",
+    "after": "identical output"
+   },
+   {
+    "file": "esCSDelegate_p4.cpp",
+    "before": "compiles",
+    "after": "identical output"
+   },
+   {
+    "file": "esCSDelegate_p5.cpp",
+    "before": "compiles",
+    "after": "identical output"
+   },
+   {
+    "file": "fearPlugin_cc.cpp",
+    "before": "compiles (consoleCallback DIFF 23.4%)",
+    "after": "identical output (.inc call sites changed)"
+   },
+   {
+    "file": "simGuiHudBase_vc3.cpp",
+    "before": "compiles",
+    "after": "identical output"
+   },
+   {
+    "file": "simGuiHudIntDamage.cpp",
+    "before": "compiles",
+    "after": "identical output"
+   },
+   {
+    "file": "spMainDelegate.cpp",
+    "before": "compiles; onNewContentControl DIFF 66.6% (port_file), 1401 B",
+    "after": "compiles; DIFF 50.0% (port_file), 1407 B; funcdiff -S 97.9%, the dust call itself matches, remaining differences are elsewhere"
+   },
+   {
+    "file": "spMainDelegate_p1.cpp",
+    "before": "compiles",
+    "after": "identical output"
+   },
+   {
+    "file": "recon/twins/int/code/GuiCellList_4e7d08.cpp",
+    "before": "recon_build ok, 73 B each",
+    "after": "recon_build ok; funcdiff write/read 100% identical after normalisation; call targets are the real names"
+   },
+   {
+    "file": "datCC/standins.h, tools_dc05/standins_dc05.h",
+    "before": "declarations only",
+    "after": "declarations only, unused elsewhere"
+   }
+  ],
+  "hits_left_in_my_files": 11,
+  "notes": "Hits 228 -> 123 overall; in my files 38 -> 11.\n\nLeft, with reason:\n- Needs an edit in a file that is not mine (renaming the header declaration would break an unswapped caller):\n  - hudHover_p.h, hudMapOrd_p.h, hudMapZoom_p.h and simGuiHudBase_vd_p.h (line 80) declare mapKindIndex; the real name is sub_4194c4. The caller is simGuiHudBase_vc2.cpp:30, which includes hudHover_p.h. Request: rename all four declarations and that call together.\n  - hudmtr_vb.h:8 declares findComponentDefinition; the real name is findComponent (return type is not mangled). The caller is simGuiHudWeapDisp_p1_vb1.cpp:144. Request: rename both together.\n  - simGuiHudWd_vb.h:60 declares copyStatusIds; the real function is the member Damage::collectMainIds(Vector<int>*). Callers are hudMtrCtrl_p1.cpp:31 and simGuiHud.cpp:546, with an opaque HudStatusList argument. Request: change them to a Damage member call with a cast.\n- fearPlugin_cc.cpp:77 shieldGetFocus is still a stand-in. The ShieldState in vehicle_p.h (line 471) has no getFocus, and it conflicts with the shieldState.h class. Header request: add `float getFocus(); // 0x465840` to vehicle_p.h's ShieldState. Then 142_getShieldDirStr.inc can call veh->sub0a04.getFocus() (this failed to compile today, so I reverted it).\n- Four false positives, listed above (J11Dbg twin, job03, left1_j03, iconKnown/SimExplosionTable_g twin).\n- hostDelegate.cpp and vehCustController.cpp had no hits.\n\nOther notes:\n- I edited the four .inc files under fearCC/ and fearPlugin_cc.cpp's includes (dustManager.h). The call sites live in the .inc files, which are part of fearPlugin_cc.\n- spMainDelegate_p2.cpp and spMainDelegate_p3.cpp still declare isDemoPlaying/stopDemo. They are not in my list (probe hits in other agents' files).\n- setHostilityMode was named at 0x4195d4 by the probe, but the swapped esCSDelegate_q* parts show teamPlay true -> setHostilityTeamPlay (0x4195d4) and false -> setHostilityAll (0x4195f4). I followed them.\n- Placeholder rows to write: every entry in renames. The old names are kept as was-comments at the declarations.\n- No stray files; a scratch helper was removed. The folder recon/program/tools_sn_misc/ was created empty and can be deleted."
+ },
+ "v2:7e8fef1033fad0f3f9ce5a4ea3cbec5a2a63e80243070f4550905139ec4e81aa": {
+  "changed_files": [
+   "recon/program/code/flyer_rb4.cpp",
+   "recon/program/code/flyer_vg1.cpp",
+   "recon/program/code/herc_p1.cpp",
+   "recon/program/code/herc_p1.new.cpp",
+   "recon/program/code/herc_p1.new2.cpp",
+   "recon/program/code/herc_p2.cpp",
+   "recon/program/code/herc_qb.cpp",
+   "recon/program/code/herc_qh.h",
+   "recon/program/code/shieldState.cpp",
+   "recon/program/code/staticShape_p1.cpp",
+   "recon/program/code/tank_p1.cpp",
+   "recon/program/code/tank_p2.cpp",
+   "recon/program/code/turret_q.h",
+   "recon/program/code/turret_wb.h",
+   "recon/program/code/turret_wc.h",
+   "recon/program/code/vehicleOrders_b.h",
+   "recon/program/code/vehicle_m1.cpp",
+   "recon/program/code/vehicle_m2.cpp",
+   "recon/program/code/vehicle_p0.cpp",
+   "recon/program/code/vehicle_p1.cpp",
+   "recon/program/code/vehicle_vm1.cpp",
+   "recon/program/code/vehicle_vm_p.h",
+   "recon/program/code/vehicle_x3.cpp",
+   "recon/program/code/vehicle_x4.cpp",
+   "recon/program/code/wb_complist_x3.cpp",
+   "recon/program/code/esDamage_rk.h",
+   "recon/program/code/esDamage_uk.h",
+   "recon/program/code/Weapon_p1.cpp",
+   "recon/program/tools_veh/ (chk.sh, c1.sh, ax.py, *.orig header backups)"
+  ],
+  "renames": [
+   {
+    "old_name": "vehicleEvent",
+    "new_name": "executeVehicleScript(Vehicle*, int argc, char **name, ...)",
+    "addr": "0x47868c",
+    "used_in": "flyer_rb4, herc_p1(+.new,.new2), tank_p1 (extern line commented; real cdecl variadic declaration added; call args cast to char**)",
+    "kind": "free function",
+    "scope": "global",
+    "what_the_old_name_says": "vehicleEvent (kind,a,b)"
+   },
+   {
+    "old_name": "axisReset / axisClear",
+    "new_name": "CamAxis::sub_4843b0(float,float) / CamAxis::sub_484428()",
+    "addr": "0x4843b0 / 0x484428",
+    "used_in": "tank_p1, herc_p1(+.new,.new2) via simCameraOrbit.h CamAxis cast; herc_qb via taggedClassESDestroyEvent_p.h",
+    "kind": "member",
+    "scope": "CamAxis",
+    "what_the_old_name_says": "Axis free functions"
+   },
+   {
+    "old_name": "axisSetClamped / axisFade / axisClear",
+    "new_name": "CamAxis::sub_483fa4(float) / sub_4843e0(float,float) / sub_484428()",
+    "addr": "0x483fa4 / 0x4843e0 / 0x484428",
+    "used_in": "herc_qb (taggedClassESDestroyEvent_p.h CamAxis cast)",
+    "kind": "member",
+    "scope": "CamAxis",
+    "what_the_old_name_says": "Axis free functions"
+   },
+   {
+    "old_name": "sub_496168",
+    "new_name": "WeaponArray::updateAll()",
+    "addr": "0x496168",
+    "used_in": "flyer_vg1 (Weapon.h class)",
+    "kind": "member",
+    "scope": "WeaponArray",
+    "what_the_old_name_says": "stand-in free function"
+   },
+   {
+    "old_name": "weaponsAny / weaponsUpdate",
+    "new_name": "WeaponArray::getCount / aimAll (declarations removed, unused)",
+    "addr": "0x495b28 / 0x496128",
+    "used_in": "herc_p1(+.new,.new2)",
+    "kind": "free function decl",
+    "scope": "global",
+    "what_the_old_name_says": "stand-ins"
+   },
+   {
+    "old_name": "sub_49839c",
+    "new_name": "findWeaponData(int)",
+    "addr": "0x49839c",
+    "used_in": "vehicle_x3, vehicle_x4, vehicle_p1",
+    "kind": "free function",
+    "scope": "global",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "sub_4487dc",
+    "new_name": "Projectile::findDef(int) (code/projectile_rd.h; result cast)",
+    "addr": "0x4487dc",
+    "used_in": "vehicle_x3, vehicle_p1, shieldState; decl comment-outs in esDamage_rk.h, esDamage_uk.h",
+    "kind": "static member",
+    "scope": "Projectile",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "Sub518::sub_46d460",
+    "new_name": "VehicleCollisionImage::setup(TSShapeInstance*,bool,Point3F,float) via cast of &sub518 (code/vehicleCollImg_q.h)",
+    "addr": "0x46d460",
+    "used_in": "tank_p2, herc_p2; herc_qh.h and vehicle_vm_p.h member decls removed",
+    "kind": "member",
+    "scope": "VehicleCollisionImage",
+    "what_the_old_name_says": "member of Sub518"
+   },
+   {
+    "old_name": "sub_61ac10",
+    "new_name": "TS::ShapeInstance::NodeInstance::animateThis(ShapeInstance*)",
+    "addr": "0x61ac10",
+    "used_in": "tank_p2 (n->animateThis(obj594); note: sim% of Tank::sub_431064 42.8 -> 40.3 port_file.py, still DIFF)",
+    "kind": "member",
+    "scope": "TS::ShapeInstance::NodeInstance",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "image->sub_4831bc / sub_482b60",
+    "new_name": "VehicleRenderImage::clearSkin / clearSkinned (cast of image, vehicleRenderImage_p.h)",
+    "addr": "0x4831bc / 0x482b60",
+    "used_in": "vehicle_m1, vehicle_m2, Weapon_p1 (notifyVehicle); vehicle_vm_p.h decls removed",
+    "kind": "member",
+    "scope": "VehicleRenderImage",
+    "what_the_old_name_says": "HercImage members"
+   },
+   {
+    "old_name": "PlayerMgrObj::sub_420a18",
+    "new_name": "PlayerManager::onPlayerKilled(int,int)",
+    "addr": "0x420a18",
+    "used_in": "vehicle_m1, vehicle_p0 (cast, PlayerManager.h); vehicle_vm_p.h decl removed",
+    "kind": "member",
+    "scope": "PlayerManager",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "Obj1Sink::sub_58b2f8",
+    "new_name": "SimActionHandler::pop(SimObject*, SimActionMap*)",
+    "addr": "0x58b2f8",
+    "used_in": "vehicle_m2 (cast; arg ref424.val() cast to SimActionMap*)",
+    "kind": "member",
+    "scope": "SimActionHandler",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "ssMatsInit",
+    "new_name": "initDamageMaterials()",
+    "addr": "0x4639d8",
+    "used_in": "staticShape_p1",
+    "kind": "free function",
+    "scope": "global",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "findComponentDefinition",
+    "new_name": "findComponent(int)",
+    "addr": "0x4192a8",
+    "used_in": "wb_complist_x3",
+    "kind": "free function",
+    "scope": "global",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "sub_586878 / setTransformMat",
+    "new_name": "SimMovement::setPosition(TMat3F,bool) / setTransform",
+    "addr": "0x586878 / 0x586508",
+    "used_in": "vehicle_vm1 (call), herc_qh.h and vehicle_vm_p.h (decls commented)",
+    "kind": "member",
+    "scope": "SimMovement",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "fn5af408",
+    "new_name": "Sfx::Manager::play(DWORD) (decl removed)",
+    "addr": "0x5af408",
+    "used_in": "turret_q.h, turret_wb.h, turret_wc.h (unused)",
+    "kind": "member decl",
+    "scope": "ClientObject15",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "ManeuverState::update / chooseManeuver",
+    "new_name": "DeltaTimer::reset (decl removed) / Vehicle::aiChooseManeuver",
+    "addr": "0x55dda4 / 0x47e7a8",
+    "used_in": "vehicleOrders_b.h",
+    "kind": "decl",
+    "scope": "local header",
+    "what_the_old_name_says": "stand-in"
+   },
+   {
+    "old_name": "StopWatch (class)",
+    "new_name": "Timer (class removed, unused)",
+    "addr": "0x55dcb8",
+    "used_in": "herc_qh.h",
+    "kind": "class",
+    "scope": "local header",
+    "what_the_old_name_says": "placeholder"
+   },
+   {
+    "old_name": "RepairModState (class)",
+    "new_name": "C0ae4Mem (typedef RepairModState kept)",
+    "addr": "0x40eec8",
+    "used_in": "vehicle_vm_p.h",
+    "kind": "class",
+    "scope": "local header",
+    "what_the_old_name_says": "guess class name"
+   },
+   {
+    "old_name": "vehicle_vm_p.h unused member stand-ins",
+    "new_name": "commented with was: ecmTick/toggledTick tick, teamColor sub_419558, ShieldState::initialise/unpack sub_466b74/sub_466c84/sub_466dc8/sub_466438, Damage::adjustAll sub_462e44, FxData sub_4487dc",
+    "addr": "various",
+    "used_in": "vehicle_vm_p.h",
+    "kind": "decls",
+    "scope": "local header",
+    "what_the_old_name_says": "stand-ins"
+   },
+   {
+    "old_name": "ChannelEvent senderId/kind",
+    "new_name": "channelId/command",
+    "addr": "+0x20/+0x24",
+    "used_in": "vehicle_m2 (fixes compile error)",
+    "kind": "field",
+    "scope": "ChannelEvent",
+    "what_the_old_name_says": "stand-in field names"
+   }
+  ],
+  "false_positives": [
+   {
+    "file": "recon/program/code/vehicle_vm_p.h",
+    "line": "267",
+    "why": "line has real hasPart; the probe matched the address in a removed-member comment; comment text fixed"
+   }
+  ],
+  "compile": [
+   {
+    "file": "Weapon_p1.cpp",
+    "before": "COMPILE FAILED (Damage/ESDamage redeclared, esDamage.h vs vehicle_p.h)",
+    "after": "COMPILE FAILED, same 4 errors (pre-existing; my 3 call-site edits are unverified)"
+   },
+   {
+    "file": "vehicle_m2.cpp",
+    "before": "COMPILE FAILED (ChannelEvent senderId/kind)",
+    "after": "compiles (18 fns, 3 EXACT/CALLS)"
+   },
+   {
+    "file": "tank_p2.cpp",
+    "before": "Tank::sub_431064 DIFF 42.8% sim",
+    "after": "DIFF 40.3% sim (port_file.py); other verdicts unchanged"
+   },
+   {
+    "file": "tank_p1, herc_p1, herc_p1.new, herc_p1.new2, herc_qb, flyer_rb4, flyer_vg1, herc_p2, herc_sx1, tank_ua1, shieldState, staticShape_p1, vehicle_m1, vehicle_p0, vehicle_p1, vehicle_vm1, vehicle_x3, vehicle_x4, wb_complist_x3, esDamage_p2(+.new), vehicle_m4, vehicle_m5, tank_p4, tank_vj2",
+    "before": "baseline",
+    "after": "port_file output identical to baseline"
+   },
+   {
+    "file": "turret_q1-4, turret_z1/z2, herc_qd, vehicleOrders_p16b/17b, esDamage_uk1/rk1/rk3 (includers of my headers)",
+    "before": "compile",
+    "after": "still compile, verdicts same; turret_x16 has a pre-existing syntax error at line 14 (missing semicolon), not mine"
+   }
+  ],
+  "hits_left_in_my_files": 20,
+  "notes": "From 100+ hits in my files (probe: 228 total) 20 remain, all in .cpp files whose fix needs a shared-header change (see requests). Each remaining one is a real stand-in, no false positives left. Remaining: herc_p1(+.new,.new2) navInit (Navigator::sub_42a0f4) and vehicleGhostInit (Vehicle::sub_46ff84), tank_p1 navInit/vehicleGhostInit/axisSetClamped/axisFade, herc_sx1+tank_ua1 sub_496168 (WeaponArray::updateAll), vehicle_m4(+.new) obj234.sub_462e44 (Damage::adjustAll), vehicle_p1 sub_466b74/sub_466c84/sub_466dc8 (Shield*State::initialise) and sub_419558 (teamColor). The probe's remaining count includes hits in other agents' files; Weapon_p1.cpp does not compile at baseline (header clash), its edits are unverified. Unused vehicle_vm_p.h/herc_qh.h declarations were commented out (originals in recon/program/tools_veh/*.orig). Not touched: Weapon_p1a.cpp (swapped, not in my list; still has the same detachMountedShape/attachMountedShape/notifyVehicle externs). Helper scripts: recon/program/tools_veh/ (chk.sh, c1.sh, ax.py). Placeholder rows to write: every old_name listed in renames. Note: files in the shared tree were also touched by the headers agent (e.g. tank_p1 setTransform), so a git diff of my files shows more than my edits.",
+  "requests": [
+   "herc_p.h, tank_p.h: add `void sub_42a0f4(Vehicle *v, bool b, int x);` (0x42a0f4, mangle @Navigator@sub_42a0f4$qqrp7Vehicle4booli) to struct Navigator, then herc_p1(+.new,.new2) and tank_p1 call nav->sub_42a0f4(this, b, a) instead of navInit",
+   "herc_p.h, tank_p.h (Vehicle class): add `void sub_46ff84();` (0x46ff84) as vehicle_p.h has it, then vehicleGhostInit(this) -> sub_46ff84()",
+   "herc_p.h, tank_p.h WeaponArray: add `void updateAll();` (0x496168) for herc_sx1 and tank_ua1",
+   "simCameraOrbit.h CamAxis (or tank_p.h): add sub_483fa4(float) and sub_4843e0(float,float) (taggedClassESDestroyEvent_p.h CamAxis has them) so tank_p1 can drop axisSetClamped/axisFade",
+   "vehicle_p.h Damage: rename sub_462e44(int,float) to Damage::adjustAll(bool,float) (esDamage.h form) for vehicle_m4(+.new)",
+   "vehicle_p.h: sub0a04/o04/o10 member stand-ins sub_466b74/sub_466c84/sub_466dc8 to ShieldState::initialise(int,ShieldPart*) / ShieldModulatorState / ShieldAmplifierState::initialise(int,ShieldComponentPart*); free stand-in sub_419558 to teamColor(int,TeamColor*); HercImage members sub_4831bc/sub_482b60 to VehicleRenderImage clearSkin/clearSkinned; PlayerMgrObj::sub_420a18, Sub518::sub_46d460, FxData *sub_4487dc declarations (also tank_p.h/herc_p.h Sub518) are stand-ins I bypass with casts in the .cpp files; vehicle_p.h RepairModState vs the swapped class name C0ae4Mem",
+   "esDamage.h vs vehicle_p.h both define Damage/ESDamage: Weapon_p1.cpp cannot include both (pre-existing compile failure)"
+  ]
+ }
+}

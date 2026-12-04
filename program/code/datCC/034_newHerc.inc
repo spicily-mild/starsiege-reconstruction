@@ -12,10 +12,10 @@
       ((VehicleF *)herc)->techBase = 7;
       switch (argv[2][0])
       {
-         case 'A': case 'a': ((VehicleF *)herc)->techBase = 7; break;
          case 'C': case 'c': ((VehicleF *)herc)->techBase = 1; break;
          case 'H': case 'h': ((VehicleF *)herc)->techBase = 2; break;
          case 'X': case 'x': ((VehicleF *)herc)->techBase = 4; break;
+         case 'A': case 'a': ((VehicleF *)herc)->techBase = 7; break;
       }
       ((VehicleF *)herc)->w6c = 0;
       hercDefs.push_back(herc);

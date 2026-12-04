@@ -51,7 +51,7 @@
 #include <m_mat3.h>
 
 class StaticShape;
-extern int teamIndex(BYTE team);                        // 0x4194c4 (as PlayerManager.cpp: 1, 2, 4, 8 -> 0..3, else -1; GUESS 0.4)
+extern int sub_4194c4(char team);                       // 0x4194c4 (1, 2, 4, 8 -> 0..3, else -1; the name teamHost_p1.cpp defines, swapped; was teamIndex(BYTE) (stand-in), 2026-12-04)
 extern unsigned char hostileMask[4];                       // 0x71e074 (per team index the mask of teams hostile to it: retail 0x4195d4/0x4195f4, PROGRESS_LOG 136th; was teamMask, GUESS 0.5)
 extern char sub_419748(Inspect *insp);                  // 0x419748 (inspector: reads the team selection; another file; GUESS 0.4)
 extern void sub_4196e4(Inspect *insp, int team);       // 0x4196e4 (inspector: writes the team selection; GUESS 0.4)

@@ -15,7 +15,7 @@ namespace SimGui
 class WaitRoomDelegate : public Delegate     // retail RTTI name; members as in PlayerManager_wpmt.cpp
 {
 public:
-   void wr_53de1c(int tag);              // retail 0x53de1c (selects a tab by its tag; GUESS 0.3)
+   void focusControl(int tag);              // retail 0x53de1c (was wr_53de1c (stand-in), 2026-12-04; waitRoomDelegate_p.h)
 };
 };
 
@@ -26,11 +26,11 @@ public:
    bool missionEnded;                    // +0x430 (as PlayerManager_wpmm.cpp's PlayerObjRep; GUESS 0.3)
 };
 
-class Object28e : public SimObject       // object 0x28e of the manager (placeholder names, GUESS 0.1)
+class DustManager : public SimObject       // was Object28e (placeholder, GUESS 0.1), 2026-12-04: the swapped dustManager_p2.cpp has clearPools 0x45c3d0 (object 0x28e)
 {
 public:
-   static Object28e *find(SimManager *manager);   // 0x45bbb8: manager->findObject(0x28e)
-   void fn45c3d0();                               // 0x45c3d0
+   static DustManager *find(SimManager *manager);   // 0x45bbb8: manager->findObject(0x28e)
+   void clearPools();                             // 0x45c3d0 (was fn45c3d0 (stand-in), 2026-12-04; dustManager_p2.cpp)
 };
 
 class PlayerManager : public SimObject
@@ -58,7 +58,7 @@ void PlayerManager::enterWaitRoom()
       canvas->onMessage(NULL, IDGUI_WAIT_ROOM);
       del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    }
-   del->wr_53de1c(IDSTR_TAB_SCOREBOARD);
+   del->focusControl(IDSTR_TAB_SCOREBOARD);
    flag4a5 = true;
    for (SimSetIterator i(manager); *i; ++i)
    {
@@ -66,7 +66,7 @@ void PlayerManager::enterWaitRoom()
       if (vehicle)
          vehicle->missionEnded = true;
    }
-   Object28e *obj = Object28e::find(manager);
+   DustManager *obj = DustManager::find(manager);
    if (obj)
-      obj->fn45c3d0();
+      obj->clearPools();
 }

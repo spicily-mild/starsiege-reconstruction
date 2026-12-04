@@ -135,13 +135,13 @@ const char *StaticShape::callFn(int argc, char **fnp, ...)
 }
 
 extern bool ssMatsReady;                    // 0x6c581c (GUESS 0.2: the static material table below is built)
-extern void ssMatsInit();                   // 0x4639d8 (GUESS 0.2)
+void initDamageMaterials();                  // 0x4639d8 (was the stand-in ssMatsInit, 2026-12-04; esDamage_uk1.cpp)
 extern TS::Material ssMats[];               // 0x71f304 (GUESS 0.2: 0x4c-byte entries)
 
 inline TS::Material &ssMat(int slot)       // GUESS (0.2): the table builds itself on first use
 {
    if (!ssMatsReady)
-      ssMatsInit();
+      initDamageMaterials();
    return ssMats[slot];
 }
 
@@ -152,7 +152,7 @@ void StaticShape::initNode(int slot)
    {
       int idx = nodeIndex;
       if (!ssMatsReady)
-         ssMatsInit();
+         initDamageMaterials();
       TS::MaterialList &ml = shapeInst->altMats;
       const TS::Material &src = ssMats[slot];
       ml.setMaterial(idx, src);

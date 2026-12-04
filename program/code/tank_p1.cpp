@@ -43,7 +43,7 @@ VehicleDef *Tank::findDef(int id)
    return 0;
 }
 
-extern void axisReset(Axis *axis, float a, float b);          // 0x4843b0 (GUESS 0.2)
+// was extern void axisReset(Axis *axis, float a, float b);          // 0x4843b0 (GUESS 0.2)   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 
 // 0x42ea8c: clear the state (GUESS name; called by both constructors; the last step is recalcMass)
 void Tank::reset()
@@ -57,9 +57,9 @@ void Tank::reset()
    unk4f0 = unk4f4 = unkC98 = unk500 = unk9b4 = 0.0f;
    unkC8c = unk4f8 = 0.0f;
    if (axisB)
-      axisReset(axisB, 0.0f, 0.25f);
+      ((CamAxis *)axisB)->sub_4843b0(0.0f, 0.25f);
    if (axisA)
-      axisReset(axisA, 0.0f, 0.25f);
+      ((CamAxis *)axisA)->sub_4843b0(0.0f, 0.25f);
    unkCa4 = 0;
    unk504 = 0;
    memset(&flagC3c, 0, 0x18);
@@ -79,7 +79,7 @@ void Tank::reset()
    unk4f4 = 0;
    TMat3F tm;
    tm.identity();
-   setTransformMat(&tm);
+   setTransform(tm);   // 0x586508 SimMovement::setTransform (was the stand-in setTransformMat(&tm), 2026-12-04)
    unkC98 = unk500 = unk9b4 = unkCa4 = 0.0f;
    unkC9c = unkCa0 = unkC90 = 0.0f;
    unk9b0 = unk9ac = 1.0f;
@@ -367,7 +367,8 @@ bool Tank::processEvent(const SimEvent *ev)
 
 extern void vehicleBaseInit(Vehicle *v);                    // 0x468078 (Vehicle::initialize base part, GUESS 0.2)
 extern void navInit(Navigator *nav, Vehicle *v, bool a, float b);   // 0x42a0f4 (Navigator, GUESS 0.2)
-extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail
+// was extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
+const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (the real name and signature, vehicleOrders.h / vehicle_p1d.cpp; was the stand-in vehicleEvent, 2026-12-04)
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
 extern void vehicleGhostInit(Vehicle *v);                   // 0x46ff84 (GUESS 0.2)
 extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0 (GUESS 0.2)
@@ -387,9 +388,9 @@ void Tank::initialize()
    unk4f0 = unk4f4 = unkC98 = unk500 = unk9b4 = 0.0f;
    unkC8c = unk4f8 = 0.0f;
    if (axisB)
-      axisReset(axisB, 0.0f, 0.25f);
+      ((CamAxis *)axisB)->sub_4843b0(0.0f, 0.25f);
    if (axisA)
-      axisReset(axisA, 0.0f, 0.25f);
+      ((CamAxis *)axisA)->sub_4843b0(0.0f, 0.25f);
    unkCa4 = 0;
    unk504 = 0;
    sub_432790();
@@ -399,8 +400,8 @@ void Tank::initialize()
       if (unk42c != -1)
          vehicleServerInit(this);
       sub_43579c();
-      vehicleEvent(this, 2, scriptA, idString);
-      vehicleEvent(this, 2, scriptB, idString);
+      executeVehicleScript(this, 2, (char **)(scriptA), idString);
+      executeVehicleScript(this, 2, (char **)(scriptB), idString);
    }
    else if (isFlagged())
    {
@@ -551,7 +552,7 @@ void Tank::inspectWrite(Inspect *insp)
 
 extern void axisSet(Axis *axis, int device, float value);   // 0x483d68 (GUESS 0.2)
 extern void axisSetClamped(Axis *axis, float value);        // 0x483fa4 (GUESS 0.2)
-extern void axisClear(Axis *axis);                          // 0x484428 (GUESS 0.2)
+// was extern void axisClear(Axis *axis);                          // 0x484428 (GUESS 0.2)   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 extern void axisFade(Axis *axis, float a, float b);         // 0x4843e0 (GUESS 0.2)
 extern bool throttleReverse;                                // 0x6c5b10 (GUESS 0.2)
 
@@ -577,7 +578,7 @@ bool Tank::onSimActionEvent(const SimActionEvent *ev)
             axisSet(axisA, ev->device, v);
          }
          else
-            axisClear(axisA);
+            ((CamAxis *)axisA)->sub_484428();
       }
       break;
    case 0x7a12e:
@@ -588,8 +589,8 @@ bool Tank::onSimActionEvent(const SimActionEvent *ev)
    case 0x7a133:
       if (powered)
       {
-         axisClear(axisB);
-         axisClear(axisA);
+         ((CamAxis *)axisB)->sub_484428();
+         ((CamAxis *)axisA)->sub_484428();
       }
       break;
    case 0x7a12a:

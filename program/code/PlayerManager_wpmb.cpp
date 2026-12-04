@@ -10,12 +10,12 @@
 
 // reconstruction (retail 1.000, 0x41b68c): the member at ClientRep+0xcc is {count, strings}; 0x41b68c deletes each string
 // and the array. The same pair is PlayerManager_wip.cpp's scoreColumns at +0xd0. Names: GUESS (0.4).
-struct ScoreColumns
+struct ScoreRep     // was ScoreColumns (GUESS 0.4), 2026-12-04: the swapped definition of 0x41b68c is @ScoreRep@free (PlayerManager_pa.cpp); only the first 8 B are declared here
 {
    int count;                            // +0
    char **strings;                       // +4
-   void clear();                         // 0x41b68c
-   ~ScoreColumns() { clear(); }
+   void free();                          // 0x41b68c (was clear (stand-in), 2026-12-04)
+   ~ScoreRep() { free(); }
 };
 
 struct ClientRep
@@ -27,7 +27,7 @@ struct ClientRep
    char padB0[0xbc - 0xb0];
    SimObject *playerObj;                 // +0xbc  (0x41d61c deletes it; 0x41d794 searches by it). GUESS (0.4)
    char padC0[0xcc - 0xc0];
-   ScoreColumns scoreColumns;            // +0xcc
+   ScoreRep scoreColumns;            // +0xcc
    int scoreSequence;                    // +0xd4
    int lastScoreSequence;                // +0xd8
    int unknownDC;                        // +0xdc
@@ -54,10 +54,10 @@ public:
 };
 
 // reconstruction (retail 1.000, 0x477ac8): called on ClientRep+0xbc before deleteObject. Name: GUESS (0.2).
-class PlayerObj : public SimObject
+class Vehicle : public SimObject   // was PlayerObj (GUESS 0.2), 2026-12-04: 0x477ac8 is Vehicle::sub_477ac8 (vehicle_p0a.cpp)
 {
 public:
-   void unlink();                        // 0x477ac8
+   void sub_477ac8();                    // 0x477ac8 (was unlink (stand-in), 2026-12-04)
 };
 
 class PlayerManager : public SimObject
@@ -72,7 +72,7 @@ public:
    ClientRep *findClient(SimObject *obj);              // 0x41d794  GUESS (0.4)
    ClientRep *findClient(const char *name);            // 0x41d7cc  GUESS (0.5)
    void sendReady(bool ready);                         // 0x41d818  GUESS (0.4)
-   void resetUnknownA8();                              // 0x41d98c  GUESS (0.2)
+   void resetKills();                                  // 0x41d98c (was resetUnknownA8 (GUESS 0.2), 2026-12-04: swapped as PlayerManager::resetKills)
 };
 
 // reconstruction (retail 1.000, 0x41d54c): copies the name (63 chars), and while a player of that name exists appends
@@ -117,7 +117,7 @@ void PlayerManager::removeClient(int id)
          }
          if ((*i)->playerObj)
          {
-            ((PlayerObj *) (*i)->playerObj)->unlink();
+            ((Vehicle *) (*i)->playerObj)->sub_477ac8();
             (*i)->playerObj->deleteObject();
          }
          delete *i;
@@ -172,7 +172,7 @@ void PlayerManager::sendReady(bool ready)
    }
 }
 
-void PlayerManager::resetUnknownA8()
+void PlayerManager::resetKills()
 {
    for (int i = 0; i < clients.size(); i++)
    {

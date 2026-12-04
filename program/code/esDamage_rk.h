@@ -23,7 +23,7 @@ class CMDConsole;
 
 #include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
 struct DamageSource;
-DamageSource *sub_4487dc(int id);   // 0x4487dc (a lookup in a global table of profiles by id; GUESS)
+// was DamageSource *sub_4487dc(int id);   // (stand-in, 2026-12-04; Projectile::findDef)   // 0x4487dc (a lookup in a global table of profiles by id; GUESS)
 
 // the owner object a profile points at: +0x70 is its shape (retail reads it at 0x462b94, 0x462d84)
 struct DamageShapeOwner

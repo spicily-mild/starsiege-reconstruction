@@ -4,7 +4,7 @@ if (clientManager)
    void *dust = findDustManager(clientManager);
    if (dust)
    {
-      flushDust(dust);
+      ((DustManager *) dust)->clearPools();   // was flushDust (stand-in), 2026-12-04
       return "true";
    }
    globalConsole->printf("flushDustManager: could not locate dust manager");

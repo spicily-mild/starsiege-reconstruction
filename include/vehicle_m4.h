@@ -23,5 +23,5 @@ struct ClientObj { char pad[0x9e0]; Net::GhostManager *gm; };
 struct ContactEvent : public SimEvent { char add; char pad21[3]; Vehicle *other; };   // +0x20, +0x24
 // a trigger-like event (0x46c4d0; veh9 GUESS 0.2): a kind and a value
 struct TriggerEvent : public SimEvent { int kind; float value; };   // +0x20, +0x24
-WeaponData *sub_49839c(int id);            // 0x49839c (as vehicle_p1.cpp: GUESS 0.3, the weapon data of a weapon id)
+WeaponData *findWeaponData(int id);        // 0x49839c (the weapon data of a weapon id; the name weaponArray_p4.cpp defines, swapped; was sub_49839c (stand-in), 2026-12-04)
 #endif

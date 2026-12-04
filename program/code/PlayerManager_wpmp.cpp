@@ -58,11 +58,11 @@
 
 int __cdecl stricmp(const char *, const char *);   // retail 0x671af8 (program/code/stdlib.asm in Tribes)
 
-extern void broadcastMessage(SimManager *manager, int channel, int a, const char *msg, int b, int c);   // 0x41b59c (GUESS 0.2)
-extern void broadcastSound(SimManager *manager, int channel, int a, const char *msg, int sound);       // 0x41b5d8 (GUESS 0.2)
+extern void chat41b59cSendDelayed(SimManager *manager, int sender, int target, const char *text, int x2, float delay);   // 0x41b59c, as chatHelpers_41b59c.cpp (was broadcastMessage (GUESS 0.2), 2026-12-04)
+extern void chat41b5d8SendB(SimManager *manager, int sender, int target, const char *text, int x2);       // 0x41b5d8, as chatHelpers_41b59c.cpp (was broadcastSound (GUESS 0.2), 2026-12-04)
 extern void censorString(char *text);    // 0x5596a4 ($pref::ChatCensor; in the chat file; GUESS 0.3)
-extern void setGuiFlags(bool a, bool b); // 0x509350 (GUESS 0.1)
-extern void fn55ac80();                  // 0x55ac80
+namespace SimGui { extern void hudSetMode(bool a, bool b); }   // 0x509350 (hudManager.cpp; was the free stand-in setGuiFlags (GUESS 0.1), 2026-12-04)
+extern void stopShellMusic();                // 0x55ac80 (cdAudio.cpp; was fn55ac80 (stand-in), 2026-12-04)
 extern void exitToShell(bool abortCampaign);   // 0x53b7ec (playDelegate_p.h; was the stand-in closeDialog53b7ec)
 
 extern bool gFlag_74d85c;                // retail 0x74d85c (another file's global; GUESS 0.1, as in PlayerManager_wpmc.cpp)
@@ -126,17 +126,17 @@ public:
    void setTeam(BYTE t) { team = t; setMaskBits(2); }
    void setUnknown42c(int v) { unknown42c = v; }
    void clearAIUnknown() { ai->unknownA4 = 0; }
-   void unlink();                        // 0x477ac8
+   void sub_477ac8();                    // 0x477ac8 (was unlink (stand-in), 2026-12-04)
    void update4692dc();                  // 0x4692dc
-   void unknown47b0a8(int value);        // 0x47b0a8
-   void fn4793c4();                      // 0x4793c4
+   void setPilotId(int value);           // 0x47b0a8 (was unknown47b0a8 (stand-in), 2026-12-04; vehicle_p2ha.cpp)
+   void sub_4793c4();                    // 0x4793c4 (was fn4793c4 (stand-in), 2026-12-04; vehicle_p1e.cpp)
 };
 extern Vehicle *loadVehicleFromMemory(int size, const void *data);   // 0x467da0 (retail name)
 
-class PlayerPSC : public SimObject
+class J11A419a58 : public SimObject   // was PlayerPSC (GUESS), 2026-12-04: the swapped twin recon/twins/int/code/J11A419a58_419a58.cpp
 {
 public:
-   void setControlObject(Vehicle *obj);  // 0x419a58 (GUESS 0.3)
+   void setNotifyObject(SimObject *obj);  // 0x419a58 (was setControlObject (GUESS 0.3), 2026-12-04)
 };
 
 class GhostManagerStub : public SimObject
@@ -161,10 +161,10 @@ public:
 class CDAudio : public SimObject         // retail RTTI: CDAudio 136 B
 {
 public:
-   void play(int count, const int *tracks);   // 0x55a69c
+   void playTracks(int count, const unsigned long *tracks);   // 0x55a69c (was play (stand-in), 2026-12-04; cdAudio.cpp)
    virtual void stop();                  // vtable +0x64
-   void fn55a7d4();                      // 0x55a7d4
-   void fn55a7bc();                      // 0x55a7bc
+   void stopFaded();                     // 0x55a7d4 (was fn55a7d4 (stand-in), 2026-12-04)
+   void clearPlaylist();                 // 0x55a7bc (was fn55a7bc (stand-in), 2026-12-04)
 };
 
 namespace SimGui
@@ -186,7 +186,7 @@ struct ClientRep
    bool flagB8;                          // +0xb8
    Vehicle *playerObj;                   // +0xbc
    int unknownC0;                        // +0xc0
-   PlayerPSC *psc;                       // +0xc4
+   J11A419a58 *psc;                       // +0xc4
    bool ready;                           // +0xc8
    ScoreRep score;                       // +0xcc
    int lastScoreSequence;                // +0xd8
@@ -316,7 +316,7 @@ public:
    void sendScoreBoard(int id);          // 0x41c248
    void onScoreEvent(const ScoreRowInfoEvent *ev);       // 0x41c2f8
    void sendScores(int id);              // 0x41c340
-   void sendEvent461(int id);            // 0x41c460
+   void sendScoreInfoRequest(int id);   // 0x41c460 (was sendEvent461 (GUESS), 2026-12-04; PlayerManager_pa.cpp)
    void onScoreBoardEvent(const ScoreColumnInfoEvent *ev);   // 0x41ca2c
    void makeUniqueName(const char *name, char *out);   // 0x41d54c
    ClientRep *findClient(int id);        // 0x41d760
@@ -353,9 +353,9 @@ bool PlayerManager::processEvent(const SimEvent *event)
             case 0xe:
             {
                char path[256];
-               setGuiFlags(true, false);
+               SimGui::hudSetMode(true, false);
                SimResource::get(manager)->getFullPath(gMissionBriefInfo->debriefCinematic, path);
-               fn55ac80();
+               stopShellMusic();
                Console->setVariable("$temp", path);
                Console->setBoolVariable("$Gui::playingPreDebriefCin", true);
                Console->evaluate("playDemo($temp);", true);
@@ -380,7 +380,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                if (flag4a5)
                {
                   flag4a5 = false;
-                  sendEvent461(0);
+                  sendScoreInfoRequest(0);
                }
                break;
             case 5:
@@ -412,7 +412,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                   char buf[256];
                   const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_END_WARN);
                   sprintf(buf, fmt, 60);
-                  broadcastSound(manager, 0xf, 0, buf, IDCV_60SEC_WARN);
+                  chat41b5d8SendB(manager, 0xf, 0, buf, IDCV_60SEC_WARN);
                }
                break;
             case 2:
@@ -421,7 +421,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                   char buf[256];
                   const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_END_WARN);
                   sprintf(buf, fmt, 30);
-                  broadcastSound(manager, 0xf, 0, buf, IDCV_30SEC_WARN);
+                  chat41b5d8SendB(manager, 0xf, 0, buf, IDCV_30SEC_WARN);
                }
                break;
             case 4:
@@ -474,7 +474,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             char buf[256];
             const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_JOINED);
             sprintf(buf, fmt, rep->name);
-            broadcastMessage(manager, manager->getId(), 0, buf, 0, 0);
+            chat41b59cSendDelayed(manager, manager->getId(), 0, buf, 0, 0.0f);
          }
          wait_42055c(rep->id);
          break;
@@ -488,7 +488,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                char buf[256];
                const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_LEFT);
                sprintf(buf, fmt, (*i)->name);
-               broadcastMessage(manager, manager->getId(), 0, buf, 0, 0);
+               chat41b59cSendDelayed(manager, manager->getId(), 0, buf, 0, 0.0f);
                delete *i;
                clients.erase(i);
                break;
@@ -588,7 +588,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
          for (int i = 0; i < clients.size(); i++)
             if (clients[i]->id == ev->playerId && clients[i]->playerObj)
             {
-               clients[i]->playerObj->unlink();
+               clients[i]->playerObj->sub_477ac8();
                clearNotify(clients[i]->playerObj);
                manager->unregisterObject(clients[i]->playerObj);
                delete clients[i]->playerObj;
@@ -622,7 +622,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             ClientRep *rep = findClient(ev->sourceId);
             if (rep->playerObj)
             {
-               rep->playerObj->unlink();
+               rep->playerObj->sub_477ac8();
                clearNotify(rep->playerObj);
                manager->unregisterObject(rep->playerObj);
                delete rep->playerObj;
@@ -646,9 +646,9 @@ bool PlayerManager::processEvent(const SimEvent *event)
                   vehicle->setUnknown42c(!gFlag_74d85c ? ev->vehicleId : 0);
                   rep->playerObj = vehicle;
                   manager->addObject(vehicle);
-                  rep->psc->setControlObject(vehicle);
+                  rep->psc->setNotifyObject(vehicle);
                   deleteNotify(vehicle);
-                  vehicle->unknown47b0a8(-1);
+                  vehicle->setPilotId(-1);
                   if (gFlag_74d85c)
                   {
                      SimGroup *squad = dynamic_cast<SimGroup *>(manager->findObject("PlayerSquad"));
@@ -674,7 +674,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                            mate->setTeam(rep->team);
                            mate->update4692dc();
                            mate->setUnknown42c(0);
-                           mate->unknown47b0a8(squadDefs[i]->aiData);
+                           mate->setPilotId(squadDefs[i]->aiData);
                            mate->assignName(names[i]);
                            mate->unknown20d = true;
                            squadmates.push_back(mate);
@@ -685,7 +685,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                      Console->evaluate("order(\"PlayerSquad\", Formation, delta);", false);
                      for (int j = 0; j < squadmates.size(); j++)
                      {
-                        squadmates[j]->fn4793c4();
+                        squadmates[j]->sub_4793c4();
                         squadmates[j]->clearAIUnknown();
                      }
                   }
@@ -786,10 +786,10 @@ bool PlayerManager::processEvent(const SimEvent *event)
             if (cd)
                switch (ev->command)
                {
-                  case 0: cd->play(ev->count, ev->ids); break;
+                  case 0: cd->playTracks(ev->count, (const unsigned long *) ev->ids); break;
                   case 1: cd->stop(); break;
-                  case 2: cd->fn55a7d4(); break;
-                  case 3: cd->fn55a7bc(); break;
+                  case 2: cd->stopFaded(); break;
+                  case 3: cd->clearPlaylist(); break;
                }
          }
          break;

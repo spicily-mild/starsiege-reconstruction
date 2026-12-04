@@ -6,7 +6,8 @@
 #include "simCameraOrbit.h"      // CamAxis
 
 extern void vehicleBaseInit(Vehicle *v);                    // 0x468078 (as tank_p1.cpp)
-extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c
+// was extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
+const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (the real name and signature, vehicleOrders.h / vehicle_p1d.cpp; was the stand-in vehicleEvent, 2026-12-04)
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0
 extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0
 
@@ -38,8 +39,8 @@ void Flyer::initialize()
       if (unk42c != -1)
          vehicleServerInit(this);
       sub_4404ac();
-      vehicleEvent(this, 2, (const char *) &scr33c, idString);
-      vehicleEvent(this, 2, (const char *) &scr344, idString);
+      executeVehicleScript(this, 2, (char **)((const char *) &scr33c), idString);
+      executeVehicleScript(this, 2, (char **)((const char *) &scr344), idString);
    }
    else if (isFlagged())
    {

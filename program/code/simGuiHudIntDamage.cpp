@@ -19,6 +19,7 @@
 #include "PlayerManager.h"
 #include "simGuiHud2.h"
 #include "simTagDictionary.h"
+#include "soundFX.h"     // Sfx::Manager::play 0x5af408
 #include "simAction.h"   // ".sae": retail 0x6ded95, first literal of the file's _DATA (default argument)
 #include "grdBlock.h"    // ".dtb" 0x6ded99
 #include "grdFile.h"     // ".dtf" 0x6ded9d
@@ -29,9 +30,9 @@ namespace SimGui
 extern bool hudChatShowAlways;          // 0x6dc6f4 (GUESS 0.2)
 extern bool hudChatShowOverride;        // 0x6dc6f5 (GUESS 0.2)
 extern BYTE hostileMask[4];           // 0x71e074 (PlayerManager.cpp)
-extern int teamIndex(BYTE team);        // 0x4194c4
+extern int sub_4194c4(BYTE team);      // 0x4194c4 (teamHost_p1.cpp; was teamIndex (stand-in), 2026-12-04)
 extern void setFontSet(TextFormat *t, Int32 tag);   // 0x4c4624 (GUESS 0.3: picks the font set holding tag, loads its 7 fonts)
-extern void playHudSound(SimObject *o, Int32 tag);  // 0x5af408 (GUESS 0.2)
+// was extern void playHudSound(SimObject *o, Int32 tag) (stand-in, 0x5af408): now Sfx::Manager::play(DWORD) (soundFX.h), 2026-12-04
 static float lastScrollTime = 0;                      // 0x6ded90 (initialised: it sits in retail _DATA, first item of the file)
 
 // 0x5246b8
@@ -282,7 +283,7 @@ void HudMtrChatRecieve::addLine(HudChatMsg *msg, bool sound)
          if (team == 0 || mask == 0)
             hostile = false;
          else
-            hostile = (hostileMask[teamIndex(team)] & mask) != 0;
+            hostile = (hostileMask[sub_4194c4(team)] & mask) != 0;
          if (hostile)
             strcpy(buf, "<F5>");
       }
@@ -309,7 +310,7 @@ void HudMtrChatRecieve::addLine(HudChatMsg *msg, bool sound)
    {
       SimObject *o = manager->findObject(0x15);
       if (o)
-         playHudSound(o, 0x70ac8);
+         ((Sfx::Manager *) o)->play((DWORD) 0x70ac8);
    }
 }
 

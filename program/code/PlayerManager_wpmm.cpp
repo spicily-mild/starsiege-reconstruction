@@ -89,7 +89,7 @@ public:
    ClientRep *findClient(int id);        // 0x41d760 (52 B), name from Tribes' PlayerManager::findClient GUESS (0.6)
    void missionStart(int id);            // 0x41cac8
    void missionReset();                  // 0x41d86c
-   void clientReset(int id);             // 0x41c340, name GUESS (0.2)
+   void sendScores(int id);              // 0x41c340 (was clientReset (GUESS 0.2), 2026-12-04; PlayerManager_pa.cpp)
    void missionEnd();                    // 0x41dbd4
    void cycleToNextMission();            // 0x41de4c (name from the project's tables)
 };
@@ -185,7 +185,7 @@ void PlayerManager::missionEnd()
    {
       ClientRep *cl = clients[i];
       cl->unknownB0 = 0;
-      clientReset(cl->id);
+      sendScores(cl->id);
       SimMessageEvent *ev = new SimMessageEvent;
       ev->flags |= SimEvent::Guaranteed;
       ev->flags |= SimEvent::Ordered;

@@ -185,7 +185,7 @@ void HostDelegate::startServer()
    char name[256];
    int errors;
    Console->evaluate("guiLoad(\"Loading.gui\");", true, 0, 0);
-   dismissLoading_4022d4();
+   clearObject3();
    Console->setBoolVariable("$Gui::ServerCreated", false);
    Console->setVariable("$Gui::OnErrScreen", "GuiLoadContentCtrl(simCanvas,\"Host.gui\");");
    Console->setIntVariable("$Gui::OnExitWaitRoom", 0x186ad);
@@ -279,7 +279,7 @@ void HostDelegate::buildVehicleButtons()
             defs[i]->allowed = true;
          }
       }
-      sortRecords(entries.address(), entries.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(entries.address(), entries.size(), sizeof(NamedEntry), compareNames);
       for (i = 0; i < entries.size(); i++)
       {
          GuiButton *b = new GuiButton;
@@ -320,7 +320,7 @@ void HostDelegate::buildWeaponButtons()
             defs[i]->allowed = true;
          }
       }
-      sortRecords(entries.address(), entries.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(entries.address(), entries.size(), sizeof(NamedEntry), compareNames);
       i = 0;
       while (i < entries.size())
       {
@@ -381,13 +381,13 @@ void HostDelegate::buildItemButtons()
          else
             listF.push_back(e);
       }
-      sortRecords(listA.address(), listA.size(), sizeof(NamedEntry), compareNames);
-      sortRecords(listB.address(), listB.size(), sizeof(NamedEntry), compareNames);
-      sortRecords(listC.address(), listC.size(), sizeof(NamedEntry), compareNames);
-      sortRecords(listD.address(), listD.size(), sizeof(NamedEntry), compareNames);
-      sortRecords(listE.address(), listE.size(), sizeof(NamedEntry), compareNames);
-      sortRecords(listF.address(), listG.size(), sizeof(NamedEntry), compareNames);   // retail sorts F's array with G's count (and never sorts G)
-      sortRecords(listF.address(), listF.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(listA.address(), listA.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(listB.address(), listB.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(listC.address(), listC.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(listD.address(), listD.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(listE.address(), listE.size(), sizeof(NamedEntry), compareNames);
+      m_qsort(listF.address(), listG.size(), sizeof(NamedEntry), compareNames);   // retail sorts F's array with G's count (and never sorts G)
+      m_qsort(listF.address(), listF.size(), sizeof(NamedEntry), compareNames);
       {
          SimpleText *head = new SimpleText;
          manager->addObject(head);

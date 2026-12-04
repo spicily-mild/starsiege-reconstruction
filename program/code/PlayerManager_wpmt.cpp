@@ -90,7 +90,7 @@ extern SquadSlot *gSquadSlots[4];        // retail 0x74c2cc
 class Vehicle : public SimObject    // dynamic_cast target; retail type descriptor 0x40764c is Vehicle (RTTI; real base SimMovement)
 {
 public:
-   void squad_47826c();                  // retail 0x47826c
+   void sub_47826c();                    // retail 0x47826c (was squad_47826c (stand-in), 2026-12-04; vehicle_p1c.cpp)
 };
 class SquadTable                         // object at retail 0x74c16c
 {
@@ -109,14 +109,14 @@ namespace SimGui
 class WaitRoomDelegate : public Delegate
 {
 public:
-   void wr_53de1c(int tag);              // retail 0x53de1c
-   void wr_53def4(int id, int state);    // retail 0x53def4
-   void wr_53e040(int id);               // retail 0x53e040
-   void wr_53e0c0(int id);               // retail 0x53e0c0
-   void wr_53e130(int id);               // retail 0x53e130
-   void wr_53e188(int id);               // retail 0x53e188
-   void wr_53e1d0();                     // retail 0x53e1d0
-   void wr_53e1ec(void *data);           // retail 0x53e1ec
+   void focusControl(int tag);              // retail 0x53de1c (was wr_53de1c (stand-in), 2026-12-04; waitRoomDelegate_p.h)
+   void checkVehicleAllowed(int id, int state);    // retail 0x53def4 (was wr_53def4, 2026-12-04)
+   void setTabA(int id);  // retail 0x53e040 (was wr_53e040, 2026-12-04)
+   void setTabB(int id);  // retail 0x53e0c0 (was wr_53e0c0, 2026-12-04)
+   void setTabC(int id);  // retail 0x53e130 (was wr_53e130, 2026-12-04)
+   void setTabD(int id);  // retail 0x53e188 (was wr_53e188, 2026-12-04)
+   void setTabE();  // retail 0x53e1d0 (was wr_53e1d0, 2026-12-04)
+   void setHelpTagText(const char *text);   // retail 0x53e1ec (was wr_53e1ec (stand-in) with void *, 2026-12-04)
 };
 };
 
@@ -171,7 +171,7 @@ void PlayerManager::refreshSquad()
          Vehicle *vehicle = dynamic_cast<Vehicle *>(serverManager->findObject(names[i]));
          if (vehicle)
          {
-            vehicle->squad_47826c();
+            vehicle->sub_47826c();
             gSquadTable.set(i, vehicle);
          }
          else
@@ -224,12 +224,12 @@ void PlayerManager::wait_4203f0(int id, int state)
       Console->evaluate("GoToShellRes();");
       canvas->onMessage(NULL, 0x186b3);
       del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
-      del->wr_53de1c(0x1fcd7);
+      del->focusControl(0x1fcd7);
    }
    if (del)
    {
-      del->wr_53def4(id, state);
-      del->wr_53e040(id);
+      del->checkVehicleAllowed(id, state);
+      del->setTabA(id);
    }
 }
 
@@ -242,7 +242,7 @@ void PlayerManager::wait_4204f0(int id)
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e040(id);
+      del->setTabA(id);
 }
 
 void PlayerManager::wait_42055c(int id)
@@ -253,8 +253,8 @@ void PlayerManager::wait_42055c(int id)
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
    {
-      del->wr_53e0c0(id);
-      del->wr_53e188(id);
+      del->setTabB(id);
+      del->setTabD(id);
    }
 }
 
@@ -265,7 +265,7 @@ void PlayerManager::wait_4205d4(int id)
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e130(id);
+      del->setTabC(id);
 }
 
 void PlayerManager::wait_420640(int id)
@@ -275,7 +275,7 @@ void PlayerManager::wait_420640(int id)
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e188(id);
+      del->setTabD(id);
 }
 
 void PlayerManager::wait_4206ac()
@@ -285,7 +285,7 @@ void PlayerManager::wait_4206ac()
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e1d0();
+      del->setTabE();
 }
 
 void PlayerManager::wait_420710()
@@ -295,7 +295,7 @@ void PlayerManager::wait_420710()
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    SimGui::WaitRoomDelegate *del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
    if (del)
-      del->wr_53e1ec(data58);
+      del->setHelpTagText((const char *) data58);
 }
 
 // reconstruction (retail 1.000, 0x420d6c): name GUESS 0.4 (console listing of the players)

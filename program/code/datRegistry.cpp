@@ -12,6 +12,7 @@
 //  - data: "cannot override block of different types with same name" (0x6e835b) and the empty string "" at 0x6e8393, ending on the dword
 //    0x6e8394 where the next file's default-argument texts (.dtb .dtf .sae) start.
 // Layout of DatRegistry: datRegistry_p.h. Member names are guesses (0.4).
+#include "scanXEntry_p.h"              // ScanXEntry 0x52c4c8 (type 0; scanXEntry.cpp includes both)
 #include "datRegistry_p.h"
 #include <string.h>
 
@@ -86,7 +87,7 @@ DynDataObject *datRegistry_newObject(DatRegistry *reg, int type)
 {
    switch(type)
    {
-      case 0: return (DynDataObject *) new Type0Obj;
+      case 0: return (DynDataObject *) new ScanXEntry;   // 0x52c4c8 (was the stand-in Type0Obj, 2026-12-04)
       case 1: return (DynDataObject *) new Type1Obj;
       case 2: return (DynDataObject *) new Type2Obj;
       case 3: return (DynDataObject *) new Type3Obj;

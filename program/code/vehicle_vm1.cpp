@@ -79,7 +79,7 @@ void Vehicle::placeAtNavigatorClear()
       list.clear();
       getImageList(xform.p, &list);
    }
-   sub_586878(xform, true);
+   setPosition(xform, true);   // was sub_586878 (stand-in for SimMovement::setPosition), 2026-12-04
    collisionMask |= 2;
    nav->sub_4260cc();
 }

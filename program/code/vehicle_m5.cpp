@@ -228,7 +228,7 @@ void sub_468e78(Vehicle *v)
 // 0x4690b8 (GUESS 0.2): the marker the selected id names
 NavMarker *Vehicle::sub_4690b8()
 {
-   return sub_488b1c(markerId620, manager);
+   return (NavMarker *) ESNavMarker::findEnabled(markerId620, manager);
 }
 
 // 0x4690c8 (GUESS 0.2): releases the selected marker and selects the next one of the team's list
@@ -255,7 +255,7 @@ void Vehicle::sub_469130(int id)
    NavMarker *n = sub_4690b8();
    if (n)
       sub_4885a8(n, 0);
-   n = sub_488b1c(id, manager);
+   n = (NavMarker *) ESNavMarker::findEnabled(id, manager);
    if (n)
       markerId620 = n->index198;
    else
@@ -273,7 +273,7 @@ Vector<NavInfo> *Vehicle::sub_469174(bool refresh)
    while (id > prev)
    {
       prev = id;
-      NavMarker *n = sub_488b1c(prev, manager);
+      NavMarker *n = (NavMarker *) ESNavMarker::findEnabled(prev, manager);
       if (n)
       {
          Vector<NavInfo> *v = &markers624;
@@ -318,9 +318,9 @@ void Vehicle::sub_4692dc()
          char buf[0x50];
          sprintf(buf, "%s ", text);
          strncpy(buf + len + 1, name, 0x50 - (len + 2));
-         sub_488e58(markerB1c, buf);
-         sub_488ed0(markerB1c, sub_4194f0(unk428));
-         sub_488ee0(markerB1c, unk428);
+         ((ESNavMarker *)markerB1c)->setLabel(buf);
+         ((ESNavMarker *)markerB1c)->setNavType(sub_4194f0(unk428));
+         ((ESNavMarker *)markerB1c)->setTeamMask(unk428);
       }
    }
 }

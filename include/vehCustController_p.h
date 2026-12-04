@@ -80,7 +80,7 @@ extern SaveGame::Inventory labInventory;                // retail 0x720d64 (file
 
 // ---- helper functions of other files (names GUESSES; the vehicleLab_* ones are SaveGame.h's: its callers must find them under these names)
 CompRec *findComponent(int id);               // 0x4192a8 (component record by id; +0x10 = tech level)
-WeaponData *sub_49839c(int id);               // 0x49839c (weapon data by id; +4 = level in this file's use)
+WeaponData *findWeaponData(int id);           // 0x49839c (weapon data by id; +4 = level in this file's use; the name weaponArray_p4.cpp defines, swapped; was sub_49839c (stand-in), 2026-12-04)
 struct LabWeaponView { int id; int level; char pad08[0x94 - 8]; unsigned mask94; char pad98[0x178 - 0x98]; char avail178; };   // what 0x4eeb04 and 0x4eedb4 read of a weapon data record
 struct LabCompView { char pad00[0x10]; int level; unsigned mask14; char pad18[0xb0 - 0x18]; char avail; };   // what 0x4eedb4 reads of a component record (+0x10 level, +0x14 type mask, +0xb0 available)
 struct LabVehDefView { char pad00[0x64]; int level; char pad68[0x17c - 0x68]; char avail17c; };   // what 0x4ef76c reads of a vehicle definition
@@ -96,7 +96,7 @@ public:
    Vector<LabPlayerRep *> clients;       // +0x468
    LabPlayerRep *findClient(int id);     // 0x41d760
 };
-int persistSaveFile(SimObject *obj, const char *file, int flag);   // 0x564f78 (GUESS name: writes an object to a file, 0 = done)
+// 0x564f78 is Persistent::Base::fileStore(const char *, int) const (persist.cpp, swapped): obj->fileStore(file, 0), 0 = done; was int persistSaveFile(SimObject *, const char *, int) (stand-in), 2026-12-04
 
 Vehicle *loadVehicleFromMemory(int size, const void *data);   // 0x467da0 (retail name)
 SimObject *findFvhObject(const char *name, SimManager *manager);   // 0x467dc8 (GUESS name, as SaveGame.h)

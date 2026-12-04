@@ -69,7 +69,7 @@ extern bool unk6c5b1c;                    // 0x6c5b1c (veh8 GUESS 0.1: set once 
 struct ShieldRec { char pad[0x18]; float f18; float f1c; };   // veh5 GUESS 0.2: what Vehicle +0xb08 points to (maximum and current value)
 struct ObjHazard { char pad[0x1fc]; unsigned char flags1fc; char pad1fd[0x20c - 0x1fd]; float f20c; bool notBit2() { return !(flags1fc & 2); } };   // veh5 GUESS 0.2: what an object with type bit 0x1000 is read as (+0x1fc bit 2, a float at +0x20c)
 #include "reporter_p.h"              // Reporter reporter 0x74c13c (one declaration since 2026-11-28)
-struct PlayerMgrObj { char pad[0x468]; void sub_420a18(int killerId, int victimId); };   // 0x420a18 (veh5: the manager's object 0x273 is the PlayerManager, onPlayerKilled in PlayerManager.h)
+struct PlayerMgrObj { char pad[0x468]; };   // 0x420a18 (veh5: the manager's object 0x273 is the PlayerManager, onPlayerKilled in PlayerManager.h) // was void sub_420a18(int killerId, int victimId); (stand-in, 2026-12-04; real name PlayerManager::onPlayerKilled)
 // the event 0x44b of the collision handlers (retail RTTI VehicleCollisionEvent; veh5: the layout is read off 0x475220 (which builds it) and 0x475b18 (which applies it); names GUESS 0.2)
 struct VehicleCollisionEvent : public SimEvent
 {
@@ -232,8 +232,8 @@ struct HercImage
    Vector<int> cockpitNodes;             // +0x2c0 (veh7 GUESS 0.2: the indices of the shape nodes "cockpit", "cockpit1", ... found by Vehicle::initShapeNodes)
    Vector<int> headNodes;                // +0x2d0 (veh7 GUESS 0.2: the nodes "head", "head0", "head1", ...)
    int    unk2e0;                        // +0x2e0 (veh7 GUESS 0.2: the result of the virtual 61 when a cockpit node exists, else -1)
-   void   sub_4831bc();                  // 0x4831bc (veh6 GUESS 0.1)
-   void   sub_482b60();                  // 0x482b60 (veh7 GUESS 0.1: clears the byte at +0x239, as sub_4831bc does)
+   // was void   sub_4831bc(); (stand-in, 2026-12-04; real name VehicleRenderImage::clearSkin)
+   // was void   sub_482b60(); (stand-in, 2026-12-04; real name VehicleRenderImage::clearSkinned)
 
 };
 
@@ -245,7 +245,7 @@ struct NavInfo { Point3F pos; float dist; float f10; int f14; char kind; char pa
 VehicleDef *findVehicleDefinition(int id);   // 0x4670c0 (was sub_4670c0, 2026-11-26: the name PlayerManager.cpp, esCSDelegate, hostDelegate use; GUESS 0.4)
 
 struct CollImg { char pad00[0x10]; TMat3F xf10; int flag44; ESShapeInstance *shape48; };   // veh5 GUESS 0.2: the vehicle's own collision image (+0x10 transform, +0x44 a flag the damage code clears while it tests)
-struct Sub518 { char pad[0x44]; int f44; CollImg *img48; char pad4c[0x78 - 0x4c]; void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f); };   // veh5: +0x44 (Vehicle +0x55c) an int the radius damage saves and restores, +0x48 (Vehicle +0x560) the own collision image   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
+struct Sub518 { char pad[0x44]; int f44; CollImg *img48; char pad4c[0x78 - 0x4c]; };   // veh5: +0x44 (Vehicle +0x55c) an int the radius damage saves and restores, +0x48 (Vehicle +0x560) the own collision image   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown) // was void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f); (stand-in, 2026-12-04; real name VehicleCollisionImage::setup)
 struct Part69c                           // what +0x69c points to (GUESS 0.2: a child vehicle part with its own transform and velocity)
 {
    char    pad00[0x94];
@@ -264,7 +264,7 @@ struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of th
 // defines them, so a swapped vehicle file reaches the same mangled name as the swapped esDamage part; sub_ names wait for their function.
 struct Damage { struct Component { char pad00[0x18]; float maxHealth; float health; bool destroyed; };   /* the part (esDamage.h Damage::Component, 80 B; only the members the
       vehicle subsystems read: the `extra` of initComponentState and ProbeA::r14 are this, +0x18 / +0x1c / +0x20, headers 2026-11-29) */ char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58];
-   char hasPart(int a); char sub_462e44(int a, float v); /* 0x462e44 adjustAll (veh9 GUESS 0.2) */ float getHealthFraction(int a); void removePart(int a);
+   char hasPart(int a); float getHealthFraction(int a); void removePart(int a); // was char sub_462e44(int a, float v); (stand-in, 2026-12-04; real name Damage::adjustAll(bool, float))
    int sub_463538(int a, int b, const char *label, float f8, float health, int tag); /* 0x463538 addPart (esDamage.h addPart(id, kind, field8, armorOf, health, tag); 4 stack arguments: retail mountComponent 0x478128 pushes longNameTag, damage, the slot's +8, then the componentTypeLabel result; headers H-003 2026-11-30) */ unsigned char *getPart(int a); void addProfile(int key, DamageShapeOwner *owner); /* 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st) */
    void collectIds(int lo, int hi, Vector<int> *out); };
 struct ESDamage : Damage { int computeStates();   /* return type as the callers were matched with */ void sub_463b08(bool a, bool b, void *l1, void *l2); /* 0x463b08 build */ void packUpdate(BitStream *s);
@@ -283,7 +283,7 @@ struct FxData                                          // veh4 GUESS 0.3: a weap
    char sound1[0x20];                    // +0xa5
    char sound2[0x20];                    // +0xc5
 };
-FxData *sub_4487dc(int id);               // 0x4487dc (veh4 GUESS 0.3)
+   // was FxData *sub_4487dc(int id); (stand-in, 2026-12-04; real name Projectile::findDef)
 // was struct SeqThread { pad[0x18]; float f18; sub_61d114(int, char, int); } (typedef Elem18) = TS::ShapeInstance::Thread (+0x18 fTimeScale;
 // 0x61d114 = Thread::SetSequence(int, RealF, bool): it sets fpSequence +0x20, fPosition +0x1c, fPriority +0, fState +4, fIsDirty +0x41; W-014)
 struct PairA { int id; TS::ShapeInstance::Thread *p; };   // list5a0 element (8 B): a sequence index and the thread that plays it
@@ -311,7 +311,7 @@ struct ProbeA                                          // 0x18 B at Vehicle +0x3
    bool   sub_466f4c();                                // 0x466f4c (veh5 GUESS 0.2: the original of the inline that 0x47f140 copies)
    bool   sub_47f140();                                // 0x47f140 (retail out-of-line copy of an inline: on && r14->f > 0)
    void   sub_40e5d0(bool on, Obj9c8 *o);              // 0x40e5d0 (GUESS 0.2; the twin of ToggledSystem::setActive)
-   void   tick(Point3F *pos, SimContainer *root, float dt, Obj9c8 *reactor);   // 0x40e630 (ecmthermal: written as the free function ecmTick with the self first; same registers)
+   // was void   tick(Point3F *pos, SimContainer *root, float dt, Obj9c8 *reactor); (stand-in, 2026-12-04; real name ecmTick (free function))
 };
 struct ToggledSystem                                   // at Vehicle +0x3fc (retail name ToggledSystem from code analysis, 0x40eae0 setActive; 0x18 B)
 {
@@ -328,7 +328,7 @@ struct ToggledSystem                                   // at Vehicle +0x3fc (ret
    bool   sub_466f90();                                // 0x466f90 (veh5 GUESS 0.2: the original of the inline that 0x47f184 copies)
    bool   sub_47f184();                                // 0x47f184 (retail out-of-line copy of an inline)
    void   setActive(bool on, Obj9c8 *o);               // 0x40eae0 (retail name)
-   void   tick(Point3F *pos, SimContainer *root, float dt, Obj9c8 *reactor);   // 0x40eb40 (ecmthermal: written as the free function toggledTick with the self first; same registers)
+   // was void   tick(Point3F *pos, SimContainer *root, float dt, Obj9c8 *reactor); (stand-in, 2026-12-04; real name toggledTick (free function))
 };
 // The subsystem objects of Vehicle +0xaa8..+0xb04 (layouts: run vehsys40d5 / filec40eec8 overlays, 2026-11-29). GUESS names XxxState (0.3) after
 // shieldState.h ShieldModulatorState, the object of the same kind at +0xa08, with the definition names of mountable_p.h; the old names stay as typedefs.
@@ -352,7 +352,7 @@ typedef char BoosterState_size_check[sizeof(BoosterState) == 0x14 ? 1 : -1];
 typedef BoosterState ToggleB;   // placeholder name
 class Vehicle;
 struct TeamMarker { char pad00[4]; char hidden; char pad05[0x48 - 5]; Point3F color48; char pad54[0xa4 - 0x54]; Point3F pos; };   // veh4 GUESS 0.2
-void sub_419558(int team, Point3F *out);   // 0x419558 (veh4 GUESS 0.2: the colour of a team)
+   // was void sub_419558(int team, Point3F *out); (stand-in, 2026-12-04; real name teamColor (free function))
 // The engine (+0x374) and the cloak (+0x3ac): layouts from the overlays EngineMem / CloakMem of the run vehsys40f644 (vehsys40f644_p.h, removed by
 // headers109 2026-11-29). GUESS names EngineState / CloakState (0.3, as the XxxState objects above; records EngineDefinition / CloakDefinition, 1.004 RTTI).
 struct EngineState                                     // 0x30 B at Vehicle +0x374 (ctor 0x40fac8; was C374, pad[0x14]; component type 4)
@@ -409,7 +409,7 @@ struct CloakState                                      // 0x38 B at Vehicle +0x3
 typedef char CloakState_size_check[sizeof(CloakState) == 0x38 ? 1 : -1];
 typedef CloakState C3ac;   // placeholder name
 struct Part3a4 { char pad[0x20]; char flag20; };               // the ammo pack component (veh4 GUESS 0.2)
-struct RepairModState                                  // 0x14 B at Vehicle +0xae4 (ctor 0x40eec8; was C0ae4, pad[0x14]; component type 0x1000; filec40eec8_p.h C0ae4Mem)
+struct C0ae4Mem                                        // (was named RepairModState, 2026-12-04: the swapped class name of filec40eec8a.cpp) 0x14 B at Vehicle +0xae4 (ctor 0x40eec8; was C0ae4, pad[0x14]; component type 0x1000; filec40eec8_p.h C0ae4Mem)
 {
    float  key;                                         // +0 (the key of the registry add)
    bool   flag;                                        // +4 (the flag the registry add sets)
@@ -417,10 +417,11 @@ struct RepairModState                                  // 0x14 B at Vehicle +0xa
    RepairModDefinition *rec;                           // +8
    Damage::Component *def;                             // +0xc
    float  scale;                                       // +0x10 (1 / def->maxHealth)
-   RepairModState();                                   // 0x40eec8 (GUESS 0.1)
+   C0ae4Mem();                                         // 0x40eec8 (GUESS 0.1)
    int    sub_40eedc(ESDamage *dm, SimObject *target, float dt, bool *changed);   // 0x40eedc (GUESS 0.1: the repair tick; returns 0)
    void   sub_40f000(int a, int b, Obj9c8 *o);         // 0x40f000 (veh4 GUESS 0.1: setData; b is the part, int as vehicle_p1.cpp passes it)
 };
+typedef C0ae4Mem RepairModState;   // the old (guess) name
 typedef char RepairModState_size_check[sizeof(RepairModState) == 0x14 ? 1 : -1];
 typedef RepairModState C0ae4;   // placeholder name
 typedef ComputerDefinition TeamRec;   // was struct TeamRec { pad[0x14]; int kind; } (veh6): the record of ComputerState, kind = MountableDefinition +0x14   // veh6 GUESS 0.2: what Vehicle +0xafc points to (+0x14: 1 or 2, a side/difficulty selector that shifts the message ids by 200)
@@ -445,9 +446,9 @@ typedef ComputerState C0af8;   // placeholder name
 struct Rec424 { char pad00[0x14]; int f14; };
 struct Ref424 { Rec424 *p; bool ok() { if (p == 0 || p->f14 == 0) return false; return true; } int val() { if (p) return p->f14; return 0; } };
 // 0x58b2f8 (veh7 GUESS 0.1: the object with id 1 of the manager is told about the vehicle and a value)
-struct Obj1Sink : public SimObject { void sub_58b2f8(class Vehicle *v, int val); };   // veh6: +0xafc is a pointer (still 0xc bytes)   // 0x40e084 (veh4 GUESS 0.1)
-struct C04 { char pad[0xc]; void sub_466c84(int a, int b); };   // 0x466c84 (veh4 GUESS 0.1)
-struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (veh4 GUESS 0.1)
+struct Obj1Sink : public SimObject { };   // veh6: +0xafc is a pointer (still 0xc bytes)   // 0x40e084 (veh4 GUESS 0.1) // was void sub_58b2f8(class Vehicle *v, int val); (stand-in, 2026-12-04; real name SimActionHandler::pop)
+struct C04 { char pad[0xc]; };   // 0x466c84 (veh4 GUESS 0.1) // was void sub_466c84(int a, int b); (stand-in, 2026-12-04; real name ShieldModulatorState::initialise)
+struct C10 { char pad[0x10]; };   // 0x466dc8 (veh4 GUESS 0.1) // was void sub_466dc8(int a, int b); (stand-in, 2026-12-04; real name ShieldAmplifierState::initialise)
 typedef ArmorState C44;   // placeholder name; was struct C44 { rec (pad[0x154], float v); pad4[4] }: ArmorState of mountable_p.h, = esDamage.h DamageSink (2026-11-29)
 struct CapacitorState                                  // 0x10 B at Vehicle +0xab0 and +0xac0 (ctor 0x40e1bc; was PartBC, pad[0x10]; component types 0x8000 / 0x100000)
 {
@@ -490,9 +491,9 @@ struct ShieldState                                      // (was Sub0a04; the fir
    void   packRecord(ShieldUpdate *out, int a, int c, int b);   // 0x466680 (name: shieldState.h; was sub_466680)
    float  getCapacity();                               // 0x4656d4 (name: shieldState.h; was sub_4656d4)
    float  getLevelFraction();                          // 0x46565c (name: shieldState.h; was sub_46565c, 2026-12-03)
-   void   sub_466b74(int a, int b);                    // 0x466b74 (veh4 GUESS 0.1)
+   // was void   sub_466b74(int a, int b); (stand-in, 2026-12-04; real name ShieldState::initialise)
    void   pack(BitStream *stream, int a, int c, int b);   // 0x4662f8 (name: shieldState.h; was sub_4662f8, 2026-12-03; retail pushes the last two arguments in the order 7, 5)
-   void   sub_466438(BitStream *stream, int a, int c, int b);   // 0x466438 (the reader twin)
+   // was void   sub_466438(BitStream *stream, int a, int c, int b); (stand-in, 2026-12-04; real name ShieldState::unpack)
    void   setLevel(float c);                           // name: shieldState.h; was sub_465704                         // 0x465704 (GUESS 0.1; veh4: the one stack argument of the call in 0x47a090 is the float 0)
    float  getTargetF() { return ref.p ? ((FloatTarget *)ref.p)->f0b4 : 0.0f; }   // inline in retail (GUESS: reads +0xb4 of what the pointer at +0 refers to)
    void   markAll() { f3c = f3d = f3e = 1; }          // inline in retail (lea eax,[this]; mov dl,1; three byte stores)
@@ -892,8 +893,8 @@ public:
    bool   sub_46cd58(SimQuery *q);       // 0x46cd58 (veh9 GUESS 0.2: processQuery case 0x495; one name for every caller since 2026-11-21, Tank/Herc call it too)
    void   buildDamageLookup(int a, int b, bool c);   // 0x468950 (retail name Vehicle::buildDamageLookup)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
-   void   sub_586878(TMat3F tm, bool flag);   // 0x586878 (tank4 GUESS 0.2: a SimMovement member taking the transform by value)
-   void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
+   // was void   sub_586878(TMat3F tm, bool flag); (stand-in, 2026-12-04; real name SimMovement::setPosition)
+   // was void   setTransformMat(TMat3F *tm); (stand-in, 2026-12-04; real name SimMovement::setTransform)
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
    // veh2: the AI net loaders (0x47c9d8-0x47d2c8; retail names, scripting tables) and the other members of the file before the net file (GUESS names 0.2)

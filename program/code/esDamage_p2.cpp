@@ -32,6 +32,7 @@
 #include <math.h>
 #include <ts_CelAnimMesh.h>
 #include <ts_material.h>
+#include "projectile_p.h"              // Projectile::findDef 0x4487dc (projectile_q1.cpp, swapped)
 #include "esDamage.h"
 
 struct DamageName { int id; const char *name; };
@@ -302,7 +303,7 @@ bool Damage::applyHit(DamageHit *hit, int key, float amount)
       }
    DamageSource *src = 0;
    if (0 < hit->count)
-      src = sub_4487dc(hit->count);
+      src = (DamageSource *) Projectile::findDef(hit->count);   // 0x4487dc (was sub_4487dc, 2026-12-04)
    changed = false;
    int *used = new int[mainParts.size()];
    memset(used, 0, mainParts.size() * 4);

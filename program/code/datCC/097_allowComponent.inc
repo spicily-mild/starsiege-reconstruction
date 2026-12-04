@@ -34,7 +34,8 @@
       mode = 0x14;
    if (mode == 0)
    {
-      CompViewDC06 *c = (CompViewDC06 *)findComponentDefinition(atoi(argv[1]));
+      int cid = atoi(argv[1]);
+      CompViewDC06 *c = (CompViewDC06 *)findComponentDefinition(cid);
       if (c)
          c->allowed = allow;
       break;

@@ -161,7 +161,7 @@ struct RecordHost;
 StreamIO *sub_41a498(RecordHost *host, class Vehicle *v);   // 0x41a498 (tank3 GUESS 0.2: the recorder's stream for an object, or 0)
 float tmatHeading(TMat3F *tm);            // 0x4793e0 (GUESS 0.2: the heading of a transform)
 
-struct Sub518 { char pad[0x78]; void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f); };   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
+struct Sub518 { char pad[0x78]; };   // was a member void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f) (stand-in, 2026-12-04; real name VehicleCollisionImage::setup)   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
 struct Part69c                           // what +0x69c points to (GUESS 0.2: a child vehicle part with its own transform and velocity)
 {
    char    pad00[0x94];
@@ -310,8 +310,8 @@ public:
    bool   sub_46cd58(SimQuery *q);       // 0x46cd58 (Vehicle processQuery case 0x495, vehicle_m4b.cpp)
    void   buildDamageLookup(int a, int b, int c);   // 0x468950 (retail name Vehicle::buildDamageLookup; retail pushes 2 for c in Herc, 1 in Tank)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
-   void   sub_586878(TMat3F tm, bool flag);   // 0x586878 (tank4 GUESS 0.2: a SimMovement member taking the transform by value)
-   void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
+   // was void   sub_586878(TMat3F tm, bool flag); (stand-in, 2026-12-04; real name SimMovement::setPosition)
+   // was void   setTransformMat(TMat3F *tm); (stand-in, 2026-12-04; real name SimMovement::setTransform)
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
    bool   isFlagged() const { return flags5d8.test(1); }
@@ -324,14 +324,7 @@ public:
 
 
 // The 0x18-byte timer object at Herc +0xbc0 and +0xbd8 (constructor 0x55dcb8, restart 0x55dcf4, elapsed 0x55dd14). GUESS (0.2).
-class StopWatch
-{
-public:
-   char   pad[0x18];
-   StopWatch();                          // 0x55dcb8
-   void   restart();                     // 0x55dcf4
-   float  elapsed();                     // 0x55dd14
-};
+// was class StopWatch { pad[0x18]; StopWatch() 0x55dcb8; restart() 0x55dcf4; elapsed() 0x55dd14 } (placeholder; unused since 2026-11-21, the members are Timer; removed 2026-12-04)
 
 struct EmptyMember
 {

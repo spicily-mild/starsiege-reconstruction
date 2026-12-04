@@ -435,7 +435,7 @@ int StaticShape::findTarget(int id)
 // retail 0x454a78 (sshape2fix 2026-12-03): the hostile test is an inline helper taking BYTE parameters (keeps the int team in edi); the switch runs on a char local (al, not cl). GUESS name.
 static inline bool hostileHelper(BYTE viewer, BYTE mine, const BYTE *mask)
 {
-   return (viewer == 0 || mine == 0) ? false : (mask[teamIndex(viewer)] & mine) == 0;
+   return (viewer == 0 || mine == 0) ? false : (mask[sub_4194c4(viewer)] & mine) == 0;
 }
 const char *StaticShape::sub_454a78(int team)
 {

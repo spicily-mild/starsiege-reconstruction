@@ -3,7 +3,7 @@
 #include "guiCompList_p.h"
 #include <stdio.h>
 
-CompRec *findComponentDefinition(int id);   // 0x4192a8 (= findComponent)
+CompRec *findComponent(int id);   // 0x4192a8 (was the stand-in findComponentDefinition, 2026-12-04)
 WeaponData *findWeaponData(int id);         // 0x49839c
 
 namespace SimGui
@@ -83,7 +83,7 @@ void GuiCompList::onRenderCell(GFXSurface *sfc, Int32 index, Point2I offset)
       int id = components[index]->id;
       int stock = -1;
       if (kind < 8)
-         stock = getComponentStock(findComponentDefinition(id));
+         stock = getComponentStock(findComponent(id));
       else if (kind - 8 < 6)
          stock = getVehicleStock(findWeaponData(id));
       if (stock > 0)

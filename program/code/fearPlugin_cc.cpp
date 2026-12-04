@@ -22,6 +22,7 @@ namespace SimGui { class MapViewDelegate : public Delegate {}; }   // cc01 STAND
 #include "playerPacketStream_p.h"
 #include "navigation.h"
 #include "vehicle_p.h"
+#include "dustManager.h"   // DustManager::clearPools 0x45c3d0 (was the stand-in flushDust, 2026-12-04)
 #include "console.h"
 #include "PlayerManager_p.h"
 #include <windows.h>
@@ -49,7 +50,7 @@ extern void missionBriefSetVolumes(SimManager *m);           // 0x5528b8
 extern bool isVolumeOpen(SimManager *m, StringTableEntry e); // 0x460ed4 (eax = manager, edx = entry)
 extern void *findDustManager(SimManager *m);                 // 0x45bbb8
 extern void sub_406f34(SimObject *cam, SimObject *group); extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406f34 (empty in retail; simCameraOrbit.h declares it without the two register args), 0x406cc0 (simCameraOrbit.h) (cc01)
-extern void flushDust(void *dust);                          // 0x45c3d0
+// was extern void flushDust(void *dust) (stand-in, 0x45c3d0): now DustManager::clearPools (dustManager.h), 2026-12-04
 extern int sub_419414(const char *teamName, SimManager *manager); extern bool sideClear(int code, SimObject *obj, bool anyKind, float radius);   // 0x419414 (teamHost_p1.cpp), 0x4bd2a4 (esShapeInstance2.cpp) (cc01)
 
 // cc_int (2026-12-03) stand-ins and includes collected from the batch requests (cc01-cc08); every name a GUESS 0.2-0.3
@@ -73,23 +74,21 @@ extern const char *redbookName;      // 0x6c9a34
 #include "cdInfo_p.h"
 #include <alloc.h>
 extern float cdAudioVolumeGetter();   // 0x4bb9c0 (stand-in name, GUESS 0.3: Redbook::desiredVolume getter, one line fld [0x6f4bc4])
-extern float shieldGetFocus(ShieldState *s);   // 0x465840 ShieldState::getFocus (stand-in free function: eax = this; REQUEST vehicle_p.h)
+extern float shieldGetFocus(ShieldState *s);   // 0x465840 ShieldState::getFocus (stand-in free function: eax = this). Still a stand-in: vehicle_p.h declares its own ShieldState without getFocus (REQUEST headers: add `float getFocus();` // 0x465840); then call veh->sub0a04.getFocus(), 2026-12-04
 extern char cdTrackNames[32][32];    // 0x720900 (GUESS)
 extern int _USERENTRY compareNames(const void *a, const void *b);   // 0x4aedb4 (fearPlugin_p1.cpp)
 extern void collectObjects(SimObject *obj, VectorPtr<SimObject *> &list, int mode);   // 0x4bb76c (fearPlugin_p1.cpp)
 struct MissionBriefObjective { char pad[0x18]; const char *status; };   // stand-in (missionBriefInfo_p.h clashes with PlayerManager_p.h)
 extern Vector<MissionBriefObjective *> primaryObjectives;    // 0x74c11c
 void stripBlanks(char *dst, const char *src);                // 0x4bb840
-void vehPlayAnim(SimObject *obj, int seq, char forward);   // 0x479640 (stand-in)
-void vehStopAnim(SimObject *obj, int seq);                 // 0x479718 (stand-in)
+// was vehPlayAnim(SimObject *, int, char) (stand-in, 0x479640): now Vehicle::sub_479640 (vehicle_p.h), 2026-12-04
+// was vehStopAnim(SimObject *, int) (stand-in, 0x479718): now Vehicle::sub_479718 (vehicle_p.h), 2026-12-04
 class ObjPos : public SimObject { public: char pad[0xbc - sizeof(SimObject)]; Point2F pos; };   // stand-in, typeid 0x4075e8 class unknown
 class NavHolder : public SimObject { public: char pad[0x68 - sizeof(SimObject)]; void *nav; };  // stand-in, typeid 0x41b388
 void dropNavMarker(void *nav, Point2F p);   // fc_int2: by-value Point2F (retail add esp,-8 + two stores), was (float,float)          // 0x4692b0 (stand-in)
 extern unsigned char sub_4194f0(unsigned char team);   // 0x4194f0 (old marker kind -> side code)
 void clearHostility(BYTE team); void setHostility(BYTE a, BYTE b, char on);
-void shapePlayAnim(SimObject *s, int seq, char forward);   // 0x4508a4
-void shapeStopAnim(SimObject *s, int seq);                 // 0x450914
-void shapeSetAnim(StaticShape *s, int seq, float pos);     // 0x450948
+// was shapePlayAnim 0x4508a4 / shapeStopAnim 0x450914 / shapeSetAnim 0x450948 (stand-ins): now StaticShape::playAnimSequence / stopAnimSequence / setAnimSequence (staticShape_p.h), 2026-12-04
 
 inline PlayerManager *findPlayerManager(SimManager *m)
 {

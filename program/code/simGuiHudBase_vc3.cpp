@@ -25,9 +25,9 @@ void collectIconPtrs(HudMapView *map, Vector<HudMapIcon *> &out);               
 void mergeIcons(HudMapView *map, Vector<HudMapIcon> &list);                      // 0x50fbbc
 void placeAllLabels(HudMapView *map);                                            // 0x50fc7c
 void drawIcon(HudMapView *map, HudMapIcon *icon);                                // 0x50d6a4
-void finishMap(HudMapView *map);                                                 // 0x50f804 (GUESS 0.1)
+void placeLabels(HudMapView *map);                                                // 0x50f804 (simGuiHudBase_w1.cpp; was finishMap (stand-in), 2026-12-04)
 Vehicle *playerVehicle(SimObject *from);                                         // 0x6a9464 (the dynamic_cast helper, as a function: stand-in)
-int __cdecl iconCompare(const void *a, const void *b);                                   // 0x50d2b8
+int __cdecl hudMapIconCompare(const HudMapIcon *a, const HudMapIcon *b);          // 0x50d2b8 (simGuiHudBase_x1.cpp; was iconCompare(const void *, const void *) (stand-in), 2026-12-04)
 
 static bool mapCheat;                         // 0x6dd775
 static float lastTime;                        // 0x6dd7f0
@@ -82,13 +82,13 @@ void collectIconsAll(HudMapView *map)
       nearestEnemy(map, player);
    for (int j = 0; j < map->icons.size(); j++)
       drawIcon(map, &map->icons[j]);
-   qsort(&map->icons[0], map->icons.size(), sizeof(HudMapIcon), iconCompare);
+   qsort(&map->icons[0], map->icons.size(), sizeof(HudMapIcon), (int (__cdecl *)(const void *, const void *)) hudMapIconCompare);
    if (hadSel)
       map->selectById(0, 0, selCopy.id);
    collectIconPtrs(map, map->iconPtrs);
    mergeIcons(map, old);
    placeAllLabels(map);
-   finishMap(map);
+   placeLabels(map);
 }
 
 }

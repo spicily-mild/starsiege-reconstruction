@@ -8,7 +8,7 @@
 // ChatEvent / ChatScheduler / ChannelEvent: the real classes (layouts from their constructors) are in chatScheduler_p.h (2026-11-26).
 // was: stand-in views here (ChatEvent senderId/senderId2/team/msg/name/extra, ChannelEvent senderId/kind/flag28/flag29; tables/placeholder_names.csv)
 #include "chatScheduler_p.h"
-void sub_46704c(SimManager *m, int client, int tag, const char *text, int msg);   // 0x46704c (veh6 GUESS 0.2: sends a message id with a text to a client)
+void chat46704cSendB(SimManager *m, int client, int tag, const char *text, int msg);   // 0x46704c (sends a message id with a text to a client; the name chatHelpers_467010.cpp defines, swapped; was sub_46704c (stand-in), 2026-12-04)
 #include "esPartEvents_p.h"   // ESRegenEvent, ESDestroyEvent (moved there 2026-11-27 for vehicleRenderImage_p3)
 struct Obj9c8Target { char pad[0xc0]; float f0c0; };   // what Obj9c8::ref points to (veh6 GUESS 0.2: a float at +0xc0, the damage of the destruction blast)
 extern int ssDamageTable;                                                              // 0x6b9cc0 (as staticShape_p.h)

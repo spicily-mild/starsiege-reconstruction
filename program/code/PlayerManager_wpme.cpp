@@ -20,16 +20,16 @@ public:
    const char *getName(int viewerTeam);  // 0x46fca4 (GUESS 0.2: a name, shown according to the viewer's team)
 };
 
-extern int teamIndex(BYTE team);         // 0x4194c4 (as in PlayerManager_wpmc.cpp)
+extern int sub_4194c4(char team);     // 0x4194c4, as teamHost_p1.cpp declares it (was teamIndex (GUESS 0.4), 2026-12-04; 1, 2, 4, 8 -> 0..3, else -1)
 extern BYTE hostileMask[4];            // 0x71e074 (the table HostilitiesChangedEvent sends, per team the hostile mask, PROGRESS_LOG 136th; was teamHostility, GUESS 0.5)
-extern void broadcastMessage(SimManager *manager, int channel, int a, const char *msg, int b, int c);   // 0x41b59c (GUESS 0.2)
+extern void chat41b59cSendDelayed(SimManager *manager, int sender, int target, const char *text, int x2, float delay);   // 0x41b59c, as chatHelpers_41b59c.cpp (was broadcastMessage (GUESS 0.2), 2026-12-04)
 
 // two players of these teams are on the same side (Vehicle::getName 0x46fca4 has the same test). Name and form GUESS (0.3).
 inline bool isFriendly(BYTE team1, BYTE team2)
 {
    if (!team1 || !team2)
       return false;
-   return !(hostileMask[teamIndex(team1)] & team2);
+   return !(hostileMask[sub_4194c4(team1)] & team2);
 }
 
 class PlayerManager : public SimObject
@@ -106,7 +106,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
       if (!killerName)
          killerName = SimTagDictionary::getString(IDSTR_UNKNOWN);
       sprintf(buf, SimTagDictionary::getString(manager, IDSTR_FRAG_LIMIT_REACHED), killerName, killer->kills);
-      broadcastMessage(manager, 0xf, 0, buf, 0, 0);
+      chat41b59cSendDelayed(manager, 0xf, 0, buf, 0, 0.0f);
       missionEnd();
    }
    if (spawnLimit && clients.size())
@@ -119,7 +119,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
          for (int i = 0; i < clients.size(); i++)
             if (clients[i]->spawns < spawnLimit)
             {
-               int t = teamIndex(clients[i]->team);
+               int t = sub_4194c4(clients[i]->team);
                if (t >= 0 && t <= 3)
                   teamOut[t] = 0;
             }
@@ -142,7 +142,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
       }
       if (limitReached)
       {
-         broadcastMessage(manager, 0xf, 0, SimTagDictionary::getString(manager, IDSTR_SPAWN_LIMIT_REACHED), 0, 0);
+         chat41b59cSendDelayed(manager, 0xf, 0, SimTagDictionary::getString(manager, IDSTR_SPAWN_LIMIT_REACHED), 0, 0.0f);
          missionEnd();
       }
    }

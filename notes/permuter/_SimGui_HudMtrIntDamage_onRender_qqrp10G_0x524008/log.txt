@@ -1,0 +1,7 @@
+start _SimGui_HudMtrIntDamage_onRender_qqrp10G_0x524008: exact False, same size False, -S 93.9%, raw 89.5%
+round 1: 12 candidates
+  better: ctor_fields  exact False same size False -S 95.3 raw 89.5
+round 2: 35 candidates
+  better: ctor_fields+ctor_fields  exact False same size False -S 96.0 raw 88.0
+round 3: 34 candidates
+best: ctor_fields+ctor_fields -> exact False same size False -S 96.0 raw 88.0 (start -S 93.9 raw 89.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudMtrIntDamage_onRender_qqrp10G_0x524008/best.cpp.txt

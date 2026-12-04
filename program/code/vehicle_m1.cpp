@@ -20,6 +20,8 @@
 //  0x474ec0  864 B  sub_474ec0: functional (this/debris registers swapped)
 #include "vehicle_m.h"
 #include "hudManager_p.h"        // SimGui::HudManager (sub_509ca4); was a stub in vehicle_p.h (W-046)
+#include "vehicleRenderImage_p.h"   // VehicleRenderImage (clearSkin 0x4831bc, clearSkinned 0x482b60; was HercImage::sub_4831bc/sub_482b60, 2026-12-04)
+#include "PlayerManager.h"   // PlayerManager::onPlayerKilled 0x420a18 (was PlayerMgrObj::sub_420a18, 2026-12-04)
 #include <string.h>
 #include <stdlib.h>
 #include "console.h"
@@ -82,7 +84,7 @@ void Vehicle::sub_4738f4()
          ActionCoordinator *o = (ActionCoordinator *)manager->findObject(ActionCoordinatorId);
          o->sub_45990c(this);
       }
-      image->sub_4831bc();
+      ((VehicleRenderImage *)image)->clearSkin();   // was image->sub_4831bc() (stand-in), 2026-12-04
       for (int i = 0; i < obj594->collDetail; i++)
          obj594->animateDetail(i);
       int dl = 0;
@@ -351,7 +353,7 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
                killer = ev->origin;
             else
                killer = sub_46fd84();
-            pm->sub_420a18(killer, id);
+            ((PlayerManager *)pm)->onPlayerKilled(killer, id);   // was PlayerMgrObj::sub_420a18 (stand-in), 2026-12-04
             Obj604 *ko = (Obj604 *)manager->findObject(killer);
             int tgt = 0;
             if (ko)
@@ -428,7 +430,7 @@ void Vehicle::announce(int msg, const char *text)
          if (text == 0)
             text = "";
          if (ct > 0x800)
-            sub_46704c(manager, ct, 0x6f158, text, msg);
+            chat46704cSendB(manager, ct, 0x6f158, text, msg);
       }
       else
       {

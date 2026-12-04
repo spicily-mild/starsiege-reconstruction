@@ -122,7 +122,7 @@ bool __stdcall sub_43329c(float dir, float a, float b, float c)
 // 0x4336e8 (GUESS 0.3): hand the vehicle transform to the SimMovement setter by value
 void Tank::sub_4336e8()
 {
-   sub_586878(xform, true);
+   setPosition(xform, true);
 }
 
 // 0x43372c (GUESS 0.3; called from the camera-follow step 0x4338c8): turn the turret target towards the heading unkC50: the heading difference is wrapped to
@@ -243,7 +243,7 @@ void Tank::sub_4349a8()
       postCurrentEvent(ev);
    }
    else
-      sub_586878(xform, true);
+      setPosition(xform, true);
    if (!isFlagged() || isFlag10() || flag2fd)
    {
       aimVec.x = rec.b60;

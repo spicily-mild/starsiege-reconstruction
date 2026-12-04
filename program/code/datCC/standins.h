@@ -130,8 +130,8 @@ inline HPRec *findHPRec_dc05(Vector<HPRec> *v, int defId)   // GUESS: inlined fi
 struct BatteryDefinition : MountableDefinition { float f0b4; };   // GUESS 0.2: new size unknown (0x54d1a8 find-or-create, list 0x74b840); +0xb4 written by newBattery
 BatteryDefinition *findBatteryDefinition(int id);                  // 0x54d1a8 (GUESS 0.3 name)
 ReactorDefinition *findReactorDefinition(int id);                  // 0x54d0e0 (GUESS 0.3 name; list 0x74b830)
-ECMDefinition *findECMDefinition(int id);                          // 0x40e8e4 (ecm_p2.cpp findEcmRecord)
-ThermalDiffuserDefinition *findThermalDiffuserDefinition(int id);  // 0x40edf4 (GUESS 0.3)
+ECMDefinition *findEcmRecord(int id);                              // 0x40e8e4 (ecm_p2.cpp; was findECMDefinition (stand-in), 2026-12-04; the return type is not mangled)
+ThermalDiffuserDefinition *findToggledRecord(int id);              // 0x40edf4 (thermalDiffuser_p2.cpp; was findThermalDiffuserDefinition (stand-in), 2026-12-04)
 struct ComponentHead;
 void setComponentDefinition(int id, MountableDefinition *rec, int unused);   // 0x4192dc (compType_p2.cpp declares it with ComponentHead *)
 unsigned componentTypeFromName(const char *name);                  // 0x41922c

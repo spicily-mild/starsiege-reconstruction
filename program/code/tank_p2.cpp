@@ -2,13 +2,15 @@
 // partial files tank_p2a.cpp ...). All names are GUESSES, see tank_p.h.
 #include "tank_p.h"
 #include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
+#include "code/vehicleCollImg_q.h"   // VehicleCollisionImage::setup 0x46d460 (was Sub518::sub_46d460, stand-in, 2026-12-04)
 #include <string.h>
 #include <m_mul.h>
 #include "console.h"
 
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
 extern void sub_4053d4(SimObject *o);                          // 0x4053d4 (GUESS 0.1)
-extern void sub_61ac10(TS::ShapeInstance::NodeInstance *n);                          // 0x61ac10 (GUESS 0.1)
+// was extern void sub_61ac10(TS::ShapeInstance::NodeInstance *n);  (stand-in, 2026-12-04: TS::ShapeInstance::NodeInstance::animateThis)
+//                           // 0x61ac10 (GUESS 0.1)
 
 // 0x430918 (vtable slot 69)
 void Tank::updateAimVector()
@@ -132,7 +134,7 @@ void Tank::sub_431064()
    {
       int i = nodeIndex;
       TS::ShapeInstance::NodeInstance *n = obj594->getNode(i);   // was (ShapeNode *) obj594->getNode(i), a stand-in for NodeInstance (W-014)
-      sub_61ac10(n);
+      n->animateThis((TS::ShapeInstance *)obj594);   // was sub_61ac10(n) (stand-in), 2026-12-04
       base = *n->fpTransform;
    }
    rm.set(*(EulerF *)&aimVec, eyePos);
@@ -269,7 +271,7 @@ extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *); 
 void Tank::sub_432790()
 {
    VehicleDef *d = def;
-   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
    float r = obj594->getShape().fRadius;
    Point3F c = obj594->getShape().fCenter;
    boundingBox.fMin.set(-r, -r, -r);

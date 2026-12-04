@@ -91,7 +91,7 @@ struct PositionQuery : public SimQuery
    char    pad04[0x2c - 4];
    Point3F pos;                  // +0x2c
 };
-class ManeuverState { public: char pad[4]; void update(); };   // 0x55dda4 (GUESS)
+class ManeuverState { public: char pad[4]; };   // 0x55dda4 is DeltaTimer::reset (timer.cpp); was a member void update() (stand-in, 2026-12-04, unused here)
 class VehicleDef { public: char pad[0x110]; bool unk110; };   // object at Vehicle+0x204 (GUESS)
 
 // Retail: a global Vector of 0xc0-byte entries (0x7208f0 count, 0x7208fc array; 5-element blocks) defined in this file. The attack
@@ -208,7 +208,7 @@ public:
    void setCloaked(bool on);                               // 0x468690
    void updateTopOrder(int unused);
    void sub_4693b8(bool announce, bool exact, Point2F where);   // 0x4693b8 (real name as vehicle_p.h / vehicle_m5f.cpp; was setWaypoint(int,int,Point2F), GUESS in vehicleOrders.h)
-   int  chooseManeuver();                                  // 0x47e7a8 (GUESS; retail passes nothing but eax: edx/ecx hold nav and nav->unk78 from the caller's test, the callee may read them)
+   int  aiChooseManeuver();   // was chooseManeuver (stand-in name, 2026-12-04; the real name as vehicle_p.h)                               // 0x47e7a8 (GUESS; retail passes nothing but eax: edx/ecx hold nav and nav->unk78 from the caller's test, the callee may read them)
    float getPrimaryRange();                                // 0x479374 (real name as vehicle_p.h / vehicle_p1e.cpp; was getSpeedFraction, GUESS in vehicleOrders.h)
    int  getZoneClass();                                    // 0x4bd5bc (GUESS)                        // 0x4ad648 (this file)
 

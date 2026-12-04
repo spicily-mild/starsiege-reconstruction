@@ -39,10 +39,11 @@ public:
    PlayerInfoEvent(int destId, int id, const char *name, const char *string64, bool flagA4);
 };
 
+// (2026-12-04: class names ScoreBoardEvent/ScoreEvent were stand-ins for the swapped ScoreColumnInfoEvent/ScoreRowInfoEvent of PlayerManager_e2/e3.cpp.)
 // reconstruction (retail 1.000, 0x421cf0 constructor, 0x421df0 apply): 0x1c4-byte event that carries a run of the
 // scoreboard's column headers; +0x20 player/team flag, +0x24 total number of columns, +0x28 first column in this event,
 // +0x2c number of columns it carries. Name GUESS (0.3).
-class ScoreBoardEvent : public SimEvent
+class ScoreColumnInfoEvent : public SimEvent
 {
 public:
    char pad0[0x20 - sizeof(SimEvent)];
@@ -51,21 +52,21 @@ public:
    int firstColumn;                      // +0x28
    int numColumns;                       // +0x2c
    char pad30[0x1c4 - 0x30];
-   ScoreBoardEvent(int id, PlayerManager *pm, bool isPlayer, int firstColumn);
-   void apply(PlayerManager *pm);        // 0x421df0
+   ScoreColumnInfoEvent(int id, PlayerManager *pm, bool isPlayer, int firstColumn);
+   void addColumns(PlayerManager *pm) const;   // 0x421df0 (was apply (stand-in), 2026-12-04; PlayerManager_e2.cpp)
 };
 
 // reconstruction (retail 1.000, 0x42201c constructor, 0x422114 apply): 0x34c-byte event carrying one score record (a
 // player's or a team's) to one client; +0x20 player/team flag, +0x24 player id or team index. Name GUESS (0.3).
-class ScoreEvent : public SimEvent
+class ScoreRowInfoEvent : public SimEvent
 {
 public:
    char pad0[0x20 - sizeof(SimEvent)];
    bool isPlayer;                        // +0x20
    int id;                               // +0x24
    char pad28[0x34c - 0x28];
-   ScoreEvent(int destId, bool isPlayer, int id, ScoreRep *rep);
-   void apply(ScoreRep *rep);            // 0x422114
+   ScoreRowInfoEvent(int destId, bool isPlayer, int id, ScoreRep *rep);
+   void getRow(ScoreRep *row) const;        // 0x422114 (was apply (stand-in), 2026-12-04; PlayerManager_e3.cpp)
 };
 
 // reconstruction (retail 1.000, constructor inline in 0x41c460; vtable 0x6b8ea0): 0x28-byte event, type 0x461, guaranteed
@@ -131,11 +132,11 @@ public:
    void sendPlayerInfo(ClientRep *cr);        // 0x41bfd0
    void initScoreBoard();                     // 0x41c03c
    void sendScoreBoard(int id);               // 0x41c248
-   void onScoreEvent(ScoreEvent *ev);         // 0x41c2f8
+   void onScoreEvent(const ScoreRowInfoEvent *ev);         // 0x41c2f8
    void sendScores(int id);                   // 0x41c340
-   void sendEvent461(int id);                 // 0x41c460
+   void sendScoreInfoRequest(int id);        // 0x41c460 (was sendEvent461 (GUESS), 2026-12-04; PlayerManager_pa.cpp)
    void sendPreLoadEvent();                   // 0x41c51c
-   void onScoreBoardEvent(ScoreBoardEvent *ev); // 0x41ca2c
+   void onScoreBoardEvent(const ScoreColumnInfoEvent *ev); // 0x41ca2c
    void updateScores();                       // 0x41c5e4 (PlayerManager_wip.cpp)
    ClientRep *findClient(int id);             // 0x41d760
 };
@@ -235,12 +236,12 @@ void PlayerManager::initScoreBoard()
 void PlayerManager::sendScoreBoard(int id)
 {
    int first;
-   ScoreBoardEvent *ev;
+   ScoreColumnInfoEvent *ev;
 
    first = 0;
    do
    {
-      ev = new ScoreBoardEvent(id, this, true, first);
+      ev = new ScoreColumnInfoEvent(id, this, true, first);
       eventTarget()->postCurrentEvent(ev);
       if (ev->numColumns + first >= numPlayerColumns)
          break;
@@ -249,7 +250,7 @@ void PlayerManager::sendScoreBoard(int id)
    first = 0;
    do
    {
-      ev = new ScoreBoardEvent(id, this, false, first);
+      ev = new ScoreColumnInfoEvent(id, this, false, first);
       eventTarget()->postCurrentEvent(ev);
       if (ev->numColumns + first >= numTeamColumns)
          break;
@@ -262,16 +263,16 @@ void PlayerManager::sendScoreBoard(int id)
 
 // reconstruction (retail 1.000, 0x41c2f8, 72 B): a received score event is applied to the client's or the team's record.
 // Name GUESS (0.4).
-void PlayerManager::onScoreEvent(ScoreEvent *ev)
+void PlayerManager::onScoreEvent(const ScoreRowInfoEvent *ev)
 {
    if (ev->isPlayer)
    {
       ClientRep *cr = findClient(ev->id);
       if (cr)
-         ev->apply(&cr->scores);
+         ev->getRow(&cr->scores);
    }
    else if (teamPlay)
-      ev->apply(&teams[ev->id]);
+      ev->getRow(&teams[ev->id]);
 }
 
 // reconstruction (retail 1.000, 0x41c340, 288 B): sends one client every score record that changed since the sequence it
@@ -287,14 +288,14 @@ void PlayerManager::sendScores(int id)
       for (i = 0; i < clients.size(); i++)
          if (clients[i]->scores.scoreSequence > cr->lastScoreSequence)
          {
-            ScoreEvent *ev = new ScoreEvent(id, true, clients[i]->id, &clients[i]->scores);
+            ScoreRowInfoEvent *ev = new ScoreRowInfoEvent(id, true, clients[i]->id, &clients[i]->scores);
             eventTarget()->postCurrentEvent(ev);
          }
    if (numTeamColumns)
       for (i = 0; i < 4; i++)
          if (teams[i].scoreSequence > cr->lastScoreSequence)
          {
-            ScoreEvent *ev = new ScoreEvent(id, false, i, &teams[i]);
+            ScoreRowInfoEvent *ev = new ScoreRowInfoEvent(id, false, i, &teams[i]);
             eventTarget()->postCurrentEvent(ev);
          }
    cr->lastScoreSequence = curScoreSequence;
@@ -302,7 +303,7 @@ void PlayerManager::sendScores(int id)
 
 // reconstruction (retail 1.000, 0x41c460, 188 B): unless flag4a5 is set, posts an Event461 carrying the event target's id
 // (+0x3c of the object at +0x44) and the given id. Name GUESS (0.2).
-void PlayerManager::sendEvent461(int id)
+void PlayerManager::sendScoreInfoRequest(int id)
 {
    if (flag4a5)
       return;
@@ -324,7 +325,7 @@ void PlayerManager::sendPreLoadEvent()
 
 // reconstruction (retail 1.000, 0x41ca2c, 156 B): a received scoreboard (column header) event. The first event of a run
 // (firstColumn 0) resets the board and sizes the score records; then the event stores its headers. Name GUESS (0.4).
-void PlayerManager::onScoreBoardEvent(ScoreBoardEvent *ev)
+void PlayerManager::onScoreBoardEvent(const ScoreColumnInfoEvent *ev)
 {
    int i;
    if (ev->isPlayer)
@@ -347,6 +348,6 @@ void PlayerManager::onScoreBoardEvent(ScoreBoardEvent *ev)
             teams[i].alloc(numTeamColumns);
       }
    }
-   ev->apply(this);
+   ev->addColumns(this);
    flag4a4 = true;
 }

@@ -26,7 +26,7 @@ struct DatEntry
 #include "dynDataObject_p.h"            // struct DynDataObject (moved there 2026-11-27 so missionBriefInfo_p.h can use it alone)
 class Pilot { public: Pilot(); char body[0x13c]; };                 // 0x553718 (type 4)
 class Campaign { public: Campaign(); char body[0xfe90]; };          // 0x554bc4 (type 5)
-struct Type0Obj { Type0Obj(); char body[0x2c]; };                   // 0x52c4c8 (type 0), another file
+// type 0 (0x52c4c8, 0x2c B) is ScanXEntry (scanXEntry_p.h, scanXEntry.cpp swapped): was struct Type0Obj (stand-in), 2026-12-04
 struct Type7Obj { Type7Obj(); char body[0x34]; };                   // 0x54a3bc (type 7), another file
 // Type 1 = the encyclopedia entries: encyclopediaEntry_p.h (split out 2026-11-28, W-043).
 #include "encyclopediaEntry_p.h"

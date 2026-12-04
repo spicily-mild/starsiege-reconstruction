@@ -99,13 +99,13 @@ void Herc::stepIfDue()
       tick();
 }
 
-extern int weaponsAny(WeaponArray *w);          // 0x495b28 (WeaponArray, GUESS 0.2)
+// was extern int weaponsAny(WeaponArray *w);   // 0x495b28 (stand-in, 2026-12-04; unused, real name WeaponArray::getCount)
 extern bool hercSimpleMode;                      // 0x6c9a1c (GUESS 0.2)
 extern bool timerStep(void *timer, float dt);    // 0x54cbf0 (GUESS 0.2)
 extern void vehicleClientStep(Vehicle *v, float dt);       // 0x47b56c (GUESS 0.2)
 extern void sub_468e78(Vehicle *v);                  // 0x468e78 (GUESS 0.2; the one name of vehicle_m5b.cpp and the Tank files since 2026-11-21, was vehicleGhostStep)
 extern void vehicleAimStep(Vehicle *v);                    // 0x470894 (GUESS 0.2)
-extern void weaponsUpdate(WeaponArray *w, AimData *aim, TMat3F *xf, bool remote);   // 0x496128 (GUESS 0.2)
+// was extern void weaponsUpdate(WeaponArray *w, AimData *aim, TMat3F *xf, bool remote);   // 0x496128 (stand-in, 2026-12-04; unused, real name WeaponArray::aimAll)
 extern void vehicleFinishStep(Vehicle *v, float dt);       // 0x469938 (GUESS 0.2)
 
 // 0x49afbc: the per-step update of the vehicle (GUESS name)
@@ -159,8 +159,9 @@ void Herc::tick()
 
 extern void vehicleBaseInit(Vehicle *v);                    // 0x468078 (Vehicle::initialize base part, GUESS 0.2)
 extern void navInit(void *nav, Vehicle *v, int a, float b);   // 0x42a0f4 (Navigator, GUESS 0.2)
-extern void axisReset(void *axis, float a, float b);          // 0x4843b0 (GUESS 0.2)
-extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail
+// was extern void axisReset(void *axis, float a, float b);          // 0x4843b0 (GUESS 0.2)   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
+// was extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
+const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (the real name and signature, vehicleOrders.h / vehicle_p1d.cpp; was the stand-in vehicleEvent, 2026-12-04)
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
 extern void vehicleGhostInit(Vehicle *v);                   // 0x46ff84 (GUESS 0.2)
 extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0 (GUESS 0.2)
@@ -179,9 +180,9 @@ void Herc::initialize()
    unkCcc = unk4f8 = 0.0f;
    unkCc4 = 0;
    if (axisB)
-      axisReset(axisB, 0.0f, 0.25f);
+      ((CamAxis *)axisB)->sub_4843b0(0.0f, 0.25f);
    if (axisA)
-      axisReset(axisA, 0.0f, 0.25f);
+      ((CamAxis *)axisA)->sub_4843b0(0.0f, 0.25f);
    unkCe4 = 0;
    unk504 = 0;
    sub_4a298c();
@@ -191,8 +192,8 @@ void Herc::initialize()
       if (unk42c != -1)
          vehicleServerInit(this);
       sub_4a3534();
-      vehicleEvent(this, 2, scriptA, idString);
-      vehicleEvent(this, 2, scriptB, idString);
+      executeVehicleScript(this, 2, (char **)(scriptA), idString);
+      executeVehicleScript(this, 2, (char **)(scriptB), idString);
    }
    else if (isFlagged())
    {

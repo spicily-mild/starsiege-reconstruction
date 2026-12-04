@@ -40,7 +40,8 @@
       mode = 0x14;
    if (mode == 0)
    {
-      WeapViewDC06 *c = (WeapViewDC06 *)(void *)findWeaponData(atoi(argv[1]));
+      int wid = atoi(argv[1]);
+      WeapViewDC06 *c = (WeapViewDC06 *)(void *)findWeaponData(wid);
       if (c)
          c->allowed = allow;
       break;

@@ -30,7 +30,7 @@ struct TurretOrderEv
 };
 
 // the client-side object 0x15 (as in actionCoordinator.cpp / PlayerManager.cpp): its member at retail 0x5af408 takes an id/sound constant
-struct ClientObject15 : public SimObject { void fn5af408(int arg); };   // 0x5af408
+struct ClientObject15 : public SimObject { };   // was a member void fn5af408(int arg) (stand-in, 2026-12-04; real name Sfx::Manager::play(DWORD) 0x5af408)
 
 // was: struct Part60 stand-in (0x94 B of padding, setter 0x54d5bc) = class Sensor of sensor.h (W-004, 2026-11-24)
 

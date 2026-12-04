@@ -83,7 +83,7 @@ namespace SimGui
 {
 // HudStatusWin (0x278 B, ctor 0x50c968) was SimGui::HudSimpleText (simGuiHud.h); removed 66th, 2026-11-26.
 void hudMeterShow(HudMtrCtrl *m, bool state);      // 0x513afc (GUESS 0.2)
-void hudPlaySound(SimObject *snd, int id);         // 0x5af408 (GUESS 0.2)
+// 0x5af408 is Sfx::Manager::play (soundFX.cpp, swapped; callers use the soundFX.h inline Sfx::Manager::Play); was void hudPlaySound(SimObject *, int) (stand-in), 2026-12-04
 // 0x50b31c HudHintWin (a stand-in: "a HUD text window", GUESS 0.2) is SimGui::HudBitmapCtrl (RTTI 508 B, vtable 0x6dcd68; hudBitmapCtrl_p.h,
 // included at the top of this block). Was: HudHintWin::flag1f8 = shown, addEntry 0x50b38c = setBitmapTag, setLagging stays an inline setter
 // on HudBitmapCtrl (placeholder_names.csv, 140th).
