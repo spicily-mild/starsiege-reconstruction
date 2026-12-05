@@ -7333,3 +7333,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   from the earlier prep.log). Without the pins the relink grew m1a by 28 B of text and 52 B of data. ALL CHECKS PASSED: 71.490% (+1,260 B).
   `vehicle_p1o.cpp` (findGhostPlayer 0x478cc4, exact) is written but out: its first literal shares the dword 0x6c6154 with p1n's widened tail
   (blockers row).
+
+## 2026-12-05 (176th): Next item 2: the shared-dword placements (flyer_rb4, HudMapView vd1+vd2, iconRange vc1, vehicle_p1o) in (71.490% -> 71.551%)
+- Lead alone (one swaps list and one data layout shared by every item: no agents). Four strict-exact parts were blocked only by data placement.
+- New swaps key `DATAEND=ADDR` (`scripts/delink_retail.py`, `omf_communal.borrow_data_edges(end=)`; HARNESS "Mid-dword _DATA"): a part whose literal run
+  ends mid-dword in a dword the NEXT swapped part already borrows ends its `_DATA` on the dword below; the next part's MIDDW head supplies the
+  dropped bytes from retail (checked equal, no public, fixup site or target in them). Retail shows the two runs adjacent with no padding.
+- `flyer_rb4.cpp 437f0c 6b941c DATAEND=6b9434` (Flyer initialize, onAdd; 680 B) against rb7's run at 0x6b9437.
+- `simGuiHudBase_vd2.cpp` (onWake, onRemove, resetView, getMouseCursorTag 0x511f34-0x512190) merged into `simGuiHudBase_vd1.cpp`: its run
+  0x6dd991-0x6dda27 starts in the dword vd1's run ends in and ends in the one ri3 starts in; the merged part (5 functions, text contiguous)
+  takes `DATAEND=6dda24`. vd2.cpp removed (git history keeps it).
+- `simGuiHudBase_vc1.cpp 50e500` (iconRange, 328 B) unparked: `static bool mapCheat` (retail _DATA 0x6dd775, unowned data) is now `extern`, bound
+  at the fixup site; workaround W-070.
+- `vehicle_p1n` got `DATAEND=6c6154`; `vehicle_p1o.cpp 478cc4 6c6156` (findGhostPlayer, 72 B) in; blockers row resolved.
+- `tools/check_state --full` ALL CHECKS PASSED twice (1313, then 1314 lines): 1,983,340 -> 1,985,024 B (+1,684 B), 71.551%.
+

@@ -165,6 +165,7 @@ recon/program/code/flyer_qc.cpp,flyer_qc.obj,0x43777c,0x4379bc,,,1
 recon/program/code/flyer_qa.cpp,flyer_qa.obj,0x4379bc,0x437a50,,,1
 recon/program/code/flyer_rb2.cpp,flyer_rb2.obj,0x437a50,0x437b6c,,,1
 recon/program/code/flyer_rb5.cpp,flyer_rb5.obj,0x437b6c,0x437f0c,,,1
+recon/program/code/flyer_rb4.cpp,flyer_rb4.obj,0x437f0c,0x4381b4,0x6b941c,0x6b9434,1
 recon/program/code/flyer_p2b.cpp,flyer_p2b.obj,0x4381b4,0x4381cc,,,1
 recon/program/code/flyer_qd.cpp,flyer_qd.obj,0x438348,0x438428,,,1
 recon/program/code/flyer_p2c.cpp,flyer_p2c.obj,0x4386cc,0x4386e4,,,1
@@ -362,8 +363,9 @@ recon/program/code/vehicle_p1j.cpp,vehicle_p1j.obj,0x477cc0,0x477d44,,,1
 recon/program/code/vehicle_p1a.cpp,vehicle_p1a.obj,0x478028,0x478054,,,1
 recon/program/code/vehicle_p1b.cpp,vehicle_p1b.obj,0x4780c4,0x478128,,,1
 recon/program/code/vehicle_p1c.cpp,vehicle_p1c.obj,0x47826c,0x4782a4,,,1
-recon/program/code/vehicle_p1n.cpp,vehicle_p1n.obj,0x4782a4,0x47868c,0x6c6058,0x6c6158,1
+recon/program/code/vehicle_p1n.cpp,vehicle_p1n.obj,0x4782a4,0x47868c,0x6c6058,0x6c6154,1
 recon/program/code/vehicle_p1d.cpp,vehicle_p1d.obj,0x47868c,0x4786fc,,,1
+recon/program/code/vehicle_p1o.cpp,vehicle_p1o.obj,0x478cc4,0x478d0c,0x6c6154,0x6c6168,1
 recon/program/code/vehicle_p1e.cpp,vehicle_p1e.obj,0x4792fc,0x47953c,,,1
 recon/program/code/vehicle_p1f.cpp,vehicle_p1f.obj,0x479640,0x479850,,,1
 recon/program/code/vehicle_x2.cpp,vehicle_x2.obj,0x479850,0x479898,,,1
@@ -783,12 +785,13 @@ recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0
 recon/program/code/simGuiHudBase_m1.cpp,simGuiHudBase_m1.obj,0x50dc80,0x50dce8,,,1
 recon/program/code/simGuiHudBase_m2.cpp,simGuiHudBase_m2.obj,0x50e29c,0x50e2a4,,,1
 recon/program/code/simGuiHudBase_m3.cpp,simGuiHudBase_m3.obj,0x50e410,0x50e41c,,,1
+recon/program/code/simGuiHudBase_vc1.cpp,simGuiHudBase_vc1.obj,0x50e500,0x50e648,,,1
 recon/program/code/simGuiHudBase_w1.cpp,simGuiHudBase_w1.obj,0x50f804,0x50f894,,,1
 recon/program/code/simGuiHudBase_w2.cpp,simGuiHudBase_w2.obj,0x50fa54,0x50fb7c,,,1
 recon/program/code/simGuiHudBase_m4.cpp,simGuiHudBase_m4.obj,0x50fb7c,0x50fbbc,,,1
 recon/program/code/simGuiHudBase_z1.cpp,simGuiHudBase_z1.obj,0x50fbbc,0x50fc7c,,,1
 recon/program/code/simGuiHudBase_z1q.cpp,simGuiHudBase_z1q.obj,0x50fec0,0x50ff94,,,1
-recon/program/code/simGuiHudBase_vd1.cpp,simGuiHudBase_vd1.obj,0x51157c,0x511f34,0x6dd894,0x6dd994,1
+recon/program/code/simGuiHudBase_vd1.cpp,simGuiHudBase_vd1.obj,0x51157c,0x512190,0x6dd894,0x6dda24,1
 recon/program/code/simGuiHudBase_m5.cpp,simGuiHudBase_m5.obj,0x512190,0x5121bc,,,1
 recon/program/code/simGuiHudBase_ri3.cpp,simGuiHudBase_ri3.obj,0x512460,0x5125d8,0x6dda24,0x6ddb24,1
 recon/program/code/simGuiHudBase_m6.cpp,simGuiHudBase_m6.obj,0x512714,0x51279c,,,1

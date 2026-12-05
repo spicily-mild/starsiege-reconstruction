@@ -1300,6 +1300,7 @@ recon/program/code/flyer_rc3.cpp 43fa3c
 recon/program/code/flyer_rc2.cpp 43fc88
 recon/program/code/flyer_rb1.cpp 43762c
 recon/program/code/flyer_rb2.cpp 437a50
+recon/program/code/flyer_rb4.cpp 437f0c 6b941c DATAEND=6b9434
 recon/program/code/flyer_rb6.cpp 438dc8
 recon/program/code/flyer_rb7.cpp 438ea4 6b9437
 recon/program/code/flyer_rb8.cpp 438f94
@@ -1323,8 +1324,8 @@ recon/program/code/flyer_ub5.cpp 43ab68
 recon/program/code/flyer_ub6.cpp 439438
 recon/program/code/flyer_ub7.cpp 439854
 # 161st: wave wf_f442baa4-da6 (bf_*): 14 parts, preflight PASS rerun by the lead (4 after stand-in names were set to the defining files' names)
-recon/program/code/simGuiHudBase_vd1.cpp 51157c 6dd897
-# parked (161st: defines static bool mapCheat, retail _DATA 0x6dd775, as BSS: placement check "bss at 0x6dd775 overlaps guiActionList_p1"; swap_preflight PASSed it. Needs the global from the file data owner): recon/program/code/simGuiHudBase_vc1.cpp 50e500
+recon/program/code/simGuiHudBase_vd1.cpp 51157c 6dd897 DATAEND=6dda24
+recon/program/code/simGuiHudBase_vc1.cpp 50e500
 recon/program/code/projectile_vf1.cpp 44d050
 recon/program/code/flyer_vh3.cpp 43d630
 recon/program/code/flyer_vh2.cpp 43e59c
@@ -1347,5 +1348,6 @@ recon/program/code/vehCustController_x3.cpp 4ef0a4 6d91b1
 recon/program/code/vehCustController_x4.cpp 4ef28c 6d9250
 recon/program/code/vehCustController_x6.cpp 4f0aac 6d92a7
 recon/program/code/wa_complist_x1.cpp 4e85f0
-recon/program/code/vehicle_p1n.cpp 4782a4 6c605b
+recon/program/code/vehicle_p1n.cpp 4782a4 6c605b DATAEND=6c6154
+recon/program/code/vehicle_p1o.cpp 478cc4 6c6156
 recon/program/code/vehicle_p1m.cpp 4798f4 6c617d

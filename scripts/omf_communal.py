@@ -331,7 +331,7 @@ def strip_leading_literals(path, retail_head, seg='_DATA'):
     assert si is not None and k_fix == len(fx), (si, k_fix, len(fx))
     return b''.join(out), bytes(img[:P])
 
-def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
+def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA', end=None):
     """Mid-dword _DATA (docs/HARNESS.md "Mid-dword _DATA", 2026-11-24): a partial file whose retail literal run starts and/or ends
     mid-dword. In the 1999 link the run sat inside the file's one _DATA; a compiled object's _DATA is dword-aligned and ILINK32 lays
     every contribution out dword-aligned (measured: a SEGDEF with byte alignment A=1 is still placed on a dword, the gap filled with
@@ -348,7 +348,12 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     2026-11-30: also fires on an aligned run of odd length whose retail tail is not 0x90 (dustManager_p1c); 1064 lines ALL CHECKS PASSED.
     2026-12-03 (156th): the tail LEDATA goes right after SEG's last LEDATA and its fixups, not before MODEND: after other segments'
     records ILINK32 ignored it (joinDelegate_sx2 'cDe', debriefDelegate_st1 '$' came out 00 although the copy held them). Gate: both
-    in, 1278 lines ALL CHECKS PASSED."""
+    in, 1278 lines ALL CHECKS PASSED.
+    2026-12-05 (176th), END (swaps key DATAEND=ADDR, given as an offset from the dword below the run): the part's run ends mid-dword
+    and the NEXT swapped part already starts in that dword (its own MIDDW head borrows retail's bytes there); two contributions cannot
+    share a dword, so this part's _DATA ends at END (a dword, inside its own bytes) instead of widening: the bytes it drops must equal
+    retail's and no public, fixup site or fixup target may lie in them (flyer_rb4 against flyer_rb7 at 0x6b9437). Gate: flyer_rb4, the merged
+    simGuiHudBase_vd1 (against ri3) and vehicle_p1n (so that vehicle_p1o can borrow 0x6c6154) with it: ALL CHECKS PASSED, 1314 lines."""
     import obj_externs
     lens, pubs = obj_externs.layout(path)
     L = lens.get(seg)
@@ -372,6 +377,10 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     while L - N < 7 and N >= 2 and img[N - 1] == 0 and img[N - 2] == 0 and retail[head + N - 1] != 0 and not any(r >= N - 1 for r in refs):
         N -= 1
     T = (head + N + 3) & ~3                                              # the segment ends on the next dword after the part's own bytes
+    if end is not None:                                                  # DATAEND: the next part owns the dword the run ends in
+        if end & 3 or not head < end < head + N or any(r >= end - head for r in refs) or bytes(img[end - head:N]) != bytes(retail[end:head + N]):
+            return None
+        N = end - head; T = end
     if head == 0 and N == L and all(c == 0x90 for c in retail[N:T]): return None   # aligned, no padding on retail bytes, and
     # ILINK32's own 0x90 fill to the next dword is what retail has: nothing to do. (2026-11-30: before, an aligned run whose length is
     # not a dword was always let through; dustManager_p1c's 225-B table 0x6bb238 then got 0x90 0x90 0x90 where retail has 0 0 0.

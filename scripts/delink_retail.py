@@ -292,6 +292,8 @@ for k, x in enumerate(sys.argv):
             if f: swap_args.append((f[0], {y.split('=')[0]: int(y.split('=')[1], 16) for y in f[1:]}))
 # PADEXT=hex on a swaps line (quirk L9, 168th): N extra EXTDEF entries in that object's rewritten copy (omf_communal.pad_externals); not a placement.
 PAD_EXT = {os.path.basename(o): pl.pop('PADEXT') for o, pl in swap_args if 'PADEXT' in pl}
+# DATAEND=hex on a swaps line (176th): the part's _DATA run ends mid-dword in a dword the next swapped part owns; see the MIDDW step.
+DATA_END = {os.path.basename(o): pl.pop('DATAEND') for o, pl in swap_args if 'DATAEND' in pl}
 # Quirk O3 (docs/BORLAND_QUIRKS.md; owner's decision 2026-11-18): retail has no _DATA for an object whose _DATA nothing references (an
 # unused header literal such as ".sae"); bcc32 5.02 + ILINK32 keep it. Model of the 1999 toolchain: such a swapped object is linked from a
 # copy without that segment (work/m4/o3/NAME.obj; the compiled object is not changed). Its swaps line gives no _DATA, or the address of
@@ -372,8 +374,10 @@ for k_, (o, pl) in enumerate(swap_args):
         o_ = swap_args[k_][0]; a_ = pl['_DATA']; B_ = a_ & ~3
         own_ = obj_externs.resolve(o_, {'_TEXT': pl['_TEXT']}, pe)[0].get('_DATA', set()) if a_ & 3 else {a_}
         if a_ in own_:
+            e_ = DATA_END.get(os.path.basename(o))                              # 176th: the run ends in a dword the next part owns (omf_communal)
             r_ = _oc.borrow_data_edges(o_, d[off(B_ - pe.base):off(B_ - pe.base) + 0x10000], a_ - B_,
-                                       lambda lo, hi: not pe.relocs_in(B_ + lo, B_ + hi))
+                                       lambda lo, hi: not pe.relocs_in(B_ + lo, B_ + hi), end=None if e_ is None else e_ - B_)
+            if e_ is not None and not r_: sys.exit('SWAP FAILED %s: DATAEND=%#x refused (not a dword inside its own run, a reference in the dropped bytes, or they differ from retail)' % (o, e_))
             if r_:
                 d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
                 open(o2_, 'wb').write(r_[0]); pl = dict(pl, _DATA=B_); swap_args[k_] = (o2_, pl)

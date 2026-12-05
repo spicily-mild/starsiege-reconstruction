@@ -121,7 +121,9 @@ Fires only when the given address is unaligned or the padding differs from retai
 Gate: fired on none of the 613 swapped files (relink unchanged); staticShape_p2c (inspectRead/inspectWrite, 5,581 B), staticShape_p1h
 (fnLookup/fnResolve, 752 B), vehicle_m3d (0x46fe20..0x46ff84, 932 B) and simCameraOrbit_p8 (restoreTarget, 300 B, end only) then
 passed together: ALL CHECKS PASSED, 618 lines. Limits: two swapped parts cannot share one dword (vehicle_p1's resolveScripts and
-findGhostPlayer runs meet at 0x6c6156: only one of the two); the data-order rule still applies (vehicle_p1's literal owners come before
+findGhostPlayer runs meet at 0x6c6156: only one of the two; since 2026-12-05 (176th) the earlier part's swaps line takes `DATAEND=ADDR`, the
+dword below its run's end: its _DATA stops there and the next part's MIDDW head borrows the dropped bytes, which must equal retail with no
+public, fixup site or target in them: flyer_rb4/rb7, simGuiHudBase_vd1/ri3, vehicle_p1n/p1o, ALL CHECKS PASSED 1314 lines); the data-order rule still applies (vehicle_p1's literal owners come before
 vehicle_m1a's vtables at 0x6c6264 in data but after it in code: blocked, as vehCust p4b/p8c).
 Same day, exported-communal rule: a copy this rule drops no longer counts as an earlier definer (p8 dropped ~SimNetObject, so p7, later,
 must drop it too; it had been laid out, +52 B). On the 613 lines: 11 drops instead of 7, relink unchanged.
