@@ -172,6 +172,7 @@ recon/program/code/flyer_rb5.cpp,flyer_rb5.obj,0x437b6c,0x437f0c,,,1
 recon/program/code/flyer_rb4.cpp,flyer_rb4.obj,0x437f0c,0x4381b4,0x6b941c,0x6b9434,1
 recon/program/code/flyer_p2b.cpp,flyer_p2b.obj,0x4381b4,0x4381cc,,,1
 recon/program/code/flyer_qd.cpp,flyer_qd.obj,0x438348,0x438428,,,1
+recon/program/code/flyer_ub8.cpp,flyer_ub8.obj,0x438428,0x4386cc,,,1
 recon/program/code/flyer_p2c.cpp,flyer_p2c.obj,0x4386cc,0x4386e4,,,1
 recon/program/code/flyer_qe.cpp,flyer_qe.obj,0x438d0c,0x438dc8,,,1
 recon/program/code/flyer_rb6.cpp,flyer_rb6.obj,0x438dc8,0x438ea4,,,1
@@ -267,6 +268,7 @@ recon/program/code/projectile_p6.cpp,projectile_p6.obj,0x44ba74,0x44bc0c,,,1
 recon/program/code/projectile_x2.cpp,projectile_x2.obj,0x44bc0c,0x44bc58,,,1
 recon/program/code/projectile_re1.cpp,projectile_re1.obj,0x44bd3c,0x44bec8,,,1
 recon/program/code/projectile_re2.cpp,projectile_re2.obj,0x44bec8,0x44bfc8,,,1
+recon/program/code/projectile_w2.cpp,projectile_w2.obj,0x44c5e4,0x44c720,,,1
 recon/program/code/projectile_p7.cpp,projectile_p7.obj,0x44cbd0,0x44cc60,,,1
 recon/program/code/projectile_p8.cpp,projectile_p8.obj,0x44cf60,0x44cfa8,,,1
 recon/program/code/projectile_x1.cpp,projectile_x1.obj,0x44cfa8,0x44d030,,,1
@@ -287,7 +289,7 @@ recon/program/code/staticShape_p1h.cpp,staticShape_p1h.obj,0x4504cc,0x4507bc,0x6
 recon/program/code/staticShape_p1b.cpp,staticShape_p1b.obj,0x4507bc,0x45082c,,,1
 recon/program/code/staticShape_q1.cpp,staticShape_q1.obj,0x4508a4,0x450b0c,0x6ba310,0x6ba3cc,1
 recon/program/code/staticShape_q3.cpp,staticShape_q3.obj,0x450b0c,0x450d9c,,,1
-recon/program/code/staticShape_p1c.cpp,staticShape_p1c.obj,0x450fbc,0x451100,,,1
+recon/program/code/staticShape_p1c.cpp,staticShape_p1c.obj,0x450fbc,0x451244,0x6ba3cc,0x6ba3d4,1
 recon/program/code/staticShape_p1d.cpp,staticShape_p1d.obj,0x4513a8,0x451448,,,1
 recon/program/code/staticShape_p1e.cpp,staticShape_p1e.obj,0x45152c,0x451768,,,1
 recon/program/code/staticShape_p1g.cpp,staticShape_p1g.obj,0x451768,0x451aa8,,,1
@@ -843,7 +845,7 @@ recon/program/code/simGuiHudMtr_p6.cpp,simGuiHudMtr_p6.obj,0x514480,0x514680,0x6
 recon/program/code/helperSet_5147d8.cpp,helperSet_5147d8.obj,0x5147d8,0x5148cc,,,1
 recon/program/code/simGuiHudRadar_p1.cpp,simGuiHudRadar_p1.obj,0x514d70,0x515694,0x6de128,0x6de148,1
 recon/program/code/simGuiHudRadar_p2.cpp,simGuiHudRadar_p2.obj,0x5157ac,0x515a6c,,,1
-recon/program/code/simGuiHudRadar_p3.cpp,simGuiHudRadar_p3.obj,0x515fec,0x5162ac,,,1
+recon/program/code/simGuiHudRadar_p3.cpp,simGuiHudRadar_p3.obj,0x515d70,0x5162ac,,,1
 recon/program/code/simGuiHudRadar_p4.cpp,simGuiHudRadar_p4.obj,0x516b84,0x517170,,,1
 recon/program/code/simGuiHudRadar_p5.cpp,simGuiHudRadar_p5.obj,0x5176e4,0x517874,,,1
 recon/program/code/simGuiHudRadar_p6.cpp,simGuiHudRadar_p6.obj,0x51826c,0x518310,,,1

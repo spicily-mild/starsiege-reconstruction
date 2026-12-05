@@ -1088,7 +1088,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4381b4,,class:Flyer,24,matching,100.0,0,,integration-relink,0
 0x4381cc,,class:Flyer,380,functional,,0,,functional.csv,0
 0x438348,Flyer::inspectWrite,class:Flyer,224,matching,100.0,0,,integration-relink,0
-0x438428,Flyer::onSimActionEvent,class:Flyer,676,unstarted,,0,,,0
+0x438428,Flyer::onSimActionEvent,class:Flyer,676,matching,100.0,0,,integration-relink,0
 0x4386cc,Flyer::onSimMessageEvent,class:Flyer,24,matching,100.0,0,,integration-relink,0
 0x4386e4,,class:Flyer,1576,unstarted,,0,,,0
 0x438d0c,Flyer::processQuery,class:Flyer,188,matching,100.0,0,,integration-relink,0
@@ -1413,7 +1413,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x44bd3c,,class:Projectile,396,matching,100.0,0,,integration-relink,0
 0x44bec8,,class:Projectile,256,matching,100.0,0,,integration-relink,0
 0x44bfc8,,class:Projectile,1564,unstarted,,0,,,0
-0x44c5e4,,class:Projectile,316,unstarted,,0,,,0
+0x44c5e4,,class:Projectile,316,matching,100.0,0,,integration-relink,0
 0x44c720,,class:Projectile,284,functional,,0,,functional.csv,0
 0x44c83c,Projectile::vfunc_60,class:Projectile,916,unstarted,,0,,,0
 0x44cbd0,Projectile::vfunc_61,class:Projectile,96,matching,100.0,0,,integration-relink,0
@@ -1502,7 +1502,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x450d9c,,class:StaticShape,544,unstarted,,0,,,0
 0x450fbc,StaticShape::SimTSShape_vfunc_61,class:StaticShape,144,matching,100.0,0,,integration-relink,0
 0x45104c,StaticShape::SimTSShape_vfunc_62,class:StaticShape,180,matching,100.0,0,,integration-relink,0
-0x451100,,class:StaticShape,324,unstarted,,0,,,0
+0x451100,,class:StaticShape,324,matching,100.0,0,,integration-relink,0
 0x451244,,class:StaticShape,224,unstarted,,0,,,0
 0x451324,StaticShape::SimTSShape_vfunc_64,class:StaticShape,132,unstarted,,0,,,0
 0x4513a8,,class:StaticShape,68,matching,100.0,0,,integration-relink,0
@@ -6249,7 +6249,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x515a6c,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,280,unstarted,,0,,,0
 0x515b84,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,252,unstarted,,0,,,0
 0x515c80,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,240,unstarted,,0,,,0
-0x515d70,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,636,unstarted,,0,,,0
+0x515d70,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,636,matching,100.0,0,,integration-relink,0
 0x515fec,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,68,matching,100.0,0,,integration-relink,0
 0x516030,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,76,matching,100.0,0,,integration-relink,0
 0x51607c,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,212,matching,100.0,0,,integration-relink,0

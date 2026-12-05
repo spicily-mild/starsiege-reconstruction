@@ -1,15 +1,15 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-05, 183rd): lead alone: Tank 0x433d9c (1,688 B, throttle step) written from the Herc twin in tank_p4d.cpp: 96.7% strict, -S 99.8%, at the stop rule (mode-4 flag built in edx and copied to ebx). 0 B into the headline. The byte 0x6b8f98 both twins read is the head of the aiManeuver file's data (PROGRESS_LOG 183rd). Idle.**
+**State (2026-12-05, 183rd): Tank 0x433d9c written (96.7%, stop). Spelling round on 23 near drafts (8 Sonnet agents): 8 exact, 4 placed (Radar makeWedge, setupHulk, Projectile hitTarget, Flyer onSimActionEvent); 72.549% -> 72.619% (+1,952 B, 1.34 B/kunit). Idle.**
 **Skill to load:** `starsiege-only` (item 5 spellings, nearest first; or item 2 placements).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000), then push both (handoff step 7). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1345 active, 12 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-05 17:25, 1346 swapped files): PASS, identical outside .reloc
-- from source: 1346 files: 2011186 B = 72.49% of game code, 288535 B = 68.89% of game data from source
-- status table: functions: functional 49, lib 701, matching 12901, unstarted 2415
-- status table: BYTES matching: 2012716 of 2774280 reconstructable (72.549%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1347 active, 12 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-05 17:48, 1348 swapped files): PASS, identical outside .reloc
+- from source: 1348 files: 2013139 B = 72.56% of game code, 288543 B = 68.89% of game data from source
+- status table: functions: functional 49, lib 701, matching 12905, unstarted 2411
+- status table: BYTES matching: 2014668 of 2774280 reconstructable (72.619%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-05): recon files 89 functions, 23494 B; twins (same shape) 13 functions, 508 B
 - compile coverage: 307 of 372 Tribes files compile

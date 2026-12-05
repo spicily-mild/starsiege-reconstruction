@@ -7454,3 +7454,23 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Found for both twins: the byte 0x6b8f98 (stand-in gFlag6b8f98) is the head of the aiManeuver file's _DATA: it is followed unaligned by the
   header literals ".dtb", ".dtf", ".sae" (C38) and then "StraightIn" at 0x6b8fa8, where aiManeuver_p50.cpp's data starts (`retdata.py
   0x6b8f80`, `swap_preflight.py --at 0x6b8f98`: no owner). A part that defines it would start the data at 0x6b8f98 with those literals.
+- Item 5, spelling round on the near drafts (mode: 8 Sonnet agents, workflow wf_e8ebdba9-fd8 `sr-near-drafts-183`, one per file group; reason:
+  independent unswapped drafts, each with its own strict gate, no shared file; 3.7 min, 164 requests, 1,461k units). Re-measured first:
+  HostDelegate buildItemButtons 0x531df0 and buildVehicleButtons 0x5319b0 are SAME-SHAPE already (stretch still waits on startServer /
+  buildWeaponButtons, blockers.csv). Exact after the round (lead re-check, strict try_func): Radar makeWedge 0x515d70 (declaration order),
+  Projectile::hitTarget 0x44c5e4 (a duplicate store of ev.origin dropped), Flyer::onSimActionEvent 0x438428 (literal tmax/tmin as the Herc
+  sibling), StaticShape::setupHulk 0x451100, Tank::loadSoundAnimEvents 0x43080c and Herc 0x49c2e0 (`manager != server`, operands
+  reversed; lead applied the Herc twin), HudMtrIntDamage::onAdd 0x523b24.
+- Placed (preflight PASS each, then ALL CHECKS PASSED, 1,348 files): makeWedge at the head of simGuiHudRadar_p3 (line 515d70);
+  setupHulk appended to staticShape_p1c (data 0x6ba3cc: retail's literal is "hulk*", the code writes the digit over the star; the draft
+  had "hulk0"); new parts projectile_w2.cpp, flyer_ub8.cpp (part_move's test copy cannot see the `code/X.h` private headers: cut by hand).
+  72.549% -> 72.619% (+1,952 B; 1.34 B per 1,000 units). Not placed: Tank/Herc loadSoundAnimEvents (their "Tank.sae"/"Herc.sae" literal
+  pools are owned by other parts: tank_p1g data 0x6b90b8), IntDamage onAdd (shared-string _DATA mid-dword, owners simGuiHud_p8 /
+  simGui2, stand-in copyStatusIds unresolved): second tier.
+- Rejected: Tank() 0x42ed88 / Herc() 0x49ada0 are exact only with `EmptyMember() { EmptyMember *me = this; }` in the headers, a dead local
+  that makes no code (rule of the spelling rounds). Left at the stop rule with notes in the drafts: makeBars/makeGauge (all instructions
+  equal, 4 B pool padding: retail function at 4 mod 8), renderShape 0x521794 (scratch rotation, 11 spellings), sumComponentMass/F18
+  (store order), initComponentState (xchg pair), announce, 0x4701c4 (`mov eax,1` vs `mov al,1`, Ref424::ok in vehicle_p.h), 0x472724
+  (cast target is PlayerManager 0x425458, not the NetStats stand-in: fixed, 95.2%), getUpdatePriority, simCameraEasy 0x409dac (cmp mem),
+  WaitRoom preRender (xor ecx,ecx: sendPlayerInfo's 3rd parameter type, header request, not measured), nearestEnemy, AimReticle centre
+  97.8%, shapeFlagsChanged 97.8%.
