@@ -7375,3 +7375,20 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   stand-in ActiveArrayAcc_hd in hostDelegate.cpp; BORLAND_QUIRKS C138); loadMissionList 0x5318f4 strict SAME-SHAPE. The stretch goes in only
   as one part (18-byte literals back to back, mid-dword). Spelling round wf_94fa12c6-ad1 (6 Sonnet, 998k units, 0 B): startServer best 99.5%,
   buildWeaponButtons best 91.6%; both at the stop rule (`blockers.csv`; variants in `recon/program/tools_spell_host/`).
+
+## 2026-12-05 (179th): Next item 3 waves 4-5, item 4 headers agent (72.181% -> 72.347%)
+- Wave 4 wf_b94fbd1c-7d7 (args `recon/notes/classruns_2026-12-05d_args.json`; 3 Sonnet, 0.74 B/kunit): Herc float file 2 hercf_w10_p1-p3
+  (0x49f0b0, 0x49f3c8, 0x49f520..0x49fbfc; 11 functions, 2,130 B; report hercfw10_2026-12-05.md), simGuiPauseCtrl.cpp whole (0x506e34, 3
+  functions, 260 B). taggedclasse2: 0x4bd928 is DetailCtl::update (GUESS), not TaggedClass<ESPalette> (whose tail lies in esPalette.cpp):
+  register-only. 0x49f208 and 0x4bd928 `functional` (lead re-check: `funcdiff.py OBJ SYM ADDR -S` identical after normalisation).
+- Wave 5 wf_d7a9b852-c68 (2 Sonnet, 2.63 B/kunit, 39 requests): Herc float file 3 hercf_w11_p1 (0x4a0b7c-0x4a11ec, 8 functions, 1,648 B; a
+  new start 0x4a0ec4), theTeamDelegate.cpp whole (0x54aa48-0x54abe4, 412 B, no ctor of its own). 0x4a11ec, 0x4a1624 blocked (turn-rate inline).
+- not_class_runs.csv: 0x4be44c GuiBitmapCtrl and 0x4a95e4 GWTreeView are type-descriptor blocks (reports of 2026-12-01); wave_items.py
+  offered them again.
+- Item 4, one `headers` agent (Sonnet, 34 requests, ~66k tokens): H-038 (already in esDamage.h), H-053 tank_p.h (Damage::adjustAll,
+  Vehicle::sub_4740c8, placeAtDropPointCaller, float t310 GUESS), H-058 herc_p.h (+ Peer1fc *getUnk1fc(), Peer1fc forward-declared only),
+  H-060 herc_p.h (AnimBlock moved in; sub_49f33c returns it by value: retail returns the hidden pointer, `mov eax,esi`), H-059 Weapon.h
+  (sub_499204(Vehicle*, Obj604*, Point3F*, float, int); stand-in AimWeapon9 removed from vehicle_w9_p.h; W7Tank stand-ins in tank_w7_p.h
+  replaced, was-comments and placeholder_names.csv rows). Its "ALL CHECKS PASSED" was a log older than its edits: the lead's own check passed.
+  Herc 0x49f33c (137 B) exact by the struct return, in as hercf_w10_p4 (`part_move.py`; it refuses a signature line with a trailing comment).
+  Tank 0x42e37c 99.7% (data after the code differs).
