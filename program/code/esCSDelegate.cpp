@@ -360,8 +360,8 @@ void ESCSDelegate::sendConnectInfo(DNet::VC *vc)
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
    for (i = 0; i < pairs.size(); i++)
       bs.writeFlag(pairs[i].flag);
+   pairs.clear();   // before the list pointer (strict 97.7% -> SAME-SHAPE, 180th: tools_lead_escs/vars.py variant B)
    VectorPtr<ComponentDefinition *> *clist = &componentDefs;
-   pairs.clear();
    bs.write(BYTE(clist->size()));
    for (i = 0; i < clist->size(); i++)
    {
@@ -373,8 +373,8 @@ void ESCSDelegate::sendConnectInfo(DNet::VC *vc)
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
    for (i = 0; i < pairs.size(); i++)
       bs.writeFlag(pairs[i].flag);
-   VectorPtr<WeaponDefinition *> *wlist = &weaponDefs;
    pairs.clear();
+   VectorPtr<WeaponDefinition *> *wlist = &weaponDefs;
    bs.write(BYTE(wlist->size()));
    for (i = 0; i < wlist->size(); i++)
    {
@@ -1091,44 +1091,7 @@ void ESCSDelegate::getPingInfo(PingInfo &pingInfo)
    pingInfo.name[0x1f] = 0;
 }
 
-// 0x45ff3c (Tribes FearCSDelegate has none): a master server answered with its message of the day. Its first packet carries the
-// newest game version ("V 001.000r" style) in the motd: when that is newer than ours the player is told; the rest of the motd is shown
-extern const char *versionFormat;        // 0x6b76c8 (PlayerManager.cpp, GUESS 0.3)
-void ESCSDelegate::gotMasterServer(const char *address, const char *name, const char *motd, bool firstPacket)
-{
-   if (firstPacket)
-   {
-      if (SimGame::get()->getManager(SimGame::SERVER) != manager && motd)
-      {
-         int major, minor, newMajor, newMinor;
-         if (sscanf(versionString, versionFormat, &major, &minor) == 2)
-         {
-            if (sscanf(motd, versionFormat, &newMajor, &newMinor) == 2)
-            {
-               if (newMajor > major || (newMajor == major && newMinor > minor))
-                  playerManager->showPriorityMessage(SimTagDictionary::getString(IDSTR_NEWER_VER_OF_STARSIEGE));
-            }
-            if (strlen(motd) >= 10)
-            {
-               char buf[512];
-               if (!name)
-                  name = SimTagDictionary::getString(manager, IDSTR_UNKNOWN);
-               sprintf(buf, SimTagDictionary::getString(manager, IDSTR_MASTER_MOTD), name);
-               int len = strlen(buf);
-               const char *p = motd + 10;
-               while (*p && isspace(*p))
-                  p++;
-               if (*p)
-               {
-                  strncpy(buf + len, p, 511 - len);
-                  buf[511] = 0;
-                  playerManager->showPriorityMessage(buf);
-               }
-            }
-         }
-      }
-   }
-}
+// 0x45ff3c 0x6b76c8: exact since 2026-12-05 (early return on !firstPacket, a manager local and strncat (180th, lead; tools_lead_escs/gms.py)), moved to esCSDelegate_ul0.cpp
 
 // 0x46009c, slot 37 (Tribes has kick(playerId, reason)): disconnect a player with a message; the server only
 void ESCSDelegate::kick(int playerId, const char *reason)
