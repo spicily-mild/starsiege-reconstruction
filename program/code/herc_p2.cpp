@@ -228,6 +228,7 @@ void Herc::sub_4a3354(ShapeHdr2 *o)
 
 // 0x4a33c0 (vtable slot 60, retail name Vehicle::initShapeNodes): find the camera node ("cam", else "camera") and the camera detail level
 // of the vehicle's shape
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 82.4%: only the choice of registers differs from retail.
 void Herc::initShapeNodes()
 {
    Vehicle::initShapeNodes();

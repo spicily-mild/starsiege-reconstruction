@@ -13,6 +13,7 @@ extern void axisSet(Axis *axis, int device, float value);   // 0x483d68 (GUESS 0
 // was extern void axisFade(Axis *axis, float a, float b);         // 0x4843e0 (GUESS 0.2)   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 extern bool throttleReverse;                                // 0x6c5b10 (GUESS 0.2)
 
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 98.1%: only the choice of registers differs from retail.
 bool Herc::onSimActionEvent(const SimActionEvent *ev)
 {
    if (mode == 2 && ev->action == 999)

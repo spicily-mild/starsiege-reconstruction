@@ -217,6 +217,7 @@ void GuiVehCustController::checkVehicle()
 
 // 0x4eedb4 (GUESS name): takes every component and weapon off the vehicle that the server's rules do not allow (wrong type, not available,
 // above the tech level limit) and, unless silent, tells the player why through the status dialog
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 84.4%: only the choice of registers differs from retail.
 void labUnsuitable(SimManager *manager, Vehicle *v, bool silent)
 {
    bool wrongType = false;
@@ -527,6 +528,7 @@ void GuiVehCustController::setVehicleFromMemory(int size, const void *data, bool
 
 // 0x4ef76c (name from SaveGame.h): true when the vehicle file of that name cannot be used: the pilot's inventory does not have its vehicle type
 // (another vehicle of that type is already in a save slot), or, with b set, the type is not available or above the tech level limit
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 77.8%: only the choice of registers differs from retail.
 bool vehicleLab_isLoaded(int a, const char *name, SimManager *manager, char b)
 {
    if (!SimGui::isCampaignGame() && !b)
@@ -659,6 +661,7 @@ bool GuiVehCustController::hasChildren()
 }
 
 // 0x4f09ec (GUESS name): the name ends in ".veh"
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 91.3%: only the choice of registers differs from retail.
 bool GuiVehCustController::hasVehExtension(const char *name)
 {
    int len = strlen(name);
@@ -670,6 +673,7 @@ bool GuiVehCustController::hasVehExtension(const char *name)
 }
 
 // 0x4f0a20 (vehicleLab__determineVehicleFileExtension): cuts a ".veh" or ".fvh" off the end of the name
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 96.7%: only the choice of registers differs from retail.
 void GuiVehCustController::vehicleLab__determineVehicleFileExtension(char *name)
 {
    int len = strlen(name);
@@ -773,6 +777,7 @@ void GuiVehCustController::buildVehicleList(bool veh)
 }
 
 // 0x4f0df8 (vehicleLab__deleteCustomVehicle): deletes the custom vehicle file that is selected in the list
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 78.8%: only the choice of registers differs from retail.
 void GuiVehCustController::deleteCustomVehicle()
 {
    TextList_g *l = (TextList_g *) dynamic_cast<GuiTextListS *>(findControlWithTag(0x22589));

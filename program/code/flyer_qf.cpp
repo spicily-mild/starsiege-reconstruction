@@ -3,6 +3,7 @@
 #include "flyer_p.h"   // was code/flyer_q.h (merged into flyer_p.h, 154th R10)
 
 // 0x4381cc (vtable slot 11): the inspector changed name, id, position or heading: move the vehicle there
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 58.1%: only the choice of registers differs from retail.
 void Flyer::inspectRead(Inspect *insp)
 {
    Vehicle::inspectRead(insp);

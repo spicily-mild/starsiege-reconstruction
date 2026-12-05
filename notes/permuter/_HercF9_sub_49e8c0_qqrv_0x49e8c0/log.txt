@@ -1,0 +1,5 @@
+start _HercF9_sub_49e8c0_qqrv_0x49e8c0: exact False, same size True, -S 97.7%, raw 92.7%
+round 1: 19 candidates
+round 2: 52 candidates
+round 3: 56 candidates
+best: (none) -> exact False same size True -S 97.7 raw 92.7 (start -S 97.7 raw 92.7); body in -

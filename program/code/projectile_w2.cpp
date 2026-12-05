@@ -12,6 +12,7 @@ extern float explosionDetailScale;
 // 0x44c720 (guess 0.3; ESBeam::sub_492cf8 and Projectile::spawnExplosion call it as a free function): is an explosion at pos worth
 // making for the player? true when no controlled vehicle; false when the vehicle is the object (id arg) and detail is low;
 // else compares the squared distance to the vehicle with a detail-scaled limit squared.
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 88.8%: only the choice of registers differs from retail.
 bool sub_44c720(SimManager *mgr, const Point3F *pos, int arg)
 {
    Point3F d;

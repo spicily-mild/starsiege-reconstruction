@@ -294,6 +294,7 @@ Vector<NavInfo> *Vehicle::sub_469174(bool refresh)
 }
 
 // 0x4692b0 (GUESS 0.2): stores the two floats of a pending message and flags the update
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 81.8%: only the choice of registers differs from retail.
 void Vehicle::sub_4692b0(float f, float g)
 {
    flags5d0.set(0x20000);
@@ -303,6 +304,7 @@ void Vehicle::sub_4692b0(float f, float g)
 }
 
 // 0x4692dc (GUESS 0.2): on the server the marker object at +0xb1c is given the label "<pilot/default name> <text>" and the vehicle's team
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 86.8%: only the choice of registers differs from retail.
 void Vehicle::sub_4692dc()
 {
    SimManager *m;

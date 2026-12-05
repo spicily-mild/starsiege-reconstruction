@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "hercfw9",
+   "what": "Herc float file 1 (movement, 1999 file [0x49c4bc,0x49efbc)), second pass: the never-written functions 0x49cd10 (1192), 0x49e6b4 (524), 0x49e8c0 (584), 0x49ded4 (856, camera-mount event handler; herc_qa calls it as extern sub_49ded4: keep that name), 0x49e22c (1160), 0x49eb08 (1204), 0x49d620 (2228, last; Tank twin near 0x433d9c). Smallest and independent first in that order. NOT 0x49d1fc (blocked, Vehicle turn-rate inline)",
+   "range": "0x49c4bc-0x49efbc",
+   "limits": "0x49cd10-0x49efbc",
+   "brief": "work/briefs/u_0x49c5b0/Herc.md",
+   "header": "hercf_w9_p.h",
+   "stem": "hercf_w9",
+   "lib": "program",
+   "cap": 60,
+   "facts": "Your predecessor's report is the first thing to read: recon/notes/reports/hercfw8_2026-12-05.md (bounds, compiler notes: view-struct pointer costs a register, flag-test layers, the float constants trap: port_file whole-check catches a wrong low word that funcdiff hides). Its private header recon/include/hercf_w8_p.h (HercF8 : Herc, view struct HercV) may be included, never edited: extend in yours. Its files hercf_w8_p1..p3 are swapped (0x49c82c, 0x49caf0, 0x49d1b8): not yours. Also read recon/notes/reports/survey_hercf_2026-12-05.md (per-function rows), recon/include/herc_p.h and vehicle_p.h (include, never edit; requests in the report). Matched Tank float code as twins: tank_p1.cpp, tank_w7_p0.cpp, tank_w7_p3.cpp (scripts/sources.py and scripts/sibling_finder.py first). The swapped helper set helperSet_49efbc starts the next file: not yours. Brief is 111 KB: grep it per address, never read it whole."
+  },
+  {
+   "name": "vehw9",
+   "what": "Vehicle (Starsiege's own Vehicle class; Tribes vehicle.cpp is another class, a structural hint only), two never-written functions: sub_470894 (2,812 B, per-step control/fire update) first, then explode 0x4728fc (4,088 B, a guessed name; owns the literal at 0x6c6001)",
+   "range": "0x470894-0x4738f4",
+   "limits": "0x470894-0x4738f4",
+   "brief": "work/briefs/u_0x470894/Vehicle.md",
+   "header": "vehicle_w9_p.h",
+   "stem": "vehicle_w9",
+   "lib": "program",
+   "cap": 60,
+   "facts": "Write ONLY the two named functions; everything else in the limits is swapped or another item's (grep -i vehicle tools/swaps.txt). Your predecessor's report: recon/notes/reports/vehw8_2026-12-05.md (layout notes, header requests; its drafts vehicle_w8_p1/p2.cpp are not yours, its header recon/include/vehicle_w8_p.h may be included, never edited). The brief is 229 KB: grep it per function address, never read it whole. Read first: recon/notes/reports/survey_veh_b_2026-12-05.md, the head comments of recon/program/code/vehicle_m2.cpp, vehicle_p0.cpp, vehicle_p1.cpp, vehicle_m1.cpp; recon/include/vehicle_p.h (include, never edit; requests). Fork header names: python3 -I scripts/fork_names.py Vehicle --body. Each function is large: if 0x470894 is not exact by about call 40, leave a compiling draft with its first difference and go to 0x4728fc only if it fits."
+  }
+ ]
+}

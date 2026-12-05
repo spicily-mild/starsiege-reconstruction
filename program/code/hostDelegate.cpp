@@ -256,6 +256,12 @@ void HostDelegate::resetMissionCycling()
 }
 
 
+// Stand-in (2026-12-05, 178th): retail builds the Point2I temporary before it reloads the array pointer (0x531a04, 0x531a34): the 1999
+// header had inline accessors taking Point2I by value (setGap/setCellSize: GUESSED names 0.3; no source names them; sources.py GuiActiveArray).
+// They belong in GuiActiveArray (guiActiveList.h) / GuiActiveArray_hd (recruitDelegate_p.h): a header request. With them buildVehicleButtons
+// 0x5319b0 and buildItemButtons 0x531df0 are strict SAME-SHAPE (with `defs` declared after the cellSize line).
+struct ActiveArrayAcc_hd : SimGui::GuiActiveArray_hd { void setGap(Point2I p) { gap = p; } void setCellSize(Point2I p) { cellSize = p; } };
+
 // 0x5319b0: the vehicle buttons of the host screen (one per selectable vehicle, sorted by name; every listed vehicle starts allowed)
 void HostDelegate::buildVehicleButtons()
 {
@@ -263,10 +269,10 @@ void HostDelegate::buildVehicleButtons()
    {
       int i;
       GuiActiveArray_hd *array = (GuiActiveArray_hd *) canvas->getContentControl()->findControlWithTag(0x22ea6);
-      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
       array->setMode(1);
-      array->gap = Point2I(5, 5);
-      array->cellSize = Point2I(0x13c, 0x14);
+      ((ActiveArrayAcc_hd *) array)->setGap(Point2I(5, 5));
+      ((ActiveArrayAcc_hd *) array)->setCellSize(Point2I(0x13c, 0x14));
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
       Vector<NamedEntry> entries(5);
       for (i = 0; i < defs.size(); i++)
       {
@@ -303,11 +309,11 @@ void HostDelegate::buildWeaponButtons()
    {
       int i;
       GuiActiveArray_hd *array = (GuiActiveArray_hd *) canvas->getContentControl()->findControlWithTag(0x22ea7);
-      VectorPtr<WeaponDef_rd *> &defs = weaponDefs;
       array->extent.x = 0x146;
       array->setMode(1);
-      array->gap = Point2I(5, 5);
-      array->cellSize = Point2I(0x13c, 0x14);
+      ((ActiveArrayAcc_hd *) array)->setGap(Point2I(5, 5));
+      ((ActiveArrayAcc_hd *) array)->setCellSize(Point2I(0x13c, 0x14));
+      VectorPtr<WeaponDef_rd *> &defs = weaponDefs;
       Vector<NamedEntry> entries(5);
       for (i = 0; i < defs.size(); i++)
       {
@@ -347,11 +353,11 @@ void HostDelegate::buildItemButtons()
    {
       int i;
       GuiActiveArray_hd *array = (GuiActiveArray_hd *) canvas->getContentControl()->findControlWithTag(0x22bdb);
-      VectorPtr<ItemDef_rd *> &defs = componentDefs;
       array->extent.x = 0x146;
       array->setMode(1);
-      array->gap = Point2I(5, 5);
-      array->cellSize = Point2I(0x13c, 0x14);
+      ((ActiveArrayAcc_hd *) array)->setGap(Point2I(5, 5));
+      ((ActiveArrayAcc_hd *) array)->setCellSize(Point2I(0x13c, 0x14));
+      VectorPtr<ItemDef_rd *> &defs = componentDefs;
       Vector<NamedEntry> listA(5);
       Vector<NamedEntry> listB(5);
       Vector<NamedEntry> listC(5);

@@ -245,6 +245,7 @@ void HudMtrCtrl::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRe
 }
 
 // 0x513e70 (slot 78)
+// functional (2026-12-05, tables/functional.csv): try_func -S REGISTERS-ONLY, strict 81.3%: only the choice of registers differs from retail.
 void HudMtrCtrl::hudSlot78(int set, int fontTag)
 {
    hudSlot79(set);
