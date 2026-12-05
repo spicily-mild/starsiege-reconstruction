@@ -901,9 +901,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x42dac0,0,,start:extra,,,,
 0x42dad4,0,,start:extra,,,,
 0x42dae0,0,,start:extra,,,,
-0x42dafc,1060,,,,,,
+0x42dafc,1056,,,,,,
+0x42df1c,0,,start:extra,,,,
 0x42df20,4,,start:status,,,,
-0x42df24,332,,,,,,Tank#46
+0x42df24,8,,,,,,Tank#46
+0x42df2c,0,,start:extra,,,,
 0x42e070,236,,start:status,,,,
 0x42e15c,544,,,,,,
 0x42e37c,1300,,,,,,
@@ -1276,7 +1278,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x444db8,32,Turret::retarget,recon:exact recon (recon/program/code/turret_p2a.cpp); guess from retail use,30,,,
 0x444dd8,1484,,,,,,
 0x4453a4,52,,start:status,,,,
-0x4453d8,168,,start:status,,,,
+0x4453d8,60,,start:status,,,,
+0x445414,108,,start:status,,,,
 0x445480,352,,,,,,
 0x4455e0,896,,,,,,
 0x445960,248,,,,,,
@@ -1421,7 +1424,9 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x44d030,8,Projectile::onKillEvent,recon:exact recon (recon/program/code/projectile_p9.cpp); guess from retail use,30,,,
 0x44d038,12,Projectile::onDetonateEvent,recon:exact recon (recon/program/code/projectile_p9.cpp); guess from retail use,30,,,
 0x44d044,12,Projectile::onTickEvent,recon:exact recon (recon/program/code/projectile_p9.cpp); guess from retail use,30,,,
-0x44d050,2804,,,,,,Projectile#9
+0x44d050,2036,,,,,,Projectile#9
+0x44d844,0,,start:extra,,,,
+0x44db14,0,,start:extra,,,,
 0x44db44,208,Projectile::loadShape,recon:exact recon (recon/program/code/projectile_zb2.cpp); guess from retail use,30,,,
 0x44dc14,8,Projectile::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x450364,vtable Projectile#5 [same-size],Projectile#5
 0x44dc1c,320,,,,0x45036c,gap [size 320/320],

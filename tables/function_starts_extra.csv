@@ -199,7 +199,9 @@ addr,kind,confidence,evidence
 0x42dac0,confirmed,1.0,@hs42da08@HsRunTimer@$bctr$qqrv
 0x42dad4,confirmed,1.0,@hs42da08@HsRunTimer@reset$qqrv
 0x42dae0,confirmed,1.0,@hs42da08@HsRunTimer@getElapsed$qqrv
+0x42df1c,confirmed,1.0,@W7Tank@alwaysTrue$qqrv
 0x42df20,call_target,0.9,call at 0x42e7d1
+0x42df2c,confirmed,1.0,@W7Tank@surfaceLoop$qqrp24SimMovement@MovementInfo
 0x42e070,call_target,0.9,call at 0x42dba1
 0x42e890,call_target,0.9,call at 0x42dca3
 0x42e978,confirmed,1.0,@hs42e960@HsAxis@clear$qqrv
@@ -384,6 +386,8 @@ addr,kind,confidence,evidence
 0x44bd3c,call_target,0.9,call at 0x44bbda
 0x44cf60,data_ref,0.9,referenced from .data 0x6b9e10
 0x44d030,call_target,0.9,call at 0x44cc4d
+0x44d844,confirmed,1.0,@Projectile@onSimRenderQueryImage$qqrp19SimRenderQueryImage
+0x44db14,confirmed,1.0,@Projectile@onSimCollisionImageQuery$qqrp22SimCollisionImage
 0x44ed00,data_ref,0.9,referenced from .data 0x6b9e3c
 0x44f2b8,data_ref,0.9,referenced from .data 0x6b9dac
 0x44fc88,data_ref,0.9,referenced from .data 0x6ba0c8
@@ -2521,3 +2525,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x42dafc,recon_reported,0.8,"hull-plane contact response (fabs of plane distance, three half-extent projections, collide/getVelocity/applyImpulse); hullContact (guess 0.3)"

@@ -26,6 +26,7 @@ recon/program/code/simCameraEasy_x4.cpp,simCameraEasy_x4.obj,0x409860,0x409878,,
 recon/program/code/simCameraEasy_p3.cpp,simCameraEasy_p3.obj,0x409878,0x4098cc,,,1
 recon/program/code/simCameraEasy_p4.cpp,simCameraEasy_p4.obj,0x409e84,0x40a1cc,,,1
 recon/program/code/simCameraEasy_x3.cpp,simCameraEasy_x3.obj,0x40a1cc,0x40a1f8,0x6b53c0,0x6b53dc,1
+recon/program/code/simCameraEasy_w7.cpp,simCameraEasy_w7.obj,0x40a1f8,0x40b26c,,,1
 recon/program/code/simCameraEasy_p5.cpp,simCameraEasy_p5.obj,0x40b26c,0x40b41c,,,1
 recon/program/code/simCameraEasy_x1.cpp,simCameraEasy_x1.obj,0x40b41c,0x40b4c4,,,1
 recon/program/code/simCameraEasy_p6.cpp,simCameraEasy_p6.obj,0x40b4c4,0x40b570,,,1
@@ -127,6 +128,8 @@ recon/program/code/aiManeuver_p10.cpp,aiManeuver_p10.obj,0x42d800,0x42d834,,,1
 recon/program/code/aiManeuver_p9.cpp,aiManeuver_p9.obj,0x42d834,0x42d880,,,1
 recon/program/code/aiManeuver_p49.cpp,aiManeuver_p49.obj,0x42d880,0x42d904,,,1
 recon/program/code/helperSet_42da08.cpp,helperSet_42da08.obj,0x42da08,0x42dafc,,,1
+recon/program/code/tank_w7_p0.cpp,tank_w7_p0.obj,0x42dafc,0x42df1c,,,1
+recon/program/code/tank_w7_p1.cpp,tank_w7_p1.obj,0x42df1c,0x42e070,,,1
 recon/program/code/helperSet_42e960.cpp,helperSet_42e960.obj,0x42e960,0x42ea54,,,1
 recon/program/code/tank_p1a.cpp,tank_p1a.obj,0x42eed4,0x42f510,,,1
 recon/program/code/tank_p1g.cpp,tank_p1g.obj,0x42f510,0x42f884,,,1
@@ -191,7 +194,10 @@ recon/program/code/helperSet_43b0a0.cpp,helperSet_43b0a0.obj,0x43b0a0,0x43b194,,
 recon/program/code/flyer_p5a.cpp,flyer_p5a.obj,0x43b194,0x43b1c4,,,1
 recon/twins/int/code/clampedScale_43b1c4.cpp,clampedScale_43b1c4.obj,0x43b1c4,0x43b204,,,1
 recon/program/code/flyer_ub3.cpp,flyer_ub3.obj,0x43b204,0x43b290,,,1
+recon/program/code/flyer_w7_p1.cpp,flyer_w7_p1.obj,0x43b290,0x43b4f4,,,1
 recon/program/code/flyer_ub4.cpp,flyer_ub4.obj,0x43b4f4,0x43b53c,,,1
+recon/program/code/flyer_w7_p2.cpp,flyer_w7_p2.obj,0x43bb64,0x43bd18,,,1
+recon/program/code/flyer_w7_p3.cpp,flyer_w7_p3.obj,0x43bfec,0x43c148,,,1
 recon/program/code/flyer_qb.cpp,flyer_qb.obj,0x43c3cc,0x43c410,,,1
 recon/program/code/flyer_vh3.cpp,flyer_vh3.obj,0x43d630,0x43d904,,,1
 recon/program/code/flyer_vh2.cpp,flyer_vh2.obj,0x43e59c,0x43ea20,,,1
@@ -222,13 +228,17 @@ recon/twins/int/code/Turret_443a4c.cpp,Turret_443a4c.obj,0x443a4c,0x443a88,,,1
 recon/program/code/turret_x6.cpp,turret_x6.obj,0x443a88,0x443b38,,,1
 recon/program/code/turret_x2.cpp,turret_x2.obj,0x443b38,0x443b78,,,1
 recon/program/code/turret_x9.cpp,turret_x9.obj,0x443b78,0x443bb4,,,1
+recon/program/code/turret_w7_p1.cpp,turret_w7_p1.obj,0x443bb4,0x443c38,,,1
 recon/program/code/turret_x10.cpp,turret_x10.obj,0x443c38,0x443c74,,,1
 recon/program/code/turret_x11.cpp,turret_x11.obj,0x443c74,0x443cc8,,,1
+recon/program/code/turret_w7_p3.cpp,turret_w7_p3.obj,0x444100,0x444824,,,1
 recon/program/code/turret_z2.cpp,turret_z2.obj,0x444c78,0x444da4,,,1
 recon/program/code/turret_p2a.cpp,turret_p2a.obj,0x444da4,0x444dd8,,,1
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
+recon/program/code/turret_w7_p5.cpp,turret_w7_p5.obj,0x4453d8,0x445414,,,1
 recon/program/code/turret_x13.cpp,turret_x13.obj,0x445960,0x445a58,,,1
 recon/program/code/turret_x4.cpp,turret_x4.obj,0x445c2c,0x445c9c,,,1
+recon/program/code/turret_w7_p6.cpp,turret_w7_p6.obj,0x4461e0,0x446370,0x6b9964,0x6b9994,1
 recon/program/code/turret_x12.cpp,turret_x12.obj,0x446370,0x446414,,,1
 recon/program/code/turret_p1a.cpp,turret_p1a.obj,0x446414,0x4465e4,,,1
 recon/program/code/turret_p8.cpp,turret_p8.obj,0x446690,0x446814,,,1
@@ -652,6 +662,7 @@ recon/program/code/guiCompList_p2.cpp,guiCompList_p2.obj,0x4e82b4,0x4e83ac,,,1
 recon/program/code/guiCompList_p3.cpp,guiCompList_p3.obj,0x4e85b8,0x4e85f0,,,1
 recon/program/code/wa_complist_x1.cpp,wa_complist_x1.obj,0x4e85f0,0x4e8698,,,1
 recon/program/code/guiCompList_p4.cpp,guiCompList_p4.obj,0x4e8698,0x4e87c8,,,1
+recon/program/code/guiCompList_w7_p1.cpp,guiCompList_w7_p1.obj,0x4e87c8,0x4e8c84,0x6d87c0,0x6d87fc,1
 recon/program/code/guiCompList_p5.cpp,guiCompList_p5.obj,0x4e9350,0x4e9374,,,1
 recon/twins/int/code/GuiCompList_4e99d8b.cpp,GuiCompList_4e99d8b.obj,0x4e99d8,0x4e9a48,,,1
 recon/program/code/guiCompList_p6.cpp,guiCompList_p6.obj,0x4e9a48,0x4e9b0c,,,1

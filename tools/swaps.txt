@@ -1351,3 +1351,14 @@ recon/program/code/wa_complist_x1.cpp 4e85f0
 recon/program/code/vehicle_p1n.cpp 4782a4 6c605b DATAEND=6c6154
 recon/program/code/vehicle_p1o.cpp 478cc4 6c6156
 recon/program/code/vehicle_p1m.cpp 4798f4 6c617d
+recon/program/code/flyer_w7_p1.cpp 43b290
+recon/program/code/flyer_w7_p2.cpp 43bb64
+recon/program/code/flyer_w7_p3.cpp 43bfec
+recon/program/code/guiCompList_w7_p1.cpp 4e87c8 6d87c3
+recon/program/code/tank_w7_p0.cpp 42dafc
+recon/program/code/tank_w7_p1.cpp 42df1c
+recon/program/code/turret_w7_p1.cpp 443bb4
+recon/program/code/turret_w7_p3.cpp 444100
+recon/program/code/turret_w7_p5.cpp 4453d8
+recon/program/code/turret_w7_p6.cpp 4461e0 6b9964
+recon/program/code/simCameraEasy_w7.cpp 40a1f8

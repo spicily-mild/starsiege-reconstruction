@@ -7347,4 +7347,6 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   at the fixup site; workaround W-070.
 - `vehicle_p1n` got `DATAEND=6c6154`; `vehicle_p1o.cpp 478cc4 6c6156` (findGhostPlayer, 72 B) in; blockers row resolved.
 - `tools/check_state --full` ALL CHECKS PASSED twice (1313, then 1314 lines): 1,983,340 -> 1,985,024 B (+1,684 B), 71.551%.
+- flyerw7 2026-12-05: Flyer parts p1 (0x43b290), p2 (0x43bb64, 0x43bc88), p3 (0x43bfec) exact; 0x43b53c 94.7% and 0x43c148 95.2% (-S) drafts p4/p5;
+  six functions not worked
 

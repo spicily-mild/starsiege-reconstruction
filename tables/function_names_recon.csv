@@ -2894,3 +2894,21 @@ addr,name,confidence,evidence
 0x51279c,SimGui::HudMapView::onRightMouseDragged,30,exact recon (recon/program/code/simGuiHudBase_ri2.cpp); guess from retail use
 0x537194,SimGui::JoinDelegate::onNewContentControl,30,exact recon (recon/program/code/joinDelegate_ro2.cpp); guess from retail use
 0x4e2f90,SimGui::GuiTextList::onKeyRepeat,70,exact recon (recon/program/code/simGuiTextEdit_p2.cpp); Responder thunk 0x4d5670 sits in the onKeyRepeat slot (pertag8 169th)
+0x40a1f8,SimCameraEasy::tickMode4,30,exact recon (recon/program/code/simCameraEasy_w7.cpp); guess from retail use
+0x40a514,SimCameraEasy::tickMode5,30,exact recon (recon/program/code/simCameraEasy_w7.cpp); guess from retail use
+0x40a51c,SimCameraEasy::tickMode23,30,exact recon (recon/program/code/simCameraEasy_w7.cpp); guess from retail use
+0x40a9c0,SimCameraEasy::tickMode1,30,exact recon (recon/program/code/simCameraEasy_w7.cpp); guess from retail use
+0x42dafc,W7Tank::hullContact,30,exact recon (recon/program/code/tank_w7_p0.cpp); guess from retail use
+0x42df1c,W7Tank::alwaysTrue,30,exact recon (recon/program/code/tank_w7_p1.cpp); guess from retail use
+0x42df20,W7Tank::emptyHook,30,exact recon (recon/program/code/tank_w7_p1.cpp); guess from retail use
+0x42df2c,W7Tank::surfaceLoop,30,exact recon (recon/program/code/tank_w7_p1.cpp); guess from retail use
+0x443bb4,Turret::sendMount,30,exact recon (recon/program/code/turret_w7_p1.cpp); guess from retail use
+0x443cc8,Turret::read,20,"draft, not exact recon (recon/program/code/turret_w7_p2.cpp); guess from retail use"
+0x443ee0,Turret::write,20,"draft, not exact recon (recon/program/code/turret_w7_p2.cpp); guess from retail use"
+0x444100,Turret::inspectRead,30,exact recon (recon/program/code/turret_w7_p3.cpp); guess from retail use
+0x444358,Turret::inspectWrite,30,exact recon (recon/program/code/turret_w7_p3.cpp); guess from retail use
+0x444538,Turret::packUpdate,30,exact recon (recon/program/code/turret_w7_p3.cpp); guess from retail use
+0x444824,Turret::unpackUpdate,20,"draft, not exact recon (recon/program/code/turret_w7_p4.cpp); guess from retail use"
+0x4453d8,EditControl_g::selectionAdd,30,exact recon (recon/program/code/turret_w7_p5.cpp); guess from retail use
+0x4e87c8,SimGui::GuiCompList::buildSkinList,30,exact recon (recon/program/code/guiCompList_w7.cpp); guess from retail use
+0x4e8c84,SimGui::GuiCompList::addCell,20,"draft, not exact recon (recon/program/code/guiCompList_w7.cpp); guess from retail use"
