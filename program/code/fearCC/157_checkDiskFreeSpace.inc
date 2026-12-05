@@ -17,10 +17,13 @@ if (argc != 2)
    HMODULE kernel = LoadLibrary("KERNEL32.DLL");
    if (kernel)
       getDiskFreeSpaceEx = (BOOL (WINAPI *)(LPCSTR, PULARGE_INTEGER, PULARGE_INTEGER, PULARGE_INTEGER)) GetProcAddress(kernel, "GetDiskFreeSpaceExA");
-   ULARGE_INTEGER freeBytes, totalBytes, totalFree;
+   ULARGE_INTEGER freeBytes;
    DWORD sectorsPerCluster, bytesPerSector, freeClusters, totalClusters;
    if (getDiskFreeSpaceEx)
    {
+      // 171st (fearcc8): totalBytes/totalFree are declared in this block: retail keeps the dead `jmp 0x4bb436` (0x4bb3d4) after the
+      // then-part, which Borland emits when the block has its own declarations (with them at the outer level the jump is threaded away, 418 B)
+      ULARGE_INTEGER totalBytes, totalFree;
       if (!getDiskFreeSpaceEx(0, &freeBytes, &totalBytes, &totalFree))
       {
          globalConsole->printf("call to GetDiskFreeSpaceEx() failed");
