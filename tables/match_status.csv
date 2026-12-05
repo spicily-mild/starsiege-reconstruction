@@ -2077,8 +2077,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4780c4,,class:Vehicle+VehicleCollisionImage,100,matching,100.0,0,,integration-relink,0
 0x478128,Vehicle::mountComponent,class:Vehicle+VehicleCollisionImage,324,unstarted,,0,,,0
 0x47826c,,class:Vehicle+VehicleCollisionImage,56,matching,100.0,0,,integration-relink,0
-0x4782a4,,class:Vehicle+VehicleCollisionImage,516,unstarted,,0,,,0
-0x4784a8,fire_vehicleScriptCallback,class:Vehicle+VehicleCollisionImage,484,unstarted,,0,,,0
+0x4782a4,,class:Vehicle+VehicleCollisionImage,516,matching,100.0,0,,integration-relink,0
+0x4784a8,fire_vehicleScriptCallback,class:Vehicle+VehicleCollisionImage,484,matching,100.0,0,,integration-relink,0
 0x47868c,vehicleEvent__executeScript,class:Vehicle+VehicleCollisionImage,112,matching,100.0,0,,integration-relink,0
 0x4786fc,,class:Vehicle+VehicleCollisionImage,456,unstarted,,0,,,0
 0x4788c4,,class:Vehicle+VehicleCollisionImage,260,unstarted,,0,,,0
@@ -2105,8 +2105,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4797e4,,class:Vehicle+VehicleCollisionImage,108,matching,100.0,0,,integration-relink,0
 0x479850,,class:Vehicle+VehicleCollisionImage,72,matching,100.0,0,,integration-relink,0
 0x479898,,class:Vehicle+VehicleCollisionImage,92,matching,100.0,0,,integration-relink,0
-0x4798f4,,class:Vehicle+VehicleCollisionImage,96,unstarted,,0,,,0
-0x479954,send_ArtilleryOutOfAmmo,class:Vehicle+VehicleCollisionImage,164,unstarted,,0,,,0
+0x4798f4,,class:Vehicle+VehicleCollisionImage,96,matching,100.0,0,,integration-relink,0
+0x479954,send_ArtilleryOutOfAmmo,class:Vehicle+VehicleCollisionImage,164,matching,100.0,0,,integration-relink,0
 0x4799f8,,class:Vehicle+VehicleCollisionImage,564,unstarted,,0,,,0
 0x479c2c,,class:Vehicle+VehicleCollisionImage,376,unstarted,,0,,,0
 0x479da4,Vehicle::onPreLoad,class:Vehicle+VehicleCollisionImage,304,unstarted,,0,,,0

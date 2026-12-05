@@ -7324,3 +7324,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   file names it `setVehicle` (vehCustController_p.h). Retail shows only the address; `sources.py` found neither name anywhere else. The caller's header
   follows the class file (both GUESSES); was-comment in the header, row in `tables/placeholder_names.csv`. Second `check_state --full`: ALL CHECKS PASSED,
   1,982,080 of 2,774,280 B (+2,060 B).
+- Item 2, the Vehicle literal block (blockers row "vehicle_p1 (Vehicle aiArtilleryFired..."): two new parts, both strict 100% and preflight PASS:
+  `vehicle_p1n.cpp 4782a4 6c605b` (findScriptFn from vehicle_x4.cpp, whose "::" literals need the next function in the same part, + resolveScripts;
+  the copy of findScriptFn in vehicle_p1.cpp is the older 92.3% one) and `vehicle_p1m.cpp 4798f4 6c617d` (aiArtilleryFired, aiArtilleryFire).
+  Placement refused both at first: `vehicle_m1a` (code 0x473b44) owned data at 0x6c6264, the `ESDestroyEvent` vtable a file keeps after all its
+  literals, so every later part's literals "preceded" it. Fix: m1a's line loses its data field, and the three communals it would keep go to
+  their retail copies through `tools/communal_pins.txt` (@$xt$14ESDestroyEvent 47acb0 by `find_pins.py`; the dtor 47ad08 and the vtable 6c6264
+  from the earlier prep.log). Without the pins the relink grew m1a by 28 B of text and 52 B of data. ALL CHECKS PASSED: 71.490% (+1,260 B).
+  `vehicle_p1o.cpp` (findGhostPlayer 0x478cc4, exact) is written but out: its first literal shares the dword 0x6c6154 with p1n's widened tail
+  (blockers row).

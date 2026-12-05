@@ -462,7 +462,7 @@ recon/program/code/vehicle_p0a.cpp 47766c
 recon/program/code/vehicle_p0b.cpp 4757d4
 recon/program/code/vehicle_p0c.cpp 475dc0
 recon/program/code/vehicle_p0d.cpp 47621c
-recon/program/code/vehicle_m1a.cpp 473b44 6c6264
+recon/program/code/vehicle_m1a.cpp 473b44
 recon/program/code/vehicle_m1b.cpp 474d68
 recon/program/code/vehicle_m2a.cpp 47170c
 recon/program/code/vehicle_m2b.cpp 471ee4
@@ -1347,3 +1347,5 @@ recon/program/code/vehCustController_x3.cpp 4ef0a4 6d91b1
 recon/program/code/vehCustController_x4.cpp 4ef28c 6d9250
 recon/program/code/vehCustController_x6.cpp 4f0aac 6d92a7
 recon/program/code/wa_complist_x1.cpp 4e85f0
+recon/program/code/vehicle_p1n.cpp 4782a4 6c605b
+recon/program/code/vehicle_p1m.cpp 4798f4 6c617d

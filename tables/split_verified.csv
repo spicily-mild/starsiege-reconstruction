@@ -352,7 +352,7 @@ recon/program/code/vehicle_m2d.cpp,vehicle_m2d.obj,0x471390,0x471520,,,1
 recon/program/code/vehicle_m2a.cpp,vehicle_m2a.obj,0x47170c,0x471854,,,1
 recon/program/code/vehicle_m2b.cpp,vehicle_m2b.obj,0x471ee4,0x471ef0,,,1
 recon/program/code/vehicle_m2c.cpp,vehicle_m2c.obj,0x4721e4,0x472394,,,1
-recon/program/code/vehicle_m1a.cpp,vehicle_m1a.obj,0x473b44,0x473f88,0x6c6264,0x6c6298,1
+recon/program/code/vehicle_m1a.cpp,vehicle_m1a.obj,0x473b44,0x473f88,,,1
 recon/program/code/vehicle_m1b.cpp,vehicle_m1b.obj,0x474d68,0x474d98,,,1
 recon/program/code/vehicle_p0b.cpp,vehicle_p0b.obj,0x4757d4,0x475b18,,,1
 recon/program/code/vehicle_p0c.cpp,vehicle_p0c.obj,0x475dc0,0x4760ac,,,1
@@ -362,11 +362,13 @@ recon/program/code/vehicle_p1j.cpp,vehicle_p1j.obj,0x477cc0,0x477d44,,,1
 recon/program/code/vehicle_p1a.cpp,vehicle_p1a.obj,0x478028,0x478054,,,1
 recon/program/code/vehicle_p1b.cpp,vehicle_p1b.obj,0x4780c4,0x478128,,,1
 recon/program/code/vehicle_p1c.cpp,vehicle_p1c.obj,0x47826c,0x4782a4,,,1
+recon/program/code/vehicle_p1n.cpp,vehicle_p1n.obj,0x4782a4,0x47868c,0x6c6058,0x6c6158,1
 recon/program/code/vehicle_p1d.cpp,vehicle_p1d.obj,0x47868c,0x4786fc,,,1
 recon/program/code/vehicle_p1e.cpp,vehicle_p1e.obj,0x4792fc,0x47953c,,,1
 recon/program/code/vehicle_p1f.cpp,vehicle_p1f.obj,0x479640,0x479850,,,1
 recon/program/code/vehicle_x2.cpp,vehicle_x2.obj,0x479850,0x479898,,,1
 recon/program/code/vehicle_p1k.cpp,vehicle_p1k.obj,0x479898,0x4798f4,,,1
+recon/program/code/vehicle_p1m.cpp,vehicle_p1m.obj,0x4798f4,0x4799f8,0x6c617c,0x6c61a0,1
 recon/program/code/vehicle_p1g.cpp,vehicle_p1g.obj,0x479ed4,0x479edc,,,1
 recon/twins/int/code/EditControl_479fbc.cpp,EditControl_479fbc.obj,0x479fbc,0x479ff0,,,1
 recon/program/code/vehicle_p1h.cpp,vehicle_p1h.obj,0x479ff0,0x47a068,,,1
