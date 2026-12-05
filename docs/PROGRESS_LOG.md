@@ -7442,3 +7442,15 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   GUESS) written in hercf_w9_p7.cpp: strict 97.2%, -S identical at 2,228 B (lead re-check): `functional`, not swapped (also needs a
   defining object for the byte global 0x6b8f98, stand-in gFlag6b8f98, GUESS 0.1). 0 B into the headline; report
   recon/notes/reports/hercfw14_2026-12-05.md.
+
+## 2026-12-05 (183rd): Next item 3, Tank 0x433d9c from the Herc twin (lead alone: one function, the twin's context in hand)
+- Tank::sub_433d9c (1,688 B, the throttle / speed step; GUESS name 0.3) written for the first time in the new partial file
+  tank_p4d.cpp from the Herc twin 0x49d620 (hercf_w9_p7.cpp): 88.4% on the copy -> 96.7% strict, try_func -S 99.8%. Tank has no
+  power key, no animation-thread test and no final clamps. What retail shows: the ghost test (+0x4c bit 2) and the +0x5d8 bit-1 test are
+  bool inlines (setne / and 1 / test dl) with the ghost branch first; +0x714 bit 0x800000 is a raw mask test (`flags714.mask() & ...`);
+  navOn is the Herc twin's member inline (a view class `TankF : Tank`; a free inline with a Tank* or Navigator* parameter moved the loads).
+- Left (stop rule, 3 rounds, 12 spellings; row in tables/blockers.csv): retail builds the mode-4 flag in ebx (mov bl,1 / dec ebx); ours in
+  edx plus `mov ebx,edx` (+4 B). Not register-only, so not `functional`; 0 B into the headline.
+- Found for both twins: the byte 0x6b8f98 (stand-in gFlag6b8f98) is the head of the aiManeuver file's _DATA: it is followed unaligned by the
+  header literals ".dtb", ".dtf", ".sae" (C38) and then "StraightIn" at 0x6b8fa8, where aiManeuver_p50.cpp's data starts (`retdata.py
+  0x6b8f80`, `swap_preflight.py --at 0x6b8f98`: no owner). A part that defines it would start the data at 0x6b8f98 with those literals.
