@@ -7166,5 +7166,6 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **L9 again:** private relink (work/pt8) lost ArrayCtrl's xt (-92 B); `extdef_pad_sweep.py` on a copy: +19, +20, +24, +28 work,
   +21/+22 do not (not monotonic). PADEXT 0x28 -> 0x3c.
 - `tools/check_state --full`: ALL CHECKS PASSED, **71.031%** (from 68.688%).
-- Follow-up: the same font type in the shared simGuiHud.h (lines 144-145, 251-252) and simGuiHudWd_vb.h, then drop the casts in
-  hudPalModCtrl.cpp/_p2.cpp and simGuiHudWeapDisp_p1_vb1.cpp (pertag8_xt section 6). @SimEvent@3 vtable this TU emits: not looked at.
+- Follow-up done: Resource<GFXFont> in the shared simGuiHud.h and simGuiHudWd_vb.h (ResourceSet +0x18, DispConsts +0/+4), casts dropped in
+  hudPalModCtrl.cpp/_p2.cpp and simGuiHudWeapDisp_p1_vb1.cpp; full check ALL CHECKS PASSED, 71.031% (unchanged: only the xt reference moved).
+  Open: the @SimEvent@3 vtable this TU emits (not looked at).
