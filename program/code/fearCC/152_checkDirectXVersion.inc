@@ -5,6 +5,20 @@
 // DirectDrawCreate, SetCooperativeLevel(0, 8), CreateSurface with DDSD_CAPS / DDSCAPS 0x200, QueryInterface(0x6c96b8 = IID_IDirectDrawSurface3 da044e00-69b2-11d0-a1d5-00aa00b8dfbb));
 // all steps ok -> release everything, "true"; a failure releases what exists and shows the box 0x2014e/0x2014f; Win9x below 4: box 0x20150/0x20151. Win98 and later (minor != 0): "".
 {
+   // fearcc7: retail reuses ONE slot pair for all four message boxes (text -0xa50, caption -0xa54), then csd -0xa58, sp -0xa5c, (-0xa60 is the compiler's temp of the atoi argument),
+   // ok -0xa61, hr -0xa68, dd -0xa6c, surf -0xa70, surf3 -0xa74, lib -0xa78, create -0xa7c: declared once at the top (osv -0x1e54 and ddsd -0x1ec0 sit in region B)
+   const char *text;
+   const char *caption;
+   char *csd;
+   char *sp;
+   bool ok;
+   HRESULT hr;
+   IDirectDraw *dd;
+   IDirectDrawSurface *surf;
+   IDirectDrawSurface3 *surf3;
+   HINSTANCE lib;
+   typedef HRESULT (WINAPI *DDCreateFn)(GUID *, IDirectDraw **, IUnknown *);
+   DDCreateFn create;
    OSVERSIONINFO osv;
    osv.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
    GetVersionEx(&osv);
@@ -12,23 +26,23 @@
    {
       if (osv.dwMajorVersion == 4)
       {
-         char *csd = osv.szCSDVersion;
+         csd = osv.szCSDVersion;
          if (*csd)
          {
-            char *sp = strstr(csd, "Service Pack ");
+            sp = strstr(csd, "Service Pack ");
             if (sp)
                if (atoi(sp + strlen("Service Pack ")) >= 3)
                   return "true";
          }
-         const char *text = SimTagDictionary::getString(manager, 0x2014a);
-         const char *caption = SimTagDictionary::getString(manager, 0x2014b);
+         text = SimTagDictionary::getString(manager, 0x2014a);
+         caption = SimTagDictionary::getString(manager, 0x2014b);
          if (MessageBox(0, caption, text, 0x14) == IDYES)
             exit(1);
       }
       else if (osv.dwMajorVersion < 4)
       {
-         const char *text = SimTagDictionary::getString(manager, 0x2014c);
-         const char *caption = SimTagDictionary::getString(manager, 0x2014d);
+         text = SimTagDictionary::getString(manager, 0x2014c);
+         caption = SimTagDictionary::getString(manager, 0x2014d);
          if (MessageBox(0, caption, text, 0x14) == IDYES)
             exit(1);
       }
@@ -39,18 +53,17 @@
       {
          if (osv.dwMinorVersion != 0)
             break;
-         bool ok = false;
-         IDirectDraw *dd = 0;
-         IDirectDrawSurface *surf = 0;
-         IDirectDrawSurface3 *surf3 = 0;
-         HINSTANCE lib = LoadLibrary("DDRAW.DLL");
+         ok = false;
+         dd = 0;
+         surf = 0;
+         surf3 = 0;
+         lib = LoadLibrary("DDRAW.DLL");
          if (lib)
          {
-            typedef HRESULT (WINAPI *DDCreateFn)(GUID *, IDirectDraw **, IUnknown *);
-            DDCreateFn create = (DDCreateFn)GetProcAddress(lib, "DirectDrawCreate");
+            create = (DDCreateFn)GetProcAddress(lib, "DirectDrawCreate");
             if (create)
             {
-               HRESULT hr = create(0, &dd, 0);
+               hr = create(0, &dd, 0);
                if (hr >= 0)
                {
                   DDSURFACEDESC ddsd;
@@ -90,16 +103,16 @@
             dd->Release();
          if (lib)
             FreeLibrary(lib);
-         const char *text = SimTagDictionary::getString(manager, 0x2014e);
-         const char *caption = SimTagDictionary::getString(manager, 0x2014f);
+         text = SimTagDictionary::getString(manager, 0x2014e);
+         caption = SimTagDictionary::getString(manager, 0x2014f);
          ok = MessageBox(0, caption, text, 0x14) == IDYES;
          if (ok)
             exit(1);
       }
       else if (osv.dwMajorVersion < 4)
       {
-         const char *text = SimTagDictionary::getString(manager, 0x20150);
-         const char *caption = SimTagDictionary::getString(manager, 0x20151);
+         text = SimTagDictionary::getString(manager, 0x20150);
+         caption = SimTagDictionary::getString(manager, 0x20151);
          if (MessageBox(0, caption, text, 0x14) == IDYES)
             exit(1);
       }
