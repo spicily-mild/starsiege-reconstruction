@@ -17,16 +17,24 @@ for (int i = 1; i < argc; i++)
          {
             if (((*it)->getType() & (1 << 9)))
                return "False";
-            if (((*it)->getType() & (1 << 12)) && ((ObjHazard *)*it)->notBit2())
-               return "False";
+            if ((*it)->getType() & (1 << 12))
+            {
+               ObjHazard *hz = (ObjHazard *)*it;   // fearcc6: a named local gives retail's spill of this before the inline notBit2 (slot [ebp-0x838])
+               if (hz->notBit2())
+                  return "False";
+            }
          }
       }
       else
       {
          if ((obj->getType() & (1 << 9)))
             return "False";
-         if ((obj->getType() & (1 << 12)) && ((ObjHazard *)obj)->notBit2())
-            return "False";
+         if (obj->getType() & (1 << 12))
+         {
+            ObjHazard *hz2 = (ObjHazard *)obj;   // fearcc6: retail spills the pointer (esi) to a slot ([ebp-0x84c]) before the inline notBit2
+            if (hz2->notBit2())
+               return "False";
+         }
       }
    }
    else
