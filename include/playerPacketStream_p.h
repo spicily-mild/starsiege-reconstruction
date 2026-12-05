@@ -75,8 +75,8 @@ class RecordTimeEvent : public SimEvent
 public:
    int mode;                   // +0x20
    float stamp;                // +0x24
-   // 155th C6 (cc_int, fearCC/054_ffEvent.inc): inline default ctor, retail stores the type 0x459 after the base ctor
-   RecordTimeEvent() { type = 0x459; }
+   // 170th (fearcc4 B, case 054 ffEvent): NO inline ctor; retail stores the type 0x459 after the null-test join of `new`, so the caller
+   // sets it (was 155th C6: `RecordTimeEvent() { type = 0x459; }`)
 };
 
 // retail RTTI DummyScopeObject (108 B = 0x6c, base SimNetObject 0x68): the server-side stand-in of a client that scopes the objects around the client's

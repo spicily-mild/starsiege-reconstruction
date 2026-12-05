@@ -255,6 +255,6 @@ public:
    virtual void fnResolve();                                         // slot 65, 0x4506d0
    virtual void animationParamsChanged();                            // slot 63, 0x451244
    virtual void playingAnimationsChanged(const UInt8 oldPlaying);    // slot 64, 0x451324
-   virtual void setQueryId(char id);                                 // slot 66, 0x4570f0 (GUESS name 0.3: stores the byte given to queries, sends mask 0x80000)
+   virtual void setQueryId(int id);                                  // slot 66, 0x4570f0 (GUESS name 0.3: stores the byte given to queries, sends mask 0x80000)
 };
 #endif

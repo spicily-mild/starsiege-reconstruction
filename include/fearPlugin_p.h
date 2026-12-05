@@ -68,6 +68,8 @@ class DropPodParamEvent : public SimEvent
    float p1;          // +0x2c
    float p2;          // +0x30
    float p3;          // +0x34
+   // 170th (fearcc4 B, case 043 setDropPodParams): retail stores the type 0x470 inside the null test of `new`: an inline default ctor
+   DropPodParamEvent() { type = 0x470; }
    void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);     // 0x4ae834
    void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);   // 0x4ae89c
    DECLARE_PERSISTENT(DropPodParamEvent);                                    // getClass 0x4ae82c

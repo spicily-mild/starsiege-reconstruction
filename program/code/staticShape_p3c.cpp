@@ -6,7 +6,7 @@
 #include <simTerrain.h>
 
 // 0x4570f0 (vtable slot 66, GUESS name 0.3)
-void StaticShape::setQueryId(char id)
+void StaticShape::setQueryId(int id)   // 170th: int (callers pass a dword: fearcc4 C case 052 mov edx,[team]; the body stores dl into the char member)
 {
    queryId = id;
    setMaskBits(0x80000);

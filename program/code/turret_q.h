@@ -156,7 +156,7 @@ public:
    bool  processEvent(const SimEvent *ev);     // 0x443614 (vtable slot 8)
    bool  processArguments(int argc, const char **argv);  // 0x443054 (slot 10)
    void  onDeleteNotify(SimObject *obj);        // 0x4435dc (slot 18)
-   void  setQueryIdVirt(char id);               // 0x443458 (slot 66, retail name Turret::StaticShape_vfunc_66; the fork/Tribes name is unknown)
+   void  setQueryIdVirt(int id);                // 0x443458 (slot 66, retail name Turret::StaticShape_vfunc_66; the fork/Tribes name is unknown)
    bool  onSimTriggerEvent(const SimEvent *ev); // 0x443a24
    bool  onSimMessageEvent(const SimEvent *ev); // 0x443778
    bool  onSimTimerEvent(const SimEvent *ev);   // 0x4436b4

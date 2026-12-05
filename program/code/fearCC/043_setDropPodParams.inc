@@ -1,6 +1,6 @@
 // order 043 setDropPodParams, retail 0x4b2a4c, 699 B: stores the drop direction (normalised), height, speed and near distance in the DropPod file's globals
 // (retail 0x6c9400.. : dir x,y,z, then three floats; names GUESSES 0.2) and sends a DropPodParamEvent (type 0x470, 56 B) to object 0x275 of every client.
-// HEADER REQUEST: DropPodParamEvent needs a constructor that sets type = 0x470 (fearPlugin_p.h has none): `type = 0x470` below stands in for the inline ctor.
+// 170th: DropPodParamEvent() { type = 0x470; } is now in fearPlugin_p.h (was a header request; the explicit type line is gone).
 {
    extern Point3F dropPodDir;                                           // 0x6c9400 (GUESS name 0.2)
    extern float dropPodHeight, dropPodSpeed, dropPodNearDist;            // 0x6c940c, 0x6c9410, 0x6c9414 (GUESS names 0.2)
@@ -30,7 +30,6 @@
    {
       int repId = (*list)[i]->id;   // frame round: retail reads the client id before the event is allocated (slot [ebp-0x284])
       DropPodParamEvent *ev = new DropPodParamEvent;
-      ev->type = 0x470;
       ev->pos = dropPodDir;
       ev->p1 = dropPodHeight;
       ev->p2 = dropPodSpeed;
