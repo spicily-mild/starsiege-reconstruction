@@ -88,7 +88,7 @@ static const unsigned char dustShape[15][15] = {   // 0x6bb238: shape index [kin
 
 // run dust2: retail 0x45bd48 has a 4th, unused stack argument (ret 4; the caller 0x4a0846 pushes [obj+0x230]); needs header request
 // `void emit(const Point3F &pos, int kind, int unused)`. Strict try_func is SAME-SHAPE with that signature (see dustManager_p1b.cpp, macro stand-in).
-void DustManager::emit(const Point3F &pos, int kind, int)
+void DustManager::emit(const Point3F &pos, int kind, float)
 {
    int lo = kind & 0xff;
    Resource<TS::Shape> res;

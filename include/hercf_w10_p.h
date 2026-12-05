@@ -46,7 +46,7 @@ struct TransV                            // a TS::Shape::Transition seen with it
 };
 // Views for sub_4a06f4 (the footprint / dust / sound effect of animation events). Offsets from the retail 1.000 decompilation (GUESS names 0.2).
 struct DefFp { char pad000[0x1a4]; int footprintTag; };   // VehicleDef +0x1a4 (the bitmap tag Footprints' constructor takes)
-struct ImgFp { char pad000[0x230]; int f230; };           // the HercImage record (+0x598) +0x230 (passed as DustManager::emit's never-read 4th stack argument)
+struct ImgFp { char pad000[0x230]; float f230; };         // the HercImage record (+0x598) +0x230 (a float: retail pushes it from memory, an int went through ecx; passed as DustManager::emit's never-read 4th stack argument)
 struct TerrV { char pad000[0x5ac]; Point3F origin; };     // SimTerrain +0x5ac (a Point3F added to the surface position; GUESS 0.2: the terrain's world offset)
 struct HercFp                                              // Herc +0x644 (the terrain), +0xce8 (a time), +0xd10 (the foot state: 0 or 1), +0xd18 (a dust kind, -1: none)
 {

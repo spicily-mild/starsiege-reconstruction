@@ -19,7 +19,7 @@ static const unsigned char dustShape[15][15] = {   // 0x6bb238: shape index [kin
    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 } };
 
-void DustManager::emit(const Point3F &pos, int kind, int)
+void DustManager::emit(const Point3F &pos, int kind, float)
 {
    int lo = kind & 0xff;
    Resource<TS::Shape> res;
