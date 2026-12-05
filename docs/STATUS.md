@@ -1,6 +1,6 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-12-05, 175th): 71.490% (+3,320 B): item 2's direct placements are in (vehCustController_x3/_x4/_x6, CompList allowedTypes; stand-in setVehicleName -> setVehicle 0x4ef3ac), and Vehicle parts p1n/p1m (findScriptFn, resolveScripts, aiArtilleryFired/Fire; m1a's ESDestroyEvent communals pinned to retail).** The survey behind this Next list: `recon/notes/reports/open_ranges_2026-12-05.md`, `.csv` (922 functions, 469,756 B; 178,436 B never written). Nothing running.
-**Skill to load:** `starsiege-only` (item 2, the direct placements; then item 3's first wave with `parallel-run` section 7).
+**Skill to load:** `starsiege-only` (item 2's last one-step placements: hudBase vd2 + iconRange, flyer rb4; then item 3's first wave with `parallel-run` section 7).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000), then push both (handoff step 7). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
@@ -11,7 +11,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - status table: functions: functional 32, lib 701, matching 12828, unstarted 2498
 - status table: BYTES matching: 1983340 of 2774280 reconstructable (71.490%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-04): recon files 89 functions, 23494 B; twins (same shape) 14 functions, 1021 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-05): recon files 89 functions, 23494 B; twins (same shape) 13 functions, 508 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 175, same order as retail: 170
 <!-- figures:end -->
