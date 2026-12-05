@@ -27,7 +27,7 @@
    static bool seeded = false;     // 0x6c9a40
    if (!seeded)
    {
-      srand(::time(0));
+      srand(GetTickCount());   // retail: call 0x6b3154 (import thunk GetTickCount, no argument) then srand
       seeded = true;
    }
    SimObject *picked = list[::rand() % list.size()];

@@ -29,8 +29,7 @@ if (argc == 3)
                   if (b->processQuery(&q))
                   {
                      Point3F d = pa;
-                     d -= q.tmat.p;
-                     float dist = d.lenf();
+                     float dist = (d -= q.tmat.p).lenf();
                      if (dist < best)
                         best = dist;
                   }
@@ -48,8 +47,7 @@ if (argc == 3)
          if (a != obj2 && a->processQuery(&q1) && obj2->processQuery(&q2))
          {
             Point3F d = q1.tmat.p;
-            d -= q2.tmat.p;
-            float dist = d.len();
+            float dist = (d -= q2.tmat.p).len();
             if (dist < best)
                best = dist;
          }
@@ -65,8 +63,7 @@ if (argc == 3)
          if (obj1 != b && obj1->processQuery(&q1) && b->processQuery(&q2))
          {
             Point3F d = q1.tmat.p;
-            d -= q2.tmat.p;
-            float dist = d.len();
+            float dist = (d -= q2.tmat.p).len();
             if (dist < best)
                best = dist;
          }
@@ -79,8 +76,7 @@ if (argc == 3)
       if (obj1 != obj2 && obj1->processQuery(&q1) && obj2->processQuery(&q2))
       {
          Point3F d = q1.tmat.p;
-         d -= q2.tmat.p;
-         best = d.len();
+         best = (d -= q2.tmat.p).len();
       }
    }
    if (best < 1e21f)

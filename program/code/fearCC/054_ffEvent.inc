@@ -17,15 +17,15 @@
       break;
    }
    RecordTimeEvent *mark = new RecordTimeEvent;
-   mark->type = 0x459;
+   mark->type = 0x459;   // retail: stored AFTER the null-test join (RecordTimeEvent has no inline ctor); the header ctor must go (header request)
    mark->time = atof(argv[1]) + stream->recordStart;
    mark->address.set((SimObject *)stream);
    mark->mode = 0;
-   mark->stamp = atof(argv[3]) + stream->recordStart;
+   float endTime = atof(argv[3]) + stream->recordStart;   // a float local in retail (slot [ebp-0x388], read again for the fade-in time)
+   mark->stamp = endTime;
    manager->postEvent(mark);
    int target = ActionCoordinator::find(manager)->getFadeTarget();
    FadeEvent *out = new FadeEvent;
-   out->type = 0x45a;
    out->fade.color = Point3F(0, 0, 0);
    out->fade.duration = atof(argv[2]);
    out->fade.mode = 2;
@@ -34,11 +34,10 @@
    out->target = target;
    manager->postEvent(out);
    FadeEvent *in = new FadeEvent;
-   in->type = 0x45a;
    in->fade.color = Point3F(0, 0, 0);
    in->fade.duration = atof(argv[4]);
    in->fade.mode = 1;
-   in->time = mark->stamp;
+   in->time = endTime;
    in->address.set(ActionCoordinatorId);
    in->target = target;
    manager->postEvent(in);

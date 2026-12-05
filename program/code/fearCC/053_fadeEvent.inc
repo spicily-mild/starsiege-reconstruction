@@ -11,11 +11,8 @@ if (argc != 7)
 }
 {
    FadeState fs;
-   int mode = 1;
-   if (argv[2][0] != 'I' && argv[2][0] != 'i')
-      mode++;
-   fs.mode = mode;
-   fs.color = Point3F(atof(argv[4]), atof(argv[5]), atof(argv[6]));
+   fs.mode = (argv[2][0] == 'I' || argv[2][0] == 'i') ? 1 : 2;
+   fs.color.set(atof(argv[4]), atof(argv[5]), atof(argv[6]));
    fs.duration = atof(argv[3]);
    Vector<PlayerManager::PlayerRep *> &reps = findPlayerManager(manager)->clients;
    int playerId = atoi(argv[1]);
@@ -25,7 +22,6 @@ if (argc != 7)
       if (!playerId || reps[i]->id == playerId)
       {
          FadeEvent *ev = new FadeEvent;
-         ev->type = 0x45a;
          ev->fade = fs;
          ev->address.set(ActionCoordinatorId, reps[i]->id);
          manager->postCurrentEvent(ev);

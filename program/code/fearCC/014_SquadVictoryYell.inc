@@ -5,7 +5,7 @@ if (isMultiplayerFlag)
    {
       SimObject *mate = clientManager->findObject(avar("PlayerSquad\\squadmate%i", i));
       if (mate)
-         ((Vehicle *)mate)->playOrderSound(0x2b, 1, 0.0f, 5.0f, 0x3f800000);   // retail pushes 1.0f as the 5th argument (header: int unk; request: float)
+         ((Vehicle *)mate)->playOrderSound(0x2b, 1, 1.0f, 5.0f, 0);   // fastcall pushes left to right: retail pushes 1.0f, 5.0f, 0 = a, b, unk (no header change needed)
    }
 }
 break;

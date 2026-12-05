@@ -24,6 +24,7 @@ if (target == 0)
 }
 if (target < 0xc00)
    rep = serverPM->findClient(target);
+else
 {
    Vehicle *veh = dynamic_cast<Vehicle *>(manager->findObject(target));   // fc_int2: retail stores the cast result in [ebp-0xf0]
    rep = serverPM->findClient(veh);

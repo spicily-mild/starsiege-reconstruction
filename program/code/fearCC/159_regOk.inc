@@ -3,6 +3,12 @@
 // computed address pointer (GUESS 0.2: a copy-protection style trap; the pointer expression is retail's, the meaning is not known). Locals are GUESSES (0.2).
 {
    char value[0x400];   // retail: ONE 0x400 slot at [ebp-0x22c0] serves both the registry value and the "V 001.000r" version string (was two arrays value + version, frame +0x400); the Registry object sits below it
+   if (argc != 3)
+   {
+      globalConsole->printf("regOk(<path>,<tag>);");
+      break;
+   }
+   extern char versionString[];   // block-scope declaration (fearPlugin_cc.cpp could take it in its stand-ins)
    Registry reg;
    if (reg.open(argv[1]))
    {
@@ -14,7 +20,7 @@
       }
       reg.close();
    }
-   strcpy(value, "V 001.000r");   // retail scans the literal (repne scasb + rep movs), ours unrolls the constant copy: a pointer variable also did not match (round 1)
+   strcpy(value, versionString);   // the game version string 0x6c3b9c (esCSDelegate.cpp data)   // retail scans the literal (repne scasb + rep movs), ours unrolls the constant copy: a pointer variable also did not match (round 1)
    if (strlen(value) > 3)
       value[1] = '.';
    globalConsole->setVariable("Version", value);

@@ -29,6 +29,6 @@ if (argc < 2)
    PlayerManager *p = findPlayerManager(manager);
    SimMessageEvent *ev = new SimMessageEvent;
    ev->message = 10;
-   p->processEvent(ev);
+   ((SimObject *)p)->postCurrentEvent(ev);   // retail: virtual slot 0x54 = SimObject::postCurrentEvent (PlayerManager.h eventTarget note)
 }
 break;

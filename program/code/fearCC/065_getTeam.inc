@@ -20,7 +20,7 @@
       if (shape)
          return getTeamName(shape->queryId, serverManager);
       if (!obj)
-         con->printf("GetTeam: Object %i does not exist", objId);
+         con->printf("GetTeam: Object %i does not exist");   // retail pushes no argument for the %i (developer slip, add esp 8)
       else
          con->printf("GetTeam: Object %i of type %x is not a vehicle or staticshape", objId, obj->getType());
       return "Neutral";

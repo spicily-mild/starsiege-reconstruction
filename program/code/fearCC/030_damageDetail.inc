@@ -11,6 +11,7 @@
       {
          CMDConsole *c = con;   // retail copies con into a slot (by-value parameter), as in damage
          dmg_dumpContains(&veh->obj234, c, veh->getManager());
+         break;   // retail jumps to the iterator destructor after the first flagged vehicle (0x4b1595 jmp)
       }
    }
    break;

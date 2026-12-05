@@ -24,16 +24,13 @@ if (argc != 3 && argc != 4)
       }
       PlayerRep *rep = 0;
       int n = atoi(argv[3]);
-      if (pmx)
+      if (pmx && n < 0xc00)
+         rep = pmx->findClient(n);
+      else
       {
-         if (n < 0xc00)
-            rep = pmx->findClient(n);
-         else
-         {
-            Vehicle *veh = dynamic_cast<Vehicle *>(manager->findObject(n));
-            if (veh)
-               rep = pmx->findClient((SimObject *)veh);
-         }
+         Vehicle *veh = dynamic_cast<Vehicle *>(manager->findObject(n));
+         if (veh)
+            rep = pmx->findClient((SimObject *)veh);   // retail does not test pmx here
       }
       if (rep)
          ESNavMarkerEvent::post(manager, nm, (int *)rep, nm->enabled);

@@ -5,8 +5,7 @@ if (argc != 4)
    break;
 }
 {
-   const char *widthArg = argv[1];
-   int width = atoi(widthArg);
+   int width = atoi(argv[1]);
    char *text = new char[((int)strlen(argv[3]) < width ? width : (int)strlen(argv[3])) + 1];
    stripBlanks(text, argv[3]);
    if ((int)strlen(text) > width)

@@ -10,8 +10,7 @@ if (argc == 3)
       if (obj1->processQuery(&q1) && obj2->processQuery(&q2))
       {
          Point3F d = q1.tmat.p;
-         d -= q2.tmat.p;
-         float dist = d.len();
+         float dist = (d -= q2.tmat.p).len();
          return avar("%f", dist);
       }
    }

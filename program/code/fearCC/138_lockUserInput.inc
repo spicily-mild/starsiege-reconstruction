@@ -3,6 +3,7 @@ if (argc == 2)
 {
    if (clientManager)
    {
+      struct CanvasLockView { char pad[0x33c]; bool locked; void setLock(bool b) { locked = b; } };
       bool lock;
       if (stricmp(argv[1], "true") != 0)
       {
@@ -18,10 +19,11 @@ if (argc == 2)
       SimGui::Canvas *canvas = dynamic_cast<SimGui::Canvas *>(clientManager->findObject("simCanvas"));
       if (canvas)
       {
-         *((bool *)canvas + 0x33c) = lock;
+         ((CanvasLockView *)canvas)->setLock(lock);   // local view GUESS 0.2: inline setter of the byte at +0x33c (retail spills the argument)
          return "true";
       }
       globalConsole->printf("lockUserInput: unable to locate root canvas");
+      return "false";
    }
 }
 else

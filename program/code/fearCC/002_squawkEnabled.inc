@@ -6,7 +6,7 @@ if (argc == 2)
 }
 if (argc == 3)
 {
-   SimObject *mate = serverManager->findObject(argv[1]);
+   SimObject *mate = ((SimManager *)serverManager)->findObject((const char *)argv[1]);
    if (mate)
    {
       *((bool *)((char *)mate + 0xb18)) = stricmp(argv[2], "false") != 0;   // Vehicle +0xb18 (padB18 in vehicle_p.h: request, a named bool squawkOn)

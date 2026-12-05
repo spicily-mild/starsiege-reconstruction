@@ -12,6 +12,7 @@
       {
          CMDConsole *c = con;   // retail copies con into [ebp-0x160] (by-value parameter of the dump call)
          dmg_dump(&veh->obj234, c, veh->getManager());
+         break;   // retail jumps to the iterator destructor after the first flagged vehicle (0x4b1595 jmp)
       }
    }
    break;

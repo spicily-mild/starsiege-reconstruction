@@ -16,7 +16,7 @@ if (argc != 3)
    int team = sub_419414(argv[2], manager);
    int id = 0;
    id = atoi(argv[1]);
-   SimObject *obj;
+   SimObject *obj = 0;
    if (id > 0)
       obj = manager->findObject(id);
    else
@@ -35,6 +35,8 @@ if (argc != 3)
       veh->sub_4692dc();
       break;
    }
+   else
+   {
    StaticShape *shape = dynamic_cast<StaticShape *>(obj);
    if (shape)
    {
@@ -44,5 +46,6 @@ if (argc != 3)
    ESNavMarker *marker = dynamic_cast<ESNavMarker *>(obj);
    if (marker)
       marker->setNavType(sub_4194f0(team));
+   }
 }
 return "False";

@@ -1,4 +1,4 @@
-// order 096 getFancyDeathMessage, retail 0x4b75cf, 664 B (callees 0x6ae17c atoi, 0x6b3154 rand, 0x6aad50 sprintf; names of locals GUESS 0.3)
+// order 096 getFancyDeathMessage, retail 0x4b75cf, 664 B (callees 0x6ae17c atoi, 0x6b3154 GetTickCount import thunk, 0x6aad50 sprintf; names of locals GUESS 0.3)
 if (argc != 3)
 {
    globalConsole->printf("getFancyDeathMessage(destroyedName, destroyerName)");
@@ -12,7 +12,7 @@ if (argc != 3)
       int genericCount = atoi(globalConsole->getVariable("deathMessage::genericCount"));
       if (genericCount > 0)
       {
-         int pick = (unsigned)::rand() % genericCount;
+         int pick = GetTickCount() % genericCount;
          sprintf(((char *)this + 0xe), "deathMessage::generic%d", pick);
          const char *fmt = globalConsole->getVariable(((char *)this + 0xe));
          if (*fmt)
@@ -25,7 +25,8 @@ if (argc != 3)
    }
    int activeCount = atoi(globalConsole->getVariable("deathMessage::activeCount"));
    int passiveCount = atoi(globalConsole->getVariable("deathMessage::passiveCount"));
-   int pick = (unsigned)::rand() % (activeCount + passiveCount);
+   int total = activeCount + passiveCount;
+   int pick = GetTickCount() % total;
    if (pick >= activeCount)
    {
       pick -= activeCount;
@@ -49,4 +50,3 @@ if (argc != 3)
    }
    return 0;
 }
-break;

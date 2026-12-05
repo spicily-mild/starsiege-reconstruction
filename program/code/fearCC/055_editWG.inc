@@ -12,7 +12,7 @@ if (argc == 1)
    for (; *it; ++it)
    {
       veh = dynamic_cast<Vehicle *>(*it);
-      if (veh && veh->flags5d8.test(1))
+      if (veh && veh->isFlagged())
          break;
       veh = 0;
    }

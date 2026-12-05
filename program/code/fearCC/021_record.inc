@@ -11,7 +11,8 @@ if (SimGame::get()->getManager(SimGame::SERVER) == manager)
    PlayerPacketStreamClient *ppsc = (PlayerPacketStreamClient *)manager->findObject(0x27c);
    if (ppsc)
    {
-      if (ppsc->isServer || *(int *)(*(char **)((char *)ppsc + 0x4c) + 0x9e8) != 2 || ppsc->recordingOk)   // +0x4c: a Net::PacketStreamClient member, offset unnamed (header request)
+      struct Chk { static bool already(PlayerPacketStreamClient *ppsc) { return (!ppsc->isServer && *(int *)(*(char **)((char *)ppsc + 0x4c) + 0x9e8) == 2 && ppsc->recordingOk); } };   // GUESS: retail materialises the && chain as 0/1 and tests it (an inline helper)
+      if (Chk::already(ppsc))   // +0x4c: a Net::PacketStreamClient member, offset unnamed (header request)
          con->printf("already recording");
       else
          con->printf("you must start recording BEFORE you enter a game");

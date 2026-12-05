@@ -11,7 +11,6 @@
    struct PosView : public SimContainer
    {
       TMat3F tm;                                  // +0x94
-      const BitSet32 &typeMask() { return type; }   // +0x48 (as BeamTarget)
    };
    PosView *obj = (PosView *)manager->findObject(argv[1]);
    if (!obj)
@@ -20,7 +19,7 @@
       break;
    }
    TMat3F mat;
-   if ((obj->typeMask() & 0x3200))   // fearcc: a BitSet32 copy + (& 0x3200), a ref temp and .test() were tried: retail copies through two temps (mov R,[tmp]; test R,0x32), all variants read worse whole-function (68.9%)
+   if ((obj->getType() & 0x3200))   // SimObject::getType() const (BitSet32 by value, simBase.h): its inline expansion gives retail's temp copies (a local typeMask() returning a reference did not)
       mat = obj->tm;
    else
    {

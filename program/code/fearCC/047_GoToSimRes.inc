@@ -1,21 +1,22 @@
 // order 047 GoToSimRes (id 31), retail 0x4b315c, 557 B. Names of the locals are GUESSES (0.2); shape from the retail disassembly.
+// The size is one Point2I local (retail slots [ebp-0x2d0]/[ebp-0x2cc] adjacent, copied to the by-value argument).
 {
    GWCanvas *canvas = dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
    if (!canvas || !canvas->isSizeLocked())
       break;
-   int w, h;
+   Point2I size;
    if (canvas->isFullScreen())
    {
-      w = globalConsole->getIntVariable("$pref::GWC::SIM_FS_WIDTH", 640);
-      h = globalConsole->getIntVariable("$pref::GWC::SIM_FS_HEIGHT", 480);
+      size.x = globalConsole->getIntVariable("$pref::GWC::SIM_FS_WIDTH", 640);
+      size.y = globalConsole->getIntVariable("$pref::GWC::SIM_FS_HEIGHT", 480);
    }
    else
    {
-      w = globalConsole->getIntVariable("$pref::GWC::SIM_WIN_WIDTH", 640);
-      h = globalConsole->getIntVariable("$pref::GWC::SIM_WIN_HEIGHT", 480);
+      size.x = globalConsole->getIntVariable("$pref::GWC::SIM_WIN_WIDTH", 640);
+      size.y = globalConsole->getIntVariable("$pref::GWC::SIM_WIN_HEIGHT", 480);
    }
    canvas->unlockSize();
-   canvas->setClientSize(Point2I(w, h));
+   canvas->setClientSize(size);
    if (canvas->isFullScreen())
       break;
    Point2I pos = canvas->getPosition();
