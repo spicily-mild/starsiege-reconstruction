@@ -285,7 +285,7 @@ addr,name,confidence,evidence
 0x5234fc,SimGui::HudMtrTarget::onAdd,30,exact recon (simGuiHud); guess from retail use
 0x523528,SimGui::HudMtrTarget::onPreRender,30,exact recon (simGuiHud); guess from retail use
 0x523a30,SimGui::HudMtrIntDamage::HudMtrIntDamage,30,exact recon (simGuiHud); guess from retail use
-0x523b24,SimGui::HudMtrIntDamage::onAdd,50,"draft, not exact recon (simGuiHud); guess from retail use; lead review of its strings 2026-11-20: draws ""Internals Status:"""
+0x523b24,SimGui::HudMtrIntDamage::onAdd,50,"exact recon, in the relink since 2026-12-05 (recon/program/code/hudMtrCtrl_p1.cpp); guess from retail use; lead review of its strings 2026-11-20: draws ""Internals Status:"""
 0x523cec,SimGui::HudMtrIntDamage::onRemove,30,exact recon (simGuiHud); guess from retail use
 0x523df0,SimGui::HudMtrIntDamage::layoutLines,30,exact recon (simGuiHud); guess from retail use
 0x523fa0,SimGui::HudMtrIntDamage::onPreRender,30,exact recon (simGuiHud); guess from retail use
@@ -2923,3 +2923,5 @@ addr,name,confidence,evidence
 0x54aaa4,SimGui::TheTeamDelegate::onAdd,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
 0x54aae4,SimGui::TheTeamDelegate::onNewContentControl,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
 0x54ab8c,SimGui::TheTeamDelegate::showPicture,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
+0x43080c,Tank::loadSoundAnimEvents,50,"exact recon, in the relink since 2026-12-05 (recon/program/code/tank_p1e.cpp); the method name is the scripting tables' (code_analysis_names: Vehicle slot 66, 1.004 addresses), the class from the vtable; retail Tank loads ""Herc.sae"" (literal 0x6b90d3)"
+0x49c2e0,Herc::loadSoundAnimEvents,50,"exact recon draft, NOT in the relink (recon/program/code/herc_p1.cpp; blockers.csv); the method name is the scripting tables' (code_analysis_names: Vehicle slot 66), the class from the vtable"

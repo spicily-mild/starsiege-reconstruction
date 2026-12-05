@@ -216,9 +216,14 @@ def prep_swap(sobj, pl):
                     f2, _ = obj_externs.resolve(sobj, dict(pl, **{n: a}), pe)   # the candidate place (2026-11-18: @TS@RenderItem@3, zero outside its
                     for m_, v_ in f2.items():                            # fixups, "matched" the first 20 B of SimCollideable's 192 B vtable after
                         if len(v_) > 1 or (m_ in KNOWN and KNOWN[m_] not in v_) or (len(found.get(m_, ())) == 1 and v_ != found[m_]): return False
-                        if any(KNOWN_AT.get(x_) not in (None, m_) for x_ in v_):
-                            print('KNOWNAT-REFUSE %s: %s at %#x: its target %s is %s' % (os.path.basename(sobj), n, a, m_, [KNOWN_AT.get(x_) for x_ in v_])); return False   # 184th (2026-12-05): the target is another name's known
-                        # address (hudMtrCtrl_p1: VectorPtr<void*>::front, `call begin; ret`, matched the `call HudMtrCtrl::onRemove; ret` at 0x523cec)
+                        # KNOWN_AT rule (2026-12-05, 184th): refuse the place when a fixup target of the communal, read there, is an address the
+                        # swaps' fixups know under ANOTHER name (hudMtrCtrl_p1's unreferenced VectorPtr<void*>::front/back, `call begin; ret`, had
+                        # "matched" simGuiHud_p8's `call HudMtrCtrl::onRemove; ret` at 0x523cec and overlapped that part). A segment name (_BSS,
+                        # _DATA, _TEXT: m_ in lens) is exempt: a segment's base IS the address of its first variable, which other swaps know by name
+                        # (first form, same day: ecm_p2, aiManeuver_p49 and missionBrief_p2 lost correctly matched tails, 504 B of rows).
+                        # Gate and limits: docs/HARNESS.md "KNOWN_AT rule".
+                        if m_ not in lens and any(KNOWN_AT.get(x_) not in (None, m_) for x_ in v_):
+                            print('KNOWNAT-REFUSE %s: %s at %#x: its target %s is %s' % (os.path.basename(sobj), n, a, m_, [KNOWN_AT.get(x_) for x_ in v_])); return False
                     return True                                          # esfObjectPersTags; the tail became an unreferenced block the linker dropped)
                 hits = []
                 for n, (bb, mm) in cb_.items():

@@ -454,3 +454,6 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-05,wf_e8ebdba9-fd8,sr:mix,claude-sonnet-5-5,40780,20,8465,587829,34981,171,21,2.1,,,,,,
 2026-12-05,wf_e8ebdba9-fd8,sr:radar,claude-sonnet-5-5,33318,14,6476,347881,33316,134,14,2.2,,,,,,
 2026-12-05,wf_e8ebdba9-fd8,sr:hud,claude-sonnet-5-5,41140,23,11285,666572,35341,194,24,2.7,,,,,,
+2026-12-05,wf_99c05358-958,review:figures,claude-sonnet-5-5,32828,8,6558,179484,28566,108,10,0.9,,,,,,"review of the 184th session, read-only: no bytes of its own; its findings gave back 504 B that the first KNOWN_AT form had cost"
+2026-12-05,wf_99c05358-958,review:records,claude-sonnet-5-5,38736,7,9183,187792,34474,134,11,3.1,,,,,,"review of the 184th session, read-only: no bytes of its own; its findings gave back 504 B that the first KNOWN_AT form had cost"
+2026-12-05,wf_99c05358-958,review:delinker,claude-sonnet-5-5,34393,8,7738,165888,34391,124,10,1.1,,,,,,"review of the 184th session, read-only: no bytes of its own; its findings gave back 504 B that the first KNOWN_AT form had cost"

@@ -341,6 +341,19 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   integer-sized arguments in registers, the callee pops the rest) against the retail callee's `ret N`. Current tree: 0 mismatches of
   2,098 judged; catches 45 of 57 planted width errors, blind to width-keeping ones (gate in its docstring). Use it when a call site's
   pushes differ.
+- `scripts/delink_retail.py`: **KNOWN_AT rule** (2026-12-05, 184th): a communal the object keeps but never references is located by its
+  bytes after the object's code or data; such a place is now refused when a fixup target of the communal, read there, is an address the
+  swaps' own fixups know under ANOTHER name (`KNOWN_AT`, address -> the one name; an address with several names is not used; a segment name
+  `_BSS`/`_DATA`/`_TEXT` is exempt). Each refusal is a line `KNOWNAT-REFUSE obj: communal at ADDR: its target X is [Y]` in prep.log.
+  Why: hudMtrCtrl_p1's unreferenced `VectorPtr<void*>::front`/`back` (`call begin; ret`, 6 B, the call masked) matched simGuiHud_p8's
+  `call HudMtrCtrl::onRemove; ret` at 0x523cec and the part overlapped its neighbour. Gate: on the 1,349 lines the placement pass changes for
+  hudMtrCtrl_p1 only (24 refusals, all at 0x523cec; text end 0x523d02 -> 0x523ce9), ALL CHECKS PASSED. First form, same day, failed its
+  gate unnoticed: without the segment exemption it refused three right matches (target `_BSS`, known to other swaps as the first variable:
+  ecm_p2, aiManeuver_p49, missionBrief_p2; 504 B of rows fell back to retail's bytes while the relink still passed: a refusal costs
+  headline, not a failed check, so read `grep KNOWNAT work/m4/prep.log` whole after a delinker change). Limits: needs the other swaps, so
+  `swap_preflight.py` (one object alone) cannot apply it and reports hudMtrCtrl_p1's line as an owner overlap; names pinned in
+  `tools/communal_pins.txt` are added to KNOWN after KNOWN_AT is built (not measured); a caller's stand-in name for an address that ONE
+  other swap knows by its real name would be refused (not seen on 1,349 lines).
 - `scripts/delink_retail.py`: later-communal rule: a name pinned in `tools/communal_pins.txt` (address outside all swaps) is dropped
   from every swapped object that defines it without keeping it, so a pin works whichever comes first in link order. Pin the copy
   retail's callers of that object call (`xref.py`), never a name other swapped files use with another copy (`backport/traps.md`).

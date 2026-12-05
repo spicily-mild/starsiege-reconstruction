@@ -42,7 +42,7 @@ recon/program/code/vehsys40ded8.cpp,vehsys40ded8.obj,0x40ded8,0x40e1a4,,,1
 recon/program/code/helperSet_40e1a4.cpp,helperSet_40e1a4.obj,0x40e1a4,0x40e1bc,,,1
 recon/program/code/vehsys40e1bc.cpp,vehsys40e1bc.obj,0x40e1bc,0x40e550,0x6b580c,0x6b5840,2
 recon/program/code/ecm_p1.cpp,ecm_p1.obj,0x40e550,0x40e630,,,1
-recon/program/code/ecm_p2.cpp,ecm_p2.obj,0x40e630,0x40e9f8,,,1
+recon/program/code/ecm_p2.cpp,ecm_p2.obj,0x40e630,0x40ea60,,,1
 recon/program/code/thermalDiffuser_p1.cpp,thermalDiffuser_p1.obj,0x40ea60,0x40eb40,,,2
 recon/program/code/thermalDiffuser_p2.cpp,thermalDiffuser_p2.obj,0x40eb40,0x40eeb0,,,1
 recon/program/code/helperSet_40eeb0.cpp,helperSet_40eeb0.obj,0x40eeb0,0x40eec8,,,1
@@ -126,7 +126,7 @@ recon/program/code/aiManeuver_p47.cpp,aiManeuver_p47.obj,0x42c480,0x42cb64,,,1
 recon/program/code/aiManeuver_p50.cpp,aiManeuver_p50.obj,0x42d078,0x42d800,0x6b8fa8,0x6b9050,1
 recon/program/code/aiManeuver_p10.cpp,aiManeuver_p10.obj,0x42d800,0x42d834,,,1
 recon/program/code/aiManeuver_p9.cpp,aiManeuver_p9.obj,0x42d834,0x42d880,,,1
-recon/program/code/aiManeuver_p49.cpp,aiManeuver_p49.obj,0x42d880,0x42d8f0,,,1
+recon/program/code/aiManeuver_p49.cpp,aiManeuver_p49.obj,0x42d880,0x42d904,,,1
 recon/program/code/helperSet_42da08.cpp,helperSet_42da08.obj,0x42da08,0x42dafc,,,1
 recon/program/code/tank_w7_p0.cpp,tank_w7_p0.obj,0x42dafc,0x42df1c,,,1
 recon/program/code/tank_w7_p1.cpp,tank_w7_p1.obj,0x42df1c,0x42e070,,,1
@@ -996,7 +996,7 @@ recon/program/code/helperSet_551950.cpp,helperSet_551950.obj,0x551950,0x551a44,,
 recon/program/code/datRegistry_p2.cpp,datRegistry_p2.obj,0x551f98,0x5527c4,0x6e8394,0x6e8448,1
 recon/program/code/helperSet_5527c4.cpp,helperSet_5527c4.obj,0x5527c4,0x5528b8,,,1
 recon/program/code/missionBrief_p1.cpp,missionBrief_p1.obj,0x5528b8,0x552f78,0x6e8448,0x6e8648,1
-recon/program/code/missionBrief_p2.cpp,missionBrief_p2.obj,0x552f78,0x5533e0,,,1
+recon/program/code/missionBrief_p2.cpp,missionBrief_p2.obj,0x552f78,0x55355c,,,1
 recon/program/code/helperSet_55355c.cpp,helperSet_55355c.obj,0x55355c,0x553650,,,1
 recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553718,0x554bc4,,,2
 recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1

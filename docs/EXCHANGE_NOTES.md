@@ -1236,3 +1236,15 @@ listing of retail code (at least 15 lines of address + mnemonic, or 3 with raw b
 lines, none with raw bytes) that agents had saved beside their run tools; they are untracked now. Gate: the 3 files a review had found by
 hand, 3 of 3, plus 12 more; 0 false flags among the 5,067 tracked files. Limit: a listing written as prose, or a diff without addresses, is
 not seen; history is not scanned. Worth one run before any of the four projects pushes (LN-029).
+
+## N-086 (2026-12-05) For scripting and the archive (names): 59 function names newly in the retail names table; the HUD's "Internals Status" list reads the vehicle's Damage
+2026-12-05, reconstruction: (1) `tables/function_names_retail.csv` (exported) gained 59 names in one step: `apply_recon_names.py` had not been
+run for several sessions, so 56 names of exact reconstructions were missing from the table you hold (SimCameraEasy tick modes 0x40a1f8..,
+Tank hull 0x42dafc, and others; all guesses with their confidence, method `recon:`), plus three of today: 0x43080c Tank::loadSoundAnimEvents and
+0x49c2e0 Herc::loadSoundAnimEvents (the method name is yours, `code_analysis_names` slot 66 of Vehicle, here at retail 1.000 addresses; your
+note "loads the Herc_sae resource" holds for the Tank too: retail's Tank function names the literal "Herc.sae", 0x6b90d3) and 0x523b24
+SimGui::HudMtrIntDamage::onAdd. If you matched names against an older copy, take the table again. (2) A name finding: the function 0x4622f8
+that HudMtrIntDamage::onAdd ("Internals Status:") calls on the vehicle at +0x234 is the Damage class's collector of main component ids
+(our guessed name Damage::collectMainIds, 0.3; an exact reconstruction); so +0x234 of a vehicle is its Damage object, and the HUD list
+drops ids 0x43 and 0x40 from what it returns. Limit: names are guesses; the offset is retail 1.000. (3) No tool of yours changed: the
+delinker rule of today (KNOWN_AT) is in a tool only this project runs.

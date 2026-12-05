@@ -7481,12 +7481,28 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - HudMtrIntDamage::onAdd 0x523b24 swapped alone as hudMtrCtrl_p1 (`523b24 6debc4 DATAEND=6debe4`): the stand-in copyStatusIds 0x4622f8
   is Damage::collectMainIds (exact in esDamage_p1; the vehicle's +0x234 is its Damage), called through a cast in the part; retail's pool
   at 0x6debc4 is `.sae .dtb .dtf "Internals Status:"` (grdBlock.h, grdFile.h included after simGuiHud.h, C38); simGui2 borrows 0x6debe4.
-- Delinker rule (scripts/delink_retail.py `KNOWN_AT`, prep.log line `KNOWNAT-REFUSE`): a communal located only by its bytes is refused
-  when a fixup target read at the candidate is an address the swaps' fixups know under another name. hudMtrCtrl_p1's unreferenced
-  VectorPtr<void*>::front/back (`call begin; ret`, 6 B) had "matched" 0x523cec, simGuiHud_p8's `call HudMtrCtrl::onRemove; ret`. Gate:
-  the full prep refuses 27 matches, all in hudMtrCtrl_p1; relink ALL CHECKS PASSED, 1,349 files.
-- Not placed: Herc::loadSoundAnimEvents 0x49c2e0 into herc_p1e (data 0x6c7abf, preflight PASS): the relink failed (10 unresolved Herc
-  virtuals, +320 B data): herc_qc (Herc ctor, references @Herc@3) laid out its own vtable copy once herc_p1e's data ended on the vtable
-  head 0x6c7ac8. Reverted; blockers.csv row.
-- Headline (status table): 72.619% -> 72.626% (2,014,668 -> 2,014,860 B, +192 B; the status table counts less than the 691 B of the two
-  functions: not looked into).
+- Delinker rule (scripts/delink_retail.py `KNOWN_AT`, prep.log line `KNOWNAT-REFUSE`; docs/HARNESS.md "KNOWN_AT rule"): a communal located
+  only by its bytes is refused when a fixup target read at the candidate is an address the swaps' fixups know under another name.
+  hudMtrCtrl_p1's unreferenced VectorPtr<void*>::front/back (`call begin; ret`, 6 B) had "matched" 0x523cec, simGuiHud_p8's
+  `call HudMtrCtrl::onRemove; ret`. Gate (final form): 24 refusals, all hudMtrCtrl_p1 at 0x523cec; relink ALL CHECKS PASSED, 1,349 files.
+- Not placed: Herc::loadSoundAnimEvents 0x49c2e0 into herc_p1e (data 0x6c7abf, preflight PASS). Observed: the relink failed with 10
+  unresolved Herc/Vehicle virtuals (from S505.OBJ), code +40 B before 0x49b5ec, data +320 B before 0x6c7ac8; herc_qc.obj (0x49ae98, the only
+  swap that references @Herc@3) defines @Herc@3 (320 B) and four inline virtuals (40 B aligned); @Herc@3 starts at 0x6c7ac8 (12-B head, the
+  vptr value is 0x6c7ad4), exactly where herc_p1e's data would end. Inferred, not shown: the linker laid out herc_qc's copies instead of
+  the delinked public. The placement logs differ only in herc_p1e's own lines, so the cause is after placement. Reverted; blockers.csv row.
+- Headline (status table): 72.619% -> 72.645% (2,014,668 -> 2,015,364 B, +696 B = the rows of the two functions, 240 + 456 B to the dword).
+- **Review of this session (same day; mode: 3 Sonnet reviewers in one workflow wf_99c05358-958, read-only: delinker rule, records,
+  figures; reason: a second reader for a result; 3.1 min, 31 tool uses, 106k tokens; no bytes of its own, it gave back 504 B).** Found and fixed:
+  1. The first form of the KNOWN_AT rule also refused three CORRECT matches whose fixup target is the object's own `_BSS` (a segment's base
+     is the address of its first variable, which other swaps know by name): ecm_p2 0x40e9f8, aiManeuver_p49 0x42d8f0, missionBrief_p2
+     0x5533e0 lost their communal tails (text ends 0x40ea60/0x42d904/0x55355c -> 0x40e9f8/0x42d8f0/0x5533e0), seven rows, 504 B, went back to
+     unstarted, and the first commit's headline read 72.626% (+696 - 504 = +192 B). The lead had written "27 refusals, all in hudMtrCtrl_p1"
+     after reading 20 of the 27 lines. Fixed: segment names are exempt (`m_ not in lens`); the placement pass differs from the one before
+     only in those three parts getting their tails back; relink ALL CHECKS PASSED.
+  2. The Herc failure had been written as a known cause; it is an inference (entry above and the blockers row now say what was observed).
+  3. Records that were missing: function_names_recon.csv (0x523b24 said draft; 0x43080c and 0x49c2e0 had no row; `apply_recon_names.py`
+     also applied 56 older rows that had gone unapplied), placeholder_names.csv (copyStatusIds, HudStatusList), workarounds.csv W-073 (the
+     cast; the header request for simGuiHud.h is its resolution), stale draft comments (simGuiHud.cpp, tank_p1.cpp), the docs/HARNESS.md
+     entry, three friction lines in WORK_PACKAGES 4a, exchange note N-086, the swarm_runs rows. The handoff skill had not been run.
+  Limits left as they are (HARNESS): `swap_preflight.py` runs an object alone and cannot apply the rule (hudMtrCtrl_p1's line FAILS there
+  with an owner overlap that the full placement pass does not have); pinned names are not in KNOWN_AT; a stand-in name for a known address.
