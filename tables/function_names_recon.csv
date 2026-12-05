@@ -2893,3 +2893,4 @@ addr,name,confidence,evidence
 0x512460,SimGui::HudMapView::issueOrder,30,exact recon (recon/program/code/simGuiHudBase_ri3.cpp); guess from retail use
 0x51279c,SimGui::HudMapView::onRightMouseDragged,30,exact recon (recon/program/code/simGuiHudBase_ri2.cpp); guess from retail use
 0x537194,SimGui::JoinDelegate::onNewContentControl,30,exact recon (recon/program/code/joinDelegate_ro2.cpp); guess from retail use
+0x4e2f90,SimGui::GuiTextList::onKeyRepeat,70,exact recon (recon/program/code/simGuiTextEdit_p2.cpp); Responder thunk 0x4d5670 sits in the onKeyRepeat slot (pertag8 169th)

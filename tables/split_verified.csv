@@ -567,6 +567,7 @@ recon/program/code/FearGuiIRCTextEdit_p2.cpp,FearGuiIRCTextEdit_p2.obj,0x4c3d24,
 recon/twins/int/code/BitmapBox_4c3e08.cpp,BitmapBox_4c3e08.obj,0x4c3e08,0x4c3e40,,,1
 recon/program/code/guiIRCView.cpp,guiIRCView.obj,0x4c4034,0x4c4a30,0x6ce864,0x6cebd0,4
 recon/program/code/helperSet_4c5898.cpp,helperSet_4c5898.obj,0x4c5898,0x4c598c,,,1
+recon/program/code/guiPersTags.cpp,guiPersTags.obj,0x4c598c,0x4d5770,0x6ced48,0x6d5c9c,382
 recon/program/code/simGuiPopUpMenu.cpp,simGuiPopUpMenu.obj,0x4d5770,0x4d63d4,0x6d5c9c,0x6d5dd4,2
 recon/program/code/simGuiProfilePack_p0.cpp,simGuiProfilePack_p0.obj,0x4d63d4,0x4d63f4,,,1
 recon/program/code/simGuiProfilePack_p1.cpp,simGuiProfilePack_p1.obj,0x4d64a8,0x4d6980,0x6d5dd4,0x6d5e04,1
@@ -619,8 +620,7 @@ recon/program/code/simGuiTextEdit_p0b.cpp,simGuiTextEdit_p0b.obj,0x4e2ae0,0x4e2c
 recon/twins/int/code/GuiTextList_4e2c90.cpp,GuiTextList_4e2c90.obj,0x4e2c90,0x4e2d84,,,1
 recon/program/code/simGuiTextEdit_p1.cpp,simGuiTextEdit_p1.obj,0x4e2d84,0x4e2e20,,,1
 recon/program/code/simGuiTextEdit_p7.cpp,simGuiTextEdit_p7.obj,0x4e2e20,0x4e2f90,,,1
-recon/twins/int/code/TextList_g_4e2f90.cpp,TextList_g_4e2f90.obj,0x4e2f90,0x4e2fb0,,,1
-recon/program/code/simGuiTextEdit_p2.cpp,simGuiTextEdit_p2.obj,0x4e2fb0,0x4e3044,,,1
+recon/program/code/simGuiTextEdit_p2.cpp,simGuiTextEdit_p2.obj,0x4e2f90,0x4e3044,,,1
 recon/program/code/simGuiTextEdit_p6.cpp,simGuiTextEdit_p6.obj,0x4e321c,0x4e3280,,,1
 recon/twins/int/code/TextList_4e3280.cpp,TextList_4e3280.obj,0x4e3280,0x4e32c0,,,1
 recon/program/code/simGuiTextEdit_p3.cpp,simGuiTextEdit_p3.obj,0x4e32c0,0x4e349c,,,1

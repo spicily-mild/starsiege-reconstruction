@@ -7154,3 +7154,17 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Parked again:** with inline ctors this TU emits those vtables (as retail did), and their slots do not all match yet
   (becomeFirstResponder overrides, a Resource<GFXBitmap> descriptor at two addresses); pertag7 "Open". guiPlayerList declaration back
   to its .diff. `tools/check_state --full`: ALL CHECKS PASSED, 68.688% (unchanged).
+
+## 169th session (2026-12-04): lead on 2a guiPersTags: in the relink (recon/notes/reports/pertag8_vtables_2026-12-04.md, pertag8_xt_2026-12-04.md)
+- **Workflow wf_8215abf7-2e0** (3 agents, 225k tokens): one synced the 17 emitted vtables' virtuals in guiPersTags_p.h from the matched
+  headers (fake `onAdd` vtable keys removed; GuiHiddenButton/GuiVehIcon inline first-responder bodies, retail 0x4d54fc/0x4d5500/0x4d55ec);
+  multi_resolve '@' lines 26 -> 1; one found retail xt 0x45b920 = `Resource<GFXFont>` (HudSimpleText::ResourceSet +0x18,
+  HudMtrWeapDisplay::DispConsts +0/+4 are fonts, not bitmaps); a verifier re-ran both and spot-checked 5 slots: confirmed.
+- **Lead:** the font type in guiPersTags_p.h; 0x4e2f90 renamed GuiTextList::vfunc_69 -> onKeyRepeat (guiTextEdit_p.h; Responder thunk
+  0x4d5670 sits in the onKeyRepeat slot; GUESS 0.7) and moved from the twin TextList_g_4e2f90.cpp (parked) into simGuiTextEdit_p2.cpp
+  (now from 0x4e2f90, 3/3 exact); pertag4_guiPlayerList_decl.diff applied; guiPersTags unparked.
+- **L9 again:** private relink (work/pt8) lost ArrayCtrl's xt (-92 B); `extdef_pad_sweep.py` on a copy: +19, +20, +24, +28 work,
+  +21/+22 do not (not monotonic). PADEXT 0x28 -> 0x3c.
+- `tools/check_state --full`: ALL CHECKS PASSED, **71.031%** (from 68.688%).
+- Follow-up: the same font type in the shared simGuiHud.h (lines 144-145, 251-252) and simGuiHudWd_vb.h, then drop the casts in
+  hudPalModCtrl.cpp/_p2.cpp and simGuiHudWeapDisp_p1_vb1.cpp (pertag8_xt section 6). @SimEvent@3 vtable this TU emits: not looked at.

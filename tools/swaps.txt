@@ -338,7 +338,7 @@ recon/twins/int/code/SelectionSet_43760c.cpp 43760c
 # recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
 # recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368   (2026-11-22: replaced by simCameraWaypoint_p2.cpp, which holds SimCameraSpline::processQuery 0x48f368; the twin name was wrong)
-recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
+# parked (169th: replaced by simGuiTextEdit_p2.cpp (now from 0x4e2f90), GuiTextList::onKeyRepeat under the real class; guiPersTags' emitted vtables reference that name): recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
 recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp 4f7ffc
 # retired 2026-11-25 (52nd: ScrollCtrl::onKeyRepeat, now in simGuiScrollCtrl_p2.cpp; placeholder_names.csv): recon/twins/int/code/ArrayCtrlC_g_5c9940.cpp 5c9940
 recon/program/code/simGuiProfilePack_p0.cpp 4d63d4
@@ -782,7 +782,7 @@ recon/program/code/netStats_p6.cpp 4023c0 6b4ad4   # netstats class run 2026-11-
 recon/program/code/simGuiTextEdit_p0a.cpp 4e270c
 recon/program/code/simGuiTextEdit_p0b.cpp 4e2ae0
 recon/program/code/simGuiTextEdit_p1.cpp 4e2d84
-recon/program/code/simGuiTextEdit_p2.cpp 4e2fb0
+recon/program/code/simGuiTextEdit_p2.cpp 4e2f90
 recon/program/code/simGuiTextEdit_p3.cpp 4e32c0
 recon/program/code/simGuiTextEdit_p4.cpp 4e3504
 recon/program/code/simGuiTextEdit_p5.cpp 4e39a8
@@ -1343,4 +1343,4 @@ recon/program/code/esDamage_vk1.cpp 46409c
 # 2026-12-04 (162nd, wave wf_13c001e3-f97): simgui4 GuiSPHelpCtrl 2 functions; tutorialdele TutorialDelegate 4 functions
 recon/program/code/simGui.cpp 4e2574
 recon/program/code/tutorialDelegate.cpp 54abe4 6e6e58
-# parked (168th: L9 0-B communals solved by PADEXT (re-tune with scripts/probes/communal_room_bisect.py / work/pt7 extdef sweep after every object change); 18 TaggedClass creates inline the ctors (headers fixed); with inline ctors this TU now emits those vtables (retail data range) and every slot must match: becomeFirstResponder overrides missing (GuiHiddenButton, GuiVehIcon, GuiTextList), Resource<GFXBitmap> xt resolves to 0x45b920 and 0x45b970; recon/notes/reports/pertag7_2026-12-04.md): recon/program/code/guiPersTags.cpp 4c598c 6ced48 PADEXT=28
+recon/program/code/guiPersTags.cpp 4c598c 6ced48 PADEXT=3c
