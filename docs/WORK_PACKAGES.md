@@ -215,6 +215,7 @@ Gate: a fresh session given only the start page reaches ALL CHECKS PASSED and na
 owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
+- (171st) `score_private.sh` (consoleCallback batches) adds a scoreTouch line that shifts the whole figure 0.4% and turns 113/114 DIFF: the agents' private figures do not compare with the real file's; a private copy without that line would make them equal.
 - (167th) **blocker** (2a guiPersTags) A relink-layout question costs a 5-minute `check_state --full` per try: a small ILINK32 link of one rewritten object (work/retail_relink/sNNN.obj) with a map, to see each communal's room, would answer "why 0 B" in seconds (omf_test has the pattern). **Done (168th):** `cp -r work/retail_relink X` and `tools/ilink32 @x.rsp` in X re-links the whole exe in 16 s with any one object changed; probes `communal_room_bisect.py`, `extdef_pad_sweep.py`, `whodef.py`.
 - (164th) `find_pins.py --apply` writes only the shared `tools/communal_pins.txt` (a relink input); a test of pins in a private SS_WORK needs a copy path (e.g. env SS_PINS read by delink_retail.py) so the main list is untouched while a trial runs; 164th tried 256 guiPersTags pins and reverted by git checkout.
 - (154th) A workflow's long sequential chain shows nothing on the lead's screen for 40 min (owner noticed): say the expected length and point to `/workflows` at launch; chain header agents only when they share headers.

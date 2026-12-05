@@ -7189,7 +7189,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   **81.6%** strict: setPosition's pos is three scalar floats in region A + `Point3F(px,py,pz)` (a struct local with a ctor lands in region B). Tools
   `recon/program/tools_fearcc6/{score.sh,tryinc.sh,slots.py}`. Left: case 33 loop pointer slot, 18/19, case 6, 61, 141-143, tail B array sizes.
 
-## 171st session (2026-12-04): consoleCallback round 4
+## 2026-12-04 (171st): consoleCallback 156/159 (round 4 + case 165), C25 register model (gate 10/10), dlgIRCChat + guiTabCtrl whole (71.189%)
 - **Round 4 (wf_86d0ed45-547, 3 Sonnet batches in private copies + 3 Haiku verifiers, 299k):** real file **153 -> 155 of 159** exact (127 cdAudioCycle, 139
   roundingErrorTest follow), whole **81.6% -> 86.7%** strict. C: checkDirectXVersion (case 159) declares its locals once at the case top (retail reuses one
   text/caption pair for four MessageBoxes; tail frame +28 -> +4). B: FPU_setCW `int cw` (4-byte slot, word load); 141-143 level. A: no change (case 33's

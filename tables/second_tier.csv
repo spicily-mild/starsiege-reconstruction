@@ -34,16 +34,6 @@ addr,size,source,file,symbol
 0x4dd7c4,142,recon,guiSlider,@SimGui@GuiSlider@$bctr$qqrv
 0x4e250c,51,twin,left2,BlockStream::BlockStream
 0x4eac30,356,recon,simGuiShapeView,@SimGui@GuiShapeView@$bctr$qqrv
-0x4f3b48,230,recon,guiTabCtrl,@SimGui@GuiTabCtrl@loadIconBitmaps$qqrl
-0x4f3c30,57,recon,guiTabCtrl,@SimGui@GuiTabCtrl@onAdd$qqrv
-0x4f3c6c,287,recon,guiTabCtrl,@SimGui@GuiTabCtrl@write$qqrr8StreamIOii
-0x4f3d8c,239,recon,guiTabCtrl,@SimGui@GuiTabCtrl@read$qqrr8StreamIOii
-0x4f3e7c,252,recon,guiTabCtrl,@SimGui@GuiTabCtrl@inspectRead$qqrp7Inspect
-0x4f3f78,192,recon,guiTabCtrl,@SimGui@GuiTabCtrl@inspectWrite$qqrp7Inspect
-0x4f4038,477,recon,guiTabCtrl,@SimGui@GuiTabList@findHitControl$qqrrx7Point2I
-0x4f4218,352,recon,guiTabCtrl,@SimGui@GuiTabList@onRender$qqrp10GFXSurface7Point2Irx5Box2I
-0x4f437c,383,recon,guiTabCtrl,@SimGui@GuiTabList@renderTab$qqrp14SimGui@Controlp10GFXSurfa
-0x4f44fc,32,recon,guiTabCtrl,@SimGui@GuiTabList@onMessage$qqrp9SimObjectul
 0x4fc40c,72,twin,left2,SimCollisionTS3Image::SimCollisionTS3Image
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
 0x519350,645,recon,simGuiHudShields,@SimGui@HudMtrShields@$bctr$qqrv
