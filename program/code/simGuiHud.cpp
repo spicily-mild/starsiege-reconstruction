@@ -7,7 +7,7 @@
 // the classes are likely separate 1999 files: WeapDisplay 0x51fab4-0x520e40, Damage 0x520e40-0x523438, Target 0x523438-0x523a30,
 // IntDamage 0x523a30-0x5246b8 (its tail 0x5244cc-0x524588 is outside this scope).
 // Not exact (stop rule): WeapDisplay onAdd 0x51fc10 (a fourth register var, ebp, is not allocated), onPreRender 0x51fd94 (retail spills six
-// locals), Damage onRender 0x522b68 (argument temps), IntDamage onAdd 0x523b24 (copyStatusIds argument shuffle), onRender 0x524008
+// locals), Damage onRender 0x522b68 (argument temps), onRender 0x524008
 // (point copies), updateLines 0x524284 (retail materialises a bool as int). Not written: 0x51fea8, 0x520ffc, 0x521764, 0x521794, 0x523758,
 // 0x523884. The constructors cannot be partial files: the compiler emits the class vtable (and the thunks) with the constructor.
 #include <g_surfac.h>
@@ -526,7 +526,8 @@ HudMtrIntDamage::HudMtrIntDamage()
    ic[1].size.set(0xd2, 0);
 }
 
-// 0x523b24 (slot 13)
+// 0x523b24 (slot 13). EXACT and in the relink since 2026-12-05 (184th) as hudMtrCtrl_p1.cpp: there with a named `Vector<Int32> *ids` for the
+// second argument, and the stand-in copyStatusIds called as what it is, Damage::collectMainIds 0x4622f8 (workarounds.csv W-073). This copy is the older draft.
 bool HudMtrIntDamage::onAdd()
 {
    if (!HudMtrCtrl::onAdd())
