@@ -1219,3 +1219,10 @@ requests to us). Limit: this is a confirmation of priority, no new finding.
 680 kept communals) and give their names the next communal's address, with no message. Which communals are lost depends only on the
 object's external count (measured: appending unused EXTDEF entries moves or removes the loss). Our handling: pad the object with extra
 EXTDEF entries until a 16-second relink shows every communal its full size. Limit: seen in one object so far; mechanism inside the linker unknown.
+## N-084 (2026-12-04) For the lab and scripting: quirk L9 again (the pad is not monotonic); HUD tags that are fonts
+2026-12-04, reconstruction: (1) N-083's object came into the full relink (the game-GUI persist-tag file, retail 0x4c598c-0x4d5770,
+about 64 KB; 68.688% -> 71.031% of reconstructable bytes). After header changes the loss came back; a sweep of extra EXTDEF entries gave a
+full layout at +19, +20, +24, +28 and a loss at +14, +21, +22: not monotonic, so a pad must be found by trying, after every change to the
+object. (2) The retail type descriptors show the HUD resource members that load tags 0x24a46/0x24a47 (HudSimpleText sets, +0x18) and
+0x24a48-0x24a4b (HudMtrWeapDisplay +0/+4) are Resource<GFXFont>, not bitmaps (descriptor 0x45b920 "Resource<GFXFont>"). Limit: the
+1999 member names are still guesses.

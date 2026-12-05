@@ -202,3 +202,6 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-04,wf_fc2911e2-c09,pertag3,claude-opus-5-5,100633,75,37859,4459398,100631,837,78,13.9,,,0 of 0,0,none,
 2026-12-04,wf_fc2911e2-c09,verify:pertag3,claude-haiku-5-5,63000,25,28286,1044545,58746,363,27,2.8,,,0 of 0,0,none,
 2026-12-04,wf_fc2911e2-c09,verify:fearcc3,claude-haiku-5-5,32064,12,13015,273227,32062,157,14,2.6,,,0 of 0,0,none,
+2026-12-04,wf_8215abf7-2e0,resource-xt,claude-opus-5-5,47836,20,13010,619477,42088,211,20,2.1,,,0 of 0,0,none,
+2026-12-04,wf_8215abf7-2e0,vtable-sync,claude-opus-5-5,143168,57,42366,5079866,143166,1006,58,7.3,,,0 of 0,0,none,"pertag8: 17 vtables synced (multi_resolve 26 -> 1); with the lead's steps guiPersTags went in: 68.688% -> 71.031%"
+2026-12-04,wf_8215abf7-2e0,verify,claude-opus-5-5,33890,9,4386,228952,28142,101,9,0.9,,,0 of 0,0,none,
