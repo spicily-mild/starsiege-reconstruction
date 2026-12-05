@@ -17,7 +17,10 @@ struct RangeSensor : public Sensor { float sub_54d6ac(); };   // 0x54d6ac (the s
 struct RangeObj : public SimObject { char pad[0x48 - sizeof(SimObject)]; BitSet32 flags48; };   // +0x48 (the flag word NavTarget calls flags48)
 struct RangeTurret : public Turret { float rangeCap() { return *(float *)((char *)this + 0xffc); } };
 
-static bool mapCheat;   // 0x6dd775 ($Gui::MapCheat, set by 0x50e8ec)
+// 176th, workaround W-070: the file-static is declared extern so this part does not define it; retail keeps it in the file's _DATA at
+// 0x6dd775 (mid-dword, after the HudBase vtable block), which no swapped part owns yet; the relink binds the name at its fixup site.
+// Make it `static bool mapCheat;` again when the file's data owner goes in. Same code either way.
+extern bool mapCheat;   // 0x6dd775 ($Gui::MapCheat, set by 0x50e8ec); was: static bool mapCheat;
 static inline float scaleRange(float v) { v *= 0.0001220703125f; v *= 1024.0f; return v; }
 
 void iconRange(HudMapView *map, HudMapIcon *icon, SimObject *obj, unsigned char team)
