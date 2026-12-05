@@ -7198,3 +7198,10 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   113/114 DIFF (its scoreTouch line): only the real file counts.
 - Lead, case 165 checkDiskFreeSpace (`recon/program/tools_fearcc8/v165.py`, 8 spellings in 2 rounds): totalBytes/totalFree declared inside the
   `if (getDiskFreeSpaceEx)` block give retail's dead `jmp 0x4bb436` (0x4bb3d4): **156 of 159** exact, whole 86.7%. Left 18/19, 61 and the +4 from 33, all at the stop rule.
+- **C25 model run (wf_4f64ccb0-b27, 8 Sonnet agents, 484k):** three probe angles (weights W, cap/colouring C, temps T) -> one model
+  (`recon/notes/reports/c25_model_2026-12-04.md`, BORLAND_QUIRKS C25): weight = uses (+1 definition for a local), then-part ~0.56, loops 4^depth,
+  cap ~30 by rank (ties: declaration order), greedy colouring over live ranges; **gate 10 of 10** fresh functions predicted before compiling.
+  Applied (copies, then the lead): **IRCDelegate::onDialogPop exact** (a then-block test moved into the condition; room as a block-local lone use; nick
+  declared first) + the lead's `awayMsg` local (literal order; name a GUESS) -> **dlgIRCChat.cpp whole** (replaces p1-p4); **loadTabBitmaps exact**
+  (`->height`, not the inline getHeight()) -> **guiTabCtrl.cpp whole** (replaces x1). PASS **71.189%** (was 71.031%). SaveGame::loadSlotFile and
+  processEvent at the stop rule (c25_sg, c25_pe). blockers.csv rows of both files RESOLVED.

@@ -1,20 +1,20 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-04, 171st): 4b consoleCallback 156 of 159 cases exact, whole 86.7% strict (round 4 wf_86d0ed45-547: checkDirectXVersion locals once at the top, FPU_setCW int cw; lead: 165 block-local declarations). 71.031%.**
+**State (2026-12-04, 171st): C25 model run (wf_4f64ccb0-b27, gate 10/10): dlgIRCChat and guiTabCtrl swapped WHOLE (71.031% -> 71.189%); 4b consoleCallback 156 of 159 cases exact, 86.7% strict.**
 **Many-agent opt-in stands (owner, 2026-12-03).** Nothing running.
 **Skill to load:** `starsiege-only` (2a follow-up, then 4b).
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1305 active, 13 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-04 21:27, 1306 swapped files): PASS, identical outside .reloc
-- from source: 1306 files: 1969078 B = 70.97% of game code, 286283 B = 68.35% of game data from source
-- status table: functions: functional 34, lib 701, matching 12777, unstarted 2547
-- status table: BYTES matching: 1970588 of 2774280 reconstructable (71.031%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1302 active, 13 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-04 22:24, 1303 swapped files): PASS, identical outside .reloc
+- from source: 1303 files: 1973477 B = 71.13% of game code, 287547 B = 68.65% of game data from source
+- status table: functions: functional 33, lib 701, matching 12804, unstarted 2521
+- status table: BYTES matching: 1974980 of 2774280 reconstructable (71.189%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-04): recon files 99 functions, 25995 B; twins (same shape) 14 functions, 1021 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 173, same order as retail: 168
+- reloc pages fully inside recon files 175, same order as retail: 170
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 on. Records: `tables/workarounds.csv`, `placeholder_names.csv`, `blockers.csv`, `class_runs.csv`.
 **Hardware (N-014):** this PC flips bits. Copies count only after a read-back from disk; a `check_state` failure without a code change: run it once more.
@@ -25,10 +25,10 @@ Milestones: M0, M2, M4, M5b met; M5 on. Records: `tables/workarounds.csv`, `plac
 2a. guiPersTags: after ANY change to it or its headers re-tune PADEXT (`probes/extdef_pad_sweep.py`). Its `@SimEvent@3` = a discarded communal (inline SimObject::postEvent), harmless (170th).
 2. **Tribes files first** (skill `backport`, one `matcher` per file): open: simVolumetric only; main.cpp's range 0x4019c4 is ESMain::start, a draft in esMain.cpp at -S 97.9% (spill slot, literals end mid-dword: not swappable; wf_bp 2026-12-03, next_targets still calls it unstarted). Before any engine function `scripts/probes/msvc1999_check.py locals OBJ WORD`, before an engine header `type PDB CLASS` (Dynamix's June 1999 MSVC debug build, `data/tribes_initial_80988cf/`; typed export `data/ghidra_export_retail_typed`). Game header names: `fork_names.py` (AlexHuck fork; V12 tree `--dir data/tribes2_engine/engine`).
 3. **S1 Starsiege-only class runs, the main line** (skill `starsiege-only`): ONE Sonnet agent with a full budget, on items whose pairing with a swapped neighbour is known; **waves are paused (owner, 2026-12-02)**. Queue `class_queue.py` ("Redbook" = an AI file; a delegate file = [constructor][functions][helper set]); done `tables/class_runs.csv`; waiting `tables/blockers.csv`. Spellings by strict `try_func.py` (no flag); before a swaps line `scripts/swap_preflight.py SRC ADDR [DATA]`; on "externals resolve to several addresses" `probes/multi_resolve.py`. Known waits: `tables/blockers.csv`. the queue holds only rows under 500 B now.
-4. **PK blockers with bytes behind them** (`tables/blockers.csv`; skill `starsiege-only`, section "When a function is stuck"): simGuiCombo_p5 (850 B: the vtable block after its literals); the navm renames in vehicle_m5 (lead_after_wave2_2026-11-22.md item 5); vehicle manager reloads (what puts an inline helper's argument in eax); register-only cases (SaveGame `loadSlotFile`, Weapon `applyList`); simVolumetric (wf_volum_2026-12-03.md) and simGuiFancyList (`probes/source_check.py`).
+4. **PK blockers with bytes behind them** (`tables/blockers.csv`; skill `starsiege-only`, section "When a function is stuck"): simGuiCombo_p5 (850 B: the vtable block after its literals); the navm renames in vehicle_m5 (lead_after_wave2_2026-11-22.md item 5); vehicle manager reloads (what puts an inline helper's argument in eax); register-only cases (SaveGame `loadSlotFile`: C25 model, 15 variants, no move (c25_sg); Weapon `applyList`: try the C25 model); simVolumetric (wf_volum_2026-12-03.md) and simGuiFancyList (`probes/source_check.py`).
 4b. **fearPlugin consoleCallback 0x4afd38** (46,596 B; skill `starsiege-only`): `fearPlugin_cc.cpp` + `fearCC/*.inc` (README.txt). 171st: **156 of 159 cases exact in the REAL file, whole 86.7% strict** (score the real file: try_func object + switch_cases --all, or `recon/program/tools_fearcc6/score.sh`; `slots.py` compares a case's frame slots). Left (reports fearcc6, fearcc7_{A,B,C}_2026-12-04.md): frame +4 from case 33 (loop pointer p in the first B slot; 9 more spellings failed: one more use makes p a register, threshold 5-6 uses) and -4 at 18/19 (*it spill): both needed together; 61 register allocation (8 variants); 165 a kept jmp after a then-part. Private scoring copies read 0.4% lower and 113/114 DIFF (scoreTouch line): judge only the real file; quirk C136. Swaps only whole.
 5. **Stand-in sweep, low value, alongside class runs** (skill `starsiege-only`): `sub_4885a8` in class ESNavMarker = the free function sub_479fbc; per row `sources.py NAME`, placeholder_names.csv, strict `try_func.py`; on a draft `inline_helpers.py --file DRAFT --all` (C108).
-6. **E1b PlayerManager whole file** (about 36 KB; skill `starsiege-only`): processEvent needs a model of quirk C25 first (163rd measurements: recon/notes/reports/pmproc_2026-12-04.md, to go into BORLAND_QUIRKS); missionStart 92.6%, only slot order left.
+6. **E1b PlayerManager whole file** (about 36 KB; skill `starsiege-only`): the C25 model now exists (BORLAND_QUIRKS C25, `recon/notes/reports/c25_model_2026-12-04.md`); processEvent at the stop rule with it (c25_pe: ev spills only via a new local, a slot retail lacks); missionStart 92.6%, only slot order left.
 7. **Cheap list** (`docs/WORK_PACKAGES.md` §4a; built only when the work in hand is blocked on it). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next.
 8. **Z1 end state** when the owner says so. TW twin integration goes in through class runs only (brief "Twin code").
 

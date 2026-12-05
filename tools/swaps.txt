@@ -657,10 +657,7 @@ recon/gfx/code/gOGLTx.cpp 62bc50 7024b8
 recon/simobjects/code/soundFX.cpp 5add34 6f52bc
 recon/program/code/FearDynamicDataPlugin_p1.cpp 54f25c 6e74f0
 recon/program/code/FearDynamicDataPlugin_p2.cpp 551174 6e801c
-recon/program/code/dlgIRCChat_p1.cpp 52ab74 6dfde0
-recon/program/code/dlgIRCChat_p2.cpp 52b1a4 6dfef0
-recon/program/code/dlgIRCChat_p3.cpp 52b71c 6dff04
-recon/program/code/dlgIRCChat_p4.cpp 52bdb4 6e0049
+recon/program/code/dlgIRCChat.cpp 52ab74 6dfde0
 recon/core/code/bitstream.cpp 55b7b8 6e928c
 recon/simgui/code/SimGuiMatrixCtrl.cpp 5cacec 6f97a0
 recon/program/code/MDFmem.cpp 447e04 6b9be4
@@ -1202,7 +1199,7 @@ recon/program/code/simGuiHudBase_w2.cpp 50fa54
 recon/program/code/dropPod_x2.cpp 4adfd4
 recon/program/code/dropPod_x3.cpp 4ae1b4
 recon/program/code/dropPod_x4.cpp 4ae6d8
-recon/program/code/guiTabCtrl_x1.cpp 4f2f58 6d95e0
+recon/program/code/guiTabCtrl.cpp 4f2f58 6d95e0
 recon/program/code/Weapon_x1.cpp 496ce4
 recon/program/code/Weapon_x2.cpp 4967e0
 recon/program/code/Weapon_x3.cpp 497230

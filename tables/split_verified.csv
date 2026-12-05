@@ -675,7 +675,7 @@ recon/program/code/vehCustController_p9.cpp,vehCustController_p9.obj,0x4f10c0,0x
 recon/program/code/vehCustController_p10.cpp,vehCustController_p10.obj,0x4f20fc,0x4f26b4,,,1
 recon/program/code/helperSet_4f26d8.cpp,helperSet_4f26d8.obj,0x4f26d8,0x4f27cc,,,1
 recon/program/code/guiStatusDisp.cpp,guiStatusDisp.obj,0x4f27cc,0x4f2f58,0x6d944c,0x6d95e0,2
-recon/program/code/guiTabCtrl_x1.cpp,guiTabCtrl_x1.obj,0x4f2f58,0x4f3a20,0x6d95e0,0x6d95f0,2
+recon/program/code/guiTabCtrl.cpp,guiTabCtrl.obj,0x4f2f58,0x4f456c,0x6d95e0,0x6d975c,2
 recon/program/code/simGuiLoadDisplay.cpp,simGuiLoadDisplay.obj,0x4f456c,0x4f495c,,,2
 recon/program/code/SimGuiGuiBmaAnimate.cpp,SimGuiGuiBmaAnimate.obj,0x4f495c,0x4f50ec,0x6d98bc,0x6d9a28,2
 recon/program/code/simGuiChatRecieve_p6.cpp,simGuiChatRecieve_p6.obj,0x4f50ec,0x4f519c,,,1
@@ -858,10 +858,7 @@ recon/program/code/simGuiHudScoreBoard.cpp,simGuiHudScoreBoard.obj,0x528640,0x52
 recon/program/code/helperSet_528890.cpp,helperSet_528890.obj,0x528890,0x528984,,,1
 recon/program/code/hudDlgPref_p2.cpp,hudDlgPref_p2.obj,0x528fd0,0x529014,0x6dfaa0,0x6dfae0,1
 recon/program/code/simGuiHudDlgObjectives.cpp,simGuiHudDlgObjectives.obj,0x529684,0x52ab74,0x6dfc88,0x6dfc88,1
-recon/program/code/dlgIRCChat_p1.cpp,dlgIRCChat_p1.obj,0x52ab74,0x52b1a4,0x6dfde0,0x6dfef0,3
-recon/program/code/dlgIRCChat_p2.cpp,dlgIRCChat_p2.obj,0x52b1a4,0x52b71c,0x6dfef0,0x6dff04,1
-recon/program/code/dlgIRCChat_p3.cpp,dlgIRCChat_p3.obj,0x52b71c,0x52bdb4,0x6dff04,0x6e0048,1
-recon/program/code/dlgIRCChat_p4.cpp,dlgIRCChat_p4.obj,0x52bdb4,0x52bebc,0x6e0048,0x6e0078,1
+recon/program/code/dlgIRCChat.cpp,dlgIRCChat.obj,0x52ab74,0x52c498,0x6dfde0,0x6e03fc,6
 recon/program/code/scanXEntry.cpp,scanXEntry.obj,0x52c498,0x52cd0c,0x6e03fc,0x6e04a4,1
 recon/program/code/helperSet_52cd0c.cpp,helperSet_52cd0c.obj,0x52cd0c,0x52ce00,,,1
 recon/program/code/persistent.cpp,persistent.obj,0x52ce00,0x5301e0,0x6e04a4,0x6e20bc,72
