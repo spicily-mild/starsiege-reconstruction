@@ -1,0 +1,923 @@
+survey,addr,size,name,state,strict_pct,lenient_pct,diff_class,measured,rounds,file,note,verified
+shape_cam,0x404988,88,SimCameraOrbit::~SimCameraOrbit,draft_same_shape,100,,,y,0,recon/program/code/simCameraOrbit_um1.cpp,"parked: dtor emits the vtable, data +192 B at 0x6b5088",
+shape_cam,0x4049e0,736,SimCameraOrbit::drawHud,draft_diff,98.4,,unknown,,0,recon/program/tools_wf_orbit/drawHud_J.txt,"FROM RECORD (wf_orbit): text draft, not a recon .cpp; no strict run made",
+shape_cam,0x404dec,484,SimCameraOrbit::processEvent,draft_diff,97,98.3,unknown,y,0,recon/program/code/simCameraOrbit.cpp,swapped restoreTarget 0x404cc0 waits on it,
+shape_cam,0x404fd0,192,SimCameraOrbit::onAdd,draft_same_shape,100,,,y,2,recon/program/code/simCameraOrbit_p9.cpp,parked p9: Vehicle cast lays out 456 B communals before 0x404dec (trap 18),
+shape_cam,0x405174,608,SimCameraOrbit::onSimActionEvent,draft_same_shape,100,,,y,0,recon/program/code/simCameraOrbit_p9.cpp,same p9 park; owns literals maxDist and %s,
+shape_cam,0x40565c,2712,SimCameraOrbit::update,draft_diff,45.1,74.3,unknown,y,2,recon/program/code/simCameraOrbit_vl2.cpp,"1996 B vs 2712; bool compare form, SimCollisionInfo layout",y
+shape_cam,0x4060f4,972,OrbitCam::orbitMatrix,draft_same_shape,100,,,y,0,recon/program/code/simCameraOrbit_vl1.cpp,"exact; literal lockOrbit mid-dword, must join update",
+shape_cam,0x406504,808,sub_406504 (record camera state),draft_diff,26.4,56.4,unknown,y,0,recon/program/code/simCameraOrbit.cpp,record 40.1 is a text variant; file measures 26.4; 1108 B vs 808,
+shape_cam,0x40682c,516,sub_40682c (read camera state),draft_diff,97.3,100,register,y,0,recon/program/code/simCameraOrbit_q3.cpp,REGISTERS-ONLY; records call it functional but tables/functional.csv has no row,
+shape_cam,0x406a6c,392,SimCameraOrbit::groundHeight,draft_diff,92,96.9,order,,0,recon/program/tools_wf_orbit/groundHeight_gh2.txt,"FROM RECORD (wf_orbit): text draft, not a recon .cpp",
+shape_cam,0x406bf4,204,SimCameraOrbit::loadSae,draft_diff,91.9,95.9,register,y,4,recon/program/code/simCameraOrbit.cpp,4 spellings tried (wf_orbit),
+shape_cam,0x406cc0,628,vehicleAttachCamera,draft_diff,82.1,97,order,y,0,recon/program/code/simCameraOrbit.cpp,called by Tank/Herc/Flyer files by this name; loop test form,
+shape_cam,0x406f38,408,SimCameraOrbit::nextTarget,draft_diff,90.8,90.8,order,y,0,recon/program/code/simCameraOrbit.cpp,"text variant nextTarget_r6a.txt records 99.3, better than the file",
+shape_cam,0x4089ac,1792,SimCameraEasy::SimCameraEasy,draft_same_shape,100,,,y,0,recon/program/code/simCameraEasy.cpp,"C30: emits vtable 0x6b54c8, not swappable alone",y
+shape_cam,0x4090ac,76,SimCameraEasy::~SimCameraEasy,draft_same_shape,100,,,y,0,recon/program/code/simCameraEasy.cpp,same C30 reason,
+shape_cam,0x4090f8,212,SimCameraEasy::loadSae,draft_diff,92.2,,unknown,y,0,recon/program/code/simCameraEasy.cpp,"strict 92.2, -S figure not parsed; owns literal camera.sae ending off a dword",
+shape_cam,0x4091cc,84,SimCameraEasy::unloadSae,draft_same_shape,100,,,y,0,recon/program/code/simCameraEasy.cpp,camera.sae literal mid-dword: cannot be a part without processEvent,
+shape_cam,0x409220,528,SimCameraEasy::processEvent,draft_same_shape,100,,,y,0,recon/program/code/simCameraEasy.cpp,dynamic_cast to TSControl whose type descriptor sits at 0x40ba50 in the file end block,
+shape_cam,0x4095c8,664,SimCameraEasy::onSimCameraQuery,draft_diff,51.3,87.6,unknown,y,0,recon/program/code/simCameraEasy.cpp,one round (head comment),
+shape_cam,0x4098cc,1248,SimCameraEasy::tickMode0,draft_diff,80.4,90.3,slot_frame,y,2,recon/program/code/simCameraEasy_zt0.cpp,"frame 0x100 vs 0xac (temporaries), 2 rounds",y
+shape_cam,0x409dac,216,sub_409dac (record camera state),draft_diff,97.9,97.9,order,y,0,recon/program/code/simCameraEasy.cpp,not in a part; orbit sibling 0x406504,
+shape_cam,0x40a1f8,796,SimCameraEasy::tickMode4,draft_diff,27.8,83.3,slot_frame,y,2,recon/program/code/simCameraEasy.cpp,"frame 0x94 vs 0x8c; record said 65, now 27.8",
+shape_cam,0x40a514,8,SimCameraEasy::tickMode5,draft_same_shape,100,,,y,0,recon/program/code/simCameraEasy_p7.cpp,"6-byte tail to tickMode4; no recorded reason for no swap line, likely its target is unswapped (inference)",
+shape_cam,0x40a51c,1188,SimCameraEasy::tickMode23 (header name),unwritten,,,,,0,,"declared in simCameraEasy_p.h, no body; fresh",y
+shape_cam,0x40a9c0,2220,SimCameraEasy::tickMode1 (header name),unwritten,,,,,0,,"declared in simCameraEasy_p.h, no body; fresh; float heavy",y
+dat,0x41092c,32680,DatPlugin::consoleCallback,draft_diff,74.6,98.1,slot_frame,y,3,recon/program/code/DatPlugin_cc.cpp,"score.sh --all: 66 of 98 cases EXACT, 32 open (vehicle inline ctor store order, register ranking SIZE= cases, frame 0x6c4 vs 0x6a0); whole-function only",y
+dat,0x418c7c,8,,unwritten,,,,,,,communal piece after DatPlugin_p2; blockers.csv row 77,
+dat,0x418c84,112,VehicleDefinition type descriptor,not_code,,,,,,,RTTI communal per datplugin2 report,y
+dat,0x418cf4,176,Herc/Tank type descriptors,not_code,,,,,,,"RTTI, referenced by Herc inline ctor in consoleCallback",y
+dat,0x418da4,88,FlyerDefinition type descriptor,not_code,,,,,,,RTTI communal,y
+dat,0x418dfc,48,Vector<HardPointDefinition> dtor,unwritten,,,,,,,"communal, emitted only with consoleCallback/ctor in the TU",y
+dat,0x418e2c,28,Vector<HardPointDefinition> ctor,unwritten,,,,,,,text scan hit to 017_newTurret.inc is wrong,
+dat,0x418e48,156,Vector<HardPointDefinition> setSize,unwritten,,,,,,,communal,y
+dat,0x418ee4,48,Vector<MountPointDefinition> dtor,unwritten,,,,,,,communal,y
+dat,0x418f14,28,Vector<MountPointDefinition> ctor,unwritten,,,,,,,communal,
+dat,0x418f30,152,Vector<MountPointDefinition> setSize,unwritten,,,,,,,communal,y
+dat,0x418fc8,40,FlyerDefinition derived dtor,unwritten,,,,,,,compiler-generated communal,
+dat,0x418ff0,40,TankDefinition derived dtor,unwritten,,,,,,,compiler-generated communal,
+dat,0x419018,484,HercDefinition derived dtor (+ start/endFrame inline?),unwritten,,,,,,,size from status table; boundary not checked,y
+ai_nav,0x426ca4,432,Navigator::sub_426ca4,draft_diff,99.3,99.3,shape,y,3,recon/program/code/aiManeuver_p17.cpp,Vehicle::def second load after |speed| test; shared turn-rate inline (21 sites),
+ai_nav,0x426e54,612,Navigator::sub_426e54,draft_diff,98.3,98.8,shape,y,2,recon/program/code/aiManeuver_p29.cpp,same turn-rate inline,
+ai_nav,0x4270b8,1140,Navigator::sub_4270b8,draft_diff,99.7,99.7,shape,y,3,recon/program/code/aiManeuver_p35.cpp,one difference: second Vehicle::def load,
+ai_nav,0x427948,856,Navigator::sub_427948,draft_diff,93.7,99.6,register,y,2,recon/program/code/aiManeuver_p37.cpp,esi/edi parameter register order only,
+ai_nav,0x427fb8,1712,sub_427fb8,draft_diff,45.3,93.7,shape,y,1,recon/program/code/aiManeuver_p39.cpp,Point2F temporaries copied twice; record 88.7 is funcdiff metric,
+ai_nav,0x428668,1740,Navigator::sub_428668,draft_diff,97.3,99,register,y,2,recon/program/code/aiManeuver_p41.cpp,esi/edi pointer temporaries,
+ai_nav,0x4294e8,2412,Navigator::sub_4294e8,draft_diff,95,98.8,register,y,3,recon/program/code/aiManeuver_p42.cpp,at stop rule,y
+ai_nav,0x42a890,1768,Navigator::sub_42a890,draft_diff,97.2,97,order,y,1,recon/program/code/aiManeuver_p46.cpp,inline event constructor zero-register order,y
+ai_nav,0x42b700,3456,Navigator::sub_42b700,draft_diff,78.3,99.3,slot_frame,y,2,recon/program/code/aiManeuver_p48.cpp,"case 4 pointer spill, 4-byte frame shift",y
+tank,0x42dafc,1060,tankHullContact,draft_diff,66.1,97,slot_frame,y,1,recon/program/code/tank_vj1.cpp,FP hull collision response; -s 83.5,y
+tank,0x42df20,4,,unwritten,,,,,,,fresh,
+tank,0x42df24,332,,unwritten,,,,,,,slot 46 thunk into the 0x4316a4 chain (tank1 report),y
+tank,0x42e070,236,,unwritten,,,,,,,declared only in tank_vj1; hull helper,y
+tank,0x42e15c,544,,unwritten,,,,,,,"FP hull helper, fresh",y
+tank,0x42e37c,1300,,unwritten,,,,,,,"FP hull helper, also called by steering; fresh",y
+tank,0x42e890,40,,unwritten,,,,,,,"Vector<CollisionSurface> ctor, shared template instance",
+tank,0x42e8b8,48,,unwritten,,,,,,,its dtor,
+tank,0x42e8e8,72,,unwritten,,,,,,,its setSize,
+tank,0x42e930,48,,unwritten,,,,,,,its helper,
+tank,0x42ea54,56,Tank::findDef,draft_diff,38.3,72.3,shape,y,1,recon/program/code/tank_p1.cpp,"small, fresh spelling worth a round",
+tank,0x42ea8c,764,Tank::reset,draft_diff,95.1,98,register,y,1,recon/program/code/tank_p1.cpp,,y
+tank,0x42ed88,76,Tank::Tank(),draft_diff,97.3,97.3,shape,y,1,recon/program/code/tank_p1.cpp,,
+tank,0x42edd4,156,"Tank::Tank(int,int)",draft_diff,82.8,92,register,y,1,recon/program/code/tank_p1.cpp,,
+tank,0x42ee70,100,Tank::~Tank,draft_same_shape,100,,,y,0,recon/program/code/tank_p1.cpp,no record of why it is not placed; needs swap_preflight,
+tank,0x42f884,448,Tank::initialize,draft_diff,98,99.6,register,y,1,recon/program/code/tank_p1.cpp,record said 37.9,
+tank,0x42fce8,380,Tank::inspectRead,draft_diff,55.9,90.3,slot_frame,y,2,recon/program/code/tank_p1.cpp,tankleft: two Point3F locals not reproduced,
+tank,0x42ff44,980,Tank::processEvent case 0x40b,draft_diff,86.2,92.4,unknown,y,1,recon/program/code/tank_p1.cpp,"verifier: Body is Tank::onSimActionEvent at tank_p1.cpp:560 (comment :559 assigns 0x42ff44). try_func: DIFF 86.2%, -S 92.4%. Survey's 18.7/17.1 and class 'shape' do not reproduce (survey likely measured the wro | far off",y
+tank,0x430330,836,Tank::onSimRenderQueryImage,draft_diff,97.4,98.3,register,y,1,recon/program/code/tank_ua1.cpp,partial file not in swaps,y
+tank,0x43080c,240,Tank::loadSoundAnimEvents,draft_diff,96.5,98.8,register,y,1,recon/program/code/tank_p1.cpp,Herc twin has the same code,
+tank,0x4309c0,16,,unwritten,,,,,,,fresh,
+tank,0x4309d0,16,,unwritten,,,,,,,fresh,
+tank,0x4309e0,100,,not_code,,,,,,,HudManager type descriptor emitted by dynamic_cast (tank_p1 head),y
+tank,0x430a44,140,,unwritten,,,,,,,"HudManager label in status table, unverified",
+tank,0x430ad0,96,,unwritten,,,,,,,same,
+tank,0x430b30,28,,unwritten,,,,,,,same,
+tank,0x430b4c,88,,not_code,,,,,,,Tank type descriptor per vehicle_vm_p.h,y
+tank,0x430ba4,4,,unwritten,,,,,,,fresh,
+tank,0x430ba8,4,Tank::Vehicle_vfunc_61,unwritten,,,,,,,trivial slot,
+tank,0x430bac,8,Tank::Vehicle_vfunc_63,unwritten,,,,,,,trivial slot,
+tank,0x430bb4,20,Tank::Vehicle_vfunc_65,unwritten,,,,,,,trivial slot,
+tank,0x430bc8,8,Tank::Vehicle_vfunc_68,unwritten,,,,,,,trivial slot,
+tank,0x431064,944,Tank::sub_431064,draft_diff,98.2,99.1,register,y,2,recon/program/code/tank_p2.cpp,record said 42.8 / 99.8,y
+tank,0x431480,304,Tank::initShapeNodes,draft_diff,92.6,97.9,register,y,2,recon/program/code/tank_p2.cpp,,
+tank,0x4316a4,3204,,unwritten,,,,,,,"slot 46 callee chain, x87 hull physics; tank2 report skipped it",y
+tank,0x432328,456,Tank::setMode,draft_diff,81.8,93.7,register,y,2,recon/program/code/tank_p2.cpp,record said 93.6,
+tank,0x432790,476,Tank::sub_432790,draft_diff,97.8,98.5,register,y,2,recon/program/code/tank_p2.cpp,tankleft said 10.1,
+tank,0x432ae0,16,,unwritten,,,,,,,static ctor of Vector<int> tankDamageLists; no function body,
+tank,0x432af0,16,,unwritten,,,,,,,its static dtor,
+tank,0x432b00,48,,unwritten,,,,,,,Vector<int> instance shared with Vehicle (vehicle_m1 head),
+tank,0x432b30,28,,unwritten,,,,,,,same,
+tank,0x432b4c,152,,unwritten,,,,,,,fresh,y
+tank,0x432cd8,380,Tank::sub_432cd8,draft_diff,88.2,96.4,register,y,1,recon/program/code/tank_p4.cpp,,
+tank,0x432e54,768,,unwritten,,,,,,,called from tank_vj2; fresh,y
+tank,0x43337c,876,Tank::sub_43337c,draft_diff,79.1,97.9,slot_frame,y,1,recon/program/code/tank_vj2.cpp,-s 91.2,y
+tank,0x43372c,412,Tank::sub_43372c,draft_diff,86.4,99.2,slot_frame,y,1,recon/program/code/tank_p4.cpp,blockers.csv: Vehicle turn-rate inline site,
+tank,0x4338c8,1236,,unwritten,,,,,,,steering; blocked on the turn-rate inline model (blockers.csv),y
+tank,0x433d9c,1688,,unwritten,,,,,,,steering; tank4 report: not written,y
+tank,0x434788,544,Tank::sub_434788,draft_diff,79.1,93,register,y,1,recon/program/code/tank_p4.cpp,record said 46,
+tank,0x4349a8,584,Tank::sub_4349a8,draft_diff,78.3,89.7,slot_frame,y,1,recon/program/code/tank_p4.cpp,-s 82.3,
+tank,0x434bf0,1312,,unwritten,,,,,,,called from tick and sub_432cd8; fresh,y
+tank,0x435478,560,Tank::sub_435478,draft_diff,86.7,94.1,register,y,1,recon/program/code/tank_p3.cpp,,
+tank,0x435b7c,736,Tank::packUpdate,draft_diff,95.8,98.3,register,y,1,recon/program/code/tank_p3.cpp,,
+tank,0x435e5c,2472,,unwritten,,,,,,,unpackUpdate; packUpdate and readPacketControlled are guides,y
+tank,0x436914,212,Tank::readPacketControlled,draft_diff,95.8,98.6,register,y,1,recon/program/code/tank_p3.cpp,,
+flyer,0x43705c,56,,draft_diff,38.3,72.3,shape,y,7,recon/program/code/flyer_p1a.cpp,"findDef: 7 spellings, best 42.9%, stop rule; Tank::findDef 0x42ea54 same puzzle",
+flyer,0x437094,616,,unwritten,,,,,0,,no body in any recon file,y
+flyer,0x4372fc,528,,unwritten,,,,,0,,no body; fresh (Tank twin by order is a draft),
+flyer,0x43750c,256,,unwritten,,,,,0,,no body; fresh,
+flyer,0x437f0c,396,Flyer::initialize,draft_same_shape,100,,,y,0,recon/program/code/flyer_rb4.cpp,"not in relink: data preflight fails, rb4 pool ends on pad byte 0x6b9437 where swapped rb7 starts a literal mid-dword",
+flyer,0x438098,284,Flyer::onAdd,draft_same_shape,100,,,y,0,recon/program/code/flyer_rb4.cpp,same rb4/rb7 data overlap blocker,
+flyer,0x4381cc,380,Flyer::inspectRead,draft_diff,58.1,100,register,y,0,recon/program/code/flyer_qf.cpp,"-S REGISTERS-ONLY; functional candidate, no row in functional.csv",
+flyer,0x438428,676,Flyer::onSimActionEvent,draft_diff,97.8,98.9,order,y,0,recon/program/code/flyer_ub1.cpp,"close, within reach of variants",y
+flyer,0x4386e4,1576,Flyer::onSimRenderQueryImage,draft_diff,81.7,95.4,shape,y,0,recon/program/code/flyer_vg1.cpp,largest A-part draft,y
+flyer,0x43901c,16,,unwritten,,,,,0,,no body (text scan hit rb8 is the neighbour),
+flyer,0x43902c,60,,unwritten,,,,,0,,no body,
+flyer,0x439068,28,,unwritten,,,,,0,,SimRenderDefaultImage part; no body,
+flyer,0x439084,96,,unwritten,,,,,0,,SimRenderDefaultImage part; no body,
+flyer,0x4390e4,84,,unwritten,,,,,0,,SimRenderDefaultImage part; no body,
+flyer,0x439138,112,,unwritten,,,,,0,,no body (header mentions only),
+flyer,0x4391dc,12,,unwritten,,,,,0,,no body (p3c ends at 0x4391dc),
+flyer,0x4391e8,84,,unwritten,,,,,0,,Vehicle part; no body,
+flyer,0x4399b4,624,Flyer::SimMovement_vfunc_46,unwritten,,,,,0,,no body (helperSet_4398c0 ends at 0x4399b4),
+flyer,0x439c24,72,,unwritten,,,,,0,,no body,
+flyer,0x439c6c,1336,,unwritten,,,,,0,,no body; fresh,
+flyer,0x43a1a4,2124,,unwritten,,,,,0,,no body; fresh,y
+flyer,0x43a9f0,368,,unwritten,,,,,0,,no body; fresh,
+flyer,0x43b080,16,,unwritten,,,,,0,,no body,
+flyer,0x43b090,16,,unwritten,,,,,0,,no body,
+flyer,0x43b290,612,,unwritten,,,,,0,,no body (ub3 ends at 0x43b290),
+flyer,0x43b53c,1576,,unwritten,,,,,0,,"no body (ub4 holds only the helper 0x43b4f4, called 3 times by this)",y
+flyer,0x43bb64,292,,unwritten,,,,,0,,no body,
+flyer,0x43bc88,144,,unwritten,,,,,0,,no body,
+flyer,0x43bd18,724,,unwritten,,,,,0,,"no body, only called as sub_43bd18 from tick",
+flyer,0x43bfec,348,,unwritten,,,,,0,,no body,
+flyer,0x43c148,644,,unwritten,,,,,0,,no body,
+flyer,0x43c410,964,,unwritten,,,,,0,,no body,
+flyer,0x43c7d4,1300,,unwritten,,,,,0,,no body,
+flyer,0x43cce8,460,,unwritten,,,,,0,,"no body, only called from tick",
+flyer,0x43ceb4,436,,draft_diff,92.2,96.9,order,y,0,recon/program/code/flyer_rc4.cpp,sub_43ceb4 guess 0.1,y
+flyer,0x43d068,1480,,unwritten,,,,,0,,"no body, only called from tick",y
+flyer,0x43d904,3224,,unwritten,,,,,0,,"no body, only called from rc3",y
+flyer,0x43ec28,2252,,unwritten,,,,,0,,no body; fresh,y
+flyer,0x43f4f4,1108,,draft_diff,93.4,95.2,order,y,0,recon/program/code/flyer_uc2.cpp,sub_43f4f4 guess 0.1,y
+flyer,0x4400a0,404,,draft_diff,76.1,98.2,register,y,0,recon/program/code/flyer_qg.cpp,ebx/esi swap only; functional candidate,
+flyer,0x440234,388,,draft_diff,88,98.3,register,y,0,recon/program/code/flyer_qg.cpp,same register swap; functional candidate,
+flyer,0x440d30,2796,,unwritten,,,,,0,,"unpackUpdate, no body; fresh",y
+flyer,0x441d04,936,Flyer::readPacketControlled,draft_diff,75.3,96.2,shape,y,0,recon/program/code/flyer_vi4.cpp,draft only,y
+flyer,0x4421d4,1092,Flyer::setVehicleType,draft_diff,54.5,80.7,shape,y,2,recon/program/code/flyer_p4b.cpp,"record says 70%, measured 54.5%; blocks the tail part (id tables / literal pool)",y
+flyer,0x442618,188,Flyer::processArguments,draft_same_shape,100,,,y,0,recon/program/code/flyer_p4b_x1.cpp,not in relink: data pool 0x6b966c holds setVehicleType literals first,
+flyer,0x4426d4,276,Flyer::writeRecordedControls,draft_same_shape,100,,,y,0,recon/program/code/flyer_p4b_x1.cpp,same blocker (setVehicleType),
+flyer,0x4427e8,180,Flyer::readRecordedControls,draft_diff,85.9,85.9,shape,y,0,recon/program/code/flyer_p4b_x1.cpp,body equals retail to its ret; the figure is the symbol running into the end block; same blocker,
+flyer,0x44289c,72,,not_checked,,,,y,0,recon/program/code/flyer_p4b.cpp,"verifier: flyer_p4b.cpp:14-15 holds the source line 'Persistent::TaggedClass<Flyer> Flyer::t(FOURCC(F,L,Y,R), 0x112)'; the 72 B is the compiler-made static init (blockmap: calls AbstractTaggedClass, convertClas | end block (TaggedClass<Flyer> static init); no selectable symbol",y
+flyer,0x4428e4,16,,unwritten,,,,,0,,"end block, likely inside p4b_x1 object; not measured",
+flyer,0x4428f4,104,,unwritten,,,,,0,,"end block, likely inside p4b_x1 object; not measured",
+flyer,0x44295c,32,,unwritten,,,,,0,,end block; not measured,
+flyer,0x44297c,28,Persistent::TaggedClass<Flyer>::Persistent::AbstractClass_vfunc_1,not_checked,,,,y,0,recon/program/code/flyer_p4b.cpp,"verifier: Same end block as 0x44289c (class_runs.csv:63 names 0x44289c-0x44297c); the static object declaration is in flyer_p4b.cpp:15; the function is compiler-generated, no selectable symbol, unmeasured. | end block; no selectable symbol",y
+herc,0x442d7c,164,Turret::~Turret,unwritten,,,,,0,,164 B destructor; never attempted (wd_turret); fresh,
+herc,0x442e20,200,Turret::fnResolve,draft_same_shape,100,,,y,1,program/code/turret_q2.cpp,exact but not in relink: shared string pool 0x6b98b8-0x6b9946 starts mid-dword; merged part 0x442e20-0x4435dc needs findDef exact and 0x4431b0 written (we_turret),
+herc,0x443020,52,Turret::findDef,draft_diff,61.9,76.2,unknown,y,3,program/code/turret_x3.cpp,"strict 61.9, -S 76.2; records: permuter best 69.4 -S; retail indexes with shl/add per iteration (same trap as Herc::findDef); blocks the merged part",
+herc,0x4431b0,680,Turret::sub_4431b0,unwritten,,,,,0,,"680 B, NOT WORKED: needs about 10 stand-ins (Vector grow 0x423338, Timer-like 0x55dd84); loop like Tank::initShapeNodes; literals head0/coll0 sit in the shared pool",y
+herc,0x44347c,148,Turret::onAdd,draft_same_shape,100,,,y,1,program/code/turret_q1.cpp,exact but not in relink: shared string pool mid-dword; merged part needs findDef and 0x4431b0 (we_turret),
+herc,0x443510,204,Turret::onRemove,draft_same_shape,100,,,y,1,program/code/turret_q1.cpp,exact but not in relink: shared string pool mid-dword; merged part needs findDef and 0x4431b0 (we_turret),
+herc,0x443694,20,Turret::onEvent419,draft_same_shape,100,,,y,1,program/code/turret_x5.cpp,exact but not in relink: owns Turret global 0x6b9848 (first of two owned globals read at 0x444c88); data placement,
+herc,0x443778,156,Turret::onSimMessageEvent,unwritten,,,,,0,,156 B; only declared in headers; touches string data at 0x6b9946/0x6b995a so left out of parts,
+herc,0x443814,528,Turret::onSimDamageEvent,unwritten,,,,,0,,528 B; only declared in headers; never attempted,
+herc,0x443bb4,132,,unwritten,,,,,0,,132 B; only declared in headers (turret_q.h); never attempted,
+herc,0x443cc8,536,Turret::read,draft_diff,96.2,98.9,unknown,y,1,program/code/turret_z1.cpp,"strict 96.2, -S 98.9",y
+herc,0x443ee0,544,Turret::write,draft_diff,87.5,97.5,unknown,y,1,program/code/turret_z1.cpp,"strict 87.5, -S 97.5",y
+herc,0x444100,600,Turret::inspectRead,unwritten,,,,,0,,"600 B; only a head comment in turret_z1.cpp names it, no body",y
+herc,0x444358,480,Turret::inspectWrite,unwritten,,,,,0,,480 B; never attempted,
+herc,0x444538,748,Turret::packUpdate,unwritten,,,,,0,,748 B; never attempted; Herc/Tank packUpdate drafts are the model,y
+herc,0x444824,1108,Turret::unpackUpdate,unwritten,,,,,0,,1108 B; never attempted,y
+herc,0x444dd8,1484,Turret::tick,unwritten,,,,,0,,1484 B; neighbour turret_p2a swapped; never attempted,y
+herc,0x4453d8,168,,unwritten,,,,,0,,168 B; add to Vector<void*> at +0x1004 (twin of swapped 0x4453a4); fresh,
+herc,0x445480,352,,unwritten,,,,,0,,352 B; only declared in headers; never attempted,
+herc,0x4455e0,896,,unwritten,,,,,0,,896 B; aim all weapons; never attempted,y
+herc,0x445a58,468,,unwritten,,,,,0,,468 B; average aim point partner of swapped 0x445960; never attempted,
+herc,0x445c9c,812,,unwritten,,,,,0,,812 B; mount effect; never attempted,y
+herc,0x445fc8,536,Turret::loadFireAI,unwritten,,,,,0,,536 B; fire AI loader; never attempted; string/table data,
+herc,0x4461e0,400,,unwritten,,,,,0,,400 B; declared in turret_q.h only; never attempted,
+herc,0x4465e4,172,Turret::updateCooldownOk,draft_diff,56.7,91.7,unknown,y,2,program/code/turret_x1.cpp,"strict 56.7, -S 91.7; retail keeps loop counter in ecx, weapon in edx",
+herc,0x446a50,52,turretOrderNameToId,unwritten,,,,,0,,52 B; order name table 0x6b984c; no body in recon,
+herc,0x446a84,524,HercPlugin::parseTurretOrder,unwritten,,,,,0,,524 B; only an extern declaration in hercPlugin_p3.cpp,y
+herc,0x446dcc,272,,unwritten,,,,,0,,272 B; target visibility; never attempted,
+herc,0x446ee4,224,Turret::addOwnerId,unwritten,,,,,0,,224 B; declared in turret_p.h only,y
+herc,0x446ff8,120,Turret::removeOwnerId,unwritten,,,,,0,,120 B; declared in turret_p.h only,y
+herc,0x447070,88,,unwritten,,,,,0,,"88 B; TaggedClass<Turret> constructor (calls AbstractTaggedClass ctor, linkTag)",
+herc,0x4470c8,32,,unwritten,,,,,0,,32 B; TaggedClass<Turret> destructor,
+herc,0x4470e8,72,,unwritten,,,,,0,,72 B; vector helper,
+herc,0x447130,48,,unwritten,,,,,0,,48 B; vector helper,
+herc,0x447160,28,,unwritten,,,,,0,,28 B; vector helper,
+herc,0x44717c,152,,unwritten,,,,,0,,152 B; vector helper,
+herc,0x447214,48,,unwritten,,,,,0,,48 B; vector helper,
+herc,0x447244,28,,unwritten,,,,,0,,28 B; vector helper,
+herc,0x447260,152,,unwritten,,,,,0,,152 B; vector helper,
+herc,0x4472f8,136,Turret type descriptor,not_code,,,,,0,program/code/simGuiHudBase_vc1.cpp,typeid descriptor of Turret (vc1 comment),y
+herc,0x447380,196,StaticShape type descriptor,not_code,,,,,0,program/code/fearPlugin_cc.cpp,typeid descriptor of StaticShape (fearPlugin_cc comment),y
+herc,0x447444,104,,not_code,,,,,0,,104 B; inside the type descriptor run 0x4472f8-0x447444 per turret report,y
+herc,0x4474ac,32,,unwritten,,,,,0,,32 B; tail before the communal tail; fresh tiny,
+herc,0x4474cc,28,Persistent::TaggedClass<Turret> dump,unwritten,,,,,0,,28 B; tagged class dump template instance,
+proj,0x448810,264,Projectile ctor,unwritten,,,,,,,only declared in weaponArray_ug1.cpp; ctor header request open in hdr1b2; C30,y
+proj,0x448918,256,,unwritten,,,,,,,"second ctor, not worked",
+proj,0x448a18,152,,unwritten,,,,,,,"third ctor, not worked",
+proj,0x448c58,144,Projectile::~Projectile,unwritten,,,,,,,"dtor, C30",
+proj,0x448e5c,1244,Projectile::vfunc55,draft_diff,89.2,99.1,register,y,,recon/program/code/projectile_ve1.cpp,first-start setup; register diff,y
+proj,0x449710,220,Projectile::accelerate,draft_diff,89.7,97.4,register,y,,recon/program/code/projectile.cpp,slot 58,
+proj,0x44998c,484,Projectile::kill,draft_diff,83.8,89,unknown,y,,recon/program/code/projectile_rd2.cpp,wf_proj_a draft,y
+proj,0x449b70,2232,Projectile::move,unwritten,,,,,,,not worked (cap); fresh,y
+proj,0x44a5d0,96,Projectile::startFade,draft_diff,69.1,90.9,register,y,,recon/program/code/projectile.cpp,t in ecx/data in eax; 6 spellings and permuter no gain,
+proj,0x44a8c8,2356,Projectile::tick,unwritten,,,,,,,not worked (cap); fresh,y
+proj,0x44b1fc,956,terrain/grid collision,unwritten,,,,,,,"not worked; SimTerrain::getSurfaceInfo, GridCollision",y
+proj,0x44b5b8,408,Projectile::onHit,draft_diff,72.7,89.9,slot_frame,y,,recon/program/code/projectile_ud2.cpp,"frame 4 B off, dead local; second draft projectile_q4.cpp 80.3/83.2",
+proj,0x44b750,668,Projectile::probeSphere,draft_diff,93.6,96.4,register,y,,recon/program/code/projectile_ud1.cpp,box-copy pointer register,y
+proj,0x44bc58,228,projCollide,draft_diff,92.2,92.2,shape,y,,recon/program/code/projectile_z1.cpp,scan said unwritten; draft 224 B vs 228 B,y
+proj,0x44bfc8,1564,ssApplyRadiusDamage,unwritten,,,,,,,only a prototype in projectile_re2.cpp; not worked,y
+proj,0x44c5e4,316,Projectile::hitTarget,draft_diff,99.4,99.4,shape,y,,recon/program/code/projectile_w1.cpp,319 B vs 315 B,
+proj,0x44c720,284,sub_44c720,draft_diff,88.8,100,register,y,,recon/program/code/projectile_w2.cpp,"REGISTERS-ONLY; no functional.csv row, eligible",
+proj,0x44c83c,916,Projectile::spawnExplosion,unwritten,,,,,,,not worked,
+proj,0x44cc60,768,Projectile::onAdd,draft_diff,90.8,96.6,register,y,,recon/program/code/projectile_ue2.cpp,many unnamed callees,y
+proj,0x44deb0,1692,Projectile::writeInitialPacket,draft_diff,67.7,81.1,unknown,y,,recon/program/code/projectile_vf2.cpp,first draft from Ghidra,y
+proj,0x44e54c,1972,Projectile::readInitialPacket,unwritten,,,,,,,not worked; mirror of vf2 draft,y
+proj,0x44eee0,524,Projectile::scoreTarget,draft_diff,43.1,82.8,order,y,,recon/program/code/projectile_w3.cpp,slot order of temps,y
+proj,0x44f0ec,84,static ctor of Projectile::t,unwritten,,,,,,,C30 delinked part,
+proj,0x44f140,72,static dtor of t,unwritten,,,,,,,C30,
+proj,0x44f188,304,RTTI type descriptors,not_code,,,,,,,headers name it type descriptor 0x44f188 Projectile,y
+proj,0x44f2b8,32,,unwritten,,,,,,,"tail, fresh",
+proj,0x44f2d8,28,TaggedClass<Projectile>::Persistent vfunc_1,unwritten,,,,,,,look for a TaggedClass twin,
+proj,0x44f2f4,8,TaggedClass<Projectile>::Persistent vfunc_2,unwritten,,,,,,,8-byte form,
+shape_cam,0x45082c,120,StaticShape::initNode,draft_diff,65.9,90.2,unknown,y,0,recon/program/code/staticShape_p1.cpp,at stop rule per class_runs (sshape1),
+shape_cam,0x450d9c,544,StaticShape::shapeFlagsChanged,draft_diff,96,99.7,register,y,0,recon/program/code/staticShape_p1.cpp,slot 56; stop rule (sshape1),
+shape_cam,0x451100,324,StaticShape::setupHulk,draft_diff,96.3,98.2,register,y,0,recon/program/code/staticShape_p1.cpp,"owns literal hulk0 mid-dword, so cannot be a part",
+shape_cam,0x451244,224,StaticShape::animationParamsChanged,draft_diff,90.5,93.2,unknown,y,0,recon/program/code/staticShape_p1.cpp,slot 63,
+shape_cam,0x451324,132,StaticShape::playingAnimationsChanged,draft_diff,61.5,85.7,unknown,y,0,recon/program/code/staticShape_p1.cpp,slot 64,
+shape_cam,0x451448,228,StaticShape::onTargeteurChangedEvent,draft_diff,86.4,96.6,unknown,y,0,recon/program/code/staticShape_p1.cpp,class_runs says 97.7 permuter; strict now 86.4,
+shape_cam,0x451aa8,2044,StaticShape::spawnExplosion,draft_diff,63.6,92,unknown,y,0,recon/program/code/staticShape_sx1.cpp,best draft sx1 63.6/92.0 re-measured; p1 body 4.7 is older; owns literal debris0,y
+shape_cam,0x454200,64,SSRenderImage::SSRenderImage,draft_same_shape,100,,,y,0,recon/program/code/staticShape_p2.cpp,"second_tier row; exact but vtables emitted (C30), not a part",
+shape_cam,0x4553b0,4124,StaticShape::unpackUpdate,draft_diff,99,99.7,unknown,y,0,recon/program/code/staticShape_p3.cpp,records say -S 80.5: stale; now strict 99.0; largest swap left in the file,y
+shape_cam,0x4563cc,1756,StaticShape::read,draft_diff,84.6,89.9,unknown,y,0,recon/program/code/staticShape_p3.cpp,persist read; also owns a literal,y
+shape_cam,0x457518,88,StaticShape::t static init,draft_same_shape,100,,,,0,recon/program/code/staticShape_q2.cpp,"FROM RECORD (we_static): exact, preflight FAIL 11 of 176 B of _DATA differ at 0x6ba204; not re-run",
+shape_cam,0x457570,16,StaticShape::t destructor,draft_same_shape,100,,,,0,recon/program/code/staticShape_q2.cpp,"FROM RECORD, same file and blocker as 0x457518",
+shape_cam,0x457580,16,AnimSlot constructor (guess),unwritten,,,,,0,,"communal template instance, no source written",
+shape_cam,0x457590,48,Vector<TargetEntry> destructor,unwritten,,,,,0,,"communal, no source written",
+shape_cam,0x4575c0,28,Vector<TargetEntry> constructor,unwritten,,,,,0,,"communal, no source written",
+shape_cam,0x4575dc,152,Vector<TargetEntry>::resize,unwritten,,,,,0,,"communal, no source written",y
+shape_cam,0x457674,112,StaticShape type descriptors,not_code,,,,,0,recon/program/code/staticShape_p3.cpp,"112 B data in the code segment (p3 head, end block)",y
+deleg,0x45cecc,1788,ESCSDelegate::sendConnectInfo,draft_diff,97.7,99.1,unknown,y,,recon/program/code/esCSDelegate.cpp,whole-file draft; 4 earlier rounds in the wf/wg_escs reports,y
+deleg,0x45d5c8,2608,ESCSDelegate::onConnectionAccepted,draft_diff,53.5,87.2,unknown,y,,recon/program/code/esCSDelegate.cpp,"left in wg_escs; needs rework, not a spelling round",y
+deleg,0x45e0cc,888,ESCSDelegate::simConnect,draft_diff,68.6,96,unknown,y,,recon/program/code/esCSDelegate.cpp,left in wg_escs,
+deleg,0x45fa54,304,ESCSDelegate::gotGameInfo,draft_same_shape,100,,,y,,recon/program/code/esCSDelegate.cpp,exact; parked part esCSDelegate_p2 (swaps line 1187): communal pins @$xt$8StreamIO 460b60 / @$xt$9BitStream 460ae4 shift later files,
+deleg,0x45fb84,116,ESCSDelegate::getGameInfo,draft_same_shape,100,,,y,,recon/program/code/esCSDelegate.cpp,exact; same parked part esCSDelegate_p2 (communal pins),
+deleg,0x45fbf8,512,ESCSDelegate::gotPingInfo,draft_same_shape,100,,,y,,recon/program/code/esCSDelegate.cpp,exact; same parked part esCSDelegate_p2 (communal pins),
+deleg,0x45fdf8,324,ESCSDelegate::getPingInfo,draft_diff,67.8,76.5,unknown,y,,recon/program/code/esCSDelegate.cpp,left in wg_escs,
+deleg,0x45ff3c,352,ESCSDelegate::gotMasterServer,draft_diff,73,95.3,unknown,y,,recon/program/code/esCSDelegate.cpp,wf_escs records a 99.1% variant in tools_wf that is not merged into the file,
+deleg,0x460180,312,ESCSDelegate::banKick,draft_diff,38.2,51.8,unknown,y,,recon/program/code/esCSDelegate.cpp,draft far off; left in wg_escs,
+deleg,0x460454,120,ESCSDelegate::activateTransport,draft_diff,91.7,91.7,unknown,y,,recon/program/code/esCSDelegate.cpp,small,
+deleg,0x4605e4,76,ESCSDelegate::~ESCSDelegate,draft_diff,68.4,68.4,unknown,y,,recon/program/code/esCSDelegate.cpp,C30-style dtor,
+deleg,0x460630,84,,unwritten,,,,,,,"static ctor, compiler-made; no try_func symbol; escs report says the tail compile matched",
+deleg,0x460684,28,,unwritten,,,,,,,"static dtor, compiler-made; same as 0x460630",
+deleg,0x4606a0,108,,not_code,,,,y,,,type descriptor (tables/export_gaps.csv),y
+deleg,0x46070c,48,,unwritten,,,,,,,"Vector template instance, compiler-made",y
+deleg,0x46073c,28,,unwritten,,,,,,,"Vector<PlayerInfo> ctor instance, compiler-made",
+deleg,0x460758,156,,unwritten,,,,,,,"Vector resize instance, compiler-made",y
+deleg,0x4607f4,48,,unwritten,,,,,,,"Vector<SortPair> instance, compiler-made",y
+deleg,0x460824,28,,unwritten,,,,,,,"Vector<SortPair> instance, compiler-made",
+deleg,0x460840,152,,unwritten,,,,,,,"Vector<SortPair> instance, compiler-made",y
+deleg,0x4608d8,280,,not_code,,,,y,,,type descriptor (tables/export_gaps.csv),y
+shape_cam,0x4625e8,876,Damage::damage,draft_diff,63.2,74.2,order,y,0,recon/program/code/esDamage_p2.cpp,"bf_damage text spellings reach 99.7 (dead jmp), not in the file",
+shape_cam,0x462954,504,Damage::repair,draft_diff,57.1,79.5,register,y,0,recon/program/code/esDamage_p2.cpp,bf_damage 61.9 with spellings; stop rule,
+shape_cam,0x462b94,496,Damage::applyHit,draft_diff,42.4,83.1,register,y,0,recon/program/code/esDamage_p2.cpp,retail spills 8 slots (bf_damage),
+shape_cam,0x462d84,192,Damage::findPart,draft_diff,59.2,84.2,register,y,0,recon/program/code/esDamage_p2.cpp,bf_damage 74.2 with spellings; stop rule,
+shape_cam,0x462f60,112,Damage::Damage,draft_same_shape,100,,,y,0,recon/program/code/esDamage_rk2.cpp,parked: lays out 400 B of communals (find_pins esDamage_rk2),
+shape_cam,0x462fd0,216,Damage::~Damage,draft_diff,72.7,87.3,unknown,y,0,recon/program/code/esDamage_p2.cpp,inline Vector/Component deletion code larger in ours,
+shape_cam,0x4630a8,188,firstNodeMaterial,draft_diff,73.2,84.5,unknown,y,0,recon/program/code/esDamage_p2.cpp,rk1 declares it; no exact version found,
+shape_cam,0x463164,764,Damage::removePart,draft_diff,34.2,76,unknown,y,0,recon/program/code/esDamage_p2.cpp,not worked past first draft (bf_damage),
+shape_cam,0x463460,216,Damage::addPart(Component*),draft_same_shape,100,,,y,0,recon/program/code/esDamage_rk1.cpp,parked: Weapon_p5 calls it as stand-in hudAdd; rename there first,
+shape_cam,0x463538,272,"Damage::addPart(id,...)",draft_same_shape,100,,,y,0,recon/program/code/esDamage_rk1.cpp,same rk1 part as 0x463460,
+shape_cam,0x463648,276,Damage::dump,draft_same_shape,100,,,y,0,recon/program/code/esDamage_rk1.cpp,same rk1 part; data 80 B at 0x6c5a60,
+shape_cam,0x46375c,424,Damage::dumpContains,draft_diff,86.2,87.4,shape,y,0,recon/program/code/esDamage_p2.cpp,body exact to ret in own file; out-of-line inlines 0x4638d4/0x4638dc/0x463904 cannot be placed after it,
+shape_cam,0x463904,28,DamageBytes::DamageBytes(int),draft_diff,18.7,24,shape,y,0,recon/program/code/esDamage_p2.cpp,"out-of-line inline, emitted only after its first use",
+shape_cam,0x463b08,500,ESDamage::build,draft_diff,60.3,85.8,register,y,3,recon/program/code/esDamage_p2.cpp,PartDef pointer stack local vs register; 3 spellings no change,
+shape_cam,0x463d68,820,ESDamage::setHealthColor,draft_diff,36.6,43.5,unknown,y,0,recon/program/code/esDamage_p2.cpp,fld/fdiv order of primary-link float expression,
+shape_cam,0x4642ac,1060,ESDamage::unpackUpdate,draft_diff,49.4,61.3,slot_frame,y,0,recon/program/code/esDamage_p2.cpp,"bf_damage 73.3 with spellings, frame -0x28; file still has 1/31",
+shape_cam,0x4647e4,328,ESDamage::computeStates,draft_diff,34.2,67.5,shape,y,0,recon/program/code/esDamage_p2.cpp,retail shared result tail,
+shape_cam,0x46492c,44,static constructor of Damage/ESDamage file,draft_diff,12.5,12.5,shape,y,0,recon/program/code/esDamage_p2.cpp,startup entry covering both classes; needs the whole file,
+veh_a,0x4670c0,56,findVehicleDefinition,unwritten,,,,,,,"declared in vehicle_p.h, no body",
+veh_a,0x4670f8,2292,Vehicle::Vehicle,unwritten,,,,,,,"ctor, not written (veh10)",y
+veh_a,0x4679ec,872,Vehicle::~Vehicle,unwritten,,,,,,,not written,y
+veh_a,0x468078,1560,Vehicle slot 67,unwritten,,,,,,,literal 'squad' mid-dword,y
+veh_a,0x4688fc,84,Vehicle::sub_4688fc,draft_diff,51.5,69.7,unknown,y,,recon/program/code/vehicle_m5.cpp,7 callers in file A,
+veh_a,0x468950,1236,Vehicle::buildDamageLookup,unwritten,,,,,,,no body; writable literal Aux_**,y
+veh_a,0x468e24,84,Vehicle::vfunc_58,draft_diff,87.5,96.9,unknown,y,,recon/program/code/vehicle_m5.cpp,slot 58,
+veh_a,0x469174,316,Vehicle::sub_469174,draft_diff,31.9,76.6,unknown,y,,recon/program/code/vehicle_m5.cpp,nav marker list,
+veh_a,0x4692b0,44,Vehicle::sub_4692b0,draft_diff,81.8,100,register,y,,recon/program/code/vehicle_m5.cpp,REGISTERS-ONLY; no row in functional.csv,
+veh_a,0x4692dc,220,Vehicle::sub_4692dc,draft_diff,86.8,100,register,y,,recon/program/code/vehicle_m5.cpp,REGISTERS-ONLY; no functional.csv row; ends mid-dword,
+veh_a,0x469938,1640,Vehicle tick,unwritten,,,,,,,not written,y
+veh_a,0x469fa0,1372,Vehicle onAdd-like,unwritten,,,,,,,not written,y
+veh_a,0x46a71c,368,Vehicle::onDeleteNotify,draft_diff,88.8,98.1,register,y,,recon/program/code/vehicle_m5.cpp,"blockers row 16 stop rule, 13 spellings",
+veh_a,0x46a88c,672,Vehicle::processEvent,unwritten,,,,,,,not written,y
+veh_a,0x46ab2c,2376,baseMessageEvent,unwritten,,,,,,,no body; many callers,y
+veh_a,0x46b6f8,3544,baseActionEvent,unwritten,,,,,,,no body; many callers,y
+veh_a,0x46c4d0,780,Vehicle::sub_46c4d0,draft_diff,89.2,97.8,unknown,y,,recon/program/code/vehicle_m4.cpp,m4.new identical figures,y
+veh_a,0x46c7dc,340,Vehicle::processQuery,draft_diff,95.9,99,unknown,y,,recon/program/code/vehicle_m4.cpp,zero stores of light query,
+veh_a,0x46cdc0,768,Vehicle::placeAtDropPointCaller,draft_diff,44.9,68.5,shape,y,,recon/program/code/vehicle_vm2.cpp,first draft bf_veh; class_runs says not worked,y
+veh_a,0x46d6c4,1040,Vehicle::inspectRead,unwritten,,,,,,,not written,y
+veh_a,0x46dad4,1696,Vehicle::inspectWrite,unwritten,,,,,,,literals at 0x6c5e9b block 0x46fe20 swap,y
+veh_a,0x46e174,3420,SimNetObject slot 27,unwritten,,,,,,,not written,y
+veh_a,0x46eed0,476,Vehicle::getUpdatePriority,draft_diff,96.4,98.8,unknown,y,,recon/program/code/vehicle_m3.cpp,slot 23,y
+veh_a,0x46f0c8,68,Vehicle::getEyePosition,draft_diff,54.5,95.5,unknown,y,,recon/program/code/vehicle_m3.cpp,slot 72,
+veh_a,0x46f244,200,Vehicle::sub_46f244,draft_diff,80,81.5,unknown,y,,recon/program/code/vehicle_m3.cpp,lock-on test,
+veh_a,0x46f30c,1336,Vehicle::setTarget,unwritten,,,,,,,"inline events, communals",y
+veh_a,0x46f844,380,Vehicle::sub_46f844,draft_diff,72.7,88.3,unknown,y,,recon/program/code/vehicle_m3.cpp,"two rounds, no movement",y
+veh_a,0x46f9c0,372,Vehicle::sub_46f9c0,draft_diff,45.1,83,unknown,y,,recon/program/code/vehicle_m3.cpp,"same family as 46f844, not retried",y
+veh_a,0x46fca4,224,Vehicle::sub_46fca4,draft_diff,86.1,96.7,unknown,y,,recon/program/code/vehicle_m3.cpp,,
+veh_a,0x46fd84,156,Vehicle::sub_46fd84,draft_diff,38.5,78.9,unknown,y,,recon/program/code/vehicle_m3.cpp,three byte stack temporaries,
+veh_a,0x4701c4,84,Vehicle::sub_4701c4,draft_diff,97.1,97.1,unknown,y,,recon/program/code/vehicle_m2.cpp,one mov difference in inline ok(),
+veh_a,0x470218,652,Vehicle::getMountPosition,draft_diff,47.7,88.7,unknown,y,,recon/program/code/vehicle_m2.cpp,inline getInt max in stack slot,y
+veh_a,0x4704a4,1008,Vehicle fire-mask handler,unwritten,,,,,,,not written; callees now exact in Weapon files,y
+veh_b,0x470894,2812,Vehicle::sub_470894,unwritten,,,,,,,fresh: per-step control/fire update of the controlled vehicle (vehicle_m2.cpp head),y
+veh_b,0x471520,492,Vehicle::initShapeNodes,draft_diff,79.2,94.2,shape,y,1,recon/program/code/vehicle_m2.cpp,slot 60; also owns mid-dword literals (veh7),
+veh_b,0x471854,1680,Vehicle::sub_471854,draft_diff,54.7,87.1,shape,,1,recon/program/tools_we_veh_b/vehicle_qb_sub_471854.draft.txt,figures from the we_veh_b record (draft is .txt); header requests block it,not verified
+veh_b,0x471ef0,128,Vehicle::sub_471ef0,draft_diff,77.6,98,unknown,y,1,recon/program/code/vehicle_m2.cpp,literal owner,
+veh_b,0x471f70,628,Vehicle::sub_471f70,draft_diff,91.9,99.6,unknown,y,1,recon/program/code/vehicle_m2.cpp,-S 99.6; spelling_round candidate,
+veh_b,0x472394,756,Vehicle::sub_472394,draft_diff,56.2,87.6,shape,y,1,recon/program/code/vehicle_m2.cpp,record said 78.7 -S,
+veh_b,0x472688,156,Vehicle::sub_472688,draft_diff,74.1,98.1,unknown,y,1,recon/program/code/vehicle_m2.cpp,literal owner,
+veh_b,0x472724,472,Vehicle::sub_472724,draft_diff,95.2,97.3,unknown,y,1,recon/program/code/vehicle_m2.cpp,owns a mid-dword literal,
+veh_b,0x4728fc,4088,Vehicle::explode,unwritten,,,,,,,fresh; owns the literal at 0x6c6001 (veh6),y
+veh_b,0x4738f4,592,Vehicle::sub_4738f4,draft_diff,90,93.9,unknown,y,1,recon/program/code/vehicle_m1.cpp,matches record,
+veh_b,0x473f88,320,Vehicle::sub_473f88,draft_diff,75.5,,register,y,1,recon/program/code/vehicle_m1.cpp,REGISTERS-ONLY by -S; no functional.csv row,
+veh_b,0x4740c8,3232,Vehicle::sub_4740c8,draft_diff,80.4,98,unknown,y,1,recon/program/code/vehicle_m1.cpp,also owns mid-dword literals,y
+veh_b,0x474d98,296,Vehicle::announce,draft_diff,98.4,99.5,unknown,y,1,recon/program/code/vehicle_m1.cpp,closest to exact; owns the empty-string literal,
+veh_b,0x474ec0,864,Vehicle::sub_474ec0,draft_diff,91.7,,register,y,1,recon/program/code/vehicle_m1.cpp,REGISTERS-ONLY by -S; no functional.csv row,
+veh_b,0x475220,1460,Vehicle::sub_475220,draft_diff,56.8,98.1,unknown,y,1,recon/program/code/vehicle_p0.cpp,two m_dot calls pass pointers through stack temporaries (veh5),y
+veh_b,0x475b18,680,Vehicle::sub_475b18,draft_diff,70.5,97.7,unknown,y,1,recon/program/code/vehicle_p0.cpp,register roles (veh5),
+veh_b,0x4760ac,368,Vehicle::sub_4760ac,draft_diff,45.8,56.6,shape,y,1,recon/program/code/vehicle_p0.cpp,record said 85%; measured 56.6 -S,
+veh_b,0x4766cc,4000,Vehicle::readPacketControlled,unwritten,,,,,,,fresh; reader twin of the swapped writer 0x47621c; notes in vehicle_p0.cpp head,y
+veh_b,0x477b68,120,Vehicle::sumComponentMass,draft_diff,97.8,97.8,unknown,y,1,recon/program/code/vehicle_p0.cpp,"the 0.0 store before xor esi,esi (veh5)",
+veh_b,0x477be0,116,Vehicle::sumComponentF18,draft_diff,97.6,97.6,unknown,y,1,recon/program/code/vehicle_p0.cpp,same as 0x477b68,
+veh_b,0x477c54,108,Vehicle::maxComponentSize,draft_diff,82.6,,register,y,1,recon/program/code/vehicle_p0.cpp,REGISTERS-ONLY; no functional.csv row,
+veh_b,0x477d44,740,Vehicle::initComponentState,draft_diff,95.4,97.7,unknown,y,1,recon/program/code/vehicle_p1.cpp,,
+veh_b,0x478054,112,Vehicle::updateComponentMask,draft_diff,89.5,,register,y,1,recon/program/code/vehicle_p1.cpp,REGISTERS-ONLY; no functional.csv row,
+veh_b,0x478128,324,Vehicle::mountComponent,draft_diff,90.9,92.8,shape,y,1,recon/program/code/vehicle_p1.cpp,,
+veh_b,0x4782a4,516,Vehicle::findScriptFn,draft_same_shape,100,,,y,2,recon/program/code/vehicle_x4.cpp,"blocker: ""::"" literals (6 B) not dword aligned in _DATA (O3); needs the next function in the same part (vehaleft)",
+veh_b,0x4784a8,484,Vehicle::resolveScripts,draft_same_shape,100,,,y,,recon/program/code/vehicle_p1.cpp,waits on a literal-block part 0x47953c-0x4799f8 (blockers row 15),
+veh_b,0x4786fc,456,Vehicle::withinLimits,draft_diff,83.1,,register,y,1,recon/program/code/vehicle_p1.cpp,REGISTERS-ONLY; no functional.csv row,
+veh_b,0x4788c4,260,Vehicle::withinTeamLimits,draft_diff,93,,register,y,1,recon/program/code/vehicle_p1.cpp,REGISTERS-ONLY; no functional.csv row,
+veh_b,0x4789c8,488,Vehicle::limitError,draft_diff,83.6,,register,y,1,recon/program/code/vehicle_p1.cpp,REGISTERS-ONLY; no functional.csv row,
+veh_b,0x478bb0,276,Vehicle::teamLimitError,draft_diff,93.2,,register,y,1,recon/program/code/vehicle_p1.cpp,REGISTERS-ONLY; no functional.csv row,
+veh_b,0x478cc4,72,findGhostPlayer,draft_same_shape,100,,,y,,recon/program/code/vehicle_p1.cpp,exact per blockers row 15; waits for the literal-owner part,
+veh_b,0x478d0c,212,Vehicle::sub_478d0c,draft_diff,91.8,98.4,unknown,y,1,recon/program/code/vehicle_p1.cpp,,
+veh_b,0x478de0,208,Vehicle::weaponMass,draft_diff,48.1,98.7,unknown,y,1,recon/program/code/vehicle_p1.cpp,"strict low, -S 98.7: frame or slot kind of difference likely",
+veh_b,0x478eb0,224,Vehicle::placeAtNavigator,draft_diff,69.5,85.1,shape,y,1,recon/program/code/vehicle_p1.cpp,,
+veh_b,0x478f90,876,Vehicle::placeAtNavigatorClear,draft_diff,72.8,83.3,shape,y,1,recon/program/code/vehicle_vm1.cpp,draft is 824 B vs 876 retail; records still say unwritten,
+veh_b,0x47953c,260,Vehicle::setDisplayName,draft_diff,83.3,89.2,shape,y,1,recon/program/code/vehicle_p1.cpp,would own the literal block 0x6c6168-0x6c61a0 (blockers row 15),
+veh_b,0x4798f4,96,Vehicle::aiArtilleryFired,draft_same_shape,100,,,y,,recon/program/code/vehicle_p1.cpp,literals start or end mid-dword (blockers row 15),
+veh_b,0x479954,164,Vehicle::aiArtilleryFire,draft_same_shape,100,,,y,,recon/program/code/vehicle_p1.cpp,same literal-owner block as 0x4798f4,
+veh_b,0x4799f8,564,Vehicle::playOrderSound,unwritten,,,,,,,fresh; described in vehicle_p1.cpp head,y
+veh_b,0x479c2c,376,Vehicle::warnEmptySlots,draft_diff,72.1,93,shape,y,2,recon/program/tools_wf_veh/vehicle_rp_warnEmptySlots.draft.txt,measured from a scratch copy; stop rule: retail keeps the found flag as a char in memory,
+veh_b,0x479da4,304,Vehicle::onPreLoad,draft_diff,85.4,,register,y,1,recon/program/code/vehicle_x3.cpp,REGISTERS-ONLY in x3; no functional.csv row,
+veh_b,0x479edc,224,Vehicle::addIgnoredId,draft_diff,87.1,97.1,unknown,y,1,recon/program/code/vehicle_p1.cpp,,
+veh_b,0x47a13c,76,static initialiser of file A,unwritten,,,,,,,needs the file's globals defined (veh4),
+veh_b,0x47a188,20,static destructor of file A,unwritten,,,,,,,pair of 0x47a13c,
+veh_b,0x47a19c,572,type descriptors,not_code,,,,,,,type descriptors in _TEXT after file A code (veh4 report),y
+veh_b,0x47a3d8,48,,unwritten,,,,,,,"Vector<T> template instance, never written, not isolable (wf_veh, veh4)",
+veh_b,0x47a408,28,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a424,152,,unwritten,,,,,,,"Vector<T> template instance, not isolable",y
+veh_b,0x47a4bc,48,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a4ec,28,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a508,152,,unwritten,,,,,,,"Vector<T> template instance, not isolable",y
+veh_b,0x47a5a0,48,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a5d0,28,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a5ec,152,,unwritten,,,,,,,"Vector<T> template instance (PairA resize), not isolable",y
+veh_b,0x47a684,48,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a6b4,28,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a6d0,148,,unwritten,,,,,,,"Vector<T> template instance, not isolable",y
+veh_b,0x47a764,48,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a794,28,,unwritten,,,,,,,"Vector<T> template instance, not isolable",
+veh_b,0x47a7b0,152,Vector<TargetEntry> resize,unwritten,,,,,,,Vector<T> template instance; the pin that failed m4a2,y
+veh_b,0x47a848,8,,unwritten,,,,,,,holder/communal block 0x47a848-0x47ad84; no body written; not individually checked,
+veh_b,0x47a850,100,holder function,unwritten,,,,,,,holder/communal block; not individually checked,y
+veh_b,0x47a8b4,108,SimMarker type descriptor,not_code,,,,,,,type descriptor data in _TEXT (aitails),not verified
+veh_b,0x47a920,40,holder function,unwritten,,,,,,,holder/communal block; not individually checked,
+veh_b,0x47a948,448,SimCanvas/Cursor/Event descriptors,not_code,,,,,,,"type descriptor data in _TEXT (PROGRESS_LOG 5200, aitails)",not verified
+veh_b,0x47ab08,28,communal dtor,unwritten,,,,,,,not individually checked,
+veh_b,0x47ab24,96,holder function,unwritten,,,,,,,not individually checked,y
+veh_b,0x47ab84,28,communal dtor,unwritten,,,,,,,not individually checked,
+veh_b,0x47aba0,80,Order type descriptor,not_code,,,,,,,type descriptor (PROGRESS_LOG 6839),not verified
+veh_b,0x47abf0,164,OrderAttack type descriptor,not_code,,,,,,,type descriptor (PROGRESS_LOG 6839),not verified
+veh_b,0x47ac94,28,communal dtor ESRegenEvent,unwritten,,,,,,,not individually checked,
+veh_b,0x47acb0,88,ESDestroyEvent type descriptor,not_code,,,,,,,type descriptor (PROGRESS_LOG 3045),not verified
+veh_b,0x47ad08,28,communal dtor ESDestroyEvent,unwritten,,,,,,,pin 47ad08 tried by the lead (PROGRESS_LOG 3045),
+veh_b,0x47ad24,96,static ctor of file A tail,unwritten,,,,,,,not individually checked,
+veh_b,0x47ad84,28,static dtor of file A tail,unwritten,,,,,,,not individually checked,
+veh_b,0x47ada0,4,Vehicle::vfunc_59,unwritten,,,,,,,"4 B inline virtual, communal; no body",
+veh_b,0x47ada4,4,Vehicle::vfunc_61,unwritten,,,,,,,4 B inline virtual; no body,
+veh_b,0x47ada8,4,Vehicle::getEyeTransform,unwritten,,,,,,,4 B inline virtual; no body,
+veh_b,0x47adac,4,Vehicle::setVehicleType,unwritten,,,,,,,4 B inline virtual; no body,
+veh_b,0x47adb0,4,Vehicle::vfunc_65,unwritten,,,,,,,4 B inline virtual; no body,
+veh_b,0x47adb4,4,Vehicle::vfunc_66,unwritten,,,,,,,4 B inline virtual; no body,
+veh_b,0x47adb8,72,Vehicle::vfunc_69,unwritten,,,,,,,"72 B inline virtual, communal; no body",
+veh_b,0x47ae00,204,SimGui::Event dtor + Cursor dtor,unwritten,,,,,,,comment only in vehicle_p2b0.cpp (aitails),y
+veh_b,0x47aecc,84,GWCanvas type descriptor,not_code,,,,,,,type descriptor data 0x47aecc-0x47af1f (aitails),not verified
+veh_b,0x47af20,88,SimMarker::~SimMarker,unwritten,,,,,,,comment only in vehicle_p2b0.cpp,
+veh_b,0x47af78,60,SimMarker inline virtual + Resource dtor,unwritten,,,,,,,comment only in vehicle_p2b0.cpp,
+veh_b,0x47ba48,712,Vehicle::aiAcquireNearby,draft_diff,73.2,95.9,unknown,y,3,recon/program/code/vehicle_p2h.cpp,"record said 90.7 -S; 9 spellings, 3 permuter rounds",
+veh_b,0x47d2c8,1540,Vehicle::aiSetMountInputs,draft_diff,93.9,96.5,register,y,2,recon/program/code/vehicle_p2i.cpp,"edx/ecx joins, setae (vehaip2i); stop rule",y
+veh_b,0x47d8cc,112,Vehicle::aiRangeScale,draft_diff,58.7,93.3,register,y,2,recon/program/code/vehicle_p2i.cpp,retail keeps this/o in edi/ebp; spellings A-C worse,
+veh_b,0x47d93c,424,Vehicle::aiUpdateTarget,draft_diff,91.6,98.2,unknown,y,2,recon/program/code/vehicle_p2z.cpp,veh2 said 97.0 -S; stop rule,
+veh_b,0x47e500,52,Vehicle 52 B gap after p2j,unwritten,,,,,,,"fresh, small; not looked at",y
+veh_b,0x47f0c4,76,Vehicle::OrderRetreat type descriptor,not_code,,,,,,,blockers row 91: type descriptor (retdata),y
+veh_b,0x47fd5c,5668,Vehicle::unpackUpdate,draft_diff,30.6,48.4,shape,y,1,recon/program/code/vehicle_unpackUpdate.draft.cpp,first-part draft only; rest unwritten (vehcunpack),y
+veh_b,0x481388,1476,Vehicle::read,draft_diff,35.1,86,slot_frame,y,2,recon/program/code/vehicle_p3.cpp,retail spills this to [ebp-4]; blockers row 13; permuter timed out at 600 s,y
+ai_nav,0x484464,80,worldToCell,draft_diff,91.8,91.8,shape,y,0,recon/program/code/navigation.cpp,small,
+ai_nav,0x4844b4,240,NavOpenList::push,draft_diff,55.2,81.6,unknown,y,0,recon/program/code/navigation.cpp,,
+ai_nav,0x4845a4,128,NavOpenList::sift,draft_diff,41.3,93.5,register,y,0,recon/program/code/navigation.cpp,,
+ai_nav,0x48473c,1952,Navigation::search,draft_diff,44.8,72.3,unknown,y,0,recon/program/code/navigation.cpp,A* body,y
+ai_nav,0x484edc,988,Navigation::expandNode,draft_diff,58.8,56.5,unknown,y,0,recon/program/code/navigation.cpp,,
+ai_nav,0x48536c,2432,Navigation::expandCell,draft_diff,60.8,86.3,unknown,y,0,recon/program/code/navigation.cpp,,y
+ai_nav,0x485cec,200,Navigation::Navigation,draft_same_shape,100,100,,y,1,recon/program/code/navigation.cpp,SAME-SHAPE 197 B; not in relink: ctor emits whole-class vtable; run 0x485cec-0x486c18 needs addLink/addNode/removeNode exact (blockers row),
+ai_nav,0x485e14,468,Navigation::addLink,draft_diff,69.8,92.7,unknown,y,0,recon/program/code/navigation.cpp,,
+ai_nav,0x486210,1220,Navigation::addNode,draft_diff,51.9,77.4,unknown,y,1,recon/program/code/navigation.cpp,932 of 1218 B written per record,
+ai_nav,0x486818,748,Navigation::removeNode,draft_diff,93.1,98.3,register,y,1,recon/program/code/navigation.cpp,,
+ai_nav,0x486b04,172,Navigation::~Navigation,draft_same_shape,100,100,,y,1,recon/program/code/navigation.cpp,SAME-SHAPE 171 B; same reason as ctor (vtable and neighbours),
+ai_nav,0x486c18,1896,Navigation::build,draft_diff,68.3,90.8,unknown,y,0,recon/program/code/navigation.cpp,,y
+ai_nav,0x487380,1632,Navigation::makeNoise,draft_diff,19.2,57.9,unknown,y,0,recon/program/code/navigation.cpp,"GUESS 0.3, mostly open",
+ai_nav,0x4879e0,48,Vector<Point2F> member,unwritten,,,,,0,,"template instance, comment only; fresh",
+ai_nav,0x487a10,28,Vector<Point2F> member,unwritten,,,,,0,,template instance; fresh,y
+ai_nav,0x487a2c,152,Vector<Point2F> member,unwritten,,,,,0,,template instance; fresh,y
+ai_nav,0x487ac4,48,Vector<SpecialPoint> member,draft_diff,,,,,0,,"scan said draft, no body found; treat as unwritten template instance",
+ai_nav,0x487af4,28,Vector<SpecialPoint> member,unwritten,,,,,0,,template instance; fresh,y
+ai_nav,0x487b10,156,Vector<SpecialPoint> member,unwritten,,,,,0,,template instance; fresh,y
+ai_nav,0x487bac,336,type descriptors,not_code,,,,,0,,"navigation.cpp head comment: Navigation, BitVector, Vector<SpecialPoint> descriptors (not re-verified)",y
+ai_nav,0x487df0,916,placeAtDropPoint,draft_diff,45.1,69.9,calls_offsets,y,1,recon/program/code/navigation.cpp,header request: second parameter SimSet * (wd_navigation),
+vcust_weap,0x496204,128,WeaponArray::WeaponArray,draft_same_shape,100,,,y,0,recon/program/code/Weapon_p1.cpp,ctor: vtable/thunks need whole file (C30); not in relink,
+vcust_weap,0x4962a0,80,WeaponArray::~WeaponArray,draft_same_shape,100,,,y,0,recon/program/code/Weapon_p1.cpp,"dtor, C30, whole-file only",
+vcust_weap,0x496434,192,WeaponArray::processQuery,draft_diff,56,60,shape,y,2,recon/program/code/Weapon_p1.cpp,"wb draft in tools_wb_weaponarray measures 96.0/98.7, not applied",
+vcust_weap,0x4964f4,244,WeaponArray::configure,draft_same_shape,100,,,y,0,recon/program/code/Weapon_p1.cpp,"W-062 Vector<MountInfo>& parameter; no swap line, not preflighted",
+vcust_weap,0x496870,356,WeaponArray::selectBest,draft_diff,60.5,92.1,register,y,2,recon/program/code/Weapon_p1.cpp,best txt 68.4/92.1; 6 spellings,
+vcust_weap,0x4969d4,252,WeaponArray::inspectRead,draft_diff,19.5,29.9,shape,y,3,recon/program/code/Weapon_p1.cpp,best txt tools_wf_weapon_a measures 82.4/94.5,
+vcust_weap,0x496ad0,452,WeaponArray::inspectWrite,draft_diff,55.5,80.4,register,y,2,recon/program/code/Weapon_p1.cpp,best txt 58.7/86.0,
+vcust_weap,0x496e58,76,WeaponGroup::next,draft_diff,93,98.6,register,y,3,recon/program/code/weaponArray_p5.cpp,"stop rule, modulo result register",
+vcust_weap,0x496ea4,84,WeaponGroup::prev,draft_diff,93.7,98.7,register,y,3,recon/program/code/weaponArray_p5.cpp,same as next,
+vcust_weap,0x496f88,644,WeaponArray::command,draft_diff,75.5,85.9,order,y,3,recon/program/code/Weapon_p1.cpp,wb draft 90.7/99.0 (case order) not applied,
+vcust_weap,0x497310,92,WeaponArray::getMaxRange,draft_diff,59.2,87.3,register,y,1,recon/program/code/Weapon_p1.cpp,"7 spellings, loop register",
+vcust_weap,0x4973b0,76,WeaponArray::removeMultiplier,draft_diff,93.6,97.9,register,y,1,recon/program/code/Weapon_p1.cpp,9 spellings,
+vcust_weap,0x4974a0,48,Vector communal,unwritten,,,,y,0,,"communal template function, no body in any file",
+vcust_weap,0x4974d0,28,Vector communal ctor,unwritten,,,,y,0,,"communal, no body",
+vcust_weap,0x4974ec,152,Vector communal,unwritten,,,,y,0,,"communal, no body",y
+vcust_weap,0x497584,48,Vector communal,unwritten,,,,y,0,,"communal, no body",
+vcust_weap,0x4975b4,28,Vector communal ctor,unwritten,,,,y,0,,"communal, no body",
+vcust_weap,0x4975d0,156,Vector communal,unwritten,,,,y,0,,"communal, no body",y
+vcust_weap,0x49766c,92,type descriptor,not_code,,,,y,0,,data in _TEXT; retail disassembly is nonsense instructions; Weapon_p1 head names it a descriptor,y
+vcust_weap,0x4976c8,96,type descriptor,not_code,,,,y,0,,"data in _TEXT, same",y
+vcust_weap,0x497728,40,WeaponCollisionImage implicit dtor,unwritten,,,,y,0,,calls ~SimCollisionImage; no body,
+vcust_weap,0x497760,80,type descriptor (Vector<HardPoint> RTTI),not_code,,,,y,0,,data in _TEXT,y
+vcust_weap,0x4978a4,180,Vector find/addUnique helper,unwritten,,,,y,0,,no callers found (wd_weapon report); no body,y
+vcust_weap,0x497b2c,544,Weapon::renderQuery,draft_diff,93.9,97.5,register,y,1,recon/program/code/Weapon_uf1.cpp,ebp/edi roles; header wants SimRenderQueryImage,
+vcust_weap,0x497d98,744,Weapon::loadShape,unwritten,,,,y,0,,"needs ESPluginInstance inline ctor in Weapon.h; sibling Weapon_z2 loadFlashShape, DropPod::loadShape",y
+vcust_weap,0x498188,364,Weapon::Weapon(int),unwritten,,,,y,0,,"ctor, C30 skipped",y
+vcust_weap,0x4982f4,108,Weapon::~Weapon,unwritten,,,,y,0,,"dtor, C30; scan wrongly said herc_p1",y
+vcust_weap,0x498420,68,Weapon::attachToReactor,draft_diff,60.9,82.6,shape,y,3,recon/program/code/weaponArray_p1.cpp,blockers row: usesReactor inline test; recorded 88.9 not in file,
+vcust_weap,0x498464,48,Weapon::detachFromReactor,draft_diff,77.8,77.8,shape,y,3,recon/program/code/weaponArray_p1.cpp,same blocker,
+vcust_weap,0x498c40,824,weaponFireDirect,draft_diff,96.4,96.8,register,y,2,recon/program/code/weaponArray_rg1.cpp,stop rule wf 2026-12-03,y
+vcust_weap,0x498f78,652,weaponFireHoming,draft_diff,83.9,90.5,shape,y,1,recon/program/code/weaponArray_ug1.cpp,one run,y
+vcust_weap,0x499204,2312,"Weapon::sub_499204 (aimPoint, guess)",unwritten,,,,y,0,,"no body anywhere, only callers; scan wrong",y
+vcust_weap,0x499b0c,1256,,unwritten,,,,y,0,,fresh; ESBeam/projectile side,y
+vcust_weap,0x49a310,736,WeaponEffectList::update,draft_diff,95.7,100,register,y,1,recon/program/code/Weapon_p27.cpp,"REGISTERS-ONLY, not swapped, no functional row",y
+vcust_weap,0x49a6b8,104,WeaponArrayMountEvent static init,unwritten,,,,y,1,,BSS ownership 0x7204c4/0x7208c0 open (wf_tagged),
+vcust_weap,0x49a720,28,WeaponArrayMountEvent static exit,unwritten,,,,y,1,,same as 0x49a6b8,
+vcust_weap,0x49a73c,120,type descriptor,not_code,,,,y,0,,data in _TEXT,y
+vcust_weap,0x49a7b4,88,TaggedClass<WeaponArrayMountEvent> create,unwritten,,,,y,1,,communal; default ctor must be inline-visible (wf_tagged),
+vcust_weap,0x49a80c,28,TaggedClass<WeaponArrayMountEvent> dump,unwritten,,,,y,1,,communal,
+vcust_weap,0x49a828,8,TaggedClass<WeaponArrayMountEvent> initPersistFields,unwritten,,,,y,1,,communal,
+vcust_weap,0x49a830,196,TaggedClass<WeaponArrayMountEvent> descriptors + deleting dtor,not_code,,,,y,1,,descriptor block per Weapon_p1 head; dtor part communal,y
+hercf,0x49a8f4,104,,unwritten,,,,,,,"WeaponArrayMountEvent-label; Weapon tail area, fresh",y
+hercf,0x49a95c,124,,unwritten,,,,,,,ESPluginInstance render per head comment; fresh,y
+hercf,0x49aacc,56,Herc::findDef,draft_diff,38.3,72.3,shape,y,5,recon/program/code/herc_p1.cpp,retail indexes without strength reduction; stop rule,y
+hercf,0x49ab04,668,Herc::reset,unwritten,,,,,,,fresh,y
+hercf,0x49ada0,84,Herc::Herc(),draft_diff,97.6,97.6,shape,y,,recon/program/code/herc_p1.cpp,empty-ctor member address at +0xb6c dropped,y
+hercf,0x49adf4,164,"Herc::Herc(int,int)",draft_diff,83.5,92.3,register,y,,recon/program/code/herc_p1.cpp,loop strength reduction as findDef,y
+herc,0x49b5ec,392,Herc::initialize,draft_same_shape,100,,,y,1,program/code/herc_p1.cpp,exact but not in relink: owns the file's literals (data 0x6c7aa4-0x6c7ac8 occurs only with the whole Herc head file); blockers.csv herc_p1,
+herc,0x49b884,380,Herc::inspectRead,draft_diff,55.9,90.3,unknown,y,2,program/code/herc_p1.cpp,"strict 55.9, -S 90.3; records say 90% (the -S figure); stop rule in head comment",
+herc,0x49bae0,816,Herc::onSimActionEvent,draft_diff,98.1,100,register,y,2,program/code/herc_qb.cpp,"REGISTERS-ONLY, strict 98.1; permuter run by sx_herc",y
+herc,0x49be28,800,Herc::onSimRenderQueryImage,draft_diff,91.3,94.5,unknown,y,2,program/code/herc_sx1.cpp,x87 + spline body; no Tank twin written; sx_herc round,y
+herc,0x49c2e0,240,Herc::loadSoundAnimEvents,draft_diff,96.5,98.8,unknown,y,2,program/code/herc_p1.cpp,"strict 96.5, -S 98.8 (record 98.8 is the lenient figure); owns literal Herc.sae so whole-file only",
+herc,0x49c3ec,16,hercDefs static ctor,not_checked,,,,,0,program/code/herc_p1.cpp,static init not emitted as a symbol in the object; no per-function check,y
+herc,0x49c3fc,16,hercDefs static dtor,not_checked,,,,,0,program/code/herc_p1.cpp,"record: retail passes edx=0, bcc passes 2 (known DIFF); not emitted as a symbol, not measured",y
+herc,0x49c40c,88,Herc type descriptor,not_code,,,,,0,,RTTI type descriptor of Herc (herc_p1 head comment: file-end block),y
+herc,0x49c464,8,,unwritten,,,,,0,,8 B; file-end block of the Herc head file; fresh tiny,
+herc,0x49c46c,8,Herc::vfunc61,not_checked,,,,,0,include/herc_p.h,inline virtual in the header (returns 6); not emitted as a symbol,y
+herc,0x49c474,8,Herc::vfunc63,not_checked,,,,,0,include/herc_p.h,inline virtual in the header; not emitted as a symbol,y
+herc,0x49c47c,20,Herc::vfunc65,not_checked,,,,,0,include/herc_p.h,inline virtual in the header; not emitted as a symbol,y
+herc,0x49c490,44,Herc::vfunc68,not_checked,,,,,0,include/herc_p.h,inline virtual in the header (empty); not emitted as a symbol,y
+hercf,0x49c5b0,636,,unwritten,,,,,,,ctors per head comment; fresh,y
+hercf,0x49c82c,708,,unwritten,,,,,,,fresh,
+hercf,0x49caf0,544,,unwritten,,,,,,,fresh,
+hercf,0x49cd10,1192,,unwritten,,,,,,,fresh,y
+hercf,0x49d1b8,68,,unwritten,,,,,,,fresh,
+hercf,0x49d1fc,1060,,unwritten,,,,,,,blocked: Vehicle turn-rate inline (blockers.csv); Tank twin 0x43372c,y
+hercf,0x49d620,2228,,unwritten,,,,,,,calls Vehicle::getFactor; Tank twin near 0x433d9c; fresh,y
+hercf,0x49ded4,856,,unwritten,,,,,,,only stand-in sub_49ded4 in herc_qa (W-067),
+hercf,0x49e22c,1160,,unwritten,,,,,,,fresh,y
+hercf,0x49e6b4,524,,unwritten,,,,,,,fresh,
+hercf,0x49e8c0,584,,unwritten,,,,,,,fresh,
+hercf,0x49eb08,1204,,unwritten,,,,,,,fresh,y
+hercf,0x49f0b0,264,,unwritten,,,,,,,fresh,
+hercf,0x49f1b8,80,,unwritten,,,,,,,fresh,
+hercf,0x49f208,308,,unwritten,,,,,,,fresh,
+hercf,0x49f33c,140,,unwritten,,,,,,,named in herc_qh.h only,
+hercf,0x49f3c8,112,,unwritten,,,,,,,fresh,
+hercf,0x49f438,232,,unwritten,,,,,,,only stand-in sub_49f438 in herc_qd,y
+hercf,0x49f520,424,,unwritten,,,,,,,fresh,
+hercf,0x49f6c8,156,,unwritten,,,,,,,fresh,
+hercf,0x49f764,84,,unwritten,,,,,,,fresh,
+hercf,0x49f7b8,28,,unwritten,,,,,,,fresh,
+hercf,0x49f7d4,224,,unwritten,,,,,,,fresh,
+hercf,0x49f8b4,672,,unwritten,,,,,,,fresh,
+hercf,0x49fb54,56,ESPluginInstance::vfunc_2,unwritten,,,,,,,fresh,
+hercf,0x49fb8c,56,,unwritten,,,,,,,fresh,
+hercf,0x49fbc4,56,,unwritten,,,,,,,fresh,
+hercf,0x49fbfc,692,,unwritten,,,,,,,fresh,
+hercf,0x49feb0,1044,,unwritten,,,,,,,blocked: turn-rate inline; Tank twin 0x4338c8,y
+hercf,0x4a02c4,1072,,unwritten,,,,,,,fresh,y
+hercf,0x4a06f4,916,,unwritten,,,,,,,fresh,
+hercf,0x4a0b7c,520,,unwritten,,,,,,,fresh,
+hercf,0x4a0d84,156,,unwritten,,,,,,,fresh,
+hercf,0x4a0e20,108,,unwritten,,,,,,,fresh,
+hercf,0x4a0e8c,696,,unwritten,,,,,,,fresh,
+hercf,0x4a1144,56,,unwritten,,,,,,,fresh,
+hercf,0x4a117c,56,,unwritten,,,,,,,fresh,
+hercf,0x4a11b4,56,,unwritten,,,,,,,fresh,
+hercf,0x4a11ec,1080,,unwritten,,,,,,,blocked: turn-rate inline site,y
+herc,0x4a1c24,3004,Herc::initFromDefinition,unwritten,,,,,0,,"3004 B, never written (we_herc, wf_herc: not reached); definition fields shared with Tank/Flyer (definition_reads_retail.csv); lead: Tank/Flyer twin",y
+herc,0x4a27e0,428,Herc::setMode,draft_diff,89.5,95.5,unknown,y,1,program/code/herc_qd.cpp,"Tank twin 0x432328 in tank_p2.cpp; strict 89.5, -S 95.5",
+herc,0x4a298c,508,Herc::sub_4a298c (friction),draft_diff,98.9,98.9,unknown,y,2,program/code/herc_p2.cpp,Tank twin 0x432790; 98.9 strict and -S; stop rule reached,y
+herc,0x4a2d4c,16,hercDamageLists static ctor,unwritten,,,,,0,,"16 B; static init of global Vector<int> 0x7208e0, no comparable symbol (wf_herc)",
+herc,0x4a2d5c,16,hercDamageLists static dtor,not_checked,,,,,0,program/code/herc_p2.cpp,"static dtor not emitted as a separate symbol, not measured",y
+herc,0x4a33c0,128,Herc::initShapeNodes,draft_diff,82.4,100,register,y,2,program/code/herc_p2.cpp,"REGISTERS-ONLY, strict 82.4 (records say 86%); file B literals end mid-dword; blockers.csv herc_p2",
+herc,0x4a3920,764,Herc::packUpdate,draft_diff,97.4,99.3,unknown,y,1,program/code/herc_p2.cpp,"strict 97.4, -S 99.3; Tank twin 0x435b7c; one wf_herc round",y
+herc,0x4a3c1c,2608,Herc::unpackUpdate,unwritten,,,,,0,,"2608 B, never written (not reached by we_herc, wf_herc, hercleft); Tank twin and the packUpdate draft are the lead",y
+hercplug,0x4a5268,15432,HercPlugin::consoleCallback,draft_diff,49.9,85.3,shape,y,3,recon/program/code/hercPlugin_p3.cpp,"47 cases written, compiled 14,808 B vs 15,432; switch_cases: EXACT 1/44 plain, 4/44 with --frame --regs (956 of 15,062 B); whole-only",y
+hercplug,0x4a8fb4,168,,not_code,,,,,0,,"type-descriptor records (hercplugin5 report, not_class_runs.csv)",y
+hercplug,0x4a905c,260,,not_code,,,,,0,,"type-descriptor records, same evidence",y
+hercplug,0x4a9160,664,,not_code,,,,,0,,type-descriptor records (SimTreeView/SelectionSet end-hint blocks),y
+hercplug,0x4a93f8,28,MissionEditor::RenderImage::~RenderImage,unwritten,,,,,0,,"deleting dtor, calls delete only; fresh",
+hercplug,0x4a9414,40,GWEditBox::~GWEditBox,unwritten,,,,,0,,~GWWindow + delete; fresh,y
+hercplug,0x4a943c,424,MissionEditor::SelectionSet::~SelectionSet,unwritten,,,,,0,,"vtable slot 7; needs SelectionSet layout (MissionSelect.cpp, Tribes MissionEditor.h)",y
+hercplug,0x4a95e4,248,,not_code,,,,y,0,,verifier: recon/notes/reports/gwtreeview_2026-12-01.md:4 says 0x4a95e4-0x4a96dc (248 B) is descriptor data incl. GWTreeView; no body anywhere | GWTreeView function; Tribes GWTreeView.h twin; fresh,was unwritten
+hercplug,0x4a96dc,72,GWTreeView::~GWTreeView,draft_diff,76,88,unknown,y,0,recon/program/tools_gwtreeview/p1_explicit.txt,"verifier: body exists as recon/program/tools_gwtreeview/p1_explicit.txt (GWTreeView dtor, also v1.txt which does not compile: illegal char @) and recon/include/gwTreeView_p.h; try_func: DIFF 76.0%, -S 88.0%; re | declaration only in header, no body; fresh",was unwritten
+hercplug,0x4a9724,596,,not_code,,,,y,0,,"verifier: recon/notes/reports/gwtreeview_2026-12-01.md:5 says 0x4a9724-0x4a9978 is type-descriptor data (GWTreeList, Vector<...>), not a function; no body in recon (searches: match_status/class_runs grep, GWTre | GWTreeView function; fresh",was unwritten
+hercplug,0x4a9aa8,60,,unwritten,,,,,0,,GWWindow helper after helperSet_4a99b4 swap; no body found,
+lists,0x4e83ac,524,GuiCompList::buildComponentList,draft_diff,87.7,92.3,unknown,y,2,recon/program/code/wa_complist_x2.cpp,stores of 4th/5th args swapped; header name request pending,
+lists,0x4e85f0,168,GuiCompList::allowedTypes,draft_same_shape,100,,,y,1,recon/program/code/wa_complist_x1.cpp,"exact, preflight PASS, never placed as a part; guiCompList.cpp copy is older (62.4)",
+lists,0x4e87c8,1212,GuiCompList::buildSkinList,unwritten,,,,,0,,fresh,y
+lists,0x4e8c84,1740,GuiCompList::addCell,unwritten,,,,,0,,fresh,y
+lists,0x4e9374,1636,GuiCompList::onRenderCell,draft_diff,76.8,92.4,shape,y,1,recon/program/code/wb_complist_x3.cpp,"drawLine2d arg temps, endpoint order, frame size",y
+lists,0x4e9b0c,3820,GuiCompList vfunc 68 (skins),unwritten,,,,,0,,"fresh, largest hole",y
+lists,0x4ea9f8,48,Vector<Component*> dtor,unwritten,,,,,0,,"template communal, comment only",
+lists,0x4eaa28,28,Vector<Component*> ctor,unwritten,,,,,0,,"template communal, comment only",
+lists,0x4eaa44,152,Vector<Component*> resize,unwritten,,,,,0,,"template communal, comment only",y
+lists,0x4eaadc,8,inline virtual cellSize.x,unwritten,,,,,0,,"inline, comment only",
+lists,0x4eaae4,8,inline virtual cellSize.y,unwritten,,,,,0,,"inline, comment only",
+lists,0x4eaaec,8,Responder thunk,unwritten,,,,,0,,"thunk, comment only",
+lists,0x4eaaf4,8,Responder thunk,unwritten,,,,,0,,thunk,y
+lists,0x4eaafc,8,Responder thunk,unwritten,,,,,0,,thunk,y
+lists,0x4eab04,8,Responder thunk,unwritten,,,,,0,,thunk,
+lists,0x4eab0c,8,Responder thunk,unwritten,,,,,0,,thunk,
+lists,0x4eab14,8,Responder thunk,unwritten,,,,,0,,thunk,
+lists,0x4eab1c,8,Responder thunk,unwritten,,,,,0,,thunk,
+lists,0x4eab24,8,Responder thunk,unwritten,,,,,0,,thunk,
+lists,0x4eab2c,8,Responder thunk,unwritten,,,,,0,,thunk,
+lists,0x4eab34,8,Responder thunk,unwritten,,,,,0,,thunk,
+vcust_weap,0x4eeb04,180,labAddInventory,draft_diff,60.9,95.7,shape,y,0,recon/program/code/vehCustController.cpp,"whole-file draft, not registers-only",
+vcust_weap,0x4eedb4,696,labUnsuitable,draft_diff,84.4,100,register,y,0,recon/program/code/vehCustController.cpp,"REGISTERS-ONLY, no functional.csv row",y
+vcust_weap,0x4ef0a4,172,clearHudPrefs,draft_same_shape,100,,,y,0,recon/program/code/vehCustController_x3.cpp,not swapped; preflight PASS with data 0x6d91b1; blocker record stale,
+vcust_weap,0x4ef28c,288,loadVehicleFile,draft_same_shape,100,,,y,0,recon/program/code/vehCustController_x4.cpp,also _p4b; preflight PASS data 0x6d9250; blocker stale,
+vcust_weap,0x4ef3ac,408,setVehicle,draft_same_shape,100,,,y,0,recon/program/code/vehCustController_x4.cpp,"same part x4, preflight PASS",
+vcust_weap,0x4ef544,180,setNameText,draft_same_shape,100,,,y,0,recon/program/code/vehCustController_x4.cpp,"same part x4, preflight PASS",
+vcust_weap,0x4ef76c,216,vehicleLab_isLoaded,draft_diff,77.8,100,register,y,0,recon/program/code/vehCustController.cpp,"REGISTERS-ONLY, no functional row",
+vcust_weap,0x4ef920,276,sumTeamStats,draft_diff,51.4,84.6,shape,y,0,recon/program/code/vehCustController.cpp,whole-file draft,
+vcust_weap,0x4efa34,1872,updatePanel,unwritten,,,,y,0,,fresh; declared in vehCustController_p.h,y
+vcust_weap,0x4f0184,1696,calculateVehicleStats,draft_diff,86.6,96,register,y,1,recon/program/code/vehCustController_q4.cpp,"5 spellings, stop rule (we_vcc); register assignment of first engine term",y
+vcust_weap,0x4f09ec,52,hasVehExtension,draft_diff,91.3,100,register,y,0,recon/program/code/vehCustController.cpp,"REGISTERS-ONLY, no functional row",
+vcust_weap,0x4f0a20,76,vehicleLab__determineVehicleFileExtension,draft_diff,96.7,100,register,y,0,recon/program/code/vehCustController.cpp,"REGISTERS-ONLY, no functional row",
+vcust_weap,0x4f0aac,844,vehicleLab__buildVehicleList,draft_same_shape,100,,,y,0,recon/program/code/vehCustController_x6.cpp,not swapped; preflight PASS data 0x6d92a7,y
+vcust_weap,0x4f0df8,348,vehicleLab__deleteCustomVehicle,draft_diff,78.8,100,register,y,0,recon/program/code/vehCustController.cpp,"REGISTERS-ONLY, no functional row",
+vcust_weap,0x4f10e0,3364,vehicleLab__vehiclePanelInteractions (onMessage),unwritten,,,,y,0,,"fresh; slot 51, layout in vehCustController_p.h",y
+vcust_weap,0x4f1e04,412,GuiVehCustController::onPreRender,draft_diff,77,87.3,shape,y,0,recon/program/code/vehCustController.cpp,whole-file draft,
+vcust_weap,0x4f1fa0,228,selectWeaponMount,draft_diff,92.3,93.6,shape,y,1,recon/program/code/vehCustController_x2.cpp,whole-file copy 83.3,
+vcust_weap,0x4f2084,120,onPlayerVehicle,draft_diff,62.1,85.1,shape,y,0,recon/program/code/vehCustController.cpp,whole-file draft,
+vcust_weap,0x4f26b4,12,labInventory static init,unwritten,,,,y,0,,startup-table entry; variable defined in the draft; not measurable by try_func,
+vcust_weap,0x4f26c0,16,labInventory static exit,unwritten,,,,y,0,,same as 0x4f26b4,
+lists,0x4f7950,240,GuiFancyList::onAdd,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,exact in parked whole file (literals end mid-dword at 0x6d9fc6),y
+lists,0x4f7a40,32,GuiFancyList::onRemove,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f7a60,228,GuiFancyList::saveColumns,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f7b44,392,GuiFancyList::loadColumns,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f7ccc,56,GuiFancyList::findColumn,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f7d04,88,GuiFancyList::setNumRows,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f7d5c,36,GuiFancyList::setSelectedRow,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f7d80,96,GuiFancyList::setColumnWidth,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f7de0,100,GuiFancyList::setColumnLimits,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f7e44,356,GuiFancyList::fitColumns,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f7fa8,80,GuiFancyList::onColumnSelect,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f7ff8,4,GuiFancyList::onCellSelect,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f801c,64,GuiFancyList::getScrollArea,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f805c,100,GuiFancyList::getColumnsRect,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f80c0,116,GuiFancyList::getRowsRect,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f8134,472,GuiFancyList::onKeyDown,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f830c,528,GuiFancyList::onMouseDown,draft_diff,92.6,98,register,y,3,recon/simgui/code/simGuiFancyList.cpp,one of 7 open; blockers.csv row,
+lists,0x4f851c,648,GuiFancyList::onMouseDragged,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f87a4,188,GuiFancyList::findDropColumn,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f8860,420,GuiFancyList::onMouseUp,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only; swaps.txt comment still lists it open (stale),y
+lists,0x4f8a04,200,GuiFancyList::calcResizeLimits,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f8acc,564,GuiFancyList::resizeFixedColumn,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f8d00,348,GuiFancyList::resizeColumn,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f8e5c,176,GuiFancyList::getMouseCursorTag,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f8f0c,408,GuiFancyList::findColumnHit,draft_diff,42.4,93.4,register,y,3,recon/simgui/code/simGuiFancyList.cpp,one of 7 open; this/col registers and loop order,y
+lists,0x4f90a4,200,GuiFancyList::scrollSelectionVisible,draft_diff,90.6,99.3,register,y,3,recon/simgui/code/simGuiFancyList.cpp,one of 7 open,y
+lists,0x4f916c,116,GuiFancyList::getContentExtent,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f91e0,860,GuiFancyList::onRender,draft_diff,67.5,93.7,register,y,3,recon/simgui/code/simGuiFancyList.cpp,one of 7 open,y
+lists,0x4f953c,892,GuiFancyList::renderColumn,draft_diff,32.1,81.7,shape,y,3,recon/simgui/code/simGuiFancyList.cpp,"one of 7 open, largest gap",y
+lists,0x4f98b8,92,GuiFancyList::onRenderCell,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f9914,776,GuiFancyList::onRenderColumnHeader,draft_diff,98.9,98.9,shape,y,3,recon/simgui/code/simGuiFancyList.cpp,"one of 7 open; strict equals lenient, one byte longer jump span, not a register",y
+lists,0x4f9c1c,228,GuiFancyList::write,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f9d00,192,GuiFancyList::read,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f9dc0,136,GuiFancyList::inspectWrite,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f9e48,152,GuiFancyList::inspectRead,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4f9ee0,116,GuiFancyScrollList::ctor,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4f9f54,284,GuiFancyScrollList::onAdd,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4fa070,84,GuiFancyScrollList::setList,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4fa0c4,492,GuiFancyScrollList::resizeChildren,draft_diff,70.5,91.2,register,y,3,recon/simgui/code/simGuiFancyList.cpp,one of 7 open,y
+lists,0x4fa2b0,44,GuiFancyScrollList::setActive,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4fa2dc,508,GuiFancyScrollList::onPreRender,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only; swaps.txt comment lists it open (stale),y
+lists,0x4fa4d8,164,GuiFancyScrollList::onRender,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4fa57c,44,GuiFancyScrollList::resize,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4fa5a8,44,GuiFancyScrollList::editResized,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4fa5d4,228,GuiFancyScrollList::write,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4fa6b8,192,GuiFancyScrollList::read,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,y
+lists,0x4fa778,8,GuiFancyScrollList::inspectWrite,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4fa780,8,GuiFancyScrollList::inspectRead,draft_same_shape,100,,,y,,recon/simgui/code/simGuiFancyList.cpp,whole-file-only,
+lists,0x4fa788,48,,unwritten,,,,y,,,verifier: no Vector<Column> body in simGuiFancyList.cpp; compiled object ends with GuiFancyScrollList inspectRead and has no communal symbols; blockmap shows an empty function | Vector<Column> communal in the whole file; not addressable by try_func,was not_checked
+lists,0x4fa7b8,28,,unwritten,,,,y,,,"verifier: same: no communal symbol in the object, no body in file | Vector<Column> communal; not measured",was not_checked
+lists,0x4fa7d4,156,,unwritten,,,,y,,,"verifier: same: no communal symbol in the object, no body in file | Vector<Column> communal; not measured",was not_checked
+lists,0x4fa870,4,,unwritten,,,,y,,,verifier: inline virtual sort() declared in simGuiFancyList.h:141; not emitted by the object | inline sort(); not measured,was not_checked
+lists,0x4fa874,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa87c,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa884,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa88c,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa894,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa89c,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa8a4,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa8ac,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa8b4,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+lists,0x4fa8bc,8,,unwritten,,,,y,,,"verifier: Responder thunk, no body, not in object | Responder thunk; not measured",was not_checked
+hudb,0x50c378,268,HudBaseCtrl::onAdd,draft_diff,92.2,97.8,shape,y,1,recon/program/code/simGuiHudBase.cpp,reload of a member after the stack adjust in the second hudSlot63 call; permuter once,
+hudb,0x50c920,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30 thunk block of ctor 0x50c118,
+hudb,0x50c928,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c930,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c938,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c940,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c948,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c950,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c958,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c960,8,HudBaseCtrl Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50c968,144,HudSimpleText::HudSimpleText,unwritten,,,,,,,"ctor, C30, not written in any file",y
+hudb,0x50d160,20,inline copy block,unwritten,,,,,,,end-block small inline copy; not written,
+hudb,0x50d174,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d17c,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d184,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d18c,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d194,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d19c,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d1a4,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d1ac,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d1b4,8,HudSimpleText Responder thunk,unwritten,,,,,,,C30,
+hudb,0x50d1bc,8,thunk to HudBaseCtrl::onMouseDown,unwritten,,,,,,,C30,
+hudb,0x50d31c,284,HudMapView::HudMapView,unwritten,,,,,,,"ctor, C30",y
+hudb,0x50d438,620,iconFill (GUESS 0.2),unwritten,,,,,,,only a declared stand-in in vc2/vc3; fresh,y
+hudb,0x50d6b8,768,drawIconPlain (GUESS 0.1),unwritten,,,,,,,declared only in z2.cpp; fresh,y
+hudb,0x50d9b8,660,drawIconBitmap (GUESS 0.1),unwritten,,,,,,,declared only in z2.cpp; fresh,y
+hudb,0x50dce8,992,HudMapView::updateHover,draft_diff,75.5,91.7,shape,y,1,recon/program/code/simGuiHudBase_uh1.cpp,160th run draft,y
+hudb,0x50e0c8,140,HudMapView::maskAt,draft_diff,96.8,96.8,shape,y,2,recon/program/code/simGuiHudBase_x4.cpp,"retail compares y from memory, loads x once; at stop rule",
+hudb,0x50e154,328,HudMapView::zoomStep,draft_diff,53.6,79.3,shape,y,1,recon/program/code/simGuiHudBase_x3.cpp,private header hudMapZoom_p.h,
+hudb,0x50e2a4,184,HudMapView::centerMap,draft_diff,32,51.2,shape,y,1,recon/program/code/simGuiHudBase_x2.cpp,far off,
+hudb,0x50e35c,180,HudMapView::centerInParent,unwritten,,,,,,,x3 head names it but only zoomStep exists; fresh,y
+hudb,0x50e41c,228,projectAndPlace (GUESS 0.2),draft_diff,38.3,83.7,shape,y,1,recon/program/code/simGuiHudBase_uh2.cpp,free function; member missing in header,
+hudb,0x50e500,328,iconRange (GUESS 0.2),draft_same_shape,100,,,y,1,recon/program/code/simGuiHudBase_vc1.cpp,"parked line 1327 (static bool mapCheat as BSS 0x6dd775 overlapped guiActionList_p1); preflight now PASS without prep.log, recheck",
+hudb,0x50e648,676,nearestEnemy (GUESS 0.2),draft_diff,97.4,97.4,shape,y,1,recon/program/code/simGuiHudBase_vc2.cpp,needs iconFill as a real function,y
+hudb,0x50e8ec,3864,collectIconsAll (GUESS 0.2),draft_diff,12,32.9,shape,y,1,recon/program/code/simGuiHudBase_vc3.cpp,rough draft with free stand-in helpers; rewrite after iconFill,y
+hudb,0x50f894,448,labelOverlapOf (GUESS 0.2),draft_diff,93.2,98.9,shape,y,2,recon/program/code/simGuiHudBase_w3.cpp,"free function, member missing in header",y
+hudb,0x50fc7c,96,placeAllLabels (GUESS 0.2),draft_diff,58,89.9,shape,y,3,recon/program/code/simGuiHudBase_ui1.cpp,retail evaluates data twice; permuter 3 rounds no hit,
+hudb,0x50fcdc,400,labelPlace (GUESS 0.2),draft_diff,13.7,93.1,shape,y,2,recon/program/code/simGuiHudBase_ui1.cpp,jump table order matched; frame and spill differ,
+hudb,0x50fe6c,84,measureLabel (GUESS 0.2),draft_diff,74.6,98.5,shape,y,1,recon/program/code/simGuiHudBase_ui1.cpp,"Resource pointer in esi, extra mov",
+hudb,0x50ff94,552,HudMapView::onPreRender,unwritten,,,,,,,named in header only; fresh,y
+hudb,0x5101bc,320,HudMapView::onRender,unwritten,,,,,,,named in header only; fresh,
+hudb,0x5102fc,1348,unnamed HudMapView body,unwritten,,,,,,,never worked; fresh,y
+hudb,0x510840,1460,unnamed HudMapView body,unwritten,,,,,,,never worked; fresh,y
+hudb,0x510df4,452,unnamed HudMapView body,unwritten,,,,,,,never worked; fresh,
+hudb,0x510fb8,764,unnamed HudMapView body,unwritten,,,,,,,never worked; fresh,y
+hudb,0x5112b4,200,drawAllIcons (GUESS 0.2),draft_diff,89.2,,register,y,1,recon/program/code/simGuiHudBase_w2q_drawall.cpp,-S REGISTERS-ONLY; head says functional but no row in functional.csv,
+hudb,0x51137c,512,drawIcon (GUESS 0.2),draft_diff,43.8,57.9,slot_frame,y,1,recon/program/code/simGuiHudBase_vd3.cpp,frame 0x54 vs 0x44; one round only,y
+hudb,0x511f34,232,HudMapView::onWake,draft_same_shape,100,,,y,1,recon/program/code/simGuiHudBase_vd2.cpp,preflight FAIL: data overlaps widened data of swapped vd1 and ri3; re-place data,
+hudb,0x51201c,92,HudMapView::onRemove,draft_same_shape,100,,,y,,recon/program/code/simGuiHudBase_vd2.cpp,same data-overlap blocker as onWake,
+hudb,0x512078,104,HudMapView::resetView,draft_same_shape,100,,,y,,recon/program/code/simGuiHudBase_vd2.cpp,same blocker; simGuiHudBase.cpp copy is 63.3%,
+hudb,0x5120e0,176,HudMapView::getMouseCursorTag,draft_same_shape,100,,,y,,recon/program/code/simGuiHudBase_vd2.cpp,same blocker; simGuiHudBase.cpp copy is 52.6%,
+hudb,0x5121bc,396,HudMapView::onMouseDown,unwritten,,,,,,,named in header only; fresh,
+hudb,0x512348,72,HudMapView::selectById,draft_diff,73.7,87.7,slot_frame,y,1,recon/program/code/simGuiHudBase.cpp,retail keeps stack argument in memory,
+hudb,0x512390,208,HudMapView::hitKind,draft_diff,57.8,84.4,shape,y,1,recon/program/code/simGuiHudBase.cpp,first-run draft,
+hudb,0x5125d8,316,HudMapView::getHelpTag,draft_diff,94.9,,register,y,1,recon/program/code/simGuiHudBase_m8q_helptag.cpp,-S REGISTERS-ONLY; no row in functional.csv,
+hudb,0x512a88,220,shutdown helper (esMain comments),unwritten,,,,,,,fresh,y
+hudb,0x512b94,1848,flushMapView (GUESS 0.2),unwritten,,,,,,,only extern-declared elsewhere; fresh,y
+hudb,0x5132cc,48,Vector<Icon> instance piece,unwritten,,,,,,,compiler template instance at file end,
+hudb,0x5132fc,28,Vector<Icon> ctor,unwritten,,,,,,,template instance,
+hudb,0x513318,156,Vector<Icon> instance piece,unwritten,,,,,,,template instance,
+hudb,0x5133b4,48,Vector<Icon*> instance piece,unwritten,,,,,,,template instance,
+hudb,0x5133e4,28,Vector<Icon*> ctor,unwritten,,,,,,,template instance,
+hudb,0x513400,152,Vector<Icon*> instance piece,unwritten,,,,,,,template instance,y
+hudb,0x513498,8,HudMapView Responder thunk,unwritten,,,,,,,C30,
+hudb,0x5134a0,8,HudMapView Responder thunk,unwritten,,,,,,,C30,
+hudb,0x5134a8,8,HudMapView Responder thunk,unwritten,,,,,,,C30,
+hudb,0x5134b0,8,HudMapView Responder thunk,unwritten,,,,,,,C30,
+hudb,0x5134b8,8,HudMapView Responder thunk,unwritten,,,,,,,C30,
+hudb,0x5137a4,508,HudMtrCtrl::HudMtrCtrl,draft_same_shape,100,,,y,,recon/program/code/simGuiHudMtrCtrl.cpp,"table label HudComboBox is wrong; C30 ctor, only with whole class",y
+hudm_a,0x513e70,192,HudMtrCtrl::hudSlot78,draft_diff,81.3,100,register,y,0,recon/program/code/simGuiHudMtrCtrl.cpp,REGISTERS-ONLY; report says functional but no functional.csv row,
+hudm_a,0x514680,36,,unwritten,,,,,,,no body in any draft; after Ctrl::read,y
+hudm_a,0x5146a4,48,Vector<int> dtor,unwritten,,,,,,,"template instance, hudmtr report: not written",
+hudm_a,0x5146d4,28,Vector<int> ctor,unwritten,,,,,,,"template instance, not written",
+hudm_a,0x5146f0,152,Vector<int> resize,unwritten,,,,,,,"template instance, not written",y
+hudm_a,0x514788,8,Ctrl slot 68 inline,unwritten,,,,,,,"inline flag getter, not written",
+hudm_a,0x514790,8,Responder thunk 1,unwritten,,,,,,,compiler thunk,
+hudm_a,0x514798,8,Responder thunk 2,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147a0,8,Responder thunk 3,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147a8,8,Responder thunk 4,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147b0,8,Responder thunk 5,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147b8,8,Responder thunk 6,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147c0,8,Responder thunk 7,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147c8,8,Responder thunk 8,unwritten,,,,,,,compiler thunk,
+hudm_a,0x5147d0,8,Responder thunk 9,unwritten,,,,,,,compiler thunk; 244 B block after it is swapped as helperSet_5147d8,
+hudm_a,0x5148cc,1188,HudMtrRadar::HudMtrRadar,draft_diff,78,90.7,register,y,15,recon/program/code/simGuiHudRadar.cpp,blockers.csv: sqrt operands; vtable and file-end block need the whole file,y
+hudm_a,0x515694,280,HudMtrRadar::makeRing,draft_diff,69.6,96.7,unknown,y,,recon/program/code/simGuiHudRadar.cpp,twin of makeArc,
+hudm_a,0x515a6c,280,HudMtrRadar::makeArc,draft_diff,69.6,96.7,unknown,y,,recon/program/code/simGuiHudRadar.cpp,twin of makeRing,
+hudm_a,0x515b84,252,HudMtrRadar::makeBars,draft_diff,97.6,97.6,shape,y,,recon/program/code/simGuiHudRadar.cpp,near,
+hudm_a,0x515c80,240,HudMtrRadar::makeGauge,draft_diff,97.5,97.5,shape,y,,recon/program/code/simGuiHudRadar.cpp,near,
+hudm_a,0x515d70,636,HudMtrRadar::makeWedge,draft_diff,99.5,99.5,shape,y,,recon/program/code/simGuiHudRadar.cpp,closest of the group,
+hudm_a,0x5162ac,1028,HudMtrRadar::drawSweep,draft_diff,79.3,86.6,unknown,y,,recon/program/code/simGuiHudRadar.cpp,,y
+hudm_a,0x5166b0,760,HudMtrRadar::drawRing,draft_diff,69.9,89.5,unknown,y,,recon/program/code/simGuiHudRadar.cpp,,
+hudm_a,0x5169a8,476,HudMtrRadar::drawArc,draft_diff,62.2,87.2,unknown,y,,recon/program/code/simGuiHudRadar.cpp,,
+hudm_a,0x517170,96,HudMtrRadar::distance,draft_diff,30,60,shape,y,,recon/program/code/simGuiHudRadar.cpp,compiled 76 B vs retail 96 B,
+hudm_a,0x5171d0,540,HudMtrRadar::drawBlip,draft_diff,81.9,89.5,register,y,,recon/program/code/simGuiHudRadar.cpp,,
+hudm_a,0x5173ec,760,HudMtrRadar::drawBlips,draft_diff,76.3,97.6,register,y,,recon/program/code/simGuiHudRadar.cpp,,
+hudm_a,0x517874,2552,HudMtrRadar::onRender,draft_diff,65.8,87.9,unknown,y,,recon/program/code/simGuiHudRadar.cpp,big,y
+hudm_a,0x518310,648,HudMtrRadar::onAdd,draft_diff,90.9,99.3,register,y,,recon/program/code/simGuiHudRadar.cpp,,
+hudm_a,0x518650,2716,drawTicks,draft_diff,57,99,register,y,,recon/program/code/simGuiHudRadar.cpp,"verifier: try_func drawTicks: DIFF 57.0% (survey 57, same); strict ok. Not re-run with -S | free function, lenient near-exact",y
+hudm_a,0x5190ec,296,RadarConsts array ctor group,unwritten,,,,,,,"no symbol in draft object; static ctor group, needs whole file",y
+hudm_a,0x519214,8,Responder thunk 1,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51921c,8,Responder thunk 2,unwritten,,,,,,,compiler thunk,
+hudm_a,0x519224,8,Responder thunk 3,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51922c,8,Responder thunk 4,unwritten,,,,,,,compiler thunk,
+hudm_a,0x519234,8,Responder thunk 5,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51923c,8,Responder thunk 6,unwritten,,,,,,,compiler thunk,
+hudm_a,0x519244,8,Responder thunk 7,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51924c,8,Responder thunk 8,unwritten,,,,,,,compiler thunk,
+hudm_a,0x519254,8,Responder thunk 9,unwritten,,,,,,,compiler thunk,
+hudm_a,0x519350,648,HudMtrShields::HudMtrShields,draft_diff,94.3,94.3,shape,y,,recon/program/code/simGuiHudShields.cpp,second_tier.csv lists it exact (645 B): stale,
+hudm_a,0x519fc0,272,HudMtrShields::tickHighlight,draft_diff,79.1,97.3,register,y,,recon/program/code/simGuiHudShields.cpp,blockers.csv row,
+hudm_a,0x51a4e8,924,HudMtrShields::makeLabels,draft_same_shape,100,,,y,,recon/program/code/simGuiHudShields.cpp,p3 swap parked: data shifts 4 B (drawGauge literal of unswapped file); second tier,
+hudm_a,0x51a884,264,HudMtrShields::drawLabels,draft_diff,81.6,98.3,register,y,,recon/program/code/simGuiHudShields.cpp,blockers.csv row,
+hudm_a,0x51ad48,84,ShieldConsts array ctor,unwritten,,,,,,,"static ctor group, needs whole file",
+hudm_a,0x51ad9c,8,Responder thunk 1,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51ada4,8,Responder thunk 2,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51adac,8,Responder thunk 3,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51adb4,8,Responder thunk 4,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51adbc,8,Responder thunk 5,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51adc4,8,Responder thunk 6,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51adcc,8,Responder thunk 7,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51add4,8,Responder thunk 8,unwritten,,,,,,,compiler thunk,
+hudm_a,0x51addc,8,Responder thunk 9,unwritten,,,,,,,compiler thunk (text scan wrongly says AimRet draft),
+hudm_a,0x51aed8,400,HudMtrAimReticle::HudMtrAimReticle,draft_same_shape,100,,,y,,recon/program/code/simGuiHudAimRet.cpp,exact; vtable and file-end block need whole file; second tier,
+hudm_a,0x51b0e0,1380,HudMtrAimReticle::onRender,draft_diff,59.9,87.9,unknown,y,,recon/program/code/simGuiHudAimRet.cpp,,y
+hudm_a,0x51b644,468,HudMtrAimReticle::centre,draft_diff,95.9,98.2,register,y,,recon/program/code/simGuiHudAimRet.cpp,,
+hudm_a,0x51b85c,3096,HudMtrAimReticle::drawLead,draft_diff,53.5,82.8,unknown,y,,recon/program/code/simGuiHudAimRet.cpp,big; bf_hudmtr_a_2026-12-03.md,y
+hudm_b,0x51c474,1500,HudMtrAimReticle::drawMarkers,draft_diff,43.1,81.4,shape,y,,recon/program/code/simGuiHudAimRet.cpp,"first draft, never iterated (aimret run); identical copy in simGuiHudMtr_va1.draft.cpp; blockers: AimReticle whole file",y
+hudm_b,0x51ca50,2520,HudMtrAimReticle::drawContacts,draft_diff,33.1,63.5,shape,y,,recon/program/code/simGuiHudAimRet.cpp,"records say NOT WORKED; draft exists, -S 63.5 equals the recorded figure",y
+hudm_b,0x51d428,5256,HudMtrAimReticle::drawNavPoint,draft_diff,21.6,41,shape,y,,recon/program/code/simGuiHudAimRet_drawNavPoint.draft.cpp,a quarter written (class_runs); needs ESNavMarker stand-in W-023,y
+hudm_b,0x51e8b0,2096,HudMtrAimReticle::targetBox,draft_diff,23.7,78.2,slot_frame,y,,recon/program/code/simGuiHudAimRet.cpp,"retail spills corner chain through a Point3F temp, frame 0x120 vs 0x154 (blockers.csv, stop rule)",y
+hudm_b,0x51f69c,388,HudMtrAimReticle::loadMode,draft_diff,63.3,98.9,register,y,,recon/program/code/simGuiHudAimRet.cpp,"strict low, -S 98.9; first draft; recorded 98.9 is the -S figure",
+hudm_b,0x51f95c,20,element ctor of mode records,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f970,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f978,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",y
+hudm_b,0x51f980,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f988,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f990,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f998,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f9a0,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f9a8,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f9b0,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51f9b8,8,AimReticle Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x51fab4,348,HudMtrWeapDisplay::HudMtrWeapDisplay (ctor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHudWeapDisp.cpp,ctor emits vtable/thunks: goes in only with the whole class (C30); whole file blocked by onPreRender and render,
+hudm_b,0x51fd94,276,HudMtrWeapDisplay::onPreRender,draft_diff,69.9,80.8,register,y,,recon/program/code/simGuiHudWeapDisp.cpp,"retail keeps target->systems in ebx, x extent into stack temp before y; recorded 86.5/87.5 not reproduced",
+hudm_b,0x51fea8,3676,HudMtrWeapDisplay::onRender,draft_diff,48,83.8,shape,y,,recon/program/code/simGuiHudWeapDisp_p1_vb1.cpp,3676 B draft from bf_hudmtr_b run; not iterated,y
+hudm_b,0x520d04,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d0c,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d14,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d1c,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d24,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d2c,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d34,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d3c,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520d44,8,WeapDisplay Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x520e40,444,HudMtrDamage::HudMtrDamage (ctor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHudDamage.cpp,"exact, row in second_tier.csv; vtable/file-end block (C30), whole Damage file needs renderShape",
+hudm_b,0x521794,5000,HudMtrDamage::renderShape,draft_diff,99.4,,register,y,,recon/program/code/simGuiHudDamage_p1_vb1.cpp,"strict 99.4 vs -S REGISTERS-ONLY (draft in simGuiHudDamage.cpp is 52.9 strict, 99.0 -S); bf_hudmtr_b says functional but no row in functional.csv",y
+hudm_b,0x5232dc,12,Damage static ctor (hudPoints),unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5232e8,16,Damage static dtor (hudPoints),unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5232f8,4,HudDamageConsts empty element ctor,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5232fc,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x523304,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52330c,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x523314,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52331c,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x523324,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52332c,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x523334,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52333c,8,Damage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x523a30,244,HudMtrIntDamage::HudMtrIntDamage (ctor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHud.cpp,ctor C30 (class_runs hudMtrCtrl_p1 row); needs whole IntDamage class,
+hudm_b,0x523b24,456,HudMtrIntDamage::onAdd,draft_diff,96.5,98.6,register,y,,recon/program/code/hudMtrCtrl_p1.cpp,also in simGuiHud.cpp with same figures; b_hudmtrctrl run,
+hudm_b,0x524008,416,HudMtrIntDamage::onRender,draft_diff,88,96,register,y,,recon/program/code/hudMtrCtrl2_p1.cpp,permuter best -S 96.0 per mtrctrl2 report,
+hudm_b,0x5244c4,4,IntDamage empty virtual,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244c8,4,IntDamage empty slot 36,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244cc,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244d4,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244dc,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244e4,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244ec,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244f4,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5244fc,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x524504,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52450c,8,IntDamage Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x5246b8,380,HudMtrChatRecieve::HudMtrChatRecieve (ctor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHudChat.cpp,"ctor emits vtable/thunks (C30); whole Chat+SelectPopUp file blocked by processEvent, SelectPopUp onAdd and hudSlot65",
+hudm_b,0x525230,216,HudMtrChatRecieve::processEvent,draft_diff,74.8,84.6,register,y,,recon/program/code/simGuiHudChat_x1.cpp,intdmg2: message in edx/cl vs retail eax/dl; 4 spellings did not move it,
+hudm_b,0x525308,4,Chat compiler stub (end of processEvent block),unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52530c,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525314,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52531c,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525324,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52532c,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525334,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52533c,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525344,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x52534c,8,Chat Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525354,240,HudMtrSelectPopUp::HudMtrSelectPopUp (ctor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHudChat.cpp,ctor C30 vtable; part of the unswapped Chat+PopUp file,
+hudm_b,0x525444,264,HudMtrSelectPopUp::onAdd,draft_diff,84.6,,register,y,,recon/program/code/simGuiHudChat.cpp,"-S REGISTERS-ONLY; compiled 260 B vs retail 262 B (2 B size differs); b_hudchat says not worked, a draft exists",
+hudm_b,0x525940,296,HudMtrSelectPopUp::hudSlot65,draft_diff,95.3,97.6,register,y,,recon/program/code/simGuiHudChat.cpp,retail loads objectList[i] once into edx; simGuiHud2.cpp variant is 82.5 strict,
+hudm_b,0x525a70,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525a78,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525a80,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525a88,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525a90,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525a98,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525aa0,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525aa8,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525ab0,8,PopUp Responder thunk,unwritten,,,,,,,"compiler output, C30 class vtable",
+hudm_b,0x525bac,288,HudMtrTimer::HudMtrTimer (ctor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHudTimer.cpp,ctor C30; whole Timer file needs onAdd (class_runs) and the end block,
+hudm_b,0x525ccc,144,HudMtrTimer::~HudMtrTimer (dtor),draft_same_shape,100,,none,y,,recon/program/code/simGuiHudTimer.cpp,"exact; dtor emitted with the vtable (C30), file-only",
+hudm_b,0x525d5c,304,HudMtrTimer::onAdd,draft_diff,97.9,97.9,register,y,,recon/program/code/simGuiHudTimer.cpp,"strict 97.9 and -S REGISTERS-ONLY; y2 register order, 16 variants v1-v16 in tools_hudtimer; blockers.csv still lists showText too (stale)",
+hudm_b,0x525e8c,60,HudMtrTimer::clearDisplay,draft_same_shape,100,,none,y,,recon/program/code/simGuiHudTimer.cpp,exact; no partial file placed (neighbours onAdd/ctor not in); check literals before a part,
+hudm_b,0x5269a8,8,TaggedClass<HudTimerEvent> tag getter,unwritten,,,,,,,"8 B function loading the tag record address (0x6df10c); compiler output of simGuiHudTimer.cpp, no body in any file (named only in Timer_p3 comment)",
+hudm_b,0x526b28,104,HudTimerEvent end block: static init of timer slot array,not_code,,,,,,recon/program/code/simGuiHudTimer.cpp,communal end block (not_class_runs.csv); hudtimer report: comes only with the whole file,y
+hudm_b,0x526b90,24,HudTimerSlot array dtor,not_code,,,,,,recon/program/code/simGuiHudTimer.cpp,part of the compiler end block,
+hudm_b,0x526ba8,112,TaggedClass<HudTimerEvent> ctor/dtor,not_code,,,,,,recon/program/code/simGuiHudTimerEvent.cpp,part of the compiler end block,
+hudm_b,0x526c18,92,HudTimerEvent::create,not_code,,,,,,recon/program/code/simGuiHudTimer.cpp,part of the compiler end block,
+hudm_b,0x526c74,28,TaggedClass<HudTimerEvent> vfunc 1,not_code,,,,,,,part of the compiler end block,
+hudm_b,0x526c90,8,TaggedClass<HudTimerEvent> vfunc 2,not_code,,,,,,,part of the compiler end block,
+hudm_b,0x526c98,4,HudMtrTimer/Command empty function (end block),not_code,,,,,,recon/program/code/simGuiHudTimer.cpp,4 B tail of the end block,
+deleg,0x530e6c,8,,unwritten,,,,,,recon/program/code/recruitDelegate.cpp,8 B Responder thunk emitted by C30 with the RecruitDelegate ctor,
+deleg,0x530f68,100,compareNames,draft_broken,,,,y,,recon/program/code/hostDelegate.cpp,"NO-SYMBOL: static comparator is not emitted; swaps line hostDelegate_z2 parked, code 100 B short (blockers.csv row 100)",
+deleg,0x530fcc,48,SimGui::HostDelegate::HostDelegate,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,"exact, not in relink: the head needs compareNames and the helper set; no active part covers it",
+deleg,0x530ffc,92,SimGui::HostDelegate::getVisiblePageTab,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,"exact; part x1 not swapped, data ownership (prev_ buffer vs literals)",
+deleg,0x531058,80,SimGui::HostDelegate::showPage,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; part x1 not swapped,
+deleg,0x5310a8,104,SimGui::HostDelegate::focusEdit,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; part x1 not swapped,
+deleg,0x531650,676,SimGui::HostDelegate::startServer,draft_diff,97.9,97.9,register,y,,recon/program/code/hostDelegate.cpp,"REGISTERS-ONLY under -S; functional candidate, not in functional.csv",
+deleg,0x5318f4,164,SimGui::HostDelegate::loadMissionList,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,"exact; x1c not swapped, data placement",
+deleg,0x531998,24,SimGui::HostDelegate::resetMissionCycling,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; x1c not swapped,
+deleg,0x5319b0,564,SimGui::HostDelegate::buildVehicleButtons,draft_diff,97.5,97.5,unknown,y,,recon/program/code/hostDelegate.cpp,uses compareNames (static),
+deleg,0x531be4,524,SimGui::HostDelegate::buildWeaponButtons,draft_diff,69.2,94.4,unknown,y,,recon/program/code/hostDelegate.cpp,,
+deleg,0x531df0,2932,SimGui::HostDelegate::buildItemButtons,draft_diff,99.6,99.6,unknown,y,,recon/program/code/hostDelegate.cpp,"largest Host draft, close",y
+deleg,0x532ae4,332,SimGui::HostDelegate::fillTransportCombo,draft_diff,68.8,97.2,unknown,y,,recon/program/code/hostDelegate.cpp,z1/zb swapped around it,
+deleg,0x533084,156,SimGui::HostDelegate::fillGameTypeCombo,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; zc/x1d: literals 0x6e2aae not contiguous with prev_ buffer 0x6e234c (blockers.csv row 101),
+deleg,0x533120,160,SimGui::HostDelegate::updatePreview,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; same data-ownership block as fillGameTypeCombo,
+deleg,0x5331c0,780,SimGui::HostDelegate::updateControls,draft_diff,89,92.1,unknown,y,,recon/program/code/hostDelegate.cpp,,
+deleg,0x5339d4,516,SimGui::HostDelegate::onMissionChanged,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,"exact; x1e not swapped, data windows conflict with zd",
+deleg,0x533bd8,168,SimGui::HostDelegate::onNewContentControl,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; x1e not swapped,
+deleg,0x533c80,76,SimGui::HostDelegate::onAdd,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; x1e not swapped,
+deleg,0x533ccc,44,SimGui::HostDelegate::saveServerPrefs,draft_same_shape,100,,,y,,recon/program/code/hostDelegate.cpp,exact; x1e not swapped,
+deleg,0x533cf8,1988,SimGui::HostDelegate::loadSettings,draft_diff,77.7,86.3,unknown,y,,recon/program/code/hostDelegate.cpp,,y
+deleg,0x5344bc,2184,SimGui::HostDelegate::validate,draft_diff,63.6,92.9,unknown,y,,recon/program/code/hostDelegate.cpp,,y
+deleg,0x534d44,132,SimGui::HostDelegate::parseNumber,draft_diff,60.9,76.5,unknown,y,,recon/program/code/hostDelegate.cpp,,
+deleg,0x534dc8,48,SimGui::HostDelegate::isNumber,draft_diff,72.7,90.9,unknown,y,,recon/program/code/hostDelegate.cpp,,
+deleg,0x535314,48,,unwritten,,,,,,,"Vector<{id,name}> dtor instance, compiler-made",
+deleg,0x535344,28,,unwritten,,,,,,,"Vector<{id,name}> ctor instance, compiler-made",
+deleg,0x535360,152,,unwritten,,,,,,,"Vector<{id,name}> resize instance, compiler-made",y
+deleg,0x53bc08,1128,SimGui::WaitRoomDelegate::onMessage,draft_diff,99.5,99.8,register,y,,recon/program/code/waitRoomDelegate.cpp,5 B short (a local kept in ebp); at its stop rule; gates the exact 0x53c0c0-0x53c55c group,
+deleg,0x53c0c0,324,SimGui::WaitRoomDelegate::fireMissionEnd,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,"exact; no part: the literal pool follows onMessage literals, so onMessage must be exact first",
+deleg,0x53c204,764,SimGui::WaitRoomDelegate::updateButtons,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,exact; same onMessage gate,
+deleg,0x53c500,92,SimGui::WaitRoomDelegate::getVisibleTabMessage,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,exact; same onMessage gate,
+deleg,0x53c55c,412,SimGui::WaitRoomDelegate::showTab,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,exact; same onMessage gate,
+deleg,0x53c6f8,316,SimGui::WaitRoomDelegate::preRender,draft_diff,99.5,99.5,register,y,,recon/program/code/waitRoomDelegate.cpp,"retail has an xor ecx,ecx before the byte argument; stop rule per wd_waitroom",
+deleg,0x53cd00,3784,SimGui::WaitRoomDelegate::buildLists,draft_diff,51.2,93.5,unknown,y,,recon/program/code/waitRoomDelegate.cpp,the one big function of the range; wd_waitroom lists it as not worked (cap),y
+deleg,0x53dcf4,296,SimGui::appendRow,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,exact; not covered by swapped p3 (53dbc8) or x3 (53def4); needs a part and a data check,
+deleg,0x53de84,112,SimGui::WaitRoomDelegate::setButtonsEnabled,draft_diff,87.1,87.1,register,y,,recon/program/code/waitRoomDelegate.cpp,"REGISTERS-ONLY under -S; functional candidate, not in functional.csv",
+deleg,0x53e4fc,256,SimGui::WaitRoomDelegate::onDialogPush,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,exact; no active line covers 53e4fc-53e860 (p6 ends at 53e4fc),
+deleg,0x53e5fc,612,SimGui::WaitRoomDelegate::onDialogPop,draft_same_shape,100,,,y,,recon/program/code/waitRoomDelegate.cpp,"exact; same, no active part for 53e4fc-53e860",
+deleg,0x53e860,48,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<char> instance, compiler-made (waitdel report)",
+deleg,0x53e890,28,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<char> instance, compiler-made",
+deleg,0x53e8ac,32,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<char> instance, compiler-made",
+deleg,0x53e8cc,148,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<char> instance, compiler-made",y
+deleg,0x53e960,48,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<ListEntry> instance, compiler-made",
+deleg,0x53e990,28,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<ListEntry> instance, compiler-made",
+deleg,0x53e9ac,156,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"Vector<ListEntry> instance, compiler-made",y
+deleg,0x53ea48,8,,unwritten,,,,,,recon/program/code/waitRoomDelegate.cpp,"8 B Responder thunk, compiler-made with the vtable",
+deleg,0x53ea50,56,SimGui::RecPlayerDelegate::RecPlayerDelegate,unwritten,,,,y,,recon/program/code/recPlayerDelegate.cpp,"declared in recPlayerDelegate.cpp, no body; fresh write, shape like the RecruitDelegate ctor",
+debrief,0x5424e4,112,SimGui::DebriefDelegate::DebriefDelegate,draft_same_shape,100,,,y,,recon/program/code/debriefDelegate.cpp,"C30: emits vtable and thunk 0x546e24, must be swapped with the file tail; 109 B of code",y
+debrief,0x542738,1796,SimGui::DebriefDelegate::buildScreen (guess),unwritten,,,,y,0,recon/program/code/debriefDelegate_buildScreen.draft.cpp,"draft body empty (NO-SYMBOL); campaign inventory reconcile; needs Campaign members +0x14,+0xd414,+0xe944,+0xed54,+0xfe7c in a header; fresh write after that",y
+debrief,0x542e3c,624,SimGui::DebriefDelegate::onAdd,draft_same_shape,100,,,y,,recon/program/code/debriefDelegate_p3.cpp,not in relink: p3 data starts mid-dword and shares a literal dword with 0x543478; 5 data bytes differ; swap with 0x543478 as one run,y
+debrief,0x543478,14764,DebriefDelegate slot 29 (Delegate_vfunc_29),unwritten,,,,y,,,no draft exists anywhere (scan 'draft' is wrong); giant screen-building vtable slot; fresh but whole-only,y

@@ -1,1 +1,16 @@
 *.obj
+__pycache__/
+*.pyc
+# Listings of retail code (address + mnemonic lines) stay out of this public branch (owner, 2026-12-05; plan review question 8).
+# They are regenerated (scripts/retdis.py START END, scripts/gfn.py) and belong under work/; check: scripts/probes/listing_scan.py.
+program/tools_*/*.dis
+program/tools_*/*.asm
+program/tools_joindel/jd_dis.txt
+program/tools_shield/ret_dis.txt
+program/tools_shield/asm_b.txt
+program/tools_ircchat/all.txt
+program/tools_ircchat/vf23.txt
+program/tools_we_vcc/cvs.txt
+program/tools_aiman12/a890.txt
+program/tools_hercplugin3/strs.txt
+program/tools_metercheckbo/be7c.txt
