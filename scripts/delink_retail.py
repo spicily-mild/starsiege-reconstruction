@@ -216,6 +216,9 @@ def prep_swap(sobj, pl):
                     f2, _ = obj_externs.resolve(sobj, dict(pl, **{n: a}), pe)   # the candidate place (2026-11-18: @TS@RenderItem@3, zero outside its
                     for m_, v_ in f2.items():                            # fixups, "matched" the first 20 B of SimCollideable's 192 B vtable after
                         if len(v_) > 1 or (m_ in KNOWN and KNOWN[m_] not in v_) or (len(found.get(m_, ())) == 1 and v_ != found[m_]): return False
+                        if any(KNOWN_AT.get(x_) not in (None, m_) for x_ in v_):
+                            print('KNOWNAT-REFUSE %s: %s at %#x: its target %s is %s' % (os.path.basename(sobj), n, a, m_, [KNOWN_AT.get(x_) for x_ in v_])); return False   # 184th (2026-12-05): the target is another name's known
+                        # address (hudMtrCtrl_p1: VectorPtr<void*>::front, `call begin; ret`, matched the `call HudMtrCtrl::onRemove; ret` at 0x523cec)
                     return True                                          # esfObjectPersTags; the tail became an unreferenced block the linker dropped)
                 hits = []
                 for n, (bb, mm) in cb_.items():
@@ -393,6 +396,8 @@ if len(swap_args) > 1:
             for n, v in _oe.resolve(o, {k_: a_ for k_, a_ in pl.items() if a_}, pe)[0].items(): _all[n] |= v
         except Exception: pass
     KNOWN = {n: min(v) for n, v in _all.items() if len(v) == 1}
+KNOWN_AT = {}                                                           # address -> the one name the swaps' fixups know there (several: none)
+for n_, a_ in KNOWN.items(): KNOWN_AT[a_] = n_ if a_ not in KNOWN_AT else None
 # A pinned communal's retail address is known too (165th: guiPersTags' copy of @$xt$8SimEvent, referenced by no swap's fixup, matched by bytes
 # at 0x4c9d18, another descriptor's place, while retail's is 0x4079bc): the byte fill must not place a pinned name anywhere else.
 if os.path.exists(ROOT + '/tools/communal_pins.txt'):

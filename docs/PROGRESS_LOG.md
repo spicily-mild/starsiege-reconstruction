@@ -7474,3 +7474,19 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   (cast target is PlayerManager 0x425458, not the NetStats stand-in: fixed, 95.2%), getUpdatePriority, simCameraEasy 0x409dac (cmp mem),
   WaitRoom preRender (xor ecx,ecx: sendPlayerInfo's 3rd parameter type, header request, not measured), nearestEnemy, AimReticle centre
   97.8%, shapeFlagsChanged 97.8%.
+
+## 2026-12-05 (184th): Next item 5, placing the exact functions of the 183rd blockers rows (lead alone: three placements, one swaps list)
+- Tank::loadSoundAnimEvents 0x43080c appended to tank_p1e (`part_move.py`, swaps `430674 6b90d3`): its literal "Herc.sae" (retail Tank
+  loads the Herc file: 0x6b90d3) starts mid-dword after tank_p1g's pool (DATAEND=6b90d0); the MIDDW head borrows "ra\0".
+- HudMtrIntDamage::onAdd 0x523b24 swapped alone as hudMtrCtrl_p1 (`523b24 6debc4 DATAEND=6debe4`): the stand-in copyStatusIds 0x4622f8
+  is Damage::collectMainIds (exact in esDamage_p1; the vehicle's +0x234 is its Damage), called through a cast in the part; retail's pool
+  at 0x6debc4 is `.sae .dtb .dtf "Internals Status:"` (grdBlock.h, grdFile.h included after simGuiHud.h, C38); simGui2 borrows 0x6debe4.
+- Delinker rule (scripts/delink_retail.py `KNOWN_AT`, prep.log line `KNOWNAT-REFUSE`): a communal located only by its bytes is refused
+  when a fixup target read at the candidate is an address the swaps' fixups know under another name. hudMtrCtrl_p1's unreferenced
+  VectorPtr<void*>::front/back (`call begin; ret`, 6 B) had "matched" 0x523cec, simGuiHud_p8's `call HudMtrCtrl::onRemove; ret`. Gate:
+  the full prep refuses 27 matches, all in hudMtrCtrl_p1; relink ALL CHECKS PASSED, 1,349 files.
+- Not placed: Herc::loadSoundAnimEvents 0x49c2e0 into herc_p1e (data 0x6c7abf, preflight PASS): the relink failed (10 unresolved Herc
+  virtuals, +320 B data): herc_qc (Herc ctor, references @Herc@3) laid out its own vtable copy once herc_p1e's data ended on the vtable
+  head 0x6c7ac8. Reverted; blockers.csv row.
+- Headline (status table): 72.619% -> 72.626% (2,014,668 -> 2,014,860 B, +192 B; the status table counts less than the 691 B of the two
+  functions: not looked into).

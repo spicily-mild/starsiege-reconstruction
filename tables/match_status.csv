@@ -364,8 +364,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40e990,,class:SimDamageEvent,16,matching,100.0,0,,integration-relink,0
 0x40e9a0,,class:SimDamageEvent,40,matching,100.0,0,,integration-relink,0
 0x40e9c8,,class:SimDamageEvent,48,matching,100.0,0,,integration-relink,0
-0x40e9f8,,class:SimDamageEvent,68,matching,100.0,0,,integration-relink,0
-0x40ea3c,,class:SimDamageEvent,36,matching,100.0,0,,integration-relink,0
+0x40e9f8,,class:SimDamageEvent,68,unstarted,,0,,,0
+0x40ea3c,,class:SimDamageEvent,36,unstarted,,0,,,0
 0x40ea60,,class:SimDamageEvent,24,matching,100.0,0,,integration-relink,0
 0x40ea78,,class:SimDamageEvent,40,matching,100.0,0,,integration-relink,0
 0x40eaa0,,class:SimDamageEvent,28,matching,100.0,0,,integration-relink,0
@@ -886,7 +886,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42d8b8,,class:Redbook,8,matching,100.0,0,,integration-relink,0
 0x42d8c0,,class:Redbook,32,matching,100.0,0,,integration-relink,0
 0x42d8e0,,class:Redbook,16,matching,100.0,0,,integration-relink,0
-0x42d8f0,,class:Redbook,20,matching,100.0,0,,integration-relink,0
+0x42d8f0,,class:Redbook,20,unstarted,,0,,,0
 0x42d904,,class:Redbook,104,unstarted,,0,,,0
 0x42d96c,,class:LocalNavigationTimedOutEvent,28,unstarted,,0,,,0
 0x42d988,,class:LocalNavigationTimedOutEvent,100,unstarted,,0,,,0
@@ -949,7 +949,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x430330,,class:Tank,836,unstarted,,0,,,0
 0x430674,,class:Tank,188,matching,100.0,0,,integration-relink,0
 0x430730,,class:Tank,220,matching,100.0,0,,integration-relink,0
-0x43080c,,class:Tank,240,unstarted,,0,,,0
+0x43080c,,class:Tank,240,matching,100.0,0,,integration-relink,0
 0x4308fc,,class:Tank,28,matching,100.0,0,,integration-relink,0
 0x430918,Tank::Vehicle_vfunc_69,class:Tank,40,matching,100.0,0,,integration-relink,0
 0x430940,Tank::Vehicle_vfunc_70,class:Tank,128,matching,100.0,0,,integration-relink,0
@@ -6462,7 +6462,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x523a08,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,12,matching,100.0,0,,integration-relink,0
 0x523a14,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,28,matching,100.0,0,,integration-relink,0
 0x523a30,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,244,unstarted,,0,,,0
-0x523b24,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,456,unstarted,,0,,,0
+0x523b24,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,456,matching,100.0,0,,integration-relink,0
 0x523cec,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,8,matching,100.0,0,,integration-relink,0
 0x523cf4,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,8,matching,100.0,0,,integration-relink,0
 0x523cfc,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,8,matching,100.0,0,,integration-relink,0
@@ -7660,10 +7660,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5532fc,,?gap,152,matching,100.0,0,,integration-relink,0
 0x553394,,?gap,48,matching,100.0,0,,integration-relink,0
 0x5533c4,,?gap,28,matching,100.0,0,,integration-relink,0
-0x5533e0,,?gap,152,matching,100.0,0,,integration-relink,0
-0x553478,,?gap,48,matching,100.0,0,,integration-relink,0
-0x5534a8,,?gap,28,matching,100.0,0,,integration-relink,0
-0x5534c4,,?gap,152,matching,100.0,0,,integration-relink,0
+0x5533e0,,?gap,152,unstarted,,0,,,0
+0x553478,,?gap,48,unstarted,,0,,,0
+0x5534a8,,?gap,28,unstarted,,0,,,0
+0x5534c4,,?gap,152,unstarted,,0,,,0
 0x55355c,,?gap,24,matching,100.0,0,,integration-relink,0
 0x553574,,?gap,8,matching,100.0,0,,integration-relink,0
 0x55357c,,?gap,16,matching,100.0,0,,integration-relink,0
