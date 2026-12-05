@@ -1,15 +1,15 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-05, 179th): 72.342% (+4,452 B in 2 waves): wave 4 (0.74 B/kunit) Herc float file 2 (11 functions) and GuiPauseCtrl; wave 5 wf_d7a9b852-c68 (2.63 B/kunit) Herc float file 3 hercf_w11_p1 (8 functions, 1,648 B) and TheTeamDelegate whole (412 B). 0x49f208, 0x4bd928 functional. Herc file 2 left: 0x49f1b8 69%, 0x49f33c 98.9% (struct return), 0x49f438 98.5% -S, 0x4a02c4/0x4a06f4 unwritten. Idle.**
+**State (2026-12-05, 179th): 72.347% (+4,592 B): waves 4-5 (Herc float files 2-3, GuiPauseCtrl, TheTeamDelegate); headers agent (Sonnet, 34 requests): H-038/053/058/059/060 done, Herc 0x49f33c exact and in (hercf_w10_p4). Header need met for Herc 0x49cd10, 0x49eb08 (unwritten; Peer1fc to define), Tank 0x42e37c 99.7% (data after code). Herc file 2 left: 0x49f1b8 69%, 0x49f438 98.5% -S, 0x4a02c4/0x4a06f4. Idle.**
 **Skill to load:** `starsiege-only` with `parallel-run` §7 (item 3: Herc float files 2-3 0x49efbc-0x4a1b08, one Herc item per wave, beside a non-Herc item); item 4 (`headers` agent) for H-058, H-059 and the w7/w8 requests.
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000), then push both (handoff step 7). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1339 active, 12 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-05 12:18, 1340 swapped files): PASS, identical outside .reloc
-- from source: 1340 files: 2005432 B = 72.28% of game code, 288463 B = 68.87% of game data from source
-- status table: functions: functional 48, lib 701, matching 12893, unstarted 2424
-- status table: BYTES matching: 2006960 of 2774280 reconstructable (72.342%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1340 active, 12 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-05 12:42, 1341 swapped files): PASS, identical outside .reloc
+- from source: 1341 files: 2005569 B = 72.29% of game code, 288463 B = 68.87% of game data from source
+- status table: functions: functional 48, lib 701, matching 12894, unstarted 2423
+- status table: BYTES matching: 2007100 of 2774280 reconstructable (72.347%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-05): recon files 89 functions, 23494 B; twins (same shape) 13 functions, 508 B
 - compile coverage: 307 of 372 Tribes files compile
