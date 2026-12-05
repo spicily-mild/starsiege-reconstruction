@@ -2,6 +2,8 @@
 // flags5d8 bit 1 set, Damage::dump(con, vehicle->manager) on the Vehicle +0x234 object (esDamage.h Damage::dump, 0x463648).
 // fc_dump: called through a STAND-IN free function (register convention eax=this, edx=con, ecx=mgr = Damage::dump 0x463648; the mangled name is wrong until the
 // header request 'vehicle_p.h Damage view: add void dump(CMDConsole *, SimManager *)' is done). WAS: NOT CALLED YET: vehicle_p.h's struct Damage/ESDamage has no dump and esDamage.h's Damage clashes with it; SimObject::manager is private: header request.
+// fearcc5_A: what retail has and we lack is a frame slot for *it ([ebp-0x15c]); ours keeps it in ebx. Tried (no change): veh declared outside the loop / at switch scope,
+// SimObject *o = *it (kept in eax, not stored), a static by-value helper VehCast::of(SimObject *), assignment form as in editWG. Stop rule.
 {
    extern void dmg_dump(Damage *d, CMDConsole *c, SimManager *m);   // STAND-IN 0x463648
    for (SimSetIterator it(manager); *it; ++it)

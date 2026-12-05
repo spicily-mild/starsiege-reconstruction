@@ -34,6 +34,7 @@ if (argc != 7)
    pos.x += atof(argv[2]);
    pos.y += atof(argv[3]);
    pos.z += atof(argv[4]);
-   ssRadiusDamage(&pos, Point3F(0.0f, 0.0f, 0.0f), ssDamageTable, atof(argv[5]), 1000.0f, &ev, -1, manager);
+   float radius = atof(argv[5]);
+   ssRadiusDamage(&pos, Point3F(0.0f, 0.0f, 0.0f), ssDamageTable, radius, 1000.0f, &ev, -1, manager);
 }
 break;

@@ -8,7 +8,8 @@ if (argc != 3)
 {
    int lo = atoi(argv[1]);
    int hi = atoi(argv[2]) + 1;
-   int r = rand.getInt(lo, max(hi, lo));
+   int m = max(hi, lo);
+   int r = rand.getInt(lo, m);
    sprintf((char *)this + 0xe, "%d", r);
 }
 return (char *)this + 0xe;

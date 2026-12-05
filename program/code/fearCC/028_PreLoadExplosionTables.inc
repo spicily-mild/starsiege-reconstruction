@@ -2,7 +2,8 @@
 // client manager's three tables (vtable slot 0x4c = onPreLoad) and SmokePuff::preLoad to register what they need
 {
    extern void smokePuffPreLoad(SimPreLoadManager *pm);   // STAND-IN for SmokePuff::preLoad (header request: include smokePuff_p.h here)
-   SimPreLoadManager *pre = dynamic_cast<SimPreLoadManager *>(serverManager->findObject(0x30));
+   SimManager *sm = serverManager;   // GUESS: retail copies serverManager to a slot ([ebp-0x148]) before findObject
+   SimPreLoadManager *pre = dynamic_cast<SimPreLoadManager *>(sm->findObject(0x30));
    if (pre)
    {
       if (clientManager)

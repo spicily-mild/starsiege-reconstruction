@@ -8,7 +8,8 @@ if (argc != 3)
 {
    float lo = atof(argv[1]);
    float hi = atof(argv[2]);
-   float r = rand.getFloat(lo, max(hi, lo + 0.001f));
+   float m = max(hi, lo + 0.001f);
+   float r = rand.getFloat(lo, m);
    sprintf((char *)this + 0xe, "%f", r);
 }
 return (char *)this + 0xe;
