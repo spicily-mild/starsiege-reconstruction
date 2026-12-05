@@ -38,6 +38,7 @@ public:
    void sort();                             // 0x4e47d0, slot 66
    virtual void onPreRender();              // 0x4e4820, slot 43 (empty)
    void onRenderCell(GFXSurface *sfc, int col, Point2I pos, int row);   // 0x4e4824, slot 72
+   DECLARE_PERSISTENT(GuiPlayerList);       // getClass, slot 5 = 0x4c59fc (guiPersTags.cpp; vtable 0x6d7e80 + 0x14 = 0x6d7e94, pertag3 165th)
 };
 
 class GuiPlayerScrollList : public GuiFancyScrollList

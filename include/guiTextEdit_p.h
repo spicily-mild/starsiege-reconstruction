@@ -56,7 +56,7 @@ public:
    virtual void onKeyDown(const Event &event);    // slot 59, 0x4e2fb0
    virtual bool becomeFirstResponder();           // slot 61, 0x4e3984
    virtual void vfunc_68(Entry &entry);           // slot 66, 0x4e2d84 (GUESS name freeEntry: deletes entry.text; guiIRCListBox.h has it without the argument)
-   virtual void vfunc_69();                       // slot 67, 0x4e2f90 (GUESS name)
+   virtual void onKeyRepeat(const Event &event);  // slot 67, 0x4e2f90 (169th: was vfunc_69; the Responder thunk 0x4d5670 of GuiIRCChannelListBox sits in the onKeyRepeat slot, before onKeyUp; it calls onKeyDown when first responder: name a GUESS 0.7)
    void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4e3044
    void inspectRead(Inspect *insp);               // slot 11, 0x4e3440
    void inspectWrite(Inspect *insp);              // slot 12, 0x4e33e8

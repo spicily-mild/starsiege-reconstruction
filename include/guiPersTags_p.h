@@ -98,7 +98,12 @@ public:   // members copied from guiButton_p.h
    virtual void onPreRender();                           // slot 43, 0x4d75f0
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4d760c
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8, copied from guiButton_p.h: Gui2ndCDButton's vtable (emitted here) takes slots 0, 1, 11, 12 from GuiButton
+   void inspectRead(Inspect *insp);                      // slot 11, 0x4d93bc
+   void inspectWrite(Inspect *insp);                     // slot 12, 0x4d96b8
    DECLARE_PERSISTENT(GuiButton);
+   Persistent::Base::Error write( StreamIO &sio, int, int );   // slot 1, 0x4d9204
+   Persistent::Base::Error read( StreamIO &sio, int, int );    // slot 0, 0x4d92f0
 };
 typedef char sz_GuiButton[sizeof(GuiButton)==0x41c?1:-1];
 class GuiYNButton : public SimpleText
@@ -124,8 +129,18 @@ public:   // members copied from guiHiddenButton_p.h
    // inline constructor (168th): retail create 0x4d3d28 calls ActiveCtrl's ctor 0x5bcb58, writes the vtables, then +0x1b4 = 1 (ActiveCtrl::active,
    // Tribes simGuiActiveCtrl.h: Control 0x1ac + stateDepressed, stateOver, onSelectedCursorTag) and +0x1bc = 0 (consoleOnAction). Order as retail.
    GuiHiddenButton() { active = true; consoleOnAction = false; }
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (ActiveCtrl->Control::onAdd 0x5ba3c0); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   // pertag8, copied from guiHiddenButton_p.h (retail vtable 0x6d49b4 slots 0, 1, 11, 12, 52)
+   void onAction();                                                    // 0x5003e4 (slot 52)
+   void inspectRead(Inspect *insp);                                    // 0x50050c (slot 11)
+   void inspectWrite(Inspect *insp);                                   // 0x500538 (slot 12)
+   // pertag8: retail slots 60/61 are 4-byte inline bodies in this TU's communal block: 0x4d54fc `mov al,1; ret`, 0x4d5500 `xor eax,eax; ret`
+   // (Responder thunks 0x4d5504/0x4d550c jump to them). Inline in the 1999 class declaration; signatures as Tribes simGuiActiveCtrl.h.
+   bool loseFirstResponder() { return true; }                          // slot 60, 0x4d54fc
+   bool becomeFirstResponder() { return false; }                       // slot 61, 0x4d5500
    DECLARE_PERSISTENT(GuiHiddenButton);
+   Persistent::Base::Error write( StreamIO &sio, int, int );           // 0x5003fc (slot 1, guiHiddenButton_p.h)
+   Persistent::Base::Error read( StreamIO &sio, int, int );            // 0x50047c (slot 0, guiHiddenButton_p.h)
 };
 typedef char sz_GuiHiddenButton[sizeof(GuiHiddenButton)==0x1c0?1:-1];
 class GuiComboBox : public SimpleText
@@ -203,6 +218,9 @@ public:   // members copied from guiPreviewWin_p.h
    Resource<GFXBitmap> preview;
    // no declared constructor (168th): retail create 0x4d394c calls the base ctor 0x5c0924 and writes the vtable 0x6d4b04 inline (implicit ctor)
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8, copied from guiPreviewWin_p.h (retail vtable 0x6d4b04 slots 30, 43)
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4e0824
+   virtual void onPreRender();           // slot 43, 0x4e081c (Control::setUpdate thunk)
    DECLARE_PERSISTENT(GuiPreviewWin);
 };
 typedef char sz_GuiPreviewWin[sizeof(GuiPreviewWin)==0x2ec?1:-1];
@@ -211,7 +229,8 @@ class GuiPaletteCtrl : public PaletteCtrl
 public:   // members copied from FearGuiPaletteCtrl_p.h
    typedef PaletteCtrl Parent;
    // no declared constructor (168th): retail create 0x4d387d calls the base ctor 0x5c0734 and writes the vtable 0x6d4c64 inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (PaletteCtrl's 0x5ba3c0); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   void onWake();   // slot 44, 0x4e12e4 (pertag8, copied from FearGuiPaletteCtrl_p.h)
    DECLARE_PERSISTENT(GuiPaletteCtrl);
 };
 typedef char sz_GuiPaletteCtrl[sizeof(GuiPaletteCtrl)==0x1b4?1:-1];
@@ -282,8 +301,22 @@ public:   // members copied from guiTextEdit_p.h
    // new virtuals copied from guiTextEdit_p.h (168th): retail GuiIRCListBox 69 slots, its subclasses 70 (RTTI 0x4c562c, 0x4c9e18, 0x4c9e80);
    // without slots 66-69 the subclasses' inline ctors in create() 0x4d00dd/0x4d01b1 put the +0x6c vtable 16 B short.
    virtual void vfunc_68(Entry &entry);           // slot 66, 0x4e2d84 (GUESS name freeEntry)
-   virtual void vfunc_69();                       // slot 67, 0x4e2f90 (GUESS name)
+   // pertag8: was `virtual void vfunc_69();` (guiTextEdit_p.h). Retail's Responder vtable of GuiIRCChannelListBox has the thunk 0x4d5670 ->
+   // 0x4e2f90 in the onKeyRepeat slot, and 0x4e2f90 forwards edx (the event) to onKeyDown when it is first responder (twin file
+   // recon/twins/int/code/TextList_g_4e2f90.cpp names it onKeyRepeat too): a Responder override, which Borland gives a new primary slot (67).
+   virtual void onKeyRepeat(const Event &event);  // slot 67, 0x4e2f90
+   // pertag8, overrides copied from guiTextEdit_p.h (the IRC list boxes' vtables, emitted here, take them from GuiTextList)
+   void inspectRead(Inspect *insp);               // slot 11, 0x4e3440
+   void inspectWrite(Inspect *insp);              // slot 12, 0x4e33e8
+   virtual void onRemove();                       // slot 14, 0x4e3488
+   virtual void onWake();                         // slot 44, 0x4e321c
+   virtual Int32 scroll_Line_V();                 // slot 48, 0x4e32ec
+   virtual void onMouseDown(const Event &event);  // slot 54, 0x4e2de8
+   virtual void onKeyDown(const Event &event);    // slot 59, 0x4e2fb0
+   virtual bool becomeFirstResponder();           // slot 61, 0x4e3984
    DECLARE_PERSISTENT(GuiTextList);
+   Persistent::Base::Error write( StreamIO &sio, int, int );   // slot 1, 0x4e32f4
+   Persistent::Base::Error read( StreamIO &sio, int, int );    // slot 0, 0x4e3350
 };
 typedef char sz_GuiTextList[sizeof(GuiTextList)==0x300?1:-1];
 class GuiAddrList : public GuiTextList
@@ -395,7 +428,8 @@ public:   // members copied from guiPlayerList_p.h
    // inline constructor (168th): retail create 0x4d3341 calls GuiFancyScrollList's ctor 0x4f9ee0, writes the vtables, then tag = 0x230fe (+0x84);
    // the same form as joinDelegate_p.h (matched).
    GuiPlayerScrollList() { tag = 0x230fe; }
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiFancyScrollList::onAdd 0x4f9f54); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   void onWake();   // slot 44, 0x4e49c4 (pertag8, copied from guiPlayerList_p.h)
    DECLARE_PERSISTENT(GuiPlayerScrollList);
 };
 typedef char sz_GuiPlayerScrollList[sizeof(GuiPlayerScrollList)==0x1dc?1:-1];
@@ -420,7 +454,8 @@ public:   // members copied from simGuiServerList.h
    // inline constructor (168th): retail create 0x4d31a9 calls GuiFancyScrollList's ctor 0x4f9ee0, writes the vtables, then tag = 0x230f2 (+0x84);
    // the same form as joinDelegate_p.h (matched).
    GuiServerScrollList() { tag = 0x230f2; }
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiFancyScrollList::onAdd 0x4f9f54); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   void onWake();   // slot 44, 0x4e650c (pertag8, copied from simGuiServerList.h)
    DECLARE_PERSISTENT(GuiServerScrollList);
 };
 typedef char sz_GuiServerScrollList[sizeof(GuiServerScrollList)==0x1dc?1:-1];
@@ -448,7 +483,8 @@ public:   // members copied from guiPhoneList_p.h
    // inline constructor (168th): retail create 0x4d3010 calls GuiFancyScrollList's ctor 0x4f9ee0, writes the vtables, then tag = 0x230f4
    // (+0x84); the same form as joinDelegate_p.h (matched). The tag value has no name in our sources yet.
    GuiPhoneScrollList() { tag = 0x230f4; }
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiFancyScrollList::onAdd 0x4f9f54); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   void onWake();   // slot 44, 0x4e6fc8 (pertag8, copied from guiPhoneList_p.h)
    DECLARE_PERSISTENT(GuiPhoneScrollList);
 };
 typedef char sz_GuiPhoneScrollList[sizeof(GuiPhoneScrollList)==0x1dc?1:-1];
@@ -573,8 +609,22 @@ public:   // members copied from guiShapeView_p.h
    float markerPeriod;
    GuiShapeView();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8, overrides copied from guiShapeView_p.h (GuiVehIcon's vtable, emitted here, takes slots 39, 43, 55, 56, 59 from GuiShapeView)
+   virtual void onRemove();              // slot 14, 0x4eb4ac
+   virtual void setVisible(bool v);      // slot 39, 0x4eb7b0
+   virtual void onPreRender();           // slot 43, 0x4eb7e0
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4ebd6c
+   virtual void onMouseDown(const Event &event);     // slot 54, 0x4ed344
+   virtual void onMouseUp(const Event &event);       // slot 55, 0x4ed38c
+   virtual void onMouseDragged(const Event &event);  // slot 56, 0x4ed3b4
+   virtual void onKeyDown(const Event &event);       // slot 59, 0x4ed494
    virtual void onKeyRepeat(const Event &event);     // slot 62, 0x4ed474 (guiShapeView_p.h; 168th: retail 63 slots, RTTI 0x4c8c28, ActiveCtrl 62)
+   virtual void inspectRead(Inspect *insp);          // slot 11, 0x4ed5d8
+   virtual void inspectWrite(Inspect *insp);         // slot 12, 0x4ed67c
+   virtual bool becomeFirstResponder();              // slot 61, 0x4edbb8
    DECLARE_PERSISTENT(GuiShapeView);
+   Persistent::Base::Error write( StreamIO &sio, int, int );   // slot 1, 0x4ed76c (guiShapeView_p.h)
+   Persistent::Base::Error read( StreamIO &sio, int, int );    // slot 0, 0x4ed814 (guiShapeView_p.h)
 };
 typedef char sz_GuiShapeView[sizeof(GuiShapeView)==0x2c4?1:-1];
 class GuiVehicleView : public GuiShapeView
@@ -586,6 +636,10 @@ public:   // members copied from guiVehIcon_p.h
    Vehicle *vehicle;
    GuiVehicleView();
    virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: retail vtable 0x6d8c5c overrides slots 14 and 18 (onRemove from guiVehIcon_p.h; onDeleteNotify 0x4ede24, name from
+   // tables/function_names_recon.csv, signature as SimSet's in simBase.h)
+   virtual void onRemove();             // slot 14 0x4edddc
+   virtual void onDeleteNotify(SimObject *object);   // slot 18, 0x4ede24
    DECLARE_PERSISTENT(GuiVehicleView);
 };
 typedef char sz_GuiVehicleView[sizeof(GuiVehicleView)==0x2cc?1:-1];
@@ -808,7 +862,7 @@ class GuiTabList : public SimpleText
 public:   // members copied from guiTabCtrl_p.h
    typedef SimpleText Parent;
    // no declared constructor (168th): retail create 0x4d2285 calls the base ctor 0x5c0924 and writes the vtable 0x6d5104 inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (SimpleText::onAdd 0x5c0bdc); this TU emits the vtable (inline ctor in create), so the fake vtable key went
    // virtuals copied from guiTabCtrl_p.h (168th): retail 67 slots (RTTI 0x4c91e8), the inline ctor in create() 0x4d2285 needs slot 66
    virtual Control *findHitControl(const Point2I &pt);   // slot 36, 0x4f4038
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4f4218
@@ -899,7 +953,7 @@ class GuiPriorityDlgCtrl : public Control
 public:
    char body[0x1ac - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    // no declared constructor (168th): retail create 0x4d1b0d calls the base ctor 0x5b92e0 and writes the vtable 0x6d5268 inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (Control::onAdd 0x5ba3c0); this TU emits the vtable (inline ctor in create), so the fake vtable key went
    virtual DWORD onMessage(SimObject *sender, DWORD msg);   // slot 51, 0x500380 (168th: retail 52 slots, RTTI 0x4c950c; Control 51. Name GUESS 0.6:
                                                             // the slot GuiShutDownNotifyController::onMessage takes; PlayerManager 0x41fb34 is called from it)
    DECLARE_PERSISTENT(GuiPriorityDlgCtrl);
@@ -1021,7 +1075,14 @@ public:   // members copied from guiVehIcon_p.h
    virtual void onMouseDown(const Event &event);                               // slot 54, 0x503028
    virtual void onAction();                                                    // slot 52, 0x50305c
    virtual DWORD onMessage(SimObject *sender, DWORD msg);                      // Responder, 0x50307c
+   // pertag8, copied from guiVehIcon_p.h (retail vtable 0x6d5390 slots 0, 1, 11, 12)
+   virtual void inspectRead(Inspect *insp);                                    // slot 11, 0x50332c
+   virtual void inspectWrite(Inspect *insp);                                   // slot 12, 0x5033c0
+   // pertag8: retail slot 61 is 0x4d55ec `mov al,1; ret` in this TU's communal block (Responder thunk 0x4d55f0 jumps to it): an inline body
+   bool becomeFirstResponder() { return true; }                                // slot 61, 0x4d55ec
    DECLARE_PERSISTENT(GuiVehIcon);
+   Persistent::Base::Error write( StreamIO &sio, int, int );                   // slot 1, 0x503448
+   Persistent::Base::Error read( StreamIO &sio, int, int );                    // slot 0, 0x50358c
 };
 typedef char sz_GuiVehIcon[sizeof(GuiVehIcon)==0x2e4?1:-1];
 class GuiProfilePack : public ArrayCtrl
@@ -1121,7 +1182,8 @@ class GuiActionScrollList : public GuiFancyScrollList
 public:
    char body[0x1dc - sizeof(GuiFancyScrollList)];   // +sizeof(GuiFancyScrollList): members unknown (size from the constructor call in retail create())
    // no declared constructor (168th): retail create 0x4d10f5 calls the base ctor 0x4f9ee0 and writes the vtable 0x6d54ec inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiFancyScrollList::onAdd 0x4f9f54); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   void onWake();   // slot 44, 0x5064fc (pertag8, copied from guiActionList.h)
    DECLARE_PERSISTENT(GuiActionScrollList);
 };
 class GuiSquadMissionHistoryCtrl : public Control
@@ -1196,7 +1258,8 @@ public:   // members copied from guiIRCListBox.h
    Vector<UInt32> rowFlags;
    GuiIRCListBox();
    ~GuiIRCListBox();   // out of line, 0x4c4a80 (guiIRCListBox.h); the derived deleting dtors 0x4cbcdc/0x4cbd04 call it (166th)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiTextList::onAdd 0x4e2d94 (RTTI 0x4c562c, vtable 0x6cebe8)); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // 0x4c4b74 (slot 30; pertag8, copied from guiIRCListBox.h)
    virtual void onRightMouseDown(const Event &event);   // slot 68, 0x4c4fd4 (guiIRCListBox.h; 168th)
    DECLARE_PERSISTENT(GuiIRCListBox);
 };
@@ -1206,7 +1269,7 @@ class GuiShutDownNotifyController : public Control
 public:   // members copied from guiShutDownNotifyController_p.h
    typedef Control Parent;
    // no declared constructor (168th): retail create 0x4d0ba1 calls the base ctor 0x5b92e0 and writes the vtable 0x6d5614 inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (Control::onAdd 0x5ba3c0); this TU emits the vtable (inline ctor in create), so the fake vtable key went
    // virtuals copied from guiShutDownNotifyController_p.h (168th): retail 52 slots (RTTI 0x4c9be4), Control 51
    virtual bool processEvent(const SimEvent *event);             // slot 8, 0x506858
    virtual void onWake();                                        // slot 44, 0x506668
@@ -1370,7 +1433,7 @@ class GuiIRCChannelListBox : public GuiIRCListBox
 public:   // members copied from guiIRCListBox.h
    typedef GuiIRCListBox Parent;
    // no declared constructor (168th): retail create 0x4d01b1 calls the base ctor 0x4c4a30 and writes the vtable 0x6d573c inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiTextList::onAdd 0x4e2d94); this TU emits the vtable (inline ctor in create), so the fake vtable key went
    virtual void onRightMouseUp(const Event &event);   // slot 69, 0x4c53c8 (guiIRCListBox.h; 168th)
    DECLARE_PERSISTENT(GuiIRCChannelListBox);
 };
@@ -1380,7 +1443,7 @@ class GuiIRCPeopleListBox : public GuiIRCListBox
 public:   // members copied from guiIRCListBox.h
    typedef GuiIRCListBox Parent;
    // no declared constructor (168th): retail create 0x4d00dd calls the base ctor 0x4c4a30 and writes the vtable 0x6d58ac inline (implicit ctor)
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiTextList::onAdd 0x4e2d94); this TU emits the vtable (inline ctor in create), so the fake vtable key went
    virtual void onRightMouseUp(const Event &event);   // slot 69, 0x4c4fe0 (guiIRCListBox.h; 168th)
    DECLARE_PERSISTENT(GuiIRCPeopleListBox);
 };
@@ -1435,7 +1498,12 @@ public:
    char body[0x1b0 - sizeof(Control)];   // +sizeof(Control): members unknown (size from the constructor call in retail create())
    // no declared constructor (168th): retail TaggedClass<GuiPauseCtrl>::create 0x4cfc30 calls Control's ctor 0x5b92e0 and writes the
    // vtables 0x6d5a1c (+0) and 0x6d5af0 (+0x6c) inline (an implicit constructor; retail has no out-of-line GuiPauseCtrl ctor).
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (Control::onAdd 0x5ba3c0); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   // pertag8: retail vtable 0x6d5a1c overrides slots 14, 43, 44 (no matched header; onRemove name from tables/function_names_recon.csv,
+   // the other two by their Control slot, Tribes simGuiCtrl.h)
+   virtual void onRemove();     // slot 14, 0x506e58
+   virtual void onPreRender();  // slot 43, 0x506eb8
+   virtual void onWake();       // slot 44, 0x506e34
    DECLARE_PERSISTENT(GuiPauseCtrl);
 };
 class GuiEnterTextEdit : public GuiTextEdit
@@ -1453,7 +1521,8 @@ public:
    char body[0x41c - sizeof(GuiButton)];   // +sizeof(GuiButton): members unknown (size from the constructor call in retail create())
    // no declared constructor (168th): retail TaggedClass<Gui2ndCDButton>::create 0x4cfaa4 calls GuiButton's ctor 0x4d6fb8 and then writes
    // the vtables 0x6d5b40 (+0) and 0x6d5c58 (+0x6c) inline: an implicit constructor; with `Gui2ndCDButton();` declared it was a call (7 B).
-   virtual bool onAdd();   // first out-of-line virtual: the vtable key is in the class own file
+   // pertag8: no onAdd here: retail slot 13 is the base's (GuiButton::onAdd 0x4d91a8); this TU emits the vtable (inline ctor in create), so the fake vtable key went
+   virtual void onAction();     // slot 52, 0x4d9a5c (pertag8, copied from guiButton_p.h)
    DECLARE_PERSISTENT(Gui2ndCDButton);
 };
 class GuiScanXList : public ActiveCtrl
@@ -1527,7 +1596,7 @@ public:   // members copied from simGuiHud.h
       Int32 bitmapTag;              
       Int32 setInt;                 
       Resource<GFXFont> font;       
-      Resource<GFXBitmap> bitmap;   
+      Resource<GFXFont> bitmap;   // pertag8: retail xt 0x45b920 = Resource<GFXFont> (pertag8_xt report); member name a stand-in (highlight font, IDITG_HL_FONTNAME_TAT)
    };
    ResourceSet sets[2];
    Int32 titleTag;
@@ -1753,8 +1822,8 @@ public:   // members copied from simGuiHud.h
    typedef HudMtrCtrl Parent;
    struct DispConsts
    {
-      Resource<GFXBitmap> bmpA;     
-      Resource<GFXBitmap> bmpB;     
+      Resource<GFXFont> bmpA;   // pertag8: retail xt 0x45b920 = Resource<GFXFont> (pertag8_xt report); member name a stand-in
+      Resource<GFXFont> bmpB;   // pertag8: retail xt 0x45b920 = Resource<GFXFont> (pertag8_xt report); member name a stand-in
       Int32 v[8];                   
    };
    DispConsts disp[2];
