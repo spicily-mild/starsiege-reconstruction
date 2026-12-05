@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "flyerw8",
+   "what": "Flyer, second pass: the functions flyerw7 left: 0x43bd18 (724), 0x43c410 (964), 0x43c7d4 (1300), 0x43cce8 (460), 0x43d068 (1480), 0x43d904 (3224, last); then the drafts 0x43b53c (flyer_w7_p4.cpp, 94.7% -S) and 0x43c148 (flyer_w7_p5.cpp, 95.2% -S) only for one spelling round each",
+   "range": "0x43b290-0x43e59c",
+   "limits": "0x43b290-0x43e59c",
+   "brief": "work/briefs/u_0x43b290/Flyer.md",
+   "header": "flyer_w8_p.h",
+   "stem": "flyer_w8",
+   "facts": "Your predecessor's report is the first thing to read: recon/notes/reports/flyerw7_2026-12-05.md (what it tried, the first difference left, layout notes). Its files are swapped or drafts: never edit them; copy a draft into YOUR FILES to continue it. Its private header recon/program/code/flyer_w7_p.h may be included (it sits beside the sources; never edit it, extend in yours). Names sub_43bd18, sub_43cce8, sub_43d068, sub_43d904 are already used by swapped callers: keep them. Swapped inside your limits (not yours): flyer_ub4 0x43b4f4, flyer_w7_p1 0x43b290, flyer_w7_p2 0x43bb64, flyer_w7_p3 0x43bfec, flyer_qb 0x43c3cc, flyer_vh3 0x43d630.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "turretw8",
+   "what": "Turret, second pass: the functions turretw7 left in 0x443778-0x446370 (its report lists them: unpackUpdate 0x444824 at 89.7%, tick 0x444dd8, 0x445480, 0x4455e0, 0x445a58, 0x445c9c, loadFireAI 0x445fc8 and the event handlers 0x443778/0x443814 if unwritten). Smallest first, tick last",
+   "range": "0x443778-0x446370",
+   "limits": "0x443778-0x446370",
+   "brief": "work/briefs/u_0x443778/Turret.md",
+   "header": "turret_w8_p.h",
+   "stem": "turret_w8",
+   "facts": "Your predecessor's report is the first thing to read: recon/notes/reports/turretw7_2026-12-05.md (what it tried, the first difference left, layout notes). Its files are swapped or drafts: never edit them; copy a draft into YOUR FILES to continue it. Swapped now inside your limits (not yours): turret_w7_p1 0x443bb4, turret_w7_p3 0x444100-0x444824, turret_w7_p5 0x4453d8, turret_w7_p6 0x4461e0, and the older turret parts (grep -i turret tools/swaps.txt). 0x4453d8/0x445414 are EditControl_g, not Turret.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "complistw8",
+   "what": "SimGui::GuiCompList, second pass: the skins vfunc 68 0x4e9b0c (3,820 B, never written) first; then onRenderCell 0x4e9374 (draft); addCell 0x4e8c84 (75%) only for one spelling round at the end",
+   "range": "0x4e87c8-0x4ea9f8",
+   "limits": "0x4e87c8-0x4ea9f8",
+   "brief": "work/briefs/u_0x4e87c8/SimGui_GuiCompList.md",
+   "header": "guiCompList_w8_p.h",
+   "stem": "guiCompList_w8",
+   "facts": "Your predecessor's report is the first thing to read: recon/notes/reports/complistw7_2026-12-05.md (what it tried, the first difference left, layout notes). Its files are swapped or drafts: never edit them; copy a draft into YOUR FILES to continue it. Swapped inside your limits (not yours): guiCompList_w7_p1 0x4e87c8, 0x4e9350, 0x4e99d8-0x4e9aac. The layout is recon/include/guiCompList_p.h (include, never edit). The file tail 0x4ea9f8-0x4eab3c is not yours.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "vehw8",
+   "what": "Vehicle (Starsiege's own Vehicle class; Tribes vehicle.cpp is another class, a structural hint only): four never-written functions: sub_470894 (2,812 B, per-step control/fire update), explode 0x4728fc (4,088 B, a guessed name; owns the literal at 0x6c6001), readPacketControlled 0x4766cc (4,000 B, the reader twin of the swapped writer writePacketControlled 0x47621c, part vehicle_p0d), playOrderSound 0x4799f8 (564 B). Order: 0x4799f8, 0x4766cc, 0x470894, 0x4728fc",
+   "range": "0x470894-0x479c40",
+   "limits": "0x470894-0x479c40",
+   "brief": "work/briefs/u_0x470894/Vehicle.md",
+   "header": "vehicle_w8_p.h",
+   "stem": "vehicle_w8",
+   "lib": "program",
+   "cap": 60,
+   "facts": "Write ONLY the four named functions; everything else in the limits is swapped or another item's. The brief is 229 KB: grep it per function address, never read it whole. Read first: recon/notes/reports/survey_veh_b_2026-12-05.md, the head comments of recon/program/code/vehicle_m2.cpp, vehicle_p0.cpp (writer 0x47621c in vehicle_p0d), vehicle_p1.cpp, vehicle_m1.cpp; recon/include/vehicle_p.h (include, never edit; requests). Fork header names: python3 -I scripts/fork_names.py Vehicle --body."
+  },
+  {
+   "name": "hercfw8",
+   "what": "Herc float file (Starsiege-only Herc movement maths, file 0x49c4c4-0x4a1bfc per tables/class_runs.csv row 3; nothing written yet): the never-written functions 0x49c82c to 0x4a0e8c in address order, EXCEPT 0x49d1fc and 0x49feb0 (blocked on the Vehicle turn-rate inline, tables/blockers.csv). About 16,000 B: do what fits in your cap, small and independent first",
+   "range": "0x49c4c4-0x4a1bfc",
+   "limits": "0x49c82c-0x4a0f40",
+   "brief": "work/briefs/u_0x49c5b0/Herc.md",
+   "header": "hercf_w8_p.h",
+   "stem": "hercf_w8",
+   "lib": "program",
+   "cap": 60,
+   "facts": "Read first: recon/notes/reports/survey_hercf_2026-12-05.md (per-function rows), recon/include/herc_p.h and vehicle_p.h (include, never edit; requests), the Tank float code that matched (tank_p1.cpp, tank_w7_p0.cpp) as twins: scripts/sources.py and scripts/sibling_finder.py first. 0x49c5b0 (ESPluginInstance ctors) is another file: not yours. Brief is 111 KB: grep it per address."
+  }
+ ]
+}

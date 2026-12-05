@@ -1,0 +1,21 @@
+@@ old
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { if (i < 0 || i >= list718.size()) return 0; return &list718[i]; } };
+@@ a
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { PairB *r = 0; if (i >= 0 && i < list718.size()) r = &list718[i]; return r; } };
+@@ b
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { PairB *r; if (i < 0 || i >= list718.size()) r = 0; else r = &list718[i]; return r; } };
+@@ c
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { return (i < 0 || i >= list718.size()) ? 0 : &list718[i]; } };
+@@ d
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { if (i >= 0 && i < list718.size()) return &list718[i]; return 0; } };
+@@@ recon/program/code/guiCompList_w8.cpp
+@@ old
+         comp = findComponent(vehMountAt(vehicle, kind)->b);
+@@ a
+         comp = findComponent(((VehMounts *) vehicle)->at(kind)->b);
+@@ b
+         comp = findComponent(((VehMounts *) vehicle)->at(kind)->b);
+@@ c
+         comp = findComponent(((VehMounts *) vehicle)->at(kind)->b);
+@@ d
+         comp = findComponent(((VehMounts *) vehicle)->at(kind)->b);

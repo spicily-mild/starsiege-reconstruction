@@ -1,0 +1,27 @@
+{
+   // HEADER REQUEST (vehw8): a named member for the char at Vehicle +0xb18 (padB18 in vehicle_p.h; the draft called it pilotActiveB18, GUESS 0.2)
+   if (!(gSaveGame.flag16f0 && a != 0.0f && squawkAll && *((char *)this + 0xb18)))
+      return false;
+   Obj9c4 *p = obj9c4;
+   if (p && p->id && p->id < 16)
+   {
+      if (activeVoices() && a != 1.0f)
+         a = a / activeVoices();
+      float roll = randScaled((float)prio / a);
+      if (roll < (float)prio)
+      {
+         int base = (int)roll;
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+         for (int i = 0; i < pm->clients.size(); i++)
+         {
+            int client = pm->clients[i]->id;
+            float delay = randScaled(b);
+            chat467010SendDelayed(manager, client, unk ? unk : id, (const char *)((Obj9c4Voice *)obj9c4)->tab[sound + base], 0, delay);
+            timer994.reset();
+            timer94c.reset();
+            return true;
+         }
+      }
+   }
+   return false;
+}

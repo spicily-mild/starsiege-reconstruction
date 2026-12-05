@@ -1,0 +1,10 @@
+@@ old
+inline PairB *vehMountAt(Vehicle *v, int i) { if (i < 0 || i >= v->list718.size()) return 0; return &v->list718[i]; }
+@@ a
+inline PairB *vehMountAt(Vehicle *v, int i) { PairB *r = 0; if (i >= 0 && i < v->list718.size()) r = &v->list718[i]; return r; }
+@@ b
+inline PairB *vehMountAt(Vehicle *v, int i) { return (i < 0 || i >= v->list718.size()) ? 0 : &v->list718[i]; }
+@@ c
+inline PairB *vehMountAt(Vehicle *v, int i) { PairB *r; if (i < 0 || i >= v->list718.size()) r = 0; else r = &v->list718[i]; return r; }
+@@ d
+inline PairB *vehMountAt(Vehicle *v, int i) { if (i >= 0 && i < v->list718.size()) return &v->list718[i]; return 0; }

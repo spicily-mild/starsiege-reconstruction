@@ -1,0 +1,22 @@
+@@ old
+      int ok;
+      if (toggle0ad0.getFraction() <= 0.5f || toggle0ad0.def->destroyed)
+         ok = 0;
+      else
+         ok = 1;
+@@ OK1
+      bool ok = (toggle0ad0.getFraction() <= 0.5f || toggle0ad0.def->destroyed) ? 0 : 1;
+@@ OK2
+      char ok;
+      if (toggle0ad0.getFraction() <= 0.5f || toggle0ad0.def->destroyed)
+         ok = 0;
+      else
+         ok = 1;
+@@ OK3
+      bool ok = !(toggle0ad0.getFraction() <= 0.5f || toggle0ad0.def->destroyed);
+@@ OK4
+      unsigned char ok;
+      if (toggle0ad0.getFraction() <= 0.5f || toggle0ad0.def->destroyed)
+         ok = 0;
+      else
+         ok = 1;

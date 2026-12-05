@@ -19,7 +19,7 @@ float W7Tank::setupFriction()
       else if (ghostFlag())
          u = 0.3f;
       else if (cos(0.6981316804885864) < nz)
-         u = (nz - cos(0.6981316804885864)) * 0.5f / (cos(0.6108652353286743) - cos(0.6981317007977318));
+         u = (nz - cos(0.6981316804885864)) * 0.5f / (cos(0.6108652353286743) - cos(0.6981316804885864));
       else
       {
          coefficient.friction = 0.0f;

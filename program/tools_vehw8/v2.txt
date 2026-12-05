@@ -1,0 +1,33 @@
+@@ old
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+         for (int i = 0; i < pm->clients.size(); i++)
+         {
+            int client = pm->clients[i]->id;
+            delay = randScaled(b);
+@@ P
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+         for (PlayerManager::PlayerRep **it = pm->clients.begin(); it != pm->clients.end(); it++)
+         {
+            int client = (*it)->id;
+            delay = randScaled(b);
+@@ Q
+         SimManager *m = manager;
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(m->findObject(0x273));
+         for (PlayerManager::PlayerRep **it = pm->clients.begin(); it != pm->clients.end(); it++)
+         {
+            int client = (*it)->id;
+            delay = randScaled(b);
+@@ R
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+         PlayerManager::PlayerRep **it;
+         for (it = pm->clients.begin(); it != pm->clients.end(); ++it)
+         {
+            int client = (*it)->id;
+            delay = randScaled(b);
+@@ S
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+         for (PlayerManager::PlayerRep **it = pm->clients.begin(); it != pm->clients.end(); it++)
+         {
+            int client = (*it)->id;
+            int target = unk ? unk : id;
+            delay = randScaled(b);

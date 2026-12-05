@@ -1,0 +1,6 @@
+start _Turret_unpackUpdate_qqrp16Net_GhostMana_0x444824: exact False, same size False, -S 98.2%, raw 89.7%
+round 1: 26 candidates
+  better: hoist_decl  exact False same size False -S 98.2 raw 90.2
+round 2: 79 candidates
+round 3: 82 candidates
+best: hoist_decl -> exact False same size False -S 98.2 raw 90.2 (start -S 98.2 raw 89.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Turret_unpackUpdate_qqrp16Net_GhostMana_0x444824/best.cpp.txt

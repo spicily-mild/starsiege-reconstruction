@@ -1,0 +1,6 @@
+start _Vehicle_playOrderSound_qqriiffi_0x4799f8: exact False, same size True, -S 93.3%, raw 79.4%
+round 1: 33 candidates
+  better: sink_decl  exact False same size True -S 93.3 raw 81.4
+round 2: 97 candidates
+round 3: 97 candidates
+best: sink_decl -> exact False same size True -S 93.3 raw 81.4 (start -S 93.3 raw 79.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_playOrderSound_qqriiffi_0x4799f8/best.cpp.txt

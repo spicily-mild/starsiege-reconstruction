@@ -1,0 +1,23 @@
+@@ old
+         comp = findComponent(mountAt(kind)->b);
+@@ view
+         comp = findComponent(((VehMounts *) vehicle)->at(kind)->b);
+@@ freefn
+         comp = findComponent(vehMountAt(vehicle, kind)->b);
+@@ localvar
+         { PairB *pp = vehMountAt(vehicle, kind); comp = findComponent(pp->b); }
+@@@ recon/include/guiCompList_w8_p.h
+@@ old
+// the vehicle lab control (tag
+@@ view
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { if (i < 0 || i >= list718.size()) return 0; return &list718[i]; } };
+inline PairB *vehMountAt(Vehicle *v, int i) { if (i < 0 || i >= v->list718.size()) return 0; return &v->list718[i]; }
+// the vehicle lab control (tag
+@@ freefn
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { if (i < 0 || i >= list718.size()) return 0; return &list718[i]; } };
+inline PairB *vehMountAt(Vehicle *v, int i) { if (i < 0 || i >= v->list718.size()) return 0; return &v->list718[i]; }
+// the vehicle lab control (tag
+@@ localvar
+struct VehMounts { char pad[0x718]; Vector<PairB> list718; PairB *at(int i) { if (i < 0 || i >= list718.size()) return 0; return &list718[i]; } };
+inline PairB *vehMountAt(Vehicle *v, int i) { if (i < 0 || i >= v->list718.size()) return 0; return &v->list718[i]; }
+// the vehicle lab control (tag

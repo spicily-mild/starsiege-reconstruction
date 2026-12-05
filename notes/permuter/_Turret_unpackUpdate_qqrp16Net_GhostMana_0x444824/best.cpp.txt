@@ -1,0 +1,49 @@
+{
+   bool b;
+   bool clear = false;
+   if (stream->readFlag())
+   {
+      if (weapons)
+         weapons->clearAll();
+      clear = true;
+   }
+   StaticShape::unpackUpdate(gm, stream);
+   if (stream->readFlag())
+      ((StreamIO *)stream)->read(4, &defId);
+   if (clear)
+      sub_4431b0();
+   if (stream->readFlag())
+      weapons->readIds(stream);
+   if (stream->readFlag())
+      weapons->readAmmo(stream);
+   if (stream->readFlag())
+   {
+      firedMask = 0;
+      if (stream->readFlag())
+         firedMask |= 1;
+      if (stream->readFlag())
+         firedMask |= 2;
+      if (stream->readFlag())
+         firedMask |= 4;
+      if (stream->readFlag())
+         firedMask |= 8;
+   }
+   if (stream->readFlag())
+   {
+      int i = stream->readInt(16);
+      angA = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+      i = stream->readInt(16);
+      angB = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+   }
+   if (stream->readFlag())
+   {
+      b = 0;
+      stream->readBits(8, &b);
+      if (b != flagFE0)
+      {
+         orderFlags.set(0x10, b);
+         orderFlags.set(0x20, !b);
+         flagFE0 = b;
+      }
+   }
+}

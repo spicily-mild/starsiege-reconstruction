@@ -1,0 +1,61 @@
+@@ old
+   if (nav->unkA4 == 0)
+   {
+      EulerF e;
+      e.x = 0;
+      e.y = 0;
+      e.z = heading;
+      TMat3F m;
+      m.p = xform.p;
+      e.makeMatrix(&m);
+      m.flags |= 2;
+      setPosition(m, true);
+      aVelocity.z = angle;
+      unk4f4 = aim;
+      unk4f8 = 0;
+   }
+@@ V1
+   bool noNav = nav->unkA4 == 0;
+   if (noNav)
+   {
+      EulerF e;
+      e.x = 0;
+      e.y = 0;
+      e.z = heading;
+      TMat3F m(e, xform.p);
+      m.flags |= 2;
+      setPosition(m, true);
+      aVelocity.z = angle;
+      unk4f4 = aim;
+      unk4f8 = 0;
+   }
+@@ V2
+   bool noNav = nav->unkA4 == 0;
+   if (noNav)
+   {
+      EulerF e;
+      e.x = 0;
+      e.y = 0;
+      e.z = heading;
+      setPosition(TMat3F(e, xform.p), true);
+      aVelocity.z = angle;
+      unk4f4 = aim;
+      unk4f8 = 0;
+   }
+@@ V3
+   bool noNav = nav->unkA4 == 0;
+   if (noNav)
+   {
+      EulerF e;
+      e.x = 0;
+      e.y = 0;
+      e.z = heading;
+      TMat3F m;
+      m.p = xform.p;
+      e.makeMatrix(&m);
+      m.flags |= 2;
+      setPosition(m, true);
+      aVelocity.z = angle;
+      unk4f4 = aim;
+      unk4f8 = 0;
+   }
