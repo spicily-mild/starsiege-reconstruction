@@ -7205,3 +7205,20 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   declared first) + the lead's `awayMsg` local (literal order; name a GUESS) -> **dlgIRCChat.cpp whole** (replaces p1-p4); **loadTabBitmaps exact**
   (`->height`, not the inline getHeight()) -> **guiTabCtrl.cpp whole** (replaces x1). PASS **71.189%** (was 71.031%). SaveGame::loadSlotFile and
   processEvent at the stop rule (c25_sg, c25_pe). blockers.csv rows of both files RESOLVED.
+
+## 2026-12-04 (172nd): Weapon head and applyList swapped (71.189% -> 71.362%)
+- **applyList 0x495794 exact** (workflow wf_fe05d631-0e3, 4 Sonnet agents, 105k tokens, one family each: owner local A, old/neww B, accessor and
+  condition C, the code before the condition D). Agent D: in the server block `{ VehicleRenderImage *ri = (VehicleRenderImage *)v->image;
+  ri->clearSkinned(); }` instead of the cast call sets retail's scratch rotation in the LAST condition (old in eax, owner in ecx; was the
+  reverse, 95.5%, `functional` since 2026-11-20). Strict `try_func.py` SAME-SHAPE, re-checked by the lead. A, B, C: nothing moved (reports
+  `recon/notes/reports/al_{A,B,C,D}_2026-12-04.md`); C's header-copy variants were probably never compiled (trap below), so its accessor
+  results say nothing.
+- **canFire 0x4952d4 exact** (lead, `recon/program/tools_canfire/grid.py`, 84 cells: isReady x getWeapon x canFire): retail returns at once on
+  `i >= mounts.size()` (cmp edx,[eax+0x60]) and Weapon.h's inline isReady is `return ready && manager->getCurrentTime() >= nextFireTime;` (the
+  join xor edx / jmp / mov edx,1 / test dl). Vehicle::aiSetMountInputs 0x47d2c8 (vehicle_p2i draft) with `w->isReady()`: 92.7% -> 93.9%.
+- The literal run of the Weapon file (".sae" of simAction.h, "", coll0, head0) is 0x6c7732-0x6c7744 and ends ON a dword (Weapon_p1.cpp's
+  note said one past). New parts: **Weapon_p0.cpp** 0x4943d0-0x495326 (11 functions, 3926 B, _DATA 6c7732, MIDDW widened) and
+  **Weapon_p1b.cpp** (applyList, 860 B, _DATA 6c7744). PASS 71.362%. Weapon_p1.cpp compiles again (esDamage.h include dropped: vehicle_p.h
+  holds the Damage view). Still not exact in the gap: trigger 0x49545c (98.6%), fireGroup 0x49557c, getList 0x495af0 (88.5%).
+- Trap: a header copy beside a variant in `work/X/code/` is NOT used: bcc32 runs in the parent of `code/` and does not search the source
+  file's folder; recon/include wins. Name the copy differently and include it as `"code/Name.h"` with the same include guard.
