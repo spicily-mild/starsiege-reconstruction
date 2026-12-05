@@ -7185,3 +7185,6 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Round 3 (wf_1129e0da-40b, running at handoff):** one agent aligning the frame path; report `recon/notes/reports/fearcc6_2026-12-04.md`.
 - 2a closed: guiPersTags' `@SimEvent@3` is a communal from the inline SimObject::postEvent/postCurrentEvent (Tribes simBase.h); the relink keeps
   0x4021b8 and drops ours (`comdat_order.py work/m4/guiPersTags.obj SimEvent`).
+- **Round 3 (wf_1129e0da-40b, 1 Sonnet + 1 Haiku verifier, 140k):** 151 -> **153 of 159** (34 spm variant, 104 named hz/hz2 in nested ifs), whole 72.3% ->
+  **81.6%** strict: setPosition's pos is three scalar floats in region A + `Point3F(px,py,pz)` (a struct local with a ctor lands in region B). Tools
+  `recon/program/tools_fearcc6/{score.sh,tryinc.sh,slots.py}`. Left: case 33 loop pointer slot, 18/19, case 6, 61, 141-143, tail B array sizes.
