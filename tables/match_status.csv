@@ -1767,7 +1767,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x45fb84,ESCSDelegate::getGameInfo,class:ESCSDelegate+ESCSDelegate::Net,116,unstarted,,0,,,0
 0x45fbf8,ESCSDelegate::gotPingInfo,class:ESCSDelegate+ESCSDelegate::Net,512,unstarted,,0,,,0
 0x45fdf8,ESCSDelegate::getPingInfo,class:ESCSDelegate+ESCSDelegate::Net,324,unstarted,,0,,,0
-0x45ff3c,ESCSDelegate::gotMasterServer,class:ESCSDelegate+ESCSDelegate::Net,352,unstarted,,0,,,0
+0x45ff3c,ESCSDelegate::gotMasterServer,class:ESCSDelegate+ESCSDelegate::Net,352,matching,100.0,0,,integration-relink,0
 0x46009c,ESCSDelegate::Net::CSDelegate_vfunc_37,class:ESCSDelegate+ESCSDelegate::Net,228,matching,100.0,0,,integration-relink,0
 0x460180,,class:ESCSDelegate+ESCSDelegate::Net,312,unstarted,,0,,,0
 0x4602b8,,class:ESCSDelegate+ESCSDelegate::Net,152,matching,100.0,0,,integration-relink,0

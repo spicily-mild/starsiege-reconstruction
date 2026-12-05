@@ -318,6 +318,7 @@ recon/program/code/esCSDelegate_q1.cpp,esCSDelegate_q1.obj,0x45c838,0x45cecc,0x6
 recon/program/code/esCSDelegate_q3.cpp,esCSDelegate_q3.obj,0x45dff8,0x45e0cc,0x6c3d44,0x6c3de0,1
 recon/program/code/esCSDelegate_q4.cpp,esCSDelegate_q4.obj,0x45e444,0x45eed0,0x6c3e64,0x6c41f0,1
 recon/program/code/esCSDelegate_rl1.cpp,esCSDelegate_rl1.obj,0x45eed0,0x45fa54,0x6c41f0,0x6c4288,1
+recon/program/code/esCSDelegate_ul0.cpp,esCSDelegate_ul0.obj,0x45ff3c,0x46009c,,,1
 recon/program/code/esCSDelegate_ul1.cpp,esCSDelegate_ul1.obj,0x46009c,0x460180,,,1
 recon/program/code/esCSDelegate_ul2.cpp,esCSDelegate_ul2.obj,0x4602b8,0x460350,,,1
 recon/program/code/esCSDelegate_p3.cpp,esCSDelegate_p3.obj,0x460350,0x460454,,,1

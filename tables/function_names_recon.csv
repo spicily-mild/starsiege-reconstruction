@@ -538,7 +538,7 @@ addr,name,confidence,evidence
 0x45c8a0,ESCSDelegate::onConnectionRequested,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
 0x45cd58,ESCSDelegate::addStreamClients,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
 0x45ce20,ESCSDelegate::playDemo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
-0x45cecc,ESCSDelegate::sendConnectInfo,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45cecc,ESCSDelegate::sendConnectInfo,20,"exact in the draft (180th), not in the relink: data waits on onConnectionAccepted (blockers.csv); draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
 0x45d5c8,ESCSDelegate::onConnectionAccepted,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
 0x45dff8,ESCSDelegate::useLoopbackPrefs,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
 0x45e084,ESCSDelegate::restorePrefs,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
@@ -556,7 +556,7 @@ addr,name,confidence,evidence
 0x45fb84,ESCSDelegate::getGameInfo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
 0x45fbf8,ESCSDelegate::gotPingInfo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
 0x45fdf8,ESCSDelegate::getPingInfo,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
-0x45ff3c,ESCSDelegate::gotMasterServer,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45ff3c,ESCSDelegate::gotMasterServer,20,"exact recon (recon/program/code/esCSDelegate_ul0.cpp, 180th); guess from retail use"
 0x460350,expireBans,30,exact recon (recon/program/code/esCSDelegate_p3.cpp); guess from retail use
 0x4603c8,findBan,30,exact recon (recon/program/code/esCSDelegate_p3.cpp); guess from retail use
 0x46040c,ESCSDelegate::findTransport,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use

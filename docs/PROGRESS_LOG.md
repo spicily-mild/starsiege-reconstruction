@@ -7392,3 +7392,15 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   replaced, was-comments and placeholder_names.csv rows). Its "ALL CHECKS PASSED" was a log older than its edits: the lead's own check passed.
   Herc 0x49f33c (137 B) exact by the struct return, in as hercf_w10_p4 (`part_move.py`; it refuses a signature line with a trailing comment).
   Tank 0x42e37c 99.7% (data after the code differs).
+
+## 2026-12-05 (180th): Next item 3 Herc agent hercfw12, item 5 ESCSDelegate spellings
+- Mode: ONE Sonnet `matcher` (hercfw12) on Herc 0x49eb08, 0x49cd10, 0x4a02c4, 0x4a06f4 (a self-contained job; Herc runs stay single);
+  `wave_items.py 3` offered only 144-156 B items (partinstance, taggedclasse3, dedicateddel): not worth an agent beside it.
+- Lead, item 5: ESCSDelegate::sendConnectInfo 0x45cecc (1,787 B) 97.7% -> SAME-SHAPE strict: `pairs.clear()` before the next list
+  pointer (`recon/program/tools_lead_escs/vars.py`, variant B of 5). Not in the relink: part q1 extended to 0x45c808 (comparePairs,
+  now twin J10J45c808) is 6 of 6 exact, but its literal "connect size: %d" ends mid-dword at 0x6c3cc5 where onConnectionAccepted's
+  (0x45d5c8, 53.5% strict) begin: blockers.csv row; second tier.
+- ESCSDelegate::gotMasterServer 0x45ff3c (349 B) 73% -> SAME-SHAPE strict: `if (!firstPacket) return;` and a `SimManager *m = manager`
+  local before getString(m, IDSTR_UNKNOWN) (`tools_lead_escs/gms.py`; the 99.1% variant of tools_wf_escs needed a no-code `motd;` and
+  was rejected). Retail calls strncat (0x6a68f0, CW32MT strncat.ASM), not strncpy: `strncat(buf + len, p, 511 - len)` (preflight's
+  unresolved-external line showed it; a 1999 difference of the draft, not of Tribes). In as esCSDelegate_ul0 (`part_move.py`).
