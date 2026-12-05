@@ -1,0 +1,24 @@
+@@ old
+            if (gFlag6b8f98 || !missionStarted)
+               unk4f0 = 0.0f;
+            else
+            {
+               navMode4 = n->isMode4();
+               unk4f0 = n->f0;
+            }
+@@ tern
+            unk4f0 = (gFlag6b8f98 || !missionStarted) ? 0.0f : (navMode4 = n->isMode4(), n->f0);
+@@ tern-get
+            unk4f0 = (gFlag6b8f98 || !missionStarted) ? 0.0f : n->get(navMode4);
+@@ tern-not
+            unk4f0 = (!gFlag6b8f98 && missionStarted) ? (navMode4 = n->isMode4(), n->f0) : 0.0f;
+@@ if-float
+            float v;
+            if (gFlag6b8f98 || !missionStarted)
+               v = 0.0f;
+            else
+            {
+               navMode4 = n->isMode4();
+               v = n->f0;
+            }
+            unk4f0 = v;

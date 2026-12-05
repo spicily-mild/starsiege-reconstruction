@@ -86,15 +86,57 @@ struct TerrM { char pad000[0x580]; TerrLink **link; };                          
 struct DefV { char pad7c[0x7c]; float f7c; char pad80[4]; float f84; char pad88[0x18c - 0x88]; float f18c, f190, f194, f198; };   // VehicleDef +0x84 (the dead zone of the turn input), +0x194 (a speed limit); herc_p.h holds them as padding
 struct CamAxis { void sub_4843b0(float a, float b); };   // 0x4843b0 (the name the swapped taggedClassESDestroyEvent.cpp defines; as tank_vj3.cpp)
 bool sub_49ded4(Herc *self, const SimEvent *ev);   // 0x49ded4 (the name herc_qa.cpp declares extern; Herc member in retail: the transform event, processEvent case 0x405)
+// Herc data sub_49d620 (the throttle / speed step) reads (GUESS 0.2; retail 1.000 0x49d620). The object at +0x374 is embedded (retail takes its address with lea):
+// def pointer +0, three or four rates, a pointer to a second record at +0x24 (a float at its +0x1c) and a float at +0x28.
+struct SpdDef { char pad00[0xbc]; float fBc; };           // what the +0x374 object's pointer reaches (a float at +0xbc)
+struct SpdPart { char pad00[0x1c]; float f1c; };          // what the pointer at +0x24 of that object reaches
+struct SpdSub
+{
+   SpdDef *def;                          // +0x374 (null: no throttle response, the speed is zeroed)
+   float  f04, f08, f0c, f10;            // +0x378, +0x37c, +0x380, +0x384 (f08 the speed gain of the blend, f0c / f10 the rates up / down)
+   char   pad14[0x24 - 0x14];
+   SpdPart *part;                        // +0x398
+   float  f28;                           // +0x39c
+   float  getLimit() { if (!def) return 0.0f; return !part ? 0.0 : (part->f1c * f28 + 1.0f) * f04 * 0.5f; }   // inline in retail (the speed limit)
+   float  rateA(float v) { if (!def) return 0.0f; float a = (v > 0.0f ? v : -v) * f08; float t = (1.0f - a) + a * def->fBc; return (part->f1c * f28 + 1.0f) * t * 0.5f * f0c; }
+   float  rateB(float v) { if (!def) return 0.0f; float a = (v > 0.0f ? v : -v) * f08; float t = (1.0f - a) + a * def->fBc; return (part->f1c * f28 + 1.0f) * t * 0.5f * f10; }
+};
+struct BoosterState { char pad0[4]; bool on; char pad5[3]; void *rec; char pad0c[0x14 - 0xc]; float getFactor(); };   // Vehicle +0xad0 (vehicle_p.h BoosterState, 0x14 B)
+struct SpdDefV { char pad00[0x78]; float f78; char pad7c[4]; float f80; char pad84[0x19c - 0x84]; float f19c, f1a0; };   // VehicleDef +0x78 / +0x80 (forward / reverse speed limits), +0x19c / +0x1a0 (a dead band)
+struct SpdThr { int pad0; int state; };                   // the animation thread at +0xd1c: a state at +4 (compared with 1)
+struct HercM
+{
+   char  pad000[0x374];
+   SpdSub sub;                           // +0x374
+   char  pad3a0[0x3a8 - 0x3a0];
+   float f3a8;                           // +0x3a8 (a factor of the speed fraction)
+   char  pad3ac[0x9d0 - 0x3ac];
+   bool  powered;                        // +0x9d0 (as Vehicle::powered)
+   char  pad9d1[0xad0 - 0x9d1];
+   BoosterState boost;                     // +0xad0
+   char  padae4[0xcdc - 0xae4];
+   float fCdc;                           // +0xcdc (the speed before this step)
+   char  padce0[0xd1c - 0xce0];
+   SpdThr *thread;                       // +0xd1c
+};
+struct NavF { float f0; char pad04[0xa4 - 4]; int a4; char isMode4() { char r = 1; if (a4 != 4) r--; return r; } float get(char &m) { m = isMode4(); return f0; } };   // +0xa4 the mode (as Navigator::unkA4)                                // the first member of the navigator object (a float: the speed fraction it asks for)
+extern bool gFlag6b8f98;                                  // 0x6b8f98 (a byte global; name GUESS 0.1)
+extern bool missionStarted;                               // 0x6b764c (PlayerManager.cpp)
 class HercF9 : public HercF8
 {
 public:
    HercW *wv() { return (HercW *)this; }
+   SpdDefV *dd() { return (SpdDefV *)def; }
+   NavF *nv() { return (NavF *)nav; }
+   char navOn() { short r = 0; if (nav->unkA4) r++; return r; }   // inline in retail (GUESS name: the navigator has a mode set)
+   HercM *mv() { return (HercM *)this; }
+   bool isPoweredBit() { return flags5d4.test(0x10); }   // inline in retail (GUESS name; the ghost branch discards its result)
    SimManager *mgr() { return manager; }   // manager is protected; an inline accessor costs nothing
    HercX *xv() { return (HercX *)this; }
    void   sub_49cd10();                  // 0x49cd10 (GUESS 0.3: the Herc physics step, Tank twin sub_42e37c 0x42e37c)
    void   sub_49eb08();                  // 0x49eb08 (GUESS 0.3: per-update ghost blend step, sets the velocity/rate targets)
    void   sub_49e22c();                  // 0x49e22c (GUESS 0.3: the ground test of a step: fall height, landing/falling state, ground material kind)
+   void   sub_49d620();                  // 0x49d620 (GUESS 0.3: the throttle / speed step: ghost blend of the speed fraction, else the speed fraction and the speed it drives; Tank twin 0x433d9c)
    void   sub_49e8c0();                  // 0x49e8c0 (GUESS 0.3: snap the ghost to the last received update)
 };
 #endif

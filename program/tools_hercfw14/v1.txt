@@ -1,0 +1,17 @@
+@@ old
+            NavF *n = nv();
+            unk4f0 = (gFlag6b8f98 || !missionStarted) ? 0.0f : (navMode4 = n->isMode4(), n->f0);
+@@ nolocal
+            unk4f0 = (gFlag6b8f98 || !missionStarted) ? 0.0f : (navMode4 = nv()->isMode4(), nv()->f0);
+@@ boolglob
+            NavF *n = nv();
+            unk4f0 = (gFlag6b8f98 != 0 || missionStarted == 0) ? 0.0f : (navMode4 = n->isMode4(), n->f0);
+@@ ifelse
+            NavF *n = nv();
+            if (gFlag6b8f98 || !missionStarted)
+               unk4f0 = 0.0f;
+            else
+            {
+               navMode4 = n->isMode4();
+               unk4f0 = n->f0;
+            }
