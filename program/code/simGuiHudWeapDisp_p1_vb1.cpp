@@ -41,8 +41,8 @@ void HudMtrWeapDisplay::onRender(GFXSurface *sfc, Point2I offset, const Box2I &u
    int c6 = disp[hudMode].v[6];
    int c7 = disp[hudMode].v[7];
    GFXFont *font = resourceSets[hudMode].res0;
-   GFXFont *fontB = reinterpret_cast<Resource<GFXFont> &>(disp[hudMode].bmpA);
-   GFXBitmap *bmpD = disp[hudMode].bmpB;   // unused by the code below (retail loads it)
+   GFXFont *fontB = disp[hudMode].bmpA;   // 169th: cast dropped, bmpA is Resource<GFXFont> (pertag8_xt)
+   GFXFont *bmpD = disp[hudMode].bmpB;     // unused by the code below (retail loads it)
    HudVehicleSys *veh = reinterpret_cast<HudVehicleSys *>(target);
    HudVehicle *tv = target;
    Weapon *current;

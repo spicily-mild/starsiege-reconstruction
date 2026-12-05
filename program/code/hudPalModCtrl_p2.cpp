@@ -38,7 +38,7 @@ void HudPalModCtrl::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updat
 {
    Resource<GFXFont> *res;
    if (stateOver)
-      res = (Resource<GFXFont> *) &sets[hudMode].bitmap;
+      res = &sets[hudMode].bitmap;   // 169th: cast dropped, the member is Resource<GFXFont> (pertag8_xt)
    else
       res = &sets[hudMode].font;
    GFXFont *font = *res;

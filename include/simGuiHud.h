@@ -144,7 +144,7 @@ public:
       Int32 bitmapTag;              // +0xc (0x1f4)
       Int32 setInt;                 // +0x10 (0x1f8)
       Resource<GFXFont> font;       // +0x14 (0x1fc)
-      Resource<GFXBitmap> bitmap;   // +0x18 (0x200; HudTitleWin::titleHeight 0x50b230 reads it)
+      Resource<GFXFont>   bitmap;   // +0x18 (0x200; HudTitleWin::titleHeight 0x50b230 reads it) // retail xt 0x45b920 = Resource<GFXFont> (pertag8_xt, 169th): a font; name a stand-in
    };
    ResourceSet sets[2];              // 0x1e8
    Int32 titleTag;                   // 0x220
@@ -248,8 +248,8 @@ public:
    DECLARE_PERSISTENT(HudMtrWeapDisplay);   // getClass 0x4c5cec (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    struct DispConsts
    {
-      Resource<GFXBitmap> bmpA;     // +0x00
-      Resource<GFXBitmap> bmpB;     // +0x04
+      Resource<GFXFont>   bmpA;     // +0x00 // retail xt 0x45b920 = Resource<GFXFont> (pertag8_xt, 169th): a font; name a stand-in
+      Resource<GFXFont>   bmpB;     // +0x04 // retail xt 0x45b920 = Resource<GFXFont> (pertag8_xt, 169th): a font; name a stand-in
       Int32 v[8];                   // +0x08
    };
    DispConsts disp[2];              // 0x298
