@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "hercfw10",
+   "what": "Herc float file 2 (animation/footprints, 1999 file [0x49efbc,0x4a0a88)), first pass: the never-written functions 0x49f0b0 to 0x4a06f4 in address order, smallest-first inside that if one blocks (0x49f1b8 80, 0x49f33c 140, 0x49f3c8 112, 0x49f438 232 (herc_qd calls it as extern sub_49f438: keep that name), 0x49f6c8, 0x49f764, 0x49f7b8, 0x49fb54/0x49fb8c/0x49fbc4 56 each, then 0x49f0b0, 0x49f208, 0x49f520, 0x49f7d4, 0x49f8b4, 0x49fbfc, 0x4a02c4, 0x4a06f4). NOT 0x49feb0 (blocked: Vehicle turn-rate inline, tables/blockers.csv).",
+   "range": "0x49efbc-0x4a0a88",
+   "limits": "0x49f0b0-0x4a0a88",
+   "brief": "work/briefs/u_0x49c5b0/Herc.md",
+   "header": "hercf_w10_p.h",
+   "stem": "hercf_w10",
+   "lib": "program",
+   "cap": 60,
+   "facts": "Read first: recon/notes/reports/hercfw9_2026-12-05.md and hercfw8_2026-12-05.md (bounds by helper-set copies, compiler notes: TMat3F::set inline, Point3F::set clears, two-layer bool from an inline accessor, float constants trap: port_file whole-check catches a wrong low word that funcdiff hides; 0x74d85c is gSaveGame.flag16f0). Their headers recon/include/hercf_w8_p.h (HercF8 : Herc) and hercf_w9_p.h (HercF9 : HercF8) may be included, never edited: extend in yours (HercF10 : HercF9). Their files hercf_w8_p*, hercf_w9_p* are not yours. Swapped helperSet_49efbc (0x49efbc..0x49f0b0) starts your file and helperSet_4a0a88 starts the next: not yours. Per-function rows: recon/notes/reports/survey_hercf_2026-12-05.md. 0x49f1b8/0x49f33c/0x49f3c8 need ShapeInstance animation members at +0xd1c/+0x590/+0x594 (sources.py ShapeInstance, Tribes ts_shapeInst.h first; Tank twins: scripts/sibling_finder.py). recon/include/herc_p.h and vehicle_p.h: include, never edit (requests in the report). The brief covers three files and is 111 KB: grep it per address, never read it whole."
+  },
+  {
+   "name": "taggedclasse2",
+   "what": "the class Persistent::TaggedClass<ESPalette> and its file",
+   "range": "0x4bd8f8-0x4bdb14",
+   "limits": "0x4bd928-0x4bdadc",
+   "brief": "work/briefs/Persistent_TaggedClass<ESPalette>.md",
+   "header": "taggedClassESPalette_p.h",
+   "stem": "taggedClassESPalette",
+   "facts": "Files of the outer class Persistent exist (recon/program/code/persistent.cpp): your rows may be the rest of that file; read them first. Nearest swapped file before your limits: recon/program/code/esPalette.cpp 0x4bd620-0x4bd928 (not yours). Nearest swapped file after them: recon/program/code/fearGuiIRCActiveTextEdit.cpp 0x4bdadc-0x4be084 (not yours).",
+   "cap": 40,
+   "lib": "program"
+  },
+  {
+   "name": "pausectrl",
+   "what": "the class SimGui::GuiPauseCtrl and its file",
+   "range": "0x506e34-0x50708c",
+   "limits": "0x506e34-0x506f38",
+   "brief": "work/briefs/SimGui_GuiPauseCtrl.md",
+   "header": "guiPauseCtrl_p.h",
+   "stem": "simGuiPauseCtrl",
+   "facts": "Nearest swapped file before your limits: recon/program/code/helperSet_506d40.cpp 0x506d40-0x506e34 (not yours). Nearest swapped file after them: recon/program/code/helperSet_506f38.cpp 0x506f38-0x50702c (not yours).",
+   "cap": 40,
+   "lib": "program"
+  }
+ ]
+}
