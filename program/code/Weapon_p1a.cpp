@@ -1,3 +1,4 @@
+// Partial file p1a: fire 0x495354 and (2026-12-04, c137_trig: one early return, exact) trigger 0x49545c; text 0x495354-0x49551d.
 // Reconstruction (Starsiege-only; the work file for 0x4943d0-0x497760, compiled and compared function by function, NOT swapped as
 // a whole: the exact runs are swapped as the partial files Weapon_p2.cpp ... Weapon_p23.cpp, each holding contiguous functions of
 // this file). Retail 1.000. Names are GUESSES (confidence 0.3-0.5), see Weapon.h.
@@ -63,3 +64,20 @@ bool WeaponArray::fire(int i, int a, Point3F *p, int c, int b)
    return true;
 }
 
+// 0x49545c
+bool WeaponArray::trigger(int i, char force)
+{
+   if (i >= mounts.size() || i < 0)
+      return false;
+   Weapon *w = mounts[i].weapon;
+   // one early return for the missing weapon and the cooldown test (c137_trig, 2026-12-04: retail has no final return; the nested
+   // `if (w) {...} return false;` form was 98.6%)
+   if (!w || (!flagE5 && w->usesCooldown() && (!w->cooldownReady() || !force)))
+      return false;
+   if (!w->trigger())
+      return false;
+   firedMask |= 1 << i;
+   if (w->usesCooldown())
+      w->stampCooldown();
+   return true;
+}

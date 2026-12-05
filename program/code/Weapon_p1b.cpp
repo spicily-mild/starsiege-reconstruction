@@ -1,6 +1,6 @@
-// Reconstruction (partial file p1b of the 1999 Weapon/WeaponArray file, retail 1.000 0x495794-0x495af0; Starsiege-only; names are GUESSES,
-// see Weapon.h and the work file Weapon_p1.cpp): WeaponArray::applyList alone (its neighbours fireGroup 0x49557c and getList 0x495af0
-// are not exact). Data: "Can't mount %s on this hard point of %s", retail 0x6c7744-0x6c776c. 2026-12-04 (workflow wf_fe05d631-0e3,
+// Reconstruction (partial file p1b of the 1999 Weapon/WeaponArray file, retail 1.000 0x495794-0x495b25; Starsiege-only; names are GUESSES,
+// see Weapon.h and the work file Weapon_p1.cpp): WeaponArray::applyList and getList (0x495af0, exact 2026-12-04, c137_glist; fireGroup 0x49557c before it
+// is not exact). Data: "Can't mount %s on this hard point of %s", retail 0x6c7744-0x6c776c. 2026-12-04 (workflow wf_fe05d631-0e3,
 // agent al_D): exact once the server block names the image as a block-local (VehicleRenderImage *ri); that alone set retail's
 // scratch-register rotation in the last condition (was functional since 2026-11-20, 95.5%).
 #include "Weapon.h"
@@ -99,3 +99,11 @@ void WeaponArray::applyList(WeaponList *list)
       owner->recalcMass();
 }
 
+// 0x495af0
+void WeaponArray::getList(WeaponList *out)
+{
+   // plain indexing (c137_glist, 2026-12-04; a walking pointer p++ was 88.5%)
+   out->count = mounts.size();
+   for (int i = 0; i < mounts.size(); i++)
+      out->ids[i] = mounts[i].getWeaponId();
+}

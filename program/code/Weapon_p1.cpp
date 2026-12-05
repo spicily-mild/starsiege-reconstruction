@@ -278,21 +278,16 @@ bool WeaponArray::trigger(int i, char force)
    if (i >= mounts.size() || i < 0)
       return false;
    Weapon *w = mounts[i].weapon;
-   if (w)
-   {
-      if (!flagE5 && w->usesCooldown())
-      {
-         if (!w->cooldownReady() || !force)
-            return false;
-      }
-      if (!w->trigger())
-         return false;
-      firedMask |= 1 << i;
-      if (w->usesCooldown())
-         w->stampCooldown();
-      return true;
-   }
-   return false;
+   // one early return for the missing weapon and the cooldown test (c137_trig, 2026-12-04: retail has no final return; the nested
+   // `if (w) {...} return false;` form was 98.6%)
+   if (!w || (!flagE5 && w->usesCooldown() && (!w->cooldownReady() || !force)))
+      return false;
+   if (!w->trigger())
+      return false;
+   firedMask |= 1 << i;
+   if (w->usesCooldown())
+      w->stampCooldown();
+   return true;
 }
 
 // 0x495520
@@ -469,13 +464,10 @@ void WeaponArray::applyList(WeaponList *list)
 // 0x495af0
 void WeaponArray::getList(WeaponList *out)
 {
+   // plain indexing (c137_glist, 2026-12-04; a walking pointer p++ was 88.5%)
    out->count = mounts.size();
-   unsigned char *p = out->ids;
    for (int i = 0; i < mounts.size(); i++)
-   {
-      *p = mounts[i].getWeaponId();
-      p++;
-   }
+      out->ids[i] = mounts[i].getWeaponId();
 }
 
 // 0x495b28
