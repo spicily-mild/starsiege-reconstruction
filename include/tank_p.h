@@ -174,7 +174,8 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
 };
 class ESShapeInstance;
 struct DamageShapeOwner;   // esDamage.h
-struct Damage { char pad[0xc0]; void addProfile(int key, DamageShapeOwner *owner);  };   // addProfile 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st)   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
+class SimDamageEvent;   // esDamage.h / simEv.h
+struct Damage { char pad[0xc0]; void addProfile(int key, DamageShapeOwner *owner); bool adjustAll(bool flag, float amount); /* 0x462e44 (esDamage.h; H-038/H-053/H-058) */ };   // addProfile 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st)   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
 struct ESDamage : Damage {void sub_463b08(bool a, bool b, void *l1, void *l2);  };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 typedef ESDamage Obj234;
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
@@ -186,6 +187,8 @@ public:
    void   sub_46ff84();                  // 0x46ff84 (as vehicle_p.h, veh8 GUESS 0.3: loads the $hudPref:: variables; was the free stand-in vehicleGhostInit(Vehicle*) in herc_p1/tank_p1, 2026-12-04)
    bool   sub_471854(const SimEvent *ev);           // 0x471854 (moved from Tank 2026-11-22: a Vehicle member in retail, TWO-NAMES fix)
    Vehicle();                            // 0x4670f8
+   char   sub_4740c8(SimDamageEvent *ev);   // 0x4740c8 (vehicle_p.h name; H-053/H-058: applies a damage event)
+   void   placeAtDropPointCaller();      // 0x46cdc0 (vehicle_vm_p.h name; H-053/H-058)
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor
    char   pad1fc[4];
    // ---- 0x200 .. 0xb30; names GUESSES (0.2), only what the Tank functions of this file use ----
@@ -206,7 +209,8 @@ public:
    struct RecordHost *recHost;           // +0x2f8 (tank3: the object the recorded-controls functions ask for a stream; GUESS 0.2)
    char   pad2fc[1];
    bool   flag2fd;                       // +0x2fd
-   char   pad2fe[0x314 - 0x2fe];
+   char   pad2fe[0x310 - 0x2fe];
+   float  t310;                          // +0x310 (H-053; tank_w7_p4: the time of the last good step/placement, GUESS 0.2; vehicle_p.h keeps it as pad310)
    int    controlType;                   // +0x314 (0x800 = remote?)
    WeaponArray *weapons;                 // +0x318
    char   pad31c[0x32d - 0x31c];

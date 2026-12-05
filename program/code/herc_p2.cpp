@@ -309,7 +309,7 @@ DWORD Herc::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
    DWORD ret = Vehicle::packUpdate(gm, mask, stream);
    if (mask & 1)
    {
-      sub_49f33c(blockC34);
+      *(AnimBlock *)blockC34 = sub_49f33c();   // H-060 (was sub_49f33c(blockC34), void with a char * parameter)
       ((StreamIO *)stream)->write(0x1c, blockC34);
       if (isFlag4())
          stream->writeInt(curHeading, 16);

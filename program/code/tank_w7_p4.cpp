@@ -60,13 +60,13 @@ void Tank::sub_42e37c()
    updateMovement(&tm);
    sub_433154((TankFrame *)&tm);
    if (stepPosition(tm, 5.0f, 0.1f))
-      *(float *)(pad2fe + 0x310 - 0x2fe) = manager->getCurrentTime();
+      t310 = manager->getCurrentTime();
    else if (setPosition(tm, false))
-      *(float *)(pad2fe + 0x310 - 0x2fe) = manager->getCurrentTime();
-   else if (manager->getCurrentTime() - *(float *)(pad2fe + 0x310 - 0x2fe) > 2.0f)
+      t310 = manager->getCurrentTime();
+   else if (manager->getCurrentTime() - t310 > 2.0f)
    {
-      ((W7Tank *)this)->adjustAllW7(false, -99999.0f);
-      ((W7Tank *)this)->sub_4740c8(0);
+      obj234.adjustAll(false, -99999.0f);
+      sub_4740c8(0);
    }
    xform = getTransform();
    ((W7Tank *)this)->emptyHook();
@@ -77,6 +77,6 @@ void Tank::sub_42e37c()
    if (xform.p.x < -11000.0f || xform.p.x > 11000.0f || xform.p.y < -11000.0f || xform.p.y > 11000.0f)
    {
       unk42c = -2;
-      ((W7Tank *)this)->placeAtDropPointCaller();
+      placeAtDropPointCaller();
    }
 }

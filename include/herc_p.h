@@ -175,7 +175,17 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
 };
 class ESShapeInstance;
 struct DamageShapeOwner;   // esDamage.h
-struct Damage { char pad[0xc0]; void addProfile(int key, DamageShapeOwner *owner);  };   // addProfile 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st)   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
+class SimDamageEvent;   // esDamage.h / simEv.h
+// The 0x1c-byte block at Herc +0xc34 (layout from hercf_w10_p.h, hercfw10 run: sub_49f33c fills it, sub_49f3c8 restores it). Names GUESSES 0.3.
+struct AnimBlock
+{
+   unsigned short packed;                // +0: prev << 8 | cur << 4 | requested
+   unsigned char  state;                 // +2: the thread's state (TS::ShapeInstance::Thread::States)
+   float          scale;                 // +4: Herc +0xcb0
+   float          pos;                   // +8: the thread's position
+   int            seq, trans, fwd, back; // +0xc..+0x18: sequence, transition, forward and backward transition indices
+};
+struct Damage { char pad[0xc0]; void addProfile(int key, DamageShapeOwner *owner); bool adjustAll(bool flag, float amount); /* 0x462e44 (esDamage.h; H-038/H-053/H-058) */ };   // addProfile 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st)   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
 struct ESDamage : Damage {void sub_463b08(bool a, bool b, void *l1, void *l2);  };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 typedef ESDamage Obj234;
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
@@ -183,6 +193,9 @@ struct Part4 { char pad[0x98]; Point3F pos98; };
 class Vehicle : public SimMovement
 {
 public:
+   char   sub_4740c8(SimDamageEvent *ev);   // 0x4740c8 (vehicle_p.h name; H-053/H-058: applies a damage event)
+   void   placeAtDropPointCaller();      // 0x46cdc0 (vehicle_vm_p.h name; H-053/H-058)
+   struct Peer1fc *getUnk1fc();          // 0x479ed4 (vehicle_p.h getUnk1fc, there int; H-058: a pointer to a vehicle-like object, view struct Peer1fc defined by the user)
    float  sub_471734();                  // 0x471734 (vehicle_p.h: veh7 GUESS 0.2, steps the smoothed level toward its goal; moved here from the subclass 2026-11-30)
    void   sub_46ff84();                  // 0x46ff84 (as vehicle_p.h, veh8 GUESS 0.3: loads the $hudPref:: variables; was the free stand-in vehicleGhostInit(Vehicle*) in herc_p1/tank_p1, 2026-12-04)
    Vehicle();                            // 0x4670f8
@@ -438,7 +451,7 @@ public:
    void   unpackUpdate(Net::GhostManager *gm, BitStream *stream);          // slot 26, 0x4a3c1c
    virtual bool processArguments(int argc, const char **argv);   // 0x4a4a58 (a SimObject virtual)
    DECLARE_PERSISTENT(Herc);             // slot 5 getClass 0x4a47f8, retail static 0x6c7c78 (TaggedClass<Herc>)
-   void   sub_49f33c(char *block);       // 0x49f33c (GUESS 0.1: fills the 0x1c-byte block at +0xc34)
+   AnimBlock sub_49f33c();               // 0x49f33c (GUESS 0.1: the 0x1c-byte block stored at +0xc34; H-060: returned by value, retail returns the destination pointer in eax; was void sub_49f33c(char *block))
    bool   onSimMessageEvent(const SimMessageEvent *ev);  // 0x49be10 (retail name from the scripting tables is Vehicle::onSimMessageEvent)
    bool   onSimActionEvent(const SimActionEvent *ev);    // 0x49bae0 (processEvent case 0x40b; GUESS 0.4: the actions 0x7a121.. are the controls)
    bool   onSimRenderQueryImage(SimRenderQueryImage *q); // 0x49be28 (processQuery case 0x402; retail name Herc::getCollisionSphere is a script-table guess)

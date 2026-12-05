@@ -55,20 +55,7 @@ void HercF10::sub_49f208(int seq)
       av()->f84 = av()->rates[unkC54];
 }
 
-// 0x49f33c (GUESS 0.3; herc_p.h: void sub_49f33c(char *block), retail copies the 0x1c bytes out through a hidden struct return): pack the animation
-// state into the block packUpdate sends
-void Herc::sub_49f33c(char *block)
-{
-   int st;
-   float ts;
-   AnimBlock b;
-   b.packed = (unkC50 << 8) | (unkC54 << 4) | unkC58;
-   b.packed &= 0xfff;
-   ((HercA *)this)->thread->getStatus(st, ts, b.pos, b.seq, b.trans, b.fwd, b.back);
-   b.scale = ((HercA *)this)->timeScale;
-   b.state = st;
-   *(AnimBlock *)block = b;
-}
+// 0x49f33c sub_49f33c: exact since 2026-12-05, moved to hercf_w10_p4.cpp
 
 
 // 0x49f438 (GUESS 0.2, Herc member in retail; herc_qd.cpp calls it as this extern): shift the animation states (previous <- current <-

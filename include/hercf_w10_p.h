@@ -31,14 +31,7 @@ struct HercA
 };
 // The 0x1c-byte block at Herc +0xc34 (Herc::sub_49f33c fills it from the animation thread, sub_49f3c8 restores it; packUpdate sends it whole).
 // Layout from the two functions: the three states packed in 12 bits, the thread's state, the time scale, then getStatus' outputs.
-struct AnimBlock
-{
-   unsigned short packed;                // +0: prev << 8 | cur << 4 | requested
-   unsigned char  state;                 // +2: the thread's state (TS::ShapeInstance::Thread::States)
-   float          scale;                 // +4: Herc +0xcb0
-   float          pos;                   // +8: the thread's position
-   int            seq, trans, fwd, back; // +0xc..+0x18: sequence, transition, forward and backward transition indices
-};
+// struct AnimBlock moved to herc_p.h (H-060, 2026-12-05: Herc::sub_49f33c returns it by value)
 struct DefV { char pad[0x84]; float f84; char pad88[0x194 - 0x88]; float f194; };   // VehicleDef +0x84 (the dead zone of the turn input), +0x194 (a speed limit); herc_p.h holds them as padding
 struct TransV                            // a TS::Shape::Transition seen with its Transform: Quat16 fRotate at +0x14 (four shorts), fTranslate at +0x1c
 {

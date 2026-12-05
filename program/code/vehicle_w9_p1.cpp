@@ -40,7 +40,7 @@ void vehicleAimStep(Vehicle *v)
       Point3F c2;
       Point3F rel;
       Point3F c1;
-      if (static_cast<AimWeapon9 *>(w)->aimPoint(v, v->unk604, &aim, t, 2))
+      if (w->sub_499204(v, v->unk604, &aim, t, 2))
       {
          TMat3F tm1 = v->xform;
          tm1.inverse();

@@ -25,12 +25,8 @@ public:
    void     emptyHook();                                               // 0x42df20 (GUESS 0.2: empty; 0x42e37c calls it right after copying xform)
    bool     slot46(SimMovement::MovementInfo *info);                   // 0x42df24 (vtable slot 46 body: forwards to 0x4316a4)
    bool     sub_4316a4(SimMovement::MovementInfo *info);               // 0x4316a4 (not written here: Tank processCollision body, GUESS 0.3)
-   // Stand-ins for members tank_p.h's Vehicle/Damage lack (REQUEST: add them there, then tank_w7_p4.cpp calls them as members and these go):
-   // Damage::adjustAll(bool, float) 0x462e44 on obj234 (esDamage.h), Vehicle::sub_4740c8(SimDamageEvent *) 0x4740c8 (vehicle_p.h),
-   // Vehicle::placeAtDropPointCaller() 0x46cdc0 (vehicle_vm_p.h).
-   bool     adjustAllW7(bool flag, float amount);
-   char     sub_4740c8(SimDamageEvent *ev);
-   void     placeAtDropPointCaller();
+   // was stand-ins adjustAllW7(bool, float), sub_4740c8(SimDamageEvent *), placeAtDropPointCaller() (W-071; H-053 applied 2026-12-05: tank_p.h
+   // now has Damage::adjustAll, Vehicle::sub_4740c8, Vehicle::placeAtDropPointCaller and Vehicle::t310; names in tables/placeholder_names.csv)
    bool     surfaceLoop(SimMovement::MovementInfo *info);             // 0x42df2c
    float    setupFriction();                                           // 0x42e15c
    bool     ghostFlag() { return flags5d8.test(1); }   // +0x5d8 bit 0 (GUESS: Vehicle flags5d8)

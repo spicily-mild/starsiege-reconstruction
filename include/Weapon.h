@@ -275,8 +275,9 @@ public:
    bool  renderQuery(SimQuery *q);       // 0x497b2c (GUESS name 0.3)
    float getReloadTime();                // 0x499ff4
    TMat3F *getMountTransform();          // 0x49a000
-   bool  sub_499204(Vehicle *v, Obj604 *target, Point3F *out, int zero, int part);   // 0x499204 (veh3 GUESS 0.2: finds an aim point on the target
-                                         //  for the mount; simGuiHudAimRet declares it as aimPoint(Vehicle *, Obj604 *, int, float, Point3F *), GUESS)
+   bool  sub_499204(Vehicle *v, Obj604 *target, Point3F *out, float time, int part);   // 0x499204 (veh3 GUESS 0.2: finds an aim point on the target
+                                         //  for the mount; H-059 (vehw9, 2026-12-05): `int zero` is the float `time` (0x470894 pushes the ping time in seconds, 0x47bd10 a literal 0; GUESS 0.3).
+                                         //  TWO-NAMES: simGuiHudAimRet's own stand-in aimPoint(Vehicle *, Obj604 *, int, float, Point3F *) and vehicle_w9_p.h's AimWeapon9::aimPoint are this function)
 };
 
 // One weapon hard point of a vehicle (0x138 bytes, stride of WeaponArray::mounts). Name is a GUESS (0.4: retail names the
