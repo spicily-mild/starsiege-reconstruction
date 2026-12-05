@@ -7437,3 +7437,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   read; GUESS 0.4 for the type). Loop: `i < count` gives retail's `cmp ebp,edi` once count is in a register; `count > i` gives the
   reverse (probe in work/probe_hf, 6 spellings).
 - ALL CHECKS PASSED (1,346 files): 72.516% -> 72.549% (+916 B).
+- Item 2, WaitRoomDelegate::onMessage 0x53bc08 (holds 2,756 B): 99.5% strict, -S 99.8% (not register-only: 1121 B vs 1126). Retail keeps the last case's PlayerManager in ebp; 7 spellings and cpp_permuter depth 2 (147 candidates) did not move it: at the stop rule, row in tables/blockers.csv.
+- Mode: ONE Sonnet `matcher` (hercfw14) on Herc 0x49d620 (self-contained, ~50 requests). HercF9::sub_49d620 (throttle / speed step,
+  GUESS) written in hercf_w9_p7.cpp: strict 97.2%, -S identical at 2,228 B (lead re-check): `functional`, not swapped (also needs a
+  defining object for the byte global 0x6b8f98, stand-in gFlag6b8f98, GUESS 0.1). 0 B into the headline; report
+  recon/notes/reports/hercfw14_2026-12-05.md.

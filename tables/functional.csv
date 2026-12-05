@@ -91,3 +91,4 @@ addr,file,reason,checked
 0x513e70,recon/program/code/simGuiHudMtrCtrl.cpp,register choice only: try_func -S REGISTERS-ONLY (strict 81.3%); call targets not compared by that tool; not swapped,2026-12-05 try_func -S
 0x49f208,recon/program/code/hercf_w10_d1.cpp,"register choice only (funcdiff -S identical): const short *r in eax, retail edi; hercfw10 report",2026-12-05 funcdiff -S (lead re-check)
 0x4bd928,recon/program/code/taggedClassESPalette.cpp,"register choice only (funcdiff -S identical): setb al vs dl; raw 98.1%; permuter 3 rounds; DetailCtl::update (guess), taggedclasse2 report",2026-12-05 funcdiff -S (lead re-check)
+0x49d620,recon/program/code/hercf_w9_p7.cpp,"register choice only (try_func -S identical, 2228 B): scratch edx/ecx order in the global byte tests, booster tests, navigator flag site; strict 97.2%; also not swappable before 0x6b8f98 has a defining object; hercfw14 report",2026-12-05 try_func -S (lead re-check)
