@@ -7188,3 +7188,11 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - **Round 3 (wf_1129e0da-40b, 1 Sonnet + 1 Haiku verifier, 140k):** 151 -> **153 of 159** (34 spm variant, 104 named hz/hz2 in nested ifs), whole 72.3% ->
   **81.6%** strict: setPosition's pos is three scalar floats in region A + `Point3F(px,py,pz)` (a struct local with a ctor lands in region B). Tools
   `recon/program/tools_fearcc6/{score.sh,tryinc.sh,slots.py}`. Left: case 33 loop pointer slot, 18/19, case 6, 61, 141-143, tail B array sizes.
+
+## 171st session (2026-12-04): consoleCallback round 4
+- **Round 4 (wf_86d0ed45-547, 3 Sonnet batches in private copies + 3 Haiku verifiers, 299k):** real file **153 -> 155 of 159** exact (127 cdAudioCycle, 139
+  roundingErrorTest follow), whole **81.6% -> 86.7%** strict. C: checkDirectXVersion (case 159) declares its locals once at the case top (retail reuses one
+  text/caption pair for four MessageBoxes; tail frame +28 -> +4). B: FPU_setCW `int cw` (4-byte slot, word load); 141-143 level. A: no change (case 33's
+  p: 9 spellings; one more use makes p a register; case 6's slots equal retail's, its -4 came from 19). Left: +4 from 33 with -4 at 18/19 (both needed),
+  61 register allocation, 165 a kept jmp. Reports `recon/notes/reports/fearcc7_{A,B,C}_2026-12-04.md`. The private scoring copy reads 0.4% lower and
+  113/114 DIFF (its scoreTouch line): only the real file counts.
