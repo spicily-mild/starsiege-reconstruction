@@ -7353,3 +7353,10 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - vehw8 2026-12-05: playOrderSound 0x4799f8 and readPacketControlled 0x4766cc drafted (vehicle_w8_p1/p2.cpp, same size as retail, not exact);
   sub_470894 and explode not reached
 
+
+## 2026-12-05 (177th): Next item 3 waves 1 and 2 (12 Sonnet class runs) and tank_w7_p3 (71.551% -> 72.032%)
+- Wave 1 wf_489abbf4-741 (args `recon/notes/classruns_2026-12-05_args.json`): 7 Sonnet matchers on never-written units, cap 60, 41 min, 14,293k units, 10,636 B in (0.74 B/kunit): easyw7 tickMode4/5/23/1 one part 0x40a1f8 (4,212 B, 3.80 B/kunit), turretw7 4 parts, tankw7 p0/p1, complistw7 buildSkinList, flyerw7 3 parts; aimretw7, vcustw7 0 exact. Check: ALL CHECKS PASSED, 1325 files.
+- Wave 2 wf_c65c6106-28c (args `..._2026-12-05b_args.json`): 5 Sonnet, 22 min, 6,639k units, 2,152 B (0.32 B/kunit): flyer_w8_p2 0x43bd18, turret_w8_p2 0x445414 (EditControl_g selectionRemove), hercf_w8_p1-p3. Continuations of capped runs are hard leftovers: their yield halved; no more agents on them. hercfw8: the Herc float range is three 1999 files, each opened by a helper-set copy (0x49c4bc, 0x49efbc, 0x4a0a88, ends 0x4a1b08).
+- tank_w7_p3 0x42e15c (544 B, the lead): the agent's source pushed cos(0.6981317007977318) once; every 40-degree site in retail pushes the float-widened double 0x3fe65718 40000000 (`retdis.py 0x42e15c 0x42e37c | grep push`), so the relink differed by 4 B at 0x42e28b; funcdiff's normalisation hid it, swap_preflight's strict compare did not (WORK_PACKAGES 4a). Check: ALL CHECKS PASSED, 1331 files.
+- Stand-in classes for members agents could not add to shared headers: W7Tank (W-071), HercF8 (W-072).
+

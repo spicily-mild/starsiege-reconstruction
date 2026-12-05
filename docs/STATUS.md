@@ -1,6 +1,6 @@
 # Status (read first; target 6,500 bytes, limit 9,000; "Next" holds OPEN work only, ONE numbering, each item with its skill; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-12-05, 177th): 72.032% (+12,804 B over the session): item 3 waves 1 and 2 (wf_489abbf4-741: 7 Sonnet, 10,636 B, 0.74 B/kunit; wf_c65c6106-28c: 5 Sonnet, 2,152 B, 0.32 B/kunit) plus tank_w7_p3 by the lead (a double literal, 544 B). Stand-ins W7Tank (W-071), HercF8 (W-072). Reports `recon/notes/reports/*w7_2026-12-05.md`, `*w8_2026-12-05.md`. Nothing running.**
-**Skill to load:** `starsiege-only` (item 2's waiting groups when a neighbour moves; else item 3's first wave with `parallel-run` section 7).
+**Skill to load:** `starsiege-only` with `parallel-run` §7 (item 3: Herc float files 2-3 0x49efbc-0x4a1b08, 0x49cd10, Vehicle 0x470894 and explode 0x4728fc); then item 4 (`headers` agent) for the w7/w8 requests.
 **Session start:** first of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log; its last line names the skill. A "Continue" within 6 h: `session_start.py --quick`, and the check only if its "full check" line says NEEDED.
 **After every result** ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000), then push both (handoff step 7). **Before every `/clear`:** skill `handoff`.
 <!-- figures:begin -->
