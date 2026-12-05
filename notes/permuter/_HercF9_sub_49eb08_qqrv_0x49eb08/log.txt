@@ -1,0 +1,16 @@
+start _HercF9_sub_49eb08_qqrv_0x49eb08: exact False, same size False, -S 81.7%, raw 65.8%
+round 1: 64 candidates
+  better: not_form  exact False same size False -S 82.1 raw 68.1
+  better: hoist_decl  exact False same size False -S 82.2 raw 62.4
+  better: inline_var  exact False same size False -S 82.3 raw 65.7
+  better: reverse_if  exact False same size False -S 82.6 raw 66.8
+round 2: 189 candidates
+  better: reverse_if+not_form  exact False same size False -S 83.1 raw 69.1
+  better: reverse_if+hoist_decl  exact False same size False -S 83.2 raw 63.4
+  better: reverse_if+inline_var  exact False same size False -S 83.3 raw 66.7
+  better: reverse_if+compound  exact False same size False -S 83.3 raw 67.1
+  better: inline_var+swap_decls  exact False same size True -S 81.5 raw 53.3
+  better: inline_var+hoist_decl  exact False same size True -S 82.5 raw 54.0
+round 3: 177 candidates
+  better: inline_var+hoist_decl+reverse_if  exact False same size True -S 83.4 raw 54.0
+best: inline_var+hoist_decl+reverse_if -> exact False same size True -S 83.4 raw 54.0 (start -S 81.7 raw 65.8); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_HercF9_sub_49eb08_qqrv_0x49eb08/best.cpp.txt

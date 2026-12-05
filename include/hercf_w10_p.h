@@ -14,7 +14,10 @@ struct HercA
    BitSet32 flags4c;                     // +0x4c (SimObject flag word; bit 2 tested as in hercf_w9_p.h)
    char  pad050[0x9b4 - 0x50];
    float f9b4;                           // +0x9b4 (the signed turn / strafe input; cleared when it is inside the definition's dead zone)
-   char  pad9b8[0xc5c - 0x9b8];
+   char  pad9b8[0xc30 - 0x9b8];
+   char  fC30;                           // +0xc30 (nonzero: the block at +0xc34 holds a received animation state to restore)
+   char  padc31[0xc5c - 0xc31];
+   bool  isBit2() const { return flags4c.test(2); }
    float rates[10];                      // +0xc5c.. (a rate per animation state)
    float f84;                            // +0xc84 (the animation's speed scale; taken from rates[] when the sequence has no length)
    float lim[10];                        // +0xc88.. (speed limits per animation state)
@@ -32,7 +35,7 @@ struct HercA
 // The 0x1c-byte block at Herc +0xc34 (Herc::sub_49f33c fills it from the animation thread, sub_49f3c8 restores it; packUpdate sends it whole).
 // Layout from the two functions: the three states packed in 12 bits, the thread's state, the time scale, then getStatus' outputs.
 // struct AnimBlock moved to herc_p.h (H-060, 2026-12-05: Herc::sub_49f33c returns it by value)
-struct DefV { char pad[0x84]; float f84; char pad88[0x194 - 0x88]; float f194; };   // VehicleDef +0x84 (the dead zone of the turn input), +0x194 (a speed limit); herc_p.h holds them as padding
+struct DefV { char pad7c[0x7c]; float f7c; char pad80[4]; float f84; char pad88[0x18c - 0x88]; float f18c, f190, f194; };   // VehicleDef +0x84 (the dead zone of the turn input), +0x194 (a speed limit); herc_p.h holds them as padding
 struct TransV                            // a TS::Shape::Transition seen with its Transform: Quat16 fRotate at +0x14 (four shorts), fTranslate at +0x1c
 {
    char  pad00[0x10];
