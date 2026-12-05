@@ -4902,7 +4902,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4e82b4,,class:SimGui::GuiCompList,248,matching,100.0,0,,integration-relink,0
 0x4e83ac,vehicleLab__buildComponentList,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,524,unstarted,,0,,,0
 0x4e85b8,,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,56,matching,100.0,0,,integration-relink,0
-0x4e85f0,,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,168,unstarted,,0,,,0
+0x4e85f0,,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,168,matching,100.0,0,,integration-relink,0
 0x4e8698,getComponentStock,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,76,matching,100.0,0,,integration-relink,0
 0x4e86e4,getVehicleStock,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,72,matching,100.0,0,,integration-relink,0
 0x4e872c,swapComponentStock,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,84,matching,100.0,0,,integration-relink,0
@@ -5059,12 +5059,12 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4eedb4,,class:SimGui::GuiVehCustController,696,unstarted,,0,,,0
 0x4ef06c,,class:SimGui::GuiVehCustController,28,matching,100.0,0,,integration-relink,0
 0x4ef088,,class:SimGui::GuiVehCustController,28,matching,100.0,0,,integration-relink,0
-0x4ef0a4,,class:SimGui::GuiVehCustController,172,unstarted,,0,,,0
+0x4ef0a4,,class:SimGui::GuiVehCustController,172,matching,100.0,0,,integration-relink,0
 0x4ef150,,class:SimGui::GuiVehCustController,292,matching,100.0,0,,integration-relink,0
 0x4ef274,SimGui::GuiVehCustController::onDeleteNotify,class:SimGui::GuiVehCustController,24,matching,100.0,0,,integration-relink,0
-0x4ef28c,,class:SimGui::GuiVehCustController,288,unstarted,,0,,,0
-0x4ef3ac,,class:SimGui::GuiVehCustController,408,unstarted,,0,,,0
-0x4ef544,,class:SimGui::GuiVehCustController,180,unstarted,,0,,,0
+0x4ef28c,,class:SimGui::GuiVehCustController,288,matching,100.0,0,,integration-relink,0
+0x4ef3ac,,class:SimGui::GuiVehCustController,408,matching,100.0,0,,integration-relink,0
+0x4ef544,,class:SimGui::GuiVehCustController,180,matching,100.0,0,,integration-relink,0
 0x4ef5f8,,class:SimGui::GuiVehCustController,372,matching,100.0,0,,integration-relink,0
 0x4ef76c,,class:SimGui::GuiVehCustController,216,unstarted,,0,,,0
 0x4ef844,,class:SimGui::GuiVehCustController,220,matching,100.0,0,,integration-relink,0
@@ -5077,7 +5077,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4f09ec,,class:SimGui::GuiVehCustController,52,unstarted,,0,,,0
 0x4f0a20,vehicleLab__determineVehicleFileExtension,class:SimGui::GuiVehCustController,76,unstarted,,0,,,0
 0x4f0a6c,vehicleLab__getVehicleFileNames,class:SimGui::GuiVehCustController,64,matching,100.0,0,,integration-relink,0
-0x4f0aac,vehicleLab__buildVehicleList,class:SimGui::GuiVehCustController,844,unstarted,,0,,,0
+0x4f0aac,vehicleLab__buildVehicleList,class:SimGui::GuiVehCustController,844,matching,100.0,0,,integration-relink,0
 0x4f0df8,vehicleLab__deleteCustomVehicle,class:SimGui::GuiVehCustController,348,unstarted,,0,,,0
 0x4f0f54,vehicleLab__initVehicleSave,class:SimGui::GuiVehCustController,176,matching,100.0,0,,integration-relink,0
 0x4f1004,vehicleLab__saveEditFieldFocus,class:SimGui::GuiVehCustController,188,matching,100.0,0,,integration-relink,0

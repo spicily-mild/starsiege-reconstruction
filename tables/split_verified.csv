@@ -646,6 +646,7 @@ recon/program/code/helperSet_4e7fc8.cpp,helperSet_4e7fc8.obj,0x4e7fc8,0x4e80bc,,
 recon/program/code/guiCompList_p1.cpp,guiCompList_p1.obj,0x4e8140,0x4e81f4,,,1
 recon/program/code/guiCompList_p2.cpp,guiCompList_p2.obj,0x4e82b4,0x4e83ac,,,1
 recon/program/code/guiCompList_p3.cpp,guiCompList_p3.obj,0x4e85b8,0x4e85f0,,,1
+recon/program/code/wa_complist_x1.cpp,wa_complist_x1.obj,0x4e85f0,0x4e8698,,,1
 recon/program/code/guiCompList_p4.cpp,guiCompList_p4.obj,0x4e8698,0x4e87c8,,,1
 recon/program/code/guiCompList_p5.cpp,guiCompList_p5.obj,0x4e9350,0x4e9374,,,1
 recon/twins/int/code/GuiCompList_4e99d8b.cpp,GuiCompList_4e99d8b.obj,0x4e99d8,0x4e9a48,,,1
@@ -665,12 +666,15 @@ recon/program/code/vehCustController_p1.cpp,vehCustController_p1.obj,0x4eea24,0x
 recon/program/code/vehCustController_p2.cpp,vehCustController_p2.obj,0x4eebb8,0x4eed6c,,,1
 recon/program/code/vehCustController_q1.cpp,vehCustController_q1.obj,0x4eed6c,0x4eedb4,0x6d9160,0x6d9170,1
 recon/program/code/vehCustController_p3.cpp,vehCustController_p3.obj,0x4ef06c,0x4ef0a4,,,1
+recon/program/code/vehCustController_x3.cpp,vehCustController_x3.obj,0x4ef0a4,0x4ef150,0x6d91b0,0x6d9250,1
 recon/program/code/vehCustController_p4.cpp,vehCustController_p4.obj,0x4ef150,0x4ef28c,,,1
+recon/program/code/vehCustController_x4.cpp,vehCustController_x4.obj,0x4ef28c,0x4ef5f8,0x6d9250,0x6d9268,1
 recon/program/code/vehCustController_p5.cpp,vehCustController_p5.obj,0x4ef5f8,0x4ef76c,,,1
 recon/program/code/vehCustController_p6.cpp,vehCustController_p6.obj,0x4ef844,0x4ef920,,,1
 recon/program/code/vehCustController_q2.cpp,vehCustController_q2.obj,0x4f0824,0x4f0900,0x6d9288,0x6d9298,1
 recon/program/code/vehCustController_p7.cpp,vehCustController_p7.obj,0x4f0900,0x4f09ec,,,1
 recon/program/code/vehCustController_p8.cpp,vehCustController_p8.obj,0x4f0a6c,0x4f0aac,,,1
+recon/program/code/vehCustController_x6.cpp,vehCustController_x6.obj,0x4f0aac,0x4f0df8,0x6d92a4,0x6d92d4,1
 recon/program/code/vehCustController_q3.cpp,vehCustController_q3.obj,0x4f0f54,0x4f1004,0x6d9300,0x6d9304,1
 recon/program/code/vehCustController_p8c.cpp,vehCustController_p8c.obj,0x4f1004,0x4f10c0,,,1
 recon/program/code/vehCustController_p9.cpp,vehCustController_p9.obj,0x4f10c0,0x4f10e0,,,1

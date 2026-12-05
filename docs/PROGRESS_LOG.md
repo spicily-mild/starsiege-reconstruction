@@ -7315,3 +7315,12 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   the backport skill and two memory notes; N-085 said 165 false failures (165 rows had invented cells, "failed" 151 -> 11); the part-wave
   range is 0 to 1.350 (one run banked nothing); the scan covered 5,067 tracked files, not 5,068; the records repair was three agents.
   With it the session's runs are 43 agents, all Sonnet 5.5.
+
+## 2026-12-05 (175th): Next item 2, the direct placements: vehCustController x3/x4/x6 and CompList allowedTypes swapped (71.371% -> 71.445%)
+- Lines added to `tools/swaps.txt` after `swap_preflight.py` PASS: `vehCustController_x3.cpp 4ef0a4 6d91b1` (clearHudPrefs), `_x4.cpp 4ef28c 6d9250`
+  (loadVehicleFile, setVehicle, setNameText), `_x6.cpp 4f0aac 6d92a7` (buildVehicleList; MIDDW widening), `wa_complist_x1.cpp 4e85f0` (allowedTypes).
+  `vehCustController_p4b.cpp` is superseded by x4 (blockers.csv row marked RESOLVED).
+- First relink failed on one name: `waitRoomDelegate_z2` called 0x4ef3ac as `GuiVehCustController::setVehicleName` (waitRoomDelegate_p.h), the class's own
+  file names it `setVehicle` (vehCustController_p.h). Retail shows only the address; `sources.py` found neither name anywhere else. The caller's header
+  follows the class file (both GUESSES); was-comment in the header, row in `tables/placeholder_names.csv`. Second `check_state --full`: ALL CHECKS PASSED,
+  1,982,080 of 2,774,280 B (+2,060 B).

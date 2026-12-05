@@ -1343,3 +1343,7 @@ recon/program/code/tutorialDelegate.cpp 54abe4 6e6e58
 recon/program/code/guiPersTags.cpp 4c598c 6ced48 PADEXT=3c
 recon/program/code/Weapon_p0.cpp 4943d0 6c7732
 recon/program/code/Weapon_p1b.cpp 495794 6c7744
+recon/program/code/vehCustController_x3.cpp 4ef0a4 6d91b1
+recon/program/code/vehCustController_x4.cpp 4ef28c 6d9250
+recon/program/code/vehCustController_x6.cpp 4f0aac 6d92a7
+recon/program/code/wa_complist_x1.cpp 4e85f0
