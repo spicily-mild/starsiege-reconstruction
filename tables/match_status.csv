@@ -2589,12 +2589,12 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4952d4,,class:Persistent::TaggedClass<ESBeam>,84,matching,100.0,0,,integration-relink,0
 0x495328,,class:Persistent::TaggedClass<ESBeam>,44,matching,100.0,0,,integration-relink,0
 0x495354,,class:Persistent::TaggedClass<ESBeam>,264,matching,100.0,0,,integration-relink,0
-0x49545c,,class:Persistent::TaggedClass<ESBeam>,196,unstarted,,0,,,0
+0x49545c,,class:Persistent::TaggedClass<ESBeam>,196,matching,100.0,0,,integration-relink,0
 0x495520,,class:Persistent::TaggedClass<ESBeam>,92,matching,100.0,0,,integration-relink,0
 0x49557c,,class:Persistent::TaggedClass<ESBeam>,264,unstarted,,0,,,0
 0x495684,,class:Persistent::TaggedClass<ESBeam>,272,matching,100.0,0,,integration-relink,0
 0x495794,,class:Persistent::TaggedClass<ESBeam>,860,matching,100.0,0,,integration-relink,0
-0x495af0,,class:Persistent::TaggedClass<ESBeam>,56,unstarted,,0,,,0
+0x495af0,,class:Persistent::TaggedClass<ESBeam>,56,matching,100.0,0,,integration-relink,0
 0x495b28,,class:Persistent::TaggedClass<ESBeam>,4,matching,100.0,0,,integration-relink,0
 0x495b2c,,class:Persistent::TaggedClass<ESBeam>,128,matching,100.0,0,,integration-relink,0
 0x495bac,,class:Persistent::TaggedClass<ESBeam>,172,matching,100.0,0,,integration-relink,0
