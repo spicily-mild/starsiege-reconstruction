@@ -7169,3 +7169,19 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Follow-up done: Resource<GFXFont> in the shared simGuiHud.h and simGuiHudWd_vb.h (ResourceSet +0x18, DispConsts +0/+4), casts dropped in
   hudPalModCtrl.cpp/_p2.cpp and simGuiHudWeapDisp_p1_vb1.cpp; full check ALL CHECKS PASSED, 71.031% (unchanged: only the xt reference moved).
   Open: the @SimEvent@3 vtable this TU emits (not looked at).
+
+## 170th session (2026-12-04): lead on 4b ESBasePlugin::consoleCallback 0x4afd38 (three workflows), 2a closed
+- **Round 1 (wf_769d6884-6e8, 4 Sonnet matchers + 4 Haiku verifiers, 424k subagent tokens):** batches of the DIFF cases worked in private copies
+  (new `recon/program/tools_cc_skel/score_private.sh`: own copy of fearCC/, `--publish NNN` per batch). 122 -> 140 of 159 cases exact, frame gap -24 -> 0.
+  Lead slip: publishing with a `diff -r` list copied stale files of other batches back; caught by the re-score, re-published per batch (warning in the script).
+  Reports `recon/notes/reports/fearcc4_{A,B,C,D}_2026-12-04.md`.
+- **Header changes (lead, gate `header_change.py`: 113 includers, 109 same, relink objects changed in names only, ALL CHECKS PASSED):** DropPodParamEvent
+  inline ctor `type = 0x470` (fearPlugin_p.h; retail stores it inside the null test of `new`); RecordTimeEvent ctor removed (playerPacketStream_p.h; retail
+  stores 0x459 after the join); StaticShape::setQueryId and Turret::setQueryIdVirt take `int` (retail 0x443458 passes edx untouched to 0x4570f0, whose body
+  stores dl; case 052 calls slot 66 with a dword). 143 of 159.
+- **Round 2 (wf_23d47482-9ae, 3 + 3 agents, 363k):** named locals for max()/atof/pointer copies, `#line 3846` in heapCheck, createSSMutex
+  `!CreateMutex(..) || GetLastError() == ERROR_ALREADY_EXISTS`. Scored on the REAL file (the score.sh scoring line shifts 113/114): **151 of 159 exact**;
+  whole function 72.3% strict (was 77.7% at 143: the frame slot path drifts, quirk C136). Frame table `recon/notes/reports/fearcc5_frame_2026-12-04.txt`.
+- **Round 3 (wf_1129e0da-40b, running at handoff):** one agent aligning the frame path; report `recon/notes/reports/fearcc6_2026-12-04.md`.
+- 2a closed: guiPersTags' `@SimEvent@3` is a communal from the inline SimObject::postEvent/postCurrentEvent (Tribes simBase.h); the relink keeps
+  0x4021b8 and drops ours (`comdat_order.py work/m4/guiPersTags.obj SimEvent`).
