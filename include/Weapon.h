@@ -246,15 +246,9 @@ public:
    bool  noProjectileFlag();                             // 0x497d80
    float getChargeFraction();                            // 0x4983d0
    // inline in the headers (the retail code of 0x4952d4 and 0x495354 shows the tests inlined, with the redundant inner test)
-   bool  isReady()
-   {
-      bool r;
-      if (!ready || manager->getCurrentTime() < nextFireTime)
-         r = false;
-      else
-         r = true;
-      return r;
-   }
+   // 2026-12-04 (recon/program/tools_canfire/grid.py): the && form gives retail's join (xor edx,edx / jmp / mov edx,1 / test dl,dl) in
+   // canFire 0x4952d4 (SAME-SHAPE); was `bool r; if (!ready || time < nextFireTime) r = false; else r = true; return r;` (78.7%)
+   bool  isReady() { return ready && manager->getCurrentTime() >= nextFireTime; }
    bool  usesCooldown() { return data->hasCooldown; }
    bool  usesReactor() { return data->useAmmo == 0; }
    // the form of vehicle_p.h's copy (W-060 merge): retail 0x47c6f4 (vehicle_p2a, swapped) shows the test first, the elapsed time after it;

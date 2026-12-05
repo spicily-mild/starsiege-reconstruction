@@ -15,10 +15,8 @@ void Vehicle::aiSetMountInputs(Weapon *w, int mount)
    mountAI[mount].weaponReady = 0;
    if (w)
    {
-      // vehaip2i 2026-12-03: isReady() inlined with an int flag: 92.7% strict (isReady() call 91.1%); retail still tests dl after a join (mov edx,1 / test dl,dl)
-      int r = 1;
-      if (!w->ready || w->getManager()->getCurrentTime() < w->nextFireTime) r = 0;
-      if (r && mountAI[mount].hasAim)
+      // 2026-12-04: w->isReady() with the && form of Weapon.h: 93.9% strict (was an int flag inlined here, 92.7%); left: setae dl/edx (ours al/eax), [esi+0x54] via eax, a store order
+      if (w->isReady() && mountAI[mount].hasAim)
       {
          int n = 0;
          float sum = 0;

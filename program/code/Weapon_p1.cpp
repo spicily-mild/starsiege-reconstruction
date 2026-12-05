@@ -10,19 +10,17 @@
 // 0x497958-0x49a00c (Weapon_c.cpp) are a second 1999 file (the vtables show it too: WeaponArray 0x6c77c8 and WeaponCollisionImage
 // 0x6c7838 are together at 0x6c77c8-0x6c785c, Weapon's is at 0x6c793c). Data: literals "" (shared, 0x6c7737), coll0, head0 (0x495174, 0x495280),
 // "Can't mount ..." (0x495794), "$Client::..." and "true"/"false" (0x496f88): 0x6c7737-0x6c77bc, then the WeaponArray vtable.
-// The first literal run ends at 0x6c7744, one byte past a dword boundary in retail (the "Can't mount" literal continues it), so
-// the part 0x4943d0-0x495794 cannot be cut before applyList (0x495794) either; applyList is not exact yet, hence the whole first
-// part is not swapped (see "Status" below).
+// The first literal run (".sae" of simAction.h, "", coll0, head0: 0x6c7732-0x6c7744) ends ON a dword (an older note here said one byte
+// past it); since 2026-12-04 0x4943d0-0x495326 is the part Weapon_p0.cpp and applyList the part Weapon_p1b.cpp.
 //
 // Status (retail 1.000, this file, 78 functions incl. WeaponGroup, setCurrentMode and the collide function): 47 exact or exact but call targets (second pass: updateGroupTime and setCurrentMode now exact; canFire is 82 B like retail with `getWeapon(i)` but differs),
-// the rest DIFF. Not exact: canFire (inline Weapon::isReady materialises a bool and keeps the Vector size in memory), fire and trigger
-// (the inline cooldownReady keeps its redundant test in retail; ours drops it), fireGroup, applyList (functional since 2026-11-20, tables/functional.csv:
-// only the scratch registers of its last condition rotate), getList, getTotalMass/Mass (this stays in eax), getMaxTechLevel, readSelection,
+// the rest DIFF. Not exact (canFire and applyList exact since 2026-12-04): fire and trigger
+// (the inline cooldownReady keeps its redundant test in retail; ours drops it), fireGroup, getList, getTotalMass/Mass (this stays in eax), getMaxTechLevel, readSelection,
 // writeSelection, readIds, onRemove, processEvent, processQuery, selectInitial, selectBest, inspectRead, inspectWrite
 // (all close, register or branch order), WeaponGroup::next/prev, command (jump table order), updateEffects, getMaxRange, removeMultiplier,
 // setMultiplier and collide. Not written: the template instances and descriptors come from the compiler.
 #include "Weapon.h"
-#include "esDamage.h"
+// #include "esDamage.h"   // 2026-12-04: vehicle_p.h declares the Damage/ESDamage view; both together do not compile, nothing here needs esDamage.h
 #include "vehicle_p.h"             // Vehicle (W-060: was the stub in Weapon.h)
 #include "vehicleRenderImage_p.h"   // VehicleRenderImage::clearSkinned (was notifyVehicle, 2026-12-04)
 #include <string.h>
@@ -235,13 +233,11 @@ void WeaponMount::setInfo(MountInfo *i)
 // 0x4952d4
 bool WeaponArray::canFire(int i)
 {
-   Weapon *w = getWeapon(i);
-   if (w)
-   {
-      if (w->isReady())
-         return true;
-   }
-   return false;
+   // the size test returns at once (retail: cmp edx,[eax+0x60] / jl / xor eax,eax / ret), not through the getWeapon inline (2026-12-04)
+   if (i >= mounts.size())
+      return false;
+   Weapon *w = mounts[i].weapon;
+   return w && w->isReady();
 }
 
 // 0x495328
@@ -444,7 +440,11 @@ void WeaponArray::applyList(WeaponList *list)
                {
                   Vehicle *v = (Vehicle *)manager->findObject(ownerId);
                   if ((v->getType() & SimVehicleObjectType) && v->isFlag20())
-                     ((VehicleRenderImage *)v->image)->clearSkinned();   // was notifyVehicle(v->image) (stand-in, 2026-12-04): VehicleRenderImage::clearSkinned 0x482b60
+                  {
+                     // the image as a named block-local (al_D, 2026-12-04): this alone sets retail's scratch rotation in the last condition (old in eax, owner in ecx)
+                     VehicleRenderImage *ri = (VehicleRenderImage *)v->image;
+                     ri->clearSkinned();   // was notifyVehicle(v->image) (stand-in, 2026-12-04): VehicleRenderImage::clearSkinned 0x482b60
+                  }
                }
             }
             if (old && !neww && owner && owner->isFlagged())
