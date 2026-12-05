@@ -670,24 +670,7 @@ bool Tank::processQuery(SimQuery *q)
 
 // was: extern void soundAnimRegister(SimObject *snd, Tank *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 
-// 0x43080c (vtable slot 66, retail name Vehicle::loadSoundAnimEvents; a start the function list misses): the same code as Herc's
-// 183rd (agent sr:twin): exact with the operands reversed (`manager != server`). Was, at 96.5%: retail compares the server manager with this->manager loaded into ecx and loads it again for
-// ActionCoordinator::find; ours keeps it in esi. Tried: getManager() in either or both places, a server-manager local, an ActionCoordinator
-// local, inline tests notServer(Tank *) / notServer(SimManager *): 96.0-96.6%. The Herc twin herc_p1.cpp has the same code and the same gap.
-void Tank::loadSoundAnimEvents()
-{
-   if (flag2fd)
-      return;
-   if (!bool(sae))
-      sae = SimResource::get(manager)->load("Herc.sae", true);
-   if (bool(sae))
-   {
-      SimManager *m = manager;
-      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
-   }
-   if (manager != SimGame::get()->getManager(SimGame::SERVER))
-      ActionCoordinator::find(manager)->cameraState = 0;
-}
+// 0x43080c loadSoundAnimEvents: exact since 2026-12-05 (2026-12-05 (184th): exact with `manager != server` (183rd); its "Herc.sae" literal lands mid-dword after the head's pool (MIDDW head borrow)), moved to tank_p1e.cpp
 
 // 0x4308fc (processQuery case 0x401): bring the vehicle up to date, then the base answers
 bool Tank::onSimObjectTransformQuery(SimQuery *q)

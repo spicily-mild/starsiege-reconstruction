@@ -1,4 +1,4 @@
-// Reconstruction (partial file of the Tank head, Starsiege-only; retail 1.000 0x430674-0x43080c: processQuery, onSimCameraQuery since 2026-11-30). A contiguous run of the exact functions of
+// Reconstruction (partial file of the Tank head, Starsiege-only; retail 1.000 0x430674-0x4308fa: processQuery, onSimCameraQuery since 2026-11-30; loadSoundAnimEvents and its "Herc.sae" literal since 2026-12-05). A contiguous run of the exact functions of
 // tank_p1.cpp (read that file for the file bounds and the evidence; all names are GUESSES, see tank_p.h).
 #include "tank_p.h"
 #include <string.h>
@@ -51,4 +51,23 @@ bool Tank::onSimCameraQuery(SimCameraQuery *q)
    if (sfx)
       sfx->setListenerTransform(q->cameraInfo.tmat, Point3F(0, 0, 0));
    return true;
+}
+
+// 0x43080c (vtable slot 66, retail name Vehicle::loadSoundAnimEvents; a start the function list misses): the same code as Herc's
+// 183rd (agent sr:twin): exact with the operands reversed (`manager != server`). Was, at 96.5%: retail compares the server manager with this->manager loaded into ecx and loads it again for
+// ActionCoordinator::find; ours keeps it in esi. Tried: getManager() in either or both places, a server-manager local, an ActionCoordinator
+// local, inline tests notServer(Tank *) / notServer(SimManager *): 96.0-96.6%. The Herc twin herc_p1.cpp has the same code and the same gap.
+void Tank::loadSoundAnimEvents()
+{
+   if (flag2fd)
+      return;
+   if (!bool(sae))
+      sae = SimResource::get(manager)->load("Herc.sae", true);
+   if (bool(sae))
+   {
+      SimManager *m = manager;
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
+   }
+   if (manager != SimGame::get()->getManager(SimGame::SERVER))
+      ActionCoordinator::find(manager)->cameraState = 0;
 }
