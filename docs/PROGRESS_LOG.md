@@ -7409,3 +7409,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   Herc::sub_4a02c4 (hercf_w10_p5; rates 8/pi and 4/pi from the float pi). 0x49eb08 71.7% funcdiff (draft hercf_w9_p4), 0x4a06f4 not
   worked. Cost (`session_review.py --agents`): 74 requests, 1,933k units, 1.17 B/kunit. accept_run printed TWO-NAMES 0x46cdc0
   (Vehicle::placeAtDropPointCaller in hercf_w9_p5; vehicleServerInit in flyer_rb4/flyer_w7_p3): the relink passed; one name to pick (N1).
+
+## 2026-12-05 (181st): Next item 3 Herc agent hercfw13, item 5 Tank spellings (lead)
+- Mode: ONE Sonnet `matcher` (hercfw13) on Herc 0x4a06f4, 0x49fbfc, 0x49e22c, 0x49d620 (self-contained, Herc headers shared: single).
+  Yield: 92 requests, 2,008k units, 692 B in = 0.34 B/kunit. 0x49fbfc HercF10::anim_49fbfc (state-4 handler, recursive) exact, in as
+  hercf_w10_p7. 0x4a06f4 drafted in hercf_w10_p6.cpp, never compiled (waited on H-061: Vehicle::sub_471f70/sub_4721e4 in herc_p.h, now
+  applied by the lead). 0x49e22c 72.0% (hercf_w9_p6.cpp; the "Tank twin" 0x432e54 is not one). 0x49d620 not worked.
+- Lead, item 5 (Tank drafts), while the agent ran (drafts in no swaps line only): Tank::initialize 0x42f884 98.0% -> strict SAME-SHAPE by
+  `static inline void setNavFlag(bool v, Navigator *n)` (C139: retail moves the value to eax before loading the pointer); Tank::sub_431064
+  0x431064 98.2% -> SAME-SHAPE by `obj594->getNode(nodeIndex)` without an `int i` local. Navigator::sub_42a0f4 third parameter `int x` ->
+  `float x` (aiManeuver_p.h, herc_p.h, tank_p.h, aiManeuver_p23.cpp storing unk10f; strict SAME-SHAPE; the Herc REQUEST of herc_p1.cpp
+  answered): the stand-in navInit is gone from tank_p1. Placed: initialize into tank_p1g (by hand: grdBlock.h/grdFile.h before tank_p.h for
+  C38's .dtb .dtf .sae order; swaps `6b90b8 DATAEND=6b90d0`, the string "Herc.sae" at 0x6b90d3 stays retail), sub_431064 into tank_p2c
+  (`part_move.py --data 6b925a`). At the stop rule (notes in the drafts): Tank() 0x42ed88 97.3% (the EmptyMember lea), loadSoundAnimEvents
+  0x43080c 96.5% (manager in ecx, reloaded), readPacketControlled 0x436914 95.8% (readInt result through edi).
+- ALL CHECKS PASSED (1,346 lines): 72.441% -> 72.516% (+2,084 B: Herc 692, Tank 1,392 by the lead).

@@ -400,7 +400,7 @@ recon/program/code/tank_p1d.cpp 430318
 recon/program/code/tank_p1e.cpp 430674
 recon/program/code/tank_p1f.cpp 4308fc
 recon/program/code/tank_p2a.cpp 430918
-recon/program/code/tank_p2c.cpp 430eac
+recon/program/code/tank_p2c.cpp 430eac 6b925a
 recon/program/code/tank_p2d.cpp 431414
 recon/program/code/tank_p2e.cpp 4324f0
 recon/program/code/tank_p2f.cpp 43296c
@@ -482,7 +482,7 @@ recon/program/code/vehicle_m5d.cpp 4690b8
 recon/program/code/vehicle_m5e.cpp 468690
 recon/program/code/vehicle_m5f.cpp 4693b8
 recon/program/code/vehicle_m5g.cpp 46a4fc 6c5c77
-recon/program/code/tank_p1g.cpp 42f510
+recon/program/code/tank_p1g.cpp 42f510 6b90b8 DATAEND=6b90d0
 recon/program/code/ssTimerSet.cpp 461748
 recon/program/code/esDamage_p1.cpp 462268 6c4f74
 recon/program/code/esCSDelegate_p3.cpp 460350
@@ -1381,3 +1381,4 @@ recon/program/code/hercf_w10_p4.cpp 49f33c
 recon/program/code/esCSDelegate_ul0.cpp 45ff3c
 recon/program/code/hercf_w9_p5.cpp 49cd10
 recon/program/code/hercf_w10_p5.cpp 4a02c4
+recon/program/code/hercf_w10_p7.cpp 49fbfc

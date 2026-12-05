@@ -934,7 +934,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42ef94,,class:Tank,740,matching,100.0,0,,integration-relink,0
 0x42f278,,class:Tank,664,matching,100.0,0,,integration-relink,0
 0x42f510,,class:Tank,884,matching,100.0,0,,integration-relink,0
-0x42f884,Tank::Vehicle_vfunc_67,class:Tank,448,unstarted,,0,,,0
+0x42f884,Tank::Vehicle_vfunc_67,class:Tank,448,matching,100.0,0,,integration-relink,0
 0x42fa44,,class:Tank,152,matching,100.0,0,,integration-relink,0
 0x42fadc,,class:Tank,96,matching,100.0,0,,integration-relink,0
 0x42fb3c,,class:Tank,120,matching,100.0,0,,integration-relink,0
@@ -979,7 +979,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x430df4,Tank::Vehicle_vfunc_62,class:Tank,184,matching,100.0,0,,integration-relink,0
 0x430eac,,class:Tank,196,matching,100.0,0,,integration-relink,0
 0x430f70,,class:Tank,244,matching,100.0,0,,integration-relink,0
-0x431064,,class:Tank,944,unstarted,,0,,,0
+0x431064,,class:Tank,944,matching,100.0,0,,integration-relink,0
 0x431414,,class:Tank,108,matching,100.0,0,,integration-relink,0
 0x431480,,class:Tank,304,unstarted,,0,,,0
 0x4315b0,,class:Tank,8,matching,100.0,0,,integration-relink,0
@@ -2821,7 +2821,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49fb54,ESPluginInstance::vfunc_2,class:ESPluginInstance,56,matching,100.0,0,,integration-relink,0
 0x49fb8c,,class:ESPluginInstance,56,matching,100.0,0,,integration-relink,0
 0x49fbc4,,class:ESPluginInstance,56,matching,100.0,0,,integration-relink,0
-0x49fbfc,,class:ESPluginInstance,692,unstarted,,0,,,0
+0x49fbfc,,class:ESPluginInstance,692,matching,100.0,0,,integration-relink,0
 0x49feb0,,class:ESPluginInstance,1044,unstarted,,0,,,0
 0x4a02c4,,class:ESPluginInstance,1072,matching,100.0,0,,integration-relink,0
 0x4a06f4,,class:ESPluginInstance,916,unstarted,,0,,,0
