@@ -1,0 +1,18 @@
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(v);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(v + @);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(v * 3);
+per repeat in (0.000, 0.031)  [A>=0 B>0]  N = v + @;
+per repeat in (0.000, 0.031)  [A>=0 B>0]  N += v;
+per repeat in (0.000, 0.031)  [A>=0 B>0]  N = N + v;
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(*(int*)v);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(((int*)v)[@]);
+per repeat in (1.969, 2.031)  [A>=64 B>63]  g1(((int*)v)[1] + ((int*)v)[2]);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  if (v) g1(0);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  if (v == @) g1(0);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  if (v < @ + 5) g1(0);
+per repeat in (1.969, 2.031)  [A>=64 B>63]  h(v, v + 1);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(v); g1(0);
+per repeat in (0.000, 0.031)  [A>=0 B>0]  v = v + 1; g1(0);
+per repeat in (0.000, 0.031)  [A>=0 B>0]  v++; g1(0);
+per repeat in (1.969, 2.031)  [A>=64 B>63]  v = h(v, 1);
+per repeat in (0.969, 1.031)  [A>=32 B>31]  g1(v ? 1 : 2);

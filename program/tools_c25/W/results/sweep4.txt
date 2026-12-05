@@ -1,0 +1,8 @@
+k0:ifs_m24   wA(>=)=13 wB(>)=13   if (co
+k0:ifs_m32   wA(>=)=18 wB(>)=18   if (co
+k0:ifs_m48   wA(>=)=27 wB(>)=27   if (co
+k0:ifs_m64   wA(>=)=36 wB(>)=36   if (co
+k0:ifp_m24   wA(>=)=13 wB(>)=13   if (co
+k0:ifp_m32   wA(>=)=18 wB(>)=18   if (co
+k0:ifp_m48   wA(>=)=27 wB(>)=27   if (co
+k0:ifp_m64   wA(>=)=36 wB(>)=36   if (co

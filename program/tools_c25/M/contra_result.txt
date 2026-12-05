@@ -1,0 +1,6 @@
+f4_0 {101: 'R:ebx', 102: 'R:esi', 103: 'R:edi', 104: 'R:ebp'} | p: ['0  push ebx', '1  push esi', '2  push edi', '3  push ebp']
+f4_1 {101: 'R:esi', 102: 'R:edi', 103: 'R:ebp', 104: 'S'} | p: ['d0  push ebx', 'd1  push esi', 'd2  push edi', 'd3  push ebp']
+f5_0 {101: 'R:ebx', 102: 'R:esi', 103: 'R:edi', 104: 'R:ebp'} | p: ['1a8  push ebx', '1a9  push esi', '1aa  push edi', '1ab  push ebp']
+f5_1 {101: 'R:esi', 102: 'R:edi', 103: 'R:ebp', 104: 'S'} | p: ['29c  push ebx', '29d  push esi', '29e  push edi', '29f  push ebp']
+f6_0 {101: 'R:ebx', 102: 'R:esi', 103: 'R:edi', 104: 'R:ebp'} | p: ['398  push ebx', '399  push esi', '39a  push edi', '39b  push ebp']
+f6_1 {101: 'R:esi', 102: 'R:edi', 103: 'R:ebp', 104: 'S'} | p: ['4b0  push ebx', '4b1  push esi', '4b2  push edi', '4b3  push ebp']

@@ -1,0 +1,10 @@
+per repeat in (3.938, 4.062)  [A>=64 B>63]  while (cond(v)) g1(@);
+per repeat in (7.938, 8.062)  [A>=128 B>127]  while (cond(@)) { g1(v); g1(v); }
+per repeat in (0.000, 0.062)  [A>=0 B>0]  for (v = 0; v < @ + 10; v++) g1(@);
+per repeat in (8.000, 8.062)  [A>=128 B>128]  while (v < @ + 10) { g1(@); v++; }
+per repeat in (3.938, 4.062)  [A>=64 B>63]  for (N = 0; N < 3; N++) g1(v);
+per repeat in (0.938, 1.062)  [A>=16 B>15]  do { g1(@); } while (cond(v));
+per repeat in (3.938, 4.062)  [A>=64 B>63]  while (cond(@)) { g1(@); if (cond(v)) break; }
+per repeat in (3.938, 4.062)  [A>=64 B>63]  while (cond(@)) { if (cond(@)) continue; g1(v); }
+per repeat in (0.938, 1.062)  [A>=16 B>15]  while (cond(@)) { g1(@); } g1(v);
+per repeat in (0.938, 1.062)  [A>=16 B>15]  g1(v); while (cond(@)) { g1(@); }

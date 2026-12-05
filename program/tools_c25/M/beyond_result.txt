@@ -1,0 +1,55 @@
+cap_p3
+242  mov eax, 1
+247  call 0x24c   ; -> @mk$qqri
+24c  mov ebx, eax
+24e  jmp 0x27d
+250  mov eax, dword ptr [ebx + 4]
+253  call 0x258   ; -> @g1$qqri
+258  mov eax, dword ptr [ebx]
+25a  call 0x25f   ; -> @g1$qqri
+25f  mov eax, dword ptr [ebx + 4]
+262  call 0x267   ; -> @g1$qqri
+cap_p1
+a91  mov eax, 1
+a96  call 0xa9b   ; -> @mk$qqri
+a9b  mov dword ptr [esp + 0x90], eax
+aa2  mov edx, dword ptr [esp + 0x90]
+aa9  mov eax, dword ptr [edx + 4]
+aac  call 0xab1   ; -> @g1$qqri
+ab1  mov edx, dword ptr [esp + 0x90]
+ab8  mov eax, dword ptr [edx]
+aba  call 0xabf   ; -> @g1$qqri
+abf  mov eax, ebx
+few_p3
+10a0  mov eax, 1
+10a5  call 0x10aa   ; -> @mk$qqri
+10aa  mov ebx, eax
+10ac  jmp 0x10db
+10ae  mov eax, dword ptr [ebx + 4]
+10b1  call 0x10b6   ; -> @g1$qqri
+10b6  mov eax, dword ptr [ebx]
+10b8  call 0x10bd   ; -> @g1$qqri
+10bd  mov eax, dword ptr [ebx + 4]
+10c0  call 0x10c5   ; -> @g1$qqri
+few_p1
+1168  mov eax, 1
+116d  call 0x1172   ; -> @mk$qqri
+1172  mov ebp, eax
+1174  mov eax, dword ptr [ebp + 4]
+1177  call 0x117c   ; -> @g1$qqri
+117c  mov eax, dword ptr [ebp]
+117f  call 0x1184   ; -> @g1$qqri
+1184  mov eax, ebx
+1186  call 0x118b   ; -> @g1$qqri
+118b  mov eax, ebx
+few_spill
+124e  mov eax, 1
+1253  call 0x1258   ; -> @mk$qqri
+1258  mov dword ptr [esp + 0x10], eax
+125c  mov edx, dword ptr [esp + 0x10]
+1260  mov eax, dword ptr [edx + 4]
+1263  call 0x1268   ; -> @g1$qqri
+1268  mov edx, dword ptr [esp + 0x10]
+126c  mov eax, dword ptr [edx]
+126e  call 0x1273   ; -> @g1$qqri
+1273  mov eax, ebx

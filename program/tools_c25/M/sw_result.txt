@@ -1,0 +1,5 @@
+s6_4 {102: 'R:ebx', 103: 'R:ebx', 104: 'R:ebx', 105: 'R:ebx', 106: 'R:ebx'}
+s9_4 {102: 'R:ebx', 103: 'R:ebx', 104: 'R:ebx', 105: 'R:ebx', 106: 'R:ebx', 107: 'R:ebx', 108: 'R:ebx', 109: 'R:ebx'}
+s9_8 {102: 'R:ebx', 103: 'R:ebx', 104: 'R:ebx', 105: 'R:ebx', 106: 'R:ebx', 107: 'R:ebx', 108: 'R:ebx', 109: 'R:ebx'}
+s9_3 {101: 'R:ebx', 102: 'R:ebx', 103: 'R:ebx', 104: 'R:ebx', 105: 'R:ebx', 106: 'R:ebx', 107: 'R:ebx', 108: 'R:ebx', 109: 'R:ebx'}
+mix {101: 'R:ebx', 102: 'R:esi', 103: 'R:edi', 104: 'R:ebp', 105: 'R:ebx'}

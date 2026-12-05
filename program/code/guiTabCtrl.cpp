@@ -248,7 +248,7 @@ void GuiTabCtrl::loadTabBitmaps(Int32 tag)
          {
             for (int i = 0; i < tabBma->getCount(); i++)
                tabBma->getBitmap(i)->attribute |= 1;
-            extent.y = tabBma->getBitmap(13)->getHeight();
+            extent.y = tabBma->getBitmap(13)->height;   // 171st (c25_tab): the field, not the inline getHeight(): retail keeps the value in edx with no pooled temp (as SimGuiGuiBmaAnimate.cpp:119)
          }
       }
    }

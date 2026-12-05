@@ -612,13 +612,10 @@ Int32 IRCDelegate::onDialogPop(Control *dialogGui, Int32 message)
             ircClient->connect();
          }
          IRCClient::Person *me = ircClient->getMe();
-         if (me)
+         if (me && (strcmp(me->nick, nick) || strcmp(me->real, real)))
          {
-            if (strcmp(me->nick, nick) || strcmp(me->real, real))
-            {
-               sprintf(buf, "/nick %s", nick);
-               ircClient->send(buf);
-            }
+            sprintf(buf, "/nick %s", nick);
+            ircClient->send(buf);
          }
       }
       else if (ircClient->getState() != 0x102d6c)
@@ -652,7 +649,8 @@ Int32 IRCDelegate::onDialogPop(Control *dialogGui, Int32 message)
          }
          else if (message == 0x1adb1)
          {
-            sprintf(buf, "/away %s", Console->getVariable("$IRCMsg::AwayMsg"));
+            const char *awayMsg = Console->getVariable("$IRCMsg::AwayMsg");   // 171st: named first: retail's literal order puts "$IRCMsg::AwayMsg" before "/away %s" (name a GUESS)
+            sprintf(buf, "/away %s", awayMsg);
             Console->setVariable("$IRCMsg::AwayMsg", "");
             ircClient->send(buf);
          }
@@ -672,12 +670,15 @@ Int32 IRCDelegate::onDialogPop(Control *dialogGui, Int32 message)
       break;
    case 0x1add1:
       {
-         const char *room;
          const char *str;
-         if (message == 0x1adb1 && (room = Console->getVariable("$IRCMsg::InviteChannel")) != NULL && *room)
+         if (message == 0x1adb1)
          {
-            sprintf(buf, "/join %s", room);
-            ircClient->send(buf);
+            const char *room = Console->getVariable("$IRCMsg::InviteChannel");
+            if (room && *room)
+            {
+               sprintf(buf, "/join %s", room);
+               ircClient->send(buf);
+            }
          }
          str = Console->getVariable("$IRCMsg::InvitePerson");
          UnivButton_dc *ignore = (UnivButton_dc *) dialogGui->findControlWithTag(0x233ea);
@@ -688,8 +689,9 @@ Int32 IRCDelegate::onDialogPop(Control *dialogGui, Int32 message)
    case 0x1adcd:
       if (message == 0x1adb1)
       {
+         const char *nick;
          IRCClient::Channel *channel = ircClient->findChannel(NULL, false);
-         const char *nick = Console->getVariable("$IRCMsg::KickPerson");
+         nick = Console->getVariable("$IRCMsg::KickPerson");
          if (nick && channel)
          {
             const char *reason = Console->getVariable("$IRCMsg::KickReason");
