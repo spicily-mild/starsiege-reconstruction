@@ -1,7 +1,7 @@
 export const meta = {
   name: 'starsiege-timebox',
   description: 'Time-boxed parallel reconstruction: partial files and members of Starsiege-only files, and back-ports',
-  whenToUse: 'The owner asked for a multi-agent (ultracode/workflow) run on reconstruction work. args: {deadline: "HH:MM:SS", items: [...]}; see .claude/skills/parallel-run/SKILL.md',
+  whenToUse: 'The lead chose many agents by the test in CLAUDE.md "Agents" (independent items with their own gate), or the owner asked for a time-boxed run. args: {deadline: "HH:MM:SS", items: [...]}; see .claude/skills/parallel-run/SKILL.md',
   phases: [{ title: 'Partial files' }, { title: 'Members' }, { title: 'Back-ports' }],
 }
 // args.items: one object per agent, in priority order (the first 14 start at once on this 16-core machine, the rest queue):
@@ -92,6 +92,6 @@ const items = (args.items || []).map(it => ({ tag: it.tag, phase: PHASE[it.kind]
 if (!items.length) throw new Error('args.items is empty: see .claude/skills/parallel-run/SKILL.md')
 log(`${items.length} work items, deadline ${D}`)
 const results = await parallel(items.map(it => () =>
-  agent(common(it.tag) + it.body, { label: it.tag, phase: it.phase, schema: REPORT, effort: it.effort })
+  agent(common(it.tag) + it.body, { label: it.tag, phase: it.phase, schema: REPORT, effort: it.effort, model: it.model || 'sonnet' })   // 2026-12-05: the model is always named (CLAUDE.md); item field `model` overrides
     .then(r => ({ tag: it.tag, ...(r || { leads: 'no report' }) }))))
 return results.filter(Boolean)

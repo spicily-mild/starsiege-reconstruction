@@ -1,10 +1,12 @@
 ---
 name: parallel-run
-description: Run a time-boxed multi-agent (workflow / ultracode) session on the Starsiege reconstruction - pick independent work items, launch the starsiege-timebox workflow with a deadline and a stop timer, then rebuild, gate and record the results. Use when the owner asks for an ultracode or multi-agent run, wants many files worked at once, or sets a time limit for such a run.
+description: Run a time-boxed multi-agent (workflow / ultracode) session on the Starsiege reconstruction - pick independent work items, launch the starsiege-timebox workflow with a deadline and a stop timer, then rebuild, gate and record the results. Use when the lead picks a multi-agent run by the test in CLAUDE.md "Agents" (independent items with their own gate, spellings of one stuck function, a survey), or the owner asks for one, wants many files worked at once, or sets a time limit.
 ---
 # Parallel run (many agents, one gate)
 
-Only with the owner's opt-in (the Workflow tool's rule). Reference run, 2026-11-18: 19 agents, 14 at once, 8 min 12 s,
+Mode: the lead's choice per task (`CLAUDE.md` "Agents", owner 2026-12-05): say in one line before the launch why this task gets many agents
+(independent items with their own gate, or spellings of ONE stuck function), name every agent's model in the script, and report bytes per
+1,000 cost units after (section 7 "Cost"). Section 8 lists the run shapes in use since 2026-12-03. Reference run, 2026-11-18: 19 agents, 14 at once, 8 min 12 s,
 1.56 M subagent tokens, +46,396 B matching (12 swap lines) and 32 member functions byte-equal; the lead's rebuild, gate and
 commit took about 3 minutes. The exact script and briefs of that run: `recon/notes/parallel_run_2026-11-18_workflow.js`; its
 reports: `recon/notes/parallel_run_2026-11-18_reports.json`.
@@ -172,3 +174,19 @@ Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 
   ($4/$2 input, $0.20/$0.10 cache read). Price-weighted, the three Opus agents made 0.22-0.62 B per 1,000 Sonnet units against
   0.93-1.54 for their Sonnet pairs; the 22 Sonnet agents together 1.36; the lead (Opus) alone in six sessions 0.81. Items run on Sonnet;
   `model` stays for a new kind of item only. The cost lies in contexts nobody clears (agents to 360k); the cap is the lever.
+
+## 8. Run shapes in use since 2026-12-03 (plan review 2026-12-05; pick by the test in `CLAUDE.md` "Agents")
+Every shape: the model named on every `agent()` call (`model: 'sonnet'`, or the cheaper model that passed a pilot for that work), one
+`SS_WORK` folder per agent, a brief with ONE deliverable that ends "stop and report at about 50 requests or 120k of context", a structured
+result, and the lead's own gate. After each run: `swarm_cost.py`, then one log line with the headline step of the accept commit over the
+run's units (yields so far: `recon/notes/reports/run_yield_2026-12-05.md`).
+- **Part wave** (independent parts of files; sections 2-4 and 7): 0.74-0.80 B per 1,000 agent units since 2026-12-03; it pays only while
+  the items are not hard leftovers (2026-12-01: 16 of 35 gates failed).
+- **Spelling round on ONE stuck function:** 4-8 agents, each one idea in a private copy of the file, judged by strict `try_func.py`
+  (172nd: three functions exact for 814k units). A match that needs statements which make no code is rejected.
+- **Giant switch as case batches** (scripts and arguments: `recon/notes/batch149` to `batch161`, `fearplug_batches_154.json`): counts only
+  when the whole function is exact; score the REAL file, not the private copies.
+- **Probe, model, apply** (C25, C137): one agent probes the compiler behaviour, the lead writes the model, agents apply it.
+- **Header chain, then matchers:** the `headers` agent first and alone; the matchers start after its check passed.
+- **Read-only survey or review** (no bytes by design; the 173rd's plan review, the 174th's `recon/notes/workflow_survey_2026-12-05.js`):
+  one reader per range or angle; each claim is re-checked by a refuter or by the tools before anything is written from it.

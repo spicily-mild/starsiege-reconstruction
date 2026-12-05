@@ -216,7 +216,7 @@ def agents_of(path, detail=False):
     skills = 0
     src = 0
     n = 0
-    for f in sorted(glob.glob(d + '/agent-*.jsonl')):
+    for f in sorted(glob.glob(d + '/agent-*.jsonl') + glob.glob(d + '/workflows/*/agent-*.jsonl')):   # 2026-12-05: workflow folders too
         n += 1
         model = None
         try:
@@ -284,7 +284,7 @@ def main():
                 tot = collections.Counter()
                 sk = 0
                 na = 0
-                for f in sorted(glob.glob(s['path'][:-6] + '/subagents/agent-*.jsonl')):
+                for f in sorted(glob.glob(s['path'][:-6] + '/subagents/agent-*.jsonl') + glob.glob(s['path'][:-6] + '/subagents/workflows/*/agent-*.jsonl')):
                     a = scan(f, agent=True)
                     tot.update(a['hab'])
                     sk += len(a['skills'])

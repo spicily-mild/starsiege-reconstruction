@@ -54,7 +54,8 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
   `tribes/` (git-ignored) and is never pushed or published itself.
 - **The repository is public (owner, 2026-12-03: "3 and you can do it i give permission"):** `main` and `recon/` (branch `recon`) of
   spicily-mild/starsiege-reconstruction, with the README's reconstruction and Dynamix copyright notice. Never push the exe, game
-  data, a compiler, retail bytes, `.obj` files, `data/`, `work/` or `tribes/`. Earlier rule, kept for the record: **outside runs** (`docs/OUTSIDE_RUNS.md`) go to a PRIVATE, invite-only
+  data, a compiler, retail bytes, a listing of retail code (owner, 2026-12-05: listings go under `work/`; check
+  `scripts/probes/listing_scan.py`), `.obj` files, `data/`, `work/` or `tribes/`. Earlier rule, kept for the record: **outside runs** (`docs/OUTSIDE_RUNS.md`) go to a PRIVATE, invite-only
   GitHub repository that the owner pushes himself; it may hold `recon/include`, the recon files of each run, our tools and task
   cards; never the exe, a compiler, disassembly or retail bytes, `data/` or the `tribes/` tree. Returned work is confirmed here
   by `tools/check_state --full`; its licence is decided later.
@@ -88,10 +89,16 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
 - **Tools have a gate and a stop rule too:** a new analysis tool is scored against the swapped files (or another known truth)
   before anything relies on it, the score goes in its docstring, and it gets two rounds at most. A tool that misses its gate is
   kept with its measurement.
-- **Cheapest model that works:** repetitive work (twin jobs, per-function matching, table checks) goes to the cheapest agent model
-  that passed a pilot on that kind of work, ONE agent at a time, no swarm; every claim of an agent is re-checked with the tools
-  before it is committed. Multi-agent runs only on the owner's opt-in. **Class-run waves are paused (owner, 2026-12-02):** one agent
-  with a full budget, on items whose pairing with a swapped neighbour is known.
+- **Agents: the lead picks the mode per task (owner, 2026-12-05; the one agent rule, it replaces "ONE agent at a time, no swarm",
+  "only on the owner's opt-in" and the wave pause of 2026-12-02).** Before a run the lead says in one line which mode the task gets
+  and why; after it, what it brought (bytes into the headline per 1,000 cost units, or what a run without bytes was for). Agents
+  suit: independent items that each have their own gate; a round of spellings on ONE stuck function; a self-contained job of more
+  than about 30 requests (one agent, fresh context); a second reader for a result. No agents: items that share a header or a file;
+  a puzzle that needs the lead's accumulated context; a queue that holds only hard leftovers; a handful of tool calls. The test
+  holds with ultracode on as well: that switch does not pick the mode. Burning spare allowance before a reset is the owner's call.
+- **Cheapest model that works:** every agent's model is named in the call or script, never inherited: the cheapest that passed a
+  pilot on that kind of work (twin copying: Haiku; class runs, writing from decompilation, table checks: Sonnet). Every claim of
+  an agent is re-checked with the tools before it is committed; nothing goes into the relink on an agent's word.
 - **No additions for now (owner, 2026-12-02):** a session reconstructs. Friction gets one line in `docs/WORK_PACKAGES.md` §4a and is
   built only when the item in hand is blocked on it; between a multiplier and a blocker, take the blocker with bytes behind it. A
   review returns at most two changes, each naming what it removes. This replaces "tools first" and "multipliers first" as a session's opening.

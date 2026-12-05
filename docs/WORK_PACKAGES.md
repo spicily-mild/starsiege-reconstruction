@@ -20,7 +20,7 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    create, running anything from `data/`, an already swapped file that stops passing. Class layouts from retail evidence and
    guessed names need no owner answer (CLAUDE.md).
 5. **Never:** call anything "recovered source"; copy from `tribes/` or `recon/` into `docs/` or `tables/` beyond quoting evidence;
-   push; commit `tools/swaps.txt` unless `--full` passed with it; run an exe from `data/` or the code-only exe; store a password.
+   push the exe, game data, a compiler, retail bytes, a listing of retail code, `.obj`, `data/`, `work/` or `tribes/` (`main` and `recon` are public since 2026-12-03 and are pushed after every commit); commit `tools/swaps.txt` unless `--full` passed with it; run an exe from `data/` or the code-only exe; store a password.
 6. **Cost habits:** long commands to a log in `work/`, summary only. Filter `tables/*.csv`, `data/ghidra_export*`, `work/*.log`.
    Find a tool in `docs/TOOL_INDEX.md` (grep it) before writing one. `work/` is not backed up: keep nothing there that cost tokens.
 7. **The context is the cost** (measured 2026-11-23, `scripts/session_review.py`): every request reads the whole conversation
@@ -41,8 +41,10 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    a turn only to say that you are waiting. (e) The lead tests its own candidate in the standard folder when no agent is running
    (a failure is undone with `git checkout tools/swaps.txt`); a separate `SS_WORK` folder is for agents and for two candidates
    at once: a separate folder first and the standard check after it is two checks for one result.
-   (e) A multi-agent run (Workflow) starts only on the owner's words in the same session: an opt-in written in STATUS is refused by the
-   auto-mode classifier (2026-11-24); ask him first, with the items ready.
+   (e2) Agents, one or many: the lead picks the mode per task by the test in `CLAUDE.md` ("Agents", owner 2026-12-05; history and his words:
+   `RULES_HISTORY.md` 2026-12-05), says it in one line before the run and reports bytes per 1,000 cost units after (`swarm_cost.py`, then the
+   headline step of the accept commit over the run's units). Every script names its agents' model. (Until 2026-12-05 this line asked for the
+   owner's words in the same session.)
    (f) A peek into many files prints one file, never a loop over all (55th session, 2026-11-25: a hex peek over 33 terrain
    members returned 21.6 KB, the largest result of the session); the 55th ran to 209k without a /clear (session_review: 19% less with one).
 7. **Writes are checked before the commit that names them** (2026-11-21: a commit message once claimed two table changes a failed
@@ -107,15 +109,21 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
   the widest readable coverage of Starsiege-only code (names, layouts, behaviour; `functional` where not byte-exact) over the
   last points of the headline; the end state (Z1) starts when the owner says so (no session count, owner, 2026-11-20).
 - **Backup:** `sh tools/backup_repos.sh` writes git bundles of both repos to `/mnt/c/starsiege_backup` (outside the WSL disk
-  image, same physical disk). Nothing is pushed. `data/` (10 GB of inputs) has no second copy until the owner names a place.
+  image, same physical disk). Both repos are pushed after every commit (public since 2026-12-03). `data/` (10 GB of inputs) has no second copy until the owner names a place.
 
 ## 3. Open packages (order: STATUS "Next")
 | id | package | gate (short) | stop rule (short) |
 |---|---|---|---|
 | X1 | requests of the other three projects (exchange): answered once, here, cut by cost | per request: answer file in the export, the checker ends `RESULT: OK` and no longer lists it as open | a part that needs code not started joins the class order; it is not worked ahead of it |
-| S1 | Starsiege-only main line: one class run at a time, skill `starsiege-only` | per class: log entry with written / exact / functional / swapped; `--full` passes | per function: two rounds of variants |
+| S1 | Starsiege-only main line: class runs from the queue (`class_queue.py`: 20,448 B left on 2026-12-05, rows under 500 B), skill `starsiege-only` | per class: log entry with written / exact / functional / swapped; `--full` passes | per function: two rounds of variants |
+| S4 | exact but not in the relink (survey 2026-12-05: 30,428 B in 123 functions of the 18 largest open groups, plus the second tier): placement by the lead | `--full` passes with the part | one relink per candidate; a failure is read from its `x.map` before a second try; then a parked line with its reason |
+| S2 | worked ranges, never written (survey: 178,436 B in 461 functions; 32 units, 155,076 B) | per unit the S1 gate: `accept_run.py`, `--full` with its parts, a `class_runs.csv` row | per function two rounds; a unit leaves the list when each function is exact, `functional` or has a blockers row |
+| H1 | a header change or a compiler model that unblocks a group (navigation.h, the Vehicle turn-rate inline, hudBase_p.h, the Campaign layout) | `header_change.py HEADERS` passes and the group's functions are measured again | one bounded attempt per model (probe, model, apply, as C25 was) |
+| S3 | drafts with a difference (survey: 253,824 B in 289 functions), nearest first | per function strict `try_func.py` SAME-SHAPE, `swap_preflight.py`, `--full` | two rounds that do not move the first difference, with C25 and C137 tried; then a blockers row or `functional` |
+| G1 | the four giant functions that count only whole (110,544 B) | `--full` passes with the whole function | per case two rounds; no case batches for a giant under 90% of its cases before its model or header exists |
+| N1 | stand-in names, the rest (`recon/notes/reports/hdr1b2_2026-12-04.md` "Still open") | `header_change.py HEADERS`; `standin_names.py` | per name one look at `sources.py`; no layout change for a name |
 | TW | twin integration, classes A, B, C (`starsiege-only/twin-integration.md`), one cheap agent | per run: `--full` passes or `skip` logged | 2 tries per run; pause above about 250 tokens/B |
-| E1b | whole `PlayerManager` file (0x41b64c-~0x424090) | `--full` passes with the whole file | needs a model of quirk C25 first |
+| E1b | whole `PlayerManager` file (0x41b64c-~0x424090) | `--full` passes with the whole file | processEvent at its stop rule with the C25 model (2026-12-04): only with a new idea |
 | PK | parked puzzles and blockers: simGuiFancyList, simVolumetric, the rows of `tables/blockers.csv` (toolPlugin closed as `functional` 2026-11-22; shellOpenPlugin is in the relink) | `--full` passes with the file | only with a new idea; one bounded attempt each |
 | B3 | back-port queue (`next_targets.py`), filler | per file: `--full` passes with it | needs a class layout: log the lead, next |
 | T1 | **closed 2026-11-22:** status rows that lie partly in swapped code (`scripts/probes/t1_partial_rows.py`: 0 of 14,137 partly covered, 0 covered but not matching; the sync's split at range edges already did it) | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
@@ -168,6 +176,31 @@ choice, stack slot and instruction order inside one basic block, or else each re
 `match_status.csv` column `last_fail_class`. Add a row to `tables/functional.csv` (`addr, file, reason, checked`);
 `check_state --full` sets the status. It is never counted as matching.
 
+### S2, S3, S4, G1, H1. The second pass over worked ranges (owner, 2026-12-05: the Next list goes where the bytes are)
+On 2026-12-05, 697,292 B of the 780,800 unstarted lay inside ranges of class runs already recorded, and no package owned them. A read-only
+survey (run wf_30e6c81f-bf8, 18 Sonnet surveyors, each re-checked by a verifier told to refute it; `recon/notes/workflow_survey_2026-12-05.js`,
+`workflow_survey_verify_2026-12-05.js`) classed every unstarted function of the 18 largest groups by strict `try_func.py`: 922 functions,
+469,756 B, 60% of what is left. Result, per function: `recon/notes/reports/open_ranges_2026-12-05.csv`; per group and the next units:
+`open_ranges_2026-12-05.md`; one report per group: `survey_<tag>_2026-12-05.md`. Tools: `scripts/probes/open_functions.py` (text scan, a hint
+list only: gate missed), `scripts/probes/survey_table.py` (the join, with the status-table check and the verifiers' rows).
+What it showed: the recorded runs had left 38% of those bytes never written (the address stood only in a "not written" list, a caller's
+comment or a declaration), 54% as drafts with a difference, 6.5% exact but not placed. So the second pass is five kinds of work, each with its mode:
+- **S4, place what is exact** (the lead; one swaps list and linker data puzzles: no agents). A function that is SAME-SHAPE and out waits on
+  literals shared with a neighbour, a mid-dword tail, communals or a whole-file rule: the survey's note names which. `swap_preflight.py`, then `--full`.
+- **S2, write what was never written** (a part wave of Sonnet `matcher` agents, skill `parallel-run` section 7: independent items with their
+  own gate; the wave's mechanics: section 7, the shape: section 8). No two units of a wave may need a CHANGE to one private header (herc_p.h, tank_p.h,
+  vehicle_p.h, the flyer headers, hudBase_p.h; many files only include vehicle_p.h: flyer_p.h, simGuiHudAimRet.h, guiCompList_p.h, vehCustController_p.h);
+  a unit that needs such a change goes to H1 first;
+  the unit's survey report goes into the brief's `facts`; twins in the sibling files (Tank, Flyer, Herc) first.
+- **H1, the header or model first** (the `headers` agent alone, then matchers; or probe, model, apply). Taken when the survey names ONE change
+  that several functions wait on; never a layout change for a single function.
+- **S3, drafts with a difference** (a spelling round per function: 4-8 Sonnet agents, one idea each, or the lead alone for a known model).
+  Nearest first: strict 95% or more, or REGISTERS-ONLY / SLOTS-ONLY under `-S`. A REGISTERS-ONLY draft gets its `functional.csv` row at once.
+- **G1, the giants** (fearPlugin, DatPlugin and HercPlugin consoleCallback, Debrief 0x543478): they count only whole, and case batches banked
+  nothing so far (2026-12-03..05: 22 agents, 6,820k units, 0 B; `run_yield_2026-12-05.md`). One giant at a time, the nearest first.
+A group is surveyed again only after a pass over it (its row in the report gets the date). The groups not surveyed (about 230 under 9 KB
+each, 311 KB with fearPlugin's 48.5 KB) get the same survey when the units above thin: the script takes a list of windows.
+
 ### TW. Twin integration (paused 2026-11-20 at about 210 tokens/B; since 2026-11-21 twins go in through class runs)
 119 runs, about 6.7 KB (`twin_classify.py`, 2026-11-21); 85 lie inside the top-40 class runs and are listed in each brief's "Twin code"
 section, so a class-run agent copies them. Separate runs only for the 34 outside any queued class, if ever. Earlier figures: class A about 57 runs / 1.7 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB (`scripts/twin_classify.py`). Recipe
@@ -179,13 +212,14 @@ Also open: 534 unstarted functions (33.9 KB) with a matched twin were found by B
 ### E1b. The whole Starsiege PlayerManager file
 All members are function-exact or `functional` except `processEvent` 0x41e00c (97.1% under -S, 79 B longer: spill choices, quirk
 C25; nested ifs, C27, tried 2026-11-20 without change) and `missionStart`. Map, merge checklist and the processEvent overview:
-`docs/E1B_PLAYERMANAGER_MAP.md`. Needs a model of C25 first (`scripts/probes/ra_tests`). Chat is a separate 1999 file
+`docs/E1B_PLAYERMANAGER_MAP.md`. The C25 model exists since 2026-12-04 (`recon/notes/reports/c25_model_2026-12-04.md`): processEvent is at its stop rule with it
+(ev spills only through a new local, a slot retail lacks; c25_pe), missionStart 92.6% with only slot order left. Chat is a separate 1999 file
 (0x557634-0x559f34), a later S1 target. Gate: `--full` passes with the whole file.
 
 ### PK. Parked puzzles and blockers (`tables/blockers.csv`; parked lines: `python3 -I scripts/swaps.py list`)
 Every row has had its lead look (2026-11-20/21, PROGRESS_LOG twentieth). By kind: (the delinker row, Tank processEvent, was solved 2026-11-22 by a declaration); **literal alignment** (Herc camera 0x4a2f4c waits on initShapeNodes; Herc initialize + loadSoundAnimEvents; Tank
-0x4336e8 waits on its neighbours); **register-only** (SaveGame loadSlotFile, Weapon applyList, Tank getEyePosition: `-S` 100%,
-nothing moves them); **frame** (simVolumetric: a dead 0x74 block beside the `flagsGet()` result, C33; toolPlugin: C10);
+0x4336e8 waits on its neighbours); **register-only** (SaveGame loadSlotFile, Tank getEyePosition: `-S` 100%; until 2026-12-04 the line read "nothing moves them": two models did since, C25 (the
+spill model, `recon/notes/reports/c25_model_2026-12-04.md`: two files whole) and C137 (change the blocks BEFORE the differing one: Weapon applyList, canFire, trigger, getList exact, 172nd)); **frame** (simVolumetric: a dead 0x74 block beside the `flagsGet()` result, C33; toolPlugin: C10);
 **whole-file** (simGuiFancyList, PlayerManager). Method for a new row: the skill's "When a function is stuck". Only with a new idea.
 
 **Waiting notes (moved whole from STATUS 2026-11-30 to keep it under its size; no order, STATUS "Next" holds that):**
@@ -215,7 +249,10 @@ Gate: a fresh session given only the start page reaches ALL CHECKS PASSED and na
 owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
-- (173rd) **blocker** (the agent rule: when do many agents pay) Run records repair, list in `recon/notes/reports/plan_review_2026-12-05.md` "Repairs": blank the 165 artefact cells of `tables/swarm_runs.csv` (0 / failed from 2026-12-03 on), rows for the 11 runs without any (`swarm_cost.py`, fixed 173rd; `--date` default is still UTC), one yield line per run (headline step over the run's units), `session_trend.py` workflow glob, class_runs and blockers rows of the 165th-172nd, the "never push" lines.
+- (173rd; **done 174th**, PROGRESS_LOG 2026-12-05: 379 rows, 151 -> 11 failed gates, `run_yield_2026-12-05.md`) **blocker** (the agent rule: when do many agents pay) Run records repair, list in `recon/notes/reports/plan_review_2026-12-05.md` "Repairs": blank the 165 artefact cells of `tables/swarm_runs.csv` (0 / failed from 2026-12-03 on), rows for the 11 runs without any (`swarm_cost.py`, fixed 173rd; `--date` default is still UTC), one yield line per run (headline step over the run's units), `session_trend.py` workflow glob, class_runs and blockers rows of the 165th-172nd, the "never push" lines.
+- (174th) No cheaper model has a pilot on `headers` or `toolchain` work (both agent definitions say `model: inherit`; runs so far on the session model): the first H1 run names Sonnet and is that pilot.
+- (174th) `second_tier.py` does not see a parked whole file (simGuiFancyList: 42 functions SAME-SHAPE by the survey, no row); `class_queue.py` prints only six worked rows and ranks by cheapness (`--all` by score): a `--by-bytes` view was made by hand twice this session. `swarm_cost.py` has no column for what the LEAD's gate put in (the yield per run is a hand join: `run_yield_2026-12-05.md`).
+- (174th) 79 rows of `class_runs.csv`, `blockers.csv`, `functional.csv` and file head comments that the survey's measurements contradict are listed, unapplied, at the end of `recon/notes/reports/open_ranges_2026-12-05.md` ("Stale records"): correct a group's rows when that group is worked (among them the REGISTERS-ONLY drafts without a `functional.csv` row: STATUS item 5).
 - (171st) `score_private.sh` (consoleCallback batches) adds a scoreTouch line that shifts the whole figure 0.4% and turns 113/114 DIFF: the agents' private figures do not compare with the real file's; a private copy without that line would make them equal.
 - (167th) **blocker** (2a guiPersTags) A relink-layout question costs a 5-minute `check_state --full` per try: a small ILINK32 link of one rewritten object (work/retail_relink/sNNN.obj) with a map, to see each communal's room, would answer "why 0 B" in seconds (omf_test has the pattern). **Done (168th):** `cp -r work/retail_relink X` and `tools/ilink32 @x.rsp` in X re-links the whole exe in 16 s with any one object changed; probes `communal_room_bisect.py`, `extdef_pad_sweep.py`, `whodef.py`.
 - (164th) `find_pins.py --apply` writes only the shared `tools/communal_pins.txt` (a relink input); a test of pins in a private SS_WORK needs a copy path (e.g. env SS_PINS read by delink_retail.py) so the main list is untouched while a trial runs; 164th tried 256 guiPersTags pins and reverted by git checkout.

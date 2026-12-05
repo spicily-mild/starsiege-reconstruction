@@ -7,7 +7,7 @@ another model (`model` in the item); this table is how the two are compared. Unt
 usage (repo root): python3 -I scripts/swarm_cost.py JOURNAL_OR_FOLDER [--date YYYY-MM-DD] [--total N] [--dry]
   JOURNAL_OR_FOLDER  the run's journal.jsonl or its folder: ~/.claude/projects/<project>/<session>/subagents/workflows/<run id>/
                      (the launch result names the run id; the folder holds journal.jsonl and one agent-*.jsonl + .meta.json per agent)
-  --date   the wave's date for the table (default: the date of the first agent's first record, UTC)
+  --date   the wave's date for the table (default: the LOCAL date of the first agent's first record; 2026-12-05: was UTC, which moved evening runs a day)
   --total  the harness's "subagent tokens" figure, to compare with the sum   --dry: print only
 Per agent, from its transcript (scripts/session_review.py agent_file): model (as the replies name it), tokens = the context of its LAST
 request (the figure the workflow harness adds up as "subagent tokens"), requests, output tokens, cache read, cache written, cost units in
@@ -55,6 +55,10 @@ def main():
     for l in open('tools/swaps.txt', encoding='utf-8', errors='replace'):
         if l.strip() and not l.lstrip().startswith('#'): active[l.split()[0]] = l.strip()
     ver = {r['file']: int(r['text_end'], 16) - int(r['text_start'], 16) for r in csv.DictReader(open('tables/split_verified.csv', newline='', encoding='utf-8')) if r['text_start']}
+    def ldate(st):
+        import datetime
+        try: return datetime.datetime.fromisoformat(st.replace('Z', '+00:00')).astimezone().strftime('%Y-%m-%d')
+        except (ValueError, AttributeError): return (st or '')[:10]
     rows = []
     for f in sorted(glob.glob(os.path.join(folder, 'agent-*.jsonl'))):
         s = SR.agent_file(f); r = result.get(s['id'], {}); name = label.get(s['id']) or s['name']
@@ -66,7 +70,7 @@ def main():
         gate = 'passed' if g.startswith('ALL CHECKS PASSED') else 'none' if not r else 'failed' if 'gate' in r else ''   # 2026-12-05: no gate key = no agent gate ran (was 'failed')
         left = [os.path.basename(x[0]) for x in lines if x and x[0] not in active]
         note = ('not in the list: ' + ', '.join(left)) if left else ''
-        rows.append(dict(date=date or (s['start'] or '')[:10], run_id=run_id, name=name, model=s['model_id'], tokens=s['last'], requests=s['requests'],
+        rows.append(dict(date=date or ldate(s['start']), run_id=run_id, name=name, model=s['model_id'], tokens=s['last'], requests=s['requests'],
                          out_tokens=s['out'], cache_read=s['cr'], cache_written=s['cw'], units_k=round(s['units'] / 1000), tool_uses=s['tool_uses'],
                          minutes='%.1f' % s['minutes'], exact=(len(r['exact']) if isinstance(r.get('exact'), list) else r.get('exact', '')), bytes_in_parts=(r.get('bytes_in_parts', '') if not isinstance(r.get('bytes_in_parts'), list) else ''),  # 155th: a schema with exact as a list counts its rows
                          lines_in=('%d of %d' % (len(inn), len(lines))) if 'swaps_lines' in r else '', bytes_in=(('%d' % bytes_in) + ('?' if unk else '')) if 'swaps_lines' in r else '', gate=gate, note=note, _b=bytes_in, _u=s['units'], _m=s['minutes']))

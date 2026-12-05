@@ -33,7 +33,7 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   `tools/swaps.txt`; re-copy it after the lead accepted a part). `port_file.py --apply` writes to `SS_SWAPS`.
 - **Never edit** `tools/swaps.txt`, `tools/communal_pins.txt`, `docs/`, `tables/`, shared headers or other agents' recon files, and
   never commit: the lead does these after its own check. A needed change outside your files is a request in the report.
-- **Helper scripts and notes go under `recon/program/tools_<name>/`**, never `/tmp` or `work/` (not backed up).
+- **Helper scripts and notes go under `recon/program/tools_<name>/`**, never `/tmp` or `work/` (not backed up). **Not listings:** `recon/` is public, so output of `retdis.py`, `objdump`, `gfn.py` or `funcdiff.py` (address and instruction lines of retail code) is kept under `$SS_WORK` only and regenerated when needed; a note names the command, not its output.
 - **Verdicts:** EXACT is what `port_file.py` prints. `functional` only when `funcdiff.py OBJ SYM ADDR -S` prints
   `identical after normalisation`; anything else is DIFF with its first difference. funcdiff normalises call targets: check
   callee names against retail, only the relink catches a wrong callee. A dynamic_cast/typeid target is checked: an

@@ -1226,3 +1226,13 @@ full layout at +19, +20, +24, +28 and a loss at +14, +21, +22: not monotonic, so
 object. (2) The retail type descriptors show the HUD resource members that load tags 0x24a46/0x24a47 (HudSimpleText sets, +0x18) and
 0x24a48-0x24a4b (HudMtrWeapDisplay +0/+4) are Resource<GFXFont>, not bitmaps (descriptor 0x45b920 "Resource<GFXFont>"). Limit: the
 1999 member names are still guesses.
+## N-085 (2026-12-05) For all (tools, and anyone with a public repository): `swarm_cost.py` wrote false failures; a scan for code listings
+2026-12-05, reconstruction: (1) `scripts/swarm_cost.py` (your copy is N-028's): when a workflow's result has no `gate` or `swaps_lines` key
+it wrote gate "failed" and 0 bytes. In our table 165 rows from 2026-12-03 on carried such invented cells (0 bytes in; rows reading "failed": 151 before, 11 after
+the repair). Fixed: empty cells when the key is absent; `--date` now defaults to the LOCAL date of the first agent's first record (the UTC
+default had moved 30 evening rows a day). If you keep a run table with this tool, rows written before 2026-12-05 for runs with their own
+result shape need the same repair. (2) New probe `scripts/probes/listing_scan.py [REPO]`: tracked files of a git repository that hold a
+listing of retail code (at least 15 lines of address + mnemonic, or 3 with raw bytes). Our public branch held 15 such files (22,324
+lines, none with raw bytes) that agents had saved beside their run tools; they are untracked now. Gate: the 3 files a review had found by
+hand, 3 of 3, plus 12 more; 0 false flags among the 5,067 tracked files. Limit: a listing written as prose, or a diff without addresses, is
+not seen; history is not scanned. Worth one run before any of the four projects pushes (LN-029).

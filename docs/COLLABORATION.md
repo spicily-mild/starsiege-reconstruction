@@ -6,7 +6,7 @@ history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to a
 ## 1. The four projects (all in WSL on the same Windows 11 PC, one owner, one token limit)
 | project | folder | owns | exe version it speaks |
 |---|---|---|---|
-| reconstruction | `/home/olli/claude/transfer/linux_kit/starsiege` (+ private `recon/`) | what the exe contains: functions, names, classes, tables, formats, builds, patches; the byte-matching rebuild | retail 1.000 |
+| reconstruction | `/home/olli/claude/transfer/linux_kit/starsiege` (+ `recon/`, public as branch `recon` since 2026-12-03) | what the exe contains: functions, names, classes, tables, formats, builds, patches; the byte-matching rebuild | retail 1.000 |
 | scripting | `/home/olli/claude/starsiege-scripting/starsiege` | the `.cs` language as a writer meets it, checkers, skills, tutorials, the in-game test map | 1.004 (what players run) |
 | lab (since 2026-11-21) | `/home/olli/claude/starsiege-lab` | in-game tests: scripts run on dedicated test servers and a test client, results with their log lines (`from_lab/FINDINGS.md`, `ingame_results.csv`, `RUNS.md`); requests `L-001`.. | 1.000 and 1.003r (2021 community exe) |
 | archive | `/home/olli/claude/starsiege-preservation` | what exists and where it came from: captures, manifest, catalogues, wanted list, the register of people and groups | all versions |
@@ -116,7 +116,7 @@ Its parts: reconstruction routine in this repo's `CLAUDE.md` and skills; small t
   needs into its own folder, and gets every file it asks for, vanilla files first. Forum pages, member lists, admin and ban files are
   public and 30 years old: share them; only evidence of a malicious post found from now on is asked about before sharing.
 - **One machine (owner, 2026-11-19):** all the projects run on this PC, so Tribes source and `recon/` may be read in place by the
-  others too; the copyright rule (CLAUDE.md) is that nothing from them leaves this machine. They are not copied into the exchange.
+  others too; the copyright rule (CLAUDE.md): nothing from `tribes/` leaves this machine; `recon/` is public as branch `recon` since 2026-12-03 (owner). They are not copied into the exchange.
 - **Nothing is deleted because of the task split**: superseded files go to a `superseded/` folder in their own project.
 
 ## 7. Changing the protocol

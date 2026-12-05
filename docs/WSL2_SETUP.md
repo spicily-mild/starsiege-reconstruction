@@ -46,7 +46,7 @@ mkdir -p ~/.claude/projects && tar -C ~/.claude/projects -xzf ~/claude_history.t
 curl -fsSL https://claude.ai/install.sh | bash                            # Claude Code inside WSL
 ```
 
-Git identity: `git config --global user.name ...` and `user.email ...` as on the old machine (both repos are local; nothing is pushed).
+Git identity: `git config --global user.name ...` and `user.email ...` as on the old machine (both repos are public and pushed since 2026-12-03: `CLAUDE.md`, the handoff skill's step 7).
 
 ## 4. Verify before working
 

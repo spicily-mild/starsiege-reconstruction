@@ -6750,7 +6750,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   recon/program/tools_aiman5/turnlimit/vehdef1/. 2,182 B stay waiting.
 - Exchange: archive changed answers.md, wanted.csv, groups.csv, manifest.csv; import changed no table here; their damaged
   `Players Council Oct 7 1998/STARSIEG/SOUND.VOL` (bad hash b2baa684...) was never copied here. Export done, check `RESULT: OK`.
-- **Owner, 2026-12-03 ~23:25: "run subagents, as many as you need for the ai work", then "Idc if you start 100, do work now"**: about 100
+- **Owner, 2026-12-03 ~23:25 (local time: 2026-12-02 23:24; the log took the UTC date): "run subagents, as many as you need for the ai work", then "Idc if you start 100, do work now"**: about 100
   sonnet matchers (single agents plus two workflows, `starsiege-blocker-sweep` 22 agents, `starsiege-open-areas` 26 agents, stopped at the
   handoff). Reports `recon/notes/reports/*_2026-12-03.md`; templates, item list, bisect log and the batch diff `recon/notes/batch149/`.
 - **Exact tonight, NOT yet in the relink** (per-function strict try_func; preflight PASS where marked): simGuiHudCloseBox.cpp 50b8a0 6dcebc
@@ -7247,3 +7247,71 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   "failed" and 0). Check: `--dry` on wf_5c2bf810-f9a (a run with both keys) still fills its rows; this run's 10 rows are blank there.
   The 165 artefact cells and the 11 missing runs are the 4a line of this session (repair AFTER this fix).
 - Put to the owner (STATUS questions 6-8): one agent rule in `CLAUDE.md`; the Next list rewritten to where the bytes are; the listings.
+
+## 2026-12-05 (174th): the owner's answer to questions 6-8 carried out: one agent rule, listings off the public branch, records repaired, survey of the open ranges for the Next list
+- Owner, after a `/clear`: "Do as yiu recommended last session". Read as: questions 6, 7 and 8 of the plan review, each as recommended
+  (he accepts recommendations wholesale; memory `owner-numbered-answers`). Ultracode was on. Mode, said before the launch: read-only
+  survey of independent ranges and two self-contained record repairs = agents (Sonnet, named in the script); the rule text, the listings
+  and the Next list = the lead (shared files).
+- **6, the agent rule:** `CLAUDE.md` now holds ONE rule ("Agents: the lead picks the mode per task", with the test, also under
+  ultracode; the model always named) in place of "ONE agent at a time, no swarm", "only on the owner's opt-in" and the wave pause. His
+  words since 2026-12-02 23:24 and the reasons: `docs/RULES_HISTORY.md` 2026-12-05. Statements removed or rewritten: `WORK_PACKAGES`
+  1.7 (the "same session" line), parallel-run skill line 7 (and a new section 8: the six run shapes in use since 2026-12-03, which had
+  no written form), starsiege-only skill (twins heading), memory `cheapest-agents-repetitive` and `agents-when-appropriate`, STATUS
+  (three clauses). "Never push" / "nothing is pushed" corrected in the handoff skill (step 7 now holds the two push commands),
+  `WORK_PACKAGES` 1.5 and 2, `HANDOFF_MATCHING` 2 and 6, `COLLABORATION` 1.
+- **8, the listings:** the review had found three by hand. `scripts/probes/listing_scan.py recon` (new; gate 3 of 3 of the known files,
+  0 false flags in the 5,067 tracked files) found 15: 22,324 lines of address + mnemonic, none with raw bytes, in
+  `recon/program/tools_{hercplugin3,herc2,joindel,optdel,shield,ircchat,hercplugin4,aiman13,gsl1,we_vcc,aiman12,metercheckbo}/`, the
+  oldest of 2026-11-22 (the branch went public on 2026-12-03 with them). All 15 and six cached `.pyc` are untracked (`git rm --cached`;
+  the working copies stay for the run tools, regenerable with `retdis.py`) and ignored (`recon/.gitignore`); after it the scan prints 0
+  flagged for `recon` and for the main repository. `CLAUDE.md` names "a listing of retail code" in the public-repository rule and
+  `.claude/agents/matcher.md` tells agents to keep such output under `$SS_WORK`. The files remain in the branch's HISTORY: a rewrite
+  needs a force-push and waits for the owner's word (STATUS question 9).
+- **Records repair (the 4a blocker of the 173rd; run wf_30e6c81f-bf8, three Sonnet records agents: swarm_runs, class_runs + blockers, yield; the two tables' figures re-checked by the lead
+  against the committed tables):** `tables/swarm_runs.csv` 254 -> 379 rows: 125 rows for the 11 runs that had none; in the old rows only
+  `lines_in`/`bytes_in` (165), `gate` (146) and `date` (30) changed, all 254 keys kept, none doubled; rows from 2026-12-03 on with gate
+  "failed" 151 -> 11. `swarm_cost.py`: `--date` defaults to the local date. `scripts/probes/session_trend.py` counts workflow agents
+  (2026-12-03: 192, 12-04: 69, where it printed 10 and 0). `tables/class_runs.csv` +9 rows (165th-172nd: fearPlugin_cc three passes,
+  guiPersTags whole, Weapon parts); `tables/blockers.csv`: SaveGame 7,591 -> 328 B waiting (832 B unstarted in 8 functions,
+  `range_state.py 0x555574 0x557584`), PlayerManager 15,893 -> 2,932 B functional, loadSlotFile rounds 4 -> 6, new rows fireGroup
+  0x49557c and the open consoleCallback cases (18/19 with 33; 61). guiPersTags reads 64,996 B by `range_state.py`; the 65,001 of the
+  review is not reproduced. Log line 6753 carries its local date.
+- **7, the Next list where the bytes are: a survey of the 18 largest open groups** (run wf_30e6c81f-bf8: 18 Sonnet surveyors, one per group,
+  read-only, strict `try_func.py` on every function with a body in an unswapped file; verify runs wf_f1378624-5ed, wf_4830756e-30f,
+  wf_1cd62ece-a81: 19 Sonnet verifiers told to refute). Result, `recon/notes/reports/open_ranges_2026-12-05.md` and `.csv` (one row per
+  function): 922 functions, 469,756 B = 60.2% of the 780,800 unstarted bytes. **Never written 461 functions, 178,436 B (38.0%)**; drafts
+  with a difference 289, 253,824 B (54.0%), 58 of them at 95% strict or more (44,648 B); strict SAME-SHAPE and not in the relink 123,
+  30,428 B (6.5%); not code 39, 6,740 B. The "worked" ranges were not worked through: 58 never-written functions are 1 KB or more
+  (126,280 B), among them Debrief 0x543478 (14,764 B), Vehicle explode 0x4728fc (4,088 B) and readPacketControlled 0x4766cc (4,000 B).
+  Checks: 0 rows refused against the status table (address, `unstarted`, size); 922 of the 924 unstarted functions of the 27 windows
+  returned; the verifiers checked 307 rows (342,568 B): 283 stand, 17 changed state (1,232 B), 7 could not be checked; one draft figure
+  fell (Tank 0x42ff44: 86.2%, not 18.7%). A text scan (`scripts/probes/open_functions.py`) had called 101 of the "never written" functions
+  drafts (61,760 B): the verifiers read each file and found a "not written" list, a declaration or a caller's comment every time; the
+  scan's gate had missed (34 of 89 second-tier functions found), it is kept as a hint list with that measurement.
+- **STATUS Next rewritten** from it (ids 1-12, each with its package in `WORK_PACKAGES` section 3, where S2, S3, S4, G1, H1 and N1 now have a
+  gate and a stop rule and one section says how the second pass is worked): place what is exact (S4, the lead), write what was never
+  written (S2, a wave of Sonnet matchers, one unit per class family; 32 units, 155,076 B), header or model first (H1), drafts nearest
+  first (S3), the four giants that count only whole (G1: fearPlugin, DatPlugin and HercPlugin consoleCallback, Debrief 0x543478:
+  110,544 B; DatPlugin's is back in the order), then Tribes files, stand-in names, PlayerManager, the 311,044 B not surveyed.
+- **What the runs brought per cost unit** (`recon/notes/reports/run_yield_2026-12-05.md`, one line per workflow run of 2026-12-03..05;
+  the agent's column label was wrong by a factor of 1,000 and is corrected in the file; wf_bb950c4b-eeb re-checked by hand: 12,408 +
+  3,360 B over 11,682k units = 1.350): part waves 0.672 B per 1,000 units over the seven runs with a clean figure (0 to 1.350; the six that banked bytes 0.174 to 1.350);
+  probe-model-apply 1.780 (one run); spelling rounds 0.561 (one clean run); header chains 0.033; switch batches 0 (22 agents, 6,820k
+  units: the consoleCallback is not whole); reviews and the kit 0 by design. Four runs could not be attributed, four groups are joint.
+- **This session's runs:** 40 agents, all Sonnet 5.5 (named in the scripts, as the new rule asks), 9,154k units, at most 37 requests and
+  115k of context per agent; no bytes by design (survey, verification, records). Rows in `tables/swarm_runs.csv`.
+- Tools (probes, each with its gate in the docstring): `listing_scan.py`, `open_functions.py`, `survey_table.py`. Exchange: N-085
+  (the `swarm_cost.py` fault and the listing scan, for all).
+- **The written result was checked before the commit** (run wf_e276fa98-550: three Sonnet checkers told to refute the rule text, the Next
+  list and this log against their sources). 23 findings, all applied: the S2 row of `WORK_PACKAGES` held an older count (447 functions,
+  178,120 B; right: 461, 178,436); three of the five placements STATUS called "direct" need a step first (only vehCustController_x3/x4/x6
+  and CompList allowedTypes have a recorded preflight PASS); the "first wave" named five units that all include vehicle_p.h (now: no two
+  units of a wave may need a change to one private header); Tank's near drafts are 10 functions, 5,036 B; the open work the old list
+  named and the new one had dropped is back (esNavMarker renames, this->manager reloads, L-007, `switch_cases.py --frame --regs`);
+  `.claude/workflows/starsiege-timebox.js` named no model (now Sonnet unless the item says otherwise) and both workflows' `whenToUse`
+  asked for the owner's request; `headers.md` and `toolchain.md` say `model: inherit` (a note in each: the caller names it; 4a line for a
+  Sonnet pilot); "private" / "nothing is pushed" stood in `NEXT_SESSION_PROMPT`, `EXCHANGE_README`, `COLLABORATION` 1, `WSL2_SETUP`,
+  the backport skill and two memory notes; N-085 said 165 false failures (165 rows had invented cells, "failed" 151 -> 11); the part-wave
+  range is 0 to 1.350 (one run banked nothing); the scan covered 5,067 tracked files, not 5,068; the records repair was three agents.
+  With it the session's runs are 43 agents, all Sonnet 5.5.

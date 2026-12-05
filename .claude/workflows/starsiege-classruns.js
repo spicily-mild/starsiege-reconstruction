@@ -1,7 +1,7 @@
 export const meta = {
   name: 'starsiege-classruns',
   description: 'Parallel S1 class runs: one sonnet matcher per Starsiege-only class, own work folder and swaps copy; the lead accepts with accept_run.py',
-  whenToUse: 'The owner asked for a multi-agent run on Starsiege-only class runs (STATUS Next item 1). args: {date: "YYYY-MM-DD", deadline?: "HH:MM:SS", items: [...]}; see .claude/skills/parallel-run/SKILL.md, section "Class runs in parallel"',
+  whenToUse: 'The lead chose a wave of class runs by the test in CLAUDE.md "Agents" (independent units, one per class family and private header; STATUS Next item 3). args: {date: "YYYY-MM-DD", deadline?: "HH:MM:SS", items: [...]}; see .claude/skills/parallel-run/SKILL.md, section "Class runs in parallel"',
   phases: [{ title: 'Class runs', detail: 'one matcher per class, files and work folders disjoint', model: 'sonnet' }],
 }
 // args.items: one object per agent (independent classes only: no two items share a range, a private header or a class family):

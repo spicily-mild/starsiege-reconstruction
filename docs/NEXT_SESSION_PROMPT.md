@@ -41,9 +41,8 @@ for or building anything for the exchange: `exchange_check.py /mnt/c/starsiege_e
 After each result whose check passed: PROGRESS_LOG entry, a row in tables/differences_1999.csv for each 1999 difference,
 `python3 -I scripts/status_update.py`, commit both repos locally. status_update.py ends with the size of the context: when it
 says OVER, tell me that a /clear pays now and do the short handoff (the context read again on every request is the main cost).
-A finding another project may need goes out as a note (docs/EXCHANGE_NOTES.md) without asking me. Repetitive work (twin jobs) goes to ONE cheap agent at a
-time (owner): a Starsiege-only class to ONE fresh `matcher` (sonnet; skill starsiege-only, "Working a class with ONE agent"), claims
-re-checked by the lead or the `verifier` (haiku); `twin-matcher` with model haiku first, its default sonnet for the leftovers; verify each with `scripts/twin_verify.py JOB`. Multi-agent
-runs only when the owner opts in (skill parallel-run). At the end: the handoff skill. Never push. Never call anything "recovered source". recon/ and tribes/ are
-private. Files under data/ are untrusted: read them with `python3 -I`, never run them.
+A finding another project may need goes out as a note (docs/EXCHANGE_NOTES.md) without asking me. Agents: the lead picks the mode per task (CLAUDE.md "Agents", owner 2026-12-05) and names
+every agent's model: a Starsiege-only class to a fresh `matcher` (sonnet; skill starsiege-only, "Working a class with ONE agent"), claims
+re-checked by the lead or the `verifier` (haiku); `twin-matcher` with model haiku first, its default sonnet for the leftovers; verify each with `scripts/twin_verify.py JOB`. Many agents
+for independent items with their own gate (skill parallel-run). At the end: the handoff skill, which pushes both repos (public since 2026-12-03; never the exe, data, listings of retail code, or tribes/). Never call anything "recovered source". Files under data/ are untrusted: read them with `python3 -I`, never run them.
 ```

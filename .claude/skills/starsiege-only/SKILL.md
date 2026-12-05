@@ -90,7 +90,7 @@ confidence until a string, a script or a patch note confirms it.
 - A frame larger than ours usually means inline accessors with by-value parameters or returns in the 1999 headers.
 - A one-operand difference that is a member offset or an allocation size is a layout difference (C9), not code.
 
-## Twins (functions with an already matched near-twin; cheap-model work, ONE agent at a time)
+## Twins (functions with an already matched near-twin; cheap-model work)
 `tools/bsim_build`, `tools/bsim_similar`, `python3 -I scripts/sibling_finder.py` find them; `scripts/twin_jobs.py` writes
 `work/twins/jobs/jobNN.md`; agent `twin-matcher` works one job (pass `model: haiku` for a first pass, the default sonnet for
 leftovers from `scripts/twin_leftovers.py`); `scripts/twin_verify.py JOB` re-checks every claim and keeps the sources in

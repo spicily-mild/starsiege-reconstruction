@@ -31,12 +31,12 @@ The long form of before: `git log -p -- .claude/skills/handoff/SKILL.md`.
    `inbox-intake`, within a day. Nothing from `recon/` or `tribes/` goes out.
 6. **Friction met this session** (a tool that gave no reason, a hand check that will be needed again, a skill line that is wrong): ONE line
    in `docs/WORK_PACKAGES.md` §4a. It is built only when the item in hand is blocked on it (owner, 2026-12-02), not before a handoff.
-7. **Commit, never push:** `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000; without `--check` when no recon source
+7. **Commit, then push both** (public since 2026-12-03, owner; before the push `python3 -I scripts/probes/listing_scan.py recon` prints 0 flagged): `git push origin main` and `git -C recon -c credential.helper=$PWD/tools/git_credential_gcm.sh push https://github.com/spicily-mild/starsiege-reconstruction.git HEAD:refs/heads/recon`. The commit: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000; without `--check` when no recon source
    and no swaps line changed since the last passing check). An unfinished batch in `tools/swaps.txt` is saved first
    (`cp tools/swaps.txt tools/swaps_batch_wip.txt; git checkout tools/swaps.txt`). If the check fails: `python3 -I scripts/relink_triage.py`,
    revert or park the line, never leave it failing, and say so in STATUS instead of hiding it.
 8. **Nothing left running:** no background task, timer or agent of this session (`TaskStop`, `ListAgents`).
 9. **Memory:** a memory file only for facts the repo does not hold (owner preferences, machine moves, where files live).
 
-Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or
-`recon/` leaves this machine without the owner; report figures exactly as the tools print them; a failed or skipped check is stated, not left out.
+Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/`
+leaves this machine, and no exe, game data, compiler, retail bytes, listing of retail code or `.obj` is pushed (`recon/` itself is public as branch `recon`); report figures exactly as the tools print them; a failed or skipped check is stated, not left out.

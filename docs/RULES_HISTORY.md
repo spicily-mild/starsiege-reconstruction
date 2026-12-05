@@ -180,3 +180,44 @@ fifth (context switches in `.claude/settings.json`) was answered "All" the same 
 4. **Pause class-run waves.** One agent with a full budget on items whose pairing is known. (Waves of 2026-12-01: 35 agents, 17,280 B,
    0.58 B per 1,000 units, 16 gates failed; 2026-11-27: 30 agents, 65,952 B, 1.14, 4 failed.)
 Not changed: the model and effort of the main thread, the `/clear` line at 150k, no further full review round.
+
+## 2026-12-05: one agent rule; listings off the public branch (owner: "Do as yiu recommended last session")
+Review of the plans (173rd, run wf_10244493-18d, `recon/notes/reports/plan_review_2026-12-05.md`) put three questions to the owner
+with one recommendation each (STATUS questions 6-8). He answered in the 174th session with the words above; read as "all three as
+recommended" (he accepts recommendations wholesale: 2026-11-22 twice, 2026-12-02 "All").
+
+**6. The agent rule.** It stood in at least eight places in two forms that excluded each other: `CLAUDE.md` ("ONE agent at a time,
+no swarm", "only on the owner's opt-in", "class-run waves are paused (owner, 2026-12-02)"), decision 4 of 2026-12-02 above, STATUS
+("opt-in stands", "opted in 2026-11-24", "waves are paused"), `WORK_PACKAGES` 1.7 (only on his words in the same session), the
+parallel-run skill, the memory note of 2026-11-19. The owner's words after the pause, none of which had reached a rule file (local
+time, -0500; transcripts of the sessions named in the review):
+- 2026-12-02 23:24-23:46, eighteen hours after the pause: "Any ai related functions, go ahead and run subagents, as many as you need
+  for the ai work"; "We need to solve as much as we can in the next 30 minutes, run agents now"; "Start a clasa run too"; "More
+  agents. Start more agents. Idc if you start 100, do work now"; "Blow through tokens, you have alot of tokens and only like 18
+  minites to use them" (one time-boxed use of an allowance about to reset).
+- 2026-12-03 13:52: "Lets do more swarm style runs". 2026-12-03 22:47: "Dont be afraid to do awave". 2026-12-04 02:15: "Swarm".
+- 2026-12-05 00:15: "I like having multiple agents when appropriate, but I don't always know when thst is the case".
+He never said "standing"; "opt-in stands" in STATUS was the lead's wording, and ten runs of the 164th-172nd started on "Continue".
+**The rule now (the wording he accepted):** the lead picks the mode per task, says it in one line before the run with the reason,
+and reports after it what it brought per cost unit. The test, from our own records: agents suit independent items with their own
+gate (2026-11-27: 30 agents, 65,952 B, 4 gates failed), a round of spellings on ONE stuck function (172nd: 8 Sonnet agents, three
+functions exact), a self-contained job of more than about 30 requests, a second reader for a result; they do not suit items that
+share a header or a file, a puzzle that needs accumulated context (the guiPersTags linker order: six sessions of the lead), a queue
+of hard leftovers only (2026-12-01: 35 agents, 17,280 B, 16 gates failed: what he paused), a handful of tool calls. The test also
+applies with ultracode on (the harness then asks for a workflow on every substantive task; the project rule decides). A burn of
+spare allowance before a reset stays his call. Every agent's model is named, never inherited (the review's own ten agents and 13
+earlier ones ran on the session model by omission; the 2026-11-27 pilot had rejected Opus for class runs).
+What the measurements say so far (review, about +-30%): part-matcher waves since 2026-12-03 made 0.74 to 0.80 B per 1,000 agent
+units, the band of the paused waves (0.58, 1.14); whole files led by the lead, probe-model-apply and small spelling rounds paid
+best; the two consoleCallbacks hold 29.9M units and 0 banked bytes (they count only whole).
+
+**7. The Next list goes where the bytes are.** 697,292 B of the 780,800 unstarted lay in ranges of class runs already recorded and
+no Next item owned them; item 3, "the main line", pointed at a queue of 20,448 B. The list is ranked by bytes left with a known
+next step (survey run wf_30e6c81f-bf8 of the 174th: per function what is unwritten, stuck or exact but not in the relink), ids
+are plain 1..N, and DatPlugin's consoleCallback is back in.
+
+**8. Listings of retail code leave the public `recon` branch.** The review found three by hand; `scripts/probes/listing_scan.py`
+found 15 (22,324 lines of address and mnemonic, none with raw bytes; the oldest from 2026-11-22, before the branch was public),
+saved by agents into `recon/program/tools_<name>/` as their brief told them to keep helper files there. They are untracked and
+ignored, with six cached `.pyc`; the working copies stay for the run tools and are regenerable (`scripts/retdis.py`). They remain
+in the branch's history: rewriting it needs a force-push, which is done only on the owner's word (STATUS question).

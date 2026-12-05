@@ -76,6 +76,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'scripts/request_status.py', 'N-047: our rows not done that the addressee already answered (--behind), and a row set to a status with a line (reads the six-cell form of our request table only)'),
  ('both', 'scripts/probes/exchange_check_race.py', 'N-048: the gate of exchange_check.py WAIT case (a publish caught half way is not an ERROR, damage is): a scratch exchange folder in seven states, 9 of 9'),
  ('both', 'scripts/swarm_cost.py', 'N-028: per agent of a workflow run tokens, requests, cache read, cost units, tool uses, minutes (needs session_review.py beside it; the join with swapped bytes is ours)'),
+ ('both', 'scripts/probes/listing_scan.py', 'N-085: tracked files of a git repository that hold a listing of retail code (address + mnemonic lines); run before a public push'),
  ('both', 'scripts/safe_copy.py', 'copy a file or folder: never overwrites or deletes, every copy read back from the disk'),
  ('both', 'scripts/index_verify.py', 'reads every file of a hash list twice from the disk: wrong entries, changed files, unstable reads'),
  ('both', 'scripts/retail_lookup.py', 'look a command, function, class or address up in the exported tables'),

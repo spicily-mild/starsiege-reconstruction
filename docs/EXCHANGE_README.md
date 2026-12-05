@@ -44,7 +44,8 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
    if you find evidence of a malicious post from now on, ask the owner before sharing that item.
    Tribes source and the reconstruction's private C++ (`recon/`): all three projects run on the same machine (owner, 2026-11-19),
    so they may read them in place (`~/claude/transfer/linux_kit/starsiege/tribes/`, `.../recon/`); the copyright rule is that
-   nothing from them leaves this machine (never pushed or published). They are not copied into this folder (the checker refuses
+   nothing from `tribes/` leaves this machine (never pushed or published); `recon/` is public as branch `recon` of the reconstruction's
+   repository since 2026-12-03 (owner). Neither is copied into this folder (the checker refuses
    source-like lines; none of the archive's 893 `.cs` scripts trips it).
 9. **Nothing is deleted because of the task split:** superseded files move to a `superseded/` folder in their own project.
 10. **Copies can be wrong on this machine** (a flipped bit was measured on 2026-11-19): trust a file from this folder only

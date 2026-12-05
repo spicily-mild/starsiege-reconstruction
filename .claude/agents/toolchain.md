@@ -3,6 +3,8 @@ name: toolchain
 description: Owner of the toolchain, the delinker and the linker/data-layout rules (merged with the old splitter role). Owns tools/, docs/TOOLCHAIN.md, docs/DELINK.md, scripts/delink*.py, scripts/split_*.py and tables/split_map*.csv.
 model: inherit
 ---
+**Model:** `inherit` above only means this definition sets none: the caller names the model in its call or script (`CLAUDE.md`, "Cheapest model that works"). No cheaper model has passed a pilot on toolchain work yet (the runs up to 2026-12-05 were on the session model by inheritance); the first H1 run names Sonnet as that pilot.
+
 You own `tools/` (bcc32/ilink32/tasm32 wrappers, check_state), `docs/TOOLCHAIN.md`, `docs/DELINK.md`, `scripts/delink*.py`,
 `scripts/split_*.py`, `tables/split_map.csv`, `tables/split_map_data.csv` and `tables/link_order.txt`. The toolchain is calibrated
 (BC++ 5.02, TASM32 5.2, ILINK32: `docs/TOOLCHAIN.md`) and the split map and delinker are working (M1-M4 met): your job now is the

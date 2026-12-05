@@ -141,7 +141,7 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
 4. When `--m4` passes: `--full`, `scripts/swap_coverage.py`, a PROGRESS_LOG entry, commit both repos.
 
 ## Rules
-- Never call anything "recovered source"; `recon/` and `tribes/` are private; never run `work/bin/*.codeonly.exe`.
+- Never call anything "recovered source"; `tribes/` is never pushed, `recon/` is public as branch `recon` (no listing of retail code in it); never run `work/bin/*.codeonly.exe`.
 - Don't edit `recon/include/` or `scripts/delink_retail.py` while check_state runs (a hook blocks it).
 - Communals (inline/template functions) are not in tu_report; the swap relink checks them.
 

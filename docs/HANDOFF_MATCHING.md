@@ -21,7 +21,7 @@ delinked bytes in one relink with the exe still identical. The work now is back-
 | M5 | in progress: 65 of the 72 most-populated Tribes TUs compile; 29 files (`tools/swaps.txt` + `m_matf.asm`) swap in at once, identically: 3.90% of game code, 2.28% of game data from source |
 
 ## 2. Environment (all verified working)
-- Repo `~/claude/transfer/linux_kit/starsiege` (git; nothing is pushed; `recon/` and `tribes/` must never go to a public remote). `data/`, `work/`, `tribes/`, `recon/` are git-ignored.
+- Repo `~/claude/transfer/linux_kit/starsiege` (git; public since 2026-12-03: `main` and `recon/` as branch `recon`, rule in CLAUDE.md; `tribes/` is never pushed). `data/`, `work/`, `tribes/`, `recon/` are git-ignored.
 - **Wine prefix `~/.wine-bc5`**: Borland C++ 5.02 in `C:\BC5` (CFGs point at `C:\BC5`), TASM32 5.2 in `C:\TASM` (extracted from the owner's third-party MSI; the installer was never run).
 - **`.venv`** (`.venv/bin/python`) has `capstone` and `pefile`; the delink scripts need it. Everything else is stdlib (`python3 -I` for scripts that read game data).
 - **Verify everything:** `tools/check_state` (30 s) or `tools/check_state --full` (adds the retail relink and the integration relink of every `recon/` file, about 3 minutes; `--full --each` also swaps each file alone). Must print `ALL CHECKS PASSED`.
@@ -190,5 +190,5 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
   `functional`, do not swap) and a DIFF line under a flag gives both figures. Judge a round of spellings with plain `try_func.py`
   (`variant_sim.py`, `multi_variants.py` run a round); before a part goes into `tools/swaps.txt`: `scripts/swap_preflight.py`.
 ## 9. Pending owner decisions
-Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
+Commit/push policy (since 2026-12-03 `main` and `recon` are public and pushed after every commit; `tribes/`, the exe, game data, retail bytes and listings never). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
 `recon/` exists as its own local git repo (no remote).

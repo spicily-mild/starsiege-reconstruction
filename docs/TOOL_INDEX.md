@@ -232,6 +232,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
 - `c10_context.py`: Context test for quirk C10 (phantom stack space before a `char x[] = "..."` local; BORLAND_QUIRKS C10, WORK_PACKAGES 4a).
+- `communal_room_bisect.py`: Bisect which kept communals of one relink object make ILINK32 give other communals 0 B (pertag7, 2026-12-04, 168th).
 - `compiler_census.py`: Probe: could any file of the relink have been compiled by the other compiler? (owner's question, 2026-11-22) usage (repo root)
 - `compiler_compare.py`: Probe: which Borland compiler made which Dynamix build? Compiles recon files with each installed compiler and counts how many of their functions are found whole in each reference binary (tool_compare.py's search
 - `darkstar_accounting.py`: Probe (2026-11-28): account for EVERY Tribes darkstar source (.cpp/.c/.asm, the obs/Unused folders included; Tools and 3DMax are separate programs and only counted) against retail 1.000, and print the files nothing accounts for.
@@ -241,6 +242,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `drawframe_variants.py`: Round of spellings for drawFrame 0x4bf000 (guiEnterTextEdit.cpp, 2026-12-01)
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `exchange_check_race.py`: Gate of exchange_check.py's WAIT case
+- `extdef_pad_sweep.py`: Sweep the EXTDEF pad of one relink object (quirk L9; omf_communal.pad_externals; 168th, 2026-12-04).
 - `extract_vol_gate.py`: Gate for scripts/extract_vol.py
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
@@ -251,6 +253,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
 - `inline_emit.py`: Which header-inline forms does bcc32 5.02 emit as an out-of-line copy when NOTHING in the file calls them? (W-054, the helper sets) Retail opens 114+ game files with the same block of out-of-line inline helpers that nothing calls,
 - `lib_extern_check.py`: Probe (2026-11-27): externals of swapped objects that reach library code under a name the passing relink does not hold there.
+- `listing_scan.py`: Tracked files of a git repository that hold a listing of retail code, address + mnemonic lines (probe, 2026-12-05, 174th).
 - `makefile_holes.py`: Probe (2026-11-27): Tribes files that retail holds but no list shows, found by the Tribes makefiles' object order.
 - `mis_field_coverage.py`: Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/trigger/groups) vs kept as hex.
 - `msvc1999_check.py`: Lead's own, independent reader of Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf), written 2026-11-24 to CHECK scripts/msvc1999.py (built by an agent) and to look at the evidence first-hand (owner
@@ -262,6 +265,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
 - `names_census.py`: Census of names (2026-11-24; owner
 - `o3b_test.py`: Quirk O3b probe: what omf_communal.strip_leading_literals (leading/padding form, or the trailing form) does to ONE object before a relink
+- `open_functions.py`: Every `unstarted` function of tables/match_status.csv with what our records hold for its address, a text scan (probe, 2026-12-05, 174th; gate missed
 - `outside_gate.py`: outside_gate.py - the gate of the outside-run checker (outside/tools/check_run.py; docs/OUTSIDE_RUNS.md)
 - `part_move_gate.py`: Gate of scripts/part_move.py
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3) [venv]
@@ -281,7 +285,9 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `session_trend.py`: One row per session transcript, oldest first
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
+- `standin_names.py`: Stand-in names that point at the wrong swapped file (owner, 2026-12-03, 161st
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file). [venv]
+- `survey_table.py`: One table from the structured results of a survey workflow, checked against the status table (probe, 2026-12-05, 174th; script recon/notes/workflow_survey_2026-12-05.js).
 - `swap_preflight_gate.py`: Gate for scripts/swap_preflight.py (2026-11-30)
 - `t1_partial_rows.py`: T1 check: status rows that lie partly in swapped code (WORK_PACKAGES T1 gate
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
@@ -297,6 +303,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
 - `vtable_store_labels.py`: Queue labels checked by vtable stores
 - `wave_items_gate.py`: Gate (d) of scripts/wave_items.py (2026-11-27)
+- `whodef.py`: whodef.py LINKDIR NAME...
 - `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)
 
 ## tools/ (toolchain wrappers and checks)
