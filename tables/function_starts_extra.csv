@@ -524,6 +524,7 @@ addr,kind,confidence,evidence
 0x46d0c0,call_target,0.9,call at 0x46bd66
 0x46d630,confirmed,1.0,@VehicleCollisionImage@setupCapsule$qqrp16TS@ShapeInstance4b
 0x46f0ac,call_target,0.9,call at 0x46f263
+0x470894,recon_reported,0.8,free function vehicleAimStep called by Herc::tick and Flyer; exact in vehicle_w9_p1.cpp
 0x47170c,call_target,0.9,call at 0x46c25d
 0x471854,call_target,0.9,call at 0x42f5ab
 0x472688,call_target,0.9,call at 0x471ee8
@@ -2526,4 +2527,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x470894,recon_reported,0.8,free function vehicleAimStep called by Herc::tick and Flyer; exact in vehicle_w9_p1.cpp

@@ -89,3 +89,5 @@ addr,file,reason,checked
 0x4f0a20,recon/program/code/vehCustController.cpp,register choice only: try_func -S REGISTERS-ONLY (strict 96.7%); call targets not compared by that tool; not swapped,2026-12-05 try_func -S
 0x4f0df8,recon/program/code/vehCustController.cpp,register choice only: try_func -S REGISTERS-ONLY (strict 78.8%); call targets not compared by that tool; not swapped,2026-12-05 try_func -S
 0x513e70,recon/program/code/simGuiHudMtrCtrl.cpp,register choice only: try_func -S REGISTERS-ONLY (strict 81.3%); call targets not compared by that tool; not swapped,2026-12-05 try_func -S
+0x49f208,recon/program/code/hercf_w10_d1.cpp,"register choice only (funcdiff -S identical): const short *r in eax, retail edi; hercfw10 report",2026-12-05 funcdiff -S (lead re-check)
+0x4bd928,recon/program/code/taggedClassESPalette.cpp,"register choice only (funcdiff -S identical): setb al vs dl; raw 98.1%; permuter 3 rounds; DetailCtl::update (guess), taggedclasse2 report",2026-12-05 funcdiff -S (lead re-check)

@@ -516,6 +516,9 @@ recon/program/code/hercf_w8_p1.cpp,hercf_w8_p1.obj,0x49d1b8,0x49d1fc,,,1
 recon/program/code/hercf_w9_p3.cpp,hercf_w9_p3.obj,0x49ded4,0x49e22c,,,1
 recon/program/code/hercf_w9_p1.cpp,hercf_w9_p1.obj,0x49e6b4,0x49e8c0,,,1
 recon/program/code/helperSet_49efbc.cpp,helperSet_49efbc.obj,0x49efbc,0x49f0b0,,,1
+recon/program/code/hercf_w10_p1.cpp,hercf_w10_p1.obj,0x49f0b0,0x49f1b8,,,1
+recon/program/code/hercf_w10_p3.cpp,hercf_w10_p3.obj,0x49f3c8,0x49f438,,,1
+recon/program/code/hercf_w10_p2.cpp,hercf_w10_p2.obj,0x49f520,0x49fbfc,,,1
 recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1
 recon/program/code/herc_p2a.cpp,herc_p2a.obj,0x4a1bfc,0x4a1c24,,,1
@@ -761,6 +764,7 @@ recon/program/code/simGuiShutDownNotifyController.cpp,simGuiShutDownNotifyContro
 recon/program/code/simGuiAdminPlayerList_p0.cpp,simGuiAdminPlayerList_p0.obj,0x506888,0x506920,0x6dbc68,0x6dbc68,2
 recon/program/code/simGuiAdminPlayerList_p1.cpp,simGuiAdminPlayerList_p1.obj,0x506920,0x506cf0,0x6dbc74,0x6dbddc,1
 recon/program/code/helperSet_506d40.cpp,helperSet_506d40.obj,0x506d40,0x506e34,,,1
+recon/program/code/simGuiPauseCtrl.cpp,simGuiPauseCtrl.obj,0x506e34,0x506f38,0x6dbf44,0x6dbf80,1
 recon/program/code/helperSet_506f38.cpp,helperSet_506f38.obj,0x506f38,0x50702c,,,1
 recon/program/code/guiScanXList.cpp,guiScanXList.obj,0x50702c,0x507e2c,0x6dbf84,0x6dc124,2
 recon/program/code/helperSet_507e2c.cpp,helperSet_507e2c.obj,0x507e2c,0x507f20,,,1

@@ -441,3 +441,6 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-05,wf_94fa12c6-ad1,spell:s1,claude-sonnet-5-5,27545,9,4520,191503,21852,85,10,4.9,False,,,,,
 2026-12-05,wf_94fa12c6-ad1,spell:w2,claude-sonnet-5-5,49853,20,16246,619139,44160,232,21,2.6,False,,,,,
 2026-12-05,wf_94fa12c6-ad1,spell:w1,claude-sonnet-5-5,37243,19,10713,502500,37241,178,19,2.0,False,,,,,
+2026-12-05,wf_b94fbd1c-7d7,taggedclasse2,claude-sonnet-5-5,58094,18,14614,749186,46832,242,20,5.5,0,0,0 of 0,0,failed,
+2026-12-05,wf_b94fbd1c-7d7,pausectrl,claude-sonnet-5-5,66854,38,15152,1864711,107197,477,40,9.6,3,260,1 of 1,260,passed,
+2026-12-05,wf_b94fbd1c-7d7,hercfw10,claude-sonnet-5-5,212376,103,92492,12062987,421046,2511,105,18.9,11,2130,3 of 3,2132,passed,

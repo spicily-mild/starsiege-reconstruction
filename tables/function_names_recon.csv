@@ -2916,3 +2916,6 @@ addr,name,confidence,evidence
 0x445414,EditControl_g::selectionRemove,30,exact recon (recon/program/code/turret_w8_p2.cpp); guess from retail use
 0x445fc8,Turret::loadFireAI,20,"draft, not exact recon (recon/program/code/turret_w8_p4.cpp); guess from retail use"
 0x470894,vehicleAimStep,30,exact recon (recon/program/code/vehicle_w9_p1.cpp); guess from retail use
+0x506e34,SimGui::GuiPauseCtrl::onWake,30,exact recon (recon/program/code/simGuiPauseCtrl.cpp); guess from retail use
+0x506e58,SimGui::GuiPauseCtrl::onRemove,30,exact recon (recon/program/code/simGuiPauseCtrl.cpp); guess from retail use
+0x506eb8,SimGui::GuiPauseCtrl::onPreRender,30,exact recon (recon/program/code/simGuiPauseCtrl.cpp); guess from retail use

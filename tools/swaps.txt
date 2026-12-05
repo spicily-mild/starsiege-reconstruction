@@ -1371,3 +1371,7 @@ recon/program/code/tank_w7_p3.cpp 42e15c
 recon/program/code/hercf_w9_p1.cpp 49e6b4
 recon/program/code/hercf_w9_p3.cpp 49ded4
 recon/program/code/vehicle_w9_p1.cpp 470894
+recon/program/code/hercf_w10_p1.cpp 49f0b0
+recon/program/code/hercf_w10_p3.cpp 49f3c8
+recon/program/code/hercf_w10_p2.cpp 49f520
+recon/program/code/simGuiPauseCtrl.cpp 506e34 6dbf44
