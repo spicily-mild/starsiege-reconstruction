@@ -7196,3 +7196,5 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   p: 9 spellings; one more use makes p a register; case 6's slots equal retail's, its -4 came from 19). Left: +4 from 33 with -4 at 18/19 (both needed),
   61 register allocation, 165 a kept jmp. Reports `recon/notes/reports/fearcc7_{A,B,C}_2026-12-04.md`. The private scoring copy reads 0.4% lower and
   113/114 DIFF (its scoreTouch line): only the real file counts.
+- Lead, case 165 checkDiskFreeSpace (`recon/program/tools_fearcc8/v165.py`, 8 spellings in 2 rounds): totalBytes/totalFree declared inside the
+  `if (getDiskFreeSpaceEx)` block give retail's dead `jmp 0x4bb436` (0x4bb3d4): **156 of 159** exact, whole 86.7%. Left 18/19, 61 and the +4 from 33, all at the stop rule.
