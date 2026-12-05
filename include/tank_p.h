@@ -84,7 +84,8 @@ struct Navigator
    char   pade8[0x195 - 0xe8];
    char   flag195;                       // +0x195 (set to the same value navInit was given)
    void   sub_429e54(int a, int b);      // 0x429e54 (tank4 GUESS 0.2)
-   void   sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (aiManeuver_p.h / swapped aiManeuver_p23.cpp, GUESS 0.2: attach to a vehicle; was the free stand-in navInit(nav, v, a, b) in herc_p1/tank_p1, 2026-12-04)
+   void   sub_42a0f4(Vehicle *v, bool b, float x);   // 181st: x is a float (retail copies it as a dword into the +0x10 that 0x427d30 reads with fld; callers push VehicleDefinition +0x54, a float; aiManeuver_p23 strict SAME-SHAPE with float)
+     // 0x42a0f4 (aiManeuver_p.h / swapped aiManeuver_p23.cpp, GUESS 0.2: attach to a vehicle; was the free stand-in navInit(nav, v, a, b) in herc_p1/tank_p1, 2026-12-04)
    int    getManeuver() { return maneuver; }   // inline in retail (tank4 GUESS: sub_432cd8 reloads the navigator pointer for each)
    NavTarget *getTarget() { return target78; }
 };

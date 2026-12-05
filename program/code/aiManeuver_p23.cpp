@@ -5,10 +5,10 @@
 
 // 0x42a0f4 (GUESS 0.2: attach to a vehicle (+0xc), note +0x10 and the flag +0x14, and derive six limits (+0x18..+0x30) from the Herc definition
 // of the vehicle (others: defaults), then a speed ratio (+0x38), the definition's +0x78 (+0x3c) and their product (+0x40))
-void Navigator::sub_42a0f4(Vehicle *v, bool b, int x)
+void Navigator::sub_42a0f4(Vehicle *v, bool b, float x)   // 181st: was int x
 {
    self.vehicle = v;
-   self.unk10 = x;
+   self.unk10f = x;   // 181st: the float member of the +0x10 union
    self.unk14 = b;
    VehicleDefinition *def = self.vehicle->def;
    HercDefinition *herc = dynamic_cast<HercDefinition *>(def);

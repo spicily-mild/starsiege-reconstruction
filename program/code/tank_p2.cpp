@@ -98,50 +98,7 @@ void Tank::sub_430f70()
    }
 }
 
-// 0x431064 (GUESS 0.2): build the eye transform for the camera: mode 1 follows the part's transform (or hands the camera to the orbit camera),
-// otherwise the node's matrix is used; then the aim rotation times it times the vehicle transform, with the columns made orthonormal
-void Tank::sub_431064()
-{
-   TMat3F base;
-   TMat3F rm;
-   TMat3F t1;
-   if (mode == 1)
-   {
-      if (part69c)
-      {
-         base = xform6a0;
-         xform = part69c->xf94;
-         Point3F v = part69c->vel194;
-         float t = manager->getCurrentTime() - part69c->t308;
-         v.x = t * v.x;
-         v.y = t * v.y;
-         v.z = t * v.z;
-         xform.p += v;
-      }
-      else
-      {
-         SimObject *cam = manager->findObject("orbitCamera");
-         if (cam)
-         {
-            vehicleAttachCamera(cam, this);
-            Console->evaluate("focusCamera(\"orbitCamera\");");
-            sub_4053d4(cam);
-         }
-         return;
-      }
-   }
-   else
-   {
-      int i = nodeIndex;
-      TS::ShapeInstance::NodeInstance *n = obj594->getNode(i);   // was (ShapeNode *) obj594->getNode(i), a stand-in for NodeInstance (W-014)
-      n->animateThis((TS::ShapeInstance *)obj594);   // was sub_61ac10(n) (stand-in), 2026-12-04
-      base = *n->fpTransform;
-   }
-   rm.set(*(EulerF *)&aimVec, eyePos);
-   m_mul(rm, base, &t1);
-   m_mul(t1, xform, &xform2);
-   xform2.normalize();
-}
+// 0x431064 sub_431064: exact since 2026-12-05 (181st: no int local for the node index (retail reads the index before the instance)), moved to tank_p2c.cpp
 
 // 0x431414 (GUESS 0.2): the image flag at +0x224 is set while a point (the camera?) is within 1 unit (squared distance < 1.0) of the eye
 void Tank::sub_431414(ShapeHdr2 *o)

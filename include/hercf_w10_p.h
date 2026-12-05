@@ -27,7 +27,8 @@ struct HercA
    char  padcd4[0xcd8 - 0xcd4];
    float fCd8;                           // +0xcd8
    float fCdc;                           // +0xcdc
-   char  padce0[0xcf0 - 0xce0];
+   float fCe0;                           // +0xce0 (the sign of the turn: negative = turning left)
+   char  padce4[0xcf0 - 0xce4];
    float fCf0;                           // +0xcf0 (the time of the last mode change)
    char  padcf4[0xd1c - 0xcf4];
    TS::ShapeInstance::Thread *thread;    // +0xd1c
@@ -35,13 +36,26 @@ struct HercA
 // The 0x1c-byte block at Herc +0xc34 (Herc::sub_49f33c fills it from the animation thread, sub_49f3c8 restores it; packUpdate sends it whole).
 // Layout from the two functions: the three states packed in 12 bits, the thread's state, the time scale, then getStatus' outputs.
 // struct AnimBlock moved to herc_p.h (H-060, 2026-12-05: Herc::sub_49f33c returns it by value)
-struct DefV { char pad7c[0x7c]; float f7c; char pad80[4]; float f84; char pad88[0x18c - 0x88]; float f18c, f190, f194; };   // VehicleDef +0x84 (the dead zone of the turn input), +0x194 (a speed limit); herc_p.h holds them as padding
+// struct DefV moved to hercf_w9_p.h (hercfw13: sub_49e22c reads +0x198 too)
 struct TransV                            // a TS::Shape::Transition seen with its Transform: Quat16 fRotate at +0x14 (four shorts), fTranslate at +0x1c
 {
    char  pad00[0x10];
    float duration;                       // +0x10
    short qx, qy, qz, qw;                 // +0x14
    float tx, ty, tz;                     // +0x1c
+};
+// Views for sub_4a06f4 (the footprint / dust / sound effect of animation events). Offsets from the retail 1.000 decompilation (GUESS names 0.2).
+struct DefFp { char pad000[0x1a4]; int footprintTag; };   // VehicleDef +0x1a4 (the bitmap tag Footprints' constructor takes)
+struct ImgFp { char pad000[0x230]; int f230; };           // the HercImage record (+0x598) +0x230 (passed as DustManager::emit's never-read 4th stack argument)
+struct TerrV { char pad000[0x5ac]; Point3F origin; };     // SimTerrain +0x5ac (a Point3F added to the surface position; GUESS 0.2: the terrain's world offset)
+struct HercFp                                              // Herc +0x644 (the terrain), +0xce8 (a time), +0xd10 (the foot state: 0 or 1), +0xd18 (a dust kind, -1: none)
+{
+   char  pad000[0x644];
+   class SimTerrain *terrain;   // +0x644 (vehicle_p.h: the terrain object, found by a message when 0)
+   char  pad648[0xce8 - 0x648];
+   float tCe8;
+   char  padcec[0xd10 - 0xcec];
+   int   state, padd14, dustKind;
 };
 class HercF10;
 // 0x6c79b4: ten 24-byte records = two 12-byte slots each: a handler (called with this in eax) and two dwords of padding (zero in retail). Slot 0
@@ -62,6 +76,7 @@ public:
    int  sub_49f7d4();                    // 0x49f7d4 (GUESS 0.3: the state the speeds ask for)
    void sub_49f8b4(float *rate, int *next);   // 0x49f8b4 (GUESS 0.3: the walk state machine: the rate and the state to switch to)
    void anim_49fb54();                   // 0x49fb54 (GUESS 0.2: handler, slot 0 of state 0)
+   void anim_49fbfc();                   // 0x49fbfc (GUESS 0.2: handler, slot 0 of state 4; recursive)
    void anim_49fb8c();                   // 0x49fb8c (GUESS 0.2: handler, slot 0 of state 1)
    void anim_49fbc4();                   // 0x49fbc4 (GUESS 0.2: handler, slot 0 of state 7)
    void sub_4a06f4();                    // 0x4a06f4

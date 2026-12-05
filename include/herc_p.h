@@ -84,7 +84,8 @@ struct Navigator
    char   pade8[0x195 - 0xe8];
    char   flag195;                       // +0x195 (set to the same value navInit was given)
    void   sub_429e54(int a, int b);      // 0x429e54 (tank4 GUESS 0.2)
-   void   sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (aiManeuver_p.h / swapped aiManeuver_p23.cpp, GUESS 0.2: attach to a vehicle; was the free stand-in navInit(nav, v, a, b) in herc_p1/tank_p1, 2026-12-04)
+   void   sub_42a0f4(Vehicle *v, bool b, float x);   // 181st: x is a float (retail copies it as a dword into the +0x10 that 0x427d30 reads with fld; callers push VehicleDefinition +0x54, a float; aiManeuver_p23 strict SAME-SHAPE with float)
+     // 0x42a0f4 (aiManeuver_p.h / swapped aiManeuver_p23.cpp, GUESS 0.2: attach to a vehicle; was the free stand-in navInit(nav, v, a, b) in herc_p1/tank_p1, 2026-12-04)
    int    getManeuver() { return maneuver; }   // inline in retail (tank4 GUESS: sub_432cd8 reloads the navigator pointer for each)
    NavTarget *getTarget() { return target78; }
 };
@@ -197,6 +198,8 @@ public:
    void   placeAtDropPointCaller();      // 0x46cdc0 (vehicle_vm_p.h name; H-053/H-058)
    struct Peer1fc *getUnk1fc();          // 0x479ed4 (vehicle_p.h getUnk1fc, there int; H-058: a pointer to a vehicle-like object, view struct Peer1fc defined by the user)
    float  sub_471734();                  // 0x471734 (vehicle_p.h: veh7 GUESS 0.2, steps the smoothed level toward its goal; moved here from the subclass 2026-11-30)
+   void   sub_471f70(int part, Point3F *out, char shapeFrame);   // 0x471f70 (as vehicle_p.h, veh6: the position of a part; hercfw13 request, 181st)
+   void   sub_4721e4(int part, Box3F *out);   // 0x4721e4 (as vehicle_p.h, veh7 GUESS 0.3; hercfw13 request, 181st)
    void   sub_46ff84();                  // 0x46ff84 (as vehicle_p.h, veh8 GUESS 0.3: loads the $hudPref:: variables; was the free stand-in vehicleGhostInit(Vehicle*) in herc_p1/tank_p1, 2026-12-04)
    Vehicle();                            // 0x4670f8
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor

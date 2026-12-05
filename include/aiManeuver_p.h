@@ -280,7 +280,8 @@ public:
    Point2F goalXY() { return Point2F(goal.pos44.x, goal.pos44.y); }   // aiman10 GUESS: planar part of the point goal, returned by value (0x42d16c)
    void  sub_42d16c();                // 0x42d16c (GUESS 0.2; aiman7: declared only)
    void  sub_4260cc();                // 0x4260cc
-   void  sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (GUESS 0.2: attach to a vehicle, derive the limits from its definition)
+   void  sub_42a0f4(Vehicle *v, bool b, float x);   // 181st: was int x (strict SAME-SHAPE with float; callers push a float)
+     // 0x42a0f4 (GUESS 0.2: attach to a vehicle, derive the limits from its definition)
    void  sub_42a018();                // 0x42a018 (GUESS 0.2)
    bool  sub_428668(NavRay *a, void *b, bool c, void *d);   // 0x428668 (aiman4 GUESS: collision/probe test, 1740 B; aiman9: b is a NavHit * (the record it fills), d an optional NavRay * (world ray out); kept as void * so the mangled name stays that of aiManeuver_p21.cpp's call)
    bool  sub_427ca0(NavRay *a, void *b, float v, void *d);   // 0x427ca0 (GUESS 0.2)

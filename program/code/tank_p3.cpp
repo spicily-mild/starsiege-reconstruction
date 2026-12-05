@@ -231,6 +231,8 @@ void Tank::writePacketControlled(BitStream *stream)
 }
 
 // 0x436914 (vtable slot 74, retail name Tank::readPacketControlled): the reader of the packet above
+// 181st, at the stop rule (95.8%): retail moves each readInt result into edi before the fild store (`mov edi,eax / mov [esp],edi`);
+// ours stores eax. Tried: register int, two locals, unsigned, the local at the top, the flyer_vi4 operand order: no change.
 void Tank::readPacketControlled(BitStream *stream)
 {
    Vehicle::readPacketControlled(stream);

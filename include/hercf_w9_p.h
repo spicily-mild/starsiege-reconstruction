@@ -66,6 +66,24 @@ struct HercX
    char  pad314[0xcf0 - 0x314];
    float tCf0, tCf4;                     // +0xcf0, +0xcf4 (times: the last ghost correction; herc_p.h's unkCf4 is an int at 0xcf4)
 };
+// Herc data sub_49e22c reads (GUESS 0.2): the terrain object cached at +0x644, a flag byte at +0xc2c, the fall height at +0xce8 and the surface kind at +0xd18.
+struct HercT
+{
+   char  pad000[0x644];
+   class SimTerrain *terrain;           // +0x644 (vehicle_p.h: the terrain object, found by a message when 0)
+   char  pad648[0xc2c - 0x648];
+   char  c2c;                            // +0xc2c (a flag byte: nonzero stops the fall test)
+   char  padc2d[0xce4 - 0xc2d];
+   int   cE4;                            // +0xce4
+   float fallHeight;                     // +0xce8 (the height above the ground below)
+   char  padcec[0xd18 - 0xcec];
+   int   surfKind;                       // +0xd18 (the footstep/dust kind of the ground material, -1: none)
+};
+struct MatEntry { char pad00[0x3c]; int kind; char pad40[0x4c - 0x40]; };   // one 0x4c-byte record of the terrain's material table (kind at +0x3c)
+struct MatTable { char pad00[8]; int base; char pad0c[0x1c - 0xc]; MatEntry *entries; };       // +0x8 first index, +0x1c the array
+struct TerrLink { char pad00[0x14]; MatTable *tab14; };                                        // what terrain +0x580 points to: +0x14 the table owner
+struct TerrM { char pad000[0x580]; TerrLink **link; };                                         // SimTerrain +0x580 (a pointer to a pointer; GUESS 0.2)
+struct DefV { char pad7c[0x7c]; float f7c; char pad80[4]; float f84; char pad88[0x18c - 0x88]; float f18c, f190, f194, f198; };   // VehicleDef +0x84 (the dead zone of the turn input), +0x194 (a speed limit); herc_p.h holds them as padding
 struct CamAxis { void sub_4843b0(float a, float b); };   // 0x4843b0 (the name the swapped taggedClassESDestroyEvent.cpp defines; as tank_vj3.cpp)
 bool sub_49ded4(Herc *self, const SimEvent *ev);   // 0x49ded4 (the name herc_qa.cpp declares extern; Herc member in retail: the transform event, processEvent case 0x405)
 class HercF9 : public HercF8
@@ -76,6 +94,7 @@ public:
    HercX *xv() { return (HercX *)this; }
    void   sub_49cd10();                  // 0x49cd10 (GUESS 0.3: the Herc physics step, Tank twin sub_42e37c 0x42e37c)
    void   sub_49eb08();                  // 0x49eb08 (GUESS 0.3: per-update ghost blend step, sets the velocity/rate targets)
+   void   sub_49e22c();                  // 0x49e22c (GUESS 0.3: the ground test of a step: fall height, landing/falling state, ground material kind)
    void   sub_49e8c0();                  // 0x49e8c0 (GUESS 0.3: snap the ghost to the last received update)
 };
 #endif

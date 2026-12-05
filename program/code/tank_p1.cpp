@@ -106,6 +106,8 @@ void Tank::reset()
 }
 
 // 0x42ed88: default constructor (vehicle type -1)
+// 181st, at the stop rule (97.3%): retail takes the address of the EmptyMember at +0xb68 (`lea eax,[ebx+0xb68]`, no call) and ours emits
+// nothing. Tried on a header copy: the +0xb34 union as a plain TankRecorded, the ctor out of class, `{ this; }`, an array of one: none.
 Tank::Tank()
 {
    vehicleId = -1;
@@ -366,57 +368,14 @@ bool Tank::processEvent(const SimEvent *ev)
 }
 
 extern void vehicleBaseInit(Vehicle *v);                    // 0x468078 (Vehicle::initialize base part, GUESS 0.2)
-extern void navInit(Navigator *nav, Vehicle *v, bool a, float b);   // 0x42a0f4 (Navigator::sub_42a0f4, GUESS 0.2; KEPT as a stand-in 2026-12-04: the real member takes int x and the cast costs a register load, see herc_p1.cpp)
+// was extern void navInit(Navigator *nav, Vehicle *v, bool a, float b);   // 0x42a0f4 (Navigator::sub_42a0f4, GUESS 0.2; KEPT as a stand-in 2026-12-04: the real member takes int x and the cast costs a register load, see herc_p1.cpp)
 // was extern void __cdecl vehicleEvent(Vehicle *v, int kind, const char *a, const char *b);   // 0x47868c (vehicleEvent__executeScript), cdecl in retail   // (stand-in, 2026-12-04; now a CamAxis member / executeVehicleScript)
 const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (the real name and signature, vehicleOrders.h / vehicle_p1d.cpp; was the stand-in vehicleEvent, 2026-12-04)
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
 // was extern void vehicleGhostInit(Vehicle *v);   // 0x46ff84 (GUESS 0.2)   // (stand-in, now Vehicle::sub_46ff84, callers1b 2026-12-04)
 extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0 (GUESS 0.2)
 
-// 0x42f884 (vtable slot 67, retail name Vehicle::initialize / Tank::Vehicle_vfunc_67): the vehicle is in the world; set it up
-void Tank::initialize()
-{
-   type = 0x230200;
-   vehicleBaseInit(this);
-   if (nav)
-   {
-      bool b = !def->noSim && vehicleId != 0x1f && vehicleId != 0x20;
-      navInit(nav, this, b, def->unk54);
-      nav->flag195 = (b);
-   }
-   initShapeNodes();
-   unk4f0 = unk4f4 = unkC98 = unk500 = unk9b4 = 0.0f;
-   unkC8c = unk4f8 = 0.0f;
-   if (axisB)
-      ((CamAxis *)axisB)->sub_4843b0(0.0f, 0.25f);
-   if (axisA)
-      ((CamAxis *)axisA)->sub_4843b0(0.0f, 0.25f);
-   unkCa4 = 0;
-   unk504 = 0;
-   sub_432790();
-   lastStep = manager->getCurrentTime();
-   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
-   {
-      if (unk42c != -1)
-         vehicleServerInit(this);
-      sub_43579c();
-      executeVehicleScript(this, 2, (char **)(scriptA), idString);
-      executeVehicleScript(this, 2, (char **)(scriptB), idString);
-   }
-   else if (isFlagged())
-   {
-      SimObject *cam = manager->findObject("orbitCamera");
-      if (cam)
-         vehicleAttachCamera(cam, this);
-      sub_46ff84();
-   }
-   if (SimGame::get()->getManager(SimGame::SERVER) != manager)
-   {
-      sub_435478();
-      soundStart();
-   }
-   ready = true;
-}
+// 0x42f884 Tank::initialize moved to tank_p1g.cpp (181st: strict SAME-SHAPE by the setNavFlag inline and Navigator::sub_42a0f4(float))
 
 // 0x42fa44 (GUESS names 0.3): start the vehicle's looping sound when it has one and none is playing
 void Tank::soundStart()
@@ -712,6 +671,9 @@ bool Tank::processQuery(SimQuery *q)
 // was: extern void soundAnimRegister(SimObject *snd, Tank *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 
 // 0x43080c (vtable slot 66, retail name Vehicle::loadSoundAnimEvents; a start the function list misses): the same code as Herc's
+// 181st, at the stop rule (96.5%): retail compares the server manager with this->manager loaded into ecx and loads it again for
+// ActionCoordinator::find; ours keeps it in esi. Tried: getManager() in either or both places, a server-manager local, an ActionCoordinator
+// local, inline tests notServer(Tank *) / notServer(SimManager *): 96.0-96.6%. The Herc twin herc_p1.cpp has the same code and the same gap.
 void Tank::loadSoundAnimEvents()
 {
    if (flag2fd)
