@@ -1341,3 +1341,5 @@ recon/program/code/esDamage_vk1.cpp 46409c
 recon/program/code/simGui.cpp 4e2574
 recon/program/code/tutorialDelegate.cpp 54abe4 6e6e58
 recon/program/code/guiPersTags.cpp 4c598c 6ced48 PADEXT=3c
+recon/program/code/Weapon_p0.cpp 4943d0 6c7732
+recon/program/code/Weapon_p1b.cpp 495794 6c7744

@@ -437,10 +437,12 @@ recon/program/code/esBeamRenderImage_p6.cpp,esBeamRenderImage_p6.obj,0x493a98,0x
 recon/program/code/esBeamRenderImage_p8.cpp,esBeamRenderImage_p8.obj,0x493aa0,0x493d28,,,1
 recon/program/code/esBeamRenderImage_p14.cpp,esBeamRenderImage_p14.obj,0x494040,0x4940f0,0x6c7568,0x6c7658,1
 recon/program/code/helperSet_4942dc.cpp,helperSet_4942dc.obj,0x4942dc,0x4943d0,,,1
+recon/program/code/Weapon_p0.cpp,Weapon_p0.obj,0x4943d0,0x495328,0x6c7730,0x6c7744,1
 recon/program/code/Weapon_p3.cpp,Weapon_p3.obj,0x495328,0x495354,,,1
 recon/program/code/Weapon_p1a.cpp,Weapon_p1a.obj,0x495354,0x49545c,,,1
 recon/program/code/Weapon_p4.cpp,Weapon_p4.obj,0x495520,0x49557c,,,1
 recon/program/code/Weapon_p5.cpp,Weapon_p5.obj,0x495684,0x495794,,,1
+recon/program/code/Weapon_p1b.cpp,Weapon_p1b.obj,0x495794,0x495af0,0x6c7744,0x6c776c,1
 recon/program/code/Weapon_p2.cpp,Weapon_p2.obj,0x495b28,0x495c58,,,1
 recon/program/code/weaponArray_p6.cpp,weaponArray_p6.obj,0x495c58,0x495d88,,,1
 recon/program/code/Weapon_p6.cpp,Weapon_p6.obj,0x495f30,0x495f6c,,,1
