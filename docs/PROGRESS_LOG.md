@@ -7349,4 +7349,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - `tools/check_state --full` ALL CHECKS PASSED twice (1313, then 1314 lines): 1,983,340 -> 1,985,024 B (+1,684 B), 71.551%.
 - flyerw7 2026-12-05: Flyer parts p1 (0x43b290), p2 (0x43bb64, 0x43bc88), p3 (0x43bfec) exact; 0x43b53c 94.7% and 0x43c148 95.2% (-S) drafts p4/p5;
   six functions not worked
+- flyerw8 2026-12-05: Flyer 0x43bd18 exact (p2, swapped); 0x43cce8 84.6% and 0x43c410 62.8% drafts; 0x43c7d4, 0x43d068, 0x43d904 not worked
+- vehw8 2026-12-05: playOrderSound 0x4799f8 and readPacketControlled 0x4766cc drafted (vehicle_w8_p1/p2.cpp, same size as retail, not exact);
+  sub_470894 and explode not reached
 

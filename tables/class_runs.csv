@@ -350,3 +350,8 @@ turret_w7,0x443778-0x446370,"1 (91 requests, 9.8M read, 57k out)",10,6,0,0,4,8,r
 simCameraEasy_w7.cpp,0x40a1f8-0x40b26c,"1 (56 requests, 4.2M read, 44k out)",4,4,0,0,0,0,recon/notes/reports/easyw7_2026-12-05.md
 recon/program/code/simGuiHudAimRet_w7.cpp,0x51c474-0x51f820,"1 (77 requests, 8.3M read, 60k out)",4,0,0,0,4,"drawNavPoint rewrite (5256 B), register allocation of drawContacts/drawMarkers/loadMode",recon/notes/reports/aimretw7_2026-12-05.md
 recon/program/code/vehCustController_w7.cpp,0x4efa34-0x4f26d8,"vcustw7 2026-12-05 (99 requests, 13.7M read, 84k out)",2,0,0,1,1,0x4f26b4/0x4f26c0 statics not written,recon/notes/reports/vcustw7_2026-12-05.md
+flyer_w8,0x43b290-0x43e59c,"1 (86 requests, 7.4M read, 55k out)",3,1,0,0,2,5,recon/notes/reports/flyerw8_2026-12-05.md
+turret_w8,0x443778-0x446370,"1 (52 requests, 3.0M read, 27k out)",5,1,0,0,4,7,recon/notes/reports/turretw8_2026-12-05.md
+hercf_w8,0x49c82c-0x49d1fc,"1 (71 requests, 5.7M read, 49k out)",3,3,0,0,0,0x49cd10 0x49d620 0x49ded4 0x49e22c 0x49e6b4 0x49e8c0 0x49eb08 0x49f0b0-0x4a0e8c,recon/notes/reports/hercfw8_2026-12-05.md
+recon/program/code/guiCompList_w8.cpp,0x4e87c8-0x4ea9f8,"1 (60 requests, 6.2M read, 52k out)",2,0,0,0,2,1,recon/notes/reports/complistw8_2026-12-05.md
+"vehicle_w8_p1.cpp, vehicle_w8_p2.cpp","0x4799f8-0x479c2c, 0x4766cc-0x47766c","1 (83 requests, 8.2M read, 61k out)",2,0,0,0,2,2,recon/notes/reports/vehw8_2026-12-05.md

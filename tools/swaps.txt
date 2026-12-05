@@ -1362,3 +1362,9 @@ recon/program/code/turret_w7_p3.cpp 444100
 recon/program/code/turret_w7_p5.cpp 4453d8
 recon/program/code/turret_w7_p6.cpp 4461e0 6b9964
 recon/program/code/simCameraEasy_w7.cpp 40a1f8
+recon/program/code/flyer_w8_p2.cpp 43bd18
+recon/program/code/turret_w8_p2.cpp 445414
+recon/program/code/hercf_w8_p3.cpp 49c82c
+recon/program/code/hercf_w8_p2.cpp 49caf0
+recon/program/code/hercf_w8_p1.cpp 49d1b8
+recon/program/code/tank_w7_p3.cpp 42e15c

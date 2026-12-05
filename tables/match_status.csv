@@ -907,7 +907,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42df24,,class:Tank,8,matching,100.0,0,,integration-relink,0
 0x42df2c,,class:Tank,324,matching,100.0,0,,integration-relink,0
 0x42e070,,class:Tank,236,unstarted,,0,,,0
-0x42e15c,,class:Tank,544,unstarted,,0,,,0
+0x42e15c,,class:Tank,544,matching,100.0,0,,integration-relink,0
 0x42e37c,,class:Tank,1300,unstarted,,0,,,0
 0x42e890,,class:Tank,40,unstarted,,0,,,0
 0x42e8b8,,class:Tank,48,unstarted,,0,,,0
@@ -1169,7 +1169,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43b53c,,class:Flyer,1576,unstarted,,0,,,0
 0x43bb64,,class:Flyer,292,matching,100.0,0,,integration-relink,0
 0x43bc88,,class:Flyer,144,matching,100.0,0,,integration-relink,0
-0x43bd18,,class:Flyer,724,unstarted,,0,,,0
+0x43bd18,,class:Flyer,724,matching,100.0,0,,integration-relink,0
 0x43bfec,,class:Flyer,348,matching,100.0,0,,integration-relink,0
 0x43c148,,class:Flyer,644,unstarted,,0,,,0
 0x43c3cc,,class:Flyer,68,matching,100.0,0,,integration-relink,0
@@ -1279,7 +1279,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x444dd8,,class:Turret+HercPlugin,1484,unstarted,,0,,,0
 0x4453a4,,class:Turret+HercPlugin,52,matching,100.0,0,,integration-relink,0
 0x4453d8,,class:Turret+HercPlugin,60,matching,100.0,0,,integration-relink,0
-0x445414,,class:Turret+HercPlugin,108,unstarted,,0,,,0
+0x445414,,class:Turret+HercPlugin,108,matching,100.0,0,,integration-relink,0
 0x445480,,class:Turret+HercPlugin,352,unstarted,,0,,,0
 0x4455e0,,class:Turret+HercPlugin,896,unstarted,,0,,,0
 0x445960,,class:Turret+HercPlugin,248,matching,100.0,0,,integration-relink,0
@@ -2784,10 +2784,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49c588,,class:ESPluginInstance,12,matching,100.0,0,,integration-relink,0
 0x49c594,,class:ESPluginInstance,28,matching,100.0,0,,integration-relink,0
 0x49c5b0,,class:ESPluginInstance,636,unstarted,,0,,,0
-0x49c82c,,class:ESPluginInstance,708,unstarted,,0,,,0
-0x49caf0,,class:ESPluginInstance,544,unstarted,,0,,,0
+0x49c82c,,class:ESPluginInstance,708,matching,100.0,0,,integration-relink,0
+0x49caf0,,class:ESPluginInstance,544,matching,100.0,0,,integration-relink,0
 0x49cd10,,class:ESPluginInstance,1192,unstarted,,0,,,0
-0x49d1b8,,class:ESPluginInstance,68,unstarted,,0,,,0
+0x49d1b8,,class:ESPluginInstance,68,matching,100.0,0,,integration-relink,0
 0x49d1fc,,class:ESPluginInstance,1060,unstarted,,0,,,0
 0x49d620,,class:ESPluginInstance,2228,unstarted,,0,,,0
 0x49ded4,,class:ESPluginInstance,856,unstarted,,0,,,0

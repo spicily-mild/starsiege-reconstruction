@@ -2912,3 +2912,6 @@ addr,name,confidence,evidence
 0x4453d8,EditControl_g::selectionAdd,30,exact recon (recon/program/code/turret_w7_p5.cpp); guess from retail use
 0x4e87c8,SimGui::GuiCompList::buildSkinList,30,exact recon (recon/program/code/guiCompList_w7.cpp); guess from retail use
 0x4e8c84,SimGui::GuiCompList::addCell,20,"draft, not exact recon (recon/program/code/guiCompList_w7.cpp); guess from retail use"
+0x42e15c,W7Tank::setupFriction,30,exact recon (recon/program/code/tank_w7_p3.cpp); guess from retail use
+0x445414,EditControl_g::selectionRemove,30,exact recon (recon/program/code/turret_w8_p2.cpp); guess from retail use
+0x445fc8,Turret::loadFireAI,20,"draft, not exact recon (recon/program/code/turret_w8_p4.cpp); guess from retail use"

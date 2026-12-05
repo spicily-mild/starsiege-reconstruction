@@ -130,6 +130,7 @@ recon/program/code/aiManeuver_p49.cpp,aiManeuver_p49.obj,0x42d880,0x42d904,,,1
 recon/program/code/helperSet_42da08.cpp,helperSet_42da08.obj,0x42da08,0x42dafc,,,1
 recon/program/code/tank_w7_p0.cpp,tank_w7_p0.obj,0x42dafc,0x42df1c,,,1
 recon/program/code/tank_w7_p1.cpp,tank_w7_p1.obj,0x42df1c,0x42e070,,,1
+recon/program/code/tank_w7_p3.cpp,tank_w7_p3.obj,0x42e15c,0x42e37c,,,1
 recon/program/code/helperSet_42e960.cpp,helperSet_42e960.obj,0x42e960,0x42ea54,,,1
 recon/program/code/tank_p1a.cpp,tank_p1a.obj,0x42eed4,0x42f510,,,1
 recon/program/code/tank_p1g.cpp,tank_p1g.obj,0x42f510,0x42f884,,,1
@@ -197,6 +198,7 @@ recon/program/code/flyer_ub3.cpp,flyer_ub3.obj,0x43b204,0x43b290,,,1
 recon/program/code/flyer_w7_p1.cpp,flyer_w7_p1.obj,0x43b290,0x43b4f4,,,1
 recon/program/code/flyer_ub4.cpp,flyer_ub4.obj,0x43b4f4,0x43b53c,,,1
 recon/program/code/flyer_w7_p2.cpp,flyer_w7_p2.obj,0x43bb64,0x43bd18,,,1
+recon/program/code/flyer_w8_p2.cpp,flyer_w8_p2.obj,0x43bd18,0x43bfec,,,1
 recon/program/code/flyer_w7_p3.cpp,flyer_w7_p3.obj,0x43bfec,0x43c148,,,1
 recon/program/code/flyer_qb.cpp,flyer_qb.obj,0x43c3cc,0x43c410,,,1
 recon/program/code/flyer_vh3.cpp,flyer_vh3.obj,0x43d630,0x43d904,,,1
@@ -236,6 +238,7 @@ recon/program/code/turret_z2.cpp,turret_z2.obj,0x444c78,0x444da4,,,1
 recon/program/code/turret_p2a.cpp,turret_p2a.obj,0x444da4,0x444dd8,,,1
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
 recon/program/code/turret_w7_p5.cpp,turret_w7_p5.obj,0x4453d8,0x445414,,,1
+recon/program/code/turret_w8_p2.cpp,turret_w8_p2.obj,0x445414,0x445480,,,1
 recon/program/code/turret_x13.cpp,turret_x13.obj,0x445960,0x445a58,,,1
 recon/program/code/turret_x4.cpp,turret_x4.obj,0x445c2c,0x445c9c,,,1
 recon/program/code/turret_w7_p6.cpp,turret_w7_p6.obj,0x4461e0,0x446370,0x6b9964,0x6b9994,1
@@ -506,6 +509,9 @@ recon/program/code/herc_p1d.cpp,herc_p1d.obj,0x49be10,0x49be28,,,1
 recon/program/code/herc_p1e.cpp,herc_p1e.obj,0x49c148,0x49c2e0,,,1
 recon/program/code/herc_p1f.cpp,herc_p1f.obj,0x49c3d0,0x49c3ec,,,1
 recon/program/code/helperSet_49c4bc.cpp,helperSet_49c4bc.obj,0x49c4bc,0x49c5b0,,,2
+recon/program/code/hercf_w8_p3.cpp,hercf_w8_p3.obj,0x49c82c,0x49caf0,,,1
+recon/program/code/hercf_w8_p2.cpp,hercf_w8_p2.obj,0x49caf0,0x49cd10,,,1
+recon/program/code/hercf_w8_p1.cpp,hercf_w8_p1.obj,0x49d1b8,0x49d1fc,,,1
 recon/program/code/helperSet_49efbc.cpp,helperSet_49efbc.obj,0x49efbc,0x49f0b0,,,1
 recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1
