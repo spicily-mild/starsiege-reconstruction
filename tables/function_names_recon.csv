@@ -2915,3 +2915,4 @@ addr,name,confidence,evidence
 0x42e15c,W7Tank::setupFriction,30,exact recon (recon/program/code/tank_w7_p3.cpp); guess from retail use
 0x445414,EditControl_g::selectionRemove,30,exact recon (recon/program/code/turret_w8_p2.cpp); guess from retail use
 0x445fc8,Turret::loadFireAI,20,"draft, not exact recon (recon/program/code/turret_w8_p4.cpp); guess from retail use"
+0x470894,vehicleAimStep,30,exact recon (recon/program/code/vehicle_w9_p1.cpp); guess from retail use

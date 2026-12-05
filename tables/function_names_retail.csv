@@ -2034,7 +2034,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4701c4,84,,start:status,,0x47332c,gap [size 84/84],
 0x470218,652,Vehicle::vfunc_71,carried:vtable-slot,70,0x473380,vtable Vehicle#71 [same-size],Vehicle#71
 0x4704a4,1008,,,,0x47360c,gap [size 1008/1008],
-0x470894,2812,,,,0x4739fc,gap [size 2772/2812],
+0x470894,2772,,,,0x4739fc,gap [size 2772/2812],
+0x471368,40,,start:status,,,,
 0x471390,400,,,,0x4744d0,gap [size 440/400],
 0x471520,492,Vehicle::vfunc_60,carried:vtable-slot,70,0x474688,vtable Flyer#60 [same-strings],Vehicle#60
 0x47170c,40,,start:status,,,,

@@ -355,3 +355,5 @@ turret_w8,0x443778-0x446370,"1 (52 requests, 3.0M read, 27k out)",5,1,0,0,4,7,re
 hercf_w8,0x49c82c-0x49d1fc,"1 (71 requests, 5.7M read, 49k out)",3,3,0,0,0,0x49cd10 0x49d620 0x49ded4 0x49e22c 0x49e6b4 0x49e8c0 0x49eb08 0x49f0b0-0x4a0e8c,recon/notes/reports/hercfw8_2026-12-05.md
 recon/program/code/guiCompList_w8.cpp,0x4e87c8-0x4ea9f8,"1 (60 requests, 6.2M read, 52k out)",2,0,0,0,2,1,recon/notes/reports/complistw8_2026-12-05.md
 "vehicle_w8_p1.cpp, vehicle_w8_p2.cpp","0x4799f8-0x479c2c, 0x4766cc-0x47766c","1 (83 requests, 8.2M read, 61k out)",2,0,0,0,2,2,recon/notes/reports/vehw8_2026-12-05.md
+hercf_w9,0x49cd10-0x49efbc,"1 (85 requests, 7.2M read, 51k out)",3,2,0,0,1,0x49cd10 0x49d620 0x49e22c 0x49eb08,recon/notes/reports/hercfw9_2026-12-05.md
+vehicle_w9,0x470894-0x4738f4,"vehw9 2026-12-05 (79 requests, 9.0M read, 61k out)",2,1,0,0,1,"0x4728fc explode 82.4% -S (node transform copy, frame size)",recon/notes/reports/vehw9_2026-12-05.md

@@ -157,7 +157,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4060f4,,class:SimCameraOrbit,972,unstarted,,0,,,0
 0x4064c0,,class:SimCameraOrbit,68,matching,100.0,0,,integration-relink,0
 0x406504,,class:SimCameraOrbit,808,unstarted,,0,,,0
-0x40682c,,class:SimCameraOrbit,516,unstarted,,0,,,0
+0x40682c,,class:SimCameraOrbit,516,functional,,0,,functional.csv,0
 0x406a30,,class:SimCameraOrbit,60,matching,100.0,0,,integration-relink,0
 0x406a6c,,class:SimCameraOrbit,392,unstarted,,0,,,0
 0x406bf4,,class:SimCameraOrbit,204,unstarted,,0,,,0
@@ -1086,7 +1086,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x437f0c,Flyer::Vehicle_vfunc_67,class:Flyer,396,matching,100.0,0,,integration-relink,0
 0x438098,,class:Flyer,284,matching,100.0,0,,integration-relink,0
 0x4381b4,,class:Flyer,24,matching,100.0,0,,integration-relink,0
-0x4381cc,,class:Flyer,380,unstarted,,0,,,0
+0x4381cc,,class:Flyer,380,functional,,0,,functional.csv,0
 0x438348,Flyer::inspectWrite,class:Flyer,224,matching,100.0,0,,integration-relink,0
 0x438428,Flyer::onSimActionEvent,class:Flyer,676,unstarted,,0,,,0
 0x4386cc,Flyer::onSimMessageEvent,class:Flyer,24,matching,100.0,0,,integration-relink,0
@@ -1414,7 +1414,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x44bec8,,class:Projectile,256,matching,100.0,0,,integration-relink,0
 0x44bfc8,,class:Projectile,1564,unstarted,,0,,,0
 0x44c5e4,,class:Projectile,316,unstarted,,0,,,0
-0x44c720,,class:Projectile,284,unstarted,,0,,,0
+0x44c720,,class:Projectile,284,functional,,0,,functional.csv,0
 0x44c83c,Projectile::vfunc_60,class:Projectile,916,unstarted,,0,,,0
 0x44cbd0,Projectile::vfunc_61,class:Projectile,96,matching,100.0,0,,integration-relink,0
 0x44cc30,Projectile::processEvent,class:Projectile,48,matching,100.0,0,,integration-relink,0
@@ -1978,8 +1978,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4690fc,,class:Vehicle+VehicleCollisionImage,52,matching,100.0,0,,integration-relink,0
 0x469130,,class:Vehicle+VehicleCollisionImage,68,matching,100.0,0,,integration-relink,0
 0x469174,,class:Vehicle+VehicleCollisionImage,316,unstarted,,0,,,0
-0x4692b0,,class:Vehicle+VehicleCollisionImage,44,unstarted,,0,,,0
-0x4692dc,,class:Vehicle+VehicleCollisionImage,220,unstarted,,0,,,0
+0x4692b0,,class:Vehicle+VehicleCollisionImage,44,functional,,0,,functional.csv,0
+0x4692dc,,class:Vehicle+VehicleCollisionImage,220,functional,,0,,functional.csv,0
 0x4693b8,,class:Vehicle+VehicleCollisionImage,376,matching,100.0,0,,integration-relink,0
 0x469530,,class:Vehicle+VehicleCollisionImage,48,matching,100.0,0,,integration-relink,0
 0x469560,,class:Vehicle+VehicleCollisionImage,80,matching,100.0,0,,integration-relink,0
@@ -2034,7 +2034,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4701c4,,class:Vehicle+VehicleCollisionImage,84,unstarted,,0,,,0
 0x470218,Vehicle::vfunc_71,class:Vehicle+VehicleCollisionImage,652,unstarted,,0,,,0
 0x4704a4,,class:Vehicle+VehicleCollisionImage,1008,unstarted,,0,,,0
-0x470894,,class:Vehicle+VehicleCollisionImage,2812,unstarted,,0,,,0
+0x470894,,class:Vehicle+VehicleCollisionImage,2772,matching,100.0,0,,integration-relink,0
+0x471368,,class:Vehicle+VehicleCollisionImage,40,unstarted,,0,,,0
 0x471390,,class:Vehicle+VehicleCollisionImage,400,matching,100.0,0,,integration-relink,0
 0x471520,Vehicle::vfunc_60,class:Vehicle+VehicleCollisionImage,492,unstarted,,0,,,0
 0x47170c,,class:Vehicle+VehicleCollisionImage,40,matching,100.0,0,,integration-relink,0
@@ -2719,7 +2720,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49a170,WeaponArrayMountEvent::pack,class:WeaponArrayMountEvent,68,matching,100.0,0,,integration-relink,0
 0x49a1b4,,class:WeaponArrayMountEvent,48,matching,100.0,0,,integration-relink,0
 0x49a1e4,,class:WeaponArrayMountEvent,300,matching,100.0,0,,integration-relink,0
-0x49a310,,class:WeaponArrayMountEvent,736,unstarted,,0,,,0
+0x49a310,,class:WeaponArrayMountEvent,736,functional,,0,,functional.csv,0
 0x49a5f0,,class:WeaponArrayMountEvent,40,matching,100.0,0,,integration-relink,0
 0x49a618,,class:WeaponArrayMountEvent,88,matching,100.0,0,,integration-relink,0
 0x49a670,,class:WeaponArrayMountEvent,72,matching,100.0,0,,integration-relink,0
@@ -2758,7 +2759,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49b86c,,class:Herc,24,matching,100.0,0,,integration-relink,0
 0x49b884,,class:Herc,380,unstarted,,0,,,0
 0x49ba00,Herc::inspectWrite,class:Herc,224,matching,100.0,0,,integration-relink,0
-0x49bae0,,class:Herc,816,unstarted,,0,,,0
+0x49bae0,,class:Herc,816,functional,,0,,functional.csv,0
 0x49be10,,class:Herc,24,matching,100.0,0,,integration-relink,0
 0x49be28,Herc::getCollisionSphere,class:Herc,800,unstarted,,0,,,0
 0x49c148,Herc::processQuery,class:Herc,188,matching,100.0,0,,integration-relink,0
@@ -2790,9 +2791,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49d1b8,,class:ESPluginInstance,68,matching,100.0,0,,integration-relink,0
 0x49d1fc,,class:ESPluginInstance,1060,unstarted,,0,,,0
 0x49d620,,class:ESPluginInstance,2228,unstarted,,0,,,0
-0x49ded4,,class:ESPluginInstance,856,unstarted,,0,,,0
+0x49ded4,,class:ESPluginInstance,856,matching,100.0,0,,integration-relink,0
 0x49e22c,,class:ESPluginInstance,1160,unstarted,,0,,,0
-0x49e6b4,,class:ESPluginInstance,524,unstarted,,0,,,0
+0x49e6b4,,class:ESPluginInstance,524,matching,100.0,0,,integration-relink,0
 0x49e8c0,,class:ESPluginInstance,584,unstarted,,0,,,0
 0x49eb08,,class:ESPluginInstance,1204,unstarted,,0,,,0
 0x49efbc,,class:ESPluginInstance,8,matching,100.0,0,,integration-relink,0
@@ -2876,7 +2877,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4a2e60,Herc::Vehicle_vfunc_62,class:Herc,236,matching,100.0,0,,integration-relink,0
 0x4a2f4c,,class:Herc,1032,matching,100.0,0,,integration-relink,0
 0x4a3354,,class:Herc,108,matching,100.0,0,,integration-relink,0
-0x4a33c0,,class:Herc,128,unstarted,,0,,,0
+0x4a33c0,,class:Herc,128,functional,,0,,functional.csv,0
 0x4a3440,,class:Herc,8,matching,100.0,0,,integration-relink,0
 0x4a3448,,class:Herc,16,matching,100.0,0,,integration-relink,0
 0x4a3458,,class:Herc,24,matching,100.0,0,,integration-relink,0
@@ -5061,7 +5062,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4eebc4,,class:SimGui::GuiVehCustController,156,matching,100.0,0,,integration-relink,0
 0x4eec60,,class:SimGui::GuiVehCustController,268,matching,100.0,0,,integration-relink,0
 0x4eed6c,,class:SimGui::GuiVehCustController,72,matching,100.0,0,,integration-relink,0
-0x4eedb4,,class:SimGui::GuiVehCustController,696,unstarted,,0,,,0
+0x4eedb4,,class:SimGui::GuiVehCustController,696,functional,,0,,functional.csv,0
 0x4ef06c,,class:SimGui::GuiVehCustController,28,matching,100.0,0,,integration-relink,0
 0x4ef088,,class:SimGui::GuiVehCustController,28,matching,100.0,0,,integration-relink,0
 0x4ef0a4,,class:SimGui::GuiVehCustController,172,matching,100.0,0,,integration-relink,0
@@ -5071,7 +5072,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4ef3ac,,class:SimGui::GuiVehCustController,408,matching,100.0,0,,integration-relink,0
 0x4ef544,,class:SimGui::GuiVehCustController,180,matching,100.0,0,,integration-relink,0
 0x4ef5f8,,class:SimGui::GuiVehCustController,372,matching,100.0,0,,integration-relink,0
-0x4ef76c,,class:SimGui::GuiVehCustController,216,unstarted,,0,,,0
+0x4ef76c,,class:SimGui::GuiVehCustController,216,functional,,0,,functional.csv,0
 0x4ef844,,class:SimGui::GuiVehCustController,220,matching,100.0,0,,integration-relink,0
 0x4ef920,,class:SimGui::GuiVehCustController,276,unstarted,,0,,,0
 0x4efa34,,class:SimGui::GuiVehCustController,1872,unstarted,,0,,,0
@@ -5079,11 +5080,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4f0824,vehicleLab__selectVehicle,class:SimGui::GuiVehCustController,220,matching,100.0,0,,integration-relink,0
 0x4f0900,vehicleLab__setPanelVisible,class:SimGui::GuiVehCustController,216,matching,100.0,0,,integration-relink,0
 0x4f09d8,,class:SimGui::GuiVehCustController,20,matching,100.0,0,,integration-relink,0
-0x4f09ec,,class:SimGui::GuiVehCustController,52,unstarted,,0,,,0
-0x4f0a20,vehicleLab__determineVehicleFileExtension,class:SimGui::GuiVehCustController,76,unstarted,,0,,,0
+0x4f09ec,,class:SimGui::GuiVehCustController,52,functional,,0,,functional.csv,0
+0x4f0a20,vehicleLab__determineVehicleFileExtension,class:SimGui::GuiVehCustController,76,functional,,0,,functional.csv,0
 0x4f0a6c,vehicleLab__getVehicleFileNames,class:SimGui::GuiVehCustController,64,matching,100.0,0,,integration-relink,0
 0x4f0aac,vehicleLab__buildVehicleList,class:SimGui::GuiVehCustController,844,matching,100.0,0,,integration-relink,0
-0x4f0df8,vehicleLab__deleteCustomVehicle,class:SimGui::GuiVehCustController,348,unstarted,,0,,,0
+0x4f0df8,vehicleLab__deleteCustomVehicle,class:SimGui::GuiVehCustController,348,functional,,0,,functional.csv,0
 0x4f0f54,vehicleLab__initVehicleSave,class:SimGui::GuiVehCustController,176,matching,100.0,0,,integration-relink,0
 0x4f1004,vehicleLab__saveEditFieldFocus,class:SimGui::GuiVehCustController,188,matching,100.0,0,,integration-relink,0
 0x4f10c0,,class:SimGui::GuiVehCustController,32,matching,100.0,0,,integration-relink,0
@@ -6200,7 +6201,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x513db0,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,32,matching,100.0,0,,integration-relink,0
 0x513dd0,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,48,matching,100.0,0,,integration-relink,0
 0x513e00,SimGui::HudMtrCtrl::onRender,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,112,matching,100.0,0,,integration-relink,0
-0x513e70,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,192,unstarted,,0,,,0
+0x513e70,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,192,functional,,0,,functional.csv,0
 0x513f30,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,100,matching,100.0,0,,integration-relink,0
 0x513f94,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,476,matching,100.0,0,,integration-relink,0
 0x514170,,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,288,matching,100.0,0,,integration-relink,0

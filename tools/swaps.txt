@@ -1368,3 +1368,6 @@ recon/program/code/hercf_w8_p3.cpp 49c82c
 recon/program/code/hercf_w8_p2.cpp 49caf0
 recon/program/code/hercf_w8_p1.cpp 49d1b8
 recon/program/code/tank_w7_p3.cpp 42e15c
+recon/program/code/hercf_w9_p1.cpp 49e6b4
+recon/program/code/hercf_w9_p3.cpp 49ded4
+recon/program/code/vehicle_w9_p1.cpp 470894

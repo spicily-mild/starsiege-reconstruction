@@ -362,6 +362,7 @@ recon/program/code/vehicle_m3a.cpp,vehicle_m3a.obj,0x46f0ac,0x46f0c8,,,1
 recon/program/code/vehicle_m3b.cpp,vehicle_m3b.obj,0x46f10c,0x46f244,,,1
 recon/program/code/vehicle_m3c.cpp,vehicle_m3c.obj,0x46fb34,0x46fca4,,,1
 recon/program/code/vehicle_m3d.cpp,vehicle_m3d.obj,0x46fe20,0x4701c4,0x6c5e98,0x6c5fdc,1
+recon/program/code/vehicle_w9_p1.cpp,vehicle_w9_p1.obj,0x470894,0x471368,,,1
 recon/program/code/vehicle_m2d.cpp,vehicle_m2d.obj,0x471390,0x471520,,,1
 recon/program/code/vehicle_m2a.cpp,vehicle_m2a.obj,0x47170c,0x471854,,,1
 recon/program/code/vehicle_m2b.cpp,vehicle_m2b.obj,0x471ee4,0x471ef0,,,1
@@ -512,6 +513,8 @@ recon/program/code/helperSet_49c4bc.cpp,helperSet_49c4bc.obj,0x49c4bc,0x49c5b0,,
 recon/program/code/hercf_w8_p3.cpp,hercf_w8_p3.obj,0x49c82c,0x49caf0,,,1
 recon/program/code/hercf_w8_p2.cpp,hercf_w8_p2.obj,0x49caf0,0x49cd10,,,1
 recon/program/code/hercf_w8_p1.cpp,hercf_w8_p1.obj,0x49d1b8,0x49d1fc,,,1
+recon/program/code/hercf_w9_p3.cpp,hercf_w9_p3.obj,0x49ded4,0x49e22c,,,1
+recon/program/code/hercf_w9_p1.cpp,hercf_w9_p1.obj,0x49e6b4,0x49e8c0,,,1
 recon/program/code/helperSet_49efbc.cpp,helperSet_49efbc.obj,0x49efbc,0x49f0b0,,,1
 recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1
