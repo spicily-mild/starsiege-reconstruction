@@ -239,3 +239,7 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-04,wf_fe05d631-0e3,al:B,claude-sonnet-5-5,27170,11,5612,228594,21422,94,12,1.5,,,0 of 0,0,none,
 2026-12-04,wf_fe05d631-0e3,al:D,claude-sonnet-5-5,21390,4,2065,64219,15642,48,5,0.5,,,0 of 0,0,none,
 2026-12-04,wf_fe05d631-0e3,al:C,claude-sonnet-5-5,32406,19,9255,466842,26658,146,20,4.5,,,0 of 0,0,none,
+2026-12-04,wf_808196d5-80e,c137:fgrp,claude-sonnet-5-5,44594,15,14223,472253,38846,196,17,4.2,,,0 of 0,0,none,
+2026-12-04,wf_808196d5-80e,c137:glist,claude-sonnet-5-5,22019,3,2521,44399,16271,50,4,1.1,,,0 of 0,0,none,
+2026-12-04,wf_808196d5-80e,c137:slot,claude-sonnet-5-5,31626,12,6675,293772,25878,115,13,1.7,,,0 of 0,0,none,
+2026-12-04,wf_808196d5-80e,c137:trig,claude-sonnet-5-5,26163,6,4984,106508,26161,88,7,0.8,,,0 of 0,0,none,
