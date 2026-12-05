@@ -7223,3 +7223,27 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - Trap: a header copy beside a variant in `work/X/code/` is NOT used: bcc32 runs in the parent of `code/` and does not search the source
   file's folder; recon/include wins. Name the copy differently and include it as `"code/Name.h"` with the same include guard.
 - **C137 run (wf_808196d5-80e, 4 Sonnet agents, 124k):** **trigger 0x49545c exact** (c137_trig: `if (!w || (!flagE5 && usesCooldown && (!cooldownReady || !force))) return false;`, retail has no final return) -> added to Weapon_p1a.cpp; **getList 0x495af0 exact** (c137_glist: `out->ids[i]` indexing instead of a walking pointer) -> added to Weapon_p1b.cpp. fireGroup 0x49557c: case order 2, 0, 1 gives the control flow (76.1%, work file not changed yet: `recon/notes/reports/c137_fgrp_2026-12-04.md`); retail's registers only with dummy `mode = mode + 0;` uses (95.7%, not a 1999 form, rejected). SaveGame::loadSlotFile: SAME-SHAPE only with two no-code `this;` statements (C25 rank confirmed: this needs two more uses than slot), rejected as not a 1999 form; blockers row updated.
+
+## 2026-12-05 (173rd): plan review (wf_10244493-18d): the agent rule, the cost record and the Next list did not follow the change of 2026-12-03
+- Owner: "Review our plans. The workflow seems to be changing, just want to make sure we're doing it right." and, while the run was out,
+  "I like having multiple agents when appropriate, but I don't always know when thst is the case". Ultracode was on for the session (the
+  harness then asks for a workflow on every substantive task and says token cost is no constraint; no project file records that switch).
+- Run: five read-only reviewers (rules, yield, order, the 2026-12-02 decisions, run mechanics), each followed by a refuter. 10 agents,
+  Fable 5.2 by inheritance (the script named no model), 1,376,543 tokens, 8,609k units, 0 B by design. 38 findings: 6 confirmed, 31 partly
+  (figures corrected), 1 refuted. Report with the corrected figures: `recon/notes/reports/plan_review_2026-12-05.md`.
+- The work holds: 65.275% -> 71.371% (+169,096 B), every step gated; no line went in on an agent's word; a heading for each of the
+  147th-172nd; "stop adding" kept in this repo (9 scripts, 1 tool, no doc or skill since the decision).
+- Off: (1) the agent rule stands in at least eight places in two forms that exclude each other (`CLAUDE.md` and `RULES_HISTORY` still
+  hold the 2026-12-02 pause; his later words, "Lets do more swarm style runs" 12-03 13:52 and "Dont be afraid to do awave" 12-03 22:47
+  local, are in no rule file; "opt-in stands" in STATUS was the lead's wording). (2) `tables/swarm_runs.csv`: all 171 rows from
+  2026-12-03 on read 0 bytes, 151 "failed": for 165 a schema artefact; 11 runs (126 agents, 38.0M units) have no rows. Per agent unit the
+  part waves since 12-03 make 0.74 to 0.80 B per 1,000, the band of the paused waves (0.58, 1.14); whole files led by the lead,
+  probe-model-apply and small spelling rounds paid best; the two consoleCallbacks hold 29.9M units and 0 of 79,276 B. (3) 697,292 B of the
+  780,800 unstarted (89.3%) lie in ranges of class runs already recorded and no Next item owns them; Next 3 points at 20,448 B.
+  (4) stale figures in `blockers.csv`, `class_runs.csv` (stops at the 164th) and `WORK_PACKAGES` sections 2-3; "never push" in five places.
+  (5) three mnemonic listings of retail code are on the public `recon` branch since 8dbebbd (`program/tools_aiman13/b700.dis`,
+  `tools_we_vcc/cvs.txt`, `tools_aiman12/a890.txt`; checked: tracked, `git ls-remote` recon = b58dce0).
+- Tool: `scripts/swarm_cost.py` writes an empty gate and empty bytes_in/lines_in when a result has no `gate` / `swaps_lines` key (was
+  "failed" and 0). Check: `--dry` on wf_5c2bf810-f9a (a run with both keys) still fills its rows; this run's 10 rows are blank there.
+  The 165 artefact cells and the 11 missing runs are the 4a line of this session (repair AFTER this fix).
+- Put to the owner (STATUS questions 6-8): one agent rule in `CLAUDE.md`; the Next list rewritten to where the bytes are; the listings.
