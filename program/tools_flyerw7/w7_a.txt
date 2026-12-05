@@ -1,0 +1,130 @@
+// Reconstruction (flyerw7 run; Flyer, Starsiege-only; retail 1.000 0x43b290-0x43e59c). Names are GUESSES (see flyer_w7_p.h).
+#include "flyer_w7_p.h"
+#include "vehicle_m5.h"
+
+// 0x43b290 (GUESS 0.2: the health of the four pod parts sets the noise amounts vCA0 of the controls (0x43fa3c adds them) and the factor thrustCac)
+void Flyer::sub_43b290()
+{
+   float a, b, c, d;
+   if (podPart[0])
+      a = podPart[0]->health / podPart[0]->maxHealth;
+   else
+      a = 1.0f;
+   if (podPart[1])
+      b = podPart[1]->health / podPart[1]->maxHealth;
+   else
+      b = 1.0f;
+   if (podPart[2])
+      c = podPart[2]->health / podPart[2]->maxHealth;
+   else
+      c = 1.0f;
+   if (podPart[3])
+      d = podPart[3]->health / podPart[3]->maxHealth;
+   else
+      d = 1.0f;
+   vCA0.x = c * d - a * b;
+   if ((c < 0.1f && d < 0.1f) || (a < 0.1f && b < 0.1f))
+      vCA0.x = 5.0f * vCA0.x;
+   vCA0.y = a * c - b * d;
+   if ((a < 0.1f && c < 0.1f) || (b < 0.1f && d < 0.1f))
+      vCA0.y = 5.0f * vCA0.y;
+   thrustCac = (a + c + b + d) * 0.25f;
+   int n = 0;
+   if (c < 0.1f)
+      n++;
+   if (d < 0.1f)
+      n++;
+   if (a < 0.1f)
+      n++;
+   if (b < 0.1f)
+      n++;
+   if (n >= 1)
+      thrustCac = 0.5f * thrustCac;
+   if (n > 1)
+      thrustCac = thrustCac * 0.25f;
+   if (partD84) {
+      float f = partD84->health / partD84->maxHealth;
+      vCA0.z = 0.75f * vCA0.z + shakeRandom.getFloat(-f, f) * 0.25f * 0.25f;
+   }
+}
+
+// 0x43b53c (GUESS 0.2: when the number of pods whose part flag is set changes, builds the hull frame from three pod corners (mirrored half extents,
+// the flagged ones lifted by heightCb4): the normal of the triangle, a cross product with +y and a second one; stores them as frameCb8's rows and
+// inverts it (a transpose, as the HasScale bit is clear)). heightCb4 is taken once from the "body" node and its first object.
+void Flyer::sub_43b53c()
+{
+   if (partD88[0]) {
+      int i = 0;
+      int cnt = 0;
+      int sel;
+      int last;
+      FlyerPartRef **pp = partD88;
+      do {
+         if ((*pp)->hidden == 0)
+            sel = i;
+         else {
+            cnt++;
+            last = i;
+         }
+         i++;
+         pp++;
+      } while (i < 4);
+      if (cnt != 0 && cnt != podCountCb0) {
+         podCountCb0 = cnt;
+         flagC8c = 0;
+         if (heightCb4 < 0.1f) {
+            int idx = obj594->getShape().findNode("body");
+            TS::ShapeInstance::NodeInstance *n = obj594->getNode(idx);
+            TS::ObjectInstance *o = n->fObjectList[0];
+            Box3F box;
+            o->getBox(obj594, box);
+            heightCb4 = halfExtent.z + (box.fMin.z + n->fpTransform->p.z + ((TS::ShapeInstance::ShapeObjectInstance *)o)->fObject.fObjectOffset.z) + 1.0f;
+         }
+         if (cnt != 3)
+            sel = last;
+         int s1 = sel ^ 1;
+         int s2 = sel ^ 2;
+         Point3F a, b, c;
+         flyerMirror(&a, sel, &halfExtent);
+         if (partD88[sel]->hidden)
+            a.z = heightCb4 + a.z;
+         flyerMirror(&b, s1, &halfExtent);
+         if (partD88[s1]->hidden)
+            b.z = heightCb4 + b.z;
+         flyerMirror(&c, s2, &halfExtent);
+         if (partD88[s2]->hidden)
+            c.z = heightCb4 + c.z;
+         Point3F d1(a.x - b.x, a.y - b.y, a.z - b.z);
+         Point3F d2(b.x - c.x, b.y - c.y, b.z - c.z);
+         Point3F nrm;
+         m_cross(d1, d2, &nrm);
+         if (nrm.z < 0.0f) {
+            nrm.x = -1.0f * nrm.x;
+            nrm.y = -1.0f * nrm.y;
+            nrm.z = -1.0f * nrm.z;
+         }
+         float l = nrm.len();
+         float f = 1.0f / l;
+         nrm.x = f * nrm.x;
+         nrm.y = f * nrm.y;
+         nrm.z = f * nrm.z;
+         Point3F up(0.0f, 1.0f, 0.0f);
+         Point3F xv, yv;
+         m_cross(up, nrm, &xv);
+         l = xv.len();
+         f = 1.0f / l;
+         xv.x = f * xv.x;
+         xv.y = f * xv.y;
+         xv.z = f * xv.z;
+         m_cross(nrm, xv, &yv);
+         frameCb8.setRow(0, xv);
+         frameCb8.setRow(1, yv);
+         frameCb8.setRow(2, nrm);
+         frameCb8.inverse();
+         if (cnt == 4)
+            scaleCe0 = heightCb4;
+         else
+            scaleCe0 = 0.5f * heightCb4;
+      }
+   }
+}

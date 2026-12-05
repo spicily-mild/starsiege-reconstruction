@@ -1,0 +1,159 @@
+// Reconstruction (retail 1.000), Starsiege-only: vcustw7 run (2026-12-05), SimGui::GuiVehCustController, the functions the whole-file draft
+// vehCustController.cpp left unwritten or not matching: updatePanel 0x4efa34, the slot-51 handler 0x4f10e0 (vehicleLab__vehiclePanelInteractions)
+// and the file-level Inventory's static constructor/destructor 0x4f26b4/0x4f26c0. Bounds: the file is the one vehCustController.cpp decided (starts at the
+// constructor 0x4ee97c, ends with the Responder thunks before 0x4f27cc; its comment holds the evidence: _DATA 0x6d9098..0x6d9408); this file only adds
+// functions inside it, so it has no bounds of its own. Names are GUESSES (vehCust_w7_p.h, a copy of vehCustController_p.h with GuiButton's two members).
+#include "vehCust_w7_p.h"
+
+extern bool gFlag_74d85c;        // 0x74d85c (GUESS 0.1: the campaign flag, as PlayerManager.cpp)
+
+namespace SimGui
+{
+
+// 0x4efa34 (GUESS name): lays out and fills the buttons of the panel: one row per mount slot (tags 0x22538..), per weapon (0x22540..) and the
+// skin/name rows 0x22546..0x22549; the rows of slots that do not exist are hidden, the others stacked downwards by rowHeight + 15
+void GuiVehCustController::updatePanel()
+{
+   char name[80];
+   LabShapeQuery q;
+   char text[256];
+   char skin[256];
+   setUpdate();
+   Point2I cur(1, firstRowTop + 0x1a);
+   bool enabled = gFlag_74d85c || root->getContentControl()->getTag() != 0x186b3 || !factoryVehOnly;
+   int slotCount = vehicle ? vehicle->def->slotList.getCount() : 0;
+   int n = 1;
+   int i;
+   for (i = 0x22538; i <= 0x2253f; i++)
+   {
+      GuiButton *b = dynamic_cast<GuiButton *>(findControlWithTag(i));
+      if (b)
+      {
+         bool show = vehicle && i - 0x22538 < slotCount;
+         b->setVisible(show);
+         b->active = show && enabled;
+         b->position.x = cur.x;
+         b->position.y = cur.y;
+         if (show)
+            cur.y += rowHeight + 15;
+         if (vehicle && show)
+         {
+            PairB *slot = ((LabMounts *) vehicle)->at(i - 0x22538);
+            const char *s = SimTagDictionary::getString(manager, componentTypeShortId((MountRef **) slot));
+            if (s == 0)
+            {
+               const char *fmt = SimTagDictionary::getString(manager, 0x1fd2e);
+               sprintf(name, fmt, n++);
+               b->setText(name);
+            }
+            else
+               b->setText(s);
+            CompRec *comp = findComponent(slot->b);
+            const char *label = "none";
+            if (comp)
+               label = SimTagDictionary::getString(manager, comp->longNameTag);
+            b->setLabelText(label);
+            SlotDef *def = slot->slot;
+            if (def)
+            {
+               switch (def->maxSize)
+               {
+                  case 0: b->setKeyText("s"); break;
+                  case 1: b->setKeyText("m"); break;
+                  case 2: b->setKeyText("l"); break;
+                  case 3: b->setKeyText("x"); break;
+               }
+            }
+         }
+      }
+   }
+   LabWeapons *weapons = vehicle ? (LabWeapons *) vehicle->weapons : 0;
+   int weaponCount = weapons ? weapons->mounts.size() : 0;
+   for (i = 0x22540; i <= 0x22545; i++)
+   {
+      GuiButton *b = dynamic_cast<GuiButton *>(findControlWithTag(i));
+      if (b)
+      {
+         bool show = vehicle && i - 0x22540 < weaponCount;
+         b->setVisible(show);
+         b->active = show && enabled;
+         b->position.x = cur.x;
+         b->position.y = cur.y;
+         if (show)
+            cur.y += rowHeight + 15;
+         if (vehicle && show)
+         {
+            const char *label = "none";
+            Weapon *w = weapons->at(i - 0x22540);
+            if (w)
+            {
+               WeaponData *wd = findWeaponData(w->typeId);
+               if (wd)
+                  label = SimTagDictionary::getString(manager, wd->longNameTag);
+            }
+            b->setLabelText(label);
+            int k = i - 0x22540;
+            WeaponMount *m = k >= weapons->mounts.size() ? (WeaponMount *) 0 : &weapons->mounts[k];
+            switch (m->info->level)
+            {
+               case 0: b->setKeyText("s"); break;
+               case 1: b->setKeyText("m"); break;
+               case 2: b->setKeyText("l"); break;
+               case 3: b->setKeyText("x"); break;
+            }
+         }
+      }
+   }
+   GuiButton *b = dynamic_cast<GuiButton *>(findControlWithTag(0x22546));
+   if (b)
+   {
+      bool show = vehicle != 0;
+      b->setVisible(show);
+      b->active = show && enabled;
+      b->position.x = cur.x;
+      b->position.y = cur.y;
+      if (show)
+         cur.y += rowHeight + 15;
+      if (vehicle && show)
+      {
+         q.type = 0x494;
+         q.flag8 = 0;
+         q.unk10 = 0;
+         q.unk14 = 0;
+         vehicle->processQuery(&q);
+         ESShapeInstance *inst = q.inst;
+         if (inst->hasSkinTexture())
+         {
+            inst->getSkinName(skin);
+            if (strnicmp(skin, "skins\\", 6) == 0)
+               strcpy(text, skin + 6);
+            else
+               strcpy(text, skin);
+         }
+         else
+            strcpy(text, SimTagDictionary::getString(manager, 0x1fcbf));
+         b->setLabelText(text);
+      }
+   }
+   Control *c = findControlWithTag(0x22547);
+   b = dynamic_cast<GuiButton *>(c);
+   if (b)
+   {
+      bool show = vehicle != 0;
+      b->setVisible(show);
+      b->active = show && enabled;
+      b->position.x = cur.x;
+      b->position.y = cur.y;
+      if (show)
+         cur.y += rowHeight + 15;
+   }
+   b = dynamic_cast<GuiButton *>(findControlWithTag(0x22548));
+   if (b)
+      b->active = vehicle && enabled;
+   b = dynamic_cast<GuiButton *>(findControlWithTag(0x22549));
+   if (b)
+      b->active = true;
+   calculateVehicleStats();
+}
+
+};

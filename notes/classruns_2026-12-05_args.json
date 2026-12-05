@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "flyerw7",
+   "what": "Flyer (Starsiege-only vehicle class): the never-written functions 0x43b290, 0x43b53c, 0x43bb64, 0x43bc88, 0x43bd18, 0x43bfec, 0x43c148, 0x43c410, 0x43c7d4, 0x43cce8, 0x43d068, 0x43d904 (11,768 B; 0x43ceb4 has a draft in flyer_rc4.cpp)",
+   "range": "0x43b290-0x43e59c",
+   "limits": "0x43b290-0x43e59c",
+   "brief": "work/briefs/u_0x43b290/Flyer.md",
+   "header": "flyer_w7_p.h",
+   "stem": "flyer_w7",
+   "facts": "Swapped files lie INSIDE your limits (listed); they are not yours: write only the functions the facts call open. Swapped inside: flyer_ub4.cpp 0x43b4f4, flyer_qb.cpp 0x43c3cc, flyer_vh3.cpp 0x43d630. Work in address order, small first if one is too hard; 0x43d904 (3,224 B) last. Read first: recon/program/code/flyer_ub3.cpp (head comment names 0x43b290), flyer_ub.h, flyer_rc.h, flyer_uc.h, flyer_vh.h (member names), recon/include/vehicle_p.h. Tank and Herc (tank_p1.cpp, herc*.cpp) are siblings whose matched code may be a twin: sources.py first. Never edit vehicle_p.h or flyer headers: include them, put new declarations in your header, list requests.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "aimretw7",
+   "what": "SimGui::HudMtrAimReticle draw group: drawMarkers 0x51c474, drawContacts 0x51ca50, drawNavPoint 0x51d428, loadMode 0x51f69c (9,664 B). First drafts exist at 21.6/33.1/43.1/63.3% strict and were never iterated: rewrite from retail",
+   "range": "0x51c474-0x51f820",
+   "limits": "0x51c474-0x51f820",
+   "brief": "work/briefs/u_0x51c474/SimGui_HudMtrAimReticle.md",
+   "header": "aimRet_w7_p.h",
+   "stem": "simGuiHudAimRet_w7",
+   "facts": "Swapped files lie INSIDE your limits (listed); they are not yours: write only the functions the facts call open. Swapped inside: simGuiHudAimRet_p3.cpp 0x51f0e0. Leave targetBox 0x51e8b0 alone (model-first, blockers.csv). Drafts to read: recon/program/code/simGuiHudAimRet.cpp, simGuiHudAimRet_drawNavPoint.draft.cpp, simGuiHudMtr_va1.draft.cpp, simGuiHudMtr_va_aimret.h; header recon/include/simGuiHudAimRet.h. Keep the W-023 ESNavMarker stand-in (tables/workarounds.csv). Fork names via scripts/fork_names.py. 0x51b85c (3,096 B) before your limits is not yours.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "complistw7",
+   "what": "SimGui::GuiCompList: buildSkinList 0x4e87c8, addCell 0x4e8c84, the skins vfunc 68 0x4e9b0c (6,772 B, never written); onRenderCell 0x4e9374 has a draft only if time remains",
+   "range": "0x4e87c8-0x4ea9f8",
+   "limits": "0x4e87c8-0x4ea9f8",
+   "brief": "work/briefs/u_0x4e87c8/SimGui_GuiCompList.md",
+   "header": "guiCompList_w7_p.h",
+   "stem": "guiCompList_w7",
+   "facts": "Swapped files lie INSIDE your limits (listed); they are not yours: write only the functions the facts call open. Swapped inside: 0x4e9350, 0x4e99d8-0x4e9aac (GuiCompList parts, grep tools/swaps.txt). The layout is in recon/include/guiCompList_p.h (include it, never edit; requests for changes). The file tail 0x4ea9f8-0x4eab3c (Vector<Component*> instances, thunks) is not yours.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "tankw7",
+   "what": "Tank hull-collision chain: finish the draft 0x42dafc (tank_vj1.cpp) and write 0x42df20, 0x42df24, 0x42e070, 0x42e15c, 0x42e37c (about 3,500 B, float code, one chain of callers); then 0x42e890-0x42e960 small functions if time remains",
+   "range": "0x42dafc-0x42e960",
+   "limits": "0x42dafc-0x42e960",
+   "brief": "work/briefs/u_0x42dafc/Tank.md",
+   "header": "tank_w7_p.h",
+   "stem": "tank_w7",
+   "facts": "Tribes tank.cpp is a different (Tribes) Tank; use it only as a structural hint. Read first: recon/program/code/tank_vj1.cpp (draft 0x42dafc), tank_p1.cpp, recon/include/tank_p.h and vehicle_p.h (include, never edit). helperSet_42da08.cpp and aiManeuver.cpp mention 0x42dafc as callers. Steering block 0x4338c8 etc. is NOT yours (blocked on the turn-rate inline).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "turretw7",
+   "what": "Turret middle (HercPlugin-adjacent Starsiege Turret): onSimMessageEvent 0x443778, onSimDamageEvent 0x443814, 0x443bb4, inspectRead 0x444100, inspectWrite 0x444358, packUpdate 0x444538, unpackUpdate 0x444824, tick 0x444dd8, 0x4453d8, 0x445480, 0x4455e0, 0x445a58, 0x445c9c, loadFireAI 0x445fc8, 0x4461e0 (about 8,900 B); read/write 0x443cc8/0x443ee0 have drafts",
+   "range": "0x443778-0x446370",
+   "limits": "0x443778-0x446370",
+   "brief": "work/briefs/u_0x443778/Turret.md",
+   "header": "turret_w7_p.h",
+   "stem": "turret_w7",
+   "facts": "Swapped files lie INSIDE your limits (listed); they are not yours: write only the functions the facts call open. Swapped inside: turret_p5b.cpp 0x443a24.., turret_z2.cpp 0x444c78 and others (grep -i turret tools/swaps.txt). Tribes turret.cpp is a different class: structural hint only. Read first: recon/program/code/turret_z1.cpp, turret_x11.cpp, turret_p2a.cpp, turret_q.h, turret_wb.h, turret_wc.h. Several functions touch the shared string pool: a merged part or a later whole file; prove functions exact first. Herc/Tank pack/unpack drafts are models for 0x444538/0x444824. Order: small ones first, then inspect/pack/unpack, tick last.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "vcustw7",
+   "what": "SimGui::GuiVehCustController: updatePanel 0x4efa34 and the slot-51 message handler 0x4f10e0 (vehiclePanelInterface), plus the statics 0x4f26b4/0x4f26c0 (5,264 B, never written)",
+   "range": "0x4ef920-0x4f26d8",
+   "limits": "0x4ef920-0x4f26d8",
+   "brief": "work/briefs/u_0x4efa34/SimGui_GuiVehCustController.md",
+   "header": "vehCust_w7_p.h",
+   "stem": "vehCustController_w7",
+   "facts": "Swapped files lie INSIDE your limits (listed); they are not yours: write only the functions the facts call open. Many swapped parts inside (grep vehCustController tools/swaps.txt). Layout and declarations: recon/include/vehCustController_p.h (include, never edit). Drafts of the neighbours in recon/program/code/vehCustController.cpp and vehCustController_q4.cpp. Do not rewrite calculateVehicleStats 0x4f0184 or other drafts.",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "easyw7",
+   "what": "SimCameraEasy tickMode23 0x40a51c and tickMode1 0x40a9c0 (3,408 B, declared in simCameraEasy_p.h, no body); 0x40a1f8 (796 B) if time remains",
+   "range": "0x40a1f8-0x40b26c",
+   "limits": "0x40a1f8-0x40b26c",
+   "brief": "work/briefs/u_0x40a51c/SimCameraEasy.md",
+   "header": "simCameraEasy_w7_p.h",
+   "stem": "simCameraEasy_w7",
+   "facts": "Read first: recon/include/simCameraEasy_p.h (include, never edit), recon/program/code/simCameraEasy.cpp and simCameraEasy_p7.cpp (matched tickMode0/tickMode4 neighbours: their frame temporaries are the known risk), simCameraEasy_x3.cpp (swapped 0x40a1cc).",
+   "lib": "program",
+   "cap": 60
+  }
+ ]
+}

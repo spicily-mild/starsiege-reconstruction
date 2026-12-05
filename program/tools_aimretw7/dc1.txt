@@ -1,0 +1,11 @@
+@@ old
+   struct AimFlags { unsigned nameOn : 1; unsigned markOn : 1; } fl = { 1, 1 };
+@@ A
+   struct AimFlags { unsigned nameOn : 1; unsigned markOn : 1; } fl;
+   fl.nameOn = 1; fl.markOn = 1;
+@@ B
+   struct AimFlags { unsigned char nameOn : 1; unsigned char markOn : 1; } fl;
+   fl.nameOn = 1; fl.markOn = 1;
+@@ C
+   struct AimFlags { unsigned nameOn : 1; unsigned markOn : 1; } fl;
+   *(char *)&fl = 3;

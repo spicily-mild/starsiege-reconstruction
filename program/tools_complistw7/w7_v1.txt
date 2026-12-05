@@ -1,0 +1,67 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiCompList functions 0x4e87c8-0x4e9b0c+ (buildSkinList, addCell, vfunc 68).
+// Bounds (evidence): the file is guiCompList.cpp (constructor 0x4e80bc ... Vector<Component *> instances 0x4ea9f8-0x4eab34, see its first comment);
+// this part is the middle run 0x4e87c8-0x4ea9f8. Names are GUESSES (guiCompList_p.h). Data: literals 0x6d87c3-0x6d88e7.
+#include "guiCompList_w7_p.h"
+
+namespace SimGui
+{
+
+// 0x4e87c8 (GUESS 0.3): the skin list of a vehicle: cell 0 is the vehicle's own skin, then every skins\<shape>_*.bmp of the same size and
+// depth; returns the index of the cell that is the current skin
+int GuiCompList::buildSkinList()
+{
+   skinMode = true;
+   int current = 0;
+   Component *c = new Component;
+   SkinShapeQuery q;
+   vehicle->processQuery(&q);
+   char base[256];
+   char full[256];
+   ESShapeInstance *shape = q.shape;
+   shape->getSkinNameBase(base);
+   shape->getSkinName(full);
+   c->small = SimResource::loadByName(manager, base, true);
+   if (!(bool) c->small)
+      c->small = SimResource::loadByName(manager, "no_weapon_l.bmp", true);
+   c->large = SimResource::loadByName(manager, base, true);
+   if (!(bool) c->large)
+      c->large = SimResource::loadByName(manager, "no_weapon_l.bmp", true);
+   GFXBitmap *ref = c->small;
+   components.push_back(c);
+   char pattern[128];
+   sprintf(pattern, "skins\\%s_*.bmp", vehicle->def->field14);
+   WIN32_FIND_DATA fd;
+   HANDLE h = FindFirstFile(pattern, &fd);
+   if (h != INVALID_HANDLE_VALUE)
+   {
+      do
+      {
+         char path[256];
+         sprintf(path, "skins\\%s", fd.cFileName);
+         Resource<GFXBitmap> bmp = SimResource::loadByName(manager, path, true);
+         if ((bool) bmp && bmp->bitDepth == 8 && bmp->width <= ref->width && bmp->height <= ref->height)
+         {
+            bmp->paletteIndex = 8;
+            c = new Component;
+            c->name = stringTable.insert(fd.cFileName, true);
+            c->small = bmp;
+            c->large = bmp;
+            if (stricmp(full, fd.cFileName) == 0)
+               current = components.size();
+            components.push_back(c);
+         }
+      } while (FindNextFile(h, &fd));
+   }
+   numCells = components.size();
+   if (numCells < 0)
+      numCells = 0;
+   if (numCells <= selected)
+      selected = -1;
+   if (horizontal == 0)
+      extent.y = cellSize.y * numCells;
+   else
+      extent.x = cellSize.x * numCells;
+   return current;
+}
+
+};

@@ -1,0 +1,27 @@
+@@ old
+   if (manager)
+   {
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+@@ A
+   ResourceManager *rm;
+   if (manager)
+   {
+      rm = SimResource::get(manager);
+      if (rm)
+      {
+@@ B
+   if (manager)
+   {
+      ResourceManager *rm = SimResource::get(manager);
+      int i;
+      if (rm)
+      {
+@@ C
+   if (manager)
+   {
+      ResourceManager *rm = SimResource::get(manager);
+      AimMode &md = mode[m];
+      if (rm)
+      {

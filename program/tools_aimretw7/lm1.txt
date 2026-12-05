@@ -1,0 +1,16 @@
+@@ old
+         const char *name = SimTagDictionary::getString(manager, mode[m].tagA);
+         mode[m].arrA = rm->load(name, true);
+@@ A
+         const char *name = SimTagDictionary::getString(manager, mode[m].tagA);
+         ResourceObject *ro = rm->load(name, true);
+         mode[m].arrA = ro;
+@@ B
+         const char *name = SimTagDictionary::getString(manager, mode[m].tagA);
+         Resource<GFXBitmapArray> &ra = mode[m].arrA;
+         ra = rm->load(name, true);
+@@ C
+         ResourceObject *ro;
+         const char *name = SimTagDictionary::getString(manager, mode[m].tagA);
+         ro = rm->load(name, true);
+         mode[m].arrA = ro;

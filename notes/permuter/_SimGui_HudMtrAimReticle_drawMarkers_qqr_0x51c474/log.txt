@@ -1,6 +1,16 @@
-start _SimGui_HudMtrAimReticle_drawMarkers_qqr_0x51c474: exact False, same size False, -S 98.9%, raw 96.1%
-round 1: 65 candidates
-  better: swap_decls  exact False same size True -S 99.5 raw 94.7
-round 2: 192 candidates
-round 3: 193 candidates
-best: swap_decls -> exact False same size True -S 99.5 raw 94.7 (start -S 98.9 raw 96.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudMtrAimReticle_drawMarkers_qqr_0x51c474/best.cpp.txt
+start _SimGui_HudMtrAimReticle_drawMarkers_qqr_0x51c474: exact False, same size False, -S 85.4%, raw 42.3%
+round 1: 77 candidates
+  better: swap_decls  exact False same size False -S 85.4 raw 42.8
+  better: hoist_decl  exact False same size False -S 85.5 raw 42.4
+  better: hoist_decl  exact False same size False -S 85.6 raw 42.0
+  better: compound  exact False same size False -S 85.6 raw 42.3
+round 2: 226 candidates
+  better: compound+swap_decls  exact False same size False -S 85.6 raw 42.8
+  better: compound+hoist_decl  exact False same size False -S 85.7 raw 42.4
+  better: compound+hoist_decl  exact False same size False -S 85.9 raw 42.0
+  better: compound+compound  exact False same size False -S 85.9 raw 42.3
+round 3: 223 candidates
+  better: compound+compound+swap_decls  exact False same size False -S 85.9 raw 42.8
+  better: compound+compound+hoist_decl  exact False same size False -S 86.0 raw 42.4
+  better: compound+compound+hoist_decl  exact False same size False -S 86.1 raw 42.0
+  better: compound+compound+compound  exact False same size False -S 86.1 raw 42.3

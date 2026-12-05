@@ -1,0 +1,11 @@
+start _Flyer_sub_43b53c_qqrv_0x43b53c: exact False, same size False, -S 94.7%, raw 59.8%
+round 1: 66 candidates
+  better: hoist_decl  exact False same size False -S 95.0 raw 60.5
+  better: hoist_decl  exact False same size False -S 95.0 raw 63.8
+  better: reverse_if  exact False same size False -S 95.4 raw 60.3
+round 2: 204 candidates
+  better: reverse_if+hoist_decl  exact False same size False -S 95.8 raw 61.2
+  better: reverse_if+hoist_decl  exact False same size False -S 95.8 raw 64.3
+round 3: 209 candidates
+  better: reverse_if+hoist_decl+hoist_decl  exact False same size False -S 95.8 raw 64.5
+best: reverse_if+hoist_decl+hoist_decl -> exact False same size False -S 95.8 raw 64.5 (start -S 94.7 raw 59.8); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Flyer_sub_43b53c_qqrv_0x43b53c/best.cpp.txt

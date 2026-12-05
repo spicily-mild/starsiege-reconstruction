@@ -1,0 +1,115 @@
+// Reconstruction (flyerw7 run, part b; Flyer, Starsiege-only; retail 1.000 0x43bb64-0x43c3cc). Names are GUESSES (see flyer_w7_p.h).
+// Twin: Tank::sub_43337c (tank_vj2.cpp), the ghost's motion step.
+#include "code/flyer_w7_p.h"
+#include "simGame.h"
+#include "PlayerManager_p.h"
+
+extern void vehicleServerInit(Vehicle *v);                  // 0x46cdc0 (as flyer_rb4.cpp)
+
+// 0x43bb64 (GUESS 0.2: the ghost step of a controlled Flyer: pick the model by the control flag, run the thread helpers, then either reset the controls or
+// pass the three axes on (0x43c410) and move (0x43c148))
+void Flyer::sub_43bb64()
+{
+   float elapsed = watchA.getElapsed();
+   if (flagC41)
+      sub_43d068();
+   else
+      sub_43cce8();
+   sub_43b204();
+   sub_43b290();
+   if (mode == 0 && elapsed < 2.0f) {
+      if (!(flagC68 | flag2fd) && !flagD5c) {
+         float a = -((hs43b0a0::HsAxis *)axisE)->get();
+         float b = -((hs43b0a0::HsAxis *)axisF)->get();
+         float c = ((hs43b0a0::HsAxis *)axisA)->get();
+         sub_43c410(a, b, c);
+      }
+      sub_43c148();
+   } else
+      resetControls();
+   if (isFlagged())
+      unk504 = m_sqrtf(lVelocity.x * lVelocity.x + lVelocity.y * lVelocity.y);
+   sub_43b24c();
+   sub_437a50();
+}
+
+// 0x43bc88 (GUESS 0.2: the ghost step of an uncontrolled Flyer: move only while the mission runs, in the first two seconds, or when playing a recording)
+void Flyer::sub_43bc88()
+{
+   bool late = watchA.getElapsed() > 2.0f;
+   if (flagC41)
+      sub_43d068();
+   else
+      sub_43cce8();
+   sub_43b204();
+   if ((mode == 0 && !late && missionStarted && !unk6c5b04) || SimGame::isPlayback)
+      sub_43c148();
+   else
+      resetControls();
+   sub_43b24c();
+   sub_437a50();
+}
+
+// 0x43bfec (GUESS 0.2: the server's motion step: gravity unless a force of kind 1 holds the vehicle, integrate, put the vehicle there by stepPosition,
+// clear the velocity when it came to rest, and send it back to its drop point when it left the +-22000 m world)
+void Flyer::sub_43bfec()
+{
+   setTimeSlice(stepDelta);
+   updateLinearVelocity();
+   if (!isForceActive(1))
+      lVelocity.z = lVelocity.z - 9.8f * stepDelta;
+   updatePosition(lVelocity, &xform);
+   updateRotation(&xform);
+   flagD5c = 0;
+   stepPosition(xform, 5.0f, 0.1f);
+   xform = getTransform();
+   flagC8c = isAtRest();
+   if (flagC8c) {
+      lVelocity.set(0, 0, 0);
+      flagD68 = 0;
+   }
+   if (xform.p.x < -22000.0f || xform.p.x > 22000.0f || xform.p.y < -22000.0f || xform.p.y > 22000.0f) {
+      unk42c = -2;
+      vehicleServerInit(this);
+   }
+}
+
+// the clamp as an inline function of the file (retail copies both arguments into temporaries)
+static inline float clampSym(float v, float lim)
+{
+   if (v < lim) {
+      return (-lim >= v) ? -lim : v;
+   }
+   return lim;
+}
+
+// 0x43c148 (GUESS 0.2: the ghost's motion step: integrate, put the vehicle there (or post message event 1 while inStepC88), then ease the two aim angles
+// aimVec.x and aimVec.z towards the targets tgtC6c / tgtC70 at the rates v74 and clamp them to the limits v450)
+void Flyer::sub_43c148()
+{
+   setTimeSlice(stepDelta);
+   updateMovement(&xform);
+   if (inStepC88) {
+      SimMessageEvent *ev = new SimMessageEvent;
+      ev->message = 1;
+      postCurrentEvent(ev);
+   } else
+      setPosition(xform, true);
+   if (flags5d8.test(1)) {
+      bool b = isFlag10() || flag2fd;
+      if (!b)
+         return;
+   }
+   aimVec.x = stepDelta * v74.x + aimVec.x;
+   if ((v74.x > 0.0f && aimVec.x >= tgtC6c) || (v74.x < 0.0f && aimVec.x <= tgtC6c)) {
+      aimVec.x = tgtC6c;
+      v74.x = 0;
+   }
+   aimVec.x = clampSym(aimVec.x, v450.x);
+   aimVec.z = stepDelta * v74.y + aimVec.z;
+   if ((v74.y > 0.0f && aimVec.z >= tgtC70) || (v74.y < 0.0f && aimVec.z <= tgtC70)) {
+      aimVec.z = tgtC70;
+      v74.y = 0;
+   }
+   aimVec.z = clampSym(aimVec.z, v450.z);
+}
