@@ -362,3 +362,5 @@ recon/program/code/simGuiPauseCtrl.cpp,0x506e34-0x506f34,"1 (38 requests, 1.9M r
 taggedClassESPalette.cpp,0x4bd928-0x4bdadc,"1 (18 requests, 0.7M read, 15k out)",1,0,0,1,0,0,recon/notes/reports/taggedclasse2_2026-12-05.md
 hercf_w11,0x4a0b7c-0x4a11ec,"1 (25 requests, 1.2M read, 21k out)",8,8,0,0,0,0x4a11ec 0x4a1624,recon/notes/reports/hercfw11_2026-12-05.md
 recon/program/code/theTeamDelegate.cpp,0x54aa48-0x54abe4,"1 (14 requests, 0.5M read, 7k out)",4,4,0,0,0,0,recon/notes/reports/teamdelegate_2026-12-05.md
+hercf_w9,0x49cd10-0x49d1b8,"2 (74 requests, 7.6M read, 46k out)",2,1,0,0,1,0x49d620 0x49e22c 0x49eb08,recon/notes/reports/hercfw12_2026-12-05.md
+hercf_w10,0x4a02c4-0x4a06f4,"2 (74 requests, 7.6M read, 46k out)",1,1,0,0,0,0x49fbfc 0x4a06f4,recon/notes/reports/hercfw12_2026-12-05.md

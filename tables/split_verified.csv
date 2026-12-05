@@ -513,6 +513,7 @@ recon/program/code/herc_p1f.cpp,herc_p1f.obj,0x49c3d0,0x49c3ec,,,1
 recon/program/code/helperSet_49c4bc.cpp,helperSet_49c4bc.obj,0x49c4bc,0x49c5b0,,,2
 recon/program/code/hercf_w8_p3.cpp,hercf_w8_p3.obj,0x49c82c,0x49caf0,,,1
 recon/program/code/hercf_w8_p2.cpp,hercf_w8_p2.obj,0x49caf0,0x49cd10,,,1
+recon/program/code/hercf_w9_p5.cpp,hercf_w9_p5.obj,0x49cd10,0x49d1b8,,,1
 recon/program/code/hercf_w8_p1.cpp,hercf_w8_p1.obj,0x49d1b8,0x49d1fc,,,1
 recon/program/code/hercf_w9_p3.cpp,hercf_w9_p3.obj,0x49ded4,0x49e22c,,,1
 recon/program/code/hercf_w9_p1.cpp,hercf_w9_p1.obj,0x49e6b4,0x49e8c0,,,1
@@ -521,6 +522,7 @@ recon/program/code/hercf_w10_p1.cpp,hercf_w10_p1.obj,0x49f0b0,0x49f1b8,,,1
 recon/program/code/hercf_w10_p4.cpp,hercf_w10_p4.obj,0x49f33c,0x49f3c8,,,1
 recon/program/code/hercf_w10_p3.cpp,hercf_w10_p3.obj,0x49f3c8,0x49f438,,,1
 recon/program/code/hercf_w10_p2.cpp,hercf_w10_p2.obj,0x49f520,0x49fbfc,,,1
+recon/program/code/hercf_w10_p5.cpp,hercf_w10_p5.obj,0x4a02c4,0x4a06f4,,,1
 recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,,1
 recon/program/code/hercf_w11_p1.cpp,hercf_w11_p1.obj,0x4a0b7c,0x4a11ec,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1

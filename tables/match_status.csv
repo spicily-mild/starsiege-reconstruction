@@ -2787,7 +2787,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49c5b0,,class:ESPluginInstance,636,unstarted,,0,,,0
 0x49c82c,,class:ESPluginInstance,708,matching,100.0,0,,integration-relink,0
 0x49caf0,,class:ESPluginInstance,544,matching,100.0,0,,integration-relink,0
-0x49cd10,,class:ESPluginInstance,1192,unstarted,,0,,,0
+0x49cd10,,class:ESPluginInstance,1192,matching,100.0,0,,integration-relink,0
 0x49d1b8,,class:ESPluginInstance,68,matching,100.0,0,,integration-relink,0
 0x49d1fc,,class:ESPluginInstance,1060,unstarted,,0,,,0
 0x49d620,,class:ESPluginInstance,2228,unstarted,,0,,,0
@@ -2823,7 +2823,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49fbc4,,class:ESPluginInstance,56,matching,100.0,0,,integration-relink,0
 0x49fbfc,,class:ESPluginInstance,692,unstarted,,0,,,0
 0x49feb0,,class:ESPluginInstance,1044,unstarted,,0,,,0
-0x4a02c4,,class:ESPluginInstance,1072,unstarted,,0,,,0
+0x4a02c4,,class:ESPluginInstance,1072,matching,100.0,0,,integration-relink,0
 0x4a06f4,,class:ESPluginInstance,916,unstarted,,0,,,0
 0x4a0a88,,class:ESPluginInstance,8,matching,100.0,0,,integration-relink,0
 0x4a0a90,,class:ESPluginInstance,16,matching,100.0,0,,integration-relink,0

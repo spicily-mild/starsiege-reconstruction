@@ -7404,3 +7404,8 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   local before getString(m, IDSTR_UNKNOWN) (`tools_lead_escs/gms.py`; the 99.1% variant of tools_wf_escs needed a no-code `motd;` and
   was rejected). Retail calls strncat (0x6a68f0, CW32MT strncat.ASM), not strncpy: `strncat(buf + len, p, 511 - len)` (preflight's
   unresolved-external line showed it; a 1999 difference of the draft, not of Tribes). In as esCSDelegate_ul0 (`part_move.py`).
+- hercfw12 accepted (`accept_run.py --all`: 2 of 2 parts 100%, ALL CHECKS PASSED, 72.359% -> 72.441%): HercF9::sub_49cd10 (hercf_w9_p5;
+  differs from the Tank twin: no sub_433154 call, no slope boost, stepPosition(tm, 0.1f, 5.0f), adjustAll(false, -99999.9f)) and
+  Herc::sub_4a02c4 (hercf_w10_p5; rates 8/pi and 4/pi from the float pi). 0x49eb08 71.7% funcdiff (draft hercf_w9_p4), 0x4a06f4 not
+  worked. Cost (`session_review.py --agents`): 74 requests, 1,933k units, 1.17 B/kunit. accept_run printed TWO-NAMES 0x46cdc0
+  (Vehicle::placeAtDropPointCaller in hercf_w9_p5; vehicleServerInit in flyer_rb4/flyer_w7_p3): the relink passed; one name to pick (N1).
