@@ -7360,3 +7360,18 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - tank_w7_p3 0x42e15c (544 B, the lead): the agent's source pushed cos(0.6981317007977318) once; every 40-degree site in retail pushes the float-widened double 0x3fe65718 40000000 (`retdis.py 0x42e15c 0x42e37c | grep push`), so the relink differed by 4 B at 0x42e28b; funcdiff's normalisation hid it, swap_preflight's strict compare did not (WORK_PACKAGES 4a). Check: ALL CHECKS PASSED, 1331 files.
 - Stand-in classes for members agents could not add to shared headers: W7Tank (W-071), HercF8 (W-072).
 
+
+## 2026-12-05 (178th): Next item 3 wave 3, item 5 functional rows, HostDelegate spelling round (72.032% -> 72.181%)
+- Wave 3 wf_ffd9533b-100 (args `recon/notes/classruns_2026-12-05c_args.json`): 2 Sonnet matchers, 33 min, 1.24 B/kunit (`swarm_runs.csv`):
+  vehicle_w9_p1 0x470894 (2,772 B; free function vehicleAimStep, called by Herc::tick and Flyer, GUESS) and hercf_w9_p1 0x49e6b4, hercf_w9_p3
+  0x49ded4 (1,380 B). Left: explode 0x4728fc 82.4% -S (retail copies the node TMat3F as one 13-dword block; frame 0x28 larger), Herc 0x49e8c0
+  97.7% -S at the stop rule, 0x49cd10/0x49d620/0x49e22c/0x49eb08 unwritten. Header requests H-058 (herc_p.h), H-059 (Weapon::sub_499204's
+  argument list: retail pushes out, time (float), part; `retdis.py 0x470894`). Name TWO-NAMES at 0x499204 (AimWeapon9::aimPoint, a stand-in in
+  vehicle_w9_p.h, against Weapon::sub_499204): to merge with H-059.
+- Item 5 step 1: the 14 drafts the 174th survey found register-only re-measured with `try_func.py -S` (all REGISTERS-ONLY, strict 58.1-98.1%);
+  rows in `tables/functional.csv` and a line in each recon comment; the relink's status table: functional 32 -> 46.
+- HostDelegate 0x531650-0x532964 (lead; `recon/notes/reports/host_lead_2026-12-05.md`): buildItemButtons 0x531df0 (2,932 B) exact with
+  `defs` declared after the cellSize line; buildVehicleButtons 0x5319b0 exact with by-value inline accessors setGap/setCellSize (GUESSED names,
+  stand-in ActiveArrayAcc_hd in hostDelegate.cpp; BORLAND_QUIRKS C138); loadMissionList 0x5318f4 strict SAME-SHAPE. The stretch goes in only
+  as one part (18-byte literals back to back, mid-dword). Spelling round wf_94fa12c6-ad1 (6 Sonnet, 998k units, 0 B): startServer best 99.5%,
+  buildWeaponButtons best 91.6%; both at the stop rule (`blockers.csv`; variants in `recon/program/tools_spell_host/`).
