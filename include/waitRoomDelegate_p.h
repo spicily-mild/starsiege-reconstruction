@@ -287,7 +287,7 @@ public:
    const char *checkValid();                        // 0x4f22fc: 0 or the text of the reason the vehicle is refused (GUESS)
    void getVehicleData(void **data, int *size);     // 0x4f20fc
    void setEnabled(bool enabled);                   // 0x4f240c
-   void setVehicleName(const char *name);           // 0x4ef3ac
+   void setVehicle(const char *name);               // 0x4ef3ac (was setVehicleName: the name of vehCustController_p.h, the class's own file, decides)
    void setVehicleFromMemory(int size, const void *data, bool fromNet);   // 0x4ef5f8 (was setVehicle(void *data, void *extra, bool c))
    void rebuildAndSelect();                         // 0x4f10c0 (GUESS name, vehCustController_p.h; was clearVehicle)
    void setTeamMode(bool on);                       // 0x4ef844 (was setTeamFlag)

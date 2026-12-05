@@ -380,7 +380,7 @@ void WaitRoomDelegate::onNewContentControl(Control *oldGui, Control *newGui)
       const char *name = Console->getVariable("$client::Vehicle");
       Console->setBoolVariable("$Gui::LoadedSavedVehicle", true);
       if (name && *name)
-         lab->setVehicleName(name);
+         lab->setVehicle(name);
    }
    if (!lab->vehicle)
    {
