@@ -7424,3 +7424,16 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   (`part_move.py --data 6b925a`). At the stop rule (notes in the drafts): Tank() 0x42ed88 97.3% (the EmptyMember lea), loadSoundAnimEvents
   0x43080c 96.5% (manager in ecx, reloaded), readPacketControlled 0x436914 95.8% (readInt result through edi).
 - ALL CHECKS PASSED (1,346 lines): 72.441% -> 72.516% (+2,084 B: Herc 692, Tank 1,392 by the lead).
+
+## 2026-12-05 (182nd): Next item 3, Herc float file 2 0x4a06f4 (lead alone: one function on a shared header)
+- Herc 0x4a06f4 (916 B, the footstep effect of the animation's trigger frames: dust puff, footprint quad, step sound) compiled for the
+  first time: 57.9% strict -> SAME-SHAPE in five edits, in as hercf_w10_p6 (`tools/swaps.txt` line after hercf_w10_p7). What retail
+  shows (`retdis.py 0x4a06f4 0x4a0a88`): `dec / sub 2 / jb` = `switch (frames[i]) { case 1: case 2: }`; `sub 1 / jb / jne` with the
+  case-1 sound first = `switch (state)` with case 1 written before case 0; `manager->findObject(8)` stored without a type check (the
+  draft's dynamic_cast pulled two type descriptors); getSurfaceInfo is passed `pos` itself; `add eax,0x5ac` then three fadds into a
+  temporary copied to a named local = `Point3F q2 = surf.position + terrain->origin` (operator+), and addQuad takes that copy; a local
+  `HercFp *hv = this` took ebp from `count`. `push dword ptr [edx+0x230]` (an int went through ecx) = DustManager::emit's 4th
+  parameter is a float: dustManager.h and the three definitions changed (emit's only caller, `xref.py 0x45bd48`; unnamed, never
+  read; GUESS 0.4 for the type). Loop: `i < count` gives retail's `cmp ebp,edi` once count is in a register; `count > i` gives the
+  reverse (probe in work/probe_hf, 6 spellings).
+- ALL CHECKS PASSED (1,346 files): 72.516% -> 72.549% (+916 B).

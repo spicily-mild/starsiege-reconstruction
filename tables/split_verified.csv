@@ -524,6 +524,7 @@ recon/program/code/hercf_w10_p3.cpp,hercf_w10_p3.obj,0x49f3c8,0x49f438,,,1
 recon/program/code/hercf_w10_p2.cpp,hercf_w10_p2.obj,0x49f520,0x49fbfc,,,1
 recon/program/code/hercf_w10_p7.cpp,hercf_w10_p7.obj,0x49fbfc,0x49feb0,,,1
 recon/program/code/hercf_w10_p5.cpp,hercf_w10_p5.obj,0x4a02c4,0x4a06f4,,,1
+recon/program/code/hercf_w10_p6.cpp,hercf_w10_p6.obj,0x4a06f4,0x4a0a88,,,1
 recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,,1
 recon/program/code/hercf_w11_p1.cpp,hercf_w11_p1.obj,0x4a0b7c,0x4a11ec,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1
