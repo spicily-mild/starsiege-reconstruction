@@ -2919,3 +2919,7 @@ addr,name,confidence,evidence
 0x506e34,SimGui::GuiPauseCtrl::onWake,30,exact recon (recon/program/code/simGuiPauseCtrl.cpp); guess from retail use
 0x506e58,SimGui::GuiPauseCtrl::onRemove,30,exact recon (recon/program/code/simGuiPauseCtrl.cpp); guess from retail use
 0x506eb8,SimGui::GuiPauseCtrl::onPreRender,30,exact recon (recon/program/code/simGuiPauseCtrl.cpp); guess from retail use
+0x54aa48,SimGui::TheTeamDelegate::onMessage,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
+0x54aaa4,SimGui::TheTeamDelegate::onAdd,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
+0x54aae4,SimGui::TheTeamDelegate::onNewContentControl,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
+0x54ab8c,SimGui::TheTeamDelegate::showPicture,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use

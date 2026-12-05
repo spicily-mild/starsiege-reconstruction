@@ -520,6 +520,7 @@ recon/program/code/hercf_w10_p1.cpp,hercf_w10_p1.obj,0x49f0b0,0x49f1b8,,,1
 recon/program/code/hercf_w10_p3.cpp,hercf_w10_p3.obj,0x49f3c8,0x49f438,,,1
 recon/program/code/hercf_w10_p2.cpp,hercf_w10_p2.obj,0x49f520,0x49fbfc,,,1
 recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,,1
+recon/program/code/hercf_w11_p1.cpp,hercf_w11_p1.obj,0x4a0b7c,0x4a11ec,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1
 recon/program/code/herc_p2a.cpp,herc_p2a.obj,0x4a1bfc,0x4a1c24,,,1
 recon/program/code/herc_p2b.cpp,herc_p2b.obj,0x4a2b88,0x4a2cf4,,,1
@@ -966,6 +967,7 @@ recon/program/code/inputConfigDelegate_x2.cpp,inputConfigDelegate_x2.obj,0x54948
 recon/program/code/inputConfigDelegate_x6.cpp,inputConfigDelegate_x6.obj,0x549d4c,0x54a1d8,0x6e6ab0,0x6e6b74,1
 recon/program/code/helperSet_54a2c8.cpp,helperSet_54a2c8.obj,0x54a2c8,0x54a3bc,,,1
 recon/program/code/trainingDelegate.cpp,trainingDelegate.obj,0x54a408,0x54aa48,0x6e6c50,0x6e6e30,2
+recon/program/code/theTeamDelegate.cpp,theTeamDelegate.obj,0x54aa48,0x54abe4,0x6e6e38,0x6e6e58,2
 recon/program/code/tutorialDelegate.cpp,tutorialDelegate.obj,0x54abe4,0x54ad2c,0x6e6e58,0x6e6e68,2
 recon/program/code/snowfall_p1.cpp,snowfall_p1.obj,0x54ad2c,0x54b3b4,0x6e6e68,0x6e6e70,1
 recon/program/code/snowfall_p2a.cpp,snowfall_p2a.obj,0x54b440,0x54b7c8,,,1

@@ -751,6 +751,7 @@ addr,kind,confidence,evidence
 0x4a0b54,confirmed,1.0,@hs4a0a88@HsRunTimer@reset$qqrv
 0x4a0b60,confirmed,1.0,@hs4a0a88@HsRunTimer@getElapsed$qqrv
 0x4a0d84,data_ref,0.9,referenced from .data 0x6c7a08
+0x4a0ec4,confirmed,1.0,@HercF11@sub_4a0ec4$qqrpfpi
 0x4a1144,data_ref,0.9,referenced from .data 0x6c79c0
 0x4a1b10,confirmed,1.0,@hs4a1b08@HsAxis@get$qqrv
 0x4a1b20,confirmed,1.0,@hs4a1b08@HsProbe154@value$qqrv
