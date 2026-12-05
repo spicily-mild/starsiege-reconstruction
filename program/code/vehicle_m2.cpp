@@ -30,6 +30,7 @@
 //  0x472688  156 B  sub_472688: DIFF (-S 98.1%: `this` in esi and the loop counter in ebx in retail, the reverse here)
 //  0x472724  472 B  sub_472724: DIFF (-S 95.2% over its 467 bytes: the manager copy in esi where retail reloads [ebx+0x44], one register order in the channel event); owns a literal
 #include "vehicle_m2.h"
+#include "PlayerManager.h"
 #include "vehicleRenderImage_p.h"   // VehicleRenderImage (clearSkin 0x4831bc, clearSkinned 0x482b60; was HercImage::sub_4831bc/sub_482b60, 2026-12-04)
 #include "simAction.h"   // SimActionHandler::pop 0x58b2f8 (was Obj1Sink::sub_58b2f8, 2026-12-04)
 #include <string.h>
@@ -63,6 +64,7 @@ inline bool noObjects(TS::ShapeInstance::NodeInstance *n) { return n->fObjectLis
 // W-008: the helper hdrShape (a cast of hdr590 to the Shape stand-in) is gone: hdr590 is a Resource<TS::Shape> (0x615ddc TS::Shape::findNode)
 
 // 0x4701c4 (GUESS 0.2)
+// vehm round: only `mov al,1` vs retail `mov eax,1` left; tried a local int/char/short/unsigned ok() helper and ternary/&& forms (no change or worse)
 void Vehicle::sub_4701c4()
 {
    if (ref424.ok())
@@ -182,6 +184,7 @@ void Vehicle::sub_472688(int part)
 }
 
 // 0x472724 (veh5 GUESS 0.1, veh7 GUESS 0.3: setMode-like): the vehicle is set to mode `newMode` (1 on destruction) and loses its type bits; the player's squad is told after a second, a client posts a channel event
+// vehm round: 95.2%, xt now matches (cast target PlayerManager 0x425458, was NetStats stand-in); left: dynamic_cast operand lives in esi here, eax in retail; ChannelEvent address.set has ce/this swapped (edx/eax); tried direct-arg cast, postEvent(ce,1), temp time, SimAddress assign
 void Vehicle::sub_472724(int newMode)
 {
    mode = newMode;
@@ -198,9 +201,7 @@ void Vehicle::sub_472724(int newMode)
    {
       if (hudExtra && this == (Vehicle *)manager->findObject("PlayerSquad\\Player"))
       {
-         SimObject *pm = SimGame::get()->getManager(SimGame::CLIENT)->findObject(0x273);
-         NetStats *o = dynamic_cast<NetStats *>(pm);
-         SimMessageEvent::post(o, manager->getCurrentTime() + 1.0f, 0xc);
+         SimMessageEvent::post(dynamic_cast<PlayerManager *>(SimGame::get()->getManager(SimGame::CLIENT)->findObject(0x273)), manager->getCurrentTime() + 1.0f, 0xc);
       }
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)

@@ -30,6 +30,8 @@ static inline bool hostileTo(unsigned char other, unsigned char mine)
    return (hostileMask[mapKindIndex(other)] & mine) != 0;
 }
 
+// 2026-12-05 hud round (97.4%, not moved): retail builds isRemoved() as bool (setne/and 1), then bool of that again, with jne to skip; ours uses je/xor/jmp/mov 1.
+// Tried: != 0, (bool), ?:, ==false, local bool, hidden()/gone() helpers, || form: none moved it. Also mov edx,7 sits after the loop-exit test in retail.
 void nearestEnemy(HudMapView *map, Vehicle *self)
 {
    for (int i = 0; i < map->icons.size(); i++)

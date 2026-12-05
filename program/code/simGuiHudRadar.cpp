@@ -328,7 +328,7 @@ void HudMtrRadar::makeArc()
    }
 }
 
-// 0x515b84
+// 0x515b84 (loop constant declared in the for-init: for (int three = 3, i = 0; ...) puts mov ebp,3 where retail has it; only the 4-byte constant-pool padding differs in a standalone compile, an alignment effect of the retail start address)
 void HudMtrRadar::makeBars()
 {
    for (int m = 0; m < 2; m++)
@@ -338,8 +338,7 @@ void HudMtrRadar::makeBars()
       pc.set(0, (float)radarConsts[m].arcA[2]);
       pb.set((float)-radarConsts[m].arcA[1], pc.y - (float)radarConsts[m].arcA[0]);
       p1.set(-pb.x, pb.y);
-      int three = 3;
-      for (int i = 0; i < 120; i++)
+      for (int three = 3, i = 0; i < 120; i++)
       {
          ang = (float)(i * three) * 0.017453292519943295;
          makeTri(&radarConsts[m].arcTri[i], &p1, &pb, &pc, ang, m);
@@ -357,8 +356,7 @@ void HudMtrRadar::makeGauge()
       pc.set(0, (float)radarConsts[m].barA[2]);
       pb.set((float)radarConsts[m].barA[1], (float)radarConsts[m].barA[0] + pc.y);
       p1.set(-pb.x, pb.y);
-      int three = 3;
-      for (int i = 0; i < 120; i++)
+      for (int three = 3, i = 0; i < 120; i++)
       {
          ang = (float)(i * three) * 0.017453292519943295;
          makeTri(&radarConsts[m].barTri[i], &p1, &pb, &pc, ang, m);
@@ -366,30 +364,7 @@ void HudMtrRadar::makeGauge()
    }
 }
 
-// 0x515d70 (GUESS 0.2: the corners of the view wedge for the spread and heading angles; cached by the angles and the size mode)
-void HudMtrRadar::makeWedge(float spread, float heading)
-{
-   if (wedgeB != spread || wedgeA != heading || wedgeMode != hudMode)
-   {
-      wedgeB = spread;
-      wedgeA = heading;
-      wedgeMode = hudMode;
-      Point2F o;
-      o.set(0, (float)(radarConsts[hudMode].width >> 1));
-      Point2F p1, p2;
-      p1.x = -sin(spread + heading) * radarConsts[hudMode].radius;
-      p1.y = cos(spread + heading) * radarConsts[hudMode].radius;
-      p2.x = -sin(-spread + heading) * radarConsts[hudMode].radius;
-      p2.y = cos(-spread + heading) * radarConsts[hudMode].radius;
-      p1.x = o.x + p1.x;
-      p1.y = o.y + p1.y;
-      p2.x = o.x + p2.x;
-      p2.y = o.y + p2.y;
-      radarConsts[hudMode].corner[0] = toScreen(hudMode, p1);
-      radarConsts[hudMode].corner[1] = toScreen(hudMode, p2);
-      radarConsts[hudMode].corner[2] = toScreen(hudMode, o);
-   }
-}
+// 0x515d70 makeWedge moved to simGuiHudRadar_p3.cpp (exact, 183rd: agent spelling round sr-near-drafts, declaration order)
 
 // 0x515fec (slot 76)
 void HudMtrRadar::hudSlot76()

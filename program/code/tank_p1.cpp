@@ -106,7 +106,7 @@ void Tank::reset()
 }
 
 // 0x42ed88: default constructor (vehicle type -1)
-// 181st, at the stop rule (97.3%): retail takes the address of the EmptyMember at +0xb68 (`lea eax,[ebx+0xb68]`, no call) and ours emits
+// 183rd (agent sr:twin): exact only with tank_p.h EmptyMember() { EmptyMember *me = this; }, a dead local that makes no code: REJECTED (lead). At the stop rule, 97.3%: retail takes the address of the EmptyMember at +0xb68 (`lea eax,[ebx+0xb68]`, no call) and ours emits
 // nothing. Tried on a header copy: the +0xb34 union as a plain TankRecorded, the ctor out of class, `{ this; }`, an array of one: none.
 Tank::Tank()
 {
@@ -671,7 +671,7 @@ bool Tank::processQuery(SimQuery *q)
 // was: extern void soundAnimRegister(SimObject *snd, Tank *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 
 // 0x43080c (vtable slot 66, retail name Vehicle::loadSoundAnimEvents; a start the function list misses): the same code as Herc's
-// 181st, at the stop rule (96.5%): retail compares the server manager with this->manager loaded into ecx and loads it again for
+// 183rd (agent sr:twin): exact with the operands reversed (`manager != server`). Was, at 96.5%: retail compares the server manager with this->manager loaded into ecx and loads it again for
 // ActionCoordinator::find; ours keeps it in esi. Tried: getManager() in either or both places, a server-manager local, an ActionCoordinator
 // local, inline tests notServer(Tank *) / notServer(SimManager *): 96.0-96.6%. The Herc twin herc_p1.cpp has the same code and the same gap.
 void Tank::loadSoundAnimEvents()
@@ -685,7 +685,7 @@ void Tank::loadSoundAnimEvents()
       SimManager *m = manager;
       ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
-   if (SimGame::get()->getManager(SimGame::SERVER) != manager)
+   if (manager != SimGame::get()->getManager(SimGame::SERVER))
       ActionCoordinator::find(manager)->cameraState = 0;
 }
 

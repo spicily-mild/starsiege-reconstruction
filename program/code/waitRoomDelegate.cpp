@@ -293,6 +293,7 @@ void WaitRoomDelegate::showTab(int tabTag)
 }
 
 // 0x53c6f8 (slot 23): the per-frame update of the wait room
+// preRender left (99.5%): retail has xor ecx,ecx before mov cl,[team] (zero-extended BYTE arg); tried (int)/(unsigned char)/&0xff/BYTE casts and a BYTE local: no change (maybe param type in header).
 void WaitRoomDelegate::preRender()
 {
    if (confirmed)

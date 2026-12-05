@@ -1,4 +1,4 @@
-// Reconstruction (partial file of the HudMtrRadar file, retail 1.000 0x515fec-0x5162ac). Cut from recon/program/code/simGuiHudRadar.cpp (the work draft with the evidence).
+// Reconstruction (partial file of the HudMtrRadar file, retail 1.000 0x515d70-0x5162ac; makeWedge added 183rd). Cut from recon/program/code/simGuiHudRadar.cpp (the work draft with the evidence).
 // Reconstruction (retail 1.000, Starsiege-only; the HudMtrRadar file, 0x5148cc-0x519350; work draft with the evidence). Names are GUESSES
 // (confidence 0.2-0.3), see include/simGuiHudRadar.h. Class run `radar` of 2026-11-25.
 // Bounds (evidence): the file starts with the HudMtrRadar constructor 0x5148cc (vtable 0x6de170, RTTI 772 B) and ends with the static
@@ -28,6 +28,31 @@ extern int wedgeMode;
 
 extern bool teamPlay;                 // 0x6b76b8 (PlayerManager.cpp; the same name as guiScoreList.h)
 void drawTicks(GFXSurface *sfc, const RadarBlip *b, int mode, RectI box, float t);   // 0x518650 (defined below)
+
+// 0x515d70 (GUESS 0.2: the corners of the view wedge for the spread and heading angles; cached by the angles and the size mode)
+void HudMtrRadar::makeWedge(float spread, float heading)
+{
+   if (wedgeB != spread || wedgeA != heading || wedgeMode != hudMode)
+   {
+      wedgeB = spread;
+      wedgeA = heading;
+      Point2F o;
+      wedgeMode = hudMode;
+      o.set(0, (float)(radarConsts[hudMode].width >> 1));
+      Point2F p1, p2;
+      p1.x = -sin(spread + heading) * radarConsts[hudMode].radius;
+      p1.y = cos(spread + heading) * radarConsts[hudMode].radius;
+      p2.x = -sin(-spread + heading) * radarConsts[hudMode].radius;
+      p2.y = cos(-spread + heading) * radarConsts[hudMode].radius;
+      p1.x = o.x + p1.x;
+      p1.y = o.y + p1.y;
+      p2.x = o.x + p2.x;
+      p2.y = o.y + p2.y;
+      radarConsts[hudMode].corner[0] = toScreen(hudMode, p1);
+      radarConsts[hudMode].corner[1] = toScreen(hudMode, p2);
+      radarConsts[hudMode].corner[2] = toScreen(hudMode, o);
+   }
+}
 
 // 0x515fec (slot 76)
 void HudMtrRadar::hudSlot76()

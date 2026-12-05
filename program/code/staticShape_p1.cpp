@@ -298,39 +298,9 @@ static inline bool ssNear(float a, float b)
    return d * d < 1e-12f;
 }
 
+// setupHulk: SAME-SHAPE via a named Detail pointer (d = &dv[0]) before the size loop.
 // 0x451100 (GUESS name 0.3): builds the part instance of the destroyed shape from the live shape's details "hulk0", "hulk1", ...
-void StaticShape::setupHulk(ResourceManager *rm)
-{
-   if (shapeInst)
-   {
-      int n = 0;
-      const TS::Shape &sh = shapeInst->getShape();
-      const Vector<TS::Shape::Detail> &dv = sh.fDetails;
-      for (const float *sz = &dv[0].fSize; n < dv.size() && !ssNear(*sz, 0.0f); sz += 2)
-         n++;
-      TS::PartInstance *part = new TS::PartInstance(shapeInst, *rm);
-      TS::ShapeInstance::NodeInstance *node = 0;
-      char *nm = "hulk0";
-      for (int i = 0; i < n; i++)
-      {
-         nm[4] = (char)('0' + i);
-         int detail = shapeInst->getShape().findDetail(nm);
-         if (detail < 0 && i == 0)
-         {
-            delete part;
-            return;
-         }
-         if (detail >= 0)
-         {
-            node = shapeInst->getDetail(detail);
-            shapeInst->animateDetail(detail);
-         }
-         part->addDetail(shapeInst, node, *rm);
-      }
-      part->setBox();
-      hulkInst = part;
-   }
-}
+// 0x451100 moved to staticShape_p1c.cpp (exact, 183rd: agent spelling round sr-near-drafts, lead re-check and preflight)
 
 // 0x451244 (slot 63): the animation parameters changed: rebuild the threads
 void StaticShape::animationParamsChanged()
@@ -638,6 +608,13 @@ void StaticShape::acceptForwardedDamage(const double d)
 }
 
 // 0x450d9c (slot 56): the shape flags changed (destroyed or restored)
+// shapeFlagsChanged (97.8% strict, was 96.0%): the damage-parent downcast as a file-local helper puts the first load in edx like retail; retail then
+// re-reads the member into eax instead of reusing edx (tried: direct cast, ternary forms, local pointer, reference-param helper, static_cast: none better)
+static inline ShapeGroupRep *ssGroupRep(SimShapeGroupRep *p)
+{
+   return p ? (ShapeGroupRep *)p : (ShapeGroupRep *)0;
+}
+
 void StaticShape::shapeFlagsChanged()
 {
    if (manager && !testShapeFlag(SFIsDestroyed) && destroyedNotified)
@@ -653,7 +630,7 @@ void StaticShape::shapeFlagsChanged()
    setupImage();
    initCollision();
    if (m_pDamageParent)
-      (m_pDamageParent ? (ShapeGroupRep *)m_pDamageParent : (ShapeGroupRep *)0)->resetUpdateRegions();
+      ssGroupRep(m_pDamageParent)->resetUpdateRegions();
    setPosition(getTransform(), true);
    SimShape::shapeFlagsChanged();
    if (manager && testShapeFlag(SFIsDestroyed) && !destroyedNotified)

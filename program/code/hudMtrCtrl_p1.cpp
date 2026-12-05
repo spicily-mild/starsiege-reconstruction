@@ -28,12 +28,12 @@ bool HudMtrIntDamage::onAdd()
    tw->alignment = TextWrap::CenterJustify;
    tw->extent.y = tw->getMinYExtent();
    listCtrl->extent.y += 4;
-   copyStatusIds(&target->statusList, &sysIds);
+   Vector<Int32> *ids = &sysIds;   // a named pointer for the second argument sets the argument evaluation order (matched, 2026-12-05 hud round)
+   copyStatusIds(&target->statusList, ids);
    idsDirty = true;
    for (int i = 0; i < sysIds.size(); i++)
    {
-      int id = sysIds[i];
-      if (id == 0x43 || id == 0x40)
+      if (sysIds[i] == 0x43 || sysIds[i] == 0x40)
       {
          sysIds.erase(i);
          i--;

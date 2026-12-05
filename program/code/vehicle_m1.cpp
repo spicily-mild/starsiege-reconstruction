@@ -415,6 +415,7 @@ void Vehicle::sub_474d68()
 }
 
 // 0x474d98 (GUESS name 0.3): announces a message (an id of the string table and an optional text)
+// vehm round: 98.4% strict; left: retail keeps `manager` in esi (a SimManager local) for the findObject(0x287); tried m as local at top/in else/before ev, null-guard, m=0: all worse or equal
 void Vehicle::announce(int msg, const char *text)
 {
    if (mode == 0)

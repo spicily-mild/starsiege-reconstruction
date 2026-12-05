@@ -61,6 +61,8 @@ void Vehicle::sub_477cc0()
 }
 
 // 0x477d44 (retail name Vehicle::initComponentState): hands a mounted (or, with comp 0, removed) component to the subsystem that handles its type; the types are the
+// 95.4%: only cases 0x2000/0x80000 differ (retail evaluates comp, extra, then lea this and permutes with two xchg, 6 B more; the 0x8 case matches). Tried: named
+// ShieldComponentPart* local (block or function), this->, (void*) cast, reference to o04: no change in the first difference.
 // bits of the component's type mask (GUESS 0.4: the subsystem names are not known). The value `extra` is what mountComponent computed (the size-scaled strength).
 void Vehicle::initComponentState(int type, int comp, int extra)
 {

@@ -187,14 +187,14 @@ void HudMtrAimReticle::onRender(GFXSurface *sfc, Point2I offset, const Box2I &up
 }
 
 // 0x51b644 (GUESS 0.2: where the aim vector of the vehicle meets the view: the screen point of the reticle centre)
+// 2026-12-05 hud round: 95.9% -> 97.8% (direct Point3F copies, no reference temps). Left: retail computes the two member addresses as mov eax,edi / add eax,off
+// (not lea) and in a different order; tried reference temps, pointer temps, ctor spellings, assignment after declaration: none moved it.
 void HudMtrAimReticle::centre(Point2I *out)
 {
    Vehicle *v = vehicle();
    Point2I dummy;
-   const Point3F &ra = v->aimBlock.a;
-   const Point3F &rb = v->aimVec;
-   Point3F a = ra;
-   Point3F b = rb;
+   Point3F a = v->aimBlock.a;
+   Point3F b = v->aimVec;
    float t = tan(v->sub_471734());
    if (t == 0.0f)
    {

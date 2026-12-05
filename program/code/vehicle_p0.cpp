@@ -561,6 +561,7 @@ void Vehicle::sub_477ac8()
    }
 }
 
+// (97.8%/97.6%: retail stores 0.0 before `xor esi,esi`; tried total/i/p declaration order, init in the for, total set in for-init, total declared before d: no change)
 // 0x477b68 (GUESS name 0.3, called by recalcMass): the mass of the mounted components: the weight of each (scaled by the definition's factor when the component says so)
 float Vehicle::sumComponentMass()
 {

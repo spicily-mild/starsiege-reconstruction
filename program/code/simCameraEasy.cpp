@@ -245,6 +245,7 @@ bool SimCameraEasy::onSimObjectTransformQuery(SimObjectTransformQuery *q)
 }
 
 // 0x409dac (GUESS name 0.3; playerPacketStream calls it by this name as a free function; the orbit's sub_406504 is the sibling): writes the recorded state of the camera
+// sub_409dac left (97.9%): retail cmp [mode],0; ours mov eax,[mode]/test. Tried !mode, local copy, && true, inverted early-return (worse).
 void sub_409dac(SimObject *cam, StreamIO *sio)
 {
    SimCameraEasy *c = (SimCameraEasy *)cam;

@@ -390,6 +390,7 @@ void Vehicle::sub_46ff84()
 }
 
 // 0x46eed0 (slot 23, SimNetObject::getUpdatePriority; GUESS 0.4: the Tribes GameBase form, simplified in Starsiege): the camera object itself and a camera at the vehicle's position get 9999, the vehicle the camera object is controlling gets 8888; otherwise 1 - distance / visible distance, times 0.7 when the vehicle is behind the camera's view direction, plus 0.05 per skipped update
+// vehm round: 96.4%; left: retail takes &camInfo->pos (lea ebx+4 -> [ebp-0x30]) BEFORE copying getTransform().p into the temp; tried named locals, reference to pos, operator-, cast spelling (all worse)
 float Vehicle::getUpdatePriority(CameraInfo *camInfo, DWORD updateMask, int updateSkips)
 {
    if (posNear(camInfo->pos, getTransform().p) || this == camInfo->camera)

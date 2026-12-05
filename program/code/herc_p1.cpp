@@ -333,7 +333,7 @@ void Herc::loadSoundAnimEvents()
       SimManager *m = manager;
       ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
-   if (SimGame::get()->getManager(SimGame::SERVER) != manager)
+   if (manager != SimGame::get()->getManager(SimGame::SERVER))
       ActionCoordinator::find(manager)->cameraState = 0;
 }
 
