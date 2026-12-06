@@ -1,0 +1,130 @@
+{
+   UInt32 remoteId;
+   Net::PacketStream *ps = NULL;
+   int i;
+   if (strcmp(vc->getAddressString(), address))
+   {
+      Console->printf(SimTagDictionary::getString(0x1feed), vc->getAddressString(), address);
+      return;
+   }
+   Console->setBoolVariable("$Gui::LoadedSavedVehicle", true);
+   Console->setBoolVariable("$Gui::PlayingDemo", false);
+   BitStream bs(data, datalen);
+   UInt32 manId = bs.readInt(32);
+   remoteId = bs.readInt(32);
+   SimGroupObjectIdEvent event1(manId);
+   manager->processEvent(&event1);
+   const char *demoFileName = Console->getVariable("recorderFileName");
+   if (demoFileName[0])
+      ps = new Net::PacketStream(vc, Net::PacketStream::RecordMode, demoFileName);
+   else
+      ps = new Net::PacketStream(vc, Net::PacketStream::NormalMode, NULL);
+   Console->setVariable("recorderFileName", "");
+   manager->addObject(ps, remoteId);
+   addStreamClients(ps);
+   vc->userData = (DWORD) ps;
+   BYTE nameLen;
+   char mission[64];
+   bs.read(&nameLen);
+   bs.read(nameLen, mission);
+   mission[nameLen] = 0;
+   if (mission[0])
+      setCurMission(mission);
+   int v;
+   bs.read(&v);
+   maxPlayers = positiveOr(v, 8);
+   bs.read(&v);
+   spawnLimit = positiveOr(v, 0);
+   bs.read(&v);
+   fragLimit = positiveOr(v, 0);
+   bs.read(&v);
+   timeLimit = positiveOr(v, 0);
+   bs.read(&v);
+   techLevelLimit = positiveOr(v, 0);
+   float f;
+   bs.read(&f);
+   combatValueLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
+   bs.read(&f);
+   massLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
+   bs.read(&f);
+   teamCombatValueLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
+   bs.read(&f);
+   teamMassLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
+   bool b;
+   bs.read(&b);
+   teamPlay = b;
+   bs.read(&b);
+   dropInProgress = b;
+   bs.read(&b);
+   allowMixedTech = b;
+   BYTE mask;
+   bs.read(&mask);
+   allowedTeams = mask;
+   bs.read(&b);
+   factoryVehOnly = b;
+   float x, y;
+   bs.read(&x);
+   bs.read(&y);
+   mapViewOffset.x = x;
+   mapViewOffset.y = y;
+   unpackHostilities(&bs);
+   Vector<SortPair> pairs(5);
+   VectorPtr<VehicleDefinition *> *vlist = &vehicleDefs;
+   for (i = 0; i < vlist->size(); i++)
+   {
+      SortPair p;
+      p.id = (*vlist)[i]->id;
+      pairs.push_back(p);
+   }
+   m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
+   BYTE count;
+   bs.read(&count);
+   for (i = 0; i < count; i++)
+   {
+      VehicleDefinition *def = findVehicleDefinition(pairs[i].id);
+      def->allowed = bs.readFlag();
+      for (int k = 0; k < numRestrictedVehicles; k++)
+      {
+         if (def->id == restrictedVehicles[k])
+         {
+            def->allowed = false;
+            break;
+         }
+      }
+   }
+   pairs.clear();
+   VectorPtr<ComponentDefinition *> *clist = &componentDefs;
+   for (i = 0; i < clist->size(); i++)
+   {
+      SortPair p;
+      p.id = (*clist)[i]->id;
+      pairs.push_back(p);
+   }
+   m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
+   bs.read(&count);
+   for (i = 0; i < count; i++)
+      findComponent(pairs[i].id)->allowed = bs.readFlag();
+   pairs.clear();
+   VectorPtr<WeaponDefinition *> *wlist = &weaponDefs;
+   for (i = 0; i < wlist->size(); i++)
+   {
+      SortPair p;
+      p.id = (*wlist)[i]->id;
+      pairs.push_back(p);
+   }
+   m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
+   bs.read(&count);
+   for (i = 0; i < count; i++)
+      findWeaponData(pairs[i].id)->allowed = bs.readFlag();
+   playerManager->removeAllClients();
+   SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
+   if (!gFlag_74d85c)
+   {
+      canvas->onMessage(NULL, 0x186b3);
+      Console->evaluate("InitQuickChat();", true);
+   }
+   Console->setBoolVariable("Gui::AllStaticsGhosted", false);
+   ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->start();
+   ((Object27c *) manager->findObject(0x27c))->time = manager->getCurrentTime();
+   playerManager->sendScoreInfoRequest(0);
+}
