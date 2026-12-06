@@ -7782,3 +7782,28 @@ records corrected. Every gate below was re-run by the lead after the verifiers' 
   over it in projectile_w2.cpp) while the row stayed; restored from recon history as projectile_w2b.cpp, REGISTERS-ONLY strict 88.8% re-run.
   34 rows are strict exact now (33 PlayerManager functions that wait for the whole file, worded "-S 100%"): left as they are.
 - Header requests H-070 (NavTarget::getType, so the two local views go) and H-071 (the return types). Exchange N-092.
+
+## 2026-12-06 (191st): the tool issues of the 188th-190th collected and fixed (owner: "What other tool issues did we discover in the past few sessions? ... I want to make sure we fix the issues and observations you made")
+How the owner's line was read: the refinement of the 190th was not complete; list everything noticed in the last three sessions, then fix
+it. Nothing reconstructed; the headline stays 73.546% (2040364 B).
+- **Inventory** (sources: `docs/WORK_PACKAGES.md` 4a, this log 188th-190th, the five builders' reports `recon/notes/reports/tool_*_2026-12-06.md`,
+  the four verifiers' rows of `recon/notes/tools_refine_2026-12-06_journal.jsonl`, the three session transcripts read with a filter for
+  our tools' tracebacks, refusals and failed checks): 27 open items. 9 had a 4a line; 15 were in an agent report or a transcript only and
+  got ten 4a lines (commit 4f578ca3, "190th inventory"); 3 are the outside review's untested doubts. Two that cost a failed relink each
+  in the 190th and had no line: `swap_preflight.py` printed PASS for hostDelegate_x1f `5319b0 6e29d1` (trap 17: a delinked neighbour's
+  literal starts inside the part's last dword) and for snowfall_p2a `54b440 6e6fdc DATAEND=6e7000` (the data-order rule).
+- **Fixed by the lead** (commit ddc9ffab): `BORLAND_QUIRKS.md` C51 (retail has `xor ecx,ecx / jmp / mov ecx,1 / test ecx,ecx` at 0x46ef6e:
+  `retdis.py 0x46eed0 0x1dc`; the row had the loads the other way round), C40 and C71 (the cited functions were not the ones that show the
+  pattern), example addresses for C13, C31, C63, C69; `quirk_triggers.py` prints `[hunk, NO RECALL TEST]` for the 7 hunk rules without a
+  recall test; `.claude/agents/matcher.md`: a check cut off while it waited in the queue is not run again (`relink not run (queue)`);
+  the workflow `starsiege-classruns` has `args.dry` (returns before the first agent; run wf_fa6f2eb2-c9f on wave 11's args: 0 agents,
+  checked date, names, fields, limits, overlap) and refuses items that lack a field; `scripts/rule_grep.py PHRASE` (every file read as a
+  rule; gate 3 of 3 on the 189th case) found on its first run a THIRD place that still said nothing moves register-only cases
+  (`WORK_PACKAGES.md` section 2, corrected); `tu_report.py` writes its table on a full run only (the docstring said "writes": a builder had
+  avoided it in sweeps).
+- **Measured, the review's doubt "path independence of bcc32's output is assumed"**: `scripts/probes/path_independence.py`: 13 swapped
+  files (10 spread over swaps.txt, and simTerrain, simPlanet, ts_shadow for their asserts) compiled at the real place and in two scratch
+  trees of other depth and name length: publics, every segment's bytes and every fixup equal in 13 of 13; the control (one function
+  appended) reads DIFFERENT. Not covered: a header copy beside the source (known trap), another drive, a path with spaces.
+- **Not a defect:** `accept_run.py`'s note "gives no swaps lines in a fenced block" for two wave-6 reports: those reports hold no swaps
+  line in any form (the lead placed the lines); the note is right.

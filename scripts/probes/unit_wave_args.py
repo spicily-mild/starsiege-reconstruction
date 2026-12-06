@@ -5,6 +5,7 @@ Why: scripts/wave_items.py drafts items only from the class queue and whole Trib
 items 3 and 10) lie in holes between swapped parts of files that were worked before, and the 177th's five waves were composed by hand.
 
 usage (repo root): .venv/bin/python -I scripts/probes/unit_wave_args.py SPEC.json [--wave N] [--date YYYY-MM-DD] [--no-briefs] [--gate]
+       .venv/bin/python -I scripts/probes/unit_wave_args.py --check ARGS.json      (2026-12-06: the lib of every item of an args file)
   SPEC.json  {"units": [{wave, name, cls, holes: ["0xLO-0xHI", ...], addrs: ["0x..", ...], family, header, stem, lib?, cap?,
              survey?, what?, facts?, read_first?: [paths], tribes?: [paths], needs?: "run H first", hold?: "why not yet"}]}
              addrs = the never-written functions the unit is for; holes = the free stretches (between swapped files) they lie in
@@ -22,7 +23,13 @@ Output: recon/notes/classruns_<date>_w<N>_args.json per wave (an existing file i
 one table, and per wave the line to launch it. Left out, printed: units with `hold`, refused units.
 GATE (one round, 2026-12-05): the 177th's hand-made item flyerw7 (recon/notes/classruns_2026-12-05_args.json) made again from its
 range must name the three swapped files its facts named (flyer_ub4 0x43b4f4, flyer_qb 0x43c3cc, flyer_vh3 0x43d630) as overlaps and
-refuse the range as ONE hole, and accept it as the four holes between them: `--gate` prints PASSED (first run: PASSED)."""
+refuse the range as ONE hole, and accept it as the four holes between them: `--gate` prints PASSED (first run: PASSED).
+2026-12-06: the unit's `lib` is checked (lib_problem): it must be the folder of the unit's existing file or draft (recon/<lib>/code/<stem>*.cpp), or, with
+none, the folder of the swapped files in or next to its holes; else the unit is REFUSED with that reason. Session 188: navmw14 was launched with lib
+ts3 though its file lies in recon/program/code. `--check ARGS.json` runs the same rule over an existing args file, one line per item. Left out: the
+args FILE of that run says "program" (recon/notes/classruns_2026-12-05_w6_args.json; the slip was made at the launch, not in the file), so --check
+of the file refuses nothing; the launch args must be checked before the launch. A lib with no swapped file near the range and no draft is not refused
+(nothing to compare). Gate: scripts/probes/runtools_gate.py (d)."""
 import csv, datetime, glob, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 PY = ROOT + '/.venv/bin/python'
@@ -58,6 +65,33 @@ def hints():
     for r in csv.DictReader(open('work/prep/hints.csv', newline='', encoding='utf-8')): HINT[int(r['addr'], 16)] = (r['state'], r['files'])
 
 
+def lib_problem(lib, stem, holes, sw):
+    """2026-12-06: the unit's lib must be the folder of its existing file or draft (recon/<lib>/code/<stem>*.cpp); without one, the folder of the
+    swapped files that lie in or next to its holes (the nearest before and after each hole, and those inside). -> reason or ''."""
+    have = sorted(set(p.split('/')[1] for p in glob.glob('recon/*/code/%s.cpp' % stem) + glob.glob('recon/*/code/%s_*.cpp' % stem)))
+    if have: return '' if have == [lib] else 'lib %s is not the folder of the existing file or draft of stem %s (recon/%s/code)' % (lib, stem, '/'.join(have))
+    near = set()
+    for lo, hi in holes:
+        before = [f for a, b, f in sw if b <= lo]; after = [f for a, b, f in sw if a >= hi]
+        near |= set(f for a, b, f in sw if a < hi and b > lo) | set(before[-1:]) | set(after[:1])
+    libs = sorted(set(f.split('/')[1] for f in near if f.startswith('recon/')))
+    if libs and lib not in libs: return 'lib %s is not the lib of the swapped files at the range (by tables/split_verified.csv: %s)' % (lib, ', '.join(libs))
+    return ''
+
+
+def check_args(path, sw):
+    """--check ARGS.json: the lib of every item of an existing args file against the same rule. Prints one line per item."""
+    bad = 0
+    items = json.load(open(path, encoding='utf-8')).get('items', [])
+    for i in items:
+        m = re.match(r'\s*0x([0-9a-fA-F]+)\s*-\s*0x([0-9a-fA-F]+)', i.get('range', ''))
+        if not m: print('  REFUSED  %-12s no range' % i.get('name')); bad += 1; continue
+        why = lib_problem(i.get('lib', 'program'), i['stem'], [(int(m.group(1), 16), int(m.group(2), 16))], sw)
+        if why: bad += 1
+        print('  %-8s %-12s lib %-8s %s' % ('REFUSED' if why else 'ok', i['name'], i.get('lib', 'program'), why))
+    print('check %s: %d items, %d refused (nothing else is checked here: a launch that passed other args than this file is not seen)' % (path, len(items), bad))
+
+
 def check_unit(u, st, sw, sv, runs):
     """-> (problems, info): problems refuse the unit."""
     bad = []; holes = [span(h) for h in u['holes']]
@@ -72,6 +106,8 @@ def check_unit(u, st, sw, sv, runs):
     for p in (u.get('read_first') or []) + (u.get('tribes') or []):
         if not os.path.exists(p): bad.append('path missing: ' + p)
     lib = u.get('lib', 'program')
+    why = lib_problem(lib, u['stem'], holes, sw)
+    if why: bad.append(why)
     if os.path.exists('recon/include/' + u['header']): bad.append('header exists: recon/include/' + u['header'])
     taken = glob.glob('recon/%s/code/%s.cpp' % (lib, u['stem'])) + glob.glob('recon/%s/code/%s_p*.cpp' % (lib, u['stem']))
     if taken: bad.append('stem taken: ' + taken[0])
@@ -146,6 +182,7 @@ def gate(st, sw, sv, runs):
 def main():
     a = sys.argv[1:]
     st, sw, sv, runs = load()
+    if '--check' in a: check_args(a[a.index('--check') + 1], sw); return
     if '--gate' in a: gate(st, sw, sv, runs); return
     briefs = '--no-briefs' not in a; a = [x for x in a if x != '--no-briefs']
     date = datetime.date.today().isoformat(); only = None
