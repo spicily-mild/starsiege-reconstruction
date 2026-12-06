@@ -12,11 +12,25 @@ usage (repo root): .venv/bin/python -I scripts/target_sweep.py [--tier second|fu
   --work DIR   scratch folder for objects (default $SS_WORK, else work/target_sweep)
 MISSED (lead, 2026-12-06, the first use on a new part): an extern whose name is ALSO a public of another swapped file at another address read OK
 (hostDelegate_x1f.cpp declared the file-local comparator compareNames 0x530f68 as an extern; another file's public compareNames is at 0x4aedb4,
-the relink bound the push to that one, 24 bytes differed). The name truth accepts any known address of a name; it does not ask which definition
-the linker will pick. swap_preflight.py passed it too. Until fixed: a new extern for a 1999 static gets a name no other file defines.
+the relink bound the push to that one, 24 bytes differed). FIXED 2026-12-06 (191st) as far as it could be found: known() accepted the UNION of the
+publics of the swapped objects, the demangled link map and the name rows; now a name that an active swapped object defines is read ONLY from
+those objects (the linker binds that public) and a name defined by two swapped files (two addresses) is WRONG "defined by two swapped files".
+The seeded case reads WRONG with both addresses on today's map and objects; on the 191st's first run it ALREADY did (the first-use state, which
+union of sources gave retail's 0x530f68, could not be rebuilt: no stale object or map left). swap_preflight.py still passes it.
 BLIND TO (verifier, 2026-12-06): a wrong GLOBAL whose name has no known address (most data globals of second-tier and functional files are such
 names: _squadVehicles, _gSquadTable, ...): it reads UNKNOWN, not WRONG; only names in the relink map, the swapped objects or the confident
 name rows are judged. Truth 1 below is no measure of the name truth (its names come from the same relink); the UNKNOWN share per tier is.
+2026-12-06 (191st): UNKNOWN data names are counted apart from calls (two counts per tier); names no map holds are judged against OUR records (seeds:
+function_names_retail.csv at any confidence, placeholder_names.csv global rows, recon/ declarations `TYPE name; // ... 0xADDR`): a match counts OK
+"by our records", a mismatch is INCONSISTENT (a function verdict). End of output: INCONSISTENT name (one name at two retail addresses, with files)
+and INCONSISTENT address (two names at one address, or a name the map/our records give another name; files and the sources of the claims). Seeds
+are low-confidence claims (a member name in a header comment shows up as a claimed name); they are evidence, never WRONG. Options --out FILE (csv
+elsewhere), --swaps FILE (another swaps list), --start N (first active line, with --every). The count line holds every drop by reason, also the two
+exceptions that were swallowed (swapped publics, compile attempts). fixups(): the OMF displacement field is empty in all 102,811 fixups of work/m4
+(Borland writes the displacement into the data), the addend IS that dword: a displaced target (gSaveGame.flag16f0 = base + 0x16f0) is computed right.
+Still left out: a fixup whose compiled and retail instructions pair at different lengths (unpaired); communals; names the seeds and map both lack.
+GATE 2026-12-06 (191st): `.venv/bin/python -I scripts/probes/target_sweep_gate.py` prints GATE PASSED (swapped every 33: 435 functions, 0 WRONG, 0 UNKNOWN;
+from line 17: 413 functions, 0 WRONG; 3 of 3 first-build seeds; compareNames; two-definition case; displaced right OK / index changed WRONG; data names).
 Output: tables/target_sweep.csv (only for --tier all; other tiers write work/target_sweep_<tier>.csv) (addr,size,tier,file,symbol,fixups,ok,wrong,unknown,local,xt,unpaired,verdict,first_wrong; written for the
 tiers run, not for --file), per tier the functions and bytes by verdict, the WRONG rows, the leave-out line last.
 How: the compiled function's fixups come from obj_externs.fixups(); the retail target of each is read from the retail bytes (rel32: site + 4 +
@@ -50,7 +64,7 @@ PY = ROOT + '/.venv/bin/python'
 A = sys.argv[1:]
 def opt(k, d=None): return A[A.index(k) + 1] if k in A else d
 TIER = opt('--tier', 'all'); EVERY = int(opt('--every', '1')); FILE = opt('--file'); OBJS = opt('--objs', 'work/m4')
-MAP = opt('--map', 'work/retail_relink/x.map'); WORK = opt('--work', os.environ.get('SS_WORK', 'work/target_sweep')).rstrip('/')
+MAP = opt('--map', 'work/retail_relink/x.map'); SWAPS = opt('--swaps', 'tools/swaps.txt'); START = int(opt('--start', '0')); OUT = opt('--out'); WORK = opt('--work', os.environ.get('SS_WORK', 'work/target_sweep')).rstrip('/')
 os.makedirs(WORK + '/o', exist_ok=True)
 pe = delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
 def rd32(va):
@@ -85,9 +99,28 @@ for r in csv.DictReader(open('tables/function_names_retail.csv')):
     if r['best_name']:
         a = int(r['addr'], 16); TAT[a] = r['best_name']
         if (r['confidence'] or '0').isdigit() and int(r['confidence']) >= 85: TBY[r['best_name']].add(a)
+SEED = collections.defaultdict(dict)              # name (no leading _, no arguments) -> {address: where the claim is written}: OUR records at any confidence
+def seed_names():
+    """2026-12-06: names no map holds, from our own records: (1) tables/function_names_retail.csv at ANY confidence, (2) tables/placeholder_names.csv rows of
+    kind global (the old name at its address), (3) recon/ declarations `[extern] TYPE name[...]; // ... 0xADDR` (the first 6-digit address of the comment)"""
+    for a, nm in TAT.items(): SEED[nm.split('(')[0].strip().lstrip('_')].setdefault(a, 'function_names_retail.csv')
+    for r in csv.DictReader(open('tables/placeholder_names.csv')):
+        m = re.fullmatch(r'0x([0-9a-f]{6})', (r['offset_or_addr'] or '').strip())
+        if m and r['kind'] == 'global':
+            for nm in r['old_name'].split(' / '): SEED[nm.split('::')[0].strip().lstrip('_')].setdefault(int(m.group(1), 16), 'placeholder_names.csv')
+    pat = re.compile(r'^\s*(?:extern\s+)?(?:(?:const|static|volatile|unsigned)\s+)*[A-Za-z_][\w:<>]*[\s\*&]+([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*(?:=[^;]*)?;\s*//.*?\b0x([0-9a-f]{6})\b')
+    for f in glob.glob('recon/**/*.cpp', recursive=True) + glob.glob('recon/**/*.h', recursive=True):
+        if '/notes/' in f or '/twins/' in f or '/code/' not in f and '/include/' not in f: continue
+        for l in open(f, errors='replace'):
+            m = pat.match(l)
+            if m and '(' not in l.split('//')[0]: SEED[m.group(1)].setdefault(int(m.group(2), 16), os.path.basename(f))
+seed_names()
+def seeded(n):
+    d = demn(n); return SEED.get(d.split('(')[0].strip().lstrip('_'), {})
+DEFSRC = collections.defaultdict(dict)            # exact mangled name -> {address: swapped source}
 DEFS = collections.defaultdict(set)               # exact mangled name -> addresses, publics of the swapped objects
 SWAPPED = []
-for l in open('tools/swaps.txt'):
+for l in open(SWAPS):
     if not l.strip() or l.lstrip().startswith('#'): continue
     f = l.split(); stem = os.path.basename(f[0]).rsplit('.', 1)[0]
     objs = glob.glob('%s/**/%s.obj' % (OBJS, stem), recursive=True) or glob.glob('work/m4/%s.obj' % stem)
@@ -96,10 +129,10 @@ for l in open('tools/swaps.txt'):
     SWAPPED.append((f[0], max(objs, key=os.path.getmtime), int(f[1], 16), da))
 for src, obj, ta, da in SWAPPED:
     try: pubs, segs, fix, names = c.parse_omf(obj)
-    except Exception: continue
+    except Exception as e: left['swapped object unreadable for the publics (%s)' % type(e).__name__] += 1; continue
     for nm, (si, off) in pubs.items():
-        if names.get(si) == '_TEXT': DEFS[nm].add(ta + off)
-        elif names.get(si) == '_DATA' and da is not None: DEFS[nm].add(da + off)
+        a_ = ta + off if names.get(si) == '_TEXT' else da + off if names.get(si) == '_DATA' and da is not None else None
+        if a_ is not None: DEFS[nm].add(a_); DEFSRC[nm][a_] = os.path.basename(src)
 
 def load_imports():
     """-> {iat slot address: API name} from the retail import directory (a thunk `jmp [slot]` is how the API is reached)"""
@@ -128,8 +161,10 @@ def thunk_api(t):
     return IMPORTS.get(rd32(t + 2))
 
 def known(n):
-    k = set(DEFS.get(n, ()))
-    d = demn(n); k |= MBY.get(d, set())
+    # 2026-12-06: what the LINKER binds an extern to is the public of an active swapped object; only a name no swapped object defines is
+    # read from the link map (the map's demangled names also join different mangled names) and then from the confident name rows
+    if n in DEFS: return set(DEFS[n])
+    k = set(); d = demn(n); k |= MBY.get(d, set())
     if not k: k |= TBY.get(d.split('(')[0].strip(), set())
     return k
 def name_at(t): return MAT.get(t) or (TAT.get(t) and TAT[t] + ' (table)') or '?'
@@ -164,13 +199,24 @@ def judge(fx, site_of, hold, task):
         if api is not None and nm.lstrip('_') == api.lstrip('_'): cnt['ok'] += 1; continue       # an import thunk to the API of that name
         if api is not None and not k and nm.lstrip('_') in IMPORT_NAMES:
             cnt['wrong'] += 1; first = first or '%s expected its import thunk, retail %#x = thunk to %s' % (nm, t, api); continue
-        if not k: cnt['unknown'] += 1; UNK[nm] += 1; UNKT[nm] = t
+        REACH[nm].setdefault(t, set()).add(tier_file[0]); BYADDR[t].setdefault(nm, set()).add(tier_file[0])
+        if len(k) > 1 and nm in DEFS:       # two swapped files define the name: the linker would not bind both
+            cnt['wrong'] += 1; first = first or '%s defined by two swapped files (%s): the linker binds one; retail %#x' % (demn(nm), ', '.join('%#x in %s' % (a_, DEFSRC[nm][a_]) for a_ in sorted(k)), t); continue
+        sd = seeded(nm) if not k else {}
+        if sd and t in sd: cnt['ok'] += 1; cnt['ok_seed'] += 1; continue
+        if sd:
+            cnt['inconsistent'] += 1; INCON[nm] += 1
+            first = first or '%s: our records put it at %s, retail %#x = %s' % (demn(nm), ', '.join('%#x (%s)' % (a_, w) for a_, w in sorted(sd.items())[:3]), t, name_at(t)); continue
+        if not k:
+            cnt['unknown'] += 1; UNK[nm] += 1; UNKT[nm] = t
+            if not selfrel: cnt['unknown_data'] += 1; UNKD[nm] += 1
         elif t in k: cnt['ok'] += 1
         else:
             cnt['wrong'] += 1
             if not first: first = '%s expected %s, retail %#x = %s' % (demn(nm), '/'.join('%#x' % x for x in sorted(k)[:3]), t, name_at(t))
     return cnt, first
-TARGETS = collections.defaultdict(set); UNK = collections.Counter(); UNKT = {}
+TARGETS = collections.defaultdict(set); UNK = collections.Counter(); UNKT = {}; UNKD = collections.Counter(); INCON = collections.Counter()
+REACH = collections.defaultdict(dict); BYADDR = collections.defaultdict(dict); tier_file = ['']
 
 def obj_funcs(obj):
     """-> (functions [(symbol, start, end)] of the _TEXT segment, fixups by function, communals, number of fixups outside a public function)"""
@@ -198,7 +244,7 @@ def run_funcs(obj, tasks, tier):
             try:
                 p = subprocess.run([PY, '-I', 'scripts/funcdiff.py', obj, sym, '%#x' % addr, str(size), '--json'], capture_output=True, text=True, timeout=120)
                 js = json.loads(p.stdout)
-            except Exception: left['funcdiff failed (%s)' % tier] += 1; continue
+            except Exception as e: left['funcdiff failed (%s, %s)' % (tier, type(e).__name__)] += 1; continue
             Ar, Br = js['compiled'], js['retail']; pr = pairs(Ar, Br)
             starts = [r[0] for r in Ar]; rend = [r[0] for r in Br]
             def site_of(rel, Ar=Ar, Br=Br, pr=pr, starts=starts, js=js):
@@ -208,9 +254,10 @@ def run_funcs(obj, tasks, tier):
                 la = (starts[i + 1] if i + 1 < len(starts) else js['compiled_size']) - starts[i]
                 lb = (Br[j + 1][0] if j + 1 < len(Br) else js['addr'] + js['retail_size']) - Br[j][0]
                 return Br[j][0] + rel - starts[i] if la == lb else None
+        tier_file[0] = fil
         cnt, first = judge(fx, site_of, hold, tier)
-        v = 'WRONG' if cnt['wrong'] else 'OK-WITH-UNKNOWN' if cnt['unknown'] else 'OK'
-        rows.append(dict(addr='%#x' % addr, size=size, tier=tier, file=fil, symbol=sym, fixups=len(fx), ok=cnt['ok'], wrong=cnt['wrong'], unknown=cnt['unknown'],
+        v = 'WRONG' if cnt['wrong'] else 'INCONSISTENT' if cnt['inconsistent'] else 'OK-WITH-UNKNOWN' if cnt['unknown'] else 'OK'
+        rows.append(dict(addr='%#x' % addr, size=size, tier=tier, file=fil, symbol=sym, fixups=len(fx), ok=cnt['ok'], wrong=cnt['wrong'], unknown=cnt['unknown'], unknown_data=cnt['unknown_data'], ok_seed=cnt['ok_seed'], inconsistent=cnt['inconsistent'],
                          local=cnt['local'], xt=cnt['xt'] + cnt['comm'], unpaired=cnt['unpaired'], verdict=v, first_wrong=first))
     return rows
 
@@ -220,7 +267,8 @@ def compile_src(src):
         try:
             o = c.compile_at(os.path.abspath(src), os.path.abspath(WORK + '/o'), c.SETS['base'] if hasattr(c, 'SETS') else c.BASE)
             if o: return o
-        except Exception: pass
+            left['compile attempt returned no object (retried once)'] += 1
+        except Exception as e: left['compile attempt raised %s (retried once)' % type(e).__name__] += 1
     return None
 
 def find_recon(stem):
@@ -283,6 +331,10 @@ def twin_tasks(rowsrc):
         for addr, size, _, sym in lst:
             base = re.split(r'\s+\(', sym)[0].strip()
             cand = [(n, e - o) for n, o, e in fl if demn(n).split('(')[0].strip() == base]
+            if not cand:                                             # 2026-12-06: scripts/symfind.py (address comment, table names, bytes) before giving up: 2 twin rows were lost here
+                import symfind
+                sf, how, _c = symfind.find(obj, addr, base, size, src, placement=False)
+                if sf and not how.startswith('guess'): cand = [(sf, size)]
             if not cand: left['twin symbol not found'] += 1; continue
             cand.sort(key=lambda x: abs(x[1] - size))
             tasks.append((addr, size, fil, cand[0][0], 'diff', 0))
@@ -291,10 +343,10 @@ def twin_tasks(rowsrc):
 
 def swapped_rows():
     out = []
-    act = SWAPPED[::EVERY]
+    act = SWAPPED[START::EVERY]
     for src, obj, ta, da in act:
         try: fl, _, _ = obj_funcs(obj)
-        except Exception: left['swapped object unreadable'] += 1; continue
+        except Exception as e: left['swapped object unreadable (%s)' % type(e).__name__] += 1; continue
         out += run_funcs(obj, [(ta + o, e - o, os.path.basename(src), n, 'direct', ta) for n, o, e in fl], 'swapped')
     return out
 
@@ -321,32 +373,45 @@ else:
         rows += recon_tasks([(int(r['addr'], 16), None, r['file'], None) for r in fu], 'functional')
     wanted = {'second': 'second', 'functional': 'functional'}
     # 2026-12-06 (verifier's fix): only the full run owns the table; `--tier swapped` (the gate) and the single tiers write beside it in work/
-    with open('tables/target_sweep.csv' if TIER == 'all' else 'work/target_sweep_%s.csv' % TIER, 'w', newline='') as fh:
-        w = csv.DictWriter(fh, ['addr', 'size', 'tier', 'file', 'symbol', 'fixups', 'ok', 'wrong', 'unknown', 'local', 'xt', 'unpaired', 'verdict', 'first_wrong'], lineterminator='\n')
+    with open(OUT or ('tables/target_sweep.csv' if TIER == 'all' else 'work/target_sweep_%s.csv' % TIER), 'w', newline='') as fh:
+        w = csv.DictWriter(fh, ['addr', 'size', 'tier', 'file', 'symbol', 'fixups', 'ok', 'wrong', 'unknown', 'unknown_data', 'ok_seed', 'inconsistent', 'local', 'xt', 'unpaired', 'verdict', 'first_wrong'], lineterminator='\n')
         w.writeheader(); w.writerows(rows)
 
 tot = collections.Counter()
 for tier in sorted({r['tier'] for r in rows}):
     rs = [r for r in rows if r['tier'] == tier]
     print('tier %s: %d functions, %d bytes' % (tier, len(rs), sum(r['size'] for r in rs)))
-    for v in ('OK', 'OK-WITH-UNKNOWN', 'WRONG'):
+    for v in ('OK', 'OK-WITH-UNKNOWN', 'INCONSISTENT', 'WRONG'):
         x = [r for r in rs if r['verdict'] == v]
         print('  %-16s %5d functions %7d bytes' % (v, len(x), sum(r['size'] for r in x)))
-    s = {k: sum(r[k] for r in rs) for k in ('fixups', 'ok', 'wrong', 'unknown', 'local', 'xt', 'unpaired')}
+    s = {k: sum(r[k] for r in rs) for k in ('fixups', 'ok', 'wrong', 'unknown', 'unknown_data', 'ok_seed', 'inconsistent', 'local', 'xt', 'unpaired')}
     nl = s['ok'] + s['wrong'] + s['unknown']
-    print('  fixups %d: ok %d, wrong %d, unknown %d (%.1f%% of the %d judged), local %d, communal+xt %d, unpaired %d'
-          % (s['fixups'], s['ok'], s['wrong'], s['unknown'], 100.0 * s['unknown'] / nl if nl else 0, nl, s['local'], s['xt'], s['unpaired']))
+    nl += s['inconsistent']
+    print('  fixups %d: ok %d (of which by our records %d), wrong %d, inconsistent %d, unknown %d (%.1f%% of the %d judged; UNKNOWN calls %d, UNKNOWN data %d), local %d, communal+xt %d, unpaired %d'
+          % (s['fixups'], s['ok'], s['ok_seed'], s['wrong'], s['inconsistent'], s['unknown'], 100.0 * s['unknown'] / nl if nl else 0, nl, s['unknown'] - s['unknown_data'], s['unknown_data'], s['local'], s['xt'], s['unpaired']))
 for r in rows:
-    if r['verdict'] == 'WRONG': print('WRONG %s %s %s %s: %s' % (r['tier'], r['addr'], r['file'], r['symbol'], r['first_wrong']))
+    if r['verdict'] in ('WRONG', 'INCONSISTENT'): print('%s %s %s %s %s: %s' % (r['verdict'], r['tier'], r['addr'], r['file'], r['symbol'], r['first_wrong']))
 for n, k in UNK.most_common(8): print('unknown name %-50s x%d  retail %#x = %s' % (demn(n)[:50], k, UNKT[n], name_at(UNKT[n])))
-alias = [n for n in TARGETS if len(TARGETS[n]) > 1 and n in UNK]
-two = collections.defaultdict(set)
-for n in UNK: two[UNKT[n]].add(demn(n))
-for t, ns in sorted(two.items()):
-    if len(ns) > 1: print('TWO-NAMES %#x (%s): %s' % (t, name_at(t), '; '.join(sorted(ns))))
-for n in alias[:5]: print('ALIAS? %s reaches %s' % (demn(n), ' '.join('%#x' % x for x in sorted(TARGETS[n]))))
+# 2026-12-06: consistency over everything reached, with the files: one name at two retail addresses, or two names at one address (a name the
+# map confirms at that address is not counted: a function may have several map names)
+def fl_(d): return ','.join(sorted(d))[:70]
+alias = [n for n in REACH if len(REACH[n]) > 1 and not known(n)]
+for n in alias: print('INCONSISTENT name %s reaches %s' % (demn(n), '; '.join('%#x (%s)' % (t, fl_(REACH[n][t])) for t in sorted(REACH[n]))))
+ntwo = 0
+SEEDAT = collections.defaultdict(dict)            # address -> {name: where claimed}, our records (data names only: a name that is no function of the map)
+for nm_, d_ in SEED.items():
+    for a_, w_ in d_.items():
+        if w_ != 'function_names_retail.csv': SEEDAT[a_][nm_] = w_
+for t, ns in sorted(BYADDR.items()):
+    ns2 = {n: f for n, f in ns.items() if t not in known(n)}
+    reached = {demn(n).split('(')[0].strip().lstrip('_') for n in ns}
+    claimed = {n: w for n, w in SEEDAT.get(t, {}).items() if n not in reached}
+    if t in MAT and demn(MAT[t]).split('(')[0].strip().lstrip('_') not in reached: claimed[demn(MAT[t])] = 'the relink map'
+    if (len(ns) > 1 and ns2) or (ns2 and claimed):
+        ntwo += 1; print('INCONSISTENT address %#x (%s) reached by %s%s' % (t, name_at(t), '; '.join('%s (%s)' % (demn(n), fl_(f)) for n, f in sorted(ns.items(), key=lambda x: demn(x[0]))),
+              ('; also named there by our records: ' + '; '.join('%s (%s)' % (n, w) for n, w in sorted(claimed.items())[:6])) if claimed else ''))
 if not rows: left['no function placed or judged (0 rows)'] += 1
-print('left out: %s; names with several targets and no known address: %d; map %s (%d names), %s'
-      % ('; '.join('%s %d' % (k, v) for k, v in sorted(left.items())) or 'nothing', len(alias),
+print('left out: %s; names with several targets and no known address: %d; addresses reached by several names: %d; map %s (%d names), %s'
+      % ('; '.join('%s %d' % (k, v) for k, v in sorted(left.items())) or 'nothing', len(alias), ntwo,
          time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(MAP))) if os.path.exists(MAP) else 'missing', len(MBY),
          ('%d rows of ' % len(rows)) + 'fixups LOCAL/communal/xt are counted per tier above, not judged'))

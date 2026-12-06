@@ -35,7 +35,7 @@ o = ['# Small-function job %s: retail %#x-%#x, %d functions, %d B (no twin: work
      'Start from the Ghidra decompilation; declare a minimal class (members at the offsets the code reads, padding as `char _pad[N];`).',
      'Functions of one class are methods of that class (Borland `__fastcall`: this in eax). Strings the code prints are given below.',
      'Test ONE function: `.venv/bin/python -I scripts/try_func.py work/twins/%s/code/%s.cpp SYMBOL-SUBSTRING 0xADDR SIZE`' % (job, job),
-     '(SAME-SHAPE = done; DIFF = read the first hunk and fix; at most 4 tries per function, then move on).',
+     '(SAME-SHAPE = done; DIFF or SAME-INSTRUCTIONS = not done: read the first hunk, or the line that names the differing jumps, and fix; at most 4 tries per function, then move on).',
      'Known compiler forms (docs/BORLAND_QUIRKS.md): operand order of a compare is kept; nested `if` and `&&` differ; a named copy differs',
      'from a temporary; `bool r = f();` differs from `bool r = true; if (!f()) r = false;`.',
      'Rules: never edit recon/, tools/, tables/ or docs/; no inline asm or __emit__; names you invent are guesses.',

@@ -2,7 +2,10 @@
 usage: .venv/bin/python -I scripts/try_func.py SRC SYMBOL-SUBSTRING RETAIL_ADDR [RETAIL_SIZE] [-s|-S]
 First line is the verdict: COMPILE-ERROR (first errors follow), NO-SYMBOL (the symbols the object has follow), SAME-SHAPE (identical
 after normalising addresses: call/data targets are NOT checked here; the relink checks them later) or DIFF <similarity> (first hunks follow,
-capped at 40 lines). The object goes to work/twins/obj/, or to $SS_WORK/tf/ when SS_WORK is set (2026-12-03: one folder per agent; in the
+capped at 40 lines).
+2026-12-06 (try_func.py, funcdiff.py): SAME-SHAPE only when the bytes are equal too (fixup bytes masked). Every instruction paired but the
+bytes differ (a jump short in retail, near here...): `SAME-INSTRUCTIONS` + the line naming the offsets, exit 4 (GuiPhoneList removeEntry 0x4e6cf4: 208 B
+against 200 B, 2 near jumps at +0x1e +0x2e). Scripts that read the old verdict words and must learn the new one: see the report. `| head` ends quietly. The object goes to work/twins/obj/, or to $SS_WORK/tf/ when SS_WORK is set (2026-12-03: one folder per agent; in the
 shared folder the objects of many agents collided, also by case). SRC must live in a folder named `code` (Dynamix built from the library folder).
 With -s or -S the compare is LENIENT (funcdiff: -s ignores stack slots, -S also which register is used), so a match there is never
 SAME-SHAPE: the verdict is SLOTS-ONLY or REGISTERS-ONLY with the strict figure (exit 3: record `functional`, do not swap), and a DIFF
@@ -13,6 +16,7 @@ DIFF 94.8% without a flag and REGISTERS-ONLY (strict 94.8%) with -S; onPreRender
 import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
+import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)   # 2026-12-06: `| head` ends quietly
 a = [x for x in sys.argv[1:] if not x.startswith('-')]; fl = [x for x in sys.argv[1:] if x in ('-s', '-S')]
 if len(a) < 3: sys.exit(__doc__)
 src, sym, addr = os.path.abspath(a[0]), a[1], a[2]
@@ -27,6 +31,7 @@ def fd(flags):
                        capture_output=True, text=True, errors='replace')
     return (p.stdout + p.stderr).strip().splitlines()
 def same(o): return any('identical after normalisation' in l for l in o)
+def bytesdiff(o): return [l for l in o if l.startswith('same instructions, bytes differ')]
 def sim(o): m = re.search(r'similarity ([\d.]+)%', o[0] if o else ''); return m.group(1) if m else '?'
 out = fd(fl)
 if not out or 'no symbol' in ' '.join(out[:2]).lower() or 'not found' in ' '.join(out[:2]).lower():
@@ -35,6 +40,8 @@ if not out or 'no symbol' in ' '.join(out[:2]).lower() or 'not found' in ' '.joi
     print('symbols in the object:\n' + '\n'.join('  ' + l.split()[3] for l in ls.splitlines() if len(l.split()) > 3)[:1500]); sys.exit(1)
 strict = fd([]) if fl else out             # the strict compare decides; a flag only says what kind of difference is left
 if same(strict): print('SAME-SHAPE  ' + strict[0]); sys.exit(0)
+if bytesdiff(strict):                      # 2026-12-06: every instruction pairs, the bytes do not (jump encodings...): not SAME-SHAPE, exit 4
+    print('SAME-INSTRUCTIONS  ' + strict[0]); print(bytesdiff(strict)[0]); sys.exit(4)
 if same(out):                              # only with -s / -S
     print('%s (%s match; strict %s%%: NOT exact, record `functional`, do not swap)  %s' % (
         'REGISTERS-ONLY' if '-S' in fl else 'SLOTS-ONLY', fl[-1], sim(strict), out[0])); sys.exit(3)

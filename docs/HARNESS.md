@@ -262,7 +262,7 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - **Twin jobs for cheap agents (2026-11-19):** `scripts/twin_jobs.py work/bsim/siblings_090.csv --min 0.99` writes work/twins/jobs/jobNN.md
   (about 20 functions each, the twin's recon source pasted in, the target's decompilation; template instances skipped: they come with
   their file). Agent `twin-matcher` (model sonnet, `.claude/agents/twin-matcher.md`) works one job with `scripts/try_func.py SRC SYMBOL
-  0xADDR SIZE` (verdict line: COMPILE-ERROR / NO-SYMBOL / SAME-SHAPE / DIFF) and appends to work/twins/results.csv. SAME-SHAPE is
+  0xADDR SIZE` (verdict line: COMPILE-ERROR / NO-SYMBOL / SAME-SHAPE / SAME-INSTRUCTIONS / DIFF; SAME-INSTRUCTIONS, exit 4, since 2026-12-06: all instructions pair, the bytes differ) and appends to work/twins/results.csv. SAME-SHAPE is
   function-level only (call/data targets unchecked); integration into recon/ files is a later, stronger pass.
 - **Leftovers job (2026-11-20):** `python3 -I scripts/twin_leftovers.py left2 job06 job08 ...` collects the non-SAME-SHAPE targets of those jobs (last row per address in results.csv) with their earlier attempt into work/twins/jobs/left2.md, for one sonnet pass. Reuse after any new batch of haiku jobs.
 - **Twin runs (2026-11-20):** `python3 -I scripts/twin_runs.py [--all]`: twin SAME-SHAPE functions grouped into runs of consecutive retail functions, with bytes and the neighbours' status (integration planning; PROGRESS_LOG seventeenth (2)).
@@ -726,3 +726,35 @@ The June 1999 MSVC debug build's class layouts as Ghidra data types in a COPY of
 - `scripts/cpp_permuter.py`: a timed-out candidate is counted and left out; the last line lists what was left out.
 - An extern for a 1999 file-local (static) function in a part gets a name no other file defines (`compareNames_530f68`): the relink binds a
   shared name to the other file's public, and no pre-check sees it yet (§4a).
+
+## The tool fixes of 2026-12-06 (191st: the inventory of the 188th-190th)
+What changed for the user of each tool (the why and the gates: PROGRESS_LOG 191st; every gate is one command that ends `GATE PASSED`).
+- **`funcdiff.py`**: "identical after normalisation" now means the bytes are equal too (fixups masked). Every instruction paired but other
+  bytes: `same instructions, bytes differ (NOT identical): N jump(s) near here, short in retail at +0x..`; `--json` has `aligned_identical`,
+  `byte_diffs`, `size_delta`, `notes`. `--batch FILE` (lines `OBJ SYMBOL 0xADDR [SIZE]`) prints one JSON object per line. A final `ret N`
+  is whole. `| head` ends quietly. Gate: `SS_WORK=work/t191/funcdiff .venv/bin/python -I scripts/probes/funcdiff_next_gate.py [--quick]`.
+- **`try_func.py`**: a fifth verdict, **`SAME-INSTRUCTIONS`** (exit 4): not done, treat as DIFF; the line under it names the jumps. The
+  agent files and job texts say so (`twin-matcher.md`, `twin_jobs.py`, `small_jobs.py`). Scripts that test `startswith('SAME-SHAPE')`
+  read it as not same, which is right.
+- **`swap_preflight.py`**: new FAIL reasons `bound elsewhere` (an extern whose name the relink binds to another address: give a 1999
+  file-local function a unique extern name) and the data order (a part earlier in code with data after a later part's); a part newer
+  than the last relink is placed for the owner step; **`PREFLIGHT PASS (1 WARNING)`** = trap 17 may apply (a delinked neighbour's literal
+  starts in the part's last dword): the warning names the `DATAEND=` to give; it is a warning because the keep rule of the delinker is
+  not modelled (1 false alarm in 91 lines when it was a FAIL). Gate: `SS_PF_OUT=work/t191/preflight/gate/out python3 -I
+  scripts/probes/preflight_next_gate.py a b c d` (b: 91 lines, 9 minutes).
+- **`part_move.py`**: `--sig TEXT` names a function that has no `// 0xADDR` line (the tool writes the line); a failed test compile names
+  the missing identifiers and `--carry NAME` (repeatable) copies that declaration from the draft into the part; a trailing `//` comment
+  on the signature is accepted; the head's function list is extended on PASS. `SS_PM_TEST` moves the test-copy folder.
+  Gate: `python3 -I scripts/probes/part_move_next_gate.py`.
+- **`target_sweep.py`**: verdict INCONSISTENT (one name at two retail addresses, or two names at one, by our own tables), UNKNOWN split
+  into calls and data, `--out`, `--swaps`, `--start`; a name defined by a swapped object is judged by where the LINKER binds it.
+  Gate: `.venv/bin/python -I scripts/probes/target_sweep_gate.py`.
+- **`draft_classes.py`**: `--functional --check` (the lost-draft test over `tables/functional.csv`; exit 1 on a failing row; a row whose
+  reason holds `#if 0` or `check-accepted:` is accepted and printed), sub `operand-order`, `--out PATH`, cache by content hash.
+  Gate: `SS_WORK=work/t191/draft_classes python3 -I scripts/probes/draft_classes_gate.py [--no-full]`.
+- **`symfind.py`** (new): `python3 -I scripts/symfind.py OBJ 0xADDR [NAME] [--size N] [--src FILE.cpp]`, or `from symfind import find`:
+  the public symbol of an object that is the function at a retail address; no answer on a tie. Use it instead of a name guess.
+- **`swarm_cost.py`**: credits lead-placed functions (`placed by the lead`, `--placed FILE.cpp`), takes one agent transcript or a session
+  folder. **`probes/unit_wave_args.py --check ARGS.json`** before a launch; the workflow `starsiege-classruns` takes `dry: true`.
+- **`rule_grep.py PHRASE`**: every file that states a rule (skills, agent files, workflows, CLAUDE.md, docs): run it when a rule line
+  changes. **`probes/path_independence.py`**: bcc32's output does not depend on the folder (13 of 13 files at 3 locations).

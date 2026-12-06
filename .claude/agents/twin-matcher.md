@@ -13,7 +13,7 @@ Loop per target, in the job's order:
    yourself (members at the right offsets, `char _pad[N];` between them); include only what you need (`#include <types.h>` style headers
    from tribes/darkstar/*/inc are available; the twin source shows which).
 2. Run `.venv/bin/python -I scripts/try_func.py work/twins/<job>/code/<job>.cpp SYMBOL-SUBSTRING 0xADDR SIZE` (SIZE from the job).
-   SAME-SHAPE: done. COMPILE-ERROR: fix the first error. NO-SYMBOL: use the symbol list it prints. DIFF: read the first hunk, fix, retry.
+   SAME-SHAPE: done. COMPILE-ERROR: fix the first error. NO-SYMBOL: use the symbol list it prints. DIFF: read the first hunk, fix, retry. SAME-INSTRUCTIONS (since 2026-12-06: every instruction pairs but the bytes differ, the line under it names the offsets, usually a jump that is short in retail and near here): NOT done, treat as DIFF and change the branch shape.
 3. At most 4 tries per target, then leave it and go on.
 4. Append one line per target to work/twins/results.csv: `addr,job,verdict,tries,similarity,guessed_name` (verdict SAME-SHAPE / DIFF / ERROR;
    similarity from the last DIFF line or 100; guessed_name = Class::method you used, it is a guess).

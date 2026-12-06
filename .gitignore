@@ -7,3 +7,4 @@ recon/
 *.idb
 __pycache__/
 .venv/
+scripts/*_old.py

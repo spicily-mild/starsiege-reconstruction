@@ -14188,7 +14188,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x66bfe4,24,CSDelegate::onNotify,carried:verified,95,0x68e2dc,vtable Net::CSDelegate#24 [same-size],Net::CSDelegate#24
 0x66bffc,156,CSDelegate::onAdd,carried:verified,95,0x68e2f4,vtable Net::CSDelegate#13 [same-strings],Net::CSDelegate#13
 0x66c098,164,CSDelegate::CSDelegate,carried:verified,50,0x68e390,gap [size 164/164],
-0x66c13c,112,CSDelegate::CSDelegate,carried:verified,68,0x68e434,vtable Net::CSDelegate#7 [same-size],Net::CSDelegate#7
+0x66c13c,112,Net::CSDelegate::~CSDelegate,recon:swapped back-port recon/sim/code/netCSDelegate_p1.cpp: its public @Net@CSDelegate@$bdtr$qqrv is the function at this address in the passing relink (funcdiff 100%; 111 B; Tribes netCSDelegate.cpp:117). The carried name CSDelegate::CSDelegate was wrong (found by symfind.py; 2026-12-06); carried name was CSDelegate::CSDelegate,95,0x68e434,vtable Net::CSDelegate#7 [same-size],Net::CSDelegate#7
 0x66c1ac,4,CSDelegate::onGhostAlwaysDone,carried:verified,68,0x68e4a4,vtable Net::CSDelegate#26 [same-size],Net::CSDelegate#26
 0x66c1b0,20,CSDelegate::onConnectionError,carried:verified,95,0x68e4a8,vtable Net::CSDelegate#28 [same-size],Net::CSDelegate#28
 0x66c1c4,60,CSDelegate::processEvent,carried:verified,95,0x68e4bc,vtable Net::CSDelegate#8 [same-size],Net::CSDelegate#8

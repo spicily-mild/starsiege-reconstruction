@@ -275,6 +275,12 @@ def gate_hunk(n=20):
                 except subprocess.TimeoutExpired: skipped['timeout_retry'] = skipped.get('timeout_retry', 0) + 1
         if not objs[r['file']]: skipped['no compile'] = skipped.get('no compile', 0) + 1; skipped['last'] = True; continue
         a = int(r['addr'], 16); d = diff_rows(objs[r['file']], _sym(r['name']), a, sizes.get(a))
+        if not d:                                                            # 2026-12-06: scripts/symfind.py before the row is skipped (never a guess of it)
+            try:
+                import symfind
+                sf, how, _c = symfind.find(objs[r['file']], a, r['name'] or None, sizes.get(a), src, placement=False)
+                if sf and not how.startswith('guess'): d = diff_rows(objs[r['file']], sf, a, sizes.get(a)); skipped['found by symfind'] = skipped.get('found by symfind', 0) + (1 if d else 0)
+            except Exception as e: skipped['symfind error %s' % type(e).__name__] = skipped.get('symfind error %s' % type(e).__name__, 0) + 1
         if not d: skipped['no symbol/rows'] = skipped.get('no symbol/rows', 0) + 1; skipped['last'] = True; continue
         hh, rng = hunk_hits(d); lh = listing_hits([(x[0], x[1], x[2]) for x in d['retail']], rng)
         used.append((r['addr'], r['name'][:30], [x[0] for x in hh + lh])); i += 4

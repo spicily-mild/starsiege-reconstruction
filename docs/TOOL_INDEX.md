@@ -170,6 +170,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `retdis.py`: Disassemble retail code at an address, with known function names as comments. [venv]
 - `rsrc_to_res.py`: Rebuild a .res file from the resource section of a linked exe (docs/DELINK.md stage 3 [venv]
 - `rtpatch.py`: RTPatch (.rtp) parser / applier, stdlib only.
+- `rule_grep.py`: Where a rule's key phrase is stated
 - `safe_copy.py`: Copy a file or a folder so that nothing can be lost
 - `sample_stacks.py`: Map CPU-sample stacks of a running retail 1.000 client to retail functions and source files.
 - `scan_lib.py`: Find Borland library/startup modules inside an exe
@@ -203,6 +204,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
 - `swarm_cost.py`: What each agent of a workflow run cost and what it brought in
 - `switch_cases.py`: Per-case view of a big switch [venv]
+- `symfind.py`: Which public symbol of a compiled object is the function a table row means (retail address + name)
 - `szdd.py`: Expand Microsoft "compress" SZDD files (.DL_, .EX_, ...
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
@@ -243,6 +245,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `demangle_gate.py`: Gate for scripts/borland_demangle.py (= the kit's tools/borland_demangle.py)
 - `double_loads.py`: Probe: back-to-back double loads of one member in retail 1.000 (`mov r1,[rb+D]` directly followed by `mov r2,[rb+D]`, r1 != r2)
+- `draft_classes_gate.py`: Gate for scripts/draft_classes.py (2026-12-06, the 191st builder)
 - `drawframe_variants.py`: Round of spellings for drawFrame 0x4bf000 (guiEnterTextEdit.cpp, 2026-12-01)
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `exchange_check_race.py`: Gate of exchange_check.py's WAIT case
@@ -251,6 +254,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
+- `funcdiff_next_gate.py`: Gate for scripts/funcdiff.py (and try_func.py), 2026-12-06
 - `funcdiff_norm_gate.py`: Gate for the funcdiff.py -1 immediate normalisation (2026-11-30)
 - `funcdiff_pad_gate.py`: Gate for the funcdiff.py padding fix (2026-12-03
 - `funcdiff_reloc_gate.py`: [ADOPTED 2026-12-06 (190th)
@@ -274,10 +278,13 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `open_functions.py`: Every `unstarted` function of tables/match_status.csv with what our records hold for its address, a text scan (probe, 2026-12-05, 174th; gate missed
 - `outside_gate.py`: outside_gate.py - the gate of the outside-run checker (outside/tools/check_run.py; docs/OUTSIDE_RUNS.md)
 - `part_move_gate.py`: Gate of scripts/part_move.py
+- `part_move_next_gate.py`: Gate of scripts/part_move.py (2026-12-06)
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3) [venv]
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
+- `path_independence.py`: Does bcc32's output depend on WHERE a source is compiled? Every scratch compile (try_func.py, swap_preflight.py, part_move.py, the agents' work folders) assumes it does not; this probe measures it.
 - `permuter_timeout_gate.py`: Gate for cpp_permuter.py's skipped-candidate handling (2026-12-06)
 - `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv
+- `preflight_next_gate.py`: Gate for scripts/swap_preflight.py (2026-12-06, 191st)
 - `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
 - `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
 - `queue_tribes_scan.py`: Which rows of the Starsiege-only class queue are really Tribes files? (WI-1 follow-up, 144th, 2026-12-01) Why
@@ -289,6 +296,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `record_run_gate.py`: Gate of scripts/record_run.py, on scripts/probes/record_run_fixture_shields.md (the shields run's records block, transcribed from the hand-written rows of 2026-11-25).
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `rettype_scan.py`: Finds functions that recon/ declares more than once with different return types (Borland's mangling leaves the return type out).
+- `runtools_gate.py`: Gate of the 2026-12-06 repairs of scripts/swarm_cost.py (A1-A3) and scripts/probes/unit_wave_args.py (--check, lib rule).
 - `same_name_gate.py`: Gate of tribes_relatives.same_name_files (2026-11-27)
 - `session_trend.py`: One row per session transcript, oldest first
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).
@@ -298,7 +306,9 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `survey_split.py`: Split the `unstarted` functions no survey has classed into surveyor lists for a survey workflow (probe, 2026-12-05, 187th).
 - `survey_table.py`: One table from the structured results of a survey workflow, checked against the status table (probe, 2026-12-05, 174th; script recon/notes/workflow_survey_2026-12-05.js).
 - `swap_preflight_gate.py`: Gate for scripts/swap_preflight.py (2026-11-30)
+- `symfind_gate.py`: Gate for scripts/symfind.py (2026-12-06).
 - `t1_partial_rows.py`: T1 check: status rows that lie partly in swapped code (WORK_PACKAGES T1 gate
+- `target_sweep_gate.py`: Gate of scripts/target_sweep.py (2026-12-06, 191st; each check prints one line, the last line is GATE PASSED or GATE FAILED (n)).
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 
 - `tool_frames.py`: Probe: frame size of every function of a compiled recon object beside the same file's functions in a Dynamix tool binary.

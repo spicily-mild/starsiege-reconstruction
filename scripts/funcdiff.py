@@ -1,6 +1,7 @@
 """Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
 
 usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [RETAIL_SIZE]] [-C N] [-s|-S] [--slots] [--json]
+       .venv/bin/python scripts/funcdiff.py --batch FILE [-s|-S]      (lines `OBJ SYMBOL 0xADDR [SIZE]` -> one --json object per line, input order)
   Without RETAIL_ADDR the function is placed the way tu_report.py does it (runs `tu_report.py <objdir> --file <obj name>`).
   Alignment is on normalised text: an address is a constant under a fixup (compiled side) or under a base relocation (retail side,
   the .reloc table); every other constant is a value and is compared. Branch targets replaced, so relocation and layout do not show as differences. Each line: offset, instruction (compiled | retail).
@@ -42,11 +43,28 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
   note of 2026-11-30 is moot (no range, no cutoff). --json rows: the fixup field now also carries the retail kind. One left-over:
   a self-relative fixup (rel32) inside an instruction that is not a branch or call (data or padding before code decodes out of
   step, the same on both sides; retail holds the resolved distance, no relocation) is paired by mnemonic in an equal-length replace
-  block and counted equal (selfrel_pass; polyBSPClip intersect). --json does no alignment and shows that row as different.
+  block and counted equal (selfrel_pass; polyBSPClip intersect). --json shows that row as different (no selfrel pass).
   Gate (scripts/probes/funcdiff_reloc_gate.py, old = funcdiff.py, round 2; tables/tu_report.csv, objects work/m4/): 2,000 EXACT rows:
   1,991 unchanged, 9 fixed (false differences gone), 0 regressions (round 1: 1, the rel32 case above); 327 DIFF rows: 322 unchanged,
   5 up, 0 down (all 5: the `mov [global], imm32` false difference); three blind-spot cases (a float constant changed in
   gOGLFn SetFillMode, gsdevice startup, simMagnet ctor): old identical / SAME-SHAPE, new shows the row, 3 of 3; time on 200 calls: old 15.4 s, new 15.7 s (+1.7%; +17% in a run that overlapped another sweep).
+  2026-12-06 (funcdiff.py; gate: scripts/probes/funcdiff_next_gate.py, old = funcdiff.py):
+   1. `ret N` at the end (c2 NN 00): the padding strip took the 00 and left "(bad) db 0xc2 / db 0xNN" (tbarCallback 0x5a0f18 98.4% at -S, now
+      100%). The retail table size is after strip_pad too (244 = 241 + 3 nops there; 241 is the real end: the old code kept the 00 only by
+      accident, because the compiled side has a fixup at the same offset). _keep_ret keeps the 00 on both sides when the byte before c2 is a
+      pop/leave. A function that ends in `ret N` now has one row fewer on both sides (it was two bad rows against one ret).
+   2. "identical after normalisation" is printed only when every paired instruction also has the same BYTES (fixup bytes masked; a branch by
+      its length and opcode, a jump table by its entry count; strict level only). Otherwise the line `same instructions, bytes differ (NOT
+      identical): compiled N B, retail M B (+d B): 2 jump(s) near here, short in retail at +0x1e +0x2e` (or `short here, near in retail`,
+      or `K instruction(s) with other bytes at ...`) and --json gets aligned_identical, byte_diffs, size_delta, notes. try_func.py
+      prints the word SAME-INSTRUCTIONS (exit 4) for it. Readers of the verdict words that must learn it: see the report.
+   3. SIGPIPE: `| head` ends quietly.  4. A pass that cannot run says so under the header: `selfrel pass: not run (reason)`,
+      `fixup kind: N fixup(s) not classified disp/imm`; they are also in --json "notes".
+   5. After a ret/jmp a run of zero bytes is padding; the odd last 00 is a `db 0x0` row, not the first byte of `00 66 ba` that ate a call
+      (polyBSPClip intersect: now pairs in step, selfrel_pass is no longer needed for it).  6. --batch (calls run 4 at a time).
+   Leaves out: the byte check does not compare branch TARGETS (still normalised to L), nor a rel32 call's value; at -s/-S no byte line is
+   printed (slots and registers change the bytes by design); --json does not run selfrel_pass; the batch is parallel processes, not one
+   process (no start-up saving). Gate figures and the command: the report recon/notes/reports/toolfix_funcdiff_2026-12-06.md.
   Reproduce: .venv/bin/python -I scripts/probes/funcdiff_reloc_gate.py ; --flips ; --blind OBJ:SYM:ADDR:SIZE ..."""
 import difflib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +76,24 @@ except ImportError:
     if not _v or _sys.prefix != _sys.base_prefix: raise
     _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import calibrate as c, capstone
+import signal
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)   # 2026-12-06: `| head` ends the tool quietly (no BrokenPipeError traceback)
+if '--batch' in sys.argv:                           # 2026-12-06: --batch FILE [-s|-S]: lines `OBJ SYMBOL 0xADDR [SIZE]`, one --json object per line on stdout, in input order
+    from concurrent.futures import ThreadPoolExecutor               # (the calls run 4 at a time; a bad line prints {"error": ..., "line": ...}; the last line on stderr counts them)
+    import json as _j
+    _f = sys.argv[sys.argv.index('--batch') + 1]; _fl = [a for a in sys.argv if a in ('-s', '-S')]
+    _L = [l.split() for l in open(_f) if l.strip() and not l.startswith('#')]
+    def _one(w):
+        if len(w) < 3: return {'error': 'need OBJ SYMBOL 0xADDR [SIZE]', 'line': ' '.join(w)}
+        p_ = subprocess.run([sys.executable] + (['-I'] if sys.flags.isolated else []) + [os.path.abspath(__file__)] + w[:4] + _fl + ['--json'], capture_output=True, text=True, errors='replace')
+        try: return _j.loads(p_.stdout)
+        except ValueError: return {'error': (p_.stdout + p_.stderr).strip()[:200] or 'no output (exit %d)' % p_.returncode, 'line': ' '.join(w)}
+    _bad_n = 0
+    with ThreadPoolExecutor(4) as _tp:
+        for _r in _tp.map(_one, _L): print(_j.dumps(_r)); _bad_n += 'error' in _r
+    print('batch: %d line(s), %d error(s)' % (len(_L), _bad_n), file=sys.stderr); sys.exit(0)
+_kind_fail = [0]                                # fixups whose displacement/immediate part capstone could not tell (they are read as both)
+_notes = []                                     # lines about what a pass could not do (2026-12-06), printed under the header
 argv = sys.argv[1:]; ctx = 2
 structural = 2 if '-S' in argv else 1 if '-s' in argv else 0; slots = '--slots' in argv; jsonout = '--json' in argv
 argv = [a for a in argv if a not in ('-s', '-S', '--slots', '--json')]
@@ -89,9 +125,15 @@ else:
     addr, rsize = int(row[0][1], 16), int(row[0][4])
 exe = c.load_exe()
 if rsize is None: rsize = (c.retail_sizes() or {}).get(addr, len(cb))
+_RETPRE = (0x5d, 0xc9, 0x5b, 0x5e, 0x5f, 0x59, 0x5a, 0x58)    # the byte before a `ret N` that ends a function: pop ebp/ebx/esi/edi/ecx/edx/eax, leave
+def _keep_ret(b, n, nxt=None):
+    """A function ending in `ret N` (c2 NN 00): the padding strip took the final 00 (high byte of N) and left `c2 NN` (2026-12-06; tbarCallback
+    0x5a0f18 read 98.4% at -S). n = the stripped length of b; the 00 is b[n] (nxt: the byte that follows b when b ends there, retail)."""
+    if n >= 3 and b[n - 2] == 0xc2 and b[n - 3] in _RETPRE and (b[n] if n < len(b) else nxt) == 0: return n + 1
+    return n
 n = len(cb)                                   # strip padding, never a fixup byte (a function ending in `jmp [table]`, 2026-12-03)
 while n and cb[n - 1] in (0xCC, 0x90, 0x00) and n - 1 not in mask: n -= 1
-cb = cb[:n]; t = n
+n = _keep_ret(cb, n); cb = cb[:n]; t = n
 while t and t - 1 in mask: t -= 1
 tbl = n - t if n - t >= 8 else 0                  # a trailing table of addresses (>= 2 dwords, all fixups): compared as fixups, not code
 if tbl: cb = cb[:t]
@@ -99,13 +141,18 @@ if tbl and rsize > tbl: rsize -= tbl                # the same table at retail's
 if (tbl or len(cb) - 1 in mask) and rsize < len(cb) <= rsize + 3: rsize = len(cb)  # tu_report's size is after strip_pad: an address's final 00 lost
 ret = c.retail_bytes(exe, addr, rsize); n = len(ret)  # retail: padding off, but not a 00 where the compiled side has a fixup byte
 while n and ret[n - 1] in (0xCC, 0x90, 0x00) and not (ret[n - 1] == 0 and n - 1 in mask and n - 1 < len(cb)): n -= 1
-ret = ret[:n]
+_nx = c.retail_bytes(exe, addr + n, 1)                 # the byte after the stripped retail end (the 00 of `ret N` if the table size was cut after it)
+n = _keep_ret(ret, n, _nx[0] if _nx else None)
+ret = c.retail_bytes(exe, addr, n) if n > len(ret) else ret[:n]
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
 
 def dis(b, base, fixups=(), rawb=None):
     """-> [(address, mnemonic, operands, has_fixup)]; rawb: the compiled bytes before masking (jump-table entries are fixups)"""
-    out, o = [], 0
+    out, o, padz = [], 0, False
     while o < len(b):
+        padz = bool(out) and (out[-1][1] in ('ret', 'jmp') or padz and b[o] == 0 and out[-1][1] == 'add' and out[-1][2] == 'byte ptr [eax], al')
+        if b[o] == 0 and padz and (b[o + 1:o + 2] or b'\x01') != b'\x00':   # 2026-12-06: after a ret/jmp a zero run is padding; an
+            out.append((base + o, 'db', '0x0', False)); o += 1; continue                                      # odd one left over is not the first byte of `00 66 ba` (polyBSPClip intersect: it ate the next function's start and a call)
         got = list(md.disasm(b[o:o + 16], base + o, 1))
         if not got: out.append((base + o, '(bad)', 'db %#x' % b[o], False)); o += 1; continue
         i = got[0]; o += i.size
@@ -116,7 +163,7 @@ def dis(b, base, fixups=(), rawb=None):
                 dend = i.imm_offset if i.imm_offset > i.disp_offset else i.disp_offset + 4   # a disp8 before an imm32 is 1 byte, not 4
                 if i.disp_offset and any(i.disp_offset <= x < dend for x in fx): kind.add('disp')
                 if i.imm_offset and any(i.imm_offset <= x < i.imm_offset + 4 for x in fx): kind.add('imm')
-            except Exception: pass
+            except Exception: _kind_fail[0] += 1           # counted, printed under the header
             fx = kind or True
         out.append((i.address, i.mnemonic, i.op_str, fx or False))
         if i.mnemonic == 'jmp' and re.search(r'\[e..\*4', i.op_str):          # switch: the table follows the jmp
@@ -146,7 +193,7 @@ def slot_list(ops):
 def norm(m, ops, fx, lvl=None):
     structural = globals()['structural'] if lvl is None else lvl    # --json asks for all three levels (2026-12-06)
     if m == 'jumptable': return m + ' ' + ops          # ops: entry count and the pattern of shared targets (see dis)
-    if m.startswith('j') or m == 'call': return m + ' L'
+    if m.startswith('j') or m.startswith('loop') or m == 'call': return m + ' L'      # loop*: data decoded as code can give one (2026-12-06)
     if structural:
         ops = SLOT.sub(lambda x: x.group() if x.group(1) == 'ebp' and x.group(2) != '-' else '[SLOT]', ops)
         if m in ('add', 'sub') and ops.startswith('esp,'): ops = 'esp, FRAME'
@@ -183,13 +230,9 @@ def retail_relocs(lo, hi):
     return out
 rmask = retail_relocs(addr, addr + len(ret))   # retail fixups = base relocation entries (2026-12-06): an address is where a relocation says so
 A, B = dis(cb, 0, mask, raw), dis(ret, addr, rmask)
-if jsonout:                                 # 2026-12-06: the rows for other tools (draft_classes.py, quirk_triggers.py), no alignment
-    import json
-    def _rows(L): return [[t[0], t[1], t[2], sorted(t[3]) if isinstance(t[3], set) else bool(t[3])] + [norm(t[1], t[2], t[3], k) for k in (0, 1, 2)] for t in L]
-    print(json.dumps({'symbol': nm, 'addr': addr, 'compiled_size': len(cb), 'retail_size': len(ret), 'compiled': _rows(A), 'retail': _rows(B)})); sys.exit(0)
 na, nb = [norm(*t[1:4]) for t in A], [norm(*t[1:4]) for t in B]
 sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
-_selfrel_patched = 0
+_selfrel_patched = 0; _selfrel_rows = set()
 def selfrel_pass():
     """A self-relative fixup (a rel32 operand) inside an instruction that is not a branch or call: the linear decode is out of step
     there (data or padding before code), the same on both sides, and retail holds the resolved distance, which is no relocation.
@@ -197,19 +240,48 @@ def selfrel_pass():
     global sm, _selfrel_patched
     try:
         import obj_externs
-        if sum(1 for v in names.values() if v == '_TEXT') != 1: return
+        if sum(1 for v in names.values() if v == '_TEXT') != 1: _notes.append('selfrel pass: not run (more than one _TEXT segment)'); return
         rel = {o - off for sg, o, r_, kind, n_, add in obj_externs.fixups(obj) if sg == '_TEXT' and off <= o < end and r_}
-    except Exception: return
+    except Exception as e: _notes.append('selfrel pass: not run (%s: %s)' % (type(e).__name__, e)); return
     ends = [t[0] for t in A[1:]] + [len(cb)]
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag != 'replace' or i2 - i1 != j2 - j1: continue
         for k in range(i2 - i1):
             i, j = i1 + k, j1 + k
             if A[i][3] and not B[j][3] and A[i][1] == B[j][1] and any(A[i][0] <= x < ends[i] for x in rel) and na[i] != nb[j]:
-                nb[j] = na[i]; _selfrel_patched += 1
+                nb[j] = na[i]; _selfrel_patched += 1; _selfrel_rows.add(i)
     if _selfrel_patched: sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
-selfrel_pass()
+if not jsonout: selfrel_pass()               # --json pairs rows by the plain alignment only (no obj_externs import)
+
+def byte_check():
+    """Honest 'identical' (2026-12-06): every paired instruction must have the same bytes with fixup bytes (compiled OMF fixups, retail
+    .reloc) masked; a branch or call is compared by its length and opcode bytes only (its target is normalised away above), a jump table by
+    its entry count. -> (list of causes, summary line or None). Causes: ('jump', compiled offset, compiled len, retail len), ('bytes', off, a, b)."""
+    ea = [t[0] for t in A[1:]] + [len(cb)]; eb = [t[0] for t in B[1:]] + [addr + len(ret)]
+    _rm = {x + k for x in rmask for k in range(4)}      # a relocation entry covers 4 bytes
+    rb = bytes(0 if i in _rm else x for i, x in enumerate(ret)); bad = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != 'equal': continue
+        for k in range(i2 - i1):
+            i, j = i1 + k, j1 + k; la, lb = ea[i] - A[i][0], eb[j] - B[j][0]; m = A[i][1]
+            if m == 'jumptable' or i in _selfrel_rows: continue
+            xa, xb = cb[A[i][0]:ea[i]], rb[B[j][0] - addr:eb[j] - addr]
+            br = m.startswith('j') or m in ('call', 'loop', 'loope', 'loopne')
+            if br and la != lb: bad.append(('jump', A[i][0], la, lb))
+            elif br and xa[:1] != xb[:1] and not (A[i][3] and la == lb): bad.append(('bytes', A[i][0], xa.hex(), xb.hex()))
+            elif not br and xa != xb: bad.append(('bytes', A[i][0], xa.hex(), xb.hex()))
+    return bad
+_bad = byte_check() if structural == 0 else []     # -s/-S: slots and registers change the bytes by design, nothing to say
+_dl = len(cb) - len(ret) if structural == 0 else 0
+if jsonout:                                 # 2026-12-06: the rows for other tools (draft_classes.py, quirk_triggers.py), no alignment
+    import json
+    def _rows(L): return [[t[0], t[1], t[2], sorted(t[3]) if isinstance(t[3], set) else bool(t[3])] + [norm(t[1], t[2], t[3], k) for k in (0, 1, 2)] for t in L]
+    print(json.dumps({'symbol': nm, 'addr': addr, 'compiled_size': len(cb), 'retail_size': len(ret), 'compiled': _rows(A), 'retail': _rows(B),
+                      'aligned_identical': sm.ratio() == 1.0, 'byte_diffs': _bad, 'size_delta': _dl, 'notes': _notes + (['fixup kind: %d not classified' % _kind_fail[0]] if _kind_fail[0] else [])})); sys.exit(0)
+if _kind_fail[0]: _notes.append('fixup kind: %d fixup(s) not classified disp/imm (read as both)' % _kind_fail[0])
 print('%s  compiled %d B (%d insns) | retail %x, %d B (%d insns)  similarity %.1f%%' % (nm, len(cb), len(A), addr, len(ret), len(B), 100 * sm.ratio()))
+
+for l_ in _notes: print(l_)
 
 def xt_check():
     """Type-descriptor targets (WORK_PACKAGES 4a multiplier, 2026-11-23 item; written 2026-11-26): the normalisation above hides
@@ -261,7 +333,16 @@ if slots:
                                              '%+d' % (rs[0][0][1] - sa[1]) if rs[0][0][0] == sa[0] else '', pair[sa]['at']))
     sys.exit(0)
 groups = list(sm.get_grouped_opcodes(ctx))
-if not groups: print('identical after normalisation'); sys.exit(0)
+def _bytes_line():
+    """the honest line (2026-12-06): every instruction pairs but the bytes are not equal (jump encodings, a longer constant, a cut table)"""
+    jl = [x for x in _bad if x[0] == 'jump']; ot = [x for x in _bad if x[0] == 'bytes']; parts = []
+    for d, w in ((1, 'near here, short in retail'), (-1, 'short here, near in retail')):
+        q = [x for x in jl if (x[2] > x[3]) == (d > 0)]
+        if q: parts.append('%d jump(s) %s at %s' % (len(q), w, ' '.join('+%#x' % x[1] for x in q[:8]) + (' ...' if len(q) > 8 else '')))
+    if ot: parts.append('%d instruction(s) with other bytes at %s' % (len(ot), ' '.join('+%#x' % x[1] for x in ot[:8]) + (' ...' if len(ot) > 8 else '')))
+    return 'same instructions, bytes differ (NOT identical): compiled %d B, retail %d B (%+d B)%s' % (len(cb), len(ret), _dl, ': ' + '; '.join(parts) if parts else ': no instruction differs (a table or tail cut differently?)')
+if not groups:
+    print(_bytes_line() if _bad or _dl else 'identical after normalisation'); sys.exit(0)
 def fmt(t):
     if not t: return ' ' * 45
     return '%5x  %-38s' % (t[0], (t[1] + ' ' + t[2])[:38])

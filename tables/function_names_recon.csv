@@ -2950,3 +2950,4 @@ addr,name,confidence,evidence
 0x46d6c4,Vehicle::inspectRead,20,"draft, not exact recon (recon/program/code/vehicle_w15.cpp); guess from retail use"
 0x46dad4,Vehicle::inspectWrite,20,"draft, not exact recon (recon/program/code/vehicle_w15.cpp); guess from retail use"
 0x512a88,shutdownD,30,exact recon (recon/program/code/simGuiHudBase_w16_p1.cpp); guess from retail use
+0x66c13c,Net::CSDelegate::~CSDelegate,95,"swapped back-port recon/sim/code/netCSDelegate_p1.cpp: its public @Net@CSDelegate@$bdtr$qqrv is the function at this address in the passing relink (funcdiff 100%, 111 B; Tribes netCSDelegate.cpp:117). The carried name CSDelegate::CSDelegate was wrong (found by symfind.py, 2026-12-06)"

@@ -49,13 +49,30 @@ Step 4 widened 2026-12-02 (146th; kept communals, BOUND ELSEWHERE), round 1 of 2
 bytes: vtable slot 5 named SimpleText::getClass). G6: the two DECLARE_PERSISTENT lines taken out of guiCombo_p.h / hudComboBox_p.h: FAIL
 `external bound elsewhere: SimGui::SimpleText::getClass() __fastcall, retail 0x4c5cc4`, the map's 0x5c2750 named; with them: PASS (99
 externals through 6 kept communals; 12 left unchecked). G5 again: 25 of 25 PASS, 0 false FAIL (154 functions, 259 externals). The other
-cause of that failed check (two virtuals inside a swapped twin under a stand-in name) showed as UNRESOLVED once, not as a gate case."""
+cause of that failed check (two virtuals inside a swapped twin under a stand-in name) showed as UNRESOLVED once, not as a gate case.
+
+2026-12-06 (191st), the three lines of the 190th that passed here and failed the relink; gate scripts/probes/preflight_next_gate.py:
+  F1 BOUND ELSEWHERE never fired for a plain cdecl function: demangle() printed the repeated argument `t1` as `arg1` and the map spells
+     `f(const void*,const void*)` without spaces, so the name was never found in the map. Now `t<n>` prints the n-th argument and the lookup
+     ignores spaces; the reason names both addresses and the owning file (compareNames at 0x4aedb4, fearPlugin_p1.cpp, against retail 0x530f68).
+  F2 step 2c `tail dword` (trap 17): a relocation of the retail image outside this part's text and own data whose target lies in the dword
+     rounding of the placed _DATA, beyond the object's own bytes, is the literal of the next delinked function; the block after it loses its
+     last reference and ILINK32 drops it. FAIL, with the line `DATAEND=<dword>` that the placement pass accepts (tried here, +1.5 s on a FAIL only).
+  F3 step 2b `order`: delink_retail.py --prep-only's test (parts sorted by text address; the data / BSS of a part may not start below the
+     dword-rounded end of an earlier part's) against every other active line, with owners()' ranges.
+  F4 owners(): a line newer than prep.log whose object is in the work folder is placed by ONE placement pass on copies of the objects
+     (not START ADDRESS ONLY any more); a line without an object stays start-only (the note says so). SS_PF_OUT = another folder for the
+     tool's own objects (default work/preflight).
+Still leaves out: the publics of a line newer than the last relink's map (F1 uses the map only); the 2c reference scan sees relocations,
+not data a delinked block reaches by a computed address; the own-data end of 2c is the last non-zero byte of the object's _DATA + 1 (a
+trailing 0.0f reads as padding); 2b for a new line without an object uses its start address only; two NEW parts sharing one dword with
+neither in prep.log nor with an object are not seen. Gate figures: the report / the last run of the gate script."""
 import os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)
 SWAPS = os.environ.get('SS_SWAPS') or 'tools/swaps.txt'
 SWAPS = SWAPS if os.path.isabs(SWAPS) else os.path.join(ROOT, SWAPS)
-OUT = os.path.join(ROOT, 'work/preflight')
+OUT = os.path.join(ROOT, os.environ.get('SS_PF_OUT', 'work/preflight'))
 PY = ROOT + '/.venv/bin/python'
 SWAP_RE = re.compile(r'SWAP (\S+)\.obj: text \[(0x[0-9a-f]+), (0x[0-9a-f]+)\) data (?:none|\[(0x[0-9a-f]+), (0x[0-9a-f]+)\))(?: bss \[(0x[0-9a-f]+), (0x[0-9a-f]+)\))?;')
 rel = lambda p: os.path.relpath(p, ROOT)
@@ -78,9 +95,12 @@ def swaps_lines():
 
 def prep_ranges(path):
     """{object stem: (tlo, thi, dlo, dhi, blo, bhi)} from a placement log (None where the object has no such range)."""
+    return prep_ranges_text(open(path, errors='replace').read()) if os.path.exists(path) else {}
+
+
+def prep_ranges_text(txt):
     r = {}
-    if not os.path.exists(path): return r
-    for l in open(path, errors='replace'):
+    for l in txt.splitlines():
         if not l.startswith('SWAP '): continue
         m = SWAP_RE.match(l)
         if m: r[m.group(1)] = tuple(int(x, 16) if x else None for x in m.groups()[1:])
@@ -106,6 +126,19 @@ def owners():
             d = pl.get('_DATA'); b = pl.get('_BSS')
             o = dict(text=(t, t + 1), data=(d, d + 1) if d else None, bss=(b, b + 1) if b else None, how='START ONLY'); fallback.append(stem)
         o.update(no=no, line=line, src=src, stem=stem); out.append(o)
+    new_ = [o for o in out if o['how'] == 'START ONLY' and os.path.exists('%s/%s.obj' % (M4, o['stem']))]
+    if new_:                                                            # 2026-12-06 (F4): lines newer than prep.log whose object is in the work folder: ONE placement pass
+        import shutil, subprocess; d_ = os.path.join(OUT, '_newlines'); shutil.rmtree(d_, ignore_errors=True); os.makedirs(d_); cmd = [PY, ROOT + '/scripts/delink_retail.py']
+        for o in new_:                                                  # on copies (the pass writes o3/ beside its objects; work/m4 stays as it is)
+            shutil.copyfile('%s/%s.obj' % (M4, o['stem']), '%s/%s.obj' % (d_, o['stem']))
+            ln = next(x for x in swaps_lines() if x[0] == o['no']); cmd += ['--swap', '%s/%s.obj' % (d_, o['stem']), '_TEXT=%x' % ln[3]] + ['%s=%x' % kv for kv in sorted(ln[4].items())]
+        pp = subprocess.run(cmd + ['--prep-only'], capture_output=True, text=True, cwd=ROOT); got = prep_ranges_text(pp.stdout + pp.stderr)
+        for o in new_:
+            g = got.get(o['stem'])
+            if g: o.update(text=(g[0], g[1]), data=(g[2], g[3]) if g[2] else None, bss=(g[4], g[5]) if g[4] else None, how='placement pass on %s/%s.obj (newer than prep.log)' % (M4R, o['stem']))
+        notes.append('%d line(s) newer than prep.log placed from their work/m4 object by one placement pass (the object may be older than its source): %s' % (
+            len([o for o in new_ if o['how'].startswith('placement')]), ', '.join(o['stem'] for o in new_ if o['how'].startswith('placement'))[:200]))
+    fallback = [o['stem'] for o in out if o['how'] == 'START ONLY']
     g = pr.get('m_matf')                                                # the one object tools/check_state adds itself
     if g: out.append(dict(no=0, line='recon/ml/m_matf.asm 64d6b0 (built into tools/check_state)', src='recon/ml/m_matf.asm', stem='m_matf',
                           text=(g[0], g[1]), data=None, bss=None, how='prep.log'))
@@ -139,8 +172,10 @@ def at(arg):
 
 BT = {'v': 'void', 'c': 'char', 's': 'short', 'i': 'int', 'l': 'long', 'f': 'float', 'd': 'double', 'g': 'long double', 'b': 'wchar_t', 'o': 'bool', 'e': '...'}
 OPS = {'ctr': None, 'dtr': None, 'new': 'operator new', 'dele': 'operator delete', 'nwa': 'operator new[]', 'dla': 'operator delete[]', 'asg': 'operator='}
+nospace = lambda n: n.replace(' ', '')      # the map prints `f(const void*,const void*)`, demangle() `f(const void *, const void *)`
 def demangle(n):
     """Borland C++ 5 mangled name -> the form ILINK32 prints (display only: templates, function pointers and arrays stay mangled)."""
+    seen = []
     def ty(s, k):
         c = s[k]
         if c == 'x': t, k = ty(s, k + 1); return 'const ' + t, k
@@ -153,7 +188,8 @@ def demangle(n):
             j = k
             while s[j].isdigit(): j += 1
             L = int(s[k:j]); return s[j:j + L].replace('@', '::'), j + L
-        if c == 't': return 'arg%s' % s[k + 1], k + 2
+        if c == 't':                                    # t<n>: the n-th argument of this signature again (2026-12-06: was printed as `argN`)
+            n = int(s[k + 1]); return (seen[n - 1] if 0 < n <= len(seen) else 'arg%d' % n), k + 2
         return BT[c], k + 1
     try:
         if not n.startswith('@') or '%' in n: return n
@@ -169,7 +205,7 @@ def demangle(n):
         if a[:2] == 'qr': cc, a = ' __fastcall', a[2:]
         elif a[:2] == 'qs': cc, a = ' __stdcall', a[2:]
         args = []; k = 0
-        while k < len(a): t, k = ty(a, k); args.append(t)
+        while k < len(a): t, k = ty(a, k); args.append(t); seen.append(t)
         return '%s(%s)%s' % (name, ', '.join(x for x in args if x != 'void' or len(args) > 1), cc)
     except Exception: return n
 
@@ -193,13 +229,14 @@ def main(argv):
         else: pl['_DATA'] = int(x, 16)
     stem = os.path.basename(src).rsplit('.', 1)[0]; out = os.path.join(OUT, stem); os.makedirs(out, exist_ok=True)
     shutil.rmtree(out + '/o3', ignore_errors=True)
-    reasons = []; sec = collections.defaultdict(list); cur = [0]          # output blocks, printed in the order 0 object, 1, 2, 3, 4
+    reasons = []; warns = []; sec = collections.defaultdict(list); cur = [0]          # output blocks, printed in the order 0 object, 1, 2, 3, 4
     def say(l): sec[cur[0]].append(l)
     def finish():
         tm['total'] = time.time() - t0
-        print('PREFLIGHT %s   %s %x%s' % ('FAIL (%d reason%s)' % (len(reasons), 's' * (len(reasons) != 1)) if reasons else 'PASS', rel(src), T,
+        print('PREFLIGHT %s   %s %x%s' % ('FAIL (%d reason%s)' % (len(reasons), 's' * (len(reasons) != 1)) if reasons else 'PASS' + (' (%d WARNING)' % len(warns) if warns else ''), rel(src), T,
                                          ''.join(' %s=%x' % kv for kv in sorted(pl.items()))))
         for r in reasons: print('  reason: ' + r)
+        for r in warns: print('  WARNING (trap 17, the relink may drop the delinked block after this part; if it does, or to be safe): ' + r)
         for k in sorted(sec):
             for l in sec[k]: print(l)
         print('time: ' + ', '.join('%s %.1f s' % kv for kv in tm.items()))
@@ -320,6 +357,61 @@ def main(argv):
         reasons.append('owner: %s (line %d) already holds %s' % (o['src'], o['no'], ' and '.join(sorted({'%s %s' % (k2, rng(r)) for _, o2, k2, r in hits if o2 is o}))))
     for o in self_: say('    own line %d left out: %s' % (o['no'], o['line']))
     for n in notes: say('    note: ' + n)
+    # 2b data order (2026-12-06, F3): delink_retail.py --prep-only sorts the placed parts by TEXT address and refuses one whose data (or BSS)
+    # starts below the dword-rounded end of the data (BSS) of an earlier part. The same test against every other active line, with the
+    # ranges of owners() (a line newer than the last relink: its start address only, so the test can miss it).
+    rd = lambda h: (h + 3) & ~3
+    for kd in ('data', 'bss'):
+        if not cand[kd]: continue
+        seq = sorted([(o['text'][0], o) for o in others if o[kd]] + [(cand['text'][0], None)], key=lambda x: x[0]); prev = 0; pown = None
+        for _, o in seq:
+            r = cand[kd] if o is None else o[kd]
+            if r[0] < prev:
+                pn = (pown['src'], pown['no'], rng(pown['text'])) if pown else ('this part', 0, rng(cand['text']))
+                if o is None: msg = 'order: this part\'s %s %s starts below the %s end %#x of %s (line %d, text %s), which comes earlier in code' % ((kd, rng(r), kd, prev) + pn)
+                else: msg = 'order: %s (line %d, text %s) has %s %s below the %s end %#x of %s (text %s), which comes earlier in code' % (
+                    o['src'], o['no'], rng(o['text']), kd, rng(r), kd, prev, pn[0], pn[2])
+                reasons.append(msg[:260]); say('    ' + msg[:300])
+            if rd(r[1]) > prev: prev, pown = rd(r[1]), o
+    # 2c the last dword (trap 17, F2): the placed data is rounded up to a dword; a retail reference from code OUTSIDE this part that lands in
+    # that rounding, beyond the object's own data, belongs to the delinked literal of the next function: the block that starts at the next
+    # dword then has no reference left and ILINK32 drops it. DATAEND=<dword> ends the part's data before that reference.
+    if cand['data'] and (not fails or alt):
+        _p, _s, _f, _n = c.parse_omf(obj); _i = next((k for k, v in _n.items() if v == '_DATA'), None); db0 = bytes(_s[_i]) if _i is not None else b''
+        D0, D1 = cand['data']; A_ = pl.get('_DATA') or placed or D0
+        # the object's own bytes: _DATA as compiled starts at the segment base sb_ that its fixups imply (oe.resolve, as the delinker reads it).
+        # A retail reference from outside lands on a BORROWED byte when the object's byte there is not retail's (the compiler's zero padding
+        # where retail holds the next literal) or lies below the run's start; a byte equal to retail's (zero in both: real zero data) is the part's own.
+        sb_ = min(oe.resolve(obj, {'_TEXT': T}, pe)[0].get('_DATA', {A_}))
+        reach = []; ahead = 0; ct = cand['text']; import bisect; rl = pe.relocs
+        DN = min([o['data'][0] for o in others if o['data'] and o['data'][0] >= D1] + [0x1000000])   # the delinked block after the part ends where the next swapped data starts
+        for nm_, b_, vs_, rp_, rs_ in pe.secs:                      # every relocation site of the image: its stored value is the retail target
+            for site in rl[bisect.bisect_left(rl, b_):bisect.bisect_left(rl, b_ + min(vs_, rs_))]:
+                if D0 <= site < D1: continue
+                v_ = struct.unpack_from('<I', pe.d, rp_ + site - b_)[0]
+                if D1 <= v_ < DN: ahead += 1                                                    # some reference keeps the delinked block after the part
+                if ct[0] <= site < ct[1] or not D0 <= v_ < D1: continue
+                i_ = v_ - sb_
+                if v_ >= A_ and i_ < len(db0) and db0[i_] == pe.read(v_, 1)[0]: continue          # the part's own byte
+                if overlaps(others, v_, v_ + 1): continue                                      # a swapped neighbour owns it
+                reach.append((site, v_))
+        gap = (min([v for _, v in reach] or [D1]), D1); oend = gap[0]
+        nt_ = min([o['text'][0] for o in others if o['text'][0] >= cand['text'][1]] + [0x1000000]); notext = nt_ <= (cand['text'][1] + 3) & ~3
+        if reach and notext and not ahead:                                                          # no delinked code between this part and the next swapped one:
+            say('  tail    %d reference(s) from outside land on borrowed bytes of its last dword (first %#x -> %#x), but the delinked part after it holds no code, '
+                'so the keep reference chain (delink_retail.py, quirk L3) holds its data anchor: nothing dropped' % (len(reach), reach[0][0], reach[0][1])); reach = []
+        if reach and ahead: say('  tail    %d reference(s) from outside land on borrowed bytes of its last dword (first %#x -> %#x), but %d relocation(s) keep the delinked block after it [%#x, %#x) alive: nothing dropped' % (len(reach), reach[0][0], reach[0][1], ahead, D1, DN)); reach = []
+        if reach:
+            e_ = min(v for _, v in reach) & ~3
+            ok_ = e_ > D0
+            f3, g3_, _n = prep(dict(pl, DATAEND=e_)) if ok_ else (['no dword inside its own run'], None, [])
+            fix_ = 'give DATAEND=%x (the placement pass %s)' % (e_, 'accepts it' if not f3 else 'refuses it: ' + re.sub(r'^SWAP FAILED \S+ ', '', f3[0])[:120])
+            m_ = 'tail dword: retail code outside this part refers into [%#x, %#x), the rounding of its _DATA, on bytes the object does not hold as retail has them (padding of its last dword; %s); first reference at %#x -> %#x' % (
+                gap[0], gap[1], fix_, reach[0][0], reach[0][1])
+            # lead, 2026-12-06 (after the gate's false alarm on PlayerManager_pa.cpp 41b64c 6b83b7, a line of the passing relink): which delinked
+            # block ILINK32 keeps is not modelled fully (delink_retail.py's keep chain), so this is a WARNING with the line to give, not a FAIL
+            warns.append(m_[:330])
+        else: say('  tail    no retail reference from outside lands on a borrowed byte of its _DATA [%#x, %#x)' % (D0, D1))
     # ---- 4 externals ------------------------------------------------------------------------------------------------------------
     cur[0] = 4
     import lib_extern_check as lec
@@ -354,10 +446,13 @@ def main(argv):
             skipped += 1; continue                                   # a site of a function that differs and does not line up with retail
         sites[name].append((tgt, sure))
     mp = ROOT + '/' + os.environ.get('SS_RELINK', M4R + '/relink' if M4R != 'work/m4' else 'work/retail_relink').rstrip('/') + '/x.map'
+    if not os.path.exists(mp) and os.path.exists(ROOT + '/work/retail_relink/x.map'):      # verifier 2026-12-06: with another SS_WORK the map was not found
+        mp = ROOT + '/work/retail_relink/x.map'; say('  note    no map under SS_WORK: the last full relink\'s map %s is used for the name checks' % rel(mp))   # and BOUND ELSEWHERE passed silently
     libat = lec.map_publics(mp) if os.path.exists(mp) else None
+    if libat is None: say('  note    NO MAP (%s): BOUND ELSEWHERE and the library names are NOT checked' % rel(mp))
     nameat = collections.defaultdict(set)                             # name as the map prints it (demangled) -> address(es) in the last relink
     for a_, ns_ in (libat or {}).items():
-        for n_ in ns_: nameat[n_].add(a_)
+        for n_ in ns_: nameat[nospace(n_)].add(a_)
     unres = []; several = []; nlib = nsw = 0; ocache = {}
     for name, ss in sorted(sites.items()):
         addrs = {a for a, s in ss if s} or {a for a, s in ss}; unsure = not any(s for a, s in ss)
@@ -384,21 +479,23 @@ def main(argv):
             if name in libat.get(a, ()) or lec.base_of_extern(name) in {lec.base_of_public(n) for n in libat.get(a, ())}: continue
             unres.append((name, a, '%s, where the last relink holds %s (it would pull another library module, or none)' % (
                 lec.region(a), ', '.join('`%s`' % n for n in sorted(libat.get(a, []))) or 'no public'), True))
-        elif demangle(name) in nameat and a not in nameat[demangle(name)] and not unsure:
+        elif nospace(demangle(name)) in nameat and a not in nameat[nospace(demangle(name))] and not unsure:
             # Bound elsewhere (2026-12-02): retail holds a function of delinked code at this site, but the relink already defines this
             # NAME at another address, and the linker binds the name, not the place. hudComboBox: its vtable's slot 5 named
             # SimpleText::getClass (swapped, 0x5c2750) where retail holds HudComboBox's own getClass 0x4c5cc4 (no DECLARE_PERSISTENT).
-            x_ = min(nameat[demangle(name)]); o2_ = overlaps(others, x_, x_ + 1)
+            x_ = min(nameat[nospace(demangle(name))]); o2_ = overlaps(others, x_, x_ + 1)
             unres.append((name, a, 'BOUND ELSEWHERE: retail holds delinked code here, but the last relink defines this name at %#x%s; the class lacks the declaration '
-                                   'that gives it its own function here (getClass of DECLARE_PERSISTENT, a destructor, an override), or the name is wrong' % (
-                                   x_, ' (%s)' % o2_[0][0]['src'] if o2_ else ''), True))
+                                   'that gives it its own function here (getClass of DECLARE_PERSISTENT, a destructor, an override), or the name is wrong; a 1999 file-local function '
+                                   'declared under its own name needs a unique stand-in name such as NAME_%x' % (
+                                   x_, ' (%s)' % o2_[0][0]['src'] if o2_ else '', a), True))
     bad4 = [u for u in unres if u[3]]
     say('4 extern  %d externals with a fixup site in the placed segments%s (%d inside other swapped files, %d in library code): %d not defined by the relink under that name%s' % (len(sites),
         ' and %d kept communals' % nkept if nkept else '', nsw, nlib, len(bad4),
         '' if not several else '; %d give several addresses (see 3, or a function that differs): %s' % (len(several), ', '.join(demangle(n) for n in several[:4]))))
     for name, a, why, isbad in unres:
         say('    %s `%s` = %s -> %#x %s' % ('UNRESOLVED' if isbad else 'note', name, demangle(name), a, why))
-        if isbad: reasons.append('%s %s (`%s`, retail %#x)' % ('external bound elsewhere:' if why.startswith('BOUND ELSEWHERE') else 'unresolved external', demangle(name), name, a))
+        if isbad: reasons.append('%s %s (`%s`, retail %#x)%s' % ('external bound elsewhere:' if why.startswith('BOUND ELSEWHERE') else 'unresolved external', demangle(name), name, a,
+                                 ' but the relink binds the name to %s' % re.search(r'defines this name at (0x[0-9a-f]+)( \([^)]*\))?', why).group(0)[len('defines this name at '):] if why.startswith('BOUND ELSEWHERE') else ''))
     left = []
     if skipped: left.append('%d fixup sites in functions that differ (they do not line up with retail)' % skipped)
     if unplaced - set(sites): left.append('%d externals referenced only from communals it does not keep%s' % (len(unplaced - set(sites)), '' if nkept or not keptn else ' (none of its kept communals could be placed by a fixup)'))

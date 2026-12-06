@@ -7807,3 +7807,89 @@ it. Nothing reconstructed; the headline stays 73.546% (2040364 B).
   appended) reads DIFFERENT. Not covered: a header copy beside the source (known trap), another drive, a path with spaces.
 - **Not a defect:** `accept_run.py`'s note "gives no swaps lines in a fenced block" for two wave-6 reports: those reports hold no swaps
   line in any form (the lead placed the lines); the note is right.
+- **The fix run** (mode, said before: ONE workflow, 7 sonnet builders, one per tool with its own files and a gate made of the known failing
+  cases, and 6 refuting sonnet verifiers; run wf_2bf36dea-d1f, script `recon/notes/workflow_tools_fix_2026-12-06.js`, journal
+  `recon/notes/tools_fix_2026-12-06_journal.jsonl`, reports `recon/notes/reports/toolfix_*_2026-12-06.md`): 13 agents, 35 min, 442 tool
+  calls, 1,045,976 tokens, 6,689k cost units (`tables/swarm_runs.csv`), no bytes by design. Verdicts: funcdiff and target_sweep accept;
+  symfind, part_move, draft_classes, preflight accept with fixes (the preflight builder's own gate FAILED by one false alarm). The lead
+  applied every `fix` defect and re-ran every gate; figures below are the lead's runs.
+- **`funcdiff.py` / `try_func.py`** (gate `scripts/probes/funcdiff_next_gate.py`: GATE PASSED; 2,000 EXACT rows 0 regressions, 327 DIFF rows:
+  15 moved, all through the fixes): (1) a final `ret N` keeps its last 00 (the padding strip took it when the sizes differ:
+  ToolPlugin::tbarCallback 0x5a0f18 read 98.4% at -S, now 100%; 106 of 379 draft rows move by 0.1 to 0.6 points); (2) **"identical
+  after normalisation" and SAME-SHAPE are printed only when the bytes are equal with the fixups masked**; when every instruction pairs
+  and the bytes do not, funcdiff prints `same instructions, bytes differ (NOT identical)` with the offsets and try_func the new verdict
+  `SAME-INSTRUCTIONS` (exit 4): GuiPhoneList::removeEntry 0x4e6cf4 has 2 jumps that are near in ours and short in retail (+0x1e, +0x2e;
+  208 B against 200 B) and read SAME-SHAPE 100% until today. The two gate rows the verifier of the 190th had flagged (MissionEditor::
+  onCommand, SimPlanet::load) are byte-equal in the swapped objects; the other sizes in `tu_report.csv` belong to the Tribes-tree objects.
+  (3) no traceback under `| head`; (4) a failed selfrel pass prints `selfrel pass: not run (reason)`; (5) data after a `ret` that is not a
+  public (PolyBSPClip::intersect 0x602150: 8 zero bytes, then a stub) no longer decodes out of step; (6) `--batch FILE` (one JSON line per
+  row; 4 processes: 1.0 s against 3.1 s for 40 rows). Left out, as before: branch targets and rel32 call values are not compared (that
+  is `target_sweep.py`); data after a function can still decode as code (2 of the 2,000 EXACT rows).
+- **`swap_preflight.py`** (gate `scripts/probes/preflight_next_gate.py a b c d`: GATE PASSED after the lead's change; 91 lines, every 15th of
+  the list: 0 differ from the old tool, 0 false alarms; time 101%): F1 the name clash FAILS (`bound elsewhere`, both addresses 0x530f68 and
+  0x4aedb4 and the owning file; the old rule read only library code); F3 the data order FAILS with the delinker's own test; F4 a part
+  newer than the last relink is placed on the fly for the owner step; **F2 (trap 17, a delinked neighbour's literal in the part's last
+  dword) is a WARNING, not a FAIL**: the builder's model of which delinked block ILINK32 keeps gave one false alarm on a line of the
+  passing relink (PlayerManager_pa.cpp 41b64c 6b83b7), its two rounds were used, and the lead turned the FAIL into `PREFLIGHT PASS
+  (1 WARNING)` with the line to give (`give DATAEND=6e29e0` on the 190th case). Also: the map of the last full relink is used when
+  SS_WORK holds none (BOUND ELSEWHERE passed silently there), and a missing map is said. Left out: F1 reads the map only, so a clash with
+  a public of a line newer than the last relink is not seen; lines that share a last dword with a SWAPPED neighbour fail by owner
+  without a DATAEND proposal.
+- **`target_sweep.py`** (gate `scripts/probes/target_sweep_gate.py`: 12 checks, GATE PASSED): a name that an active swapped object defines is
+  read from those objects, so the compareNames extern reads WRONG (expected 0x4aedb4, retail 0x530f68); the two swallowed exceptions are
+  counted by type; UNKNOWN is split into calls and data, and names the map does not hold are seeded from our tables: one name at two
+  addresses or two names at one print INCONSISTENT (`_squadDefs` 0x74c2cc, `_squadVehicles` 0x74c2dc); the displacement doubt is not
+  a defect (a seeded displaced target reads OK, the changed index WRONG); twin rows ask `symfind.py` before they are dropped. The
+  original miss of the 190th was not reproduced (no stale map is left): the fix is a hardening, not a proven cause.
+- **`draft_classes.py`** (gate `scripts/probes/draft_classes_gate.py`: GATE PASSED; functional 0 of 66 tool wrong, blockers 10 of 12, 7 hand
+  rows 7 right): `--functional --check` is the lost-draft test (3 seeded rows fail; the real table: 93 rows, 0 failed, 3 accepted by
+  their own text: two functions kept under `#if 0`, one row marked `check-accepted:`); class `const` works (3 of 3 seeds: "0 of 380" is
+  a fact); a base/index swap inside one operand is sub `operand-order` (0x4f0a20); the cache key is the source's content hash; the
+  small faults (`-0x1`, the empty mapping). **Verifier's finding, fixed by the lead: three true register swaps read "local"** because a
+  prologue with another row between its pushes left the later saves in the mapping (0x477c54, 0x536758, 0x4692dc now `swap`; 0x4dae0c,
+  0x479da4, 0x474ec0 stay `local`: their mapping does change inside the function); an `import` of the script no longer rewrites the table.
+- **`scripts/symfind.py`** (new; gate `scripts/probes/symfind_gate.py 20`: 408 publics of 68 swapped files with the placement hidden: right
+  383, wrong 0, none 25, all ties of identical-bytes functions; the builder's every-3rd run: 3,425 publics, wrong 0): which public of an
+  object is the function at a retail address, by placement, the source's `// 0xADDR` comment, the tables' names, bytes; a tie returns no
+  symbol. Verifier's three fixes applied (overloads by argument list: 22 of 22; an undecodable public stays a candidate; the size guess
+  has a floor). Of the rows the four tools of the 190th skipped it resolves 13 of 13 twin rows, 134 of 136 same-shape rows, 78 of 91
+  functional rows. Wired into `target_sweep.py`; `draft_classes.py` keeps its own best-of-six where symfind has no answer.
+- **`swarm_cost.py`, `probes/unit_wave_args.py`** (gate `scripts/probes/runtools_gate.py`: 15 of 15): functions an agent wrote and the lead
+  placed are credited and marked (wave 6: 0.68 -> 0.96 B per 1,000 units, the hand figure; the 186th run 0.00 -> 0.36); an Agent-tool
+  transcript or a session folder is costed; a wrong `--total` is refused; `--check ARGS.json` refuses a unit whose `lib` is not its
+  file's folder. Finding: the 188th slip was typed at the launch, the args file was right: the parallel-run skill now says to copy the
+  args, run `--check`, then a `dry` launch.
+- **Adopted** (the four `_next` copies are the tools now; the three `*_next_gate.py` probes compare against `scripts/X_old.py`, made with
+  `git show ddc9ffab:scripts/X.py`, not kept): after the adoption the lead ran `funcdiff_next_gate.py --quick`, `preflight_next_gate.py a`
+  and `part_move_next_gate.py` again: GATE PASSED three times (the part_move gate needed its import renamed). The verdict word is taught
+  in `.claude/agents/twin-matcher.md`, `HARNESS.md`, `twin_jobs.py`, `small_jobs.py` (found with `rule_grep.py SAME-SHAPE`).
+- **What the fixed tools found in our records:**
+  - `tables/function_names_retail.csv` 0x66c13c said `CSDelegate::CSDelegate` (carried:verified, a vtable-slot guess); the swapped back-port
+    `netCSDelegate_p1.cpp` has the DESTRUCTOR there (`funcdiff.py work/m4/netCSDelegate_p1.obj bdtr 0x66c13c`: 111 B, identical; Tribes
+    netCSDelegate.cpp:117). Row added to `function_names_recon.csv` (confidence 95), applied.
+  - `tables/target_sweep.csv` regenerated (`--tier all`): functional tier 86 functions (74 OK, 11 OK-WITH-UNKNOWN, 1 WRONG: HercF9 0x49d620,
+    known since the 190th), second tier 101 (90 OK, 10 OK-WITH-UNKNOWN, 1 WRONG: ToolPlugin::FopenOrSave 0x5a36dc, `delete` against
+    `delete[]`, known). New: 40 retail addresses are reached by more than one name in our files (lines INCONSISTENT): stand-in classes
+    of drafts beside the real name (`SimContainer_g::onRemove` 0x57b1d8, `ClientObject15::fn5af408` = `Sfx::Manager::play` 0x5af408,
+    `BSBase::BSBase` = `SimGui::HelpCtrl::HelpCtrl` 0x5bafcc, `PGBase::PGBase` = `SimGui::ActiveCtrl::ActiveCtrl` 0x5bcb58) and globals
+    (`_unk6b4810` = `stepLimit` 0x6b4810, `_throttleReverse` = `backturnReversed` 0x6c5b10, `_unk6c5b12` = `squawkChat` 0x6c5b12, the four
+    of `gSaveGame`). None is in the relink (drafts and second tier only): they are work for Next item 8 (stand-in names), not defects.
+  - `blockers.csv` row GuiPhoneList 0x4e6cf4: the difference is named (2 jumps short in retail at +0x1e and +0x2e).
+  - Stale notes `// 0xADDR NAME: exact since ...` stand above OTHER functions in `tank_p1.cpp` and `staticShape_p1.cpp` (the function moved
+    to a part, its note stayed): symfind's address-comment way reads them; not edited today (recon sources of the relink were not touched).
+- **`symfind.py` wired in** (after the adoption, by the lead): `target_sweep.py` asks it before a twin row is dropped; `draft_classes.py`
+  asks it before its best-of-six (the table: 366 rows, found by name 329, by symfind 31, by best-of-six 6; before 334 / - / 46), and
+  **leaves out a row whose function is in the relink since the survey** (`work/m4/prep.log`: 16 input rows, 14 of the table: the three
+  placed in the 190th, Tank 0x432cd8, getUpdatePriority, and nine older ones, seven of which had been classed on an unrelated function of
+  similar size); `quirk_triggers.py --gate` asks it before a row is skipped (1 row found). `tables/draft_classes.csv` regenerated: exact 4
+  rows (2,736 B: projCollide 0x44bc58, ESCSDelegate::sendConnectInfo 0x45cecc, HudMtrIntDamage::onAdd 0x523b24, Snowfall::processArguments
+  0x54b7c8; all four known, Next item 2), slot 7, register 28, order 33, copies 17, structure 277. Gates after the wiring:
+  `draft_classes_gate.py` GATE PASSED (its check b0 now expects the real table to pass with 3 accepted rows), `--functional --check`
+  93 rows, 0 failed, 3 accepted. Not wired: `probes/funcdiff_reloc_gate.py` (a finished gate of the 190th).
+- **Not fixed, recorded only (4a):** `probes/rettype_scan.py`'s false conflicts (same-named classes at namespace level); the keep rule of
+  the delinker for trap 17 (so that check is a warning); recall tests for 7 quirk hunk rules; re-opening the 29 `functional` rows that
+  say register or slot with C25/C137; the C25 tie-break, the 19 library functions, the twins' names, the encoding fingerprint (the
+  outside review's doubts); `target_sweep.py`'s INCONSISTENT lines against map labels.
+- **Yield of the agent run** (the mode line's second half): no bytes, by design. It bought seven repaired or new tools with gates, and
+  the verifiers found four faults the builders' own gates had passed (three register swaps read as local; an import that rewrote the
+  table; overloads told apart by size; the preflight's false alarm). 6,689k cost units for 13 agents; the lead's adoption on top.

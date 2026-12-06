@@ -58,7 +58,7 @@ for tu, rr in list(jobs.items())[:MAXJ]:
          'offsets to what the target decompilation shows. Declare only what you need (a minimal class with the members at the right',
          'offsets is fine: pad with `char _pad[N];`). Use `__fastcall` free functions or class methods as the twin does.',
          'Test ONE function: `.venv/bin/python -I scripts/try_func.py work/twins/%s/code/%s.cpp SYMBOL-SUBSTRING 0xADDR SIZE`' % (name, name),
-         '(SAME-SHAPE = done; DIFF = read the first hunk and fix; at most 4 tries per function, then move on).',
+         '(SAME-SHAPE = done; DIFF or SAME-INSTRUCTIONS = not done: read the first hunk, or the line that names the differing jumps, and fix; at most 4 tries per function, then move on).',
          'Rules: never edit recon/, tools/ or docs/; no inline asm or __emit__; names you invent are guesses.',
          'When done, append one line per target to work/twins/results.csv: `addr,job,verdict,tries,similarity,guessed_name`.', '']
     for r in rr:

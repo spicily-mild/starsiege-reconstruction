@@ -2,12 +2,19 @@
 """Move ONE exact function from a draft into a partial file, and change the file and its tools/swaps.txt line in the same call, only when `swap_preflight.py` passes (WORK_PACKAGES 4a, STATUS T1; skill starsiege-only step 2b).
 
 usage (repo root):
-  python3 -I scripts/part_move.py DRAFT 0xADDR PART [--note TEXT] [--include LINE]... [--data HEX] [--date YYYY-MM-DD] [-n]
+  python3 -I scripts/part_move.py DRAFT 0xADDR PART [--note TEXT] [--include LINE]... [--sig TEXT] [--carry NAME]... [--data HEX] [--date YYYY-MM-DD] [-n]
 DRAFT and PART are source files in a folder named `code` (recon/<library>/code/); PART without a folder is taken beside DRAFT; a PART
 that does not exist is made (head comment, the draft's #include lines above the function, the function) and gets a new swaps line.
   --note TEXT      why it is exact now; goes into the draft's "moved to" line (and a new part's head)
   --include LINE   a line the part needs, verbatim (an #include with its comment, or an extern declaration); added after the part's
                    last #include unless the part already has it. Repeat for more lines.
+  --sig TEXT       the draft has no `// 0xADDR` line above the function (a copy of a Tribes file): the unique column-0 line that contains TEXT and
+                   is followed by a function body names the block; the tool writes the `// 0xADDR Qualified::name` line itself (refused when
+                   none or several lines match)
+  --carry NAME     copy the top-level declaration NAME from the draft into the part, once: struct/class/union/enum definition, typedef, extern
+                   line, static/inline function (the comment lines right above it come along); a global one after the part's includes, one
+                   inside a namespace right before the moved block. Repeat for more. When the test compile fails the tool names the identifiers
+                   the compiler objects to and says which of them the draft declares (pass those with --carry).
   --data HEX       the swaps line's _DATA address when the move changes it (else the line's other fields stay as they are)
   --date           the date written into the comments (default: today)
   -n               dry run: everything but the three writes; prints the diffs
@@ -24,9 +31,28 @@ First line: `PART_MOVE PASS ...`, `PART_MOVE FAIL ...` or `PART_MOVE REFUSED: re
 Refused: tools/check_state is running (work/.check_state.lock); DRAFT is itself a swapped file (two swaps would change: by hand); PART
 exists without an active swaps line (parked); PART already holds a block at ADDR; no or several function blocks at ADDR in DRAFT.
 Not done here (say it in the report): the body edit that makes the function exact comes BEFORE this tool; the free text of an existing
-part's head comment (which functions it holds) is not rewritten, only its range; declarations the function needs from the draft are
-not carried along (the test compile fails and names them: pass each with --include); a PASS is the preflight's PASS, the proof is
-`tools/check_state --full` (commit_both.py --check). SS_SWAPS / SS_WORK as swap_preflight.py.
+part's head comment is not rewritten, only its range and a recognisable name list (see 2026-12-06); a declaration the draft does not hold (an
+extern the hand move invented, a changed header) is passed with --include; a PASS is the preflight's PASS, the proof is
+`tools/check_state --full` (commit_both.py --check). SS_SWAPS / SS_WORK as swap_preflight.py; SS_PM_TEST = another folder for the test copy (default work/part_move; added 2026-12-06 so that
+a gate can run the tool on scratch mirrors: DRAFT, PART and the swaps list were already free).
+
+Changes 2026-12-06 (the 191st, part_move.py): (1) --sig. (2) --carry and the missing-identifier report (also the names on the lines the
+compiler objects to that the draft declares, e.g. NamedEntry behind "Type name expected"); a new part whose block sits inside a column-0
+`namespace X {` of the draft gets the same namespace around it. (3) a trailing `//` comment on the signature, the `{` or the `}` line no longer
+gives "0 function blocks" (the old test `endswith(';')` read a comment ending in `;` as a declaration). (4) a head range followed by
+`: a, b)` or ` (a, b)` gets the moved name in address order among the listed names that are blocks of the part (else last), as `NAME since DATE`;
+any other head keeps the printed reminder. Gate (scripts/probes/part_move_next_gate.py, one command, about 2 min, prints GATE PASSED): (a) the old
+gate's four cases with the new tool: block, draft, swaps 4 of 4, whole part 2 of 4 as before; (b1) snowfall.cpp 0x54b7c8 --sig: old REFUSED,
+new finds the block; preflight FAIL as it is (1 of 40 B of _DATA differs at 0x6e7003: the known data problem); (b2) hostDelegate of recon 1aa5360
+into a new part: without --carry the compile fails and names ActiveArrayAcc_hd and NamedEntry; with --carry NamedEntry --carry ActiveArrayAcc_hd
+the _TEXT (561 B) equals the committed hostDelegate_x1f.cpp's, fixup bytes masked; its preflight still FAILS on an unresolved external (the
+draft body calls the stand-in setMode, which the hand move changed to setNumCols: a body edit, not the tool's); (b3) three of four seeded comment
+variants were refused by the old tool, the new one gives the same part text as the plain draft in 4 of 4; (b4) colon and paren list forms, a name
+that must go before a listed one, an unrecognised head: 4 of 4; (c) five historical moves (vehicle_m3a 0x46eed0, fearGuiTextFormat_p2 0x5000e4,
+herc_p1e 0x49c2e0, tank_p1e 0x43080c, hercf_w10_p4 0x49f33c) rebuilt from git on mirrors: old and new give the same part, draft, swaps list,
+first line and status, 5 of 5, all PASS; (d) real recon/ and tools/swaps.txt unchanged. Left out: --carry of a declaration inside a class,
+of a macro, of a `static` data definition; a carried declaration that itself needs others (call --carry again, the report names them); the
+namespace wrap only for NEW parts (an existing part's structure is kept); head lists with free text ("slot 1 write", "one function").
 
 Fix 2026-12-05 (185th): the test copy gets the part's sibling headers (`#include "code/X.h"`). Gate: the 185th Tank move 0x432790 into tank_p2e,
 which failed with "Unable to open include file" before, now PASSES with the hand move's result (2 of 2 functions exact, 1,147 B); 1 of 1.
@@ -48,11 +74,12 @@ import datetime, difflib, glob, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SWAPS = os.environ.get('SS_SWAPS') or 'tools/swaps.txt'
 SWAPS = SWAPS if os.path.isabs(SWAPS) else os.path.join(ROOT, SWAPS)
-TEST = os.path.join(ROOT, 'work/part_move')
+TEST = os.environ.get('SS_PM_TEST') or 'work/part_move'                  # 2026-12-06: the test copy's folder (default off: work/part_move)
+TEST = TEST if os.path.isabs(TEST) else os.path.join(ROOT, TEST)
 LOCK = os.path.join(ROOT, 'work/.check_state.lock')
 ADDR_RE = re.compile(r'// (0x[0-9a-fA-F]{5,8})\b')
 RANGE_RE = re.compile(r'([Rr]etail (?:1\.000 )?)0x([0-9a-fA-F]+)-0x([0-9a-fA-F]+)')
-LIST_RE = re.compile(r': ((?:[~\w:]+, )*[~\w:]+)\)')          # `0xA-0xB: name, name)`: the head lists the part's functions by name
+LIST_RE = re.compile(r'(: | \()((?:[~\w:]+, )*[~\w:]+)\)')    # `0xA-0xB: name, name)` or `0xA-0xB (name, name)`: the head lists the part's functions by name
 INC_RE = re.compile(r'\s*#\s*include\s*[<"]([^>"]+)[>"]')
 PLACE_RE = re.compile(r'placement pass OK: text \[(0x[0-9a-f]+), (0x[0-9a-f]+)\)')
 rel = lambda p: os.path.relpath(p, ROOT)
@@ -81,18 +108,27 @@ def write(path, text):
     if open(path, encoding='latin-1', newline='').read() != text: raise SystemExit('READ-BACK DIFFERS: %s (written text is not what the disk holds)' % rel(path))
 
 
+STR_RE = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+
+
+def nc(s):
+    """The line without its trailing `//` comment (a `//` inside a string or char literal stays), right-stripped."""
+    m = STR_RE.sub(lambda g: 'x' * len(g.group(0)), s); i = m.find('//')
+    return (s if i < 0 else s[:i]).rstrip()
+
+
 def block_end(lines, i):
     """lines[i] is a `// 0xADDR` line. -> index of the function's closing line when a function follows it (further comment lines, the
     signature, a `{` line, the first column-0 `}`), else None (a head comment that starts with an address, a "moved to" line, data)."""
     j = i + 1
     while j < len(lines) and lines[j].startswith('//') and not ADDR_RE.match(lines[j]): j += 1
     if j >= len(lines) or not lines[j].strip() or lines[j][0] in '/#}{ \t': return None
-    if '{' in lines[j] and lines[j].rstrip().endswith('}'): return j                      # a one-line function
+    if '{' in lines[j] and nc(lines[j]).endswith('}'): return j                           # a one-line function
     k = j
-    while k < len(lines) and lines[k].rstrip() != '{':
-        if not lines[k].strip() or lines[k].startswith('//') or lines[k].rstrip().endswith(';'): return None
+    while k < len(lines) and nc(lines[k]) != '{':                         # 2026-12-06: a trailing `//` comment on the signature or the `{` line is no reason to refuse
+        if not lines[k].strip() or lines[k].startswith('//') or nc(lines[k]).endswith(';'): return None
         k += 1
-    while k < len(lines) and lines[k].rstrip() != '}':
+    while k < len(lines) and nc(lines[k]) != '}':
         if ADDR_RE.match(lines[k]): return None
         k += 1
     return k if k < len(lines) else None
@@ -117,6 +153,65 @@ def func_name(blk):
     return '?'
 
 
+def sig_block(dl, addr, sig):
+    """2026-12-06 (--sig): a draft without `// 0xADDR` lines. The unique column-0 line that contains SIG and is followed by a function body gets
+    a `// 0xADDR Qualified::name` line above it. -> new draft lines (the original plus that one line), the line index of the signature."""
+    hits = []
+    for j, l in enumerate(dl):
+        if sig in l and l.strip() and l[0] not in '/#}{ \t' and block_end(dl[:j] + ['// 0x0'] + dl[j:], j) is not None: hits.append(j)
+    if len(hits) != 1:
+        raise Refused('--sig %r: %d function signatures in the draft%s' % (sig, len(hits), (' (lines %s)' % ', '.join(str(h + 1) for h in hits[:8])) if hits else
+                      ' (wanted: a column-0 line containing it, followed by the body up to a column-0 `}`)'))
+    j = hits[0]; m = re.search(r'((?:operator\s*[^\s\w(]+|[~\w]+)(?:::(?:operator\s*[^\s\w(]+|[~\w]+))*)\s*\(', nc(dl[j]))
+    return dl[:j] + ['// %#x %s' % (addr, m.group(1) if m else '?')] + dl[j:], j
+
+
+def ns_at(lines, i):
+    """Names of the namespaces (`namespace X` + `{`) that are open at line I, by counting braces above it."""
+    stack = []; pend = None
+    for l in lines[:i]:
+        t = nc(re.sub(r'/\*.*?\*/', '', STR_RE.sub('""', l)))
+        m = re.match(r'\s*namespace\s+(\w+)\s*(\{)?', t)
+        if m: pend = m.group(1)
+        for ch in t:
+            if ch == '{': stack.append(pend); pend = None
+            elif ch == '}' and stack: stack.pop()
+        if pend and t.strip() and not t.strip().startswith('namespace'): pend = None
+    return [x for x in stack if x]
+
+
+def find_decl(dl, name):
+    """2026-12-06 (--carry): the top-level declaration of NAME in the draft: struct/class/union/enum definition, typedef, extern line,
+    static/inline function. -> (lines with the comment lines right above, namespaces open there, first line index). Refused when none or several."""
+    w = re.escape(name); hits = []
+    for i, l in enumerate(dl):
+        if not l.strip() or l[0] in '/#}{ \t': continue
+        t = nc(l); kind = None
+        if re.match(r'(?:typedef\s+)?(?:struct|class|union|enum)\s+%s\b' % w, t) or (t.startswith('typedef') and re.search(r'\b%s\s*;$' % w, t)): kind = 'type'
+        elif re.match(r'extern\b', t) and re.search(r'\b%s\b' % w, t): kind = 'extern'
+        elif re.match(r'(?:static\s+)?inline\b|static\b', t) and re.search(r'\b%s\s*\(' % w, t): kind = 'func'
+        if not kind: continue
+        k = i; brace = False
+        if kind == 'func' and '{' in t and t.endswith('}'): pass                       # a one-line function
+        elif kind == 'func':
+            k = i + 1
+            while k < len(dl) and not dl[k].startswith('}'): k += 1
+        else:                                                          # type, extern: to the first `;` (a type with a body: the column-0 `}...;` that closes it)
+            while k < len(dl):
+                brace = brace or '{' in nc(dl[k])
+                if (brace and k > i and dl[k].startswith('}') and nc(dl[k]).endswith(';')) or (brace and k == i and nc(dl[k]).endswith(';')) \
+                        or (not brace and nc(dl[k]).endswith(';')): break
+                k += 1
+        if k >= len(dl): continue
+        hits.append((i, k, kind == 'type' and not brace))
+    full = [h for h in hits if not h[2]] or hits                       # a forward declaration `struct X;` only when there is no definition
+    if len(full) != 1:
+        raise Refused('--carry %s: %d top-level declarations in the draft%s' % (name, len(full), (' (lines %s)' % ', '.join(str(h[0] + 1) for h in full[:8])) if full else ''))
+    i, k, _ = full[0]; a = i
+    while a > 0 and dl[a - 1].startswith('//') and not ADDR_RE.match(dl[a - 1]): a -= 1
+    return dl[a:k + 1], ns_at(dl, i), i
+
+
 def add_lines(pl, extra, before):
     """Put each line of EXTRA after the last #include above line BEFORE, unless the part has it (same include target, or the same line)."""
     added = []
@@ -130,9 +225,11 @@ def add_lines(pl, extra, before):
     return added
 
 
-def plan(dl, pl, addr, draftname, partname, date, note, extra):
-    """Draft lines, part lines (None: a new part) -> (new draft lines, new part lines, function name, block, added lines)."""
+def plan(dl, pl, addr, draftname, partname, date, note, extra, sig=None, carry=()):
+    """Draft lines, part lines (None: a new part) -> (new draft lines, new part lines, function name, block, added lines).
+    SIG: the signature text that names the block when the draft has no `// 0xADDR` line; CARRY: names of declarations to copy along."""
     cand = [b for b in blocks(dl) if b[0] == addr]
+    if not cand and sig: dl = sig_block(dl, addr, sig)[0]; cand = [b for b in blocks(dl) if b[0] == addr]
     if len(cand) != 1:
         moved = [l for l in dl if ADDR_RE.match(l) and int(ADDR_RE.match(l).group(1), 16) == addr and ' moved to ' in l]
         raise Refused('%d function blocks at %#x in %s%s' % (len(cand), addr, draftname, ' (already moved: `%s`)' % moved[0][:110] if moved else
@@ -140,6 +237,11 @@ def plan(dl, pl, addr, draftname, partname, date, note, extra):
     _, i, k = cand[0]; blk = dl[i:k + 1]; name = func_name(blk)
     line = '// %#x %s: exact since %s%s, moved to %s' % (addr, name, date, ' (%s)' % note if note else '', partname)
     nd = dl[:i] + [line] + dl[k + 1:]
+    gl = []; nsc = []; nsn = ns_at(dl, i)                      # carried declarations: global ones go after the includes, namespace ones before the block
+    for c in carry:
+        d, dns, _ = find_decl(dl, c)
+        if dns != nsn[:len(dns)] and dns: raise Refused('--carry %s lives in namespace %s, the block in %s: by hand' % (c, '::'.join(dns), '::'.join(nsn) or 'none'))
+        (nsc if dns else gl).append((c, d))
     if pl is None:
         seen = set(); incs = []
         for l in dl[:i]:
@@ -148,14 +250,26 @@ def plan(dl, pl, addr, draftname, partname, date, note, extra):
         np_ = ['// Reconstruction (Starsiege-only; a partial file cut from %s, retail 1.000 %#x-%#x; every name is a GUESS). Its one function is exact' % (draftname, addr, addr),
                '// (scripts/part_move.py, %s%s). Bounds and evidence of the whole file: %s.' % (date, ': ' + note if note else '', draftname)] + incs + ['']
         added = add_lines(np_, extra, len(np_) - 1)
-        return nd, np_ + blk + [''], name, blk, added
+        for c, d in gl: np_ += d + ['']; added.append('carry ' + c)
+        body = [x for c, d in nsc for x in d + ['']] + blk; added += ['carry ' + c for c, d in nsc]
+        if nsn:
+            body = [x for n in nsn for x in ['namespace ' + n, '{', '']] + body + [''] + ['} // namespace ' + n for n in reversed(nsn)]
+        return nd, np_ + body + [''], name, blk, added
     pb = blocks(pl)
     if any(a == addr for a, _, _ in pb): raise Refused('%s already holds a block at %#x (delete the draft\'s copy by hand)' % (partname, addr))
     np_ = list(pl)
     added = add_lines(np_, extra, pb[0][1] if pb else len(np_)); sh = len(added)
+    for c, d in gl:                                                    # once: not when the part has the declaration's first code line
+        first = next(x for x in d if not x.startswith('//'))
+        if any(x.strip() == first.strip() for x in np_): continue
+        inc = [j for j in range(pb[0][1] if pb else len(np_)) if INC_RE.match(np_[j])]
+        at = inc[-1] + 1 if inc else 0; ins = [''] + d + ['']
+        np_[at:at] = ins; sh += len(ins); added.append('carry ' + c)
+    nblk = [x for c, d in nsc if not any(y.strip() == next(z for z in d if not z.startswith('//')).strip() for y in np_) for x in d + ['']] + blk
+    added += ['carry ' + c for c, d in nsc]
     later = [b for b in pb if b[0] > addr]
     if later:
-        at = later[0][1] + sh; np_[at:at] = blk + ['']
+        at = later[0][1] + sh; np_[at:at] = nblk + ['']
     else:
         while np_ and not np_[-1].strip(): np_.pop()
         # 186th: a part that closes a namespace after its last function (`};` or `}` at column 0) gets the block before that line
@@ -164,9 +278,9 @@ def plan(dl, pl, addr, draftname, partname, date, note, extra):
         if pb and close:
             at = close[0]
             while at > last + 1 and not np_[at - 1].strip(): at -= 1
-            np_[at:at] = [''] + blk
+            np_[at:at] = [''] + nblk
         else:
-            np_ += [''] + blk + ['']
+            np_ += [''] + nblk + ['']
     return nd, np_, name, blk, added
 
 
@@ -201,6 +315,15 @@ def swaps_plan(sl, partrel, draftrel, addr, data):
     return sl[:at] + [new] + sl[at:], at, new, None, addr, ex
 
 
+def missing_names(text):
+    """Identifiers the compiler's error lines name as undefined / not a member / not a type, in order, once each."""
+    out = []
+    for l in text.splitlines():
+        if 'Error' in l and re.search(r'Undefined symbol|Undefined structure|not a member|Type name expected', l):
+            out += [x for x in re.findall(r"'([~\w:]+)'", l) if x not in out]
+    return out
+
+
 def locked():
     try: pid = int(open(LOCK).read().split()[0]); os.kill(pid, 0); return pid
     except Exception: return 0
@@ -211,11 +334,12 @@ def udiff(a, b, name):
 
 
 def main(argv):
-    argv = list(argv); opt = {'--note': '', '--data': '', '--date': datetime.date.today().isoformat()}; extra = []; dry = False; pos = []
+    argv = list(argv); opt = {'--note': '', '--sig': '', '--data': '', '--date': datetime.date.today().isoformat()}; extra = []; carry = []; dry = False; pos = []
     while argv:
         a = argv.pop(0)
         if a == '-n': dry = True
         elif a == '--include' and argv: extra.append(argv.pop(0))
+        elif a == '--carry' and argv: carry.append(argv.pop(0))
         elif a in opt and argv: opt[a] = argv.pop(0)
         elif a.startswith('-'): sys.exit(__doc__.split('\nWhat it does')[0])
         else: pos.append(a)
@@ -234,7 +358,7 @@ def main(argv):
         if swaps_find(sl, rel(draft))[0] is not None: raise Refused('%s is itself a swapped file (line %d of %s): moving a function out of it changes two swaps; by hand' % (rel(draft), swaps_find(sl, rel(draft))[0] + 1, rel(SWAPS)))
         dl, dcrlf = read(draft); isnew = not os.path.exists(part)
         pl, pcrlf = (None, dcrlf) if isnew else read(part)
-        nd, np_, name, blk, added = plan(dl, pl, addr, os.path.basename(draft), os.path.basename(part), opt['--date'], opt['--note'], extra)
+        nd, np_, name, blk, added = plan(dl, pl, addr, os.path.basename(draft), os.path.basename(part), opt['--date'], opt['--note'], extra, opt['--sig'] or None, carry)
         nsl, k, newline, oldline, T, ex = swaps_plan(sl, rel(part), rel(draft), addr, opt['--data'].lower().replace('0x', ''))
     except Refused as e:
         say('PART_MOVE REFUSED: %s' % e); return 2
@@ -254,6 +378,19 @@ def main(argv):
     if p.returncode != 0 or not out or not out[0].startswith('PREFLIGHT PASS'):
         say('PART_MOVE FAIL   %s: nothing written' % head)
         for l in out[:40]: say('  ' + l[:230])
+        miss = missing_names('\n'.join(out))
+        for n in sorted({int(x) for x in re.findall(r'Error \S+ (\d+):', '\n'.join(out))}):      # also the names on the lines the compiler objects to that the draft declares
+            for tk in re.findall(r'[~\w]+', np_[n - 1] if 0 < n <= len(np_) else ''):
+                if tk in miss: continue
+                try: find_decl(np_, tk); continue                      # the part has it already
+                except Refused: pass
+                try: find_decl(dl, tk); miss.append(tk)
+                except Refused: pass
+        if miss:                                                       # 2026-12-06: the identifiers the compiler names, and which of them the draft declares
+            say('  missing identifiers named by the compiler: ' + ', '.join(miss))
+            for x in miss:
+                try: say('    %s: declared in the draft (line %d): pass --carry %s' % (x, find_decl(dl, x)[2] + 1, x))
+                except Refused: say('    %s: no top-level declaration in the draft: pass --include LINE' % x)
         say('  test copy: %s (list: %s)' % (rel(copy), rel(tlist)))
         return 1
     # ---- PASS: the head range, then the three writes ------------------------------------------------------------------------
@@ -267,7 +404,13 @@ def main(argv):
         elif isnew or oldline is None or old[0] == int(oldline.split('#')[0].split()[1], 16):
             lo, hi = int(m.group(1), 16), int(m.group(2), 16)
             tail = l[r.end():]; g = LIST_RE.match(tail); lst = ''
-            if g and not isnew: tail = ': %s, %s since %s)' % (g.group(1), name, opt['--date']) + tail[g.end():]; lst = '; its name list got `, %s since %s`' % (name, opt['--date'])
+            if g and not isnew:                                        # 2026-12-06: the name goes in at its address among the listed names that are blocks of the part
+                names = g.group(2).split(', '); at = len(names)
+                pa = {func_name(np_[b[1]:b[2] + 1]): b[0] for b in blocks(np_)}
+                for n, nm in enumerate(names):
+                    if pa.get(nm.split('::')[-1], 0) > addr: at = n; break
+                names.insert(at, '%s since %s' % (name, opt['--date']))
+                tail = g.group(1) + ', '.join(names) + ')' + tail[g.end():]; lst = '; its name list got `%s since %s` (position %d of %d)' % (name, opt['--date'], at + 1, len(names))
             np_[i] = l[:r.start()] + '%s%#x-%#x' % (r.group(1), lo, hi) + tail
             rnote = 'part head: retail 1.000 %#x-%#x -> %#x-%#x (the placed text range)%s' % (old + (lo, hi, lst)) if not isnew else 'part head: retail 1.000 %#x-%#x' % (lo, hi)
             if not isnew and not lst: rnote += '; its TEXT is not rewritten: add %s by hand if the head lists the functions' % name

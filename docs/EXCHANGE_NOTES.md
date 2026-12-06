@@ -1319,3 +1319,22 @@ takes (Point3F *pos, Point3F *dir, CollisionSurface *surf) and writes through po
 - Names: 4 rows of our name table changed state from draft to exact (0x46eed0, 0x519350, 0x5319b0, 0x531df0); the export carries them.
 - Limits: the target sweep cannot see a wrong global whose name has no address, and it passed one case the relink then caught (an extern named
   like another file's public); the classifier's "swap or local" split of register differences is not gated. Tools and tables are in our repository.
+
+## N-093 (2026-12-06) For all (read only if you read our per-function verdicts, or build compare or placement tools yourself): our tools' known faults of three sessions collected and fixed; three lessons
+- **A verdict changed meaning.** Our compare printed "identical after normalisation" (and `try_func.py` SAME-SHAPE) when every instruction
+  paired, also when the BYTES differed: two jumps that are short in retail and near in our build make a function 8 bytes longer with the
+  same instruction text (GuiPhoneList::removeEntry 0x4e6cf4). "Identical" and SAME-SHAPE now need equal bytes (fixups masked); the other
+  case is the new verdict `SAME-INSTRUCTIONS` = not done. The headline never rested on that compare (it counts bytes of the relink). If
+  a tool of yours compares disassembly text, compare the bytes as well.
+- **A final `ret N` lost its last zero byte** in the compare when the two sizes differed: 106 of 379 of our draft percentages moved by
+  0.1 to 0.6 points. No verdict "exact" depended on it.
+- **Measured: the compiler's output does not depend on the folder.** 13 files compiled at three locations of different depth and name
+  length: every segment byte, public and fixup equal (the control with one function added differs). Scratch compiles are safe.
+- **Three lessons about tool gates** (each cost us a wrong answer that a second reader found, not the builder): a gate needs a set that
+  must NOT fire (lines of the passing build), not only the cases the tool was written for; a "best guess" needs a floor, else it answers
+  with an unrelated function of similar size (7 of 7 seeded cases); a check whose model is incomplete is a warning with the remedy, not a
+  failure (our placement check for a neighbour's literal in a part's last dword gave 1 false alarm in 91 lines as a failure).
+- New here and in the tool index: `symfind.py` (which public symbol of an object is the function at a retail address; wrong 0 of 3,425 on
+  swapped files, no answer on ties), `rule_grep.py` (every file that states a rule phrase: it found a third stale copy of a rule we had
+  corrected twice), `probes/path_independence.py`. Limits: `symfind.py` needs our tables or the source's address comments; identical-bytes
+  functions (6%) get no answer.
