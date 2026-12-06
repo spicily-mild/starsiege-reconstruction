@@ -7627,3 +7627,11 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   ALL CHECKS PASSED, the lead's check after: PASSED, 73.167% (0 B by design). 15 requests done, H-045 refused (a char member changed three
   relinked Weapon objects: the int pattern is the source expression's). header_requests.csv: 11 rows done, H-045 refused. Leads for later:
   projectile_ve.h/vf.h stand-ins and Weapon_z.h's loadFlashShape line can go; HudMapView renderLayer1-4 are new GUESS 0.1 names.
+- Wave 7 trimmed (owner "Go ahead"; vehw15, flyerw15, hercfw15 left out after wave 6; weaponw15 held): run wf_0f6fa941-add, 7 sonnet matchers,
+  24 min, 468 tool calls, 10,465k units. In: 5 lines, 4,016 B, 73.167% -> 73.311% (ALL CHECKS PASSED, 1359 files): HudMapView onPreRender +
+  onRender 0x50ff94 (872 B), HudDlgPrefPopUp slot 65 0x529014 (1,397 B), Projectile::terrainHit 0x44b1fc (956 B), sub_482b68 (680 B),
+  ChatPlugin::init 0x54e168 (108 B). Three of them came back "unproven" only because the agents' gate runs timed out in the check queue
+  (7 agents, one flock): the lead's one check proved all five. 0.38 B/kunit: under the series floor of 0.4.
+- 0 B: pilotsumw15 (showPilot 95.2% -S), sensorw15 (5 drafts, 98.9-99.5% -S; parts need all ~35 functions of their range); the
+  four HudMapView layers 18-55%; Projectile move 88%, tick 72%; ChatPlugin::consoleCallback 93.3% -S (this in edi, retail esi).
+- Series stop (proposal of the 187th, question 11): wave 7 under 0.4 ends the series; wave 8 has no back-port: not launched.

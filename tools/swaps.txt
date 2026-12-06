@@ -1391,3 +1391,8 @@ recon/ts3/code/ts_matRender_w14.cpp 60d364
 recon/program/code/simGuiHudBase_w14_p3.cpp 50e35c
 recon/program/code/simGuiShapeView_w14_p1.cpp 4ebd6c 6d8a90
 recon/program/code/esNavMarkerFp_w14_p1.cpp 489c84
+recon/program/code/simGuiHudBase_w15_p1.cpp 50ff94
+recon/program/code/hudDlgPref_w15_p2.cpp 529014
+recon/program/code/projectile_w15_p1.cpp 44b1fc
+recon/program/code/vehicleRenderImage_w15_p2.cpp 482b68
+recon/program/code/chatPlugin_w15_p1.cpp 54e168 6e7226

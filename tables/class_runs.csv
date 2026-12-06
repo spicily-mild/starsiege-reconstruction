@@ -375,3 +375,10 @@ vehicle_w14,0x46a88c-0x46b6f8,"1 (75 requests, 7.2M read, 54k out)",2,0,0,0,2,1,
 tank_w14_p1.cpp,0x435e5c-0x436804,"1 (68 requests, 7.0M read, 47k out)",1,0,0,0,1,1,recon/notes/reports/tankw14_2026-12-05.md
 Weapon_w14,0x499204-0x499ff4,"1 (70 requests, 7.0M read, 50k out)",2,0,0,0,2,0,recon/notes/reports/weaponw14_2026-12-05.md
 projectile_w14,0x44bfc8-0x44ed00,"1 (67 requests, 7.1M read, 64k out)",2,0,0,0,2,1,recon/notes/reports/projw14_2026-12-05.md
+simGuiHudBase_w15,0x50ff94-0x5112b0,"1 (74 requests, 7.2M read, 58k out)",6,2,0,0,4,0,recon/notes/reports/hudbw15_2026-12-05.md
+"hudDlgPref_w15 (HudDlgPrefPopUp onAdd, slot 65, fillKeyMapList)","0x528acc-0x528e78, 0x529014-0x529625","prefpopw15 2026-12-05 (63 requests, 6.2M read, 53k out)",3,1,1,0,1,0,recon/notes/reports/prefpopw15_2026-12-05.md
+projectile_w15,0x449b70-0x44b5b8,"1 (76 requests, 7.5M read, 62k out)",3,0,1,0,2,0,recon/notes/reports/projw15_2026-12-05.md
+recon/program/code/vehicleRenderImage_w15_p2.cpp,0x482b68-0x482e10,"1 (83 requests, 8.3M read, 61k out)",4,0,1,0,3,"render 0x4820a8, vriGroundProbe 0x482e10, vriDrawLine 0x482804 (register roles)",recon/notes/reports/vrimgw15_2026-12-05.md
+recon/program/code/chatPlugin_w15.cpp,0x54e168-0x54ed1c,"1 (61 requests, 6.1M read, 65k out)",2,0,1,0,1,0,recon/notes/reports/chatplugw15_2026-12-05.md
+simGuiPilotSummaryCtrl_w15.cpp,0x4d9c78-0x4da594,"pilotsumw15 2026-12-05 (33 requests, 2.1M read, 25k out)",3,0,0,2,1,0,recon/notes/reports/pilotsumw15_2026-12-05.md
+sensor_w15,0x54ca0c-0x54dfc4,"1 (71 requests, 6.6M read, 61k out)",5,0,0,0,5,1,recon/notes/reports/sensorw15_2026-12-05.md

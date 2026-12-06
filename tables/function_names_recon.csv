@@ -2940,3 +2940,10 @@ addr,name,confidence,evidence
 0x60de5c,TS::matrenderSPFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
 0x60e12c,TS::matrenderNTUFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
 0x60e19c,TS::matrenderNTAFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x44b1fc,Projectile::terrainHit,30,exact recon (recon/program/code/projectile_w15_p1.cpp); guess from retail use
+0x50ff94,SimGui::HudMapView::onPreRender,30,exact recon (recon/program/code/simGuiHudBase_w15_p1.cpp); guess from retail use
+0x5101bc,SimGui::HudMapView::onRender,30,exact recon (recon/program/code/simGuiHudBase_w15_p1.cpp); guess from retail use
+0x52958c,SimGui::HudDlgPrefPopUp::fillKeyMapList,30,exact recon (recon/program/code/hudDlgPref_w15_p3.cpp); guess from retail use
+0x54d448,blipCompare,20,"draft, not exact recon (recon/program/code/sensor_w15.cpp); guess from retail use"
+0x54e168,ChatPlugin::init,30,exact recon (recon/program/code/chatPlugin_w15.cpp); guess from retail use
+0x54e1d4,ChatPlugin::consoleCallback,20,"draft, not exact recon (recon/program/code/chatPlugin_w15.cpp); guess from retail use"
