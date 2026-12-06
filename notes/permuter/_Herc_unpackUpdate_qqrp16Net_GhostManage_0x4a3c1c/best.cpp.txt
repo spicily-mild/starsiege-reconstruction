@@ -1,0 +1,135 @@
+{
+   Point3F d;
+   watchA.reset();
+   Vehicle::unpackUpdate(gm, stream);
+   if (!manager)
+   {
+      flagC30 = true;
+      ((StreamIO *)stream)->read(0x1c, blockC34);
+      if (isFlagged())
+      {
+         int i = stream->readInt(16);
+         rec3c = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+      }
+      if (isFlagged())
+      {
+         netFlags.set(0x20);   // SimNetObject::PolledGhost (BIT 5), inline in retail
+         flags5d0.set(0x80);
+      }
+      pos5dc.terrain = gm->getManager()->findObject(8);
+   }
+   if (isFlagged())
+   {
+      if (pad2fc[0])
+         writeRecordedControls();
+      flagC18 = stream->readFlag();
+      if (flagC18)
+      {
+         if (stream->readFlag())
+         {
+            int i;
+            i = stream->readInt(16);
+            rec3c = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+            i = stream->readInt(16);
+            rec40 = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+         }
+         if (stream->readFlag())
+         {
+            int i = stream->readInt(6);
+            rec60 = (float)(1.0L / 62.0L * i * 2.0f - 1.0f);
+         }
+      }
+      flags5d8.set(0x10, stream->readFlag());
+      if (flags5d8.test(0x10))
+      {
+         if (stream->readFlag())
+         {
+            int i;
+            i = stream->readInt(5);
+            rec64 = (float)(1.0L / 30.0L * i * 2.0f * v450.x - v450.x);
+            i = stream->readInt(5);
+            rec68 = (float)(1.0L / 30.0L * i * 2.0f * v450.z - v450.z);
+         }
+      }
+   }
+   else
+   {
+      if (stream->readFlag())
+      {
+         int i;
+         i = stream->readInt(5);
+         rec64 = (float)(1.0L / 30.0L * i * 2.0f * v450.x - v450.x);
+         i = stream->readInt(5);
+         rec68 = (float)(1.0L / 30.0L * i * 2.0f * v450.z - v450.z);
+      }
+      if (stream->readFlag())
+      {
+         int i;
+         i = stream->readInt(16);
+         rec3c = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+         i = stream->readInt(16);
+         rec40 = (float)((double)(1.0L / 65534.0L * i) * 6.283185307179586 - 3.14159265358979323846);
+      }
+      if (stream->readFlag())
+      {
+         int i = stream->readInt(6);
+         rec60 = (float)(1.0L / 62.0L * i * 2.0f - 1.0f);
+      }
+   }
+   flagC2c = stream->readFlag();
+   if (stream->readFlag())
+   {
+      pos5dc.sub_49061c(stream);
+      rec44 = pos5dc.decoded;
+   }
+   if (stream->readFlag())
+   {
+      int i;
+      i = stream->readInt(12);
+      rec50.x = (float)i * 0.03125f - 64.0f;
+      i = stream->readInt(12);
+      rec50.y = (float)i * 0.03125f - 64.0f;
+      i = stream->readInt(12);
+      rec50.z = (float)i * 0.03125f - 64.0f;
+   }
+   bool tooFar = false;
+   if (manager)
+   {
+      d = rec44 - xform.p;
+      if (m_dot(d, d) > 40000.0f)
+         tooFar = true;
+   }
+
+   rec38 = (float)(stream->readInt(10)) * 0.00390625f;
+   if (!manager || tooFar)
+      unkBfc = rec38;
+   else
+   {
+      int n = (int)unkBfc;
+      float frac = unkBfc - (float)n;
+
+      if ((float)(n % 4) + frac > rec38)
+         rec38 = (float)(n / 4 + 1) * 4.0f + rec38;
+      else
+         rec38 = (float)(n / 4) * 4.0f + rec38;
+   }
+   flagBf1 = 1;
+   if (!manager)
+   {
+      TMat3F m(EulerF(0, 0, rec3c), rec44);
+      m.flags |= 2;
+      SimObjectTransformEvent ev(m);
+      processEvent(&ev);
+   }
+   if (tooFar)
+   {
+      xform.p = rec44;
+      setTransform(xform);
+   }
+   if (stream->readFlag())
+   {
+      int i = stream->readInt(6);
+      rec5c = (float)(1.0L / 62.0L * i * 2.0f - 1.0f);
+   }
+   mode = stream->readInt(2);
+}

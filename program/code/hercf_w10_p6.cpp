@@ -19,7 +19,7 @@ class Footprints : public SimContainer
 public:
    char body[0x104 - 0x94];
    Footprints(int tag, float a, float b);                                          // 0x489a10
-   void addQuad(const Point3F &pos, const Point3F &dir, int unused);               // 0x489c84
+   void addQuad(Point3F *pos, Point3F *dir, CollisionSurface *surf);               // 0x489c84 (signature as esNavMarker_p.h since the 188th)
    static float fade;                                                              // 0x6c6e34
 };
 
@@ -80,7 +80,7 @@ void HercF10::sub_4a06f4()
                         {
                            Point3F q2 = surf.position + ((TerrV *)((HercFp *)this)->terrain)->origin;
                            if (fabs(q2.z - getTransform().p.z) < 5.0f)
-                              ((Footprints *)unkB34)->addQuad(q2, surf.normal, (int)&getTransform());
+                              ((Footprints *)unkB34)->addQuad(&q2, &surf.normal, (CollisionSurface *)&getTransform());
                         }
                      }
                   }

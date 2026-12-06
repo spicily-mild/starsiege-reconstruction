@@ -1,0 +1,49 @@
+// Reconstruction (Weapon_w14.cpp, weaponw14 run 2026-12-05; Starsiege-only; retail 1.000 0x499204-0x499ff4). Names are GUESSES.
+#include "Weapon_w14_p.h"
+
+bool weaponBallisticAim(Weapon *w, Vehicle *v, Obj604 *target, Point3F *out)   // 0x499b0c
+{
+   Point3F dir;
+   const Point3F &vp = v->getTransform().p;
+   const Point3F &tp = target->getTransform().p;
+   float g;
+   SimTerrain *terr = (SimTerrain *)w->getManager()->findObject(8);
+   g = terr->getContainerProperties().gravity.z;
+   float dz = tp.z - vp.z;
+   float d2 = (tp.x - vp.x) * (tp.x - vp.x) + (tp.y - vp.y) * (tp.y - vp.y);
+   float v2 = w->projSpeed * w->projSpeed;
+   float disc = (dz * g + v2) * (dz * g + v2) - ((dz * dz / d2 + 1.0f) * g * g * d2);
+   if (disc < 0.0f)
+      return false;
+   float s = 1.0f;
+   float t = (sqrt(disc) * s + (dz * g + v2)) / ((dz * dz / d2 + 1.0f) * 2.0f);
+   if (t < 0.0f)
+   {
+      dir = tp - vp;
+      dir.normalize();
+   }
+   else
+   {
+      float vz = sqrt(v2 - t);
+      t = sqrt(t);
+      float r = sqrt(d2) / t;
+      float a = 0.5f * g * r * r + r * vz - dz;
+      float b = 0.5f * g * r * r - r * vz - dz;
+      if (abs((int)b) < abs((int)a))
+         vz = -1.0f * vz;
+      Point3F h = tp - vp;
+      h.z = 0.0f;
+      h.normalize();
+      Point3F up(0.0f, 0.0f, 1.0f);
+      dir = h * t + up * vz;
+      dir.normalize();
+   }
+   *out = dir;
+   out->x = 1000.0f * out->x;
+   out->y = 1000.0f * out->y;
+   out->z = 1000.0f * out->z;
+   out->x = vp.x + out->x;
+   out->y = vp.y + out->y;
+   out->z = vp.z + out->z;
+   return true;
+}

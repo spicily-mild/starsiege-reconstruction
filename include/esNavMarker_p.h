@@ -147,6 +147,7 @@ public:
 //   0xfc  int first, 0x100 int last   the ring buffer's first and last quad (both -1 when empty)
 // Statics (retail data): 0x6c6e34 float (0), 0x6c6e38 int quad[8] = {0,0,1,1,2,2,3,3} (vertex, texture-coordinate index pairs), 0x6c6e58
 // Point2F texCoords[4] filled by the static constructor 0x48b23c with (0,0), (1,0), (1,1), (0,1).
+struct CollisionSurface;   // m_collision.h
 class Footprints : public SimContainer
 {
 public:
@@ -182,7 +183,7 @@ public:
    int count() { if (first <= last) return last - first + 1; return last - first + corner0.size() + 1; }   // GUESS name (inline: the number of quads in the ring)
    bool isEmpty() { return first == -1; }                 // GUESS name (inline)
    void updateContainer();                                // 0x489c3c (GUESS 0.3: joins/leaves the root container as the trail fills/empties)
-   void addQuad(const Point3F &pos, const Point3F &dir, int unused);   // 0x489c84 (GUESS 0.3)
+   void addQuad(Point3F *pos, Point3F *dir, CollisionSurface *surf);   // 0x489c84 (GUESS 0.3; signature from retail, navmw14 2026-12-05: pos in edx, dir in ecx, surf on the stack, surf->normal read at +0x10; was (const Point3F &, const Point3F &, int))
    bool processQuery(SimQuery *query);                    // slot 9, 0x48aae8
    void dropFirst(int n);                                 // 0x48abc0 (GUESS 0.3: forget the n oldest quads)
    void rebuildBounds();                                  // 0x48ac3c (GUESS 0.3: the container's box = the union of the live groups' boxes)

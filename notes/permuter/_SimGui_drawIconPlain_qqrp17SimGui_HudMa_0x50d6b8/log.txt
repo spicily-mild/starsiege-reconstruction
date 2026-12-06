@@ -1,0 +1,5 @@
+start _SimGui_drawIconPlain_qqrp17SimGui_HudMa_0x50d6b8: exact False, same size True, -S 100.0%, raw 91.7%
+round 1: 22 candidates
+round 2: 63 candidates
+round 3: 68 candidates
+best: (none) -> exact False same size True -S 100.0 raw 91.7 (start -S 100.0 raw 91.7); body in -

@@ -1,0 +1,2 @@
+start _SimGui_GuiShapeView_onRender_qqrp10GFXS_0x4ebd6c: exact False, same size True, -S 99.2%, raw 97.2%
+round 1: 40 candidates

@@ -1,0 +1,12 @@
+@@ old
+   int side;
+   if (icon->kind == 0)
+      side = 4;
+   else
+      side = sub_4194c4((char)icon->kind);
+@@ tern
+   int side = icon->kind == 0 ? 4 : sub_4194c4((char)icon->kind);
+@@ init
+   int side = 4;
+   if (icon->kind != 0)
+      side = sub_4194c4((char)icon->kind);

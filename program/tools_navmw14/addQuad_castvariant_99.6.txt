@@ -1,0 +1,162 @@
+// Reconstruction (partial file p1 of esNavMarkerFp_w14.cpp = the second 1999 file of retail 1.000 0x489a10-0x48b5a8, see esNavMarkerFp.cpp for the
+// file bounds and evidence; this part: retail 0x489c84 only): Footprints::addQuad (GUESS name 0.3).
+// Layout: esNavMarker_p.h (Footprints) and esNavMarker_w14_p.h (the stand-in member with the retail signature). Names are GUESSES.
+// What it does (read off the code, sources.py showed no Tribes/fork/debug-build counterpart): appends one quad to the footprint ring buffer.
+// limit = (int)(fade * 100) quads may live in the ring (0 = none: return). The four corner Vectors need limit+8 slots: they are grown with the inlined
+// setSize; when the ring is wrapped (last < first) the wrapped part is moved to the end of the new arrays through a temporary Vector (memcpy twice,
+// then Vector::operator=), for each corner vector and for the boxes (one Box3F per eight quads). Then right = normalise(dir x normal) * halfB,
+// fwd = (right x dir) * scaleA, pos += dir * 0.05, corners = pos +- fwd +- right, the ring end advances (first is set when the ring was empty), and the
+// group box of the new slot is started (slot & 7 == 0) or enlarged by the quad +- radius, and the container's box is widened by that group box.
+// The two memcpys of each move copy (old size - g) elements from the group start g and (last+1) elements from array+last (corners) / array+0 (boxes):
+// transcribed as retail has them.
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simAction.h"
+#include "esNavMarker_p.h"
+#include <m_collision.h>
+#include <m_mul.h>
+#include <m_dot.h>
+#include <m_point.h>
+#include <string.h>
+
+void Footprints::addQuad(const Point3F &pos, const Point3F &dir, int surf)
+{
+   int limit = (int)(fade * 100.0f);
+   if (limit != 0)
+   {
+      int need = limit + 8;
+      if (need > corner0.size())
+      {
+         int cnt = count();
+         int oldSize = corner0.size();
+         int oldBoxes = boxes.size();
+         corner0.setSize(need);
+         corner1.setSize(need);
+         corner3.setSize(need);
+         corner2.setSize(need);
+         boxes.setSize((need - 1 >> 3) + 1);
+         if (last < first)
+         {
+            Vector<Point3F> tmp;
+            tmp.setSize(need);
+            int g = first & ~7;
+            memcpy(tmp.address(), corner0.address() + g, (oldSize - g) * sizeof(Point3F));
+            memcpy(tmp.address() + (oldSize - g), corner0.address() + last, (last + 1) * sizeof(Point3F));
+            corner0 = tmp;
+            memcpy(tmp.address(), corner1.address() + g, (oldSize - g) * sizeof(Point3F));
+            memcpy(tmp.address() + (oldSize - g), corner1.address() + last, (last + 1) * sizeof(Point3F));
+            corner1 = tmp;
+            memcpy(tmp.address(), corner2.address() + g, (oldSize - g) * sizeof(Point3F));
+            memcpy(tmp.address() + (oldSize - g), corner2.address() + last, (last + 1) * sizeof(Point3F));
+            corner2 = tmp;
+            memcpy(tmp.address(), corner3.address() + g, (oldSize - g) * sizeof(Point3F));
+            memcpy(tmp.address() + (oldSize - g), corner3.address() + last, (last + 1) * sizeof(Point3F));
+            corner3 = tmp;
+            Vector<Box3F> tmpb;
+            tmpb.setSize(boxes.size());
+            int g8 = first >> 3;
+            int l8 = last >> 3;
+            memcpy(tmpb.address(), boxes.address() + g8, (oldBoxes - g8) * sizeof(Box3F));
+            memcpy(tmpb.address() + (oldBoxes - g8), boxes.address(), (l8 + 1) * sizeof(Box3F));
+            boxes = tmpb;
+            first &= 7;
+            last = first + cnt - 1;
+         }
+      }
+      Point3F right;
+      Point3F fwd;
+      fwd.x = ((CollisionSurface *&)surf)->normal.x;
+      fwd.y = ((CollisionSurface *&)surf)->normal.y;
+      fwd.z = ((CollisionSurface *&)surf)->normal.z;
+      m_cross((Point3F &)dir, fwd, &right);
+      float len = right.len();
+      float inv = 1.0f / len;
+      right.x = inv * right.x;
+      right.y = inv * right.y;
+      right.z = inv * right.z;
+      m_cross(right, (Point3F &)dir, &fwd);
+      float hb = halfB;
+      right.x = hb * right.x;
+      right.y = hb * right.y;
+      right.z = hb * right.z;
+      float sa = scaleA;
+      fwd.x = sa * fwd.x;
+      fwd.y = sa * fwd.y;
+      fwd.z = sa * fwd.z;
+      ((Point3F &)pos).x = 0.05f * ((Point3F &)dir).x + ((Point3F &)pos).x;
+      ((Point3F &)pos).y = 0.05f * ((Point3F &)dir).y + ((Point3F &)pos).y;
+      ((Point3F &)pos).z = 0.05f * ((Point3F &)dir).z + ((Point3F &)pos).z;
+      Point3F c0;
+      Point3F c1;
+      Point3F c3;
+      Point3F c2;
+      c0 = c1 = (Point3F &)pos + fwd;
+      c0 += right;
+      c1 -= right;
+      c3 = c2 = (Point3F &)pos - fwd;
+      c3 += right;
+      c2 -= right;
+      if (first == -1)
+      {
+         first = last = 0;
+         Box3F nb;
+         nb.fMin = nb.fMax = (Point3F &)pos;
+         nb.fMin.x -= radius;
+         nb.fMin.y -= radius;
+         nb.fMin.z -= radius;
+         nb.fMax.x = radius + nb.fMax.x;
+         nb.fMax.y = radius + nb.fMax.y;
+         nb.fMax.z = radius + nb.fMax.z;
+         setBoundingBox(nb);
+      }
+      else
+      {
+         int span = count();
+         if (limit < span + 1)
+            dropFirst(span + 1 - limit);
+         last++;
+         if (last == corner0.size())
+            last = 0;
+         if (first == -1)
+         {
+            Box3F *gb = &boxes[0];
+            gb->fMin = gb->fMax = (Point3F &)pos;
+            gb->fMin.x -= radius;
+            gb->fMin.y -= radius;
+            gb->fMin.z -= radius;
+            gb->fMax.x = radius + gb->fMax.x;
+            gb->fMax.y = radius + gb->fMax.y;
+            gb->fMax.z = radius + gb->fMax.z;
+            first = last;
+         }
+      }
+      corner0[last] = c0;
+      corner1[last] = c1;
+      corner2[last] = c2;
+      corner3[last] = c3;
+      Box3F *gb = &boxes[last >> 3];
+      float margin = radius * 2.0f;
+      ((Point3F &)pos).x -= radius;
+      ((Point3F &)pos).y -= radius;
+      ((Point3F &)pos).z -= radius;
+      if ((last & 7) != 0)
+      {
+         gb->fMin.setMin((Point3F &)pos);
+         ((Point3F &)pos).x = margin + ((Point3F &)pos).x;
+         ((Point3F &)pos).y = margin + ((Point3F &)pos).y;
+         ((Point3F &)pos).z = margin + ((Point3F &)pos).z;
+         gb->fMax.setMax((Point3F &)pos);
+      }
+      else
+      {
+         gb->fMin = gb->fMax = (Point3F &)pos;
+         gb->fMax.x = margin + gb->fMax.x;
+         gb->fMax.y = margin + gb->fMax.y;
+         gb->fMax.z = margin + gb->fMax.z;
+      }
+      Box3F box = getBoundingBox();
+      box.fMin.setMin(gb->fMin);
+      box.fMax.setMax(gb->fMax);
+      setBoundingBox(box);
+   }
+}

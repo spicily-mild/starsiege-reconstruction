@@ -10,7 +10,7 @@ namespace SimGui
 {
 
 // file-level point array of the box drawing (retail 0x720d08; its constructor / destructor stubs are 0x4ed8c4 / 0x4ed8d0)
-static TS::PointArray boxPoints;
+TS::PointArray boxPoints;   // retail 0x720d08; not static since the 188th: onRender 0x4ebd6c (simGuiShapeView_w14_p1.cpp) uses it too
 
 // 0x4ed094 (GUESS 0.3): draws the 12 edges of a box with the given colour
 void GuiShapeView::drawBox(Box3F *box, int color)

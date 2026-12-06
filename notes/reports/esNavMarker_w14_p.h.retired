@@ -1,0 +1,17 @@
+// Reconstruction (private header of esNavMarkerFp_w14*.cpp; nothing else includes it). Stand-in for the one member the shared header
+// esNavMarker_p.h declares with a wrong signature: Footprints::addQuad (retail 0x489c84, GUESS name 0.3) takes (this in eax, Point3F *pos in edx,
+// Point3F *dir in ecx, CollisionSurface *surf on the stack) and writes through pos (`pos += dir * 0.05`, later `pos -= radius`), while the
+// shared header has (const Point3F &, const Point3F &, int). HEADER REQUEST: change that declaration to
+//   void addQuad(Point3F *pos, Point3F *dir, CollisionSurface *surf);
+// (evidence: the code reads the surface normal at surf+0x10, the Tribes CollisionSurface layout: time, position, normal). Until then the part
+// defines the member on a subclass with the same layout (no data, no virtual): `this` is the same Footprints object, so the code is the same.
+#ifndef _ESNAVMARKER_W14_P_H_
+#define _ESNAVMARKER_W14_P_H_
+#include "esNavMarker_p.h"
+#include <m_collision.h>
+class FootprintsAddQuad : public Footprints
+{
+public:
+   void addQuad(Point3F *pos, Point3F *dir, CollisionSurface *surf);   // 0x489c84 (GUESS name 0.3; stand-in for Footprints::addQuad)
+};
+#endif
