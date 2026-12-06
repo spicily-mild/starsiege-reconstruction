@@ -903,7 +903,7 @@ recon/program/code/aiManeuver_p21.cpp 427ca0
 recon/program/code/aiManeuver_p22.cpp 42a018
 recon/program/code/aiManeuver_p23.cpp 42a0f4
 recon/program/code/aiManeuver_p19.cpp 42a4f4
-recon/program/code/hudDlgPref_p2.cpp 528fd0 6dfaa3
+recon/program/code/hudDlgPref_p2m.cpp 528fd0 6dfaa3
 recon/program/code/debriefDelegate_p2.cpp 542600
 recon/program/code/esBeamRenderImage_p13.cpp 4913a8
 recon/program/code/esBeamRenderImage_p15.cpp 4916c0
@@ -1033,6 +1033,7 @@ recon/program/code/helperSet_546e2c.cpp 546e2c
 recon/program/code/helperSet_54a2c8.cpp 54a2c8
 recon/program/code/helperSet_54c918.cpp 54c918
 recon/program/code/helperSet_54d354.cpp 54d354
+recon/program/code/sensor_w15_p1.cpp 54d448 6e720c
 recon/program/code/helperSet_54e074.cpp 54e074
 recon/program/code/helperSet_54ed1c.cpp 54ed1c
 recon/program/code/helperSet_54f168.cpp 54f168
@@ -1392,7 +1393,6 @@ recon/program/code/simGuiHudBase_w14_p3.cpp 50e35c
 recon/program/code/simGuiShapeView_w14_p1.cpp 4ebd6c 6d8a90
 recon/program/code/esNavMarkerFp_w14_p1.cpp 489c84
 recon/program/code/simGuiHudBase_w15_p1.cpp 50ff94
-recon/program/code/hudDlgPref_w15_p2.cpp 529014
 recon/program/code/projectile_w15_p1.cpp 44b1fc
 recon/program/code/vehicleRenderImage_w15_p2.cpp 482b68
 recon/program/code/chatPlugin_w15_p1.cpp 54e168 6e7226

@@ -908,8 +908,7 @@ recon/program/code/chatHelpers_528130.cpp,chatHelpers_528130.obj,0x528130,0x5281
 recon/program/code/hudDlgChat_p1.cpp,hudDlgChat_p1.obj,0x5282cc,0x5284bc,0x6df6c4,0x6df6ec,1
 recon/program/code/simGuiHudScoreBoard.cpp,simGuiHudScoreBoard.obj,0x528640,0x528890,0x6df850,0x6df9d0,1
 recon/program/code/helperSet_528890.cpp,helperSet_528890.obj,0x528890,0x528984,,,1
-recon/program/code/hudDlgPref_p2.cpp,hudDlgPref_p2.obj,0x528fd0,0x529014,0x6dfaa0,0x6dfae0,1
-recon/program/code/hudDlgPref_w15_p2.cpp,hudDlgPref_w15_p2.obj,0x529014,0x52958c,,,1
+recon/program/code/hudDlgPref_p2m.cpp,hudDlgPref_p2m.obj,0x528fd0,0x529628,0x6dfaa0,0x6dfb14,2
 recon/program/code/simGuiHudDlgObjectives.cpp,simGuiHudDlgObjectives.obj,0x529684,0x52ab74,0x6dfc88,0x6dfc88,1
 recon/program/code/dlgIRCChat.cpp,dlgIRCChat.obj,0x52ab74,0x52c498,0x6dfde0,0x6e03fc,6
 recon/program/code/scanXEntry.cpp,scanXEntry.obj,0x52c498,0x52cd0c,0x6e03fc,0x6e04a4,1
@@ -993,6 +992,7 @@ recon/program/code/snowfall_p3.cpp,snowfall_p3.obj,0x54c2d8,0x54c618,,,1
 recon/program/code/recordingController.cpp,recordingController.obj,0x54c770,0x54c918,0x6e70b4,0x6e720c,2
 recon/program/code/helperSet_54c918.cpp,helperSet_54c918.obj,0x54c918,0x54ca0c,,,1
 recon/program/code/helperSet_54d354.cpp,helperSet_54d354.obj,0x54d354,0x54d448,,,1
+recon/program/code/sensor_w15_p1.cpp,sensor_w15_p1.obj,0x54d448,0x54d550,0x6e720c,0x6e7210,1
 recon/program/code/chatHelpers_54dfc4.cpp,chatHelpers_54dfc4.obj,0x54dfc4,0x54e074,,,1
 recon/program/code/helperSet_54e074.cpp,helperSet_54e074.obj,0x54e074,0x54e168,,,1
 recon/program/code/chatPlugin_w15_p1.cpp,chatPlugin_w15_p1.obj,0x54e168,0x54e1d4,0x6e7224,0x6e725c,1
