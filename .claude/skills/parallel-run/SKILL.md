@@ -93,6 +93,10 @@ The 2026-11-18 workflow above predates the class-run method (brief, sonnet `matc
 `.claude/workflows/starsiege-classruns.js`: one sonnet `matcher` per class, each with its own `SS_WORK`/`SS_SWAPS`, the standing
 rules from `.claude/agents/matcher.md`, no verifier agents (the lead's `accept_run.py` and the relink are the check).
 Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 1.29 M agent tokens.
+- **Before a launch (2026-12-06; the 188th launched navmw14 with a retyped `lib` and its file landed in the wrong folder):** the args go
+  to the Workflow call COPIED from the args file, never retyped; `.venv/bin/python -I scripts/probes/unit_wave_args.py --check ARGS.json`
+  (refuses a unit whose `lib` is not the folder of its file); then ONE call with `dry: true` added (0 agents: date, names, fields,
+  limits, overlap), then the same call without it. After the run `swarm_cost.py` credits the functions the lead placed too.
 - **The cost of a wave is the agents' re-reading** (2026-11-27, `swarm_cost.py`, `tables/swarm_runs.csv`). The harness's "subagent
   tokens" (1.29 M) adds up each agent's LAST context only. In cost units (input 1, cache read 0.1; a unit is a share of that model's
   price) the five agents were 14,754k, the lead's whole session to that point 2,057k (launch preparation 321k). Bytes in per 1,000
