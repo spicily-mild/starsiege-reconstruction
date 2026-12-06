@@ -1660,6 +1660,7 @@ addr,kind,confidence,evidence
 0x54c9d0,confirmed,1.0,@hs54c918@HsRunTimer@$bctr$qqrv
 0x54c9e4,confirmed,1.0,@hs54c918@HsRunTimer@reset$qqrv
 0x54c9f0,confirmed,1.0,@hs54c918@HsRunTimer@getElapsed$qqrv
+0x54ca0c,recon_reported,0.8,"two units after helper sets 0x54c918 and 0x54d354; ShieldEffectList ctor 0x54ca0c (size 0x3c), Sensor ctor 0x54d550; new starts 0x54d0e0, 0x54df08"
 0x54cabc,call_target,0.9,call at 0x46838f
 0x54cb44,call_target,0.9,call at 0x46d151
 0x54cbf0,call_target,0.9,call at 0x42f0dc
@@ -2538,4 +2539,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x54ca0c,recon_reported,0.8,"two units after helper sets 0x54c918 and 0x54d354; ShieldEffectList ctor 0x54ca0c (size 0x3c), Sensor ctor 0x54d550; new starts 0x54d0e0, 0x54df08"

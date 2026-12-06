@@ -102,7 +102,7 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
   an agent is re-checked with the tools before it is committed; nothing goes into the relink on an agent's word.
 - **No additions for now (owner, 2026-12-02):** a session reconstructs. Friction gets one line in `docs/WORK_PACKAGES.md` §4a and is
   built only when the item in hand is blocked on it; between a multiplier and a blocker, take the blocker with bytes behind it. A
-  review returns at most two changes, each naming what it removes. This replaces "tools first" and "multipliers first" as a session's opening.
+  review returns at most two changes, each naming what it removes. A review of outside work (a site, a toolset, another project's method) is "not just about cutting costs, but also things we may have got wrong or methods to solve problems we didn't know about yet" (owner, 2026-12-06): its brief asks all three. This replaces "tools first" and "multipliers first" as a session's opening.
 - **Budget:** tokens, not time, are the limit. There is no session count; the end state (`WORK_PACKAGES.md` Z1) starts when the
   owner says so.
 - **How to work:** small chunks (one result, `tools/check_state --full`, commit both repos, then the next); high-value targets

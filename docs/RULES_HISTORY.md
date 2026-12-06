@@ -234,3 +234,13 @@ swarms not start them".
   ultracode switch covered read-only runs. The agent rule of the same day already said that this switch does not pick the mode.
 - What the two runs left, since the units are spent: `recon/notes/reports/open_ranges_survey2_2026-12-05.csv` and the checked wave
   files (`recon/notes/swarm_prep_2026-12-05.md`).
+
+## 2026-12-06 (189th): a review of outside work asks three things (owner's correction)
+- The owner asked: "Check this site out for improvements to our workflow or tooling" (library.hashemlabs.com/toolsets), then sent the f4d toolset zip.
+  The lead briefed ten readers on ten named costs only and reported two cost savers. The owner: "It shouldn't just be about cutting costs, but
+  also things we may have got wrong or methods to solve problems we didn't know about yet."
+- What the cost brief had missed: it labelled whole parts "does not transfer", left one section of their notes unread, and asked nobody to compare
+  their experience with our rules. The second pass (three kinds of finding, a cite on both sides, a refuting verifier, the cheapest test on our own
+  data, one finder starting from OUR open problems) found that `starsiege-only/SKILL.md` and `matcher.md` still carried the register-only line of
+  2026-11-21 that WORK_PACKAGES S3 had corrected on 2026-12-04, and five doubts or methods that stand untested (PROGRESS_LOG 189th, T2-T6).
+- The rule in CLAUDE.md ("No additions for now"): the limit of two changes stays for what a review asks to BUILD; what it looks for is all three.

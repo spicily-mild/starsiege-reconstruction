@@ -104,7 +104,9 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
 - **Before a function goes to the stop rule, run the permuter once** (no tokens, minutes of compile):
   `.venv/bin/python -I scripts/cpp_permuter.py FILE "Class::func(" '@Class@func$' 0xADDR`. It counts as one of the two rounds. It
   finds condition shapes, branch order, chains and declaration order; it does not move register-only differences (`-S` 100%):
-  record those as `functional` at once and go on.
+  for those try, inside the two rounds, what did move such cases here (corrected 2026-12-06; this line said "functional at once"): the C25 spill model and
+  C137 (change the blocks BEFORE the differing one; `grep -n 'C25 \|C137' docs/BORLAND_QUIRKS.md`), and the signature (return type, parameter and
+  callee widths: C46, C50, C139). Then record `functional` and go on.
 - **The shared private header** (`herc_p.h`, `tank_p.h`: swapped parts of earlier runs include it): extend it, never move a
   member; check with `scripts/class_layout.py`; list every change in the report. Do not edit another run's draft file beyond
   what keeps it compiling, and list that too.

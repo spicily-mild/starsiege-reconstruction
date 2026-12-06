@@ -2947,3 +2947,6 @@ addr,name,confidence,evidence
 0x54d448,blipCompare,20,"draft, not exact recon (recon/program/code/sensor_w15.cpp); guess from retail use"
 0x54e168,ChatPlugin::init,30,exact recon (recon/program/code/chatPlugin_w15.cpp); guess from retail use
 0x54e1d4,ChatPlugin::consoleCallback,20,"draft, not exact recon (recon/program/code/chatPlugin_w15.cpp); guess from retail use"
+0x46d6c4,Vehicle::inspectRead,20,"draft, not exact recon (recon/program/code/vehicle_w15.cpp); guess from retail use"
+0x46dad4,Vehicle::inspectWrite,20,"draft, not exact recon (recon/program/code/vehicle_w15.cpp); guess from retail use"
+0x512a88,shutdownD,30,exact recon (recon/program/code/simGuiHudBase_w16_p1.cpp); guess from retail use

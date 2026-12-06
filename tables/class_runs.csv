@@ -382,3 +382,10 @@ recon/program/code/vehicleRenderImage_w15_p2.cpp,0x482b68-0x482e10,"1 (83 reques
 recon/program/code/chatPlugin_w15.cpp,0x54e168-0x54ed1c,"1 (61 requests, 6.1M read, 65k out)",2,0,1,0,1,0,recon/notes/reports/chatplugw15_2026-12-05.md
 simGuiPilotSummaryCtrl_w15.cpp,0x4d9c78-0x4da594,"pilotsumw15 2026-12-05 (33 requests, 2.1M read, 25k out)",3,0,0,2,1,0,recon/notes/reports/pilotsumw15_2026-12-05.md
 sensor_w15,0x54ca0c-0x54dfc4,"1 (71 requests, 6.6M read, 61k out)",5,0,0,0,5,1,recon/notes/reports/sensorw15_2026-12-05.md
+vehicle_w15.cpp,0x46d6c4-0x46e174,"1 (83 requests, 9.0M read, 59k out)",2,0,0,0,2,1,recon/notes/reports/vehw15_2026-12-05.md
+recon/program/code/flyer_w15.cpp,0x4399b4-0x43ab60,"1 (75 requests, 8.8M read, 70k out)",5,0,0,0,5,0,recon/notes/reports/flyerw15_2026-12-05.md
+Herc float file 1 head (reset) and 0x49c5b0,"0x49ab04-0x49ada0,0x49c5b0-0x49c82c","hercfw15 2026-12-05 (58 requests, 4.6M read, 35k out)",2,0,0,0,2,0,recon/notes/reports/hercfw15_2026-12-05.md
+tank_w16.cpp,0x4316a4-0x432328,"1 (38 requests, 3.2M read, 31k out)",1,0,0,0,1,1,recon/notes/reports/tankw16_2026-12-05.md
+projectile_w17,0x44e54c-0x44ed00,"1 (41 requests, 2.9M read, 28k out)",1,0,0,0,1,0,recon/notes/reports/projw17_2026-12-05.md
+sensor_w16,0x54d938-0x54de0c,"1 (51 requests, 4.1M read, 43k out)",1,0,0,0,1,0,recon/notes/reports/sensorw16_2026-12-05.md
+simGuiHudBase_w16,0x512a88-0x5132cc,"1 (43 requests, 3.1M read, 36k out)",2,1,0,0,1,0,recon/notes/reports/hudbw16_2026-12-05.md

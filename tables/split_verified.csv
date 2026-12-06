@@ -839,6 +839,7 @@ recon/program/code/simGuiHudBase_ri2.cpp,simGuiHudBase_ri2.obj,0x51279c,0x5128a8
 recon/program/code/simGuiHudBase_m6q.cpp,simGuiHudBase_m6q.obj,0x5128a8,0x5128d4,,,1
 recon/program/code/simGuiHudBase_ri1.cpp,simGuiHudBase_ri1.obj,0x5128d4,0x5129b8,,,1
 recon/program/code/simGuiHudBase_m7.cpp,simGuiHudBase_m7.obj,0x5129b8,0x512a88,,,1
+recon/program/code/simGuiHudBase_w16_p1.cpp,simGuiHudBase_w16_p1.obj,0x512a88,0x512b64,,,1
 recon/program/code/simGuiHudBase_m7q.cpp,simGuiHudBase_m7q.obj,0x512b64,0x512b94,,,1
 recon/program/code/hudComboBox.cpp,hudComboBox.obj,0x5134c0,0x5136b0,0x6ddcd0,0x6ddf68,1
 recon/program/code/helperSet_5136b0.cpp,helperSet_5136b0.obj,0x5136b0,0x5137a4,,,1

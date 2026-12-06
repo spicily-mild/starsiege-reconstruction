@@ -1285,3 +1285,16 @@ back-ports (12.4 and 3.8 B/kunit) and from small units; the six Vehicle/Flyer/He
 check by the lead afterwards proved all five lines. (3) Names (GUESSES): retail 0x4a1c24 is Herc::processCollision (vtable slot 46, calls
 SimMovement::processCollision first; confidence 0.8), not initFromDefinition; the Tank twin is 0x4316a4. Footprints::addQuad 0x489c84
 takes (Point3F *pos, Point3F *dir, CollisionSurface *surf) and writes through pos. No exported table of yours changed.
+
+## N-091 (2026-12-06) For all (read only if you use our `functional` or second-tier figures, keep one rule in several files, or review outside tooling): three limits found by an outside review
+- **A corrected rule that did not reach every copy.** Our record corrected "register-only differences never move" on 2026-12-04 (two models moved
+  them), but the skill and the agent definition that every matcher reads kept the old line until 2026-12-06; three waves were briefed with it.
+  Found only because outside readers compared the files. If a rule of yours lives in more than one file, grep its key phrase when you change it.
+- **Limits of two of our figures, stated but not yet measured.** The headline (bytes in the relink) is exact and not touched by this. The second tier
+  (functions exact outside the relink, 102 rows) and the `functional` rows rest on per-function compares that mask call and data targets; the
+  `functional` compare also ignores registers without checking that the renaming is consistent, and masks large immediates. Until the sweep is run
+  (PROGRESS_LOG 189th, tests T3-T5) read both as upper bounds. A return type is in no Borland mangled name, so a wrong one links and matches.
+- **How the review was done** (use it if you look at another project's tools): three questions in the readers' brief (what cuts cost, what we may
+  have got wrong, methods for problems we did not know), a cite on both sides, a verifier told to refute, the cheapest test on our own data, and
+  one reader who starts from OUR open problems. A first pass that asked only about cost returned only cost savers.
+- Limit: the outside toolset is not ours to pass on; nothing of it is in the exchange. Its public pages: library.hashemlabs.com (/guide, /rules).

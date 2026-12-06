@@ -6674,7 +6674,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x528e8c,324,SimGui::HudDlgPrefPopUp::vfunc_69,carried:vtable-slot,70,0x52d730,strings,SimGui::HudDlgPrefPopUp#67
 0x528fd0,68,SimGui::HudDlgPrefPopUp::onRemove,recon:exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use,30,0x52d874,strings,SimGui::HudDlgPrefPopUp#14
 0x529014,1400,SimGui::HudDlgPrefPopUp::SimGui::HudBaseCtrl_vfunc_67,carried:vtable-slot,70,0x52d8b8,gap [size 1400/1400],SimGui::HudDlgPrefPopUp#65
-0x52958c,160,,,,0x52de30,gap [size 164/160],
+0x52958c,156,,,,0x52de30,gap [size 164/160],
+0x529628,4,,start:status,,,,
 0x52962c,8,,,,,,
 0x529634,8,,,,0x52ded8,gap [size 8/8],
 0x52963c,8,,,,0x52dee0,gap [size 8/8],

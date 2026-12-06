@@ -1396,3 +1396,4 @@ recon/program/code/simGuiHudBase_w15_p1.cpp 50ff94
 recon/program/code/projectile_w15_p1.cpp 44b1fc
 recon/program/code/vehicleRenderImage_w15_p2.cpp 482b68
 recon/program/code/chatPlugin_w15_p1.cpp 54e168 6e7226
+recon/program/code/simGuiHudBase_w16_p1.cpp 512a88

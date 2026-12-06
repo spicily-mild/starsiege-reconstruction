@@ -161,7 +161,7 @@ written went in on the first pass, the rest waits in `tables/blockers.csv` and t
 1a. A `static inline` helper of ours in the function (C108): `python3 -I scripts/inline_helpers.py --file DRAFT --all`: a Tribes inline
    scoring 0.9 or more (TMat3F::set, Point3F::interpolate, m_distf) is called instead, then strict `try_func.py` (three
    simCameraWaypoint functions went to exact this way, one try each).
-2. `funcdiff --slots` (frame layout, declared sizes, C28) and `-S` (100% = register choice only: record `functional`, stop).
+2. `funcdiff --slots` (frame layout, declared sizes, C28) and `-S` (100% = registers only: first C25, C137 and the signature, step 6; then record `functional`, stop).
 3. `scripts/cpp_permuter.py` (no agent, compile time only; gate 4 of 4): condition shapes, branch order, chained assignments,
    declaration order, a named local against an inline expression. Results in `recon/notes/permuter/`; apply only sensible changes.
 4. The sibling class's matched spelling (Herc::tick took Tank::tick's form; Tank::read took Herc::read's `switch`).
@@ -170,7 +170,7 @@ written went in on the first pass, the rest waits in `tables/blockers.csv` and t
    is the developers', the difference is compiler state: record `functional`, stop. Missing while the file's baseline line is
    high: the source is not right yet, and every new spelling can be tested against both oracles. It does not compile files that
    instantiate `Persistent::TaggedClass<T>` yet.
-6. Then the stop rule. Register-only cases have not moved for any source form or flag (2026-11-21). Retail's compiler is the
+6. Then the stop rule. Register-only cases: the old line here, "have not moved for any source form or flag" (2026-11-21), was WRONG and stayed until 2026-12-06 (`WORK_PACKAGES.md` S3 had the correction since 2026-12-04). They moved for the C25 spill model, C137 (change the blocks BEFORE the differing one), C19 (an own loop index) and C90 (both pointers cast from the parameter); and a register difference can be a wrong SIGNATURE, not compiler state (return type, parameter or callee width: C46, C50, C139). Those are tried inside the two rounds, before `functional`. Retail's compiler is the
    stock 5.02 we have; 5.0 and 5.01 are ruled out (`docs/TOOLCHAIN.md`), so no other compiler is waited for.
 
 ## Reporting

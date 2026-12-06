@@ -7636,3 +7636,80 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   four HudMapView layers 18-55%; Projectile move 88%, tick 72%; ChatPlugin::consoleCallback 93.3% -S (this in edi, retail esi).
 - Series stop (proposal of the 187th, question 11): wave 7 under 0.4 ends the series; wave 8 has no back-port: not launched.
 - Owner decisions this session: "Swarm time" (question 10: launch wave 6), "Go ahead" (run H, then wave 7 without the vehicle-family units; the 0.4 series floor of question 11 applied: wave 8 and 9 not run). Exchange N-090.
+
+## 2026-12-05 (189th): finishing waves 6 and 7 (owner: "Finish work on waves 6 and 7")
+How the request was read: the leftovers of the two waves. (a) The exact and near-exact functions they left out of the relink go to the lead
+(no agents: a handful of spellings each). (b) The functions they never wrote (budget stops) and the three wave-7 units left out after wave 6
+(vehw15, flyerw15, hercfw15) go to one more wave of first drafts. weaponw15 stays held (C30), as do vehw18 and projw16.
+- blipCompare 0x54d448 (261 B) EXACT: qsort's `const void *` parameters cast to Blip pointers in order (with Blip pointer parameters Borland
+  loads b first: the one first difference). Placed as `sensor_w15_p1.cpp 54d448 6e720c` with gTeam6e720c (the file's first data byte) and the
+  file-local sortKeyA/B (bss 0x74bc5c). Shown by: `try_func.py work/w67/blip_a.cpp blipCompare 0x54d448` SAME-SHAPE; swap_preflight PASS.
+- fillKeyMapList 0x52958c (153 B, exact since prefpopw15) IN: its literals start at 0x6dfade, inside the last dword of onRemove's literals,
+  so no cut exists between them; one part `hudDlgPref_p2m.cpp 528fd0 6dfaa3` now holds onRemove 0x528fd0, slot 65 0x529014 and
+  fillKeyMapList (3 of 3 exact, data 116 B equal). hudDlgPref_p2.cpp, hudDlgPref_w15_p2.cpp, _w15_p3.cpp kept as history (SUPERSEDED line).
+- At the stop rule (blockers.csv rows): Vehicle::processEvent 0x46a88c (call through ebx: a local function pointer gives `call ebx` but
+  loads it through eax; 10 spellings), HudDlgPrefPopUp::onAdd 0x528acc (walk pointer at the row's first float; 4 more spellings),
+  ShieldEffectList::sub_54cbf0 0x54cbf0 (bool result register; 8 spellings, best strict 81.6%, not kept). Drafts in work/w67 (not kept).
+- Headline 73.311% -> 73.326% (+420 B, check ALL CHECKS PASSED, commit 19e46111 / recon 5eafc33).
+- Wave 10 (mode: 7 sonnet matchers, independent first-draft units, own gate each; run wf_ba61f895-0a3): vehw15, flyerw15, hercfw15,
+  tankw16 (0x4316a4), projw17 (readInitialPacket), sensorw16 (0x54d938), hudbw16 (0x512a88, 0x512b94); 20,392 B never written.
+  Spec `recon/notes/wave_units_2026-12-05_finish.json`, args `classruns_2026-12-05_w10_args.json`. Vehicle::baseActionEvent 0x46b6f8
+  (3,544 B, never written) shares vehicle_p.h with vehw15: a wave of one after it.
+- Friction (a §4a line is owed at the wrap-up): `cpp_permuter.py` ends the whole run with a traceback when ONE candidate's bcc32 call times out
+  (onAdd, while a full check ran beside it), and with "the unchanged file does not compile or funcdiff finds no symbol" when the file is edited
+  under it; a candidate that times out should be skipped and counted.
+- Owner (2026-12-06): "Check this site out for improvements to our workflow or tooling" (library.hashemlabs.com/toolsets), then the zip
+  `f4d-2026-12-02.zip` (sha256 79e57153...5eadef, 120 text files: 108 Python tools, 840 KB of docs). The site is the f4decomp contributors'
+  claims library (claims measured / inferred / belief with a probe, confirmed by a second trusted member, machine checks, stale probes);
+  its toolsets page needs a GitHub sign-in, /guide and /rules are public. The zip is untrusted data in `data/thirdparty/f4d_toolset_2026-12-02/`
+  (copy verified by hash; nothing run). Mode: read-only survey, 10 sonnet readers (run wf_f1ecae4d-022), no bytes by design; left out and
+  named in the run's log: the dashboard, the MSVC rule decompiler, the local-model loop's code, the daemon and worker files. Their code is not
+  copied into this repository; a change that follows from it is written here anew and credited in its §4a line.
+- Survey result (run wf_f1ecae4d-022, 10 readers, 60 candidates, 626k agent tokens; full result `data/thirdparty/f4d_toolset_2026-12-02/review/survey_result.json`,
+  notes `review/KEY.md`): two proposals written as §4a lines (a draft classifier over the whole diff; quirk triggers in the brief), both checked by the
+  lead (no classifier and no quirk selection in TOOL_INDEX / make_brief.py; the readers' quoted figures were found at the lines they cited).
+  Noted, not proposed (the review rule allows two): single-edit rules mined from our own draft-to-exact pairs and swept over every stuck draft; a win minimiser that would also strip spelling noise from matched
+  sources; a mechanical twin port by operand pairing and shape groups of unstarted functions (grouprank); fresh samples in
+  place of diff feedback; a structured per-attempt log. Already ours: the stop rule (their wall screen), the
+  lead's re-check, twin jobs, cost per agent, STATUS. Does not transfer: the compiler tracer (c2scope), the server loop, the local-model lane, the
+  MSVC x64 rule decompiler and every VC2012 fact. No licence text ships with the toolset: ideas only, no code taken.
+- Owner's correction (2026-12-06): "It shouldn't just be about cutting costs, but also things we may have got wrong or methods to solve
+  problems we didn't know about yet." The first pass's brief named ten costs and nothing else, and left insights.md 3239-3652 (third-party
+  code in the executable, known layouts) unread. Pass 2 (mode: 7 sonnet finders + one refuting sonnet verifier per top finding, read-only, no
+  bytes by design; run wf_67017e51-fa6, script `recon/notes/workflow_f4d_pass2_2026-12-06.js`): three kinds of finding (we may be wrong / a
+  method for a known problem / a problem we did not know), a cite on both sides, the cheapest test on our own data; one finder starts from OUR
+  open problems (blockers.csv, quirks' open questions) and searches their material. The two §4a proposals of pass 1 stand as cost items only.
+- Pass 2 result (run wf_67017e51-fa6: 7 finders, 16 verifiers, 1.17M agent tokens; `data/thirdparty/f4d_toolset_2026-12-02/review/pass2_result.json`,
+  notes `review/pass2_KEY.md`; the other team's own figures are kept there, not in this repository). 16 findings verified: 6 stand, 10 "already known here".
+  WRONG, and ours to fix: five finders met the same thing. `starsiege-only/SKILL.md` (step 6 of "When a function is stuck") and `matcher.md` (the permuter
+  paragraph) still told every agent that register-only differences never move and go to `functional` at once, while WORK_PACKAGES S3 had corrected that on
+  2026-12-04 (C25, C137; C19 and C90 earlier). Both lines corrected today. The lead repeated the stale belief this session (the three unpackUpdate drafts).
+  STANDS (verifier could not refute; each has a test on our own data, none run yet):
+  T2 simVolumetric's dead 0x74 frame block (9,142 B, Next item 7): the temp as the first member of a larger object (struct with a pad member, a reference
+     to the member) is not among the forms we tried (lone char arrays were); scratch test on its 5 functions.
+  T3 a return type is not in a Borland mangled name: two declarations of one function with different return types link and match; nothing checks it.
+     Scan recon/include and the extern lines for one name and parameter list with more than one return type.
+  T4 exact verdicts outside the relink mask call and data targets (known: HANDOFF_MATCHING, C48, the delete[] case), but no sweep ever measured the rate over
+     the second tier (102 rows) and the functional rows: compare every fixup target with retail's; the STATUS second-tier figure depends on it.
+  T5 `functional` rests on `-S`, which is blind to large immediates (masked as addresses) and does not check that the register renaming is consistent;
+     and -S 100% cannot tell a register choice from a wrong return type or parameter width. Audit the functional rows with a strict renaming compare, and
+     re-open the register and slot rows checked before 2026-12-04 with C25, C137 and signature variants.
+  T6 revert-each-hunk minimiser: which edits of a winner changed no byte (first the 6 exact permuter winners; the lead's extension, not verified: a
+     back-port's deviations from the Tribes text that change no byte are places where we changed the developers' text for nothing).
+  Not verified (not marked top; in the result file): drafts ordered by a text percent, not by differing instructions; tool gates on a handful of positive
+  cases; the C25 tie-break as gated; 19 functions (1,316 B) inside the `lib` block with no byte-exact module hit; twins keeping the head's names; an
+  encoding fingerprint for code our compiler did not make; path independence of bcc32 output assumed, not measured.
+- sensorw16 2026-12-05: Sensor::sub_54d938 first draft 84.8% (funcdiff -S), 369 insns equal; contact built in one local Blip; not swappable
+  (neighbours not exact)
+- Wave 10 result (run wf_ba61f895-0a3: 7 sonnet matchers, 389 requests, 8,489k cost units): 14 functions written, 1 exact and IN (the HudMapView shutdown
+  helper 0x512a88, 220 B, `simGuiHudBase_w16_p1.cpp 512a88`; `accept_run.py hudbw16 --all`: ALL CHECKS PASSED), 13 drafts with a difference, 1 not written
+  (vehw15 stopped at its cap). 0.03 B/kunit against the series floor of 0.4: as a source of bytes the series is over. What the run was for: the owner's
+  "finish"; it left readable first drafts of the never-written rest and these facts: inspectWrite's data 0x6c5e54-0x6c5e9b ends mid-dword, so the exact
+  0x46fe20, 0x46fe98, 0x46ff84 (932 B) need ONE part from 0x46dad4 through 0x46ff84; nearest drafts Herc sub_49c5b0 98.4% (-S), Herc::reset 97.5% (-S),
+  Projectile::readInitialPacket 97.5% (-S), Flyer 0x439c6c 93.6% (-S). The agents were briefed with the stale register-only line (corrected after their
+  launch): their -S verdicts are NOT at the stop rule. Header requests are in the reports (herc_p.h pads, tank_p.h Vehicle members, projectile_p.h +0x3e0).
+  Wave 11 (vehw16: Vehicle::baseActionEvent, 3,544 B) prepared, NOT launched: after 0.03 B/kunit it is the owner's call (question 14).
+- The two survey runs (swarm_cost): pass 1 1,884k cost units (10 readers), pass 2 4,980k (7 finders, 16 verifiers). No bytes by design. What they brought:
+  the corrected register-only line in the two agent-facing files, the tests T2-T6, two cost proposals. Headline at the handoff: 73.334% (2034500 B).
+- Owner's rule of the session (CLAUDE.md "No additions for now", RULES_HISTORY 2026-12-06): a review of outside work asks three things. Exchange N-091.
+- The review's files (zip, both result files, the readers' notes) have a hash-verified copy in `/mnt/c/starsiege_backup/reconstruction/f4d_review_2026-12-06` (20 files); `data/` is in no repository.
