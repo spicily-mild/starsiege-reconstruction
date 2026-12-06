@@ -16,6 +16,11 @@ without the token suffix plus `file`; workaround `what`; first 50 characters of 
 row says the same (a start: any row at the address; the others: every cell the record gives, token suffix, id and dates aside; a workaround that
 is no longer open: its resolution cell aside), and the new records are written. A key that exists with OTHER cells is a contradiction: the call
 refuses with exit 1, prints both rows, and writes nothing at all. A second call is harmless (all skipped).
+2026-12-06: a class_run whose `runs` is a bare count ("runs: 1", what most reports write; the token suffix is appended as always) is
+taken: such a cell names no run, so the key then also holds the report cell (before, a second run of the same file with "runs: 1" was
+refused as a contradiction of the first run's row: wg_orbit against wf_orbit, simCameraOrbit; with a name such as "herc1 2026-11-20" the
+key is unchanged). Left out: two reports of ONE run with a bare count and the same report path cannot be told apart. Gate:
+scripts/probes/second_tier_fin_gate.py (check c).
 
 THE BLOCK (what the agent writes at the end of its report; strict, one line per field, value = rest of the line, nothing is guessed):
 ```records
@@ -173,7 +178,11 @@ def build(recs, name, rep=''):
         elif key == 'class_run':
             row = [d[f] for f in FIELDS['class_run']]
             # key = run + file (2026-11-26: one run writing two files gives two records with the same `runs`; ircjoin was refused)
-            ex = [r for r in old['runs'][1:] + new['runs'] if BASE.sub('', r[2]) == row[2] and r[0] == row[0]]
+            # 2026-12-06: `runs` is often a bare count ("1": the tool appends the token suffix), which names no run, so the same file worked
+            # by two runs (wf_orbit and wg_orbit, simCameraOrbit) collided and the second was refused. With a bare count the report is
+            # part of the key: another report = another run = a new row; the same report with other cells is still a contradiction.
+            bare = re.fullmatch(r'\d+', row[2]) is not None
+            ex = [r for r in old['runs'][1:] + new['runs'] if BASE.sub('', r[2]) == row[2] and r[0] == row[0] and (not bare or r[9] == row[9])]
             if ex and same(ex[0][:2] + [BASE.sub('', ex[0][2])] + ex[0][3:], row): skip.append('class_runs runs=%r file=%r: the same row exists' % (row[2], row[0][:40]))
             elif ex: bad.append(both('class_runs runs=%r file=%r' % (row[2], row[0][:40]), row, ex[0]))
             else: row[2] += token_suffix(name); new['runs'].append(row)

@@ -18,7 +18,7 @@ Last line: RESULT: confirmed|refuted|partly|undecided (figures), then a line tha
 Leaves out: in-class (inline) member bodies; functions in other sources that have no address comment and no map entry (counted);
 argument normalisation is crude (parameter names dropped); a file-static function of the same name in two files is reported as a clash
 although the linker never sees it (marked static-free only by hand).
-GATE (2026-12-06, round 1 + one parser fix): controls positive (TSControl found at 0x5c7a48/0x5c7a10) and negative (made-up name clean) OK;\nresult partly: 0 FUNC-CLASH, 1 OWNER-MISMATCH (ComboPopUp, file not in the relink, bare name), 28 consistent, of 85 definitions / 60 classes.\nround 1 had one false FUNC-CLASH (a C runtime stricmp declaration read as a definition), removed by the parser fix. Report:\nrecon/notes/reports/toolfin_twin_names_2026-12-06.md. Reproduce: python3 -I scripts/probes/twin_name_clash.py"""
+GATE (2026-12-06, round 1 + one parser fix): controls positive (TSControl found at 0x5c7a48/0x5c7a10) and negative (made-up name clean) OK;\nresult partly: 0 FUNC-CLASH, 1 OWNER-MISMATCH (SimGui::ComboPopUp, file not in the relink), 28 consistent, of 85 definitions / 60 classes.\nround 1 had one false FUNC-CLASH (a C runtime stricmp declaration read as a definition), removed by the parser fix. Report:\nrecon/notes/reports/toolfin_twin_names_2026-12-06.md. Reproduce: python3 -I scripts/probes/twin_name_clash.py"""
 import os, re, sys, glob, csv, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 HEX = re.compile(r'0x([4-6][0-9a-fA-F]{5})\b')

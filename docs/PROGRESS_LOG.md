@@ -7946,8 +7946,10 @@ headline stays 73.546% (2040364 B). Answered from the record AND from a re-run a
   | minimiser (T6) | `scripts/hunk_minimiser.py` (new) | `probes/hunk_minimiser_gate.py`: which hunks between two versions of a file change no byte (permuter winners; a back-port against its Tribes file) |
   | levers (chain lv1, lv2) | `scripts/cpp_permuter_next.py`, `probes/lever_sweep.py` | `probes/permuter_levers_gate.py`: the five levers (C25, C137, call-result local, member local, scratch width) as passes; the sweep over the functional register/slot rows is for the LEAD to run |
   | encoding_fp, lib19, gate_positives, c25_tiebreak, twin_names (tests) | `probes/encoding_fingerprint.py`, `lib_unhit.py`, `planted_edits.py`, `c25_tiebreak.py`, `twin_name_clash.py` | each prints one table and `RESULT: confirmed/refuted/partly/undecided` with a positive and a negative control |
-- **Adoption (NOT done; the next step of whoever reads this; nothing of the run is adopted or committed, the `_next` copies, the new
-  probes and the reports are untracked):**
+- **Adoption (NOT done; the next step of whoever reads this; nothing of the run is adopted. A slip of the lead: `commit_both.py
+  --main-only` adds every new file of the main repository, so the two commits made while the agents worked (2a22c4c3, e3a69a12) took
+  their half-written `scripts/*_next.py` copies and probes into the public `main`, ungated; `listing_scan.py scripts`: 0 flagged. Nothing
+  uses those files; the adoption commit brings their final text. The reports and the recipe in `recon/notes` are untracked):**
   A. The run's result: the completion notice, else the journal above; copy the journal to `recon/notes/tools_finish_2026-12-06_journal.jsonl`.
   B. Per unit: read the report and the verifier's defects, apply every `fix` defect, then re-run the unit's gate yourself (the command is
      in each result; a gate that compares OLD and NEW names both at its top). A unit that misses its gate is kept apart with its figure.

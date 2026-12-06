@@ -75,6 +75,7 @@ def demn(n):
     if n not in dem: dem[n] = borland_demangle.demangle(n)
     return dem[n]
 left = collections.Counter()          # leave-out reasons
+MAPLABEL = re.compile(r'@[A-Z]\d+_\d+')   # the linker's own labels for unnamed places in the map: not names of ours
 
 def load_map():
     """-> ({demangled name: {addr}}, {addr: name}) of the Publics by Value part of an ILINK32 map (segment base + offset)"""
@@ -167,7 +168,7 @@ def known(n):
     k = set(); d = demn(n); k |= MBY.get(d, set())
     if not k: k |= TBY.get(d.split('(')[0].strip(), set())
     return k
-def name_at(t): return MAT.get(t) or (TAT.get(t) and TAT[t] + ' (table)') or '?'
+def name_at(t): return (MAT.get(t) if not MAPLABEL.fullmatch(MAT.get(t, '')) else None) or (TAT.get(t) and TAT[t] + ' (table)') or '?'
 
 def pairs(Arow, Brow):
     """-> {compiled row index: retail row index}: alignment on n0, else n1, else n2 (the first level where every row pairs)"""
@@ -397,7 +398,7 @@ for n, k in UNK.most_common(8): print('unknown name %-50s x%d  retail %#x = %s' 
 def fl_(d): return ','.join(sorted(d))[:70]
 alias = [n for n in REACH if len(REACH[n]) > 1 and not known(n)]
 for n in alias: print('INCONSISTENT name %s reaches %s' % (demn(n), '; '.join('%#x (%s)' % (t, fl_(REACH[n][t])) for t in sorted(REACH[n]))))
-ntwo = 0
+ntwo = 0; nlabel = 0
 SEEDAT = collections.defaultdict(dict)            # address -> {name: where claimed}, our records (data names only: a name that is no function of the map)
 for nm_, d_ in SEED.items():
     for a_, w_ in d_.items():
@@ -406,12 +407,21 @@ for t, ns in sorted(BYADDR.items()):
     ns2 = {n: f for n, f in ns.items() if t not in known(n)}
     reached = {demn(n).split('(')[0].strip().lstrip('_') for n in ns}
     claimed = {n: w for n, w in SEEDAT.get(t, {}).items() if n not in reached}
-    if t in MAT and demn(MAT[t]).split('(')[0].strip().lstrip('_') not in reached: claimed[demn(MAT[t])] = 'the relink map'
+    if t in MAT and MAPLABEL.fullmatch(MAT[t]): nlabel += 1       # 2026-12-06: a compiler-made map label (@C163_0) is no name of ours: ignored and counted
+    elif t in MAT and demn(MAT[t]).split('(')[0].strip().lstrip('_') not in reached: claimed[demn(MAT[t])] = 'the relink map'
     if (len(ns) > 1 and ns2) or (ns2 and claimed):
         ntwo += 1; print('INCONSISTENT address %#x (%s) reached by %s%s' % (t, name_at(t), '; '.join('%s (%s)' % (demn(n), fl_(f)) for n, f in sorted(ns.items(), key=lambda x: demn(x[0]))),
               ('; also named there by our records: ' + '; '.join('%s (%s)' % (n, w) for n, w in sorted(claimed.items())[:6])) if claimed else ''))
+nunp = sum(r['unpaired'] for r in rows)
+if nunp: left['fixups unpaired (compiled and retail instructions of another length, no retail site)'] += nunp
 if not rows: left['no function placed or judged (0 rows)'] += 1
-print('left out: %s; names with several targets and no known address: %d; addresses reached by several names: %d; map %s (%d names), %s'
+tf = collections.Counter()
+for r in rows:
+    for k in ('fixups', 'ok', 'wrong', 'unknown', 'inconsistent', 'local', 'xt', 'unpaired'): tf[k] += r[k]
+sumtxt = ('fixups %d = judged %d (ok %d, wrong %d, inconsistent %d, unknown %d) + local %d + communal/xt %d + unpaired %d (sum %d); map labels ignored (reached addresses the map names only by a label): %d'
+      % (tf['fixups'], tf['ok'] + tf['wrong'] + tf['inconsistent'] + tf['unknown'], tf['ok'], tf['wrong'], tf['inconsistent'], tf['unknown'], tf['local'], tf['xt'], tf['unpaired'],
+         tf['ok'] + tf['wrong'] + tf['inconsistent'] + tf['unknown'] + tf['local'] + tf['xt'] + tf['unpaired'], nlabel))
+print(sumtxt + '; left out: %s; names with several targets and no known address: %d; addresses reached by several names: %d; map %s (%d names), %s'
       % ('; '.join('%s %d' % (k, v) for k, v in sorted(left.items())) or 'nothing', len(alias), ntwo,
          time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(MAP))) if os.path.exists(MAP) else 'missing', len(MBY),
          ('%d rows of ' % len(rows)) + 'fixups LOCAL/communal/xt are counted per tier above, not judged'))

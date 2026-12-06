@@ -8,12 +8,22 @@ be attempted. Per unhit function: callers (xref.py, split-map unit of each), the
 table, HIGHLOW, the way funcdiff.py reads them) sorted into game data 0x6b47e4-0x71abfc / library data (other .data/.bss) /
 text / import, strings at the targets, and a scan of every CW32*.LIB of the Borland installs on this machine (BC5, CB3) for a
 module whose instruction-mnemonic sequence matches (difflib ratio, size within 30 percent).
-Reading: GAME if it touches game data (non-string-literal-free) or a Dynamix string or is called only from game code and has no
-module of ratio >= 0.9; LIBRARY if a module matches at >= 0.9 or the callers and data are library. Else UNCLEAR.
+Callers (rewritten in the 192nd after xref.py printed "0 hits" for everything it was asked here): a raw rel32 E8/E9 scan of .text
+plus every relocated dword of the image whose value is the address (tables, vtables, init lists); a site below 0x6b47e4 is library data.
+Reading (first line that applies): GAME = a relocation into game data 0x6b47e4-0x71abfc, or a string at a target that is in no CW32*.LIB;
+LIBRARY = a module of the 8 CW32*.LIBs (BC5, CB3) equal outside its fixups and the retail relocations (size within 3 B), or a module
+found with its zero bytes as wildcards (<= 8 differing bytes, all module zeros: pad after a ret), or overlap with a hit of
+rtl_scan_retail.csv (functions the table splits across a module), or all strings found in the libs, or a jmp rel32 into a hit,
+or only library callers; GAME? = only game callers and none of the above (not counted as game, makes the result "partly").
+Round 2 (the lead's 2-round rule): round 1 read 19 of 19 LIBRARY by 0.9 mnemonic ratio and 11 GAME by callers (wrong: a library
+helper has game callers), controls 4/4 and 2/3.
 CONTROLS: positive = lib functions WITH a hit (4 of them, spread over the block) must read LIBRARY; negative = the game functions
 just before the block (0x6a5e74 end) and just after it, taken from match_status, must read GAME (they get no unit-based help:
 same reading from callers and data).
-Leaves out: functions of the block are taken from match_status.csv; a hit is "function start inside [hit, hit+module size)";
+Findings: scan_lib.py skips modules < 16 B, so the 12 stubs are no hits; its strict regex misses SETARGV.C (4 pad bytes), so 0x6b1938,
+0x6b1b08 (+0x6b1934) are one 743 B module; 0x6b2c60 is 8 B before the TZSET.C hit. Gate: .venv/bin/python -I scripts/probes/lib_unhit.py
+(7 s): 19 unhit / 1316 B, 19 LIBRARY, controls 4/4 and 4/4, last line RESULT: refuted.
+Leaves out: functions of the block are taken from match_status.csv; a hit is "function start inside [hit, hit+module size)" (the overlap reading is added in round 2); the 8 B..16 B stubs are matched by equal bytes of a tiny module or by callers, weak evidence; only CW32.LIB/CW32MT.LIB modules >= 40 B in the relaxed scan;
 library data is every section outside 0x6b47e4-0x71abfc and outside .text; lib scan covers CW32*.LIB only (not the other 140 libs);
 mnemonic match ignores operands. Last line counts rows dropped by reason (none are dropped silently).
 """
@@ -116,18 +126,43 @@ for path in libs:
         try: pubs, segs, fix, names = c.parse_omf_bytes(m)
         except Exception: nbad += 1; continue
         for si, n in names.items():
-            if n == '_TEXT' and len(segs.get(si, b'')) >= 16:
-                mods.append((os.path.relpath(path, os.path.expanduser('~/.wine-bc5/drive_c')), m[4:4 + m[3]].decode('latin1'), len(segs[si]), mnems(segs[si]))); nlib += 1
+            if n == '_TEXT' and len(segs.get(si, b'')) >= 1:
+                mods.append((os.path.relpath(path, os.path.expanduser('~/.wine-bc5/drive_c')), m[4:4 + m[3]].decode('latin1'), len(segs[si]), mnems(segs[si]), bytes(segs[si]), set(fix.get(si, set())))); nlib += 1
 print('library modules scanned: %d in %d CW32*.LIB (%s); modules unparsable: %d' % (nlib, len(libs), ' '.join(os.path.basename(os.path.dirname(os.path.dirname(p))) + '/' + os.path.basename(p) for p in libs), nbad))
 def best_module(a):
     sz = funcs[a]; mm = mnems(c.retail_bytes(exe, a, sz)); best = (0, '', '')
-    for lib, nm, msz, ms_ in mods:
+    for lib, nm, msz, ms_, _cb, _mk in mods:
         if not (0.7 * sz <= msz <= 1.3 * sz): continue
         if abs(len(ms_) - len(mm)) > 0.3 * len(mm) + 2: continue
+        if len(mm) < 2 and sz < 6: continue
         r = difflib.SequenceMatcher(None, mm, ms_, autojunk=False).ratio()
         if r > best[0]: best = (r, lib, nm)
     return best
 
+LIBBLOBS = [open(p_, 'rb').read() for p_ in libs]
+def exact_module(a):
+    """module whose _TEXT equals the function bytes outside the module's OMF fixups and the retail relocations (trailing padding up to 3 bytes allowed)"""
+    sz = funcs[a]; b = c.retail_bytes(exe, a, sz); rl = {i for i in range(sz) if (a + i) in RELOC}
+    for lib, nm, msz, _m, cb, mk in mods:
+        if not (sz - 3 <= msz <= sz): continue
+        if all(cb[i] == b[i] or i in mk or i in rl for i in range(msz)): return lib + ':' + nm
+    return ''
+def relaxed_cover():
+    """round 2: modules (>= 40 B _TEXT) found in the block with relocation holes AND zero bytes of the module as wildcards (a module's
+    zero pad after a ret does not equal retail's pad: SETARGV.C missed the strict scan on 4 such bytes); a hit counts only with
+    at most 8 differing bytes, every one a module zero byte. -> list of (lo, hi, 'lib:module', n_diff)"""
+    out = []; blk = c.retail_bytes(exe, LO, HI - LO)
+    for lib, nm, msz, _m, cb, mk in mods:
+        if msz < 40 or not lib.endswith(('CW32.LIB', 'CW32MT.LIB')): continue
+        rl = re.compile(b''.join(b'.' if (i in mk or cb[i] == 0) else re.escape(cb[i:i + 1]) for i in range(msz)), re.S)
+        for mt in rl.finditer(blk):
+            nd = sum(1 for i in range(msz) if cb[i] != blk[mt.start() + i] and i not in mk)
+            nz = sum(1 for i in range(msz) if cb[i] != blk[mt.start() + i] and i not in mk and cb[i] != 0)
+            if nd <= 8 and nz == 0 and nd > 0: out.append((LO + mt.start(), LO + mt.start() + msz, lib + ':' + nm, nd))
+    return out
+RELAXED = relaxed_cover()
+def relaxed_of(a):
+    return [(lo, nm, nd) for lo, hi, nm, nd in RELAXED if lo < a + funcs[a] and a < hi]
 def read(a, withmod=True):
     sz = funcs[a]; b = c.retail_bytes(exe, a, sz)
     tg = [(a + i, struct.unpack_from('<I', b, i)[0]) for i in range(max(0, sz - 3)) if (a + i) in RELOC]
@@ -136,15 +171,22 @@ def read(a, withmod=True):
     cl = callers(a); cu = collections.Counter((unit(f) in ('CW32MT.LIB', 'c0w32.obj', 'IMPORT32.LIB')) for f, _ in cl if f != a)
     games = [f for f, _ in cl if f != a and unit(f) not in ('CW32MT.LIB', 'c0w32.obj', 'IMPORT32.LIB') and not (LO <= f < HI)]
     bm = best_module(a) if withmod else (0, '', '')
-    if cls['game-data'] or any(re.search(r'[A-Za-z]{4}', s) for s in strs) and cls['game-data']: why = 'GAME'
-    elif bm[0] >= 0.9: why = 'LIBRARY'
-    elif games and not (cu[True]): why = 'GAME'
-    elif cls['game-data'] == 0 and (cu[True] or not cl): why = 'LIBRARY'
+    em = exact_module(a) if withmod else ''
+    inlib = [any(x.encode('latin1') in B for B in LIBBLOBS) for x in strs]
+    bb = c.retail_bytes(exe, a, 5); stub = ''
+    if bb[:1] == b'\xe9':
+        tg_ = a + 5 + struct.unpack_from('<i', bb, 1)[0]; mh = hit_of(tg_); stub = '%#x:%s' % (tg_, mh) if mh else ''
+    rx = relaxed_of(a); ov = [(h, m_) for h, sz_, m_ in hits if h < a + funcs[a] and a < h + sz_]
+    if cls['game-data'] or (strs and not all(inlib)): why = 'GAME'
+    elif em or rx or ov or stub: why = 'LIBRARY'
+    elif strs and all(inlib): why = 'LIBRARY'
+    elif games and not cu[True]: why = 'GAME?'
+    elif cu[True] or not cl: why = 'LIBRARY'
     else: why = 'UNCLEAR'
-    return dict(a=a, sz=sz, cls=dict(cls), strs=strs[:3], nlib=cu[True], games=[hex(g) for g in games[:4]], ngames=len(games), bm=bm, why=why, ncall=len(cl), reloc=len(tg))
+    return dict(a=a, sz=sz, cls=dict(cls), strs=strs[:3], nlib=cu[True], games=[hex(g) for g in games[:4]], ngames=len(games), bm=bm, em=em, strlib=inlib, rx=rx, ov=ov, stub=stub, why=why, ncall=len(cl), reloc=len(tg))
 def line(r, tag):
-    return '%-4s %#x %4dB reloc %2d %-34s callers lib %d game %d %s  mod %.2f %s:%s  str %s => %s' % (
-        tag, r['a'], r['sz'], r['reloc'], dict(r['cls']), r['nlib'], r['ngames'], r['games'], r['bm'][0], r['bm'][1][-12:], r['bm'][2], r['strs'], r['why'])
+    return '%-4s %#x %4dB reloc %2d %-34s callers lib %d game %d %s  exact %s mod %.2f %s:%s  str %s(inlib %s) relaxed %s overlaps-hit %s jmp-into-hit %s => %s' % (
+        tag, r['a'], r['sz'], r['reloc'], dict(r['cls']), r['nlib'], r['ngames'], r['games'], r['em'] or '-', r['bm'][0], r['bm'][1][-12:], r['bm'][2], [x[:18] for x in r['strs']], r['strlib'], [(hex(a_), n_, d_) for a_, n_, d_ in r['rx']], [(hex(a_), n_) for a_, n_ in r['ov']], r['stub'] or '-', r['why'])
 bad = 0
 print('--- unhit functions')
 res = []
@@ -157,14 +199,14 @@ neg = [a for a in fsort if a < LO and unit(a) not in ('CW32MT.LIB', 'c0w32.obj',
 cp = [read(a) for a in pos]; cn = [read(a, False) for a in neg]
 for r in cp: print(line(r, 'POS'))
 for r in cn: print(line(r, 'NEG'))
-okp = sum(r['why'] == 'LIBRARY' for r in cp); okn = sum(r['why'] == 'GAME' for r in cn)
+okp = sum(r['why'] == 'LIBRARY' for r in cp); okn = sum(r['why'].startswith('GAME') for r in cn)
 print('controls: positive LIBRARY %d of %d, negative GAME %d of %d' % (okp, len(cp), okn, len(cn)))
 ctrl = okp == len(cp) and okn == len(cn) and len(cn) > 0
 cnt = collections.Counter(r['why'] for r in res)
 big = [r for r in res if r['sz'] >= 250]
 for r in big: print('big %#x: decompilation: python3 -I scripts/gfn.py data/ghidra_export_retail %#x' % (r['a'], r['a']))
 dropped['no function size'] = sum(1 for r in ms if not r['size'])
-conf = cnt['GAME']; ref = cnt['LIBRARY']
-res_ = 'undecided' if not ctrl else 'confirmed' if conf else 'refuted' if cnt['UNCLEAR'] == 0 else 'partly'
+conf = cnt['GAME']; maybe = cnt['GAME?'] + cnt['UNCLEAR']; ref = cnt['LIBRARY']
+res_ = 'undecided' if not ctrl else 'confirmed' if conf else 'refuted' if not maybe else 'partly'
 print('rows dropped: %s' % (dict(dropped) or 'none') + '; no-module-ratio rows kept: all')
 print('RESULT: %s (unhit %d, GAME %d, LIBRARY %d, UNCLEAR %d; controls %s)' % (res_, len(unhit), conf, ref, cnt['UNCLEAR'], 'ok' if ctrl else 'FAILED'))

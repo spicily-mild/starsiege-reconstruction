@@ -24,8 +24,8 @@ plant('C124', RC + 'vehicleOrders_p16b.cpp', 'OrderGuard@update', 0x4aca9c,
       [('vehicle->nav->moveToObject(wp, &Point3F(0, 0, 0), wp->getId());', 'Point3F zero3(0, 0, 0); vehicle->nav->moveToObject(wp, &zero3, wp->getId());')],
       'row (c): `&Point3F(0,0,0)` builds the temporary after the other arguments (OrderGuard::update, exact); plant: a named local')
 plant('C25', RC + 'vehicleOrders_p17b.cpp', 'update', 0x4ace84,
-      [('   if (idx == 0)\n      zoneSlot = 0;', '   for (int u = 0; u < 4; u++) { idx += u; zoneSlot += idx; }\n   if (idx == 0)\n      zoneSlot = 0;')],
-      'row: register variables ranked by weighted use count; plant: extra loop uses of idx/zoneSlot (the ranking changes)')
+      [('zoneSlot = vehicle->getZoneClass();', 'zoneSlot = vehicle->getZoneClass(); zoneSlot = zoneSlot;')],
+      'row: register variables ranked by weighted use count; plant: one more use of zoneSlot (a self assignment)')
 plant('C27', 'recon/simgui/code/simGuiFancyList.cpp', 'onMouseUp', 0x4f8860,
       [('if (pt.y <= headerHeight)   // nested ifs, not &&: retail keeps pt.y in esi (0x4f889f)\n               if (findColumnHit(true, &col, pt, &onEdge, &leftHalf))\n                  if (col == mouseColumn)\n                     onColumnSelect(col);',
         'if (pt.y <= headerHeight && findColumnHit(true, &col, pt, &onEdge, &leftHalf) && col == mouseColumn)\n                     onColumnSelect(col);')],
@@ -59,9 +59,42 @@ def run(cid):
     hh, rng = q.hunk_hits(d)
     ops = [o[0] for o in __import__('difflib').SequenceMatcher(None, [r[4] for r in d['compiled']], [r[4] for r in d['retail']], autojunk=False).get_opcodes() if o[0] != 'equal']
     return ('FIRES' if any(x[0] == cid for x in hh) else 'does not fire') + ' (hunk hits %s; %d changed hunks)' % ([x[0] for x in hh], len(ops)), d
+def tool_gate(path, sub):
+    env = dict(os.environ, SS_WORK=os.environ['SS_WORK'].rstrip('/') + '/' + sub)
+    p = subprocess.run([ROOT + '/.venv/bin/python', '-I', path, '--gate'], capture_output=True, text=True, env=env, errors='replace')
+    return p.stdout
+def figures(out):
+    """the precision figures of a --gate output: listing rows 'CNN listing ... fires/20 ...' and hunk rows 'CNN hunk n/m'"""
+    f = {}
+    for l in out.splitlines():
+        t = l.split()
+        if len(t) > 3 and t[1] == 'listing' and t[0].startswith('C') and t[0][1:].isdigit(): f[t[0]] = ' '.join(t[3:9])
+        elif len(t) > 2 and t[1] == 'hunk' and t[0].startswith('C') and '/' in t[2]: f[t[0]] = t[2]
+    return f
+TOUCHED = {'C46', 'C124'}      # rules whose pattern this run changed (their fire rate may differ, but not rise on swapped code)
 if __name__ == '__main__':
-    ids = sys.argv[1:] or list(PLANTS)
-    res = {}
+    ids = [a for a in sys.argv[1:] if a.startswith('C')] or list(PLANTS)
+    fired = 0
     for cid in ids:
-        r, d = run(cid); res[cid] = r
+        r, d = run(cid); fired += r.startswith('FIRES')
         print('%-5s %s %#x: %s -> %s' % (cid, os.path.basename(PLANTS[cid][0]), PLANTS[cid][2], PLANTS[cid][4], r), flush=True)
+    print('recall: %d of %d plants fire' % (fired, len(ids)))
+    if '--no-gate' in sys.argv: sys.exit(0)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(2) as ex: fo, fn = ex.submit(tool_gate, OLD, 'old'), ex.submit(tool_gate, NEW, 'new')
+    oo, on = fo.result(), fn.result(); A, B = figures(oo), figures(on)
+    open(W + '/gate_old.log', 'w').write(oo); open(W + '/gate_new.log', 'w').write(on)
+    bad = 0
+    for cid in sorted(set(A) | set(B)):
+        same = A.get(cid) == B.get(cid)
+        print('%-5s OLD [%s] NEW [%s] %s' % (cid, A.get(cid), B.get(cid), 'same' if same else ('changed (touched rule)' if cid in TOUCHED else 'CHANGED (untouched rule)')))
+        bad += (not same) and cid not in TOUCHED
+    badtouched = 0
+    for cid in TOUCHED:                                  # hunk rules: the fire rate on drafts may not rise above OLD
+        try:
+            a_, b_ = int(A[cid].split('/')[0]), int(B[cid].split('/')[0]); badtouched += b_ > a_
+        except Exception: pass
+    print('--gate: %d untouched rule(s) changed, %d touched rule(s) fire on more drafts; the tool gate ran on OLD %s and NEW %s (logs %s/gate_old.log, gate_new.log)' % (bad, badtouched, OLD, NEW, W))
+    ok = fired >= 5 and bad == 0 and badtouched == 0 and 'recall FIRES' in on
+    print('left out: %d of %d plants not firing or not constructible; the mark NO RECALL TEST stays on: %s' % (len(ids) - fired, len(ids), sorted(q.UNTESTED) or 'none'))
+    print('GATE PASSED' if ok else 'GATE FAILED (%d)' % ((fired < 5) + bad + badtouched))

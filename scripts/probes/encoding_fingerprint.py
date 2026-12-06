@@ -16,12 +16,18 @@ CONTROLS: negative = every 10th function (sorted by object, offset) held out, se
   curve of new forms against functions read printed). Positive = the swapped .asm objects and the retail library rows (match_status
   status lib inside CW32MT.LIB 0x6a6684-0x6b301c): must show unseen forms at >= 3x the baseline rate.
 QUESTION: tables/functional.csv, tables/blockers.csv (blocker_addr) and match_status unstarted (outside the library block), retail
-  bytes, against the set of ALL cpp functions. RESULT rule fixed before the run: confirmed = (a form carried by >= 3 of them, or a run of
-  >= 3 address-adjacent ones each with an unseen form, more often than 95% of 200 shuffles) AND rate >= 2x baseline; refuted = rate <= 1.5x
+  bytes, against the set of ALL cpp functions. RESULT rule fixed before the run: confirmed = (a form carried by 
+  >= 3 of them, beyond twice the held-out control's own count scaled to the question size plus 2 (round 2; round 1 counted any such form and
+  returned 'partly' at 0.84x baseline because rare x87 / scaled-index forms are shared by 3 functions in any 2,000), or a run of >= 3
+  address-adjacent ones each with an unseen form, more often than 95% of 200 shuffles) AND rate >= 2x baseline; refuted = rate <= 1.5x
   baseline and no such cluster; else partly.
 LEAVES OUT: data in text that decodes (counted only when it stops the decoder), hand-picked register identity, padding between
   functions beyond the census, objects with no public in the code segment, the 1.004/Tribes builds.
-Gate (2026-12-06, round 1): see the last lines of the output; reproduce with the command above.
+Gate (2026-12-06, round 2 = the last; controls first): negative control rate 0.00052 (26 of 49,983 held-out instructions, 19 of 996
+  functions), positive .asm 0.08669 (167x), retail library rows 0.01975 (38x); question set 0.00044 (90 of 205,602 instructions in 2,257
+  functions, 43 with an unseen form = 1.9%, the same as the held-out 1.9%). Reproduce: .venv/bin/python -I scripts/probes/encoding_fingerprint.py
+  with SS_WORK pointing at a scratch folder (about 20 s). Round 1 (no Ghidra filter) flagged 'unstarted' data rows as code: confirmed-looking
+  at 16x, all ASCII/table junk; round 2 filters and recursive descent. The set is NOT saturated (1,045 forms; the last 3,500 functions add 132).
 """
 import sys, os, csv, re, struct, collections, random, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -64,6 +70,39 @@ def decode(b, base):
     while out and (out[-1][2] in ('nop', 'int3') or (out[-1][2] == 'add' and out[-1][3] == 'byte ptr [eax], al')):
         out.pop(); st['pad_instr'] += 1
     return [(a, f) for a, f, _, _ in out], st
+
+def decode_rd(ex, a, n):
+    """Retail function by recursive descent from its entry inside [a, a+n): follows jmp/jcc targets and switch tables (dword entries read
+    from the exe while they point inside the function); bytes never reached (trailing exception/typeinfo tables, strings) are dropped
+    and counted. -> (list of (addr, form), counters)"""
+    b = c.retail_bytes(ex, a, n); seen = {}; work = [a]; st = collections.Counter()
+    while work:
+        x = work.pop()
+        while a <= x < a + n and x not in seen:
+            got = None
+            for i in md.disasm(b[x - a:x - a + 16], x, 1): got = i
+            if not got: st['rd undecodable'] += 1; break
+            seen[x] = got; m = got.mnemonic; nxt = x + got.size
+            if m in ('ret', 'retf', 'int3', 'ud2', 'iretd', 'hlt'): break
+            if m == 'jmp':
+                if got.op_str.startswith('0x'): work.append(int(got.op_str, 16)); break
+                mm = re.search(r'\*4 \+ (0x[0-9a-f]+)\]', got.op_str)
+                if mm:
+                    t = int(mm.group(1), 16); st['rd tables'] += 1
+                    for k in range(4096):
+                        w = c.retail_bytes(ex, t + 4 * k, 4)
+                        if len(w) < 4: break
+                        v = struct.unpack('<I', w)[0]
+                        if not (a <= v < a + n): break
+                        work.append(v)
+                else: st['rd indirect jmp ends path'] += 1
+                break
+            if m.startswith('j') and got.op_str.startswith('0x'): work.append(int(got.op_str, 16))
+            if m.startswith('loop') and got.op_str.startswith('0x'): work.append(int(got.op_str, 16))
+            x = nxt
+    out = [(ad, form(seen[ad])) for ad in sorted(seen)]
+    st['rd bytes not reached'] += n - sum(i.size for i in seen.values())
+    return out, st
 
 def obj_funcs(path):
     pubs, segs, fix, names = c.parse_omf(path)
@@ -131,7 +170,7 @@ def main():
     ex = c.load_exe(); rows = list(csv.DictReader(open(ROOT + '/tables/match_status.csv')))
     sz = c.retail_sizes() or {}
     def rdec(a, n):
-        b = c.retail_bytes(ex, a, n); d, st = decode(b, a); drops.update({'retail ' + k: v for k, v in st.items() if k in ('undecodable', 'tables')}); return d
+        d, st = decode_rd(ex, a, n); drops.update(st); return d
     libf = []
     for r in rows:
         if r['status'] == 'lib' and r['addr'].startswith('0x'):
@@ -139,6 +178,12 @@ def main():
             if LIB[0] <= a < LIB[1] and int(r['size'] or 0) > 0:
                 d = rdec(a, int(r['size']))
                 if d: libf.append(d)
+    # decoder check: retail matching rows (every 10th), recursive descent vs the compiled bytes' linear decode of the same function must agree
+    mt = [r for r in rows if r['status'] == 'matching' and r['addr'].startswith('0x') and int(r['size'] or 0) > 0][::10]; agree = tot = 0
+    for r in mt:
+        a = int(r['addr'], 16); d, _ = decode_rd(ex, a, int(r['size'])); e, _ = decode(c.retail_bytes(ex, a, int(r['size'])), a)
+        tot += 1; agree += [f for _, f in d] == [f for _, f in e][:len(d)] and len(d) >= len(e) - 2 and len(d) <= len(e) + 2
+    print('decoder check: retail matching rows (1 in 10), recursive descent vs linear agree on %d of %d' % (agree, tot))
     # question set
     q = {}
     def add(a, grp):
@@ -196,6 +241,7 @@ def main():
             g = ('lib' if LIB[0] <= a < LIB[1] else 'question' if a in q else stt)
             cen[g][c.retail_bytes(ex, a + s, nx - a - s).hex()[:2]] += 1
         elif s and nx - a - s > 15: drops['padding gap over 15 bytes'] += 1
+    if not cen: print('  (no gaps of 1..15 bytes: the match_status sizes already include the padding, so a padding-form fingerprint is not testable from them)')
     for g, ct in cen.items(): print('  %-10s %s' % (g, dict(ct.most_common(5))))
     # adjacency
     qa = sorted(qd); flags = [any(f not in S for _, f in qd[a]) for a in qa]
@@ -216,7 +262,16 @@ def main():
         fl = flags[:]; rng.shuffle(fl); more += runs(fl) >= r0
     print('\nadjacent runs of >= 3 question functions each with an unseen form: %d (shuffles with >= that many: %d of 200)' % (r0, more))
     shared = [f for f, al in carr.items() if len(al) >= 3]
-    print('forms carried by >= 3 question functions: %d' % len(shared))
+    n3b = sum(1 for v in hf.values() if v >= 3); exp3 = n3b * len(qd) / max(1, len(hold))
+    print('forms carried by >= 3 question functions: %d; the same count in the held-out control: %d (scaled to the question size: %.1f)' % (len(shared), n3b, exp3))
+    i = 0
+    while i < len(qa):
+        if flags[i]:
+            j = i
+            while j < len(qa) - 1 and flags[j + 1] and j in isadj: j += 1
+            if j - i + 1 >= 3: print('  adjacent run: %s' % ' '.join('0x%x' % x for x in qa[i:j + 1]))
+            i = j + 1
+        else: i += 1
     print('\nlast-line counts of what was dropped: ' + (', '.join('%s=%d' % kv for kv in sorted(drops.items())) or 'nothing'))
     # controls
     negok = base_rate < 0.01
@@ -226,8 +281,9 @@ def main():
     cluster = bool(shared) or (r0 >= 3 and more <= 10)
     adjc = r0 > 0 and more <= 10
     ratio = rq / base_rate if base_rate else float('inf')
-    if (shared or adjc) and ratio >= 2: v = 'confirmed'
-    elif ratio <= 1.5 and not shared and not adjc: v = 'refuted'
+    clus = len(shared) > 2 * exp3 + 2 or adjc          # round 2 (2026-12-06): shared forms count only beyond the held-out control's own count
+    if clus and ratio >= 2: v = 'confirmed'
+    elif ratio <= 1.5 and not clus: v = 'refuted'
     else: v = 'partly'
     if not (negok and posok): v = 'undecided'
     print('RESULT: %s (question rate %.5f = %.2fx baseline %.5f; %d of %d functions with an unseen form; %d forms shared by >=3; %d adjacent runs, %d of 200 shuffles as many; controls %s)' % (v, rq, ratio, base_rate, fq, nq, len(shared), r0, more, 'ok' if negok and posok else 'FAILED'))

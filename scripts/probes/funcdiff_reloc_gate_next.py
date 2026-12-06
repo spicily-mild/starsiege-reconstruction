@@ -23,10 +23,13 @@ if '--blind' in av:                      # --blind OBJ SYMBOL ADDR [SIZE] ...: o
         print('%s old: %s | new: %s' % (s_[:40], 'IDENTICAL' if 'identical' in old else 'shows %s' % score(old)[0], 'IDENTICAL' if 'identical' in new else 'shows row, %s' % score(new)[0]))
         print('\n'.join(l for l in new.splitlines() if l.startswith('!'))[:600])
     sys.exit(0)
-old, new = ROOT + '/scripts/funcdiff.py', ROOT + '/scripts/funcdiff_reloc.py'
+# 2026-12-06 (192nd): OLD = the funcdiff of before the 190th adoption (git show e6ed40ab:scripts/funcdiff.py > work/t192/target_sweep/funcdiff_old.py), NEW = the adopted funcdiff.py
+OLD, NEW = ROOT + '/work/t192/target_sweep/funcdiff_old.py', ROOT + '/scripts/funcdiff.py'
+SYMFIND = '--legacy-names' not in av        # symbols from scripts/symfind.py first; --legacy-names = the 190th's own name guess only (for the old-against-new run)
+old, new = OLD, NEW
 if '--flips' in av:                      # --flips: which present verdicts flip from identical to different (a: twins SAME-SHAPE in second_tier, b: draft_same_shape, c: functional at -S)
     sys.path.insert(0, ROOT + '/scripts'); import calibrate as c, glob
-    SC = ROOT + '/work/t190/funcdiff_reloc/flips'; names = {r['addr']: r['best_name'] for r in csv.DictReader(open(ROOT + '/tables/function_names_retail.csv'))}
+    SC = ROOT + '/work/t192/target_sweep/flips' + ('' if SYMFIND else '_legacy'); names = {r['addr']: r['best_name'] for r in csv.DictReader(open(ROOT + '/tables/function_names_retail.csv'))}
     last = {r['addr']: r for r in csv.DictReader(open(ROOT + '/recon/twins/results.csv'))}
     T = []                                # (set, addr, size, name, source file, level flags)
     for r in csv.DictReader(open(ROOT + '/tables/second_tier.csv')):
@@ -52,12 +55,20 @@ if '--flips' in av:                      # --flips: which present verdicts flip 
         if parts[-1].startswith('~'): parts[-1] = '$bdtr'
         elif len(parts) > 1 and parts[-1] == parts[-2]: parts[-1] = '$bctr'
         return '@' + '@'.join(parts) + '$'
+    nsf = [0]
     def one(t):
         st, ad, sz, nm, sfile, fl = t; obj = objs.get(sfile)
         if not obj: return t, 'no object (missing file or compile error)', None, None
         nm = nm or names.get(ad, ''); pre = mangled(nm) if nm else None
-        if not pre: return t, 'no name', None, None
-        cand = [n for n in pubs(obj) if n.startswith(pre) or (pre.endswith('$') and ('@' + pre[1:-1].split('@')[-1] + '$') in n and pre.split('@')[1] in n)]
+        sf = None
+        if SYMFIND:
+            import symfind
+            try: sf = symfind.find(obj, int(ad, 16), nm or None, int(sz) if sz else None, src=ROOT + '/' + sfile, placement=False)[0]
+            except Exception: bump('symfind raised (old way used)')
+        if sf: cand = [sf]; nsf[0] += 1
+        elif not pre: return t, 'no name', None, None
+        else: cand = None
+        if cand is None: cand = [n for n in pubs(obj) if n.startswith(pre) or (pre.endswith('$') and ('@' + pre[1:-1].split('@')[-1] + '$') in n and pre.split('@')[1] in n)]
         if not cand: return t, 'no symbol %s' % pre, None, None
         best = None
         for sy in cand[:6]:
@@ -70,8 +81,9 @@ if '--flips' in av:                      # --flips: which present verdicts flip 
             if why: bump('%s: %s' % (t[0], why.split(' ')[0] + ' ' + why.split(' ')[1] if why.startswith('no ') else why)); print('SKIP', t[0], t[1], t[3][:50], '--', why[:60]); continue
             oo, on, sy = best; a, b = score(oo), score(on); k = (t[0], 'flip' if a[1] and not b[1] else 'same' if a == b else 'moved')
             cnt[k] = cnt.get(k, 0) + 1
+            print('ROW', t[0], t[1], sy[:60], k[1], a, b)
             if k[1] != 'same': print('%s %s %s %s: old %s new %s | %s' % (k[1].upper(), t[0], t[1], sy[:50], a, b, ' // '.join(l[:90] for l in on.splitlines() if l.startswith('!'))[:260]))
-    print(sorted(cnt.items())); print('left out: ' + ', '.join('%s %d' % kv for kv in sorted(left.items())) + '; rows total %d' % len(T)); sys.exit(0)
+    print(sorted(cnt.items())); print('symbols by symfind: %d' % nsf[0]); print('left out: ' + ', '.join('%s %d' % kv for kv in sorted(left.items())) + '; rows total %d' % len(T)); sys.exit(0)
 tm = 200
 if '--time' in av: k = av.index('--time'); tm = int(av[k + 1]); del av[k:k + 2]
 old = av[0] if len(av) > 0 else ROOT + '/scripts/funcdiff.py'; new = av[1] if len(av) > 1 else ROOT + '/scripts/funcdiff_reloc.py'

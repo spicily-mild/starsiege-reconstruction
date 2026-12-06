@@ -268,8 +268,9 @@ def p_ctor_fields(b):                        # `T e(x, y, z);` <-> `T e; e.x = x
 CTX = {'params': [], 'member': False, 'dirs': []}          # set by main(): the function's parameter names, member or not, header folders
 _HDR = {}
 def _prev_ok(b, pos):                        # the line holding pos starts a statement (the text before it ends in ; { or })
-    prev = b[:b.rfind('\n', 0, pos) + 1].rstrip()
-    return prev == '' or prev[-1] in ';{}'
+    ls = [l for l in b[:b.rfind('\n', 0, pos) + 1].split('\n') if l.strip() and not l.strip().startswith('//')]   # comment lines do not count
+    prev = ls[-1].rstrip() if ls else ''
+    return prev == '' or prev[-1] in ';{}' or re.search(r'(;|\{|\})\s*//[^\n]*$', prev) is not None
 def _lstart(b, pos): return b.rfind('\n', 0, pos) + 1
 def _indent(b, pos): return re.match(r'[ \t]*', b[_lstart(b, pos):]).group(0)
 def _block_end(b, pos):                      # index of the '}' that closes the block holding pos (len(b) if none)
@@ -290,11 +291,14 @@ def p_name_call(b):                          # lever (a): `if (f(x) ...)` -> `T 
             if ch == '(': d += 1
             elif ch == ')': d -= 1
             elif d == 0 and cond.startswith(('&&', '||'), j): cut = j; break
-        lead = cond[:cut]; mm = re.match(r'(\s*!?\s*)([A-Za-z_][\w:]*(?:(?:->|\.)[A-Za-z_]\w*|\[[^\[\]]*\])*\s*\()', lead)
+        lead = cond[:cut].strip(); neg = ''
+        if lead.startswith('!'): neg = '!'; lead = lead[1:].strip()
+        if lead.startswith('(') and _close_paren(lead, 0) == len(lead): lead = lead[1:-1].strip()      # `!(f(x) == K)`: the comparison is named too
+        mm = re.match(r'((?:::)?[A-Za-z_][\w:]*(?:(?:->|\.)[A-Za-z_]\w*|\[[^\[\]]*\])*\s*\()', lead)
         if not mm: continue
         q = _close_paren(lead, mm.end() - 1)
-        if q < 0 or lead[q:].strip(): continue
-        neg = '!' if '!' in mm.group(1) else ''; call = lead[len(mm.group(1)):].strip()
+        if q < 0 or lead[q:].strip() and not re.fullmatch(r'\s*(==|!=|<=|>=|<|>)\s*[\w.-]+\s*', lead[q:]): continue
+        call = lead
         n += 1; v = '_cl%d' % n; ind = _indent(b, m.start())
         for T in ('bool', 'int'):
             yield 'name_call', b[:_lstart(b, m.start())] + '%s%s %s = %s;\n' % (ind, T, v, call) + b[_lstart(b, m.start()):p0 + 1] + neg + v + cond[cut:] + b[p1 - 1:]
@@ -330,7 +334,7 @@ def p_member_local(b):                       # lever (c): a member expression re
     for ex in seen:
         occ = [m for m in re.finditer(re.escape(ex) + r'(?![\w(\[])', b) if b[m.start() - 1:m.start()] not in ('.', '>') and b[m.start() - 1:m.start()].isalnum() is False]
         if len(occ) < 2: continue
-        if any(re.match(r'\s*(=(?!=)|\+\+|--|[-+*/|&^]=)', b[o.end():]) or re.search(r'(\+\+|--|&)\s*$', b[:o.start()]) for o in occ): continue
+        if any(re.match(r'\s*(=(?!=)|\+\+|--|[-+*/|&^]=)', b[o.end():]) or re.search(r'(\+\+|--|(?<!&)&)\s*$', b[:o.start()]) for o in occ): continue
         f0 = occ[0].start(); ls = _lstart(b, f0)
         if not _prev_ok(b, f0) or b[ls:f0].lstrip().startswith(('else', 'case', '}')): continue
         end = _block_end(b, f0); seg = [o for o in occ if o.start() < end]
@@ -446,6 +450,12 @@ def main():
         say('round %d: %d candidates' % (rnd + 1, len(cands)))
         scored = []; sk0 = sum(SKIP.values())
         if len(cands) > mx: say('  not compiled this round (over --max %d): %d candidates' % (mx, len(cands) - mx))
+        if len(cands) > mx:                  # the cut takes candidates pass by pass in turn (2026-12-06: it took the first passes' and never reached the last)
+            by = {}
+            for cd in cands: by.setdefault(cd[0], []).append(cd)
+            rr = []
+            for k in range(max(len(v) for v in by.values())): rr += [v[k] for v in by.values() if k < len(v)]
+            cands = rr
         for name, nb, hist in cands[:mx]:
             s = score(src[:b0] + nb + src[b1:], path, sym, addr, scratch)
             if s is None: continue
