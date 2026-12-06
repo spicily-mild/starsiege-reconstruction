@@ -28,6 +28,8 @@ part's head comment (which functions it holds) is not rewritten, only its range;
 not carried along (the test compile fails and names them: pass each with --include); a PASS is the preflight's PASS, the proof is
 `tools/check_state --full` (commit_both.py --check). SS_SWAPS / SS_WORK as swap_preflight.py.
 
+Fix 2026-12-05 (185th): the test copy gets the part's sibling headers (`#include "code/X.h"`). Gate: the 185th Tank move 0x432790 into tank_p2e,
+which failed with "Unable to open include file" before, now PASSES with the hand move's result (2 of 2 functions exact, 1,147 B); 1 of 1.
 Gate (2026-11-30, scripts/probes/part_move_gate.py; known truth: the four hand moves of recon a5b7adf..0f4b6f9 and the swaps lines of
 55f0636: Orbit 0x405518 into a NEW part, Fly 0x48c0dc before a part's first function, Tank 0x430730 and Herc 0x49c204 appended).
 SCORE, round 2 of 2 (the stop): the tool's own preflight PASS in 4 of 4; byte-identical to the committed state: the moved block 4 of 4,
@@ -42,7 +44,7 @@ no file changed in all four (md5). One move: 5 to 6 s. Of today's 555 active par
 the swaps address (the tool corrects those; 60 of them in the name-list form); for the others it says what it left.
 Gate as written ("the four moves reproduced byte for byte"): met for what the tool owns (block, draft, swaps line, range), 2 of 4 for
 the whole part file: the head text of a part stays the lead's to check after a move (the tool prints the reminder)."""
-import datetime, difflib, os, re, subprocess, sys
+import datetime, difflib, glob, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SWAPS = os.environ.get('SS_SWAPS') or 'tools/swaps.txt'
 SWAPS = SWAPS if os.path.isabs(SWAPS) else os.path.join(ROOT, SWAPS)
@@ -232,6 +234,10 @@ def main(argv):
     stem = os.path.basename(part).rsplit('.', 1)[0]; tdir = os.path.join(TEST, stem)
     copy = os.path.join(tdir, 'code', os.path.basename(part)); tlist = os.path.join(tdir, 'swaps.txt')
     write(copy, text_of(np_, pcrlf))
+    # 185th (WORK_PACKAGES 4a, 183rd): a part's private header sits beside it (`#include "code/X.h"`, resolved from recon/<lib>); the test copy's
+    # library folder is tdir, so the headers of the part's own code folder are copied into tdir/code (35 files, 576 KB in recon/program).
+    for h in glob.glob(os.path.join(os.path.dirname(os.path.abspath(part)), '*.h')):
+        shutil.copy2(h, os.path.join(tdir, 'code', os.path.basename(h)))
     tl = list(nsl); tl[k] = '%s %x%s' % (rel(copy), T, ''.join(' ' + x for x in ex)); write(tlist, text_of(tl, scrlf))
     p = subprocess.run([sys.executable, '-I', 'scripts/swap_preflight.py', rel(copy), '%x' % T] + ex, cwd=ROOT, env=dict(os.environ, SS_SWAPS=tlist),
                        capture_output=True, text=True, timeout=900)
