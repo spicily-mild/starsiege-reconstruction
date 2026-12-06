@@ -1,0 +1,24 @@
+@@ old
+   VehicleDef *d = def;
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
+@@ local_copy
+   VehicleDef *d = def;
+   Point3F p = d->pos48;
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, p, d->unk54);
+@@ ref_local
+   VehicleDef *d = def;
+   const Point3F &p = d->pos48;
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, p, d->unk54);
+@@ ptr_local
+   VehicleDef *d = def;
+   Point3F *p = &d->pos48;
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, *p, d->unk54);
+@@ explicit_temp
+   VehicleDef *d = def;
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, Point3F(d->pos48), d->unk54);
+@@ no_d_local
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, def->pos48, def->unk54);
+@@ ptr_add
+   VehicleDef *d = def;
+   Point3F *p = (Point3F *)((char *)d + 0x48);
+   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, *p, d->unk54);

@@ -223,36 +223,7 @@ void Tank::vfunc58(const Point3F *v)
 
 extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (GUESS 0.2: a container of the manager, by id)
 
-// 0x432790 (GUESS 0.3): set up the physics of the vehicle from its definition: bounding box from the shape's sphere, movement flags, mass,
-// the collision mask (none on a ghost); the vehicle enters the container of the manager
-void Tank::sub_432790()
-{
-   VehicleDef *d = def;
-   ((VehicleCollisionImage *)&sub518)->setup(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
-   float r = obj594->getShape().fRadius;
-   Point3F c = obj594->getShape().fCenter;
-   boundingBox.fMin.set(-r, -r, -r);
-   boundingBox.fMin += c;
-   boundingBox.fMax.set(r, r, r);
-   boundingBox.fMax += c;
-   flags.set(1);
-   flags.clear(4);
-   flags.set(2);
-   flags.set(0x10);
-   coefficient.drag = 1.0f;
-   if (isGhost())
-      collisionMask = 0;
-   else
-   {
-      collisionMask = 0x3a16;
-      forceMask |= 1;
-   }
-   setMass(def->unk58);
-   findObject(manager, 7, 0)->addObject(this);
-   vCbc.set();
-   unkCe0 = -1000.0f;
-   vCc8.set(0, 0, 1.0f);
-}
+// 0x432790 sub_432790: exact since 2026-12-05 (185th: def read through the member, a named null for findObject), moved to tank_p2e.cpp
 
 // a global list in the Tank file (0x71e494; its static constructor and destructor are at 0x432ae0 and 0x432af0); GUESS name and element type
 Vector<int> tankDamageLists;

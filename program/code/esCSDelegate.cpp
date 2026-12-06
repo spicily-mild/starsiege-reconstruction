@@ -397,6 +397,8 @@ void ESCSDelegate::sendConnectInfo(DNet::VC *vc)
 // server settings and the allowed flags of the definition lists back, and opens the loading screen.
 void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
 {
+   Net::PacketStream *ps = NULL;
+   int i;
    if (strcmp(vc->getAddressString(), address))
    {
       Console->printf(SimTagDictionary::getString(0x1feed), vc->getAddressString(), address);
@@ -410,7 +412,6 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
    SimGroupObjectIdEvent event1(manId);
    manager->processEvent(&event1);
    const char *demoFileName = Console->getVariable("recorderFileName");
-   Net::PacketStream *ps;
    if (demoFileName[0])
       ps = new Net::PacketStream(vc, Net::PacketStream::RecordMode, demoFileName);
    else
@@ -465,11 +466,11 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
    mapViewOffset.y = y;
    unpackHostilities(&bs);
    Vector<SortPair> pairs(5);
-   int i;
-   for (i = 0; i < vehicleDefs.size(); i++)
+   VectorPtr<VehicleDefinition *> *vlist = &vehicleDefs;
+   for (i = 0; i < vlist->size(); i++)
    {
       SortPair p;
-      p.id = vehicleDefs[i]->id;
+      p.id = (*vlist)[i]->id;
       pairs.push_back(p);
    }
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
@@ -489,10 +490,11 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
       }
    }
    pairs.clear();
-   for (i = 0; i < componentDefs.size(); i++)
+   VectorPtr<ComponentDefinition *> *clist = &componentDefs;
+   for (i = 0; i < clist->size(); i++)
    {
       SortPair p;
-      p.id = componentDefs[i]->id;
+      p.id = (*clist)[i]->id;
       pairs.push_back(p);
    }
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
@@ -500,10 +502,11 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
    for (i = 0; i < count; i++)
       findComponent(pairs[i].id)->allowed = bs.readFlag();
    pairs.clear();
-   for (i = 0; i < weaponDefs.size(); i++)
+   VectorPtr<WeaponDefinition *> *wlist = &weaponDefs;
+   for (i = 0; i < wlist->size(); i++)
    {
       SortPair p;
-      p.id = weaponDefs[i]->id;
+      p.id = (*wlist)[i]->id;
       pairs.push_back(p);
    }
    m_qsort(pairs.address(), pairs.size(), 8, comparePairs);
