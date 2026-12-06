@@ -7,7 +7,8 @@
 # While it runs, work/.check_state.lock holds its PID (a PreToolUse hook blocks edits to recon/include and delink_retail.py).
 # Parallel agents (docs/HARNESS.md): SS_WORK=work/<agent> keeps objects, logs and the relink output apart (default work/m4),
 # SS_SWAPS=<file> checks another swaps list (default tools/swaps.txt). Runs are serialised with flock on work/.check_state.flock
-# (a second run waits, up to 30 min). Only the default work folder syncs tables/match_status.csv.
+# (a second run waits, up to 30 min, or CHECK_STATE_WAIT seconds: then it prints "relink not run (queue)" and exits 75 without
+# checking anything). Only the default work folder syncs tables/match_status.csv.
 cd "$(dirname "$0")/.." || exit 1
 PY=.venv/bin/python; rc=0
 M4=${SS_WORK:-work/m4}; M4=${M4%/}; SWAPS=${SS_SWAPS:-tools/swaps.txt}
@@ -16,7 +17,10 @@ RUNLOG=work/retail_run.log
 if [ "$M4" != work/m4 ]; then SS_RELINK=${SS_RELINK:-$M4/relink}; RUNLOG=$M4/retail_run.log; export SS_WORK="$M4" SS_RELINK; fi
 mkdir -p work
 if [ -z "$CHECK_STATE_FLOCKED" ]; then                  # re-run this script under an exclusive lock (waits for another run)
-  CHECK_STATE_FLOCKED=1 exec flock -w 1800 work/.check_state.flock "$0" "$@"
+  W=${CHECK_STATE_WAIT:-1800}                           # 2026-12-06: an agent whose own call is cut off at 590 s gives CHECK_STATE_WAIT=240
+  CHECK_STATE_FLOCKED=1 flock -w "$W" -E 75 work/.check_state.flock "$0" "$@"; r=$?
+  [ $r -eq 75 ] && echo "relink not run (queue): another check held the lock for more than $W s (PID $(cat work/.check_state.lock 2>/dev/null || echo ?)); nothing was checked, this is not a failure of your lines: do not run it again, report this line"
+  exit $r
 fi
 echo $$ > work/.check_state.lock; trap 'rm -f work/.check_state.lock' EXIT; trap 'exit 130' INT TERM
 step() { printf '%-46s' "$1"; shift; out=$("$@" 2>&1); r=$?; echo "$out" | tail -1 | cut -c1-120; [ $r -eq 0 ] || rc=1; }
