@@ -119,7 +119,7 @@ def h_c9(h):       # the only differences are one operand: a member displacement
     return out
 def h_c46(h):
     return [j1 for t, i1, i2, j1, j2 in _ch(h) if t == 'delete' and all(r[1] in ('mov', 'xor', 'lea') and re.match(r'^e[cd]x,', r[2]) for r in h['cmp'][i1:i2])
-            and i2 < len(h['cmp']) and h['cmp'][i2][1] == 'call']
+            and any(r[1] == 'call' for r in h['cmp'][i2:i2 + 3])]   # 2026-12-06: the call may follow the other argument loads (<= 2 rows)
 def h_c50(h):
     out = []
     for t, i1, i2, j1, j2 in _ch(h):
@@ -135,6 +135,12 @@ def h_c124(h):
         if t == 'replace' and i2 - i1 == j2 - j1:
             for a, b in zip(h['cmp'][i1:i2], h['ret'][j1:j2]):
                 if a[1] == b[1] == 'cmp' and a[2] != b[2] and ', '.join(reversed(a[2].split(', '))) == b[2]: out.append(j1)
+    ch = _ch(h)                  # 2026-12-06 (b, c of the row): the same instructions (registers and slots ignored) in another order across ONE window
+    if not out and ch:           # of changed hunks (<= 12 rows each side) that holds a push and an `xor R,R` (call-argument temporaries built in another place)
+        j1, j2 = min(o[3] for o in ch), max(o[4] for o in ch); i1, i2 = min(o[1] for o in ch), max(o[2] for o in ch)
+        if j2 - j1 <= 12 and i2 - i1 <= 12 and j2 - j1 >= 4:
+            a, b = h['cmp'][i1:i2], h['ret'][j1:j2]
+            if sorted(r[6] for r in a) == sorted(r[6] for r in b) and any(r[1] == 'push' for r in b) and any(r[1] == 'xor' for r in b): out.append(j1)
     return out
 def h_c40(h):
     out = []

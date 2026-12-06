@@ -265,6 +265,25 @@ def check_row(r, row):
     if row['class'] == 'structure' and row['d2'] <= 4 and LOOSE.search(r.get('reason', '')): return ''
     return 'class %s d0/d1/d2 %s/%s/%s (symbol %s, found by %s)' % (row['class'], row['d0'], row['d1'], row['d2'], row['symbol'], row['sym_by'])
 
+def resolve_draft(f, given):
+    """2026-12-06: (path, how). A survey row whose path lacks the recon/ prefix is read with it ('recon-prefix'); a draft kept as a text file (.txt, .draft.txt)
+    is copied as .cpp into $SS_WORK/txtdrafts/<lib>/code/ with the other files of recon/<lib>/code linked beside it, so quoted includes and the `code\\<name>.cpp`
+    compile path work ('txt-copy'); the table row keeps the original path. Anything else is returned unchanged (and left out as before)."""
+    how = ''
+    if not os.path.isfile(f) and not os.path.isabs(given) and os.path.isfile(os.path.join(ROOT, 'recon', given)): f = os.path.join(ROOT, 'recon', given); how = 'recon-prefix'
+    if f.endswith('.txt') and os.path.isfile(f):
+        rel = os.path.relpath(f, ROOT + '/recon').split(os.sep); lib = rel[0]
+        d = '%s/txtdrafts/%s/code' % (WORK, lib); os.makedirs(d, exist_ok=True)
+        src = ROOT + '/recon/%s/code' % lib
+        if os.path.isdir(src):
+            for n in os.listdir(src):
+                if not os.path.lexists(d + '/' + n): os.symlink(src + '/' + n, d + '/' + n)
+        dst = d + '/' + os.path.basename(f)[:-4].replace('.', '_') + '.cpp'
+        t = open(f, errors='replace').read()
+        if not os.path.exists(dst) or open(dst, errors='replace').read() != t: open(dst, 'w').write(t)
+        f, how = dst, 'txt-copy'
+    return f, how
+
 def load(mode, arg):
     if mode == 'functional': return list(csv.DictReader(open(arg or ROOT + '/tables/functional.csv')))
     if mode == 'list': return list(csv.DictReader(open(arg)))
@@ -295,6 +314,10 @@ def main():
     for r in rows:
         if not r.get('name'): r['name'] = names.get(r['addr'], '')
         f = r['file'] if os.path.isabs(r['file']) else os.path.join(ROOT, r['file'])
+        r['orig'] = ''
+        if mode == 'draft':                      # 2026-12-06 (192nd): rows the surveys left out: a path without the recon/ prefix, a draft kept as a .txt
+            f, via = resolve_draft(f, r['file'])
+            if via: st[via] += 1; r['orig'] = r['file'] if via == 'txt-copy' else ''
         if not f.endswith('.cpp') or not os.path.isfile(f):
             why['not-an-existing-cpp'] += 1; fails.append((r, 'file missing or not a .cpp')); continue
         if (r['addr'], f) in seen: why['duplicate'] += 1; continue
@@ -309,6 +332,7 @@ def main():
         obj = objs[r['file']]
         if not obj: fails.append((r, 'does not compile (or no cached object)')); continue
         w0 = dict(why); row = do_row(r, obj, why, st)
+        if row and r.get('orig'): row['file'] = r['orig']
         if row:
             out.append(row)
             if check: bad = check_row(r, row); bad and fails.append((r, bad))
@@ -342,6 +366,7 @@ def main():
             for x in out:
                 if x['class'] not in ('register', 'slot'): print('  NOT-REG/SLOT %s %s %s d0=%s d1=%s d2=%s' % (x['addr'], x['class'], x['sub'], x['d0'], x['d1'], x['d2']))
             for k, g in collections.Counter(x['sub'] for x in out if x['class'] == 'register').items(): print('  register sub %s: %d' % (k, g))
-    print('left out: %d input rows (%s); best-by-size candidates not tried: %d' % (
-        sum(why.values()), ', '.join('%s %d' % kv for kv in sorted(why.items())) or 'none', st['untried']))
+    print('left out: %d input rows (%s); best-by-size candidates not tried: %d%s' % (
+        sum(why.values()), ', '.join('%s %d' % kv for kv in sorted(why.items())) or 'none', st['untried'],
+        '; taken in by resolve_draft: recon-prefix %d, txt-copy %d' % (st['recon-prefix'], st['txt-copy']) if st['recon-prefix'] or st['txt-copy'] else ''))
 if __name__ == '__main__': main()   # verifier 2026-12-06: an import ran a full pass and rewrote tables/draft_classes.csv

@@ -264,8 +264,129 @@ def p_ctor_fields(b):                        # `T e(x, y, z);` <-> `T e; e.x = x
         mm = re.match(rx, b[m.end():])
         if not mm: continue
         yield 'fields_ctor', b[:m.start()] + '%s%s %s(%s);\n' % (m.group(1), m.group(2), v, ', '.join(x.strip() for x in mm.groups())) + b[m.end() + mm.end():]
+# ---- passes added 2026-12-06 (the five levers of the outside review that have a Borland row: C25, C137; BORLAND_QUIRKS C22)
+CTX = {'params': [], 'member': False, 'dirs': []}          # set by main(): the function's parameter names, member or not, header folders
+_HDR = {}
+def _prev_ok(b, pos):                        # the line holding pos starts a statement (the text before it ends in ; { or })
+    prev = b[:b.rfind('\n', 0, pos) + 1].rstrip()
+    return prev == '' or prev[-1] in ';{}'
+def _lstart(b, pos): return b.rfind('\n', 0, pos) + 1
+def _indent(b, pos): return re.match(r'[ \t]*', b[_lstart(b, pos):]).group(0)
+def _block_end(b, pos):                      # index of the '}' that closes the block holding pos (len(b) if none)
+    d = 0
+    for j in range(pos, len(b)):
+        if b[j] == '{': d += 1
+        elif b[j] == '}':
+            if d == 0: return j
+            d -= 1
+    return len(b)
+def p_name_call(b):                          # lever (a): `if (f(x) ...)` -> `T r = f(x); if (r ...)` (the reverse is inline_var); a leading call only, order kept
+    n = 0
+    for m in re.finditer(r'\bif\s*\(', b):
+        if re.match(r'[ \t]*$', b[_lstart(b, m.start()):m.start()]) is None or not _prev_ok(b, m.start()): continue
+        p0 = m.end() - 1; p1 = _close_paren(b, p0); cond = b[p0 + 1:p1 - 1]
+        d = 0; cut = len(cond)
+        for j, ch in enumerate(cond):
+            if ch == '(': d += 1
+            elif ch == ')': d -= 1
+            elif d == 0 and cond.startswith(('&&', '||'), j): cut = j; break
+        lead = cond[:cut]; mm = re.match(r'(\s*!?\s*)([A-Za-z_][\w:]*(?:(?:->|\.)[A-Za-z_]\w*|\[[^\[\]]*\])*\s*\()', lead)
+        if not mm: continue
+        q = _close_paren(lead, mm.end() - 1)
+        if q < 0 or lead[q:].strip(): continue
+        neg = '!' if '!' in mm.group(1) else ''; call = lead[len(mm.group(1)):].strip()
+        n += 1; v = '_cl%d' % n; ind = _indent(b, m.start())
+        for T in ('bool', 'int'):
+            yield 'name_call', b[:_lstart(b, m.start())] + '%s%s %s = %s;\n' % (ind, T, v, call) + b[_lstart(b, m.start()):p0 + 1] + neg + v + cond[cut:] + b[p1 - 1:]
+def p_name_recv(b):                          # lever (b), C137: `((T *)x)->m(...);` at a statement start -> a block-local `T *r = (T *)x; r->m(...);` in that block
+    n = 0
+    for m in re.finditer(r'^([ \t]*)\(\((%s\s*\*)\s*\)\s*(%s)\)(->|\.)' % (r'[A-Za-z_][\w: ]*?', ID), b, re.M):
+        if not _prev_ok(b, m.start()) and not re.search(r'\b(if|else|for|while)\b[^;{}]*$', b[:m.start()].rstrip().rsplit('\n', 1)[-1]): continue
+        e = _stmt_end(b, m.start())
+        if e < 0: continue
+        n += 1; v = '_bl%d' % n; ind = m.group(1); typ = m.group(2).strip()
+        stmt = '%s%s%s' % (v, m.group(4), b[m.end():e])
+        decl = '%s%s %s = (%s)%s;\n' % (ind, typ, v, typ, m.group(3))
+        if _prev_ok(b, m.start()): yield 'name_recv', b[:m.start()] + decl + ind + stmt + b[e:]
+        else: yield 'name_recv', b[:m.start()] + ind + '{\n' + decl + ind + stmt + '\n' + ind + '}' + b[e:]
+def _ftypes(field):                          # declared types of a member name found in the headers beside / above the source (cached)
+    if not _HDR:
+        for d in CTX['dirs']:
+            if os.path.isdir(d):
+                for f in sorted(os.listdir(d)):
+                    if f.endswith('.h'): _HDR[os.path.join(d, f)] = open(os.path.join(d, f), encoding='latin-1', errors='replace').read()
+    ts = []
+    for t in _HDR.values():
+        for m in re.finditer(r'^[ \t]*((?:const\s+|unsigned\s+|struct\s+)*[A-Za-z_][\w:]*(?:\s*\*+|\s+\**))\s*%s\s*;' % re.escape(field), t, re.M):
+            ty = re.sub(r'\s+', ' ', m.group(1)).strip().replace(' *', ' *')
+            if ty.split()[0] not in KW and ty not in ts: ts.append(ty)
+    return ts
+MEMBER = r'(?<![\w.>])[A-Za-z_]\w*(?:(?:->|\.)[A-Za-z_]\w*|\[[^\[\]()]*\])+(?![\w(\[])(?!\s*\()'
+def p_member_local(b):                       # lever (c): a member expression read twice or more -> a local read once (the reverse is reread)
+    seen = []
+    for m in re.finditer(MEMBER, b):
+        if b[m.start():m.end()] not in seen: seen.append(b[m.start():m.end()])
+    n = 0
+    for ex in seen:
+        occ = [m for m in re.finditer(re.escape(ex) + r'(?![\w(\[])', b) if b[m.start() - 1:m.start()] not in ('.', '>') and b[m.start() - 1:m.start()].isalnum() is False]
+        if len(occ) < 2: continue
+        if any(re.match(r'\s*(=(?!=)|\+\+|--|[-+*/|&^]=)', b[o.end():]) or re.search(r'(\+\+|--|&)\s*$', b[:o.start()]) for o in occ): continue
+        f0 = occ[0].start(); ls = _lstart(b, f0)
+        if not _prev_ok(b, f0) or b[ls:f0].lstrip().startswith(('else', 'case', '}')): continue
+        end = _block_end(b, f0); seg = [o for o in occ if o.start() < end]
+        if len(seg) < 2: continue
+        recv = any(re.match(r'\s*(->|\.)', b[o.end():]) for o in seg)
+        fld = re.split(r'->|\.', re.sub(r'\[[^\]]*\]$', '', ex))[-1] if not ex.endswith(']') else None
+        types = _ftypes(fld) if fld else []
+        if not types and not recv: types = ['int']
+        n += 1; v = '_ml%d' % n; ind = _indent(b, f0)
+        for T in types[:2]:
+            seg_text = b[ls:end]; rel = [(o.start() - ls, o.end() - ls) for o in seg]; k = 0; pieces = []
+            for s0, s1 in rel: pieces.append(seg_text[k:s0]); pieces.append(v); k = s1
+            pieces.append(seg_text[k:])
+            yield 'member_local', b[:ls] + '%s%s %s = %s;\n' % (ind, T, v, ex) + ''.join(pieces) + b[end:]
+def p_reread(b):                             # lever (c) reverse: `T x = a->b[i];` used twice or more -> the member read at each use (inline_var does one use)
+    for m in _decls(b):
+        init = m.group(5)
+        if not init or '(' in init: continue
+        name = m.group(3); after = b[m.end():]
+        end = _block_end(after, 0); seg = after[:end]
+        uses = list(re.finditer(r'(?<![\w.>])%s(?!\w)' % re.escape(name), seg))
+        if len(uses) < 2 or any(re.match(r'\s*(=(?!=)|\+\+|--|[-+*/|&^]=)', seg[u.end():]) or seg[u.start() - 1:u.start()] == '&' for u in uses): continue
+        ex = init.strip(); k = 0; pieces = []
+        for u in uses: pieces.append(seg[k:u.start()]); pieces.append(ex if re.match(r'\s*(->|\.|\[)', seg[u.end():]) is None else '(%s)' % ex); k = u.end()
+        pieces.append(seg[k:])
+        yield 'reread', b[:m.start()] + ''.join(pieces)[1:] + after[end:]
+def p_scratch_width(b):                      # lever (d), C22: width of a scratch local whose address is taken: a shorter array, char/short for int
+    for m in re.finditer(r'^([ \t]+)(unsigned char|unsigned short|char|short|int)\s+(\w+)\[(\d+)\];', b, re.M):
+        n = int(m.group(4))
+        for k in (n - 1, n - 2, n - 3, n - 4, n - 8, n + 1, n + 2, n + 4, n + 8):
+            if k > 0: yield 'scratch_width', b[:m.start()] + '%s%s %s[%d];' % (m.group(1), m.group(2), m.group(3), k) + b[m.end():]
+    for m in re.finditer(r'^([ \t]+)(unsigned char|unsigned short|char|short|int)\s+(\w+)(\s*=\s*[^;]+)?;', b, re.M):
+        if not re.search(r'&\s*%s\b' % re.escape(m.group(3)), b[m.end():]): continue
+        for T in ('char', 'short', 'int'):
+            if T != m.group(2): yield 'scratch_width', b[:m.start()] + '%s%s %s%s;' % (m.group(1), T, m.group(3), m.group(4) or '') + b[m.end():]
+def _mention_names(b):
+    ns = (['this'] if CTX['member'] else []) + list(CTX['params']) + [d.group(3) for d in _decls(b)]
+    return [x for i, x in enumerate(ns) if x not in ns[:i]]
+def p_mention_add(b):                        # lever (e), C25: one or two more mentions (`x;`, no code) at the top of the body or of a then-block raise x's weight
+    top = re.match(r'\{[ \t]*\n', b)
+    if not top: return
+    sites = [top.end()]
+    for m in re.finditer(r'\bif\s*\([^\n]*\)[ \t]*\n([ \t]*)\{[ \t]*\n', b): sites.append(m.end())
+    for sp in sites[:4]:
+        ind = re.match(r'[ \t]*', b[sp:]).group(0) or '   '
+        for nm in _mention_names(b):
+            for k in (2, 1): yield 'mention_add', b[:sp] + ''.join('%s%s;\n' % (ind, nm) for _ in range(k)) + b[sp:]
+p_mention_add.cap = 96
+def p_mention_drop(b):                       # lever (e) reverse: remove a bare `x;` / `(void)x;` statement (one fewer mention)
+    for m in re.finditer(r'^[ \t]*(?:\(void\)\s*)?(?:this|[A-Za-z_]\w*);[ \t]*\n', b, re.M):
+        if m.group(0).strip().rstrip(';') in KW or m.group(0).strip().startswith(('return', 'break', 'continue')): continue
+        yield 'mention_drop', b[:m.start()] + b[m.end():]
+
 PASSES = [p_split_and, p_join_if, p_swap_cmp, p_not_form, p_swap_decls, p_hoist_sink, p_inline_var, p_reverse_if, p_chain, p_compound, p_incr, p_for_init,
-          p_if_switch, p_name_cond, p_split_init, p_ref_local, p_ctor_fields]
+          p_if_switch, p_name_cond, p_split_init, p_ref_local, p_ctor_fields,
+          p_name_call, p_name_recv, p_member_local, p_reread, p_scratch_width, p_mention_add, p_mention_drop]
 
 # ------------------------------------------------------------------ compile + score
 SKIP = {'bcc32 timeout': 0, 'compile error': 0, 'no symbol': 0}   # candidates left out, by reason (2026-12-06)
@@ -294,6 +415,10 @@ def main():
     if len(a) != 4: sys.exit(__doc__)
     path, func, sym, addr = a
     src = open(path, encoding='latin-1').read(); b0, b1 = find_body(src, func)
+    sg = src[:b0].rfind(func); sp0 = src.find('(', sg); sq = _close_paren(src, sp0)       # context of the lever passes (2026-12-06)
+    CTX['params'] = [m.group(1) for m in (re.search(r'(\w+)\s*(?:\[[^\]]*\])?\s*$', a_) for a_ in _args(src[sp0 + 1:sq - 1])) if m and m.group(1) not in ('void', 'char', 'int')]
+    CTX['member'] = '::' in func; ad = os.path.dirname(os.path.abspath(path))
+    CTX['dirs'] = [ad, os.path.join(os.path.dirname(ad), 'include'), ROOT + '/recon/include']
     tag = re.sub(r'\W', '_', sym)[:40] + '_' + addr
     outd = outd or os.path.join(ROOT, 'recon/notes/permuter', tag); os.makedirs(outd, exist_ok=True)
     scratch = os.path.join(ROOT, 'work/perm', tag); shutil.rmtree(scratch, ignore_errors=True)
@@ -314,7 +439,7 @@ def main():
         cands = []
         for sc, body, hist in front:
             for p in PASSES:
-                for name, nb in itertools.islice(p(body), 40):
+                for name, nb in itertools.islice(p(body), getattr(p, 'cap', 40)):
                     h = hashlib.md5(nb.encode('latin-1')).hexdigest()
                     if h in seen: continue
                     seen.add(h); cands.append((name, nb, hist))

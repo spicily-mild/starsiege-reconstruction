@@ -7922,3 +7922,45 @@ headline stays 73.546% (2040364 B). Answered from the record AND from a re-run a
   shifts communal code) passes the preflight (155th); `--functional --check` is not in `table_lint.py`; the review's doubts (the 29
   `functional` register/slot rows with C25/C137, the C25 tie-break, 19 library functions, the twins' names, an encoding
   fingerprint); owner question 13 (the minimiser T6).
+- **The owner's second line of the session: "Please finish the tooling and fixes"** (after the list of what stays open). How it was read:
+  everything on that list is to be closed or measured, the review's untested doubts and the unbuilt T6 (question 13) included; the
+  two-round stop rule that the trap-17 model had used up is opened once more because the method changes (the delinker's own keep rule
+  instead of a model fitted on examples). Mode, said before the run: ONE workflow, because the items are independent units with their own
+  files and gates; sonnet throughout, opus for the trap-17 brief alone (sonnet used its two rounds there); the lead does the check-queue
+  option and the stale notes, and re-runs every gate.
+- **By the lead, done:** `tools/check_state` takes `CHECK_STATE_WAIT=SECONDS` (default 1800): when another run holds the lock longer, it
+  prints `relink not run (queue): ...` and exits 75 without checking anything (tested against a held lock: exit 75 after 2 s; the free
+  path is tested by the next full check). `.claude/agents/matcher.md` and the workflow `starsiege-classruns` give `CHECK_STATE_WAIT=200`:
+  the 188th friction (7 matchers, the queue outlasts an agent's 590 s) is tool behaviour now, not a line agents must remember.
+- **The run: wf_1d40a0f3-bf5, launched 2026-12-06 10:59, RUNNING at this handoff** (recipe `recon/notes/workflow_tools_finish_2026-12-06.js`;
+  journal `~/.claude/projects/-home-olli-claude-transfer-linux-kit-starsiege/cebf46e9-c438-44c0-ba75-53f327486ea0/subagents/workflows/wf_1d40a0f3-bf5/journal.jsonl`;
+  reports `recon/notes/reports/toolfin_KEY_2026-12-06.md`; scratch `work/t192/KEY/`). 12 units, 15 builder or tester briefs, a refuting
+  verifier for the five larger tool units and for every test that says confirmed or partly:
+  | unit | files | gate or probe |
+  |---|---|---|
+  | preflight (chain pf1 opus, pf2, pf3) | `scripts/swap_preflight_next.py` | `probes/preflight_fin_gate.py a-h`: trap 17 a FAIL by the delinker's keep rule; publics of lines newer than the last relink, the DATAEND proposal beside a swapped neighbour; a trap-18 check (truth: the parked lines) |
+  | quirk_recall | `scripts/quirk_triggers_next.py` | `probes/quirk_recall_gate.py`: planted reversions for C25 C28 C9 C27 C46 C50 C124 |
+  | target_sweep | `scripts/target_sweep_next.py`, `probes/funcdiff_reloc_gate_next.py` | `probes/target_sweep_fin_gate.py`: `unpaired` in the last line, map labels ignored, symfind in the reloc gate |
+  | functional_tbl | `scripts/draft_classes_next.py`, `table_lint_next.py`, `parallel_wrap_next.py`, `probes/functional_columns.py` | `probes/functional_tbl_gate.py`: name and size columns (new table in `work/t192/functional_tbl/functional.csv`), the 19 rows left out, the lost-draft check in the lint |
+  | second_tier | `scripts/second_tier_next.py`, `record_run_next.py` | `probes/second_tier_fin_gate.py`: sendConnectInfo 0x45cecc counted, `runs: 1` |
+  | minimiser (T6) | `scripts/hunk_minimiser.py` (new) | `probes/hunk_minimiser_gate.py`: which hunks between two versions of a file change no byte (permuter winners; a back-port against its Tribes file) |
+  | levers (chain lv1, lv2) | `scripts/cpp_permuter_next.py`, `probes/lever_sweep.py` | `probes/permuter_levers_gate.py`: the five levers (C25, C137, call-result local, member local, scratch width) as passes; the sweep over the functional register/slot rows is for the LEAD to run |
+  | encoding_fp, lib19, gate_positives, c25_tiebreak, twin_names (tests) | `probes/encoding_fingerprint.py`, `lib_unhit.py`, `planted_edits.py`, `c25_tiebreak.py`, `twin_name_clash.py` | each prints one table and `RESULT: confirmed/refuted/partly/undecided` with a positive and a negative control |
+- **Adoption (NOT done; the next step of whoever reads this; nothing of the run is adopted or committed, the `_next` copies, the new
+  probes and the reports are untracked):**
+  A. The run's result: the completion notice, else the journal above; copy the journal to `recon/notes/tools_finish_2026-12-06_journal.jsonl`.
+  B. Per unit: read the report and the verifier's defects, apply every `fix` defect, then re-run the unit's gate yourself (the command is
+     in each result; a gate that compares OLD and NEW names both at its top). A unit that misses its gate is kept apart with its figure.
+  C. Adopt what passed: the `_next` copy becomes the tool (`work/t191/lead/adopt.py` shows the two substitutions: self-references in the
+     tool, OLD/NEW in the gate with the note `git show REV:scripts/X.py > scripts/X_old.py`); apply each result's `lead_must_apply`.
+  D. The new `functional.csv` replaces `tables/functional.csv` only after every reader passes on it (gate b of functional_tbl).
+  E. Regenerate with the adopted tools: `tables/draft_classes.csv`, `target_sweep.csv`, `second_tier.csv`; `python3 -I scripts/script_index.py`.
+  F. Run the lever sweep in the background (the command and its time are in the lv2 report); its table goes to `recon/notes/`; a row
+     that comes out EXACT is work for Next items 2 and 5.
+  G. The stale notes (4a, 192nd line, a): `tank_p1.cpp:378, 669, 673`, `staticShape_p1.cpp:303`; comment only; the full check of the
+     commit also proves the free-lock path of `check_state`.
+  H. Records: each test's verdict into the rule or table it touches (C25 in `BORLAND_QUIRKS.md`; `twin-integration.md`; `split_map.csv`
+     and `match_status.csv` for the library block; the stop rule for a foreign-encoding block; gate sentences in docstrings), each 4a line
+     of the inventory marked, a `HARNESS.md` section, `tables/swarm_runs.csv` (`swarm_cost.py` on the journal), the yield line, N-094 and
+     the export, STATUS (the RUNNING sentence out; question 13 answered: T6 was built on the owner's "finish").
+  I. `commit_both.py --check`, `probes/listing_scan.py recon` 0 flagged, push both.
