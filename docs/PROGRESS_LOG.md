@@ -7897,3 +7897,28 @@ it. Nothing reconstructed; the headline stays 73.546% (2040364 B).
 - **Yield of the agent run** (the mode line's second half): no bytes, by design. It bought seven repaired or new tools with gates, and
   the verifiers found four faults the builders' own gates had passed (three register swaps read as local; an import that rewrote the
   table; overloads told apart by size; the preflight's false alarm). 6,689k cost units for 13 agents; the lead's adoption on top.
+
+## 2026-12-06 (192nd): the owner's question "Did we finish with the tooling fixes and improvements from the last few sessions?"
+Mode (said before): no agents, a handful of tool calls (the 191st run already had six refuting verifiers). Nothing reconstructed; the
+headline stays 73.546% (2040364 B). Answered from the record AND from a re-run at commit c15edcd8, not from the log alone.
+- **The record:** every 4a line of the 188th-190th carries its mark (FIXED / BUILT / 191st / Open); both repositories are at the public
+  heads (`git ls-remote`: main c15edcd8, recon c0ed1fe); no `_next` or `_old` copy is left in `scripts/`; the new tools and the seven
+  gates each have their `TOOL_INDEX.md` line; N-093 went out.
+- **The seven gates run again by the lead, all at once** (logs `work/t192/*.log`; the three `*_next_gate.py` need `scripts/X_old.py`
+  from `git show ddc9ffab:scripts/X.py`, made for the run and removed after it): `funcdiff_next_gate.py --quick` GATE PASSED (300 EXACT
+  rows 300 identical; 327 DIFF rows: 312 same, 15 moved, ret 10 and pad 5), `preflight_next_gate.py a` GATE PASSED, `part_move_next_gate.py`
+  GATE PASSED (regression 5 of 5 identical), `target_sweep_gate.py` GATE PASSED, `draft_classes_gate.py --no-full` GATE PASSED (66 rows,
+  tool wrong 0; blockers 10 of 12; 366 rows, 0 changed class), `symfind_gate.py 20` GATE PASSED (408 publics: right 383, wrong 0, none
+  25), `runtools_gate.py` GATE PASSED. The only FAIL lines in the logs are the seeded negatives. Not re-run: `preflight_next_gate.py b c d`
+  (91 lines, 9 minutes; passed in the 191st) and the full form of the funcdiff gate (2,000 rows).
+- **Found:** two leftovers of the 191st stood only in this log; they have one 4a line now (stale `moved to` notes above another
+  function in `tank_p1.cpp` and `staticShape_p1.cpp`; the 40 addresses under two names are printed by `target_sweep.py --tier all`
+  only and belong to Next item 8).
+- **Still open, by decision, each recorded in 4a or, for the preflight's map-only clash test, in the tool's docstring (none blocks the next work):** trap 17 is a WARNING until the delinker's keep chain is
+  modelled; the preflight's name clash reads the last relink's map only; recall tests for 7 quirk hunk rules; `target_sweep.py`
+  (`unpaired` not in the last line, map-label noise); `draft_classes.py` leaves out 18 `.txt` drafts and 1 row without a symbol;
+  `functional.csv` has no name and size columns; `second_tier.py` misses a function that is exact inside a whole draft, and
+  `record_run.py` refuses `runs: 1` (180th); the matcher's queue rule is untested until a wave of 7 or more; trap 18 (a part that
+  shifts communal code) passes the preflight (155th); `--functional --check` is not in `table_lint.py`; the review's doubts (the 29
+  `functional` register/slot rows with C25/C137, the C25 tie-break, 19 library functions, the twins' names, an encoding
+  fingerprint); owner question 13 (the minimiser T6).
