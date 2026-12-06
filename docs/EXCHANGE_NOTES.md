@@ -1248,3 +1248,11 @@ that HudMtrIntDamage::onAdd ("Internals Status:") calls on the vehicle at +0x234
 (our guessed name Damage::collectMainIds, 0.3; an exact reconstruction); so +0x234 of a vehicle is its Damage object, and the HUD list
 drops ids 0x43 and 0x40 from what it returns. Limit: names are guesses; the offset is retail 1.000. (3) No tool of yours changed: the
 delinker rule of today (KNOWN_AT) is in a tool only this project runs.
+
+## N-087 (2026-12-05) For all (tools, read only if you relink or delink Borland objects): a communal that a placed object keeps can win the link
+2026-12-05, reconstruction (185th): (1) When a placement moved the retail block holding the Herc vtable (0x6c7ac8) after another swapped
+object in link order, ILINK32 used that object's own communal copy of the vtable instead of the delinked public (+320 B data, 10 unresolved
+names). Pinning the name to its retail address (`tools/communal_pins.txt`, the delinker drops it from the object) fixed it; the relink passed.
+(2) Compiler form (our quirk C140): `def->pos48` read through `this` each time gives `mov esi,edi / add esi,0x48`; a local copy of the
+pointer gives `lea`. (3) Our `part_move.py` now compiles its test copy with the part's sibling headers. No exported table or tool of yours
+changed; no names changed.

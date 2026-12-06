@@ -7527,3 +7527,11 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   59.4% strict (re-checked with try_func.py), at the stop rule; sendConnectInfo still exact. Yield: 0 B into the headline (the draft only;
   sendConnectInfo stays out until this function is exact). Left: frame 0x12c vs 0x138, retail's stack slots for inline temporaries and
   by-value parameters, the bool/BYTE/Point2F setters not written. Report: recon/notes/reports/onconnacc_2026-12-05.md.
+- `part_move.py`: the test copy now gets the part's sibling headers (`#include "code/X.h"`); gate 1 of 1 (the Tank 0x432790 move that
+  failed on the include passes with the hand move's result); WORK_PACKAGES 4a line done.
+- Owner decisions (2026-12-05): cheap list (4a) not swarmed (lead's answer: mostly tool friction, shared files, no bytes; owner chose 1 = fix
+  the part_move blocker alone). Blockers list: owner chose option 1, "We'll do 1 after /clear": after the /clear, sort the 30 open
+  `tables/blockers.csv` rows with fewer than two rounds (11,058 B, 25 file stems) into stale / spelling-workable / placement-or-link by a
+  script; then one sonnet agent per spelling-workable function (about 10-15), each editing only its draft and reporting strict %; the lead
+  re-checks every claim and does all placements and full checks. The 81 rows at the stop rule are not swarmed.
+- Exchange: note N-087 (link-order communal, quirk C140, part_move); exported.
