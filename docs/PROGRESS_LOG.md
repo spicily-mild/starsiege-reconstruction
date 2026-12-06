@@ -7635,3 +7635,4 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
 - 0 B: pilotsumw15 (showPilot 95.2% -S), sensorw15 (5 drafts, 98.9-99.5% -S; parts need all ~35 functions of their range); the
   four HudMapView layers 18-55%; Projectile move 88%, tick 72%; ChatPlugin::consoleCallback 93.3% -S (this in edi, retail esi).
 - Series stop (proposal of the 187th, question 11): wave 7 under 0.4 ends the series; wave 8 has no back-port: not launched.
+- Owner decisions this session: "Swarm time" (question 10: launch wave 6), "Go ahead" (run H, then wave 7 without the vehicle-family units; the 0.4 series floor of question 11 applied: wave 8 and 9 not run). Exchange N-090.

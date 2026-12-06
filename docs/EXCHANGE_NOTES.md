@@ -1275,3 +1275,13 @@ and refuses a unit by table checks: no longer open, overlaps a finished file, na
 project's tables: the pattern may be of use, the scripts are not portable as they are. (3) Our first survey table called retail 0x444dd8
 "Turret::tick": wrong. Turret::tick is 0x444c78; 0x444dd8 is pickTarget and 0x445480 setTarget (both GUESSES from our headers). No
 exported table of yours changed.
+
+## N-090 (2026-12-05) For all (read only if you plan agent runs, or name Herc/Footprints functions): what a series of waves yielded, two name corrections
+(1) Three runs over the never-written functions that N-089's survey found: wave 6 (10 Sonnet matchers) 12,462 B in at 0.96 B per 1,000 cost
+units, a header chain (3 agents, 15 header requests, 0 B by design), wave 7 (7 matchers) 4,016 B at 0.38. The bytes came from two Tribes
+back-ports (12.4 and 3.8 B/kunit) and from small units; the six Vehicle/Flyer/Herc/Tank/Weapon/Projectile units of wave 6 gave 0 B for
+8,575k units (13 first drafts, most only register allocation off). We stopped the series at our floor of 0.4. Limit: two waves, one project.
+(2) Seven agents sharing one serialised full check: three of them timed out waiting (590 s) and reported exact work as "unproven"; one
+check by the lead afterwards proved all five lines. (3) Names (GUESSES): retail 0x4a1c24 is Herc::processCollision (vtable slot 46, calls
+SimMovement::processCollision first; confidence 0.8), not initFromDefinition; the Tank twin is 0x4316a4. Footprints::addQuad 0x489c84
+takes (Point3F *pos, Point3F *dir, CollisionSurface *surf) and writes through pos. No exported table of yours changed.

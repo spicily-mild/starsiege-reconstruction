@@ -364,6 +364,7 @@ does not move during such work: measure it by the agents' bytes per 1,000 cost u
 - (180th friction) `swarm_cost.py` takes only a workflow journal: an Agent-tool run (hercfw12) was costed by hand with `session_review.py --agents`, no `swarm_runs.csv` row; `second_tier.py` did not count sendConnectInfo 0x45cecc (exact in the whole draft esCSDelegate.cpp, 1,787 B); a pass-2 agent wrote `runs: 1` and `record_run.py` refused (fixed by hand).
 - (186th friction) `try_func.py` prints SAME-SHAPE 100% for GuiPhoneList::removeEntry 0x4e6cf4 although it compiles to 208 B against retail 200 B (a threaded jne changes jump sizes): the verdict should say DIFF when the sizes differ; meanwhile read the two sizes it prints. Also `swarm_cost.py` counts 0 bytes in for functions the lead placed with part_move.py (yield computed by hand: PROGRESS_LOG 186th).
 - (187th friction) the workflow `starsiege-classruns` has no `dry` argument: a wave's args (span overlap, missing fields) can only be proven by a launch that starts agents; `recon/notes/workflow_headers_chain_2026-12-05.js` has one (`dry: true` returns before the first agent). Build when a wave is next prepared without a launch.
+- (188th friction) with 7+ matchers the serialised `check_state --full` queue exceeds an agent's 590 s gate timeout: exact lines come back "unproven"; the brief could tell agents to skip the gate when the lock is busy and leave it to the lead's one check.
 
 ## 4. Noted, not packaged
 | item | what | when |
