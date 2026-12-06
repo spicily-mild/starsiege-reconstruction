@@ -1,0 +1,6 @@
+start _FlyerHullAxis_align_qqrpx7Point3Fp6RMat_0x439c6c: exact False, same size False, -S 93.6%, raw 82.4%
+round 1: 17 candidates
+  better: hoist_decl  exact False same size False -S 93.8 raw 67.3
+round 2: 55 candidates
+round 3: 56 candidates
+best: hoist_decl -> exact False same size False -S 93.8 raw 67.3 (start -S 93.6 raw 82.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_FlyerHullAxis_align_qqrpx7Point3Fp6RMat_0x439c6c/best.cpp.txt

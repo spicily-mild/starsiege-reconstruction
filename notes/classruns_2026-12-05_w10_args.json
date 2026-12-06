@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "vehw15",
+   "what": "Vehicle: the never-written functions 0x46d6c4, 0x46dad4, 0x46e174 (6156 B)",
+   "range": "0x46d6c4-0x46f0ac",
+   "limits": "0x46d6c4-0x46f0ac",
+   "brief": "work/briefs/u_0x46d6c4/Vehicle.md",
+   "header": "vehicle_w15_p.h",
+   "stem": "vehicle_w15",
+   "facts": "Vehicle file A, the inspect and net block: inspectRead 0x46d6c4 (1,040 B), inspectWrite 0x46dad4 (1,696 B), SimNetObject slot 27 0x46e174 (3,420 B). The survey: needs the vehicle_m3.h layout only; inspectWrite's literals (0x6c5e9b) also unblock the exact 0x46fe20, 0x46fe98 and 0x46ff84, so say in the report where its data starts and ends. Open functions of your holes (status table): 0x46d6c4 (1040 B, Vehicle::inspectRead): YOURS, never written; 0x46dad4 (1696 B, Vehicle::inspectWrite): YOURS, never written; 0x46e174 (3420 B, SimNetObject slot 27): YOURS, never written; 0x46eed0 (476 B, Vehicle::getUpdatePriority): has a draft (vehicle_m3.cpp, strict 96.4%): not yours. Neighbours (swapped, not yours; read them for names and spelling): 0x46d6c4-0x46f0ac lies after vehicle_qa.cpp and before vehicle_m3a.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/veh8_2026-11-21.md, recon/notes/reports/wf_veh_2026-12-03.md, recon/notes/reports/wg_veh_2026-12-03.md, recon/notes/reports/bf_veh_2026-12-03.md. Survey report of the group: recon/notes/reports/survey_veh_a_2026-12-05.md. Read first: recon/program/code/vehicle_m3.cpp, recon/include/vehicle_m3.h, recon/include/vehicle_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit vehicle_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "flyerw15",
+   "what": "Flyer: the never-written functions 0x4399b4, 0x439c6c, 0x43a1a4, 0x43a9f0 (4452 B)",
+   "range": "0x4399b4-0x43ab60",
+   "limits": "0x4399b4-0x43ab60",
+   "brief": "work/briefs/u_0x4399b4/Flyer.md",
+   "header": "flyer_w15_p.h",
+   "stem": "flyer_w15",
+   "facts": "Four never-written Flyer functions between the helper set 0x4398c0 and flyer_p4c: 0x4399b4 (624 B, SimMovement vfunc 46), 0x439c6c (1,336 B), 0x43a1a4 (2,124 B), 0x43a9f0 (368 B); 0x439c24 (72 B) goes with them. Tank is the twin file (three 1999 files each): sources.py for a matched Tank twin first. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice). Open functions of your holes (status table): 0x4399b4 (624 B, Flyer::SimMovement_vfunc_46): YOURS, never written; 0x439c24 (72 B): small, goes with the unit if it is cheap; 0x439c6c (1336 B): YOURS, never written; 0x43a1a4 (2124 B): YOURS, never written; 0x43a9f0 (368 B): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x4399b4-0x43ab60 lies after helperSet_4398c0.cpp and before flyer_p4c.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/we_flyer_a_2026-12-03.md, recon/notes/reports/wf_flyer_a_2026-12-03.md, recon/notes/reports/wg_flyer_a_2026-12-03.md, recon/notes/reports/bf_flyer_a_2026-12-03.md. Survey report of the group: recon/notes/reports/survey_flyer_2026-12-05.md. Read first: recon/include/flyer_p.h, recon/include/vehicle_p.h, recon/program/code/flyer_ub.h, recon/program/code/flyer_rc.h, recon/include/flyer_w8_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit flyer_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "hercfw15",
+   "what": "Herc: the never-written functions 0x49ab04, 0x49c5b0 (1304 B)",
+   "range": "0x49aacc-0x49c82c",
+   "limits": "0x49aacc-0x49c82c (only the holes 0x49aacc-0x49ae98, 0x49c5b0-0x49c82c; swapped files lie between them)",
+   "brief": "work/briefs/u_0x49aacc/Herc.md and work/briefs/u_0x49c5b0/Herc.md (one brief per hole)",
+   "header": "hercf_w15_p.h",
+   "stem": "hercf_w15",
+   "facts": "Herc::reset 0x49ab04 (668 B, named, never written) and 0x49c5b0 (636 B, the first function after the helper-set copy 0x49c4bc that opens Herc float file 1). The drafts 0x49aacc, 0x49ada0, 0x49adf4 are at their stop rule (findDef): not yours. 0x49d1fc, 0x49feb0, 0x4a11ec wait on the Vehicle turn-rate inline: not in this unit. A comment-only decode of reset stands at recon/program/code/herc_p1.new2.cpp line 350 (no C++ body); compare Tank::reset (tank_p1.cpp line 49). The members at +0xcd0, +0xcdc, +0xce0, +0xcec, +0xd18 and +0xc30 are unnamed pads in herc_p.h: name them in YOUR header and list them under requests. Open functions of your holes (status table): 0x49aacc (56 B, Herc::findDef): has a draft (herc_p1.cpp, strict 38.3%): not yours; 0x49ab04 (668 B, Herc::reset): YOURS, never written; 0x49ada0 (84 B, Herc::Herc()): has a draft (herc_p1.cpp, strict 97.6%): not yours; 0x49adf4 (164 B, Herc::Herc(int,int)): has a draft (herc_p1.cpp, strict 83.5%): not yours; 0x49c5b0 (636 B): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x49aacc-0x49ae98 lies after helperSet_49a9d8.cpp and before herc_qc.cpp; 0x49c5b0-0x49c82c lies after helperSet_49c4bc.cpp and before hercf_w8_p3.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/herc1_2026-11-20.md, recon/notes/reports/we_herc_2026-12-03.md, recon/notes/reports/wf_herc_2026-12-03.md. Survey report of the group: recon/notes/reports/survey_hercf_2026-12-05.md. Read first: recon/include/herc_p.h, recon/include/hercf_w8_p.h, recon/notes/reports/hercfw8_2026-12-05.md. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit herc_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "tankw16",
+   "what": "Tank: the never-written functions 0x4316a4 (3204 B)",
+   "range": "0x4316a4-0x432328",
+   "limits": "0x4316a4-0x432328",
+   "brief": "work/briefs/u_0x4316a4/Tank.md",
+   "header": "tank_w16_p.h",
+   "stem": "tank_w16",
+   "facts": "W7Tank::sub_4316a4 (processCollision body, GUESS 0.3; 3,204 B), never written: tankw14 stopped at its budget. After helperSet_4315b0 (0x4315b0-0x4316a4), the slot-46 callee chain of tank_w7 (0x42df24 thunk); the float pool 0x432310-0x432328 follows it and is its own literals; setMode 0x432328 after. The Herc twin is Herc::processCollision 0x4a1c24 (draft herc_w14_p1.cpp, 36% strict): read it, it calls SimMovement::processCollision 0x588920 first and takes a MovementInfo. Open functions of your holes (status table): 0x4316a4 (3204 B): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x4316a4-0x432328 lies after helperSet_4315b0.cpp and before tank_p2e.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/tank2_2026-11-20.md, recon/notes/reports/tankleft_2026-12-03.md, recon/notes/reports/we_tank_2026-12-03.md, recon/notes/reports/wf_tank_2026-12-03.md, recon/notes/reports/wg_tank_2026-12-03.md, recon/notes/reports/bf_tank_2026-12-03.md. Read first: recon/notes/reports/tankw14_2026-12-05.md, recon/include/tank_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit tank_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "projw17",
+   "what": "Projectile: the never-written functions 0x44e54c (1972 B)",
+   "range": "0x44e54c-0x44ed00",
+   "limits": "0x44e54c-0x44ed00",
+   "brief": "work/briefs/u_0x44e54c/Projectile.md",
+   "header": "projectile_w17_p.h",
+   "stem": "projectile_w17",
+   "facts": "Projectile::readInitialPacket 0x44e54c (1,972 B), never written: projw14 stopped at its 60-call mark. Counterpart of writeInitialPacket (projectile_vf2.cpp, swapped): write it as the mirror. Ghidra: readInt(6) -> datId (+0x208), 0 = readMoveState (0x44dd5c). Open functions of your holes (status table): 0x44e54c (1972 B, Projectile::readInitialPacket): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x44e54c-0x44ed00 lies after projectile_zb1.cpp and before projectile_p12.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/proj_2026-11-24.md, recon/notes/reports/wa_projectile_2026-12-03.md, recon/notes/reports/wb_projectile_2026-12-03.md, recon/notes/reports/wd_proj_b_2026-12-03.md, recon/notes/reports/we_proj_2026-12-03.md, recon/notes/reports/wf_proj_b_2026-12-03.md. Read first: recon/notes/reports/projw14_2026-12-05.md, recon/include/projectile_p.h, recon/program/code/projectile_vf2.cpp. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit projectile_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "sensorw16",
+   "what": "Sensor: the never-written functions 0x54d938 (1236 B)",
+   "range": "0x54d938-0x54de0c",
+   "limits": "0x54d938-0x54de0c",
+   "brief": "work/briefs/u_0x54d938/Sensor.md",
+   "header": "sensor_w16_p.h",
+   "stem": "sensor_w16",
+   "facts": "Sensor::sub_54d938 (GUESS, 1,236 B), never written: sensorw15 stopped at its budget. sensor.h declares sub_54d938(Vehicle*, char, Point3F, float) (callers vehicle_m3, simGuiHudBase_vc3). It builds a SimContainer query box (id from param_2+0x3c, mask 0x20000), calls container vtable +0x8c, sends query 0x493 (SensorQuery) to each hit, stores Sensor::queryCopy into the byte gTeam6e720c (defined in sensor_w15_p1.cpp, swapped: extern it). sensor_w15.cpp holds the drafts of the neighbours (sub_54d6d0 the detection roll it calls). Open functions of your holes (status table): 0x54d938 (1236 B, Sensor::sub_54d938 (guess)): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x54d938-0x54de0c lies after sensor_w15_p1.cpp and before chatHelpers_54dfc4.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/sensorw15_2026-12-05.md. Read first: recon/notes/reports/sensorw15_2026-12-05.md, recon/include/sensor.h, recon/include/sensor_w15_p.h, recon/program/code/sensor_w15.cpp. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit sensor.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "hudbw16",
+   "what": "HudMapView: the never-written functions 0x512a88, 0x512b94 (2068 B)",
+   "range": "0x512a88-0x5132cc",
+   "limits": "0x512a88-0x5132cc (only the holes 0x512a88-0x512b64, 0x512b94-0x5132cc; swapped files lie between them)",
+   "brief": "work/briefs/u_0x512a88/HudMapView.md and work/briefs/u_0x512b94/HudMapView.md (one brief per hole)",
+   "header": "hudBase_w16_p.h",
+   "stem": "simGuiHudBase_w16",
+   "facts": "Two HudMapView functions never written (hudbw14 stopped at its budget): 0x512a88 the shutdown helper (220 B) and 0x512b94 flushMapView (1,848 B, calls GFXBitmap::create). Use the HudMapView members hudBase_p.h holds (run H brief ha added them). Open functions of your holes (status table): 0x512a88 (220 B, shutdown helper (esMain comments)): YOURS, never written; 0x512b94 (1848 B, flushMapView (GUESS 0.2)): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x512a88-0x512b64 lies after simGuiHudBase_m7.cpp and before simGuiHudBase_m7q.cpp; 0x512b94-0x5132cc lies after simGuiHudBase_m7q.cpp and before hudComboBox.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/hudbase_2026-11-26.md, recon/notes/reports/wa_hudbase_2026-12-03.md, recon/notes/reports/we_hudbase_2026-12-03.md, recon/notes/reports/wf_hudbase_b_2026-12-03.md, recon/notes/reports/bf_hudbase_b_2026-12-03.md, recon/notes/reports/hudbw14_2026-12-05.md. Read first: recon/notes/reports/hudbw14_2026-12-05.md, recon/notes/reports/hudbw15_2026-12-05.md, recon/include/hudBase_p.h, recon/include/hudBase_w15_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit hudBase_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  }
+ ]
+}

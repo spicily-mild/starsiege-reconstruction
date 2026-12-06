@@ -1,0 +1,100 @@
+{
+   TMat3F m;
+   datId = stream->readInt(6);
+   if (datId == 0)
+   {
+      readMoveState(gm, stream);
+      return;
+   }
+   data = findDef(datId);
+   i200 = 0;
+   ProjOwnerR *obj = 0;
+   if (stream->readFlag())
+   {
+      int idx = stream->readInt(10);
+      obj = (ProjOwnerR *)gm->resolveGhost(idx);
+      if (obj)
+      {
+         unsigned int *tp = &obj->tm;
+         unsigned int tv = *tp;
+         if ((tv & 0x804200) == 0)
+            obj = 0;
+      }
+   }
+   if (obj)
+   {
+      shooterId = obj->id;
+      if (obj)
+      {
+         unsigned int *tp2 = &obj->tm;
+         unsigned int tv2 = *tp2;
+         if ((tv2 & 0x200) != 0)
+            i200 = obj->i314;
+      }
+   }
+   b47d = stream->readFlag();
+   if (stream->readFlag())
+      setImpact(0);
+   PosCode pc;
+   pc.terrain = gm->getManager()->findObject(8);
+   pc.sub_49061c(stream);
+   m.p = pc.decoded;
+   Point3F nrm;
+   stream->readNormalVector(&nrm, 16, 13);
+   m.RMat3F::identity();
+   m.setRow(1, nrm);
+   if (stream->readFlag())
+   {
+      b47f = true;
+      nrm *= (float)stream->readInt(12);
+      setLinearVelocity(nrm);
+   }
+   else
+      b47f = false;
+   if (data->b129)
+   {
+      b3c4 = stream->readFlag();
+      if (!b3c4)
+         f3c0 = stream->readFloat(12) * 30.0f;
+      if (data->b136 && data->b137)
+         b40b = stream->readFlag();
+      if (stream->readFlag())
+      {
+         b3cc = stream->readFlag();
+         if (!b3cc)
+            f3c8 = stream->readFloat(12) * 30.0f;
+         if (data->b108)
+         {
+            b3d4 = stream->readFlag();
+            if (!b3d4)
+               f3d0 = stream->readFloat(12) * 30.0f;
+         }
+      }
+   }
+   if (b47d)
+   {
+      shooter = (SimObject *)gm->resolveGhost(stream->readInt(10));
+      i404 = stream->readInt(3);
+      if (shooter)
+         kill((int)shooter, i404);
+   }
+   if (stream->readFlag())
+   {
+      f3dc = (float)(stream->readInt(8) + 1) * (1.0f / 256.0f);
+      stream->readNormalVector(&p3e0, 9, 7);
+      p3e0 *= (float)stream->readInt(13) * 0.04f;
+      if (obj)
+      {
+         p3e0 -= m.p;
+         p3e0 += obj->v0bc;
+         m.p += p3e0;
+         p3e0 /= f3dc;
+      }
+      else
+         f3dc = -1.0f;
+   }
+   m.flags |= 3;
+   setPosition(m, true);
+   if (b47d && !shooter)
+      b47d = false;
+}

@@ -1,0 +1,90 @@
+{
+   int n;
+   char skin[256];
+   obj594->getSkinName(skin);
+   if (skin[0])
+   {
+      insp->write(0x61ab5, skin);
+   }
+   if (controlType == 0x800)
+   {
+      n = 0;
+      Vector<PilotRef> &pl = pilotList;
+      Inspect::IStringValPair *list = new Inspect::IStringValPair[pl.size() + 1];
+      list[n].string = SimTagDictionary::getString(manager, 0x1fc21);
+      list[n].val = -1;
+      n++;
+      Inspect::IStringValPair *q = &list[n];
+      for (int i = 0; i < pl.size(); i++)
+      {
+         Obj9c4 *p = pl[i].pilot;
+         if (!(p->name))
+q->string = (const char *)pl[i].a;
+else
+q->string = p->name;
+         q->val = p->id;
+         n++;
+         q++;
+      }
+      insp->writeIStringPairList(0x1fd11, unk9bc, n, list);
+      delete [] list;
+   }
+   if (!def->noSim)
+      weapons->inspectWrite(insp);
+   Bool powered = flags5d8.test(0x40);
+   insp->write(0x61ab8, powered);
+   insp->writeDivider();
+   sub_4196e4(insp, unk428);
+   insp->write(0xf6951, name338);
+   insp->writeDivider();
+   char buf[256];
+   sprintf(buf, "%5.2f  /  %5.2f %s", mass414, findVehicleDefinition(vehicleId)->massLimit5c,
+           findVehicleDefinition(vehicleId)->massLimit5c < mass414 ? "<-- TOO MUCH MASS!" : "");
+   insp->write(0x61b0d, buf);
+   sprintf(buf, "%5.2f  /  %5.2f", engineTurn(obj374) > def->turn7c ? def->turn7c : engineTurn(obj374), def->turn7c);
+   insp->write(0x61b0c, buf);
+   sprintf(buf, "%5.2f  /  %5.2f", weaponMass(), obj9c8.ref ? ((FloatTarget *)obj9c8.ref)->f0b4 : 0.0f);
+   insp->write(0x61b0e, buf);
+   int *counts;
+   short *sp;
+   int i;
+   for (i = 0, sp = slotCopy, counts = componentInspectCounts; i < list718.size(); i++, sp++, counts++)
+   {
+      int cur;
+      if (*sp == 0)
+         cur = -1;
+      else
+         cur = findComponent(*sp)->longNameTag;
+      bool found = false;
+      VectorPtr<MountableDefinition *> &defs = componentDefs;
+      Inspect::SimTagValPair *pairs = new Inspect::SimTagValPair[defs.size()];
+      pairs[0].tag = 0x1fc21;
+      pairs[0].val = -1;
+      int n = 1;
+      Inspect::SimTagValPair *q = &pairs[1];
+      for (int j = 0; j < defs.size(); j++)
+      {
+         MountableDefinition *d = defs[j];
+         SlotDef *sd = list718[i].slot;
+         if ((sd->mask & d->type) && d->mountSize <= sd->maxSize)
+         {
+            int tag = d->longNameTag;
+            if (tag == cur)
+               found = true;
+            q->tag = tag;
+            q->val = tag;
+            n++;
+            q++;
+         }
+      }
+      if (!found && cur != -1)
+      {
+         pairs[n].tag = cur;
+         pairs[n].val = cur;
+         n++;
+      }
+      *counts = n;
+      insp->write(0x61af9 + i, cur, n, pairs);
+      delete [] pairs;
+   }
+}

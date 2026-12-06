@@ -1,0 +1,12 @@
+start _W7Tank_sub_4316a4_qqrp24SimMovement_Mov_0x4316a4: exact False, same size False, -S 78.8%, raw 42.7%
+round 1: 104 candidates
+  better: swap_cmp  exact False same size False -S 79.0 raw 42.9
+  better: hoist_decl  exact False same size False -S 79.1 raw 43.3
+  better: hoist_decl  exact False same size False -S 79.4 raw 44.8
+  better: reverse_if  exact False same size False -S 79.7 raw 42.9
+round 2: 320 candidates
+  better: reverse_if+swap_cmp  exact False same size False -S 79.8 raw 43.0
+  better: reverse_if+hoist_decl  exact False same size False -S 79.9 raw 43.4
+  better: reverse_if+hoist_decl  exact False same size False -S 80.2 raw 44.9
+round 3: 327 candidates
+  better: reverse_if+hoist_decl+swap_cmp  exact False same size False -S 80.4 raw 45.1

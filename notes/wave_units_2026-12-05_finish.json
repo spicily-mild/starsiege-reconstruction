@@ -1,0 +1,180 @@
+{
+ "units": [
+  {
+   "wave": 10,
+   "name": "vehw15",
+   "cls": "Vehicle",
+   "holes": [
+    "0x46d6c4-0x46f0ac"
+   ],
+   "addrs": [
+    "0x46d6c4",
+    "0x46dad4",
+    "0x46e174"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w15_p.h",
+   "stem": "vehicle_w15",
+   "survey": "recon/notes/reports/survey_veh_a_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/vehicle_m3.cpp",
+    "recon/include/vehicle_m3.h",
+    "recon/include/vehicle_p.h"
+   ],
+   "facts": "Vehicle file A, the inspect and net block: inspectRead 0x46d6c4 (1,040 B), inspectWrite 0x46dad4 (1,696 B), SimNetObject slot 27 0x46e174 (3,420 B). The survey: needs the vehicle_m3.h layout only; inspectWrite's literals (0x6c5e9b) also unblock the exact 0x46fe20, 0x46fe98 and 0x46ff84, so say in the report where its data starts and ends."
+  },
+  {
+   "wave": 10,
+   "name": "flyerw15",
+   "cls": "Flyer",
+   "holes": [
+    "0x4399b4-0x43ab60"
+   ],
+   "addrs": [
+    "0x4399b4",
+    "0x439c6c",
+    "0x43a1a4",
+    "0x43a9f0"
+   ],
+   "family": "flyer_p.h",
+   "header": "flyer_w15_p.h",
+   "stem": "flyer_w15",
+   "survey": "recon/notes/reports/survey_flyer_2026-12-05.md",
+   "read_first": [
+    "recon/include/flyer_p.h",
+    "recon/include/vehicle_p.h",
+    "recon/program/code/flyer_ub.h",
+    "recon/program/code/flyer_rc.h",
+    "recon/include/flyer_w8_p.h"
+   ],
+   "facts": "Four never-written Flyer functions between the helper set 0x4398c0 and flyer_p4c: 0x4399b4 (624 B, SimMovement vfunc 46), 0x439c6c (1,336 B), 0x43a1a4 (2,124 B), 0x43a9f0 (368 B); 0x439c24 (72 B) goes with them. Tank is the twin file (three 1999 files each): sources.py for a matched Tank twin first. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice)."
+  },
+  {
+   "wave": 10,
+   "name": "hercfw15",
+   "cls": "Herc",
+   "holes": [
+    "0x49aacc-0x49ae98",
+    "0x49c5b0-0x49c82c"
+   ],
+   "addrs": [
+    "0x49ab04",
+    "0x49c5b0"
+   ],
+   "family": "herc_p.h",
+   "header": "hercf_w15_p.h",
+   "stem": "hercf_w15",
+   "survey": "recon/notes/reports/survey_hercf_2026-12-05.md",
+   "read_first": [
+    "recon/include/herc_p.h",
+    "recon/include/hercf_w8_p.h",
+    "recon/notes/reports/hercfw8_2026-12-05.md"
+   ],
+   "facts": "Herc::reset 0x49ab04 (668 B, named, never written) and 0x49c5b0 (636 B, the first function after the helper-set copy 0x49c4bc that opens Herc float file 1). The drafts 0x49aacc, 0x49ada0, 0x49adf4 are at their stop rule (findDef): not yours. 0x49d1fc, 0x49feb0, 0x4a11ec wait on the Vehicle turn-rate inline: not in this unit. A comment-only decode of reset stands at recon/program/code/herc_p1.new2.cpp line 350 (no C++ body); compare Tank::reset (tank_p1.cpp line 49). The members at +0xcd0, +0xcdc, +0xce0, +0xcec, +0xd18 and +0xc30 are unnamed pads in herc_p.h: name them in YOUR header and list them under requests."
+  },
+  {
+   "wave": 10,
+   "name": "tankw16",
+   "cls": "Tank",
+   "holes": [
+    "0x4316a4-0x432328"
+   ],
+   "addrs": [
+    "0x4316a4"
+   ],
+   "family": "tank_p.h",
+   "header": "tank_w16_p.h",
+   "stem": "tank_w16",
+   "read_first": [
+    "recon/notes/reports/tankw14_2026-12-05.md",
+    "recon/include/tank_p.h"
+   ],
+   "facts": "W7Tank::sub_4316a4 (processCollision body, GUESS 0.3; 3,204 B), never written: tankw14 stopped at its budget. After helperSet_4315b0 (0x4315b0-0x4316a4), the slot-46 callee chain of tank_w7 (0x42df24 thunk); the float pool 0x432310-0x432328 follows it and is its own literals; setMode 0x432328 after. The Herc twin is Herc::processCollision 0x4a1c24 (draft herc_w14_p1.cpp, 36% strict): read it, it calls SimMovement::processCollision 0x588920 first and takes a MovementInfo."
+  },
+  {
+   "wave": 10,
+   "name": "projw17",
+   "cls": "Projectile",
+   "holes": [
+    "0x44e54c-0x44ed00"
+   ],
+   "addrs": [
+    "0x44e54c"
+   ],
+   "family": "projectile_p.h",
+   "header": "projectile_w17_p.h",
+   "stem": "projectile_w17",
+   "read_first": [
+    "recon/notes/reports/projw14_2026-12-05.md",
+    "recon/include/projectile_p.h",
+    "recon/program/code/projectile_vf2.cpp"
+   ],
+   "facts": "Projectile::readInitialPacket 0x44e54c (1,972 B), never written: projw14 stopped at its 60-call mark. Counterpart of writeInitialPacket (projectile_vf2.cpp, swapped): write it as the mirror. Ghidra: readInt(6) -> datId (+0x208), 0 = readMoveState (0x44dd5c)."
+  },
+  {
+   "wave": 10,
+   "name": "sensorw16",
+   "cls": "Sensor",
+   "holes": [
+    "0x54d938-0x54de0c"
+   ],
+   "addrs": [
+    "0x54d938"
+   ],
+   "family": "sensor.h",
+   "header": "sensor_w16_p.h",
+   "stem": "sensor_w16",
+   "read_first": [
+    "recon/notes/reports/sensorw15_2026-12-05.md",
+    "recon/include/sensor.h",
+    "recon/include/sensor_w15_p.h",
+    "recon/program/code/sensor_w15.cpp"
+   ],
+   "facts": "Sensor::sub_54d938 (GUESS, 1,236 B), never written: sensorw15 stopped at its budget. sensor.h declares sub_54d938(Vehicle*, char, Point3F, float) (callers vehicle_m3, simGuiHudBase_vc3). It builds a SimContainer query box (id from param_2+0x3c, mask 0x20000), calls container vtable +0x8c, sends query 0x493 (SensorQuery) to each hit, stores Sensor::queryCopy into the byte gTeam6e720c (defined in sensor_w15_p1.cpp, swapped: extern it). sensor_w15.cpp holds the drafts of the neighbours (sub_54d6d0 the detection roll it calls)."
+  },
+  {
+   "wave": 10,
+   "name": "hudbw16",
+   "cls": "HudMapView",
+   "holes": [
+    "0x512a88-0x512b64",
+    "0x512b94-0x5132cc"
+   ],
+   "addrs": [
+    "0x512a88",
+    "0x512b94"
+   ],
+   "family": "hudBase_p.h",
+   "header": "hudBase_w16_p.h",
+   "stem": "simGuiHudBase_w16",
+   "read_first": [
+    "recon/notes/reports/hudbw14_2026-12-05.md",
+    "recon/notes/reports/hudbw15_2026-12-05.md",
+    "recon/include/hudBase_p.h",
+    "recon/include/hudBase_w15_p.h"
+   ],
+   "facts": "Two HudMapView functions never written (hudbw14 stopped at its budget): 0x512a88 the shutdown helper (220 B) and 0x512b94 flushMapView (1,848 B, calls GFXBitmap::create). Use the HudMapView members hudBase_p.h holds (run H brief ha added them)."
+  },
+  {
+   "wave": 11,
+   "name": "vehw16",
+   "cls": "Vehicle",
+   "holes": [
+    "0x46b6f8-0x46c4d0"
+   ],
+   "addrs": [
+    "0x46b6f8"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w16_p.h",
+   "stem": "vehicle_w16",
+   "read_first": [
+    "recon/notes/reports/vehw14_2026-12-05.md",
+    "recon/include/vehicle_w14_p.h",
+    "recon/program/code/vehicle_w14_p1.cpp",
+    "recon/include/vehicle_p.h"
+   ],
+   "facts": "Vehicle::baseActionEvent 0x46b6f8 (3,544 B), never written: vehw14 stopped at its budget. processEvent (vehicle_w14_p1.cpp) dispatches event 0x40b to it. Strings $camera::lockFocus, MapView.gui, PlayerSquad\\squadmate*; the helper 0x46b9b6 calls it recursively with a local SimActionEvent (wf_veh report). Start YOUR header from vehicle_w14_p.h (copy, never include both)."
+  }
+ ]
+}

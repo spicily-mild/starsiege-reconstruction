@@ -1,0 +1,6 @@
+start _Projectile_readInitialPacket_qqrp16Net__0x44e54c: exact False, same size False, -S 97.5%, raw 75.7%
+round 1: 62 candidates
+  better: hoist_decl  exact False same size False -S 97.8 raw 74.2
+  better: hoist_decl  exact False same size False -S 97.8 raw 75.5
+round 2: 195 candidates
+round 3: 188 candidates

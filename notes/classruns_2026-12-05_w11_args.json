@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "vehw16",
+   "what": "Vehicle: the never-written functions 0x46b6f8 (3544 B)",
+   "range": "0x46b6f8-0x46c4d0",
+   "limits": "0x46b6f8-0x46c4d0",
+   "brief": "work/briefs/u_0x46b6f8/Vehicle.md",
+   "header": "vehicle_w16_p.h",
+   "stem": "vehicle_w16",
+   "facts": "Vehicle::baseActionEvent 0x46b6f8 (3,544 B), never written: vehw14 stopped at its budget. processEvent (vehicle_w14_p1.cpp) dispatches event 0x40b to it. Strings $camera::lockFocus, MapView.gui, PlayerSquad\\squadmate*; the helper 0x46b9b6 calls it recursively with a local SimActionEvent (wf_veh report). Start YOUR header from vehicle_w14_p.h (copy, never include both). Open functions of your holes (status table): 0x46b6f8 (3544 B, baseActionEvent): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x46b6f8-0x46c4d0 lies after vehicle_m4a2.cpp and before vehicle_m4b.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/veh9_2026-11-21.md, recon/notes/reports/wf_veh_2026-12-03.md, recon/notes/reports/wg_veh_2026-12-03.md. Read first: recon/notes/reports/vehw14_2026-12-05.md, recon/include/vehicle_w14_p.h, recon/program/code/vehicle_w14_p1.cpp, recon/include/vehicle_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit vehicle_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  }
+ ]
+}

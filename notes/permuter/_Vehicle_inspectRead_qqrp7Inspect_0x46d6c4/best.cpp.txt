@@ -1,0 +1,70 @@
+{
+   char name[Inspect::MAX_STRING_LEN + 1];
+   Point3F unusedA;
+   Point3F unusedPos(0, 0, 0);
+   char skin[256];
+   obj594->getSkinName(skin);
+   if (skin[0])
+   {
+      insp->read(0x61ab5, name);
+      obj594->setSkinPattern((const char *)&def->field14);
+      SimManager *mgr = manager;
+      ResHolder *rh = (ResHolder *)mgr->findObject(2);
+      obj594->loadSkin(name, *(rh ? rh->rm : 0));
+      delete [] (char *)name59c;
+      if (name[0])
+         name59c = strnew(name);
+   }
+   Bool powered;
+   Int32 pilot;
+   insp->readIStringPairList(0x1fd11, pilot);
+   setPilotId(pilot);
+   if (!def->noSim)
+   {
+      weapons->inspectRead(insp);
+      setMaskBits(0x80);
+   }
+   insp->read(0x61ab8, powered);
+   flags5d8.set(0x40, powered);
+   setPowered(powered);
+   insp->readDivider();
+   unk428 = inspectReadTeam(insp);
+   char nm[Inspect::MAX_STRING_LEN + 1];
+   insp->read(0xf6951, nm);
+   delete [] name338;
+   name338 = strnew(nm);
+   insp->readDivider();
+   char dummy[Inspect::MAX_STRING_LEN + 1];
+   insp->read(0x61b0d, dummy);
+   insp->read(0x61b0c, dummy);
+   insp->read(0x61b0e, dummy);
+   int i;
+   int n;
+   VectorPtr<MountableDefinition *> &defs = componentDefs;
+   unsigned short *sp;
+   int *counts;
+   for (i = 0, sp = (unsigned short *)slotCopy, counts = componentInspectCounts; i < list718.size(); i++, sp++, counts++)
+   {
+      n = *counts;
+      Int32 val;
+      insp->read(0x61af9 + i, val, n, (Inspect::IStringValPair *)0);
+      int cur;
+      int s = *sp;
+      if (s == 0)
+         cur = -1;
+      else
+         cur = findComponent(s)->longNameTag;
+      if (cur != val)
+      {
+         if (val == -1)
+            mountComponent(i, 0);
+         else
+            for (int j = 0; j < defs.size(); j++)
+               if (val == defs[j]->longNameTag)
+               {
+                  mountComponent(i, defs[j]->id);
+                  break;
+               }
+      }
+   }
+}

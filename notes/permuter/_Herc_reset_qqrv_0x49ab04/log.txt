@@ -1,0 +1,7 @@
+start _Herc_reset_qqrv_0x49ab04: exact False, same size False, -S 97.5%, raw 94.1%
+round 1: 34 candidates
+  better: chain_assign  exact False same size True -S 96.3 raw 74.6
+  better: split_chain  exact False same size True -S 96.9 raw 93.5
+round 2: 98 candidates
+round 3: 102 candidates
+best: split_chain -> exact False same size True -S 96.9 raw 93.5 (start -S 97.5 raw 94.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Herc_reset_qqrv_0x49ab04/best.cpp.txt

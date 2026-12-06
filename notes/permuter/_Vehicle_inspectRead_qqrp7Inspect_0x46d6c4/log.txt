@@ -1,0 +1,8 @@
+start _Vehicle_inspectRead_qqrp7Inspect_0x46d6c4: exact False, same size False, -S 98.4%, raw 87.4%
+round 1: 52 candidates
+  better: swap_cmp  exact False same size False -S 98.4 raw 87.7
+  better: swap_decls  exact False same size False -S 98.4 raw 88.0
+round 2: 148 candidates
+  better: swap_decls+swap_cmp  exact False same size False -S 98.4 raw 88.3
+round 3: 142 candidates
+best: swap_decls+swap_cmp -> exact False same size False -S 98.4 raw 88.3 (start -S 98.4 raw 87.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_inspectRead_qqrp7Inspect_0x46d6c4/best.cpp.txt
