@@ -414,6 +414,7 @@ recon/program/code/tank_p4a.cpp 433154
 recon/program/code/tank_p4b.cpp 4336e8
 recon/program/code/tank_p4c.cpp 434784
 recon/program/code/herc_p2a.cpp 4a1bfc
+recon/program/code/herc_p2a2.cpp 4a298c 6c7c17
 recon/program/code/herc_p2b.cpp 4a2b88
 recon/program/code/herc_p2c.cpp 4a2cf4
 recon/program/code/herc_p2e.cpp 4a3534

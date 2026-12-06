@@ -7517,3 +7517,9 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   than herc_qc, and ILINK32 used herc_qc's communal copy (+320 B data, its slots named by real names nobody defines). Fix: pin
   `@Herc@3 6c7ac8` in `tools/communal_pins.txt` (the later-communal rule drops it from herc_qc); the test relink then passed.
   Rule for later cases: when a placement moves a vtable's retail block after a swap that keeps the vtable as a communal, pin it.
+- Herc sub_4a298c ("Herc::friction"; 505 B) and its Tank twin sub_432790 (475 B), both 98.9% before: exact. One spelling round (variant_sim,
+  `recon/notes/variants/herc_4a298c_r1.txt`, 7 forms): retail's `mov esi,edi / add esi,0x48` for the by-value Point3F argument comes from
+  `def->pos48, def->unk54` read through the member; the local `VehicleDef *d = def;` gives `lea` (a copied local 83%, a reference or
+  pointer local 97.2%). Tank also needed the named null of quirk C45 for findObject (Herc had it). Placed: Tank into tank_p2e (by hand; the
+  swaps line is unchanged), Herc as the new part herc_p2a2 (`4a298c 6c7c17`, the literal widened to 0x6c7c14 by MIDDW). part_move.py could
+  not do either: its test copy cannot resolve `#include "code/vehicleCollImg_q.h"` (the WORK_PACKAGES 4a friction "part_move private headers").

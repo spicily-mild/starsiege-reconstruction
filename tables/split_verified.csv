@@ -147,7 +147,7 @@ recon/program/code/tank_p2g.cpp,tank_p2g.obj,0x430df4,0x430eac,,,1
 recon/program/code/tank_p2c.cpp,tank_p2c.obj,0x430eac,0x431414,0x6b9258,0x6b9288,1
 recon/program/code/tank_p2d.cpp,tank_p2d.obj,0x431414,0x431480,,,1
 recon/program/code/helperSet_4315b0.cpp,helperSet_4315b0.obj,0x4315b0,0x4316a4,,,1
-recon/program/code/tank_p2e.cpp,tank_p2e.obj,0x4324f0,0x432790,,,1
+recon/program/code/tank_p2e.cpp,tank_p2e.obj,0x4324f0,0x43296c,,,1
 recon/program/code/tank_p2f.cpp,tank_p2f.obj,0x43296c,0x432ae0,,,1
 recon/program/code/helperSet_432be4.cpp,helperSet_432be4.obj,0x432be4,0x432cd8,,,1
 recon/program/code/tank_p4a.cpp,tank_p4a.obj,0x433154,0x43337c,,,1
@@ -531,6 +531,7 @@ recon/program/code/helperSet_4a0a88.cpp,helperSet_4a0a88.obj,0x4a0a88,0x4a0b7c,,
 recon/program/code/hercf_w11_p1.cpp,hercf_w11_p1.obj,0x4a0b7c,0x4a11ec,,,1
 recon/program/code/helperSet_4a1b08.cpp,helperSet_4a1b08.obj,0x4a1b08,0x4a1bfc,,,1
 recon/program/code/herc_p2a.cpp,herc_p2a.obj,0x4a1bfc,0x4a1c24,,,1
+recon/program/code/herc_p2a2.cpp,herc_p2a2.obj,0x4a298c,0x4a2b88,0x6c7c14,0x6c7c28,1
 recon/program/code/herc_p2b.cpp,herc_p2b.obj,0x4a2b88,0x4a2cf4,,,1
 recon/program/code/herc_p2c.cpp,herc_p2c.obj,0x4a2cf4,0x4a2d4c,,,1
 recon/program/code/helperSet_4a2d6c.cpp,helperSet_4a2d6c.obj,0x4a2d6c,0x4a2e60,,,1

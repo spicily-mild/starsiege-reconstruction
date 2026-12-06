@@ -995,7 +995,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4316a4,,class:Tank,3204,unstarted,,0,,,0
 0x432328,,class:Tank,456,unstarted,,0,,,0
 0x4324f0,,class:Tank,672,matching,100.0,0,,integration-relink,0
-0x432790,,class:Tank,476,unstarted,,0,,,0
+0x432790,,class:Tank,476,matching,100.0,0,,integration-relink,0
 0x43296c,Tank::Vehicle_vfunc_59,class:Tank,196,matching,100.0,0,,integration-relink,0
 0x432a30,Tank::Vehicle_vfunc_71,class:Tank,40,matching,100.0,0,,integration-relink,0
 0x432a58,,class:Tank,40,matching,100.0,0,,integration-relink,0
@@ -2858,7 +2858,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4a1bfc,Herc::Vehicle_vfunc_71,class:Herc,40,matching,100.0,0,,integration-relink,0
 0x4a1c24,Herc::initFromDefinition,class:Herc,3004,unstarted,,0,,,0
 0x4a27e0,,class:Herc,428,unstarted,,0,,,0
-0x4a298c,,class:Herc,508,unstarted,,0,,,0
+0x4a298c,,class:Herc,508,matching,100.0,0,,integration-relink,0
 0x4a2b88,Herc::Vehicle_vfunc_59,class:Herc,192,matching,100.0,0,,integration-relink,0
 0x4a2c48,,class:Herc,40,matching,100.0,0,,integration-relink,0
 0x4a2c70,,class:Herc,132,matching,100.0,0,,integration-relink,0
