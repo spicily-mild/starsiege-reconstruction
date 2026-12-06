@@ -7623,3 +7623,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   Herc 0x4a1c24 is processCollision (slot 46), not initFromDefinition (guess 0.8; Tank twin 0x4316a4).
 - Reading for the series: the yield came from the two back-ports and two small units; the six vehicle-family units gave 0 for 8,575k units.
   The stop rule's Vehicle/Flyer condition (0.6) failed: wave 9 is off. Wave 7 should keep only its non-vehicle units (proposal, owner's question).
+- Run H (wf_fc3a3df3-766, 3 sonnet `headers` agents in a chain, 40 min, 107 tool calls): ha e708c63, hb 1827ae5, hc 629f56f, each its own
+  ALL CHECKS PASSED, the lead's check after: PASSED, 73.167% (0 B by design). 15 requests done, H-045 refused (a char member changed three
+  relinked Weapon objects: the int pattern is the source expression's). header_requests.csv: 11 rows done, H-045 refused. Leads for later:
+  projectile_ve.h/vf.h stand-ins and Weapon_z.h's loadFlashShape line can go; HudMapView renderLayer1-4 are new GUESS 0.1 names.
