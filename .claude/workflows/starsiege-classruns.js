@@ -7,6 +7,7 @@ export const meta = {
 // args.items: one object per agent (independent classes only: no two items share a range, a private header or a class family):
 //   {name, what, range, limits, brief, header, stem, lib?, facts?, tribes?, model?, effort?}
 //   tribes  (2026-11-27) a Tribes file path or a list of them: the item is a BACK-PORT; the prompt says to start from them (skill backport)
+//   args.dry (2026-12-06) true: check the args (date, unique names, fields, limits, overlap) and return BEFORE the first agent: a wave is proven without a launch
 //   args.nogate (2026-12-04) true: agents never run check_state (another job edits shared headers); swap_preflight only, the lead gates
 //   cap     (2026-11-27, a trial) about how many tool calls the agent may make before it reports and returns (default 60)
 //   model   reaches the agent call below (default sonnet); scripts/swarm_cost.py prints the model the replies name, per agent
@@ -62,6 +63,9 @@ for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++
   if (!a || !b) throw new Error('every item needs limits "0xLO-0xHI"')
   if (a[0] < b[1] && b[0] < a[1]) throw new Error(`limits overlap: ${items[i].name} and ${items[j].name}`)
 }
+const missing = items.flatMap(it => ['name', 'what', 'range', 'limits', 'brief', 'header', 'stem'].filter(k => !it[k]).map(k => `${it.name || '?'}.${k}`))
+if (missing.length) throw new Error('items lack fields: ' + missing.join(', '))
+if (args.dry) return { dry: true, checked: 'date, unique names, fields, limits, no overlap', items: names, prompt_chars: items.map(it => prompt(it).length) }
 log(`${items.length} class runs${D ? ', deadline ' + D : ''}: ${names.join(', ')}`)
 phase('Class runs')
 const results = await parallel(items.map(it => () =>

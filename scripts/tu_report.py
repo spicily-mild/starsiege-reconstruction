@@ -3,7 +3,8 @@
 usage: .venv/bin/python scripts/tu_report.py [OBJDIR=work/cov/cov]            ranked summary of every object in OBJDIR (work/cov/all when cov/cov is not there: the table of 2026-11-20 and of 2026-11-28 were made from it, 1 min 45 s)
        .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME            one file, function by function, with the first difference
        .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME --disp     ... plus a table of member offsets/immediates that differ (--disp-all: also equal ones)
-Writes tables/tu_report.csv (one row per compiled function).
+Writes tables/tu_report.csv (one row per compiled function) on a FULL run only: with --file nothing is written, so funcdiff.py without
+RETAIL_ADDR (which runs `--file`) is safe in a sweep (2026-12-06: a builder avoided it, reading this line as "always").
 
 For each object, every public function of its _TEXT (extent = up to the next public; static functions without a public are counted in
 the function before them) is placed in retail in three ways, best first:

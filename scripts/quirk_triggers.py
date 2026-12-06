@@ -23,6 +23,7 @@ and made C15 count parameter spills in the first 12 rows.2026-12-06 (lead, after
 evidence 0x49c5b0, 0 of 20 swapped and 0 of 20 game-code functions; the hunk rule fires on 0 of 20 drafts and on the two losing spellings it was
 written from (Herc 0x49c5b0, projCollide 0x44bc58: their old drafts). --range LO HI: listing hits per function of a range (make_brief.py).
 A listing run on an address without a retail size reads 0x80 bytes and says so on stderr (verifier's note).
+2026-12-06 (lead, inventory of the 188th-190th): the 7 hunk rules without a recall test (C25 C28 C9 C27 C46 C50 C124) print `[hunk, NO RECALL TEST]`.
 """
 import os, sys, re, csv, json, bisect, subprocess, difflib, statistics
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -164,6 +165,7 @@ HRULES = [
  ('C40', 'hunk', h_c40, 'dec vs cmp r,1: switch (v) { case 1: ... } gives dec, if (v == 1) gives cmp', None, 1),
 ]
 RULES = RULES + HRULES
+UNTESTED = {'C25', 'C28', 'C9', 'C27', 'C46', 'C50', 'C124'}   # hunk rules no losing spelling was at hand for: printed with the mark NO RECALL TEST
 GATE_FIGURES = {'C8': 'recall FIRES on 0x580a44; 0/20 swapped (tu_report), 0/20 game code', 'C13': 'recall FIRES on 0x4e6678; 1/20 swapped (tu_report), 2/20 game code', 'C18': 'recall FIRES on 0x41d9c0; 2/20 swapped (tu_report), 0/20 game code', 'C31': 'recall FIRES on 0x524ef8; 0/20 swapped (tu_report), 1/20 game code', 'C37': 'recall FIRES on 0x430cc4; 2/20 swapped (tu_report), 0/20 game code', 'C38': 'recall FIRES on 0x436804; 2/20 swapped (tu_report), 1/20 game code', 'C40': 'recall PASS (Tank::read 0x4369f0 with if (v == 1)); 1/20 drafts', 'C41': 'recall FIRES on 0x450448; 2/20 swapped (tu_report), 1/20 game code', 'C49': 'recall FIRES on 0x4740c8; 0/20 swapped (tu_report), 0/20 game code', 'C51': 'recall FIRES on 0x46eed0; 1/20 swapped (tu_report), 0/20 game code', 'C54': 'recall FIRES on 0x48f5f0; 0/20 swapped (tu_report), 0/20 game code', 'C63': 'recall FIRES on 0x5042a0; 0/20 swapped (tu_report), 0/20 game code', 'C69': 'recall FIRES on 0x4ff550; 0/20 swapped (tu_report), 0/20 game code', 'C70': 'recall FIRES on 0x4592fc; 1/20 swapped (tu_report), 2/20 game code', 'C71': 'recall FIRES on 0x45a5e8; 0/20 swapped (tu_report), 0/20 game code', 'C15': 'recall PASS (PlayerAddEvent::pack 0x421928 with `manager; ps;`); 1/20 drafts', 'C25': 'recall not testable (no losing spelling at hand); 6/20 drafts', 'C28': 'recall not testable (no losing spelling at hand); 0/20 drafts', 'C137': 'recall PASS (applyList 0x495794 without the block-local; the exact file gives no hit); 0/20 drafts', 'C27': 'recall not testable (no losing spelling at hand); 2/20 drafts', 'C9': 'recall not testable (no losing spelling at hand); 0/20 drafts', 'C46': 'recall not testable (no losing spelling at hand); 1/20 drafts', 'C50': 'recall not testable (no losing spelling at hand); 6/20 drafts', 'C124': 'recall not testable (no losing spelling at hand); 1/20 drafts'}      # 2026-12-06, round 2 (from --gate; hunk recall from work/t190/quirk_triggers/recall_hunk.py)
 DISABLED = set()                # filled from the gate (round 2): C-ids whose precision missed the gate
 
@@ -304,7 +306,7 @@ def main(a):
     if a[0] == '--diff':
         full = len(listing_hits(rows_of(addr, int(a[4]) if len(a) > 4 else None))); kept = len([r for r in res if r[1] == 'listing'])
         print('listing triggers outside any hunk (+-2 rows): %d dropped' % (full - kept))
-    for cid, k, ad, tr, row in res: print('%s [%s] at %#x\n    try: %s\n    row: %s' % (cid, k, ad, tr, row))
+    for cid, k, ad, tr, row in res: print('%s [%s] at %#x\n    try: %s\n    row: %s' % (cid, k + (', NO RECALL TEST' if k == 'hunk' and cid in UNTESTED else ''), ad, tr, row))
     nrules = len([r for r in RULES if r[0] not in DISABLED])
     print('%d quirk(s) named; left out: %d C-ids have no rule, %d rules disabled by the gate, one hit per rule' % (len(res), 141 - len(set(r[0] for r in RULES)), len(DISABLED)))
 if __name__ == '__main__': main(sys.argv[1:])
