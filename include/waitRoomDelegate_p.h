@@ -105,6 +105,8 @@ public:
    char pad2[0x1b4 - 0x1ac];
    bool active;                                     // +0x1b4 (GUESS name)
    char pad3[3];
+   DWORD message;                                   // +0x1b8 the message tag (run H hb 2026-12-05: guiSlider_p.h names it `message`, ActiveCtrl layout "onSelectedCursorTag +0x1b0, active +0x1b4,
+                                                    // message +0x1b8"; simGuiMisBriefController.cpp TAGSET stores a tag here, one `mov [obj+0x1b8], imm`)
    virtual void c53(); virtual void c54(); virtual void c55(); virtual void c56(); virtual void c57(); virtual void c58();
    virtual void c59(); virtual void c60(); virtual void c61();
    virtual int getTextHeight();                     // slot 62 (+0xf8, GUESS name)
@@ -114,7 +116,7 @@ class SimpleText : public ActiveCtrl                // RTTI 736 B; setText at sl
 {
 public:
    virtual ~SimpleText();                                    // declared only (the destructor is out of line in retail)
-   char pad4[0x1d0 - 0x1b8];
+   char pad4[0x1d0 - 0x1bc];
    const char *text;                                // +0x1d0: the text (read by the wait room's confirm dialog to tell which question it is)
    char pad4b[0x2e0 - 0x1d4];
    virtual void setText(const char *text);          // slot 65
@@ -124,7 +126,7 @@ class TextFormat : public ActiveCtrl                // RTTI base of GuiTextForma
 public:
    virtual ~TextFormat();                                    // declared only (the destructor is out of line in retail)
    TextFormat();                                    // 0x5b73b4
-   char padtf[0x2f0 - 0x1b8];
+   char padtf[0x2f0 - 0x1bc];
    void formatControlString(const char *text, int width, bool a, bool b);   // 0x5b7710
    void setFont(int index, long tag);               // 0x5b7570
 };

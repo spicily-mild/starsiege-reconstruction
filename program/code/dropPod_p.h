@@ -42,6 +42,13 @@ class DropPod : public SimNetObject
    char pad129[0x12c - 0x129];
    float lastTime;            // +0x12c
    float lastAnimTime;        // +0x130
+   // run H hb (2026-12-05): the two constructors, declared only (fresh_write 0x4ad994 is the unwritten 768 B). sources.py DropPod: Starsiege-only, no
+   // Tribes/fork/June 1999 line. Retail: both are register calls (this in eax, then edx, ecx, one stack word for the second); the vehicle name
+   // is the carried object's name (+0x8c); the caller is fearCC/042_dropPod.inc (dropPod(marker|x,y,z|x,y,z,x,y,z,[vehicle]) console command).
+   // Argument types follow that caller's stand-ins (const Point3F *, const char *); GUESS (0.3) that they are references in the 1999 file.
+   DropPod() {}                                                                      // the default one the persistent create() needs (was implicit)
+   DropPod(const Point3F &pos, const char *vehicle);                                // 0x4ad994 (768 B)
+   DropPod(const Point3F &start, const Point3F &end, const char *vehicle);          // 0x4adb34
    bool onAdd();                                                         // 0x4add4c (slot 13)
    void onRemove();                                                      // 0x4adf54 (slot 14)
    void onDeleteNotify(SimObject *obj);                                  // 0x4adfbc (slot 18)

@@ -132,7 +132,10 @@ public:
    int sourceId;                         // +0x24, the client's manager id
 
    // inline in retail 0x41cac8 (PlayerManager_wpmm.cpp)
-   VehicleCreateRequestEvent(int id = 0) { type = VehicleCreateRequestEventType; vehicleId = -2; sourceId = id; }
+   // run H hb (2026-12-05): the heap copy at ActionCoordinator::onSimActionEvent (0x459d84-0x459dbd, inside the new's null check) stores
+   // the address (0x273, 0x800) right after sourceId, so the inline constructor sets it (blockers.csv row actionCoordinator; the
+   // stack copy at 0x41cb.. in PlayerManager::onGameStart shows the same; sources.py: PlayerSuicideEvent below does the same).
+   VehicleCreateRequestEvent(int id = 0) { type = VehicleCreateRequestEventType; vehicleId = -2; sourceId = id; address.set(0x273, 0x800); }
 
    void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
    void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
