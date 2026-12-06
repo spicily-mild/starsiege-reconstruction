@@ -309,7 +309,11 @@ inline void setCurMission(const char *mission)
    curMission[63] = 0;
 }
 inline void setAllowedTeams(BYTE t) { allowedTeams = t; }
-inline int positiveOr(int v, int dflt) { return v > 0 ? v : dflt; }     // the limits read back from the connect info (GUESS 0.2)
+inline int positiveOr(int v, int dflt) { return v > 0 ? v : dflt; }
+// the readers of the connect info (retail copies each returned value into the next inline's parameter; names GUESS 0.2)
+inline int readInt32(BitStream *bs) { int x; bs->read(&x); int r = x; return r; }
+inline float readFloat32(BitStream *bs) { float x; bs->read(&x); return x; }
+inline float positiveLimit(int v) { return (float) v > 0.0f ? (float) v : 0.0f; }
 
 // the teams a player may join (PlayerManager.cpp has the same inline; retail loads 0xf or the mask into a byte register)
 inline BYTE teamMask() { return !teamPlay ? 0xf : allowedTeams; }
@@ -395,6 +399,13 @@ void ESCSDelegate::sendConnectInfo(DNet::VC *vc)
 // 0x45d5c8, vtable slot 27 (Tribes FearCSDelegate::onConnectionAccepted): the client side of the connect. Reads the two ids, tells the
 // manager its new id (SimGroupObjectIdEvent), makes the PacketStream (a recording one when $recorderFileName is set), then reads the
 // server settings and the allowed flags of the definition lists back, and opens the loading screen.
+// STOP RULE (onconnacc run, 2026-12-05): strict 59.4% (try_func.py), 53.5% before. What still differs: retail keeps EVERY inline-expanded
+// temporary and by-value parameter of this function on the stack (BitStream ctor's data/size at [ebp-0xc/-0x10], each limit's parameter
+// copy, the bool setters' parameter copies, the new-expression temps, manId/remoteId), while ours puts them in ebx/esi/edi; the frame is
+// 0x138 against ours 0x12c. The loops match once the lists are reached through VectorPtr<> pointers (as in sendConnectInfo). Tried without
+// effect: top-of-function declarations of ps/i/k/count/def, other spellings of positiveOr (13), a template, readers as inline helpers
+// (readInt32/readFloat32, the int-copy form gave +3%), cpp_permuter (timed out at 15 min). Not yet written: the bool/BYTE/Point2F setters
+// (retail copies each into a parameter slot, e.g. [ebp-0x5e], [ebp-0x78]).
 void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
 {
    Net::PacketStream *ps = NULL;
@@ -427,26 +438,15 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
    mission[nameLen] = 0;
    if (mission[0])
       setCurMission(mission);
-   int v;
-   bs.read(&v);
-   maxPlayers = positiveOr(v, 8);
-   bs.read(&v);
-   spawnLimit = positiveOr(v, 0);
-   bs.read(&v);
-   fragLimit = positiveOr(v, 0);
-   bs.read(&v);
-   timeLimit = positiveOr(v, 0);
-   bs.read(&v);
-   techLevelLimit = positiveOr(v, 0);
-   float f;
-   bs.read(&f);
-   combatValueLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
-   bs.read(&f);
-   massLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
-   bs.read(&f);
-   teamCombatValueLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
-   bs.read(&f);
-   teamMassLimit = (int) f > 0.0f ? (float)(int) f : 0.0f;
+   maxPlayers = positiveOr(readInt32(&bs), 8);
+   spawnLimit = positiveOr(readInt32(&bs), 0);
+   fragLimit = positiveOr(readInt32(&bs), 0);
+   timeLimit = positiveOr(readInt32(&bs), 0);
+   techLevelLimit = positiveOr(readInt32(&bs), 0);
+   combatValueLimit = positiveLimit((int) readFloat32(&bs));
+   massLimit = positiveLimit((int) readFloat32(&bs));
+   teamCombatValueLimit = positiveLimit((int) readFloat32(&bs));
+   teamMassLimit = positiveLimit((int) readFloat32(&bs));
    bool b;
    bs.read(&b);
    teamPlay = b;

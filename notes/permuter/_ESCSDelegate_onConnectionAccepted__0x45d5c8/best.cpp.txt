@@ -1,4 +1,5 @@
 {
+   BYTE nameLen;
    UInt32 remoteId;
    Net::PacketStream *ps = NULL;
    int i;
@@ -23,7 +24,6 @@
    manager->addObject(ps, remoteId);
    addStreamClients(ps);
    vc->userData = (DWORD) ps;
-   BYTE nameLen;
    char mission[64];
    bs.read(&nameLen);
    bs.read(nameLen, mission);
