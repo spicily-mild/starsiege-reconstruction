@@ -1,4 +1,4 @@
-// Reconstruction (partial file of the Herc head, Starsiege-only; retail 1.000 0x49c148-0x49c2e0: processQuery, onSimCameraQuery since 2026-11-30). A contiguous run of the exact functions of
+// Reconstruction (partial file of the Herc head, Starsiege-only; retail 1.000 0x49c148-0x49c3ce: processQuery, onSimCameraQuery since 2026-11-30; loadSoundAnimEvents and its "Herc.sae" literal since 2026-12-05, 185th, with the pin @Herc@3 in tools/communal_pins.txt). A contiguous run of the exact functions of
 // herc_p1.cpp (read that file for the file bounds and the evidence; all names are GUESSES, see herc_p.h).
 #include "herc_p.h"
 #include <string.h>
@@ -51,4 +51,20 @@ bool Herc::onSimCameraQuery(SimCameraQuery *q)
    if (sfx)
       sfx->setListenerTransform(q->cameraInfo.tmat, Point3F(0, 0, 0));
    return true;
+}
+
+// 0x49c2e0 (vtable slot 66, retail name Vehicle::loadSoundAnimEvents): load the Herc.sae events and register them
+void Herc::loadSoundAnimEvents()
+{
+   if (flag2fd)
+      return;
+   if (!bool(sae))
+      sae = SimResource::get(manager)->load("Herc.sae", true);
+   if (bool(sae))
+   {
+      SimManager *m = manager;
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
+   }
+   if (manager != SimGame::get()->getManager(SimGame::SERVER))
+      ActionCoordinator::find(manager)->cameraState = 0;
 }

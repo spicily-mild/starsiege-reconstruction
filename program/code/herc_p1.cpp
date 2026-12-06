@@ -321,21 +321,7 @@ bool Herc::processQuery(SimQuery *q)
 
 // was: extern void soundAnimRegister(SimObject *snd, Herc *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 
-// 0x49c2e0 (vtable slot 66, retail name Vehicle::loadSoundAnimEvents): load the Herc.sae events and register them
-void Herc::loadSoundAnimEvents()
-{
-   if (flag2fd)
-      return;
-   if (!bool(sae))
-      sae = SimResource::get(manager)->load("Herc.sae", true);
-   if (bool(sae))
-   {
-      SimManager *m = manager;
-      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
-   }
-   if (manager != SimGame::get()->getManager(SimGame::SERVER))
-      ActionCoordinator::find(manager)->cameraState = 0;
-}
+// 0x49c2e0 loadSoundAnimEvents: exact since 2026-12-05 (exact since the 183rd; placed 185th with the pin @Herc@3 6c7ac8 (tools/communal_pins.txt: herc_qc's communal vtable copy won the link once the retail vtable moved after it)), moved to herc_p1e.cpp
 
 // 0x49c3d0 (processQuery case 0x401): bring the vehicle up to date, then the base answers
 bool Herc::onSimObjectTransformQuery(SimQuery *q)
