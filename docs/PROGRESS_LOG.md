@@ -7553,3 +7553,47 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   fearGuiTextFormat_p2 failed before, PASS after).
 - Reading: a swarm over the low-round blocker rows is a poor yield (0.36 against 0.74-0.80 for part waves); the 3 exact ones were all
   functions never iterated, the rows already at 98% did not move. Next such round: only first-draft functions.
+
+## 2026-12-05 (187th): swarm runs prepared (owner: "Prepare more swarm runs"): second survey, waves 6-9, header chain run H; nothing reconstructed
+- Owner, after a `/clear`: "Prepare more swarm runs". Read as: find what is worth a swarm by the 186th's reading (first drafts only), and make
+  the runs launch-ready; no matcher wave was launched. Ultracode was on. Modes, said before each launch: a read-only survey of independent
+  lists with a refuting verifier each = agents (Sonnet, named in the script); the unit lists, the generator and the records = the lead
+  (shared files); a read-only check of the finished items = agents (Sonnet).
+- **Refresh of the first survey** (174th, `open_ranges_2026-12-05.csv`) against the 63 recon sources added since: of 461 never-written
+  functions, 413 are still `unstarted`; 37 of those are named in a file added since (the waves 1-5 drafts), four of them only as a mention
+  (Tank 0x432e54, ~Vehicle 0x4679ec, 0x47ae00, Weapon 0x499204). Still never written: 376 functions, 115,760 B; 72 of 256 B or more, 103,472 B.
+- **Second survey** (run wf_7d414440-3af; `recon/notes/workflow_survey2_2026-12-05.js`; 10 Sonnet surveyors, each followed by a Sonnet
+  verifier told to refute it; 20 agents, 264 requests, 3,528k units, 6.6 min, at most 67k of context; no bytes by design): the 204
+  `unstarted` functions of 256 B or more that no survey had classed, in 10 lists made by the new `scripts/probes/survey_split.py` (162,201 B;
+  left out and printed: 827 surveyed rows, 1,316 functions under 256 B = 74,991 B, fearPlugin consoleCallback, toolPlugin, processEvent,
+  simVolumetric, ESMain::start). Result (`recon/notes/reports/open_ranges_survey2_2026-12-05.csv`, units `open_ranges_survey2_units_2026-12-05.md`,
+  reports `survey2_g01..g10_2026-12-05.md`; join `survey_table.py`, 0 rows refused against the status table): never written 32 functions
+  35,848 B (22.1%); draft with a difference 112, 94,029 B (58.0%; 28 at 95% strict or more, 17,116 B; 8 register- or slot-only under -S,
+  7,096 B); strict SAME-SHAPE and not in the relink 32, 15,364 B (9.5%); not code 25, 14,784 B; broken 2; functional 1. The verifiers
+  checked 92 rows: 1 changed state (732 B, a functional row); one "fresh" unit fell: GuiShapeView::onRender 0x4ebd6c (4,904 B) has the
+  Tribes twin FearGui::ShapeView::onRender (`tribes/program/code/fearGuiShapeView.cpp`) and is a back-port.
+- **Waves 6-9 prepared** (`recon/notes/swarm_prep_2026-12-05.md`; unit list `recon/notes/wave_units_2026-12-05.json`, 30 units; args
+  `recon/notes/classruns_2026-12-05_w6..w9_args.json`): 27 launch-ready items, 107,404 B of never-written code: wave 6 10 items 47,304 B
+  (Vehicle, Flyer, Herc, Tank, Weapon, Projectile, HudMapView units and three survey-2 units, two of them back-ports: GuiShapeView::onRender
+  and the second matrender set 0x60d364), wave 7 10 items 36,424 B, wave 8 5 items 11,864 B, wave 9 2 items 11,812 B (second choice). One
+  unit per class family and private header in a wave. Held: weaponw15 (C30), vehw18 (whole-only), projw16 (C30 model). The lead's proposal
+  for a series stop rule: a wave under 0.4 B per 1,000 units ends it.
+- New tool `scripts/probes/unit_wave_args.py`: a unit list (holes between swapped files, the never-written addresses, the family) becomes
+  the workflow's args with one brief per hole; it refuses a unit whose address is no longer `unstarted`, whose hole overlaps a swapped file,
+  whose family or span clashes inside the wave, whose header/stem/name is taken or whose paths are missing, and tags every other open
+  function of the holes from the two survey tables and the text scan. Gate (one round): the 177th's hand-made flyerw7 item, PASSED.
+- **Header chain run H prepared** (`recon/notes/workflow_headers_chain_2026-12-05.js`, args `headers_chain_2026-12-05_args.json`; proven by
+  a zero-agent dry run): three briefs one after the other, 11 requests: ha projectile_p.h (projectile_ve.h merged, H-032, H-042), hudBase_p.h
+  (HudMapView members), Weapon.h (inline ESPluginInstance constructor, H-035, H-045); hb dropPod_p.h, PlayerManager.h, waitRoomDelegate_p.h;
+  hc H-037, H-039, H-048, H-054, H-057, H-040, H-056, H-030. It unlocks projw15 and hudbw15 (wave 7) and droppodw16 (wave 8).
+- **The items were checked before they were written down** (run wf_a21ffc88-26a, `recon/notes/workflow_wave_args_check_2026-12-05.js`: 6
+  Sonnet checkers told to refute the 28 items; 61 requests, 874k units; no bytes by design): no function already written, no unnamed Tribes
+  file, no header clash, every path and brief present. 26 stood. Fixed: turretw16 (the status label "tick" at 0x444dd8 is pickTarget, GUESS;
+  Turret::tick is 0x444c78 in turret_z2.cpp; 0x445480 is setTarget, GUESS); weaponw15 held (C30: a match is not expected); sensorw16 needs
+  no header first (sensor.h already declares sub_54d938 and the members) and moved to wave 7 as sensorw15; the Flyer units now say that
+  every Flyer run copies the class header (ten copies; never include two); six smaller fact notes.
+- Not prepared, and why: a spelling swarm over survey 2's drafts (0.36 B/kunit on such rows, 186th); the 32 exact functions out (placement:
+  the lead, one swaps list); the turn-rate set (7,752 B never written in Tank and Herc: at its stop rule after 99 spellings); the giants.
+- Cost of the session's runs: 26 Sonnet agents, 4,402k units (`tables/swarm_runs.csv`), 0 B into the headline (72.717% unchanged): the
+  runs were for the unit lists.
+- Exchange: nothing new for the others (the two tools read only this project's tables).

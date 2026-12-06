@@ -231,6 +231,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
+- `blockers_sort.py`: Sort the open rows of tables/blockers.csv with fewer than two rounds into STALE / SPELL / PLACE / OTHER (186th, 2026-12-05).
 - `c10_context.py`: Context test for quirk C10 (phantom stack space before a `char x[] = "..."` local; BORLAND_QUIRKS C10, WORK_PACKAGES 4a).
 - `communal_room_bisect.py`: Bisect which kept communals of one relink object make ILINK32 give other communals 0 B (pertag7, 2026-12-04, 168th).
 - `compiler_census.py`: Probe: could any file of the relink have been compiled by the other compiler? (owner's question, 2026-11-22) usage (repo root)
@@ -287,6 +288,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
 - `standin_names.py`: Stand-in names that point at the wrong swapped file (owner, 2026-12-03, 161st
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file). [venv]
+- `survey_split.py`: Split the `unstarted` functions no survey has classed into surveyor lists for a survey workflow (probe, 2026-12-05, 187th).
 - `survey_table.py`: One table from the structured results of a survey workflow, checked against the status table (probe, 2026-12-05, 174th; script recon/notes/workflow_survey_2026-12-05.js).
 - `swap_preflight_gate.py`: Gate for scripts/swap_preflight.py (2026-11-30)
 - `t1_partial_rows.py`: T1 check: status rows that lie partly in swapped code (WORK_PACKAGES T1 gate
@@ -300,6 +302,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run). [venv]
 - `trigger_gate.py`: Gate of mis_tool.py SimTrigger decode (L-016, 2026-11-26)
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
+- `unit_wave_args.py`: Wave arguments for first-draft units
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
 - `vtable_store_labels.py`: Queue labels checked by vtable stores
 - `wave_items_gate.py`: Gate (d) of scripts/wave_items.py (2026-11-27)
