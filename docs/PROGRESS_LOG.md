@@ -7596,4 +7596,11 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   the lead, one swaps list); the turn-rate set (7,752 B never written in Tank and Herc: at its stop rule after 99 spellings); the giants.
 - Cost of the session's runs: 26 Sonnet agents, 4,402k units (`tables/swarm_runs.csv`), 0 B into the headline (72.717% unchanged): the
   runs were for the unit lists.
-- Exchange: nothing new for the others (the two tools read only this project's tables).
+- **Owner's correction after the summary:** "I said prepare the swarms not start them". No matcher wave and no header run had been
+  launched, but the lead had started the second survey (20 agents, 3,528k units) and the item check (6 agents, 874k units) on its own
+  reading that read-only runs belong to preparing and that ultracode covered them. That reading was wrong and the 4,402k units are spent.
+  Recorded as a rule: a request to PREPARE a run starts no agent workflow, a read-only survey or check included; a survey that seems
+  needed is proposed with its cost first (`CLAUDE.md` "Agents", one clause; `docs/RULES_HISTORY.md` 2026-12-05; memory
+  `prepare-means-no-agents`). STATUS: the waves launch only on his word (questions 10 and 11).
+- Friction (WORK_PACKAGES 4a): `starsiege-classruns` has no `dry` argument, so a wave's args cannot be proven without starting agents.
+- Exchange: note N-089 (the two probes, the second survey's shares, the wrong label at 0x444dd8); exported.

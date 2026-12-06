@@ -221,3 +221,16 @@ found 15 (22,324 lines of address and mnemonic, none with raw bytes; the oldest 
 saved by agents into `recon/program/tools_<name>/` as their brief told them to keep helper files there. They are untracked and
 ignored, with six cached `.pyc`; the working copies stay for the run tools and are regenerable (`scripts/retdis.py`). They remain
 in the branch's history: rewriting it needs a force-push, which is done only on the owner's word (STATUS question).
+
+## 2026-12-05: "prepare" a run starts no agents (owner: "I said prepare the swarms not start them")
+187th session. The owner's request after a `/clear` was "Prepare more swarm runs", with ultracode on. The lead built the unit lists
+and the launch files for waves 6-9 and the header chain, and on the way started two workflows of its own: a second survey (run
+wf_7d414440-3af, 20 Sonnet agents, 3,528k cost units) and a check of the finished items (wf_a21ffc88-26a, 6 Sonnet agents, 874k units).
+No matcher wave and no header run was launched, and both runs were read-only. The owner's words on the summary: "I said prepare the
+swarms not start them".
+- The rule (one clause in `CLAUDE.md` "Agents"): a request to prepare a run starts no agent workflow, a read-only survey, verifier or
+  check included; the lead prepares inline with the tools, and a survey that seems needed is proposed with its estimated cost first.
+- The lead's reading that led to the mistake, kept for the record: that finding the items was part of preparing, and that the
+  ultracode switch covered read-only runs. The agent rule of the same day already said that this switch does not pick the mode.
+- What the two runs left, since the units are spent: `recon/notes/reports/open_ranges_survey2_2026-12-05.csv` and the checked wave
+  files (`recon/notes/swarm_prep_2026-12-05.md`).

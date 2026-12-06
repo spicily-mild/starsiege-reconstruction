@@ -95,7 +95,8 @@ belong to the scripting project (older snapshots, 1.004 addresses): do not use `
   suit: independent items that each have their own gate; a round of spellings on ONE stuck function; a self-contained job of more
   than about 30 requests (one agent, fresh context); a second reader for a result. No agents: items that share a header or a file;
   a puzzle that needs the lead's accumulated context; a queue that holds only hard leftovers; a handful of tool calls. The test
-  holds with ultracode on as well: that switch does not pick the mode. Burning spare allowance before a reset is the owner's call.
+  holds with ultracode on as well: that switch does not pick the mode. A request to PREPARE a run starts no agent workflow, a read-only survey or check
+  included (owner, 2026-12-05: "I said prepare the swarms not start them"); a survey that seems needed is proposed with its cost first. Burning spare allowance before a reset is the owner's call.
 - **Cheapest model that works:** every agent's model is named in the call or script, never inherited: the cheapest that passed a
   pilot on that kind of work (twin copying: Haiku; class runs, writing from decompilation, table checks: Sonnet). Every claim of
   an agent is re-checked with the tools before it is committed; nothing goes into the relink on an agent's word.

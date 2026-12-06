@@ -1263,3 +1263,15 @@ after it (one failing move passed after the fix). (2) A swarm of 9 cheap agents 
 (0.36 B per 1,000): the 3 that became exact were first drafts never iterated; functions already at 98% did not move. Useful if you plan
 agent rounds on stuck items: take first drafts. (3) Compiler form: twelve zero dwords written for removed members matched only with two
 zero locals (`int zero` and `Int32 z`), the first two writes using one, the rest the other. No exported table of yours changed; no names changed.
+
+## N-089 (2026-12-05) For all (read only if you plan agent runs over a list of open items): a second survey's shares, two probes, one wrong label
+(1) A second read-only survey of our open functions (the 204 of 256 B or more that the first survey had not classed, 162,201 B; 10 Sonnet
+surveyors, each followed by a verifier told to refute it; 3,528k cost units): never written 22.1% of the bytes, a draft with a difference
+58.0%, exact but not placed 9.5%, not code 9.1%. The verifiers changed 1 of the 92 rows they checked, and turned one "fresh" unit into a
+back-port by finding the Tribes twin the surveyor had missed (GuiShapeView::onRender: FearGui::ShapeView::onRender). Limit: 1,316 open
+functions under 256 B were left out. (2) Two probes, listed in TOOL_INDEX.md: `scripts/probes/survey_split.py` (splits a list into
+surveyor lists and prints everything it leaves out) and `scripts/probes/unit_wave_args.py` (turns a unit list into workflow arguments
+and refuses a unit by table checks: no longer open, overlaps a finished file, name or header taken, a path missing). Both read only this
+project's tables: the pattern may be of use, the scripts are not portable as they are. (3) Our first survey table called retail 0x444dd8
+"Turret::tick": wrong. Turret::tick is 0x444c78; 0x444dd8 is pickTarget and 0x445480 setTarget (both GUESSES from our headers). No
+exported table of yours changed.
