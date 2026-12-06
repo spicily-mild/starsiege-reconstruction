@@ -1,3 +1,4 @@
+// SUPERSEDED 2026-12-05 (189th): merged into hudDlgPref_p2m.cpp (one part 0x528fd0-0x529625; the literals of 0x52958c start inside this part's last dword). Kept as history.
 // Reconstruction (retail 1.000, Starsiege-only; class run `prefpopw15` 2026-12-05). Part 3 of hudDlgPref_w15.cpp (bounds: hudDlgPref_w15_p1.cpp): the key-map list
 // filler 0x52958c (160 B, GUESS name 0.3), the same loop as OptionsDelegate's (optionsDelegate.cpp: KeyMaps\*.cs into the combo's list, then select the current
 // $client::InputConfig, "Keyboard_Mouse.cs" when empty). Literals "KeyMaps\\*.cs" 0x6dfade, "$client::InputConfig" 0x6dfaeb, "Keyboard_Mouse.cs" 0x6dfb00.

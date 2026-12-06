@@ -1,3 +1,4 @@
+// SUPERSEDED 2026-12-05 (189th): merged into hudDlgPref_p2m.cpp (one part 0x528fd0-0x529625; the literals of 0x52958c start inside this part's last dword). Kept as history.
 // Reconstruction (retail 1.000, Starsiege-only; class run `dlgchat` 2026-11-28). Partial file p2 of hudDlgPref.cpp (bounds there): HudDlgPrefPopUp::onRemove 0x528fd0 (68 B).
 // Light declarations, not the real headers (2026-11-28, as hostDelegate_t.h): actionCoordinator.h and the simGui headers pull in
 // simAction.h, whose default-argument literals ".sae" ".dtb" ".dtf" (with grdBlock.h/grdFile.h) would open this part's _DATA, but in retail

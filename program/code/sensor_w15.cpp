@@ -122,42 +122,8 @@ void Sensor::sub_54de90()
    }
 }
 
-unsigned char gTeam6e720c = 0;               // 0x6e720c (the first byte of this file's data, 0x54d938 stores Sensor::queryCopy into it; GUESS 0.2)
-extern unsigned char hostileMask[];          // 0x71e074 (per team the hostile mask; hudBase_w15_p.h)
-int sub_4194c4(char team);                   // 0x4194c4 (1, 2, 4, 8 -> 0..3)
-static unsigned sortKeyA;                    // 0x74bc5c (file-local scratch of the comparator; GUESS)
-static unsigned sortKeyB;                    // 0x74bc60
-
-// an inline of the 1999 headers (GUESS 0.1): is the contact's team hostile to the local team
-inline bool hostileTo(unsigned char mine, unsigned char other)
-{
-   if (mine == 0 || other == 0)
-      return false;
-   return (hostileMask[sub_4194c4(mine)] & other) != 0;
-}
-
-// 0x54d448 (GUESS 0.2): the contact sort order of Sensor::contacts (a cdecl compare function): hostile first, then nearer first.
-// Blip type bit 0x40000 (+0x12 bit 4) = "a team member"; the key is 0 hostile to the local team, 1 not, 2 neutral (no team bit).
-int __cdecl blipCompare(const Sensor::Blip *a, const Sensor::Blip *b)
-{
-   if ((a->type & 0x40000) != 0)
-      sortKeyA = hostileTo(gTeam6e720c, a->team) ? 0 : 1;
-   else
-      sortKeyA = 2;
-   if ((b->type & 0x40000) != 0)
-      sortKeyB = hostileTo(gTeam6e720c, b->team) ? 0 : 1;
-   else
-      sortKeyB = 2;
-   if (sortKeyA < sortKeyB)
-      return -1;
-   if (sortKeyA > sortKeyB)
-      return 1;
-   if (a->dist < b->dist)
-      return -1;
-   if (a->dist > b->dist)
-      return 1;
-   return 0;
-}
+// 0x6e720c gTeam6e720c, sortKeyA/B, hostileTo and blipCompare 0x54d448: moved to sensor_w15_p1.cpp (exact, swapped; 189th).
+extern unsigned char gTeam6e720c;
 
 inline bool hasBits(unsigned f, unsigned m) { return (f & m) != 0; }   // GUESS 0.1: the 1999 headers' bit test (retail makes the bool)
 

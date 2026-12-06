@@ -1,3 +1,4 @@
+// SUPERSEDED 2026-12-05 (189th): merged into hudDlgPref_p2m.cpp (one part 0x528fd0-0x529625; the literals of 0x52958c start inside this part's last dword). Kept as history.
 // Reconstruction (retail 1.000, Starsiege-only; class run `prefpopw15` 2026-12-05). Part 2 of hudDlgPref_w15.cpp (bounds: hudDlgPref_w15_p1.cpp, the Pref file
 // 0x528890-0x529684): SimGui::HudDlgPrefPopUp slot 65 0x529014 (1,400 B) and the list filler 0x52958c (160 B). Slot 65 places the scroll pane from the size mode's
 // HudPrefSet, then walks the pane's children and stacks them: the four dynamic_casts in a row loop are, by the type descriptors pushed (0x4c8530 GuiSlider, 0x4ca4e0
