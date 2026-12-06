@@ -457,3 +457,12 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-05,wf_99c05358-958,review:figures,claude-sonnet-5-5,32828,8,6558,179484,28566,108,10,0.9,,,,,,"review of the 184th session, read-only: no bytes of its own; its findings gave back 504 B that the first KNOWN_AT form had cost"
 2026-12-05,wf_99c05358-958,review:records,claude-sonnet-5-5,38736,7,9183,187792,34474,134,11,3.1,,,,,,"review of the 184th session, read-only: no bytes of its own; its findings gave back 504 B that the first KNOWN_AT form had cost"
 2026-12-05,wf_99c05358-958,review:delinker,claude-sonnet-5-5,34393,8,7738,165888,34391,124,10,1.1,,,,,,"review of the 184th session, read-only: no bytes of its own; its findings gave back 504 B that the first KNOWN_AT form had cost"
+2026-12-05,wf_34300317-0ad,aitick,claude-sonnet-5-5,26743,9,4193,189629,20978,82,9,0.8,,,,,,
+2026-12-05,wf_34300317-0ad,textfmt,claude-sonnet-5-5,56896,28,14605,1060405,51131,281,29,2.5,,,,,,
+2026-12-05,wf_34300317-0ad,hudaim,claude-sonnet-5-5,71686,35,21842,1492618,65921,390,36,5.6,,,,,,
+2026-12-05,wf_34300317-0ad,misbrief,claude-sonnet-5-5,75762,41,18223,2011848,69997,432,42,3.4,,,,,,
+2026-12-05,wf_34300317-0ad,phone,claude-sonnet-5-5,34877,15,8551,382946,29112,139,15,1.5,,,,,,
+2026-12-05,wf_34300317-0ad,firechain,claude-sonnet-5-5,47430,26,13691,783406,41665,230,27,2.9,,,,,,
+2026-12-05,wf_34300317-0ad,addrlist,claude-sonnet-5-5,67201,40,21309,1606140,61436,390,41,4.5,,,,,,
+2026-12-05,wf_34300317-0ad,plist,claude-sonnet-5-5,31414,13,6145,302242,31412,124,13,1.8,,,,,,
+2026-12-05,wf_34300317-0ad,scanx,claude-sonnet-5-5,42783,13,6421,388837,37018,145,14,1.6,,,,,,

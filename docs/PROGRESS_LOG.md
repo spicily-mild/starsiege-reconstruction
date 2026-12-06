@@ -7535,3 +7535,21 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   script; then one sonnet agent per spelling-workable function (about 10-15), each editing only its draft and reporting strict %; the lead
   re-checks every claim and does all placements and full checks. The 81 rows at the stop rule are not swarmed.
 - Exchange: note N-087 (link-order communal, quirk C140, part_move); exported.
+
+## 2026-12-05 (186th): Next item 0, blockers sort and spelling swarm (mode: 9 sonnet agents; independent unswapped drafts, strict try_func gate each)
+- Sort: new probe `scripts/probes/blockers_sort.py` (keywords + status table; first cut, no gate claimed) over the 36 rows with <2 rounds;
+  the lead's reading in `recon/notes/reports/blockers_sort_2026-12-05.md`. Stale rows closed by range_state.py: joinDelegate_z1,
+  ShutDownNotify, glidesfc (16 DIFF) RESOLVED; esDamage_p2 updated (7,344 B in 19 unstarted functions, 7 holes).
+- Swarm (workflow wf_34300317-0ad, 6 min, 220 requests, 2,213k units; tables/swarm_runs.csv; results recon/notes/reports/blockers_swarm_2026-12-05.jsonl):
+  EXACT, re-checked strict by the lead and placed with part_move.py: GuiTextFormat::write 0x5000e4 (341 B; `int zero` / `Int32 z` locals
+  for the twelve removed-member dwords) into fearGuiTextFormat_p2; GuiMisBriefController::onMessage 0x4fdd70 (263 B; the cast result in a
+  named local per case) into simGuiMisBriefController_p2; GuiScanxEntry::drawTitle 0x501638 (181 B) into simGuiScanxEntry_p1 (+ extern
+  makeFileName). 72.689% -> 72.717% (+792 B): 0.36 B per 1,000 units. Moved, not exact: AddrList onRender 76.5->98.0%, FireChain
+  applyGroups 91.7% / setVehicle 79.2%, TextWrap onRender 81.0%, buildLists 68.1%, ScanxEntry drawFrame 89.7%, HudAimRet onRender 63.5%.
+  At the stop rule unchanged: comparePlayers 98.0%, removeEntry 208 vs 200 B, aiTick 98.3% (C137 round). Rows in blockers.csv (+1 round each).
+- Header request (misbrief): ActiveCtrl (waitRoomDelegate_p.h) public DWORD at +0x1b8 (message tag; guiSlider_p.h calls it `message`);
+  buildLists uses a local TAGSET macro until then.
+- part_move.py: a part that closes a namespace (`};`) after its last function now gets the appended block inside it (gate 1 of 1:
+  fearGuiTextFormat_p2 failed before, PASS after).
+- Reading: a swarm over the low-round blocker rows is a poor yield (0.36 against 0.74-0.80 for part waves); the 3 exact ones were all
+  functions never iterated, the rows already at 98% did not move. Next such round: only first-draft functions.
