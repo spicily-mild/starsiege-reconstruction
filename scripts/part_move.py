@@ -158,7 +158,15 @@ def plan(dl, pl, addr, draftname, partname, date, note, extra):
         at = later[0][1] + sh; np_[at:at] = blk + ['']
     else:
         while np_ and not np_[-1].strip(): np_.pop()
-        np_ += [''] + blk + ['']
+        # 186th: a part that closes a namespace after its last function (`};` or `}` at column 0) gets the block before that line
+        last = pb[-1][2] + sh if pb else -1
+        close = [j for j in range(last + 1, len(np_)) if re.match(r'^\}\s*;?\s*(//.*)?$', np_[j])]
+        if pb and close:
+            at = close[0]
+            while at > last + 1 and not np_[at - 1].strip(): at -= 1
+            np_[at:at] = [''] + blk
+        else:
+            np_ += [''] + blk + ['']
     return nd, np_, name, blk, added
 
 
