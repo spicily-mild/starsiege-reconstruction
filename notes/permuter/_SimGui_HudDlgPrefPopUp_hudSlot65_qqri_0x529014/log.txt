@@ -1,0 +1,6 @@
+start _SimGui_HudDlgPrefPopUp_hudSlot65_qqri_0x529014: exact False, same size False, -S 80.7%, raw 63.4%
+round 1: 35 candidates
+  better: compound  exact False same size False -S 80.7 raw 63.6
+round 2: 99 candidates
+round 3: 96 candidates
+best: compound -> exact False same size False -S 80.7 raw 63.6 (start -S 80.7 raw 63.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudDlgPrefPopUp_hudSlot65_qqri_0x529014/best.cpp.txt

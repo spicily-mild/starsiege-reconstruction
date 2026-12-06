@@ -1,0 +1,17 @@
+start _SimGui_GuiPilotSummaryCtrl_showPilot_qq_0x4d9cd0: exact False, same size False, -S 93.6%, raw 79.1%
+round 1: 89 candidates
+  better: hoist_decl  exact False same size False -S 93.6 raw 80.5
+  better: hoist_decl  exact False same size False -S 93.8 raw 79.5
+  better: hoist_decl  exact False same size False -S 93.9 raw 79.3
+  better: inline_var  exact False same size False -S 94.2 raw 78.2
+  better: inline_var  exact False same size False -S 94.3 raw 78.1
+  better: ctor_fields  exact False same size False -S 94.3 raw 80.1
+  better: ctor_fields  exact False same size False -S 94.7 raw 80.0
+round 2: 262 candidates
+  better: ctor_fields+hoist_decl  exact False same size False -S 94.7 raw 81.3
+  better: ctor_fields+hoist_decl  exact False same size False -S 94.9 raw 80.5
+  better: ctor_fields+ctor_fields  exact False same size False -S 95.1 raw 80.7
+round 3: 269 candidates
+  better: ctor_fields+ctor_fields+hoist_decl  exact False same size False -S 95.1 raw 82.0
+  better: ctor_fields+ctor_fields+hoist_decl  exact False same size False -S 95.2 raw 81.2
+best: ctor_fields+ctor_fields+hoist_decl -> exact False same size False -S 95.2 raw 81.2 (start -S 93.6 raw 79.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiPilotSummaryCtrl_showPilot_qq_0x4d9cd0/best.cpp.txt
