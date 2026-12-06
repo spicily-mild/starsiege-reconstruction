@@ -470,7 +470,7 @@ recon/program/code/vehicle_m2a.cpp 47170c
 recon/program/code/vehicle_m2b.cpp 471ee4
 recon/program/code/vehicle_m2c.cpp 4721e4
 recon/program/code/vehicle_m2d.cpp 471390
-recon/program/code/vehicle_m3a.cpp 46f0ac
+recon/program/code/vehicle_m3a.cpp 46eed0
 recon/program/code/vehicle_m3b.cpp 46f10c
 recon/program/code/vehicle_m3c.cpp 46fb34
 recon/program/code/vehicle_m3d.cpp 46fe20 6c5e9b
@@ -675,7 +675,7 @@ recon/program/code/simGuiHudRadar_p4.cpp 516b84
 recon/program/code/simGuiHudRadar_p5.cpp 5176e4
 recon/program/code/simGuiHudRadar_p6.cpp 51826c
 recon/program/code/simGuiHudRadar_p7.cpp 518598
-recon/program/code/simGuiHudShields_p1.cpp 5195d8 6de304
+recon/program/code/simGuiHudShields_p1.cpp 519350 6de304
 recon/program/code/simGuiHudShields_p2.cpp 51a0d0
 recon/program/code/simGuiHudShields_p4.cpp 51a98c
 recon/program/code/simGuiHudShields_p5.cpp 51ac84
@@ -1242,7 +1242,7 @@ recon/program/code/simGuiHudBase_x1.cpp 50d2b8
 recon/program/code/simGuiHudBase_z1.cpp 50fbbc
 recon/program/code/simGuiHudBase_z2.cpp 50d6a4
 recon/program/code/waitRoomDelegate_z2.cpp 53c834 6e527c
-recon/program/code/hostDelegate_z1.cpp 532964 6e2a07
+recon/program/code/hostDelegate_z1.cpp 531df0 6e29f5
 # parked (152nd relink: code 100 B short at 0x530f68-0x530fcc (triage step -100); the static qsort comparator compareNames is not linked in (unreferenced in its object?); try a public name): recon/program/code/hostDelegate_z2.cpp 530f68
 recon/program/code/projectile_x1.cpp 44cfa8
 recon/program/code/projectile_zb2.cpp 44db44
@@ -1397,3 +1397,7 @@ recon/program/code/projectile_w15_p1.cpp 44b1fc
 recon/program/code/vehicleRenderImage_w15_p2.cpp 482b68
 recon/program/code/chatPlugin_w15_p1.cpp 54e168 6e7226
 recon/program/code/simGuiHudBase_w16_p1.cpp 512a88
+recon/program/code/hercf_w15_p2.cpp 49c5b0
+recon/program/code/tank_p4_0.cpp 432cd8
+recon/program/code/projectile_z1.cpp 44bc58
+recon/program/code/hostDelegate_x1f.cpp 5319b0 6e29d1 DATAEND=6e29e0

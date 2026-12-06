@@ -49,6 +49,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `delink_retail.py`: Stage 3 (docs/DELINK.md) [venv]
 - `diff_1004.py`: Fill the 1.004 columns of tables/differences_1999.csv [venv]
 - `doc_refs.py`: Stale references in the instruction files
+- `draft_classes.py`: Classify the whole diff of every draft that still differs from retail (slot, register, order, copies, const, structure) and measure its distance in instructions.
 - `exchange_check.py`: Check the shared exchange folder and show what is new for one project.
 - `exchange_import.py`: Take the other projects' drops (scripting, archive, lab) from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
 - `exchange_manifest.py`: Write your project's MANIFEST.csv for the exchange folder the right way, then check the drop.
@@ -147,6 +148,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `prerelease_names.py`: Names carried over from pre-release texts (WORK_PACKAGES 4a, 2026-11-24 item; made 2026-11-30, 123rd session).
 - `propose_sub_names.py`: Propose names for unnamed sub_XXXXXX functions from source-order layout.
 - `publish_scan.py`: Scan THIS repository (every blob of its whole history, and its commit messages) before the owner pushes it to a private GitHub repository.
+- `quirk_triggers.py`: Names the Borland quirks (docs/BORLAND_QUIRKS.md C-ids) that a retail function's instructions, or a draft's diff against it, point to. [venv]
 - `range_state.py`: What a retail code range holds now, in one screen
 - `read_i64.py`: Minimal reader for IDA 7+ .i64 databases (no IDA needed), stdlib only.
 - `rec_people.py`: People and words in Starsiege recordings (.rec)
@@ -204,6 +206,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `szdd.py`: Expand Microsoft "compress" SZDD files (.DL_, .EX_, ...
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
+- `target_sweep.py`: Compare, for every function counted exact outside the relink, each call and global fixup with what retail holds at the paired place. [venv]
 - `ted_tool.py`: Dump and check Starsiege terrain volumes (.ted.vol), their GridFile (.dtf) and GridBlocks (.dtb), retail 1.000.
 - `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
 - `toolbin_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
@@ -250,6 +253,8 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `funcdiff_norm_gate.py`: Gate for the funcdiff.py -1 immediate normalisation (2026-11-30)
 - `funcdiff_pad_gate.py`: Gate for the funcdiff.py padding fix (2026-12-03
+- `funcdiff_reloc_gate.py`: [ADOPTED 2026-12-06 (190th)
+- `gettype_sites.py`: Probe (2026-12-06, 190th) [venv]
 - `header_clash.py`: header_clash.py: compile each pair of recon headers in one probe TU and print the "Multiple declaration" pairs.
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
 - `inline_emit.py`: Which header-inline forms does bcc32 5.02 emit as an out-of-line copy when NOTHING in the file calls them? (W-054, the helper sets) Retail opens 114+ game files with the same block of out-of-line inline helpers that nothing calls,
@@ -271,6 +276,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `part_move_gate.py`: Gate of scripts/part_move.py
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3) [venv]
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
+- `permuter_timeout_gate.py`: Gate for cpp_permuter.py's skipped-candidate handling (2026-12-06)
 - `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv
 - `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
 - `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
@@ -282,6 +288,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `record_run_fixture_shields.md`: Fixture: the records block of the shields run, transcribed from the hand-written rows of 2026-11-25 (gate of scripts/record_run.py).
 - `record_run_gate.py`: Gate of scripts/record_run.py, on scripts/probes/record_run_fixture_shields.md (the shields run's records block, transcribed from the hand-written rows of 2026-11-25).
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
+- `rettype_scan.py`: Finds functions that recon/ declares more than once with different return types (Borland's mangling leaves the return type out).
 - `same_name_gate.py`: Gate of tribes_relatives.same_name_files (2026-11-27)
 - `session_trend.py`: One row per session transcript, oldest first
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).

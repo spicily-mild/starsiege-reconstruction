@@ -1,9 +1,9 @@
 """Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
 
-usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [RETAIL_SIZE]] [-C N] [-s|-S] [--slots]
+usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [RETAIL_SIZE]] [-C N] [-s|-S] [--slots] [--json]
   Without RETAIL_ADDR the function is placed the way tu_report.py does it (runs `tu_report.py <objdir> --file <obj name>`).
-  Alignment is on normalised text: fixup bytes zeroed on the compiled side, absolute addresses (>= 0x400000) and branch targets
-  replaced, so relocation and layout do not show as differences. Each line: offset, instruction (compiled | retail).
+  Alignment is on normalised text: an address is a constant under a fixup (compiled side) or under a base relocation (retail side,
+  the .reloc table); every other constant is a value and is compared. Branch targets replaced, so relocation and layout do not show as differences. Each line: offset, instruction (compiled | retail).
   A switch jump table (the dwords after `jmp [reg*4+table]`) is one line `jumptable N entries`, not disassembled as code.
   -C N     lines of context around each hunk (default 2)
   -s       structural: also ignore which stack slot a local is in (`[ebp - N]`, `[esp + N]`, the frame size), so only
@@ -13,6 +13,10 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
            One row per compiled slot with the retail slot(s) it pairs with: read the order of the 1999 locals from it
            (Borland gives slots in declaration order; a slot that moves by 4 or 12 marks where a local was added or
            swapped). `!` marks a compiled slot that pairs with more than one retail slot.
+  --json   no diff: one JSON object {symbol, addr, compiled_size, retail_size, compiled: [...], retail: [...]}; each row is
+           [offset, mnemonic, operands, fixup, n0, n1, n2]: offset from the function start (compiled) or the retail address,
+           fixup false/true/["disp"]/["imm"] (the retail side from its relocation entries since 2026-12-06), n0/n1/n2 the normalised text at the strict, -s and -S level.
+           Other tools align and class these rows themselves (2026-12-06; gate: output without the flag unchanged, old vs new, on 20 calls: 5 objects x no flag, -s, -S, --slots).
   Always (2026-11-26): each fixup to a type descriptor `@$xt$` (dynamic_cast, typeid) is checked against the retail dword:
   `XT-MISMATCH` = a wrong cast target that normalisation would hide (it reads EXACT and fails the relink).
   Gate (2026-11-26, round 1, scripts/probes/xt_sweep.py): every swapped file, 224 functions, 800 descriptor references, 0 false
@@ -27,7 +31,23 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
   in an address (`jmp [table]`, high byte 00) was cut short on both sides: _GFXRenderSpanUV 98.9% -> 100%. Gate
   (scripts/probes/funcdiff_pad_gate.py, old vs new, sizes from work/unplaced_gate/before.csv): 2,000 EXACT rows unchanged,
   523 DIFF rows: 499 unchanged, 24 up, 0 down (round 3; rounds 1-2 lowered 19 and 26: retail sizes one byte short,
-  retail nop padding kept)."""
+  retail nop padding kept).
+  2026-12-06 (funcdiff_reloc.py): the retail side no longer GUESSES addresses. The range guess (a hex constant of 6+ digits in
+  0x400000..0xffff0000 became "A" on both sides) is gone: two different float bit patterns (0x3f800000, 0x40000000), colour words or masks
+  read identical, so try_func.py printed SAME-SHAPE for a draft whose only difference was a constant. Now retail's fixups are its
+  base relocation entries inside each instruction (retail_relocs: only the .reloc blocks of the pages the function touches are
+  decoded, 73,434 entries would cost 24 ms of a 74 ms run), classed disp/imm/both exactly as the compiled side's OMF fixups are, and a
+  constant is an address only under a fixup or relocation. Also fixed by it: `mov dword ptr [global], imm32` (compiled: disp fixup, the
+  immediate stays; retail: both turned to A) was a false difference (9 of 2,000 EXACT rows read 94.7-99.8% before). The negative-immediate
+  note of 2026-11-30 is moot (no range, no cutoff). --json rows: the fixup field now also carries the retail kind. One left-over:
+  a self-relative fixup (rel32) inside an instruction that is not a branch or call (data or padding before code decodes out of
+  step, the same on both sides; retail holds the resolved distance, no relocation) is paired by mnemonic in an equal-length replace
+  block and counted equal (selfrel_pass; polyBSPClip intersect). --json does no alignment and shows that row as different.
+  Gate (scripts/probes/funcdiff_reloc_gate.py, old = funcdiff.py, round 2; tables/tu_report.csv, objects work/m4/): 2,000 EXACT rows:
+  1,991 unchanged, 9 fixed (false differences gone), 0 regressions (round 1: 1, the rel32 case above); 327 DIFF rows: 322 unchanged,
+  5 up, 0 down (all 5: the `mov [global], imm32` false difference); three blind-spot cases (a float constant changed in
+  gOGLFn SetFillMode, gsdevice startup, simMagnet ctor): old identical / SAME-SHAPE, new shows the row, 3 of 3; time on 200 calls: old 15.4 s, new 15.7 s (+1.7%; +17% in a run that overlapped another sweep).
+  Reproduce: .venv/bin/python -I scripts/probes/funcdiff_reloc_gate.py ; --flips ; --blind OBJ:SYM:ADDR:SIZE ..."""
 import difflib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -39,8 +59,8 @@ except ImportError:
     _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import calibrate as c, capstone
 argv = sys.argv[1:]; ctx = 2
-structural = 2 if '-S' in argv else 1 if '-s' in argv else 0; slots = '--slots' in argv
-argv = [a for a in argv if a not in ('-s', '-S', '--slots')]
+structural = 2 if '-S' in argv else 1 if '-s' in argv else 0; slots = '--slots' in argv; jsonout = '--json' in argv
+argv = [a for a in argv if a not in ('-s', '-S', '--slots', '--json')]
 if slots: structural = max(structural, 1)
 if '-C' in argv: k = argv.index('-C'); ctx = int(argv[k + 1]); del argv[k:k + 2]
 if len(argv) < 2: sys.exit(__doc__)
@@ -123,7 +143,8 @@ def slot_list(ops):
     return [(m.group(1), -int(m.group(3), 0) if m.group(2) == '-' else int(m.group(3) or '0', 0))
             for m in SLOT.finditer(ops) if not (m.group(1) == 'ebp' and m.group(2) != '-')]
 
-def norm(m, ops, fx):
+def norm(m, ops, fx, lvl=None):
+    structural = globals()['structural'] if lvl is None else lvl    # --json asks for all three levels (2026-12-06)
     if m == 'jumptable': return m + ' ' + ops          # ops: entry count and the pattern of shared targets (see dis)
     if m.startswith('j') or m == 'call': return m + ' L'
     if structural:
@@ -141,11 +162,53 @@ def norm(m, ops, fx):
             parts = re.split(r'(\[[^\]]*\])', ops)
             return m + ' ' + ''.join(p_ if p_.startswith('[') else re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', p_) for p_ in parts)
         return m + ' ' + re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', ops)
-    return m + ' ' + re.sub(r'0x[0-9a-f]{6,}', lambda x: 'A' if 0x400000 <= int(x.group(), 16) < 0xffff0000 else x.group(), ops)   # >= 0xffff0000 is a negative immediate (-1, -4096), compared as a value (2026-11-30)
+    return m + ' ' + ops                    # no fixup, no relocation: a value, whatever its size (2026-12-06; the range guess is gone)
 
-A, B = dis(cb, 0, mask, raw), dis(ret, addr)
+def retail_relocs(lo, hi):
+    """HIGHLOW base relocations in [lo, hi): the addresses in retail code. Only the blocks of the pages touched are decoded (delink.PE
+    decodes all 73,434 entries: 24 ms of a 74 ms run); the .reloc location and the image base are read the way delink.PE does."""
+    import struct
+    d = exe[0]; pe = struct.unpack_from('<I', d, 0x3c)[0]; ib = struct.unpack_from('<I', d, pe + 52)[0]
+    rva, rsz = struct.unpack_from('<II', d, pe + 24 + 96 + 5 * 8)
+    rp = next(r_ + ib + rva - b_ for b_, sz_, r_ in exe[1] if b_ <= ib + rva < b_ + sz_)    # file offset of the directory
+    out, pos, p0, p1 = set(), rp, (lo - ib) & ~0xfff, (hi - ib + 0xfff) & ~0xfff
+    while pos < rp + rsz:
+        pg, bs = struct.unpack_from('<II', d, pos)
+        if bs < 8: break
+        if p0 <= pg < p1:
+            for k in range((bs - 8) // 2):
+                e = struct.unpack_from('<H', d, pos + 8 + 2 * k)[0]
+                if e >> 12 == 3 and lo <= ib + pg + (e & 0xfff) < hi: out.add(ib + pg + (e & 0xfff) - lo)
+        pos += bs
+    return out
+rmask = retail_relocs(addr, addr + len(ret))   # retail fixups = base relocation entries (2026-12-06): an address is where a relocation says so
+A, B = dis(cb, 0, mask, raw), dis(ret, addr, rmask)
+if jsonout:                                 # 2026-12-06: the rows for other tools (draft_classes.py, quirk_triggers.py), no alignment
+    import json
+    def _rows(L): return [[t[0], t[1], t[2], sorted(t[3]) if isinstance(t[3], set) else bool(t[3])] + [norm(t[1], t[2], t[3], k) for k in (0, 1, 2)] for t in L]
+    print(json.dumps({'symbol': nm, 'addr': addr, 'compiled_size': len(cb), 'retail_size': len(ret), 'compiled': _rows(A), 'retail': _rows(B)})); sys.exit(0)
 na, nb = [norm(*t[1:4]) for t in A], [norm(*t[1:4]) for t in B]
 sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
+_selfrel_patched = 0
+def selfrel_pass():
+    """A self-relative fixup (a rel32 operand) inside an instruction that is not a branch or call: the linear decode is out of step
+    there (data or padding before code), the same on both sides, and retail holds the resolved distance, which is no relocation.
+    The compiled row is paired with the retail row of the same mnemonic in an equal-length replace block and counted equal."""
+    global sm, _selfrel_patched
+    try:
+        import obj_externs
+        if sum(1 for v in names.values() if v == '_TEXT') != 1: return
+        rel = {o - off for sg, o, r_, kind, n_, add in obj_externs.fixups(obj) if sg == '_TEXT' and off <= o < end and r_}
+    except Exception: return
+    ends = [t[0] for t in A[1:]] + [len(cb)]
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != 'replace' or i2 - i1 != j2 - j1: continue
+        for k in range(i2 - i1):
+            i, j = i1 + k, j1 + k
+            if A[i][3] and not B[j][3] and A[i][1] == B[j][1] and any(A[i][0] <= x < ends[i] for x in rel) and na[i] != nb[j]:
+                nb[j] = na[i]; _selfrel_patched += 1
+    if _selfrel_patched: sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
+selfrel_pass()
 print('%s  compiled %d B (%d insns) | retail %x, %d B (%d insns)  similarity %.1f%%' % (nm, len(cb), len(A), addr, len(ret), len(B), 100 * sm.ratio()))
 
 def xt_check():

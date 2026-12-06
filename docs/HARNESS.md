@@ -703,3 +703,26 @@ The June 1999 MSVC debug build's class layouts as Ghidra data types in a COPY of
   names (guesses for retail unless a recon header agrees, gate a); a class whose retail layout differs from June's (gate a disagree
   list) shows wrong names past the first moved member. `this` of a function whose table name has confidence below 70 rests on that
   guess. Other functions see the types only through the callees' signatures.
+
+## The diff tools refined (190th session, 2026-12-06; gates and figures: PROGRESS_LOG 190th, each docstring)
+- `scripts/funcdiff.py`: a fixup is what retail's `.reloc` table says is one (and the object's own fixup records on the compiled side), not a
+  value of 0x400000 or more. A large immediate (a float pushed as a dword, a colour) is compared now. `--json` prints both listings with the
+  normalised text at the three levels (strict, `-s`, `-S`) for other tools. Old tool for a comparison: `git show e6ed40ab:scripts/funcdiff.py`.
+  Known: a final `ret N` loses its last 00 on the compiled side when the sizes differ (§4a).
+- `scripts/draft_classes.py [--functional | --list FILE | --one SRC SYMBOL 0xADDR]` -> `tables/draft_classes.csv`: one class per draft for the
+  WHOLE diff (exact, slot, register swap/local, order, copies, const, structure), distances d0/d1/d2 at the three levels (not monotone; the
+  table sorts by the smallest). Read it before a spelling round: `exact` rows are placed first (`swap_preflight.py`), `slot`/`register`/
+  `order` rows are `functional` candidates at their stop rule, `const` is a wrong number, `structure` is real work. `--functional` re-runs
+  every `tables/functional.csv` row and prints the rows that are no longer register- or slot-only (a lost draft shows as `structure`).
+- `scripts/quirk_triggers.py 0xADDR [SIZE] | --diff OBJ SYMBOL 0xADDR | --range LO HI | --rules | --gate`: the BORLAND_QUIRKS rows whose pattern
+  is in a retail function or in a draft's diff, each with one "try:" line. A hint, never a verdict; no hit does not mean no quirk (27 rules
+  for 25 of the 141 rows). `try_func.py` prints the hits under a DIFF; `make_brief.py` writes them into the brief ("Quirks that apply").
+  A new quirk row gets its rule when its pattern is mechanical: one tuple in `RULES` (listing) or a predicate in `HRULES` (hunk), then `--gate`.
+- `scripts/target_sweep.py [--tier all|second|functional|swapped] [--file SRC]` -> `tables/target_sweep.csv` (only `--tier all` writes it): the
+  call and data targets that the per-function compare masks, against retail's. WRONG = another address than retail's; OK-WITH-UNKNOWN = a
+  name without a known address. Run `--file` on a `functional` or second-tier file before it is recorded. Its two limits are in the docstring.
+- `scripts/probes/rettype_scan.py` -> `tables/rettype_conflicts.csv`: one function declared with two return types (class A1: a swapped file
+  uses one of them, which is then the evidence).
+- `scripts/cpp_permuter.py`: a timed-out candidate is counted and left out; the last line lists what was left out.
+- An extern for a 1999 file-local (static) function in a part gets a name no other file defines (`compareNames_530f68`): the relink binds a
+  shared name to the other file's public, and no pre-check sees it yet (§4a).

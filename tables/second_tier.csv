@@ -35,7 +35,6 @@ addr,size,source,file,symbol
 0x4eac30,356,recon,simGuiShapeView,@SimGui@GuiShapeView@$bctr$qqrv
 0x4fc40c,72,twin,left2,SimCollisionTS3Image::SimCollisionTS3Image
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
-0x519350,645,recon,simGuiHudShields,@SimGui@HudMtrShields@$bctr$qqrv
 0x51a4e8,924,recon,simGuiHudShields,@SimGui@HudMtrShields@makeLabels$qqrff
 0x51aed8,397,recon,simGuiHudAimRet,@SimGui@HudMtrAimReticle@$bctr$qqrv
 0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv

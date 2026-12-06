@@ -8,7 +8,8 @@ With -s or -S the compare is LENIENT (funcdiff: -s ignores stack slots, -S also 
 SAME-SHAPE: the verdict is SLOTS-ONLY or REGISTERS-ONLY with the strict figure (exit 3: record `functional`, do not swap), and a DIFF
 line gives both figures. Judge a round of spellings with the strict form (no flag). Why (2026-11-29): hudChat addLine 0x524ef8 printed
 SAME-SHAPE 100% under -S, was taken for exact and cost four failed checks. Gate (2026-11-30, the draft simGuiHudChat.cpp): addLine prints
-DIFF 94.8% without a flag and REGISTERS-ONLY (strict 94.8%) with -S; onPreRender 0x524c48 prints SAME-SHAPE with and without -S."""
+DIFF 94.8% without a flag and REGISTERS-ONLY (strict 94.8%) with -S; onPreRender 0x524c48 prints SAME-SHAPE with and without -S.
+2026-12-06: under a DIFF the quirks whose trigger fires on the diff are named (scripts/quirk_triggers.py --diff; at most four, each with its "try:" line)."""
 import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
@@ -38,4 +39,9 @@ if same(out):                              # only with -s / -S
     print('%s (%s match; strict %s%%: NOT exact, record `functional`, do not swap)  %s' % (
         'REGISTERS-ONLY' if '-S' in fl else 'SLOTS-ONLY', fl[-1], sim(strict), out[0])); sys.exit(3)
 print('DIFF %s%%' % sim(out) + (' under %s (lenient); strict %s%%' % (fl[-1], sim(strict)) if fl else '')); print('\n'.join(out[:40]))
+try:                                       # 2026-12-06: the quirk rows whose trigger fires on this diff (scripts/quirk_triggers.py; none is fine)
+    q = subprocess.run([ROOT + '/.venv/bin/python', '-I', ROOT + '/scripts/quirk_triggers.py', '--diff', obj, sym, addr] + a[3:4], capture_output=True, text=True, errors='replace', timeout=60).stdout
+    q = [l for l in q.splitlines() if re.match(r'C\d+ \[|    try:', l)]
+    if q: print('quirks that may apply (docs/BORLAND_QUIRKS.md; a hint, not a verdict):\n' + '\n'.join(q[:8]))
+except Exception: pass
 sys.exit(2)

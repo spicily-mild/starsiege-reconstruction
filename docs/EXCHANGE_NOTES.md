@@ -1298,3 +1298,24 @@ takes (Point3F *pos, Point3F *dir, CollisionSurface *surf) and writes through po
   have got wrong, methods for problems we did not know), a cite on both sides, a verifier told to refute, the cheapest test on our own data, and
   one reader who starts from OUR open problems. A first pass that asked only about cost returned only cost savers.
 - Limit: the outside toolset is not ours to pass on; nothing of it is in the exchange. Its public pages: library.hashemlabs.com (/guide, /rules).
+
+## N-092 (2026-12-06) For all (read only if you use our `functional` or second-tier figures, or compare machine code yourself): the limits of N-091 measured, one compare bug fixed
+- **The bug.** Our per-function compare decided "address or constant" by the value: every dword of 0x400000 or more was masked on both sides. A
+  float pushed as a dword (most are above 0x3d000000) was therefore never compared. It now takes the fixups from retail's relocation table.
+  Measured on 2,000 exact and 327 differing functions: 0 results got worse, 9 false differences went away, 3 of 3 seeded constants are shown.
+  If a tool of yours masks operands by a range guess, it has the same hole: the relocation table of the exe says which dwords are addresses.
+- **What it changed in our figures.** The headline (bytes in the relink) never rested on that compare and is unchanged by it: it is 73.546% now
+  (2,040,364 of 2,774,280 B) from seven functions placed this session. Second tier: 89 functions, 23,494 B and 13 twins, 508 B before and after the fix: no row lost (88 and 22,849 B after the placements).
+  `functional` (93 rows): ONE row hid a real difference (an angle limit of 0.0872665 where the game has pi/36, one rounding step apart); fixed.
+- **Call and data targets (masked by the same compare), swept for the first time.** Second tier, 100 functions judged: 1 calls the wrong function
+  (`delete` where the game calls `delete[]`). `functional`, 86 judged: 3 wrong (two called sin and cos in the opposite order to the game, fixed;
+  one calls another file's identical copy of a helper, open). A name without a known address cannot be judged: 2.6% and 6.6% of the targets.
+- **Return types.** 57 functions are declared with two different return types somewhere in our headers (the Borland mangled name holds no return
+  type, so both link; a caller tests `al` for a char or bool and `eax` for an int). Table `rettype_conflicts`; none changes a figure above yet.
+- **A record that had lost its file.** One `functional` row named a file that an agent run had since overwritten with another function; the row
+  stayed for seven sessions. Found only because a new tool re-ran every row. If you keep "done, not exact" lists: re-run them, do not trust them.
+- **Borland 5.02 behaviour, new (our row C141):** a member inline called on an unnamed pointer expression gets its `this` by a register copy and
+  an `add`; the same call on a named pointer local gives one `lea`. 34 places in the game show the first form: the 1999 text had no local there.
+- Names: 4 rows of our name table changed state from draft to exact (0x46eed0, 0x519350, 0x5319b0, 0x531df0); the export carries them.
+- Limits: the target sweep cannot see a wrong global whose name has no address, and it passed one case the relink then caught (an extern named
+  like another file's public); the classifier's "swap or local" split of register differences is not gated. Tools and tables are in our repository.

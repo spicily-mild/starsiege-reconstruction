@@ -179,6 +179,8 @@ import known_elsewhere as _ke
 o += ['', '## Known elsewhere (scripts/known_elsewhere.py: other recon headers and code that already name an address of this range. A stand-in',
       'class or `mADDR` method here is THIS class under a guessed name: reuse its findings and rename it (placeholder_names.csv), never declare it twice)', '```']
 o += _ke.report(lo, hi, own=cls.split('::')[-1], mx=40) + ['```']
+o += ['', '## Quirks that apply (scripts/quirk_triggers.py --range: BORLAND_QUIRKS rows whose instruction pattern is in these functions; a hint for the',
+      'spelling, per function: C-id, where, what to try. No line for a function = no rule fired, not "no quirk")', '```', run('scripts/quirk_triggers.py', '--range', hex(lo), hex(hi)), '```']
 o += ['', '## Ghidra decompilation (retail 1.000, data/ghidra_export_retail)']
 for r in funcs:
     o += ['', '### %s %s (%s B)' % (r['addr'], r['name'] or '?', r['size']), '```c', run('scripts/gfn.py', 'data/ghidra_export_retail', r['addr']), '```']

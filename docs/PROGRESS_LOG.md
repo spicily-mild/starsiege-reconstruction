@@ -7713,3 +7713,72 @@ How the request was read: the leftovers of the two waves. (a) The exact and near
   the corrected register-only line in the two agent-facing files, the tests T2-T6, two cost proposals. Headline at the handoff: 73.334% (2034500 B).
 - Owner's rule of the session (CLAUDE.md "No additions for now", RULES_HISTORY 2026-12-06): a review of outside work asks three things. Exchange N-091.
 - The review's files (zip, both result files, the readers' notes) have a hash-verified copy in `/mnt/c/starsiege_backup/reconstruction/f4d_review_2026-12-06` (20 files); `data/` is in no repository.
+
+## 2026-12-06 (190th): the diff tools refined (owner: "Lets refine our tools then continue"); seven functions into the relink, 73.334% -> 73.546%
+How the owner's line was read: question 12 answered (build both §4a proposals), the tool tests T3-T5 of the 189th review run now, T2 with the
+"continue"; wave 11 (question 14) NOT launched, T6 not built. Mode (said before the run): ONE workflow, 5 sonnet builders (independent tools, each
+its own files and its own gate) and 4 refuting sonnet verifiers; the lead meanwhile on drafts that are in no swaps line. Run `wf_e1086410-725`
+(script `recon/notes/workflow_tools_refine_2026-12-06.js`, journal `recon/notes/tools_refine_2026-12-06_journal.jsonl`, reports
+`recon/notes/reports/tool_*_2026-12-06.md`): 9 agents, 744,134 tokens, 4,648k cost units (`tables/swarm_runs.csv`), no bytes by design.
+What it brought: the five tools below; through them 4,144 B in the relink the same session (0.89 B per 1,000 units, indirect) and four
+records corrected. Every gate below was re-run by the lead after the verifiers' fixes (`work/t190/lead/regen.sh`, figures as printed).
+- **`scripts/funcdiff.py`: fixups are read from retail's `.reloc` table (T5), no longer guessed from the value.** Before, every constant of
+  0x400000 or more was masked as an address on both sides, so two different float immediates compared equal. Gate
+  (`scripts/probes/funcdiff_reloc_gate.py`): 2,000 EXACT rows: 1,991 identical before and after, 9 old false differences now identical, 0 worse;
+  327 DIFF rows: 322 unchanged, 5 up (`mov [global], imm32` was read as a difference), 0 down; blind spot 3 of 3 seeded constants shown; +1.7% time.
+  The verifier's own seeded float (simdebris, one byte) was shown too. New flag `--json` (rows at the three levels; gate: output without the
+  flag unchanged on 20 calls). **The builder's claim "no verdict flips among the functional rows" was wrong for one row** (below, 0x40682c).
+  Known and NOT fixed (§4a): a function ending in `ret N` whose compiled size differs loses the last 00 on the compiled side (0x5a0f18 reads 98.4%).
+- **What the corrected compare found at once.** `sub_40682c` (simCameraOrbit_q3.cpp, a `functional` row, "register choice only"): both pushed
+  angle limits were 0x3db2b8c7 (the literal 0.0872665f) against retail 0x3db2b8c2 at 0x406a03 and 0x406a17 = pi/36, five degrees, to the last
+  bit. Written `(float)(M_PI / 36.0)` (the spelling is a GUESS 0.3; any double expression equal to pi/36 folds to it); REGISTERS-ONLY, strict
+  97.3%, again. Two drafts were exact all along: HudMtrShields::HudMtrShields 0x519350 (648 B) and Snowfall::processArguments 0x54b7c8 (264 B).
+  Second tier after the change: 89 functions 23,494 B and 13 twins 508 B, unchanged (no row lost); 88 and 22,849 B after the placements below.
+- **`scripts/draft_classes.py` (§4a proposal 1) -> `tables/draft_classes.csv`**: classes the WHOLE diff of every draft (exact, slot, register
+  swap/local, order, copies, const, structure) with the distance at the three levels. Gate: `tables/functional.csv`, 66 rows that name
+  register/slot/frame: tool wrong 0 of 66 (limit 5%); `blockers.csv` pick 10 of 12. Default run now: 380 of 401 draft rows classed: exact 7
+  (6,880 B), slot 7 (5,752 B), register 27 (14,460 B), order 33 (15,276 B), copies 17 (6,216 B), const 1 (516 B, the row above before its fix),
+  structure 288 (285,225 B, median distance 19); left out 21 (18 not an existing .cpp, 3 no symbol). Verifier: gate reproduced; the three
+  distances are not monotone (31 of 380 rows): the table sorts by the smallest now; the swap-against-local split of `register` is NOT gated.
+- **`scripts/quirk_triggers.py` (§4a proposal 2)**: 27 rules over the retail listing (16) and over a funcdiff (11) that name the BORLAND_QUIRKS
+  row to read. Gate: every listing rule fires on its row's evidence function (16 of 16); on 20 swapped functions median 0 hits, max 3; hunk
+  rules median 1 per draft, none over 6 of 20; 7 hunk rules have no recall test (C9 and C28 never fired). Hooked in: `try_func.py` prints the
+  hits under a DIFF; `make_brief.py` has a section "Quirks that apply" (`--range LO HI`). The lead added C141 (both kinds) after the run.
+- **`scripts/target_sweep.py` (T4) -> `tables/target_sweep.csv`**: compares every call and data target of a function that is exact outside the
+  relink with retail's (the masked 4 bytes). Truth: 435 swapped functions, 0 wrong, 0 unknown; 3 of 3 seeded wrong targets found. Result:
+  second tier 100 of 102 judged, 1 WRONG (ToolPlugin::FopenOrSave 0x5a36dc: `operator delete` where retail calls `delete[]` 0x44854c);
+  functional 86 judged: Navigator::sub_42af98 and sub_42cb64 called `_sin` then `_cos`, retail `_cos` 0x6ad8b0 first: FIXED in
+  aiManeuver_p44/p45.cpp (strict 98.4% / 98.5% unchanged); HercF9 sub_49d620 calls the Tank file's copy of Axis::get (0x430bd8) where retail
+  calls the Herc file's own 0x49c4c4: open (functional.csv row). Unknown-name share: second tier 2.6%, functional 6.6%. Blind to a wrong global
+  whose name has no known address. **Missed on its first real use** (docstring): an extern named like another file's public (below).
+- **`scripts/probes/rettype_scan.py` (T3) -> `tables/rettype_conflicts.csv`**: 57 functions declared with two return types (the type is in no
+  mangled name: both link; a char/bool caller tests al, an int caller eax). Fixture 6 of 6, 0 of 2 false; 20 of 20 read by hand are real.
+  Header request H-071.
+- **`scripts/cpp_permuter.py`** (the owed §4a fix): a candidate whose bcc32 call times out is counted and left out, the run goes on; the last
+  line says what was left out. Gate `scripts/probes/permuter_timeout_gate.py`: 2 of 2 planted cases. A round over four wave-10 drafts
+  (results in `recon/notes/permuter/`): Herc::reset -S 96.9, readInitialPacket -S 97.8, Sensor sub_54d938 -S 84.8, none exact.
+- **T2 refuted** (`scripts/probes/bitset_hole/struct_first_member.py`, six forms): the dead 0x74 block of simVolumetric is not one large
+  object: Borland puts an aggregate of 0x76 bytes in the low part of the frame, retail's block lies among the small locals. `blockers.csv` row.
+- **New compiler behaviour C141** (BORLAND_QUIRKS): an inline called on an UNNAMED pointer expression forms `this` as `mov rA,rB / add rA,N`
+  where a named pointer local gives `lea`; `getType() & MASK` tests the register copy before the temporary is stored. Found from our own
+  sources (`sources.py flags48` -> `getType()` in simBase.h), which the wave-10 agents had not read. `scripts/probes/gettype_sites.py`: 34
+  retail sites in 29 functions, 13 of them unstarted. With it exact: Herc::sub_49c5b0 0x49c5b0 (636 B, was 93.4%), Tank::sub_432cd8
+  0x432cd8 (380 B), projCollide 0x44bc58 (228 B, was 92.2%); Projectile::kill 0x44998c 83.8% -> 99.3% (order of two rows left: `functional`).
+- **Vehicle::getUpdatePriority 0x46eed0** (476 B, was 96.4%): the Tribes inline `m_distf(a, b)` (Ml/Inc/m_dist.h:68) in place of a hand-written
+  difference and length: retail binds the second argument's reference before it copies the first point.
+- **In the relink** (`ALL CHECKS PASSED`, 1,364 files; 2,034,500 -> 2,040,364 B, 73.546%): the four above (hercf_w15_p2.cpp, tank_p4_0.cpp,
+  projectile_z1.cpp, vehicle_m3a.cpp from 0x46eed0); HostDelegate::buildVehicleButtons 0x5319b0 (new part hostDelegate_x1f.cpp, line
+  `5319b0 6e29d1 DATAEND=6e29e0`) and buildItemButtons 0x531df0 (2,932 B; into hostDelegate_z1.cpp, their literals share the dword at
+  0x6e2a04); the HudMtrShields constructor (simGuiHudShields_p1.cpp from 0x519350). Three relinks failed first, each a lesson: (1) trap 17, the
+  delinked block of buildWeaponButtons lost its data because its literal starts at 0x6e29e3 inside the new part's last dword: `DATAEND` on
+  the earlier part; (2) 24 bytes: the 1999 file-local `compareNames` 0x530f68, declared extern in the new parts, was bound to another
+  file's public `compareNames` 0x4aedb4; preflight and target_sweep both passed it; renamed `compareNames_530f68`; (3) Snowfall: below.
+  The callee 0x4f639c is GuiActiveArray::setNumCols (guiActiveList.h); the stand-in `GuiActiveArray_hd::setMode` does not link.
+- **Out, with a blockers row:** Snowfall::processArguments (264 B): its literal lies at 0x6e6fdc, after the next part's data (the file's
+  strings are pooled at the end of its _DATA): the data-order rule; it needs renderSnow 0x54bf24. ESCSDelegate::sendConnectInfo (exact,
+  1,788 B): unchanged, behind onConnectionAccepted.
+- **Records corrected** (`tables/functional.csv`, 93 rows): 0x40682c, the Navigator pair, 0x49d620 (wrong target), 0x4f3a20 dropped (in the
+  relink since the 183rd), new row Projectile::kill; **0x44c720: the draft had been overwritten** by the 183rd spelling round (hitTarget written
+  over it in projectile_w2.cpp) while the row stayed; restored from recon history as projectile_w2b.cpp, REGISTERS-ONLY strict 88.8% re-run.
+  34 rows are strict exact now (33 PlayerManager functions that wait for the whole file, worded "-S 100%"): left as they are.
+- Header requests H-070 (NavTarget::getType, so the two local views go) and H-071 (the return types). Exchange N-092.

@@ -484,7 +484,7 @@ addr,name,confidence,evidence
 0x477b68,Vehicle::sumComponentMass,20,"draft, not exact recon (recon/program/code/vehicle_p0.cpp); guess from retail use"
 0x474d98,Vehicle::announce,20,"draft, not exact recon (recon/program/code/vehicle_m1.cpp); guess from retail use"
 0x46f0c8,Vehicle::getEyePosition,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
-0x46eed0,Vehicle::getUpdatePriority,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4701c4 by name)"
+0x46eed0,Vehicle::getUpdatePriority,30,"exact recon (recon/program/code/vehicle_m3a.cpp, in the relink 2026-12-06); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4701c4 by name)"
 0x46cd58,Vehicle::sub_46cd58q,30,exact recon (recon/program/code/vehicle_m4.cpp); guess from retail use
 0x467da0,loadVehicleFromMemory,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
 0x467dc8,findFvhObject,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
@@ -846,9 +846,9 @@ addr,name,confidence,evidence
 0x531650,SimGui::HostDelegate::startServer,20,"draft, not exact recon (hostDelegate); guess from retail use"
 0x5318f4,SimGui::HostDelegate::loadMissionList,30,exact recon (hostDelegate); guess from retail use
 0x531998,SimGui::HostDelegate::resetMissionCycling,30,exact recon (hostDelegate); guess from retail use
-0x5319b0,SimGui::HostDelegate::buildVehicleButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x5319b0,SimGui::HostDelegate::buildVehicleButtons,30,"exact recon (recon/program/code/hostDelegate_x1f.cpp, in the relink 2026-12-06); guess from retail use"
 0x531be4,SimGui::HostDelegate::buildWeaponButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
-0x531df0,SimGui::HostDelegate::buildItemButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x531df0,SimGui::HostDelegate::buildItemButtons,30,"exact recon (recon/program/code/hostDelegate_z1.cpp, in the relink 2026-12-06); guess from retail use"
 0x532964,SimGui::HostDelegate::buildTeamButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
 0x532ae4,SimGui::HostDelegate::fillTransportCombo,20,"draft, not exact recon (hostDelegate); guess from retail use"
 0x532c30,SimGui::HostDelegate::setVehicleFilter,30,exact recon (hostDelegate); guess from retail use
@@ -1424,7 +1424,7 @@ addr,name,confidence,evidence
 0x5182c0,SimGui::HudMtrRadar::inspectWrite,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
 0x518310,SimGui::HudMtrRadar::onAdd,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
 0x518650,SimGui::drawTicks,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
-0x519350,SimGui::HudMtrShields::HudMtrShields,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519350,SimGui::HudMtrShields::HudMtrShields,30,"exact recon (recon/program/code/simGuiHudShields_p1.cpp, in the relink 2026-12-06); guess from retail use"
 0x5195d8,SimGui::HudMtrShields::toScreen,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
 0x519704,SimGui::HudMtrShields::makeTri,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
 0x519900,SimGui::HudMtrShields::makeTables,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use

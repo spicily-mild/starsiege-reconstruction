@@ -32,6 +32,11 @@ EulerF ctor written as three field stores) EXACT by fields_ctor, 97.8 -> 100. (R
 calibrate.retail_sizes() took retail extents from the early analysis, which ran into the next function; fixed the same day.) name_cond never moves an expression with a call (side effects); like every pass, apply
 only sensible changes.
 Cost: compile time only (no agent); a 3-round search of one function is 50-200 compiles, several minutes.
+2026-12-06: a candidate whose bcc32 call times out (300 s; it happened beside a full check) is skipped and counted, no longer a
+traceback that ends the run; the last line counts the candidates left out by reason, each round says how many candidates --max cut;
+when the unchanged file fails, the message says which of the three it was, with the compiler's first errors. Gate (one round,
+scripts/probes/permuter_timeout_gate.py): a planted timeout on the 2nd and the 5th compile: the run ends with its `best:` line and
+`bcc32 timeout 2`; a planted timeout on the first compile only: one retry, then the run goes on.
 """
 import os, re, sys, subprocess, itertools, shutil, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/scripts')
@@ -263,18 +268,20 @@ PASSES = [p_split_and, p_join_if, p_swap_cmp, p_not_form, p_swap_decls, p_hoist_
           p_if_switch, p_name_cond, p_split_init, p_ref_local, p_ctor_fields]
 
 # ------------------------------------------------------------------ compile + score
+SKIP = {'bcc32 timeout': 0, 'compile error': 0, 'no symbol': 0}   # candidates left out, by reason (2026-12-06)
 def score(src_text, path, sym, addr, scratch):
     lib = os.path.basename(os.path.dirname(os.path.dirname(path)))
     d = os.path.join(scratch, lib, 'code'); os.makedirs(d, exist_ok=True)
     vp = os.path.join(d, os.path.basename(path)); open(vp, 'w', encoding='latin-1').write(src_text)
     inc = os.path.relpath(os.path.dirname(os.path.abspath(path)), os.path.dirname(d))
-    obj = c.compile_at(vp, os.path.join(scratch, 'out'), c.BASE + ' -I' + inc)
-    if not obj: return None
+    try: obj = c.compile_at(vp, os.path.join(scratch, 'out'), c.BASE + ' -I' + inc)
+    except subprocess.TimeoutExpired: SKIP['bcc32 timeout'] += 1; return None     # was a traceback that ended the whole run (189th)
+    if not obj: SKIP['compile error'] += 1; return None
     out = []
     for f in ([], ['-S']):
         r = subprocess.run([ROOT + '/.venv/bin/python', '-I', ROOT + '/scripts/funcdiff.py', obj, sym, addr] + f, capture_output=True, text=True).stdout
         m = re.search(r'compiled (\d+) B.*?retail \S+, (\d+) B.*?similarity ([\d.]+)%', r)
-        if not m: return None
+        if not m: SKIP['no symbol'] += 1; return None
         out.append((int(m.group(1)), int(m.group(2)), float(m.group(3)), 'identical after normalisation' in r))
     (cs, rs, raw, _), (_, _, ss, ident) = out
     exact = raw == 100.0 and cs == rs
@@ -293,7 +300,14 @@ def main():
     log = open(os.path.join(outd, 'log.txt'), 'w')
     def say(s): print(s, flush=True); log.write(s + '\n'); log.flush()
     base = score(src, path, sym, addr, scratch)
-    if base is None: sys.exit('the unchanged file does not compile or funcdiff finds no symbol')
+    if base is None and SKIP['bcc32 timeout']:
+        say('the unchanged file: bcc32 timed out (another build beside this one?); one more try'); SKIP['bcc32 timeout'] = 0
+        base = score(src, path, sym, addr, scratch)
+    if base is None:                         # say WHICH of the three it was, with the compiler's first errors (2026-12-06)
+        why = [k for k, v in SKIP.items() if v] or ['?']
+        lg = os.path.join(scratch, 'out', os.path.basename(path).rsplit('.', 1)[0] + '.log')
+        err = [l for l in (open(lg, errors='replace').read().splitlines() if os.path.exists(lg) else []) if re.search(r'Error|Fatal', l)][:5]
+        sys.exit('the unchanged file: %s (was it edited while this ran? symbol %r)\n%s' % (why[0], sym, '\n'.join(err)))
     say('start %s: exact %s, same size %s, -S %.1f%%, raw %.1f%%' % (tag, *base))
     front = [(base, src[b0:b1], [])]; seen = {hashlib.md5(src[b0:b1].encode('latin-1')).hexdigest()}; best = front[0]
     for rnd in range(depth):
@@ -305,7 +319,8 @@ def main():
                     if h in seen: continue
                     seen.add(h); cands.append((name, nb, hist))
         say('round %d: %d candidates' % (rnd + 1, len(cands)))
-        scored = []
+        scored = []; sk0 = sum(SKIP.values())
+        if len(cands) > mx: say('  not compiled this round (over --max %d): %d candidates' % (mx, len(cands) - mx))
         for name, nb, hist in cands[:mx]:
             s = score(src[:b0] + nb + src[b1:], path, sym, addr, scratch)
             if s is None: continue
@@ -314,10 +329,12 @@ def main():
                 best = scored[-1]; say('  better: %s  exact %s same size %s -S %.1f raw %.1f' % ('+'.join(hist + [name]), *s))
                 open(os.path.join(outd, 'best.cpp.txt'), 'w', encoding='latin-1').write(nb)
             if s[0]: break
+        if sum(SKIP.values()) > sk0: say('  left out this round: %d (totals: %s)' % (sum(SKIP.values()) - sk0, ', '.join('%s %d' % kv for kv in SKIP.items() if kv[1])))
         if best[0][0]: say('EXACT after %s' % '+'.join(best[2])); break
         scored.sort(key=lambda x: x[0], reverse=True)
         front = scored[:beam] or front
     say('best: %s -> exact %s same size %s -S %.1f raw %.1f (start -S %.1f raw %.1f); body in %s' % (
         '+'.join(best[2]) or '(none)', *best[0], base[2], base[3], os.path.join(outd, 'best.cpp.txt') if best[2] else '-'))
+    say('candidates left out: %s' % (', '.join('%s %d' % kv for kv in SKIP.items()) ))
 
 if __name__ == '__main__': main()
