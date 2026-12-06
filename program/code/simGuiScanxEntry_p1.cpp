@@ -1,6 +1,7 @@
-// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiScanxEntry, part 1 of simGuiScanxEntry.cpp: retail 0x5012e4-0x501638 (setEntry .. drawIcon, 9 functions; no literals).
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiScanxEntry, part 1 of simGuiScanxEntry.cpp: retail 0x5012e4-0x5016ed (setEntry .. drawIcon, 9 functions; no literals).
 // File bounds and layout: simGuiScanxEntry.cpp, guiScanxEntry_p.h.
 #include "guiScanxEntry_p.h"
+extern void makeFileName(int id, char *out);  // 0x553650 (SaveGame_p1.cpp)
 
 namespace SimGui
 {
@@ -106,6 +107,18 @@ void GuiScanxEntry::drawIcon(GFXSurface *sfc, Point2I &offset)
       Point2I pt(offset.x + inset.x, offset.y + inset.y);
       sfc->drawBitmap2d(icon, &pt, GFX_FLIP_NONE);
    }
+}
+
+// 0x501638: 186th round: strict 100.0% SAME-SHAPE in the whole file (was 30.9%): the Point2I constructor with both coordinates and the early return, as GuiEncyEntry::drawTitle
+void GuiScanxEntry::drawTitle(GFXSurface *sfc, Point2I &offset)
+{
+   if (!(bool) font)
+      return;
+   Point2I pt(offset.x + inset.x + inset.x + 0x32, offset.y + inset.y);
+   pt.y -= font->getHeight() - font->fi.baseline + textDelta;
+   char buf[32];
+   makeFileName(scanId, buf);
+   sfc->drawText_p(font, &pt, buf);
 }
 
 };

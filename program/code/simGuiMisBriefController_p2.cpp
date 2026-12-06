@@ -1,4 +1,4 @@
-// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiMisBriefController, part 2 of simGuiMisBriefController.cpp: retail 0x4fdc0c-0x4fdd6f (cut by tools_misbriefcont/mkparts.py).
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiMisBriefController, part 2 of simGuiMisBriefController.cpp: retail 0x4fdc0c-0x4fde77 (cut by tools_misbriefcont/mkparts.py).
 // Bounds, layout and names: simGuiMisBriefController.cpp, guiMisBriefController_p.h.
 #include <string.h>
 #include <stdio.h>
@@ -48,6 +48,38 @@ void GuiMisBriefController::showObjective(int index)
       bmp->setBitmap(name);
       bmp->setVisible(true);
    }
+}
+
+// 0x4fdd70 (slot 51, the Responder's onMessage)
+// 186th round: 81.8% -> SAME-SHAPE. The cast result in a named local per case keeps `sender` out of a register (3 uses of sender as a bare
+// candidate won edi); retail keeps it in edx.
+DWORD GuiMisBriefController::onMessage(SimObject *sender, DWORD msg)
+{
+   switch (msg)
+   {
+      case 0x22eff:
+         shellMusicDuck(false);
+         break;
+      case 0x1fd5f:
+         startBriefing();
+         break;
+      case 0x1fd6a:
+         stopBriefing();
+         break;
+      case 0x22f03:
+         { GuiTextWrap *w = dynamic_cast<GuiTextWrap *>(sender); showObjective(w->value); }
+         break;
+      case 0x22f0a:
+         { GuiButton *b = dynamic_cast<GuiButton *>(sender); selectDropPoint(b->value); }
+         break;
+      case 0x22f0c:
+         { GuiTextWrap *w = dynamic_cast<GuiTextWrap *>(sender); focusDropPoint(w->value); }
+         break;
+      case 0x186b8:
+         Responder::onMessage(sender, msg);
+         break;
+   }
+   return msg;
 }
 
 }

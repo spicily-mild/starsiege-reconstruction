@@ -31,7 +31,7 @@ static int sortKeyNow = 0;
 static bool sortIncNow = true;
 static SimManager *sortManager = 0;
 
-// 0x4e43a4 (DIFF, stop rule: 98.0% under funcdiff -s, 345 B vs 348 B: retail reloads b->team (`mov cl,[edi+0x17]`) before the team compare `cmp al,cl / setb`, mine reuses dl; the tie test in either operand order, if/else and bool spellings, a BYTE temp, `b->team > a->team` and the permuter (timed out at 600 s) did not move it; the `add eax,-2` vs `sub eax,2` of the final step went away with `r += -2`): qsort comparator over PlayerInfo rows (GUESS 0.3); the sort column 0 = name, 1 = team, 2 = vehicle name; ties fall through to the name
+// 186th round: 98.0% strict, unchanged; ~25 more spellings (operand swaps, != with the tie block second gives the reload but 348 B in the wrong block order at 97.7%, BYTE temps, reference, casts, ternary, break forms) did not reach it. 0x4e43a4 (DIFF, stop rule: 98.0% under funcdiff -s, 345 B vs 348 B: retail reloads b->team (`mov cl,[edi+0x17]`) before the team compare `cmp al,cl / setb`, mine reuses dl; the tie test in either operand order, if/else and bool spellings, a BYTE temp, `b->team > a->team` and the permuter (timed out at 600 s) did not move it; the `add eax,-2` vs `sub eax,2` of the final step went away with `r += -2`): qsort comparator over PlayerInfo rows (GUESS 0.3); the sort column 0 = name, 1 = team, 2 = vehicle name; ties fall through to the name
 int _USERENTRY comparePlayers(const void *pa, const void *pb)
 {
    const PlayerInfo *a = (const PlayerInfo *) pa;

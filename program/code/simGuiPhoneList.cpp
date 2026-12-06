@@ -187,7 +187,7 @@ void GuiPhoneList::addEntry(const char *name, const char *address)
    sort();
 }
 
-// 0x4e6cf4 (GUESS 0.3)
+// 0x4e6cf4 (GUESS 0.3). 186th round: strict SAME-SHAPE 100% but 208 vs 200 B (first inline-strcmp jne threaded to the loop increment; retail jumps to the 2nd jne). Tried: return/break/continue, else-form, while, do-while, ++i, ==0, int/bool temp, swapped operands, index=size: none moves it.
 void GuiPhoneList::removeEntry(const char *address)
 {
    for (int i = 0; i < entries.size(); i++)
@@ -202,7 +202,7 @@ void GuiPhoneList::removeEntry(const char *address)
          delete entries[i].address;
          entries.erase(i);
          sort();
-         break;
+         return;
       }
    }
 }

@@ -95,6 +95,9 @@ void HudMtrAimReticle::hudSlot65(int a)
 }
 
 // 0x51b0e0 (slot 30)
+// 186th round: strict 59.9% -> 63.5% (the cast result kept as one pointer tested after the store; locals in the retail order c, lead, locked; the
+// vehicle's +0x604 read before the offset additions). Left: retail keeps that pointer in eax (no spill), the Obj604 local costs a store; tried
+// if-scoped, register, c += offset. Stuck on t (register-allocation).
 void HudMtrAimReticle::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
 {
    if (hudSlot77())
@@ -107,9 +110,9 @@ void HudMtrAimReticle::onRender(GFXSurface *sfc, Point2I offset, const Box2I &up
    if (!mtrFlag1e8 || !target || !extent.x || !extent.y)
       return;
    HudManager *hm = dynamic_cast<HudManager *>(manager->findObject(0x28b));
-   if (!hm)
-      return;
    AimTSView *ts = reinterpret_cast<AimTSView *>(hm);
+   if (!ts)
+      return;
    TS::Camera *cam = ts->camera;
    TMat3F ident(true);
    cam->lock();
@@ -124,13 +127,13 @@ void HudMtrAimReticle::onRender(GFXSurface *sfc, Point2I offset, const Box2I &up
    sfc->setTransparency(0);
    sfc->setConstantAlpha(0.7f);
    AimQuery495 q;
-   bool locked = false;
    Point2I lead;
+   bool locked = false;
+   Obj604 *t = vehicle()->unk604;
    c.x += offset.x;
    c.y += offset.y;
    lead.x += offset.x;
    lead.y += offset.y;
-   Obj604 *t = vehicle()->unk604;
    if (t)
    {
       bool have = false;
@@ -230,6 +233,7 @@ bool HudMtrAimReticle::onScreen(const Point2F *p)
    return true;
 }
 
+// 186th round: strict 53.5%, unchanged (vehicle() instead of the v local: 54.5% but the frame moves away from retail; retail keeps w in edi, cam in memory).
 // 0x51b85c (GUESS 0.2: the lead marker: where the current weapon's projectile meets the target)
 bool HudMtrAimReticle::drawLead(GFXSurface *sfc, TS::Camera *cam, TS::PointArray *pa, Point3F *world, Point3F *pos, Point2I *out)
 {
@@ -936,6 +940,7 @@ bool HudMtrAimReticle::drawBox(GFXSurface *sfc, TS::Camera *cam, TS::Transformed
    return drew;
 }
 
+// 186th round: strict 63.3%, unchanged (tried no name temp: 54.5%; the ResHolder form of SimResource::get: same). Left: retail has rm at [esp+4] and the load result in esi.
 // 0x51f69c (GUESS 0.2: loads the two bitmap arrays of one size mode)
 void HudMtrAimReticle::loadMode(int m)
 {

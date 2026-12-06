@@ -77,15 +77,17 @@ void GuiFireChainController::onDeleteNotify(SimObject *obj)
    Parent::onDeleteNotify(obj);
 }
 
+// 186th round: strict 75.6% -> 79.2% (same size 376 B; -s same shape; left: this in ebx not edi, loop regs rotated).
 // 0x4fc5fc (GUESS name): show the check boxes of a vehicle's mounts, ticked from its fire groups
 void GuiFireChainController::setVehicle(SimObject *obj)
 {
    if (polledSet)
       clearNotify(polledSet);
-   polledSet = obj;
-   if (obj)
+   SimObject *o = obj;
+   polledSet = o;
+   if (o)
    {
-      deleteNotify(obj);
+      deleteNotify(o);
       WeaponArray *w = ((FireChainVehicle *) polledSet)->weapons;
       if (w)
       {
@@ -99,7 +101,7 @@ void GuiFireChainController::setVehicle(SimObject *obj)
             if (button)
             {
                button->setVisible(i < limit && cur != 0);
-               if (button->flags.test(Visible))
+               if (button->isVisible())
                {
                   button->checked = w->getGroup(i % 3)->isMember(group);
                   button->setUpdate();
@@ -117,6 +119,7 @@ void GuiFireChainController::setVehicle(SimObject *obj)
    }
 }
 
+// 186th round: strict 87.5% -> 91.7% (button && button->isVisible() in one test; -S left: this/tag registers swapped).
 // 0x4fc774 (GUESS name): store the check boxes back into the vehicle's fire groups
 void GuiFireChainController::applyGroups()
 {
@@ -130,12 +133,8 @@ void GuiFireChainController::applyGroups()
          for (int i = 0; i < 0x12; i++)
          {
             GuiButton *button = dynamic_cast<GuiButton *>(findControlWithTag(tag));
-            if (button)
-            {
-               bool vis = button->flags.test(Visible);
-               if (vis)
-                  w->getGroup(i % 3)->setMember(group, button->checked);
-            }
+            if (button && button->isVisible())
+               w->getGroup(i % 3)->setMember(group, button->checked);
             if (i % 3 == 2)
                group++;
             tag++;
@@ -144,6 +143,7 @@ void GuiFireChainController::applyGroups()
    }
 }
 
+// 186th round: strict 43.0% unchanged (-S 84.7%: this lives on the stack in retail, locals differ); not worked further.
 // 0x4fc83c (slot 30): the grid lines, the titles and one row of text per mount
 void GuiFireChainController::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
 {

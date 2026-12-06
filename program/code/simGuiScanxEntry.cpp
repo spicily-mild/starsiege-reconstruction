@@ -118,20 +118,7 @@ void GuiScanxEntry::drawIcon(GFXSurface *sfc, Point2I &offset)
    }
 }
 
-// 0x501638
-void GuiScanxEntry::drawTitle(GFXSurface *sfc, Point2I &offset)
-{
-   if ((bool) font)
-   {
-      Point2I pt;
-      pt.x = offset.x + inset.x + inset.x + 0x32;
-      pt.y = offset.y + inset.y;
-      pt.y -= font->getHeight() - font->fi.baseline + textDelta;
-      char buf[32];
-      makeFileName(scanId, buf);
-      sfc->drawText_p(font, &pt, buf);
-   }
-}
+// 0x501638 drawTitle: exact since 2026-12-05 (186th swarm agent scanx), moved to simGuiScanxEntry_p1.cpp
 
 // 0x5016f0
 void GuiScanxEntry::drawLines(GFXSurface *sfc, Point2I &offset)
@@ -154,6 +141,7 @@ void GuiScanxEntry::drawLines(GFXSurface *sfc, Point2I &offset)
    }
 }
 
+// 186th round: strict 89.7% (729 vs 725 B; was 4.8%, 696 B). p2-p4 by fields as GuiEncyEntry::drawFrame; left/right by fields (71%) or a swapped addend (same) tried; retail has no ebp (reloads frame per coordinate).
 // 0x501814: the frame while pressed (four flipped corner bitmaps and four edges, as GuiScanXList::drawSelection)
 void GuiScanxEntry::drawFrame(GFXSurface *sfc, Point2I &offset)
 {
@@ -161,11 +149,17 @@ void GuiScanxEntry::drawFrame(GFXSurface *sfc, Point2I &offset)
    {
       RectI r(offset.x + frameInset.x, offset.y + frameInset.y, offset.x + extent.x - frameInset.x, offset.y + extent.y - frameInset.y);
       sfc->drawBitmap2d(frame, &r.upperL, GFX_FLIP_NONE);
-      Point2I p2(r.upperL.x, r.lowerR.y - frame->height);
+      Point2I p2;
+      p2.x = r.upperL.x;
+      p2.y = r.lowerR.y - frame->height;
       sfc->drawBitmap2d(frame, &p2, GFX_FLIP_Y);
-      Point2I p3(r.lowerR.x - frame->width, r.upperL.y);
+      Point2I p3;
+      p3.x = r.lowerR.x - frame->width;
+      p3.y = r.upperL.y;
       sfc->drawBitmap2d(frame, &p3, GFX_FLIP_X);
-      Point2I p4(r.lowerR.x - frame->width, r.lowerR.y - frame->height);
+      Point2I p4;
+      p4.x = r.lowerR.x - frame->width;
+      p4.y = r.lowerR.y - frame->height;
       sfc->drawBitmap2d(frame, &p4, GFX_FLIP_XY);
       RectI left(r.upperL.x, frame->height + r.upperL.y, r.upperL.x + 1, r.lowerR.y - frame->height);
       sfc->drawRect2d(&left, 0xec);

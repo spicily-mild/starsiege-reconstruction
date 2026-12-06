@@ -104,6 +104,7 @@ Obj9c4 *Vehicle::loadAIData()
    return obj9c4;
 }
 
+// 186th round: strict DIFF 98.3%; C137-style block-local pointers (unk604, flags5d8, aiTimer, event order) 94.7-98.0%, none moved it; stop rule.
 // 0x47b56c (GUESS name Vehicle::aiTick): the per-step AI of a server-side AI vehicle (called from Tank/Herc::tick with the step time): a target that is not a
 // player is dropped, the reaction timers run, and every elapsed one calls its AI step; plus the voice lines when there is (not) a target for a while
 void Vehicle::aiTick(float dt)

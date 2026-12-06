@@ -28,15 +28,19 @@ GuiAddrList::GuiAddrList()
 }
 
 // 0x4e3c14 (slot 44)
+// 186th round: strict 86.4% -> 90.9% (cellHeight += form; the retail add ecx,4 / add ecx,ecx / add ecx,6 chain stays on a register, ours goes through memory: 74 B vs 66 B). Tried 10 spellings of (h+4)*2+6.
 void GuiAddrList::onWake()
 {
    if (bool(hFont))
    {
-      int a = hFont->getHeight() + 4;
-      cellHeight = a + a + 6;
+      cellHeight = hFont->getHeight() + 4;
+      cellHeight += cellHeight;
+      cellHeight += 6;
    }
 }
 
+// 186th round: strict 76.5% -> 98.0% (pt.set(...) and pt = cur; pt.x += bmp width + 3; pt.y -= 1; lineB.set(fMax.x-1, pt.y) moved it; 844 B vs 846 B).
+// Left: retail's bool(hBmpRow) test goes through lea eax,[ebx+0x304] and loads [eax] twice (ours caches the handle in edx); ~10 spellings (ref, pointer, const, T* cast, early return) did not move it.
 // 0x4e3c58 (slot 30): like GuiTextList::onRender, with the name above the address and a bitmap frame
 void GuiAddrList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
 {
@@ -61,8 +65,7 @@ void GuiAddrList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateR
 
       for (int row = firstRow; row <= lastRow; row ++)
       {
-         pt.x = cur.x + 13;
-         pt.y = cur.y + textVPosDelta + 4;
+         pt.set(cur.x + 13, cur.y + textVPosDelta + 4);
          if (row == selectedRow && this == root->getFirstResponder())
          {
             if (bool(hFontHL) && textList[row].text)
@@ -90,14 +93,12 @@ void GuiAddrList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateR
             sfc->drawBitmap2d(hBmpRow, &pt);
          }
          cur.y += cellHeight;
-         pt.x = cur.x + hBmpRow->width + 3;
-         lineB.y = cur.y - 1;
-         lineB.x = updateRect.fMax.x - 1;
-         if (lineB.y < updateRect.fMax.y)
-         {
-            pt.y = lineB.y;
+         pt = cur;
+         pt.x += hBmpRow->width + 3;
+         pt.y -= 1;
+         lineB.set(updateRect.fMax.x - 1, pt.y);
+         if (pt.y < updateRect.fMax.y)
             sfc->drawLine2d(&pt, &lineB, 0xf0);
-         }
       }
    }
    }
@@ -122,6 +123,7 @@ void GuiAddrList::setBitmapArray(int tag)
    }
 }
 
+// 186th round: strict 88.1% unchanged (8 spellings of the copy/store); left: retail has address in edi and name in ebp (ours swapped) and an xor eax,eax before pop ecx.
 // 0x4e4070: add an address under its name unless the same address is listed with the same name
 void GuiAddrList::addAddress(const char *name, const char *address)
 {
@@ -134,7 +136,7 @@ void GuiAddrList::addAddress(const char *name, const char *address)
       {
          char *copy = new char[strlen(name) + 1];
          strcpy(copy, name);
-         textList[getNumEntries() - 1].data = copy;
+         textList[getNumEntries() - 1].data = (void *)copy;
       }
    }
 }

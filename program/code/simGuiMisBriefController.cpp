@@ -19,6 +19,10 @@
 namespace SimGui
 {
 
+// local workaround (header request: ActiveCtrl +0x1b8 is a DWORD, the action's message tag (guiSlider_p.h calls it message; guiActionList.h 0x84/0x1b8);
+// not Control::tag at +0x84, and TagAccess::set of guiMisBriefController_p.h compiles to a member pointer in a global): retail stores it with one `mov [obj+0x1b8], imm`
+#define TAGSET(c, t) (*(DWORD *) ((char *) (c) + 0x1b8) = (t))
+
 // 0x4fce94
 GuiMisBriefController::GuiMisBriefController()
 {
@@ -123,6 +127,10 @@ void GuiMisBriefController::fillTexts()
    }
 }
 
+// 186th round: strict 60.4% -> 68.1% (2024 B retail, 1992 B compiled; frame 0x70 now equal). Moved it: Point2I::set(x, y) for position/extent (retail's
+// pointer + temp stores), one `mov [obj+0x1b8], imm` for the tag (TAGSET), resize(Point2I(..), Point2I(..)) temporaries. Left: `this` kept in esi, list in ebp (ours
+// spills this, leaves ebp unused), the inlined getMinYExtent's `lines` temp ([esp+0x1c]) in the first expansion. Variants tried without effect: row/head at function
+// scope, first/list declaration order.
 // 0x4fd294: the rows of the active objectives (primary, then secondary) and the drop point buttons
 void GuiMisBriefController::buildLists()
 {
@@ -153,7 +161,7 @@ void GuiMisBriefController::buildLists()
             row->position.x = 6;
             row->extent.x = list->extent.x - 8;
             row->value = i + 1;
-            TagAccess::set(row, 0x22f03);
+            TAGSET(row, 0x22f03);
             row->setFont(0x251df);
             row->setText(primaryObjectives[i]->longTxt);
             row->extent.y = row->getMinYExtent();
@@ -183,7 +191,7 @@ void GuiMisBriefController::buildLists()
             row->position.x = 6;
             row->extent.x = list->extent.x - 8;
             row->value = -(j + 1);
-            TagAccess::set(row, 0x22f03);
+            TAGSET(row, 0x22f03);
             row->setFont(0x251df);
             row->setText(secondaryObjectives[j]->longTxt);
             row->extent.y = row->getMinYExtent();
@@ -198,8 +206,7 @@ void GuiMisBriefController::buildLists()
          Control *panel = new Control;
          manager->addObject(panel);
          panel->setTag(0x22f0d);
-         panel->position.x = list->position.x;
-         panel->position.y = pane->extent.y;
+         panel->position.set(list->position.x, pane->extent.y);
          panel->extent.x = list->extent.x;
          pane->addObject(panel);
          SimpleText *label = new SimpleText;
@@ -207,10 +214,8 @@ void GuiMisBriefController::buildLists()
          panel->addObject(label);
          label->setFont(0x251e0);
          label->setText(SimTagDictionary::getString(0x1fe7c));
-         label->position.x = 0;
-         label->position.y = 0;
-         label->extent.x = panel->extent.x;
-         label->extent.y = 0x12;
+         label->position.set(0, 0);
+         label->extent.set(panel->extent.x, 0x12);
          int y = label->extent.y + 5;
          for (int k = 0; k < dropPoints.size(); k++)
          {
@@ -220,21 +225,18 @@ void GuiMisBriefController::buildLists()
             button->setStyle(4);
             button->setText("");
             button->flag418 = true;
-            TagAccess::set(button, 0x22f0a);
+            TAGSET(button, 0x22f0a);
             button->value = k;
-            Point2I bpos(10, y + 5);
-            Point2I bext(0x14, 0xf);
-            button->resize(bpos, bext);
+            button->resize(Point2I(10, y + 5), Point2I(0x14, 0xf));
             GuiTextWrap *desc = new GuiTextWrap;
             manager->addObject(desc);
             panel->addObject(desc);
-            desc->position.x = 0x1e;
-            desc->position.y = y;
+            desc->position.set(0x1e, y);
             desc->textVPosDelta = 5;
             desc->extent.x = panel->extent.x - 0x1e;
             desc->flag214 = true;
             desc->active = false;
-            TagAccess::set(desc, 0x22f0c);
+            TAGSET(desc, 0x22f0c);
             desc->value = k;
             desc->setFont(0x251df);
             desc->setText(dropPoints[k]->desc);
@@ -332,35 +334,7 @@ void GuiMisBriefController::showObjective(int index)
    }
 }
 
-// 0x4fdd70 (slot 51, the Responder's onMessage)
-DWORD GuiMisBriefController::onMessage(SimObject *sender, DWORD msg)
-{
-   switch (msg)
-   {
-      case 0x22eff:
-         shellMusicDuck(false);
-         break;
-      case 0x1fd5f:
-         startBriefing();
-         break;
-      case 0x1fd6a:
-         stopBriefing();
-         break;
-      case 0x22f03:
-         showObjective(dynamic_cast<GuiTextWrap *>(sender)->value);
-         break;
-      case 0x22f0a:
-         selectDropPoint(dynamic_cast<GuiButton *>(sender)->value);
-         break;
-      case 0x22f0c:
-         focusDropPoint(dynamic_cast<GuiTextWrap *>(sender)->value);
-         break;
-      case 0x186b8:
-         Responder::onMessage(sender, msg);
-         break;
-   }
-   return msg;
-}
+// 0x4fdd70 onMessage: exact since 2026-12-05 (186th swarm agent misbrief: cast result in a named local per case), moved to simGuiMisBriefController_p2.cpp
 
 // 0x4fde78: remember the chosen drop point for the script ($Client::DropPoint, its name in $Client::DropPointName)
 void GuiMisBriefController::selectDropPoint(int index)
