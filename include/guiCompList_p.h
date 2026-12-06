@@ -5,7 +5,7 @@
 // Responder vtable 0x6d8a1c at +0x6c). EVERY member and function name below is a GUESS (0.3) unless a string or the scripts name it.
 // Layout (constructor 0x4e80bc, buildComponentList 0x4e83ac, the stock functions 0x4e8698.., the Component constructor inlined at 0x4e87c8):
 //   +0x2e0,+0x2e4 cellSize 30,30 (GuiCellList)   +0x1b0 onSelectedCursorTag 0x224d6 (as GuiBmpList)
-//   +0x2f4 mountedId     the id of the part now mounted (stock functions add 1 for it; buildComponentList's fifth argument)
+//   +0x2f4 mountedId     the id of the part now mounted (stock functions add 1 for it; buildComponentList's third argument, retail [ebp+0xc] at 0x4e83d9; H-030: the declared names agree with retail, the 4th argument [ebp+8] is stored at +0x2fc = mount)
 //   +0x2f8 kind          0..7 a component slot (index in the vehicle's list718), 8..13 a weapon slot, 14 skin list; ctor 8
 //   +0x2fc MountInfo *   the weapon mount of a weapon slot (+4 level, +8 type, +0x58 default weapon id)
 //   +0x300 techLevel     the tech level limit (0 = no limit)
@@ -107,6 +107,7 @@ public:
    int buildSkinList();                                                // 0x4e87c8
    void addCell(int id);                                               // 0x4e8c84
    int getSelectedId();                                                // 0x4e9350
+   virtual void setSelected(Int32 index);                              // slot 66, 0x4e9b0c (H-056: GuiCellList::setSelected override, calls 0x4e7198 first; vtable 0x6d8900)
    virtual void onRenderCell(GFXSurface *sfc, Int32 index, Point2I offset);   // slot 67, 0x4e9374
    DECLARE_PERSISTENT(GuiCompList);
    void inspectRead(Inspect *insp);                                    // 0x4e9aac

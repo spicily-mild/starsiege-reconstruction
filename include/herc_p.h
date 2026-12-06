@@ -151,13 +151,36 @@ struct AimData
 struct HercImage
 {
    HercImage();                          // 0x481f34
-   char   pad00[0x58];
+   // H-040 (2026-12-05): the members the render query Herc::onSimRenderQueryImage 0x49be28 writes, from sx_herc's herc_sx1.cpp (HercImageV, retail offsets;
+   // sources.py HercImage: recon only, no Tribes/fork/debug name). Likely a ShadowRenderImage-like object (GUESS). Names GUESSES 0.2-0.3; was pad00[0x58] ... pad238[0x2e4 - 0x238].
+   char   pad00[4];
+   int    itype;                         // +4
+   float  sortValue;                     // +8
+   char   padc[4];
+   float  hazeValue;                     // +0x10 (container vfunc 0xa0 on getContainer())
+   char   pad14[8];
+   int    f1c;                           // +0x1c
+   char   pad20[0x58 - 0x20];
    TMat3F xform;                         // +0x58
-   char   pad8c[0x224 - 0x8c];
+   char   pad8c[4];
+   int    f90;                           // +0x90
+   char   f94;                           // +0x94
+   char   pad95[0x208 - 0x95];
+   Point3F lightDir;                     // +0x208 (SimPlanet shadow direction)
+   char   pad214[8];
+   void  *root;                          // +0x21c (SimContainer *, findObject id 7)
+   int    f220;                          // +0x220
    char   flag224;                       // +0x224 (GUESS 0.2)
-   char   pad225[0x234 - 0x225];
+   char   pad225[3];
+   int    f228, f22c;                    // +0x228/+0x22c (copies of the globals 0x6c5b08 / 0x6c5b0c)
+   char   pad230[4];
    ESShapeInstance *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
-   char   pad238[0x2e4 - 0x238];
+   char   castShadow;                    // +0x238
+   char   pad239[0x294 - 0x239];
+   void  *obj294;                        // +0x294 (manager vfunc 0x68(2) -> +0x60)
+   Point3F f298, f2a4, f2b0;             // +0x298.. (two points, the first copied from Herc +0x70 when the byte 0x6c7d70 is set; +0x2b0 def->pos48)
+   float  f2bc;                          // +0x2bc (def->unk54)
+   char   pad2c0[0x2e4 - 0x2c0];
 };
 
 struct RecordHost;
@@ -389,7 +412,8 @@ public:
    float  prevStep;                      // +0xcbc
    char   padcc0[0xcc4 - 0xcc0];
    int    unkCc4;                        // +0xcc4
-   char   padcc8[0xccc - 0xcc8];
+   bool   unkCc8;                        // +0xcc8 (H-040: GUESS 0.3, set around stepIfDue by the render query 0x49be28)
+   char   padcc9[0xccc - 0xcc9];
    float  unkCcc;                        // +0xccc
    char   padcd0[0xcd4 - 0xcd0];
    float  unkCd4;                        // +0xcd4 (GUESS 0.3: the throttle-like value quantised by sub_4a3534)

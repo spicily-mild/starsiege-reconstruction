@@ -113,6 +113,7 @@ struct Axis
    float  scale;                         // +0x48 (GUESS 0.2: the gain the controls multiply the value with)
    void   clear();                       // 0x430bd0 (GUESS 0.3: value = 0)
    void   sub_4843b0();                  // 0x4843b0 (vehicle-p3 GUESS 0.2)
+   void   sub_4843b0(float target, float rate);   // 0x4843b0 (H-057: the swapped taggedClassESDestroyEvent.cpp defines CamAxis::sub_4843b0(float, float); retail callers push two floats, e.g. 0x4770ad; the no-arg line above is kept for vehicle_w8_p2.cpp)
    float  get();                         // 0x430bd8 (GUESS 0.3: updates from the device (0x484010), returns value)
    float  sub_466f3c();                  // 0x466f3c (veh5 GUESS 0.2: the value of the axis as the packet writer reads it)
 };
@@ -257,6 +258,10 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
 #include "targetEntry.h"
 class ESShapeInstance;
 struct DamageShapeOwner;   // esDamage.h
+struct DamageHit;   // esDamage.h (H-037)
+class CMDConsole;
+class SimManager;
+struct ShieldHit;   // shieldState.h (H-037)
 struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of the damage lists of Obj234 (+4: the part code: < 0x33 vehicle parts, 0x38..0x3f weapon mounts, 0x43 ...)
 // The vehicle files' view of the embedded damage object at Vehicle +0x234 (was struct Obj234): Damage and its subclass ESDamage, whose
 // full declarations are recon/include/esDamage.h (class run sstimer, 2026-11-22; names there are guesses). Members keep the class that
@@ -265,7 +270,14 @@ struct Damage { struct Component { char pad00[0x18]; float maxHealth; float heal
       vehicle subsystems read: the `extra` of initComponentState and ProbeA::r14 are this, +0x18 / +0x1c / +0x20, headers 2026-11-29) */ char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58];
    char hasPart(int a); bool adjustAll(bool flag, float amount); /* 0x462e44 (esDamage.h name and signature; was char sub_462e44(int a, float v), stand-in, 2026-12-04) */ float getHealthFraction(int a); void removePart(int a);
    int sub_463538(int a, int b, const char *label, float f8, float health, int tag); /* 0x463538 addPart (esDamage.h addPart(id, kind, field8, armorOf, health, tag); 4 stack arguments: retail mountComponent 0x478128 pushes longNameTag, damage, the slot's +8, then the componentTypeLabel result; headers H-003 2026-11-30) */ unsigned char *getPart(int a); void addProfile(int key, DamageShapeOwner *owner); /* 0x462f20 (esDamage.h; was the stand-in sub_462f20(int, ESShapeInstance*), 151st) */
-   void collectIds(int lo, int hi, Vector<int> *out); };
+   void collectIds(int lo, int hi, Vector<int> *out);
+   /* H-037/H-048 (2026-12-05; sources.py: esDamage.h declares them, retail 0x462b94 / 0x462d84 / 0x463648 / 0x46375c): the hit record is esDamage.h's DamageHit, only named here;
+      the stand-in is still not replaced by esDamage.h (virtual slots 0-5 and the protected lists would move the swapped vehicle files' pad00 layout: open) */
+   bool applyHit(DamageHit *hit, int key, float amount);   // 0x462b94
+   int findPart(DamageHit *hit, int key);                   // 0x462d84
+   void dump(CMDConsole *con, SimManager *mgr);       // 0x463648 (retail 0x4b1590 calls it with eax = &veh->obj234, edx = console, ecx = veh->manager)
+   void dumpContains(CMDConsole *con, SimManager *mgr);   // 0x46375c
+ };
 struct ESDamage : Damage { int computeStates();   /* return type as the callers were matched with */ void sub_463b08(bool a, bool b, void *l1, void *l2); /* 0x463b08 build */ void packUpdate(BitStream *s);
    void writeStates(BitStream *s); void unpackUpdate(BitStream *s); void readStates(BitStream *s); };   // +0xc0
 typedef ESDamage Obj234;   // the older name of this view
@@ -473,7 +485,7 @@ typedef PartBC C4c;   // C4c and PartBC are one class (veh9; TWO-NAMES fix 2026-
 // was struct Part60 (0x5c B, with C44 o44 at +0x44 and C4c o4c at +0x4c) = class Sensor (0x44 B, retail RTTI; sensor.h) followed by
 // the Vehicle members obj0aa8 and part0ab0 (W-004, 2026-11-24: Vehicle ctor 0x4670f8 builds them apart); SensorEntry/SensorList: sensor.h
 struct FloatTarget { char pad[0xb4]; float f0b4; float f0b8; };   // +0xb8 (veh4 GUESS 0.2: added to the weapon mass by weaponMass)
-struct ShieldUpdate { char pad[16]; void write(BitStream *stream, int a, int c, int b); };   // 0x466950 (name and layout: shieldState.h, run shield 2026-11-23; was PackBuf::sub_466950)
+struct ShieldUpdate { char pad[16]; void write(BitStream *stream, int a, int c, int b); void read(BitStream *stream, int a, int c, int b); /* 0x4669cc (shieldState.h read; H-057) */ };   // 0x466950 (name and layout: shieldState.h, run shield 2026-11-23; was PackBuf::sub_466950)
 typedef ShieldUpdate PackBuf;   // veh5 GUESS 0.1: the 16-byte record 0x466680 fills and 0x466950 writes (retail pushes the last two arguments 0, 5)
 struct ShieldState                                      // (was Sub0a04; the first 0x60 B are ShieldState, shieldState.h, run shield 2026-11-23) the object at Vehicle +0xa04 (GUESS 0.2, size unknown beyond +0xd4)
 {
@@ -502,6 +514,8 @@ struct ShieldState                                      // (was Sub0a04; the fir
    void   unpack(BitStream *stream, int a, int c, int b);   // 0x466438 (the reader twin; shieldState.h name; was sub_466438, 2026-12-04)
    void   setLevel(float c);                           // name: shieldState.h; was sub_465704                         // 0x465704 (GUESS 0.1; veh4: the one stack argument of the call in 0x47a090 is the float 0)
    float  getTargetF() { return ref.p ? ((FloatTarget *)ref.p)->f0b4 : 0.0f; }   // inline in retail (GUESS: reads +0xb4 of what the pointer at +0 refers to)
+   float  hit(ShieldHit *h, TMat3F *xf);          // 0x4658a4 (shieldState.h hit; H-037: retail 0x471854 calls it; ShieldHit is defined there, shieldState.h and this header are never included together)
+   void   applyRecord(ShieldUpdate *rec, int focusBits, int levelBits, int rotationBits);   // 0x466800 (shieldState.h applyRecord; H-057)
    void   markAll() { f3c = f3d = f3e = 1; }          // inline in retail (lea eax,[this]; mov dl,1; three byte stores)
 };
 typedef ShieldState Sub0a04;                            // the old name, kept for the other users
@@ -784,7 +798,8 @@ public:
    Timer  timer994;                      // +0x994 (veh6 GUESS 0.3: the time since the last hostile hit message)
    float  unk9ac, unk9b0, unk9b4;        // +0x9ac..
    char   unk9b8;                        // +0x9b8 (a flag byte: no pilot AI when set)
-   char   pad9b9[3];
+   char   flag9b9;                       // +0x9b9 (H-054: GUESS 0.3, a flag byte tested after sub_40df6c in drawContacts 0x51ca8e; simGuiHudAimRet_p*.cpp read it as getFlag9b9)
+   char   pad9ba[2];
    int    unk9bc;                        // +0x9bc (vehicle-p3: written by write())
    char  *str9c0;                        // +0x9c0 (vehicle-p3: a string read by the initial unpackUpdate; GUESS 0.2)
    struct Obj9c4 *obj9c4;
@@ -805,7 +820,8 @@ public:
    C0af8  obj0af8;                       // +0xaf8 (veh4 GUESS 0.1)
    Sub04 *ptrB04;                        // +0xb04
    int    unkB08, unkB0c, unkB10, unkB14;   // +0xb08..+0xb14 (veh4 GUESS 0.1: set by initComponentState for the types 0x800000, 0x800, 0x20000, 0x200000)
-   char   padB18[0xb1c - 0xb18];
+   char   unkB18;                        // +0xb18 (H-057: GUESS 0.3, a byte tested at the top of playOrderSound 0x4799f8 (0x479a29); no sound plays when 0)
+   char   padB19[0xb1c - 0xb19];
    struct NavMarker *markerB1c;          // +0xb1c (veh10 GUESS 0.2: a marker object the server tells its label and team, see sub_4692dc)
    bool   flagB20;                       // +0xb20 (veh5 GUESS 0.2: a pending value is to be sent)
    char   padB21[3];
@@ -938,7 +954,9 @@ public:
    bool   loadRetreatAI(const char *name);       // 0x47d130
    void   pushOrder(Order *o);                   // 0x4ac760 (vehicleOrders)
    void   setTarget(SimObject *obj);             // 0x46f30c (vehicleOrders.h)
-   bool   playOrderSound(int sound, int prio, float a, float b, int unk);   // 0x4799f8 (vehicleOrders.h)
+   bool   playOrderSound(int sound, int prio, float a, float b, int unk);   // 0x4799f8 (vehicleOrders.h; H-039 asked for (int unk, float a, float b): REFUSED, the callee tests the float at [ebp+0x10] = the first stack argument = a, and the swapped callers push a, b, unk in this order)
+   void   warnEmptySlots(int a, int b, float c);   // 0x479c2c (H-039; GUESS name 0.3, wf_veh report; parameter meaning not decoded)
+   PairB *getMountSlot(int i) { return (i < 0 || i >= list718.size()) ? 0 : &list718[i]; }   // inline in retail (H-039; as guiCompList_p.h mountAt; GUESS name 0.3)
    void   pushAttack(int tgt)                    // inline in retail (as vehicleOrders.h)
    {
       OrderAttack *o = new OrderAttack;
