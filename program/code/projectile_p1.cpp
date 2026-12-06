@@ -17,7 +17,7 @@ void Projectile::reset()
    b47d = false;
    b480 = false;
    type = 0x100;
-   i29c = 0;
+   rimg.shape = 0;   // was i29c: +0x29c is fxRenderImage::shape (image +0x228, transform +0x268, size 0x34)
    b47e = false;
    b47f = false;
    f3dc = -1.0f;

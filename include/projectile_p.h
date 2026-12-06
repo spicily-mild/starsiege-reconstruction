@@ -15,6 +15,8 @@
 #include "tVector.h"
 #include "netGhostManager.h"
 #include "bitStream.h"
+#include "fxRenderImage.h"
+#include "ts_light.h"
 
 // The projectile definition read through Projectile::data (+0x20c). Offsets from the retail code, GUESSES 0.3.
 class ProjDef
@@ -78,11 +80,14 @@ public:
    ProjDef *data;                // +0x20c
    Point3F aim;                  // +0x210
    int    shooterId;             // +0x21c
-   char   pad220[0x29c - 0x220];
-   int    i29c;                  // +0x29c
-   char   pad2a0[0x2b8 - 0x2a0];
+   char   pad220[0x228 - 0x220];
+   // Run H ha, request 1: merged from projectile_ve.h (rimg, light) beside the sources of the 161st bf_proj_a; evidence there: the
+   // render image's faceDirection at 0x228 and its transform at 0x268, size 0x90 (so the old i29c at +0x29c is rimg.shape);
+   // the light at +0x2bc is a TS::Light, 0xec bytes up to b3a8 (type at +0x44 of it, fRange at +0x84). sources.py ProjLight: only
+   // projectile_vf.h's stand-in struct, no Tribes/fork/debug-build match, so TS::Light (ve) is kept. Names GUESS 0.3.
+   fxRenderImage rimg;           // +0x228 (size 0x90; was pad220 up to 0x29c, i29c = rimg.shape at +0x29c, pad2a0)
    float  timeStamp;             // +0x2b8 (0x449468)
-   char   pad2bc[0x3a8 - 0x2bc];
+   TS::Light light;              // +0x2bc (0xec bytes; was pad2bc)
    bool   b3a8;                  // +0x3a8
    char   pad3a9[0x3ac - 0x3a9];
    Point3F p3ac;                 // +0x3ac (accumulated thrust, guess)
@@ -123,6 +128,10 @@ public:
    bool   b483, b484, b485;      // +0x483
    char   pad486[2];
 
+   // H-042 (wg_weapon_b): declaration only. Call sites 0x4990a3/0x49913f/0x499184 in 0x498f78: edx = id, ecx = tm, vel then owner pushed
+   // left to right (Borland: this in eax, then edx/ecx, the rest on the stack). sources.py: Tribes has Projectile(const Int32 in_datFileId)
+   // only (tribes/program/code/projectile.cpp:167), so the four-argument form is Starsiege's; no fork or debug-build match.
+   Projectile(int datId, TMat3F *tm, Point3F *vel, int owner);   // 0x448810
    static ProjDef *findDef(int id);   // 0x4487dc
    void   reset();               // 0x448b18
    void   leaveSet();            // 0x44bb58
@@ -180,4 +189,7 @@ public:
    void   setImpact(int t);    // 0x448d3c
    void   onDeleteNotify(SimObject *obj);  // 0x449968
 };
+// compile-time size checks (negative-array trick; RTTI 0x488, TS::Light 0xec)
+typedef char _chk_Projectile_size[(sizeof(Projectile) == 0x488) ? 1 : -1];
+typedef char _chk_Projectile_light[(sizeof(TS::Light) == 0xec) ? 1 : -1];
 #endif

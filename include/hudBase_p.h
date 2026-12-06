@@ -173,6 +173,23 @@ public:
    void selectById(int unusedA, int unusedB, Int32 id);   // 0x512348 (GUESS 0.3; retail takes the id on the stack, edx and ecx unused)
    Int32 hitKind();                               // 0x512390 (GUESS 0.2)
    void resetView();                              // 0x512078 (GUESS 0.2)
+   // Run H ha, request 3 (open since the 152nd): the functions the drafts spell as free functions with the map first, as members. Evidence:
+   // survey_hudb_2026-12-05.md units 1 and 4; onRender 0x5101bc calls 0x5102fc, 0x510840, 0x510fb8, 0x510df4 and 0x5112b4 with this in
+   // eax, the surface in edx and the Point2I offset on the stack (ecx carries leftovers, so it is no argument); the drafts' free forms
+   // (simGuiHudBase_uh2/ui1/w1/w3/w4/vd3/z2/w2q_drawall.cpp) take the map as the first argument, which a member gets in eax. sources.py
+   // for each name: recon drafts only, no Tribes/fork/debug-build match. All names GUESS 0.2 (the four unnamed ones 0.1). Declarations only.
+   void renderLayer1(GFXSurface *sfc, Point2I offset);    // 0x5102fc (1348 B, GUESS 0.1; first call of onRender)
+   void renderLayer2(GFXSurface *sfc, Point2I offset);    // 0x510840 (1460 B, GUESS 0.1)
+   void renderLayer3(GFXSurface *sfc, Point2I offset);    // 0x510fb8 (764 B, GUESS 0.1; called third)
+   void renderLayer4(GFXSurface *sfc, Point2I offset);    // 0x510df4 (452 B, GUESS 0.1; called fourth)
+   void drawAllIcons(GFXSurface *sfc, Point2I offset);    // 0x5112b4 (GUESS 0.2)
+   void drawIcon(GFXSurface *sfc, HudMapIcon *icon, GFXFont *font, int ox, int oy);   // 0x51137c (GUESS 0.2)
+   void drawIcon(HudMapIcon *icon);                       // 0x50d6a4 (GUESS 0.2; simGuiHudBase_z2.cpp)
+   float labelOverlapOf(HudMapIcon *icon);                // 0x50f894 (GUESS 0.2)
+   void placeAllLabels();                                 // 0x50fc7c (GUESS 0.2)
+   void labelPlace(HudMapIcon *icon, int dir, Point2I *out);   // 0x50fcdc (GUESS 0.2)
+   void measureLabel(HudMapIcon *icon);                   // 0x50fe6c (GUESS 0.2)
+   void projectAndPlace();                                // 0x50e41c (GUESS 0.2)
 };
 
 };

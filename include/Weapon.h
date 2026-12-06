@@ -27,6 +27,12 @@ class ESPluginInstance : public ESShapeInstance
 {
 public:
    TMat3F offset;                        // +0x1bc
+   // Run H ha, request 4 (quirk C30; wg_weapon_a, survey_vcust_weap 0x497d98/0x498188): the inline constructor Weapon::loadShape 0x497d98
+   // runs after the ESShapeInstance one (0x4bbf94, declared in esShapeInstance.h): vtable 0x6c79ac, then the 3x3 at +0x1c0 set to the
+   // identity (flags at +0x1bc cleared of the rotation/scale bits, then of the translation bit) and the translation +0x1e4..+0x1ec to 0 =
+   // TMat3F::identity() of Tribes m_mat3.h (RMat3F flags, the 3x3, then p). sources.py ESPluginInstance: recon only (no Tribes/fork/
+   // debug-build match). Weapon::Weapon(int) 0x498188 and ~Weapon 0x4982f4 need it declared; their bodies are not written here.
+   ESPluginInstance(Resource<TSShape> const &shape, ResourceManager &rm) : ESShapeInstance(shape, rm) { offset.identity(); }
 };
 typedef char ESPluginInstance_size_check[sizeof(ESPluginInstance) == 496 ? 1 : -1];   // RTTI 496 B
 class WeaponMount;
@@ -98,14 +104,16 @@ public:
    float damage;                         // +0xcc (newWeapon column "Damage", argv[5] as a float, 0x41399e; was pad_cc; 0.6)
    float reloadTime;                     // +0xd0 (GUESS)
    char  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0); was bool: retail 0x498420/0x498464/0x498768 read it with movsx, signed char (weaparr report 2026-11-26)
-   bool  hasCooldown;                    // +0xd5
+   bool  hasCooldown;                    // +0xd5 (H-045 REFUSED, run H ha: retail 0x413d92 stores `cooldownTime != 0` with the int pattern (xor edx,edx / inc edx),
+                                         //  but a `char` member here changed the objects of the relinked Weapon_p1a, Weapon_p4 and vehicle_p2a (header_change.py:
+                                         //  bytes, fixups, names), so the byte stays bool; an int member would move the layout)
    bool  converge;                      // +0xd6 (weaponGeneral third column "Converge", T/F; was flagD6, GUESS 0.6 from the 1999 data file comments, H-015)
    bool  flagD7;                         // +0xd7 (weaponGeneral optional fourth argument: false only for 'F')
    bool  hasFlash;                       // +0xd8 (set by weaponMuzzle, case 0x3a)
    // weaponMuzzle(MuzzleShape, Trans MuzzleShape, FaceCamera, FlashColor R, G, B, FlashRange) (case 0x3a; column names, GUESSES 0.4)
    char  muzzleShape[0x20];              // +0xd9 (was shapeName1 in vehicle_p.h: Vehicle::onPreLoad preloads it, veh4; W-060 merge)
    char  transMuzzleShape[0x20];         // +0xf9 (was shapeName2 in vehicle_p.h, the same)
-   bool  faceCamera;                     // +0x119
+   bool  faceCamera;                     // +0x119 (H-045 REFUSED likewise: 0x413c0f uses the int pattern (al=1 ... dec eax) but char changes the same swapped objects)
    char  pad11a[2];
    Point3F flashColor;                   // +0x11c (each column scaled by the constant at 0x4188a4)
    float flashRange;                     // +0x128
@@ -198,14 +206,15 @@ public:
    bool  noShape;                        // +0x64 (no shape name: server or shapeless weapon)
    bool  flag65;                         // +0x65 (= not WeaponData::flagD7)
    int   effectHandle;                   // +0x68
-   TSShape *shapeRes;                    // +0x6c (loaded resource)
+   Resource<TS::Shape> shapeRes;         // +0x6c (loaded resource; H-035: was TSShape *; 0x497d98 passes its address to the 0x4bbf94 ctor,
+                                         //  0x498080 unlocks it through ResourceManager::unlock on obj+0x40; the swapped sources cast it to Resource already)
    ESPluginInstance *shapeInst;          // +0x70
    TSShapeInstance::Thread *thread;      // +0x74
    bool  firing;                         // +0x78
    float lastTime;                       // +0x7c
    float nextFireTime;                   // +0x80
    float cooldownTime;                   // +0x84
-   TSShape *flashRes;                    // +0x88 (resource)
+   Resource<TS::Shape> flashRes;         // +0x88 (resource; H-035: was TSShape *; 0x497a78 stores the rm->load result here, the swapped Weapon_z2.cpp casts it)
    bool  flashActive;                    // +0x8c
    bool  flashInSet;                     // +0x8d
    float flashDuration;                  // +0x90
@@ -242,6 +251,7 @@ public:
    virtual void loadShape();                             // 0x497d98 (vtable slot 23)
    virtual void unloadShape();                           // 0x498080 (vtable slot 24)
    bool  handleMessage(const SimEvent *);                // 0x497958
+   void  loadFlashShape(const char *name, TSShapeInstance **shape, TSShapeInstance::Thread **thread);   // 0x497a78 (H-035; GUESS 0.2; was declared only in code/Weapon_z.h; DropPod::loadShape is the sibling)
    void  setFlag65();                                    // 0x497d78
    bool  noProjectileFlag();                             // 0x497d80
    float getChargeFraction();                            // 0x4983d0
