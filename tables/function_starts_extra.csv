@@ -2206,6 +2206,16 @@ addr,kind,confidence,evidence
 0x60d258,confirmed,1.0,@TS@matrenderSTA$qqrpx11TS@Materialpxc
 0x60d25c,confirmed,1.0,@TS@matrenderNTA$qqrpx11TS@Materialpxc
 0x60d360,confirmed,1.0,@TS@matrenderFTA$qqrpx11TS@Materialpxc
+0x60d634,confirmed,1.0,@TS@matrenderFTFace$qqrpx11TS@Materialpxc
+0x60d7c4,confirmed,1.0,@TS@matrenderNRFace$qqrpx11TS@Materialpxc
+0x60d7fc,confirmed,1.0,@TS@matrenderFRFace$qqrpx11TS@Materialpxc
+0x60d98c,confirmed,1.0,@TS@matrenderNTFace$qqrpx11TS@Materialpxc
+0x60d9c4,confirmed,1.0,@TS@matrenderSRFace$qqrpx11TS@Materialpxc
+0x60dc94,confirmed,1.0,@TS@matrenderNPFace$qqrpx11TS@Materialpxc
+0x60dccc,confirmed,1.0,@TS@matrenderFPFace$qqrpx11TS@Materialpxc
+0x60de5c,confirmed,1.0,@TS@matrenderSPFace$qqrpx11TS@Materialpxc
+0x60e12c,confirmed,1.0,@TS@matrenderNTUFace$qqrpx11TS@Materialpxc
+0x60e19c,confirmed,1.0,@TS@matrenderNTAFace$qqrpx11TS@Materialpxc
 0x60e6b0,confirmed,1.0,@TS@PointArray@addProjectedPoint$qqrrx7Point3F
 0x60e924,confirmed,1.0,@TS@PointArray@drawProjectedPoly$qqripx18TS@VertexIndexPairi
 0x610a7c,confirmed,1.0,@TS@Shadow@buildPartitionTree$qqrv

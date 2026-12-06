@@ -426,6 +426,7 @@ recon/program/code/esNavMarker_p1b.cpp,esNavMarker_p1b.obj,0x48861c,0x48868c,,,1
 recon/program/code/esNavMarker_p2.cpp,esNavMarker_p2.obj,0x488a80,0x488b60,,,1
 recon/program/code/esNavMarker_p2b.cpp,esNavMarker_p2b.obj,0x488b60,0x488cb0,,,1
 recon/program/code/esNavMarker_p3.cpp,esNavMarker_p3.obj,0x488e48,0x4899b8,0x6c6b74,0x6c6d54,9
+recon/program/code/esNavMarkerFp_w14_p1.cpp,esNavMarkerFp_w14_p1.obj,0x489c84,0x48aae8,,,1
 recon/program/code/esNavMarkerFp_p2.cpp,esNavMarkerFp_p2.obj,0x48aae8,0x48ac3c,,,1
 recon/program/code/esNavMarkerFp_x1.cpp,esNavMarkerFp_x1.obj,0x48ac3c,0x48add8,,,1
 recon/program/code/esNavMarkerFp_x2.cpp,esNavMarkerFp_x2.obj,0x48add8,0x48b23c,,,1
@@ -691,6 +692,7 @@ recon/program/code/guiCompList_p6.cpp,guiCompList_p6.obj,0x4e9a48,0x4e9b0c,,,1
 recon/program/code/helperSet_4eab3c.cpp,helperSet_4eab3c.obj,0x4eab3c,0x4eac30,,,1
 recon/program/code/simGuiShapeView_p1.cpp,simGuiShapeView_p1.obj,0x4ead94,0x4eb570,0x6d8a60,0x6d8a7c,1
 recon/program/code/simGuiShapeView_p2.cpp,simGuiShapeView_p2.obj,0x4eb7b0,0x4ebd6c,0x6d8a7c,0x6d8a90,1
+recon/program/code/simGuiShapeView_w14_p1.cpp,simGuiShapeView_w14_p1.obj,0x4ebd6c,0x4ed094,0x6d8a90,0x6d8aa8,1
 recon/program/code/simGuiShapeView_p3.cpp,simGuiShapeView_p3.obj,0x4ed094,0x4ed8e0,,,1
 recon/program/code/simGuiShapeView_p4.cpp,simGuiShapeView_p4.obj,0x4edbb8,0x4edbc0,,,1
 recon/program/code/helperSet_4edcbc.cpp,helperSet_4edcbc.obj,0x4edcbc,0x4eddb0,,,1
@@ -818,6 +820,7 @@ recon/program/code/simGuiHudBase_z2.cpp,simGuiHudBase_z2.obj,0x50d6a4,0x50d6b8,,
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0x50dc4c,0x50dc80,,,1
 recon/program/code/simGuiHudBase_m1.cpp,simGuiHudBase_m1.obj,0x50dc80,0x50dce8,,,1
 recon/program/code/simGuiHudBase_m2.cpp,simGuiHudBase_m2.obj,0x50e29c,0x50e2a4,,,1
+recon/program/code/simGuiHudBase_w14_p3.cpp,simGuiHudBase_w14_p3.obj,0x50e35c,0x50e410,,,1
 recon/program/code/simGuiHudBase_m3.cpp,simGuiHudBase_m3.obj,0x50e410,0x50e41c,,,1
 recon/program/code/simGuiHudBase_vc1.cpp,simGuiHudBase_vc1.obj,0x50e500,0x50e648,,,1
 recon/program/code/simGuiHudBase_w1.cpp,simGuiHudBase_w1.obj,0x50f804,0x50f894,,,1
@@ -1188,6 +1191,7 @@ recon/ts3/code/ts_CelAnimMesh.cpp,ts_CelAnimMesh.obj,0x605ea0,0x60984c,0x700320,
 recon/ts3/code/ts_light.cpp,ts_light.obj,0x60984c,0x60aef4,0x70042c,0x700558,3
 recon/ts3/code/ts_material.cpp,ts_material.obj,0x60aef4,0x60bd38,0x700558,0x7005ec,5
 recon/ts3/code/ts_matRender.cpp,ts_matRender.obj,0x60bd38,0x60d364,,,1
+recon/ts3/code/ts_matRender_w14.cpp,ts_matRender_w14.obj,0x60d364,0x60e1d4,,,1
 recon/ts3/code/ts_PointArray.cpp,ts_PointArray.obj,0x60e1d4,0x60f414,,,3
 recon/ts3/code/ts_RenderContext.cpp,ts_RenderContext.obj,0x60f414,0x60f558,,,1
 recon/ts3/code/ts_shadow.cpp,ts_shadow.obj,0x60f558,0x615434,0x7005ec,0x7007aa,1

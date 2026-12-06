@@ -7604,3 +7604,22 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   `prepare-means-no-agents`). STATUS: the waves launch only on his word (questions 10 and 11).
 - Friction (WORK_PACKAGES 4a): `starsiege-classruns` has no `dry` argument, so a wave's args cannot be proven without starting agents.
 - Exchange: note N-089 (the two probes, the second survey's shares, the wrong label at 0x444dd8); exported.
+- flyerw14 2026-12-05: Flyer unpackUpdate 0x440d30 drafted (92.3% funcdiff -S, register allocation of stream/gm differs) and 0x43ec28 sub_43ec28
+  drafted (93.0% -S); files flyer_w14_p1.cpp, flyer_w14_p2.cpp, flyer_w14_p.h
+- hercw14 2026-12-05: Herc 0x4a1c24 is processCollision (slot 46), not initFromDefinition; unpackUpdate 0x4a3c1c drafted at 96.0% (-S); both DIFF,
+  header herc_w14_p.h
+
+## 2026-12-05 (188th): Next item 3, wave 6 (owner: "Swarm time"; mode: 10 sonnet matchers, independent first-draft units with their own gate)
+- Run wf_758440eb-d48, 21 min, 673 tool calls, 12,924k cost units (`tables/swarm_runs.csv`). In: 4 lines, 12,462 B, 72.717% -> 73.167%
+  (ALL CHECKS PASSED, 1354 files). Yield 0.96 B per 1,000 units over the wave (swarm_cost prints 0.68: it misses navm, placed by the lead).
+- In: matrenderw14 ts_matRender_w14.cpp 0x60d364 (11 matrender*Face, back-port extension, 3,696 B, 12 requests: 12.4 B/kunit);
+  hudbw14 simGuiHudBase_w14_p3.cpp centerInParent 0x50e35c (178 B); shapevieww14 simGuiShapeView_w14_p1.cpp GuiShapeView::onRender 0x4ebd6c
+  (4,904 B, back-port of FearGui::ShapeView::onRender) after the lead made `boxPoints` (0x720d08) non-static in simGuiShapeView_p3.cpp;
+  navmw14 esNavMarkerFp_w14_p1.cpp Footprints::addQuad 0x489c84 (3,684 B) after the lead set retail's signature
+  (Point3F*, Point3F*, CollisionSurface*) in esNavMarker_p.h and the caller hercf_w10_p6.cpp (both still exact) and moved the part from ts3/
+  (the lead's slip at launch: lib "ts3"); the stand-in class FootprintsAddQuad retired (header kept as notes/reports/esNavMarker_w14_p.h.retired).
+- 0 B: vehw14, flyerw14, hercw14, tankw14, weaponw14, projw14: 13 first drafts, 36-99.7% (most stuck on register allocation: stream/gm in
+  ebx/edi swapped in all three unpackUpdates); hudbw14's drawIconPlain functional (esi/edi swapped). Header requests in the reports.
+  Herc 0x4a1c24 is processCollision (slot 46), not initFromDefinition (guess 0.8; Tank twin 0x4316a4).
+- Reading for the series: the yield came from the two back-ports and two small units; the six vehicle-family units gave 0 for 8,575k units.
+  The stop rule's Vehicle/Flyer condition (0.6) failed: wave 9 is off. Wave 7 should keep only its non-vehicle units (proposal, owner's question).

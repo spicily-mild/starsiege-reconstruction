@@ -2925,3 +2925,18 @@ addr,name,confidence,evidence
 0x54ab8c,SimGui::TheTeamDelegate::showPicture,30,exact recon (recon/program/code/theTeamDelegate.cpp); guess from retail use
 0x43080c,Tank::loadSoundAnimEvents,50,"exact recon, in the relink since 2026-12-05 (recon/program/code/tank_p1e.cpp); the method name is the scripting tables' (code_analysis_names: Vehicle slot 66, 1.004 addresses), the class from the vtable; retail Tank loads ""Herc.sae"" (literal 0x6b90d3)"
 0x49c2e0,Herc::loadSoundAnimEvents,50,"exact recon draft, NOT in the relink (recon/program/code/herc_p1.cpp; blockers.csv); the method name is the scripting tables' (code_analysis_names: Vehicle slot 66), the class from the vtable"
+0x46a88c,Vehicle::processEvent,20,"draft, not exact recon (recon/program/code/vehicle_w14_p1.cpp); guess from retail use"
+0x489c84,Footprints::addQuad,30,exact recon (recon/program/code/esNavMarkerFp_w14_p1.cpp); guess from retail use
+0x4ebd6c,SimGui::GuiShapeView::onRender,30,exact recon (recon/program/code/simGuiShapeView_w14_p1.cpp); guess from retail use
+0x50e35c,SimGui::HudMapView::centerInParent,30,exact recon (recon/program/code/simGuiHudBase_w14_p3.cpp); guess from retail use
+0x60d364,TS::matrenderSTFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60d634,TS::matrenderFTFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60d7c4,TS::matrenderNRFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60d7fc,TS::matrenderFRFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60d98c,TS::matrenderNTFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60d9c4,TS::matrenderSRFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60dc94,TS::matrenderNPFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60dccc,TS::matrenderFPFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60de5c,TS::matrenderSPFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60e12c,TS::matrenderNTUFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use
+0x60e19c,TS::matrenderNTAFace,30,exact recon (recon/ts3/code/ts_matRender_w14.cpp); guess from retail use

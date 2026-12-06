@@ -2393,7 +2393,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x489b08,,class:ESNavMarker+Footprints+Footprints::Image,184,unstarted,,0,,,0
 0x489bc0,Footprints::onAdd,class:ESNavMarker+Footprints+Footprints::Image,124,unstarted,,0,,,0
 0x489c3c,,class:ESNavMarker+Footprints+Footprints::Image,72,unstarted,,0,,,0
-0x489c84,,class:ESNavMarker+Footprints+Footprints::Image,3684,unstarted,,0,,,0
+0x489c84,,class:ESNavMarker+Footprints+Footprints::Image,3684,matching,100.0,0,,integration-relink,0
 0x48aae8,Footprints::processQuery,class:ESNavMarker+Footprints+Footprints::Image,216,matching,100.0,0,,integration-relink,0
 0x48abc0,,class:ESNavMarker+Footprints+Footprints::Image,124,matching,100.0,0,,integration-relink,0
 0x48ac3c,,class:ESNavMarker+Footprints+Footprints::Image,412,matching,100.0,0,,integration-relink,0
@@ -4956,7 +4956,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4eb7b0,,class:SimGui::GuiShapeView,48,matching,100.0,0,,integration-relink,0
 0x4eb7e0,,class:SimGui::GuiShapeView,1140,matching,100.0,0,,integration-relink,0
 0x4ebc54,,class:SimGui::GuiShapeView,280,matching,100.0,0,,integration-relink,0
-0x4ebd6c,,class:SimGui::GuiShapeView,4904,unstarted,,0,,,0
+0x4ebd6c,,class:SimGui::GuiShapeView,4904,matching,100.0,0,,integration-relink,0
 0x4ed094,,class:SimGui::GuiShapeView,688,matching,100.0,0,,integration-relink,0
 0x4ed344,,class:SimGui::GuiShapeView,72,matching,100.0,0,,integration-relink,0
 0x4ed38c,,class:SimGui::GuiShapeView,40,matching,100.0,0,,integration-relink,0
@@ -6099,7 +6099,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x50e154,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,328,unstarted,,0,,,0
 0x50e29c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,8,matching,100.0,0,,integration-relink,0
 0x50e2a4,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,184,unstarted,,0,,,0
-0x50e35c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,180,unstarted,,0,,,0
+0x50e35c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,180,matching,100.0,0,,integration-relink,0
 0x50e410,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,12,matching,100.0,0,,integration-relink,0
 0x50e41c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,228,unstarted,,0,,,0
 0x50e500,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,328,matching,100.0,0,,integration-relink,0
@@ -12091,7 +12091,17 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x60d258,,class:TS::ResourceTypeTSMaterialList+PointArray,4,matching,100.0,0,,integration-relink,0
 0x60d25c,,class:TS::ResourceTypeTSMaterialList+PointArray,260,matching,100.0,0,,integration-relink,0
 0x60d360,,class:TS::ResourceTypeTSMaterialList+PointArray,4,matching,100.0,0,,integration-relink,0
-0x60d364,,class:TS::ResourceTypeTSMaterialList+PointArray,3696,unstarted,,0,,,0
+0x60d364,,class:TS::ResourceTypeTSMaterialList+PointArray,720,matching,100.0,0,,integration-relink,0
+0x60d634,,class:TS::ResourceTypeTSMaterialList+PointArray,400,matching,100.0,0,,integration-relink,0
+0x60d7c4,,class:TS::ResourceTypeTSMaterialList+PointArray,56,matching,100.0,0,,integration-relink,0
+0x60d7fc,,class:TS::ResourceTypeTSMaterialList+PointArray,400,matching,100.0,0,,integration-relink,0
+0x60d98c,,class:TS::ResourceTypeTSMaterialList+PointArray,56,matching,100.0,0,,integration-relink,0
+0x60d9c4,,class:TS::ResourceTypeTSMaterialList+PointArray,720,matching,100.0,0,,integration-relink,0
+0x60dc94,,class:TS::ResourceTypeTSMaterialList+PointArray,56,matching,100.0,0,,integration-relink,0
+0x60dccc,,class:TS::ResourceTypeTSMaterialList+PointArray,400,matching,100.0,0,,integration-relink,0
+0x60de5c,,class:TS::ResourceTypeTSMaterialList+PointArray,720,matching,100.0,0,,integration-relink,0
+0x60e12c,,class:TS::ResourceTypeTSMaterialList+PointArray,112,matching,100.0,0,,integration-relink,0
+0x60e19c,,class:TS::ResourceTypeTSMaterialList+PointArray,56,matching,100.0,0,,integration-relink,0
 0x60e1d4,,class:TS::ResourceTypeTSMaterialList+PointArray,80,matching,100.0,0,,integration-relink,0
 0x60e224,,class:TS::ResourceTypeTSMaterialList+PointArray,104,matching,100.0,0,,integration-relink,0
 0x60e28c,,class:TS::ResourceTypeTSMaterialList+PointArray,92,matching,100.0,0,,integration-relink,0
