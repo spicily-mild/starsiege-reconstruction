@@ -7523,3 +7523,7 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   pointer local 97.2%). Tank also needed the named null of quirk C45 for findObject (Herc had it). Placed: Tank into tank_p2e (by hand; the
   swaps line is unchanged), Herc as the new part herc_p2a2 (`4a298c 6c7c17`, the literal widened to 0x6c7c14 by MIDDW). part_move.py could
   not do either: its test copy cannot resolve `#include "code/vehicleCollImg_q.h"` (the WORK_PACKAGES 4a friction "part_move private headers").
+- Agent `onconnacc` (sonnet, 40 requests, 950k units; one function, a fresh context): ESCSDelegate::onConnectionAccepted 0x45d5c8 53.5% ->
+  59.4% strict (re-checked with try_func.py), at the stop rule; sendConnectInfo still exact. Yield: 0 B into the headline (the draft only;
+  sendConnectInfo stays out until this function is exact). Left: frame 0x12c vs 0x138, retail's stack slots for inline temporaries and
+  by-value parameters, the bool/BYTE/Point2F setters not written. Report: recon/notes/reports/onconnacc_2026-12-05.md.
