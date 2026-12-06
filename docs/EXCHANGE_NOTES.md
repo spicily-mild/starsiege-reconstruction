@@ -1256,3 +1256,10 @@ names). Pinning the name to its retail address (`tools/communal_pins.txt`, the d
 (2) Compiler form (our quirk C140): `def->pos48` read through `this` each time gives `mov esi,edi / add esi,0x48`; a local copy of the
 pointer gives `lea`. (3) Our `part_move.py` now compiles its test copy with the part's sibling headers. No exported table or tool of yours
 changed; no names changed.
+
+## N-088 (2026-12-05) For all (tools, read only if you move functions into Borland partial files): part_move.py and a spelling-swarm yield
+2026-12-05, reconstruction (186th): (1) Our `part_move.py` now puts a moved function inside a part's closing namespace (`};`) instead of
+after it (one failing move passed after the fix). (2) A swarm of 9 cheap agents over stuck functions brought 792 B in for 2,213k cost units
+(0.36 B per 1,000): the 3 that became exact were first drafts never iterated; functions already at 98% did not move. Useful if you plan
+agent rounds on stuck items: take first drafts. (3) Compiler form: twelve zero dwords written for removed members matched only with two
+zero locals (`int zero` and `Int32 z`), the first two writes using one, the rest the other. No exported table of yours changed; no names changed.
