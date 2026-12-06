@@ -1,0 +1,760 @@
+{
+ "made": "2026-12-05 (187th)",
+ "source": "the 174th survey (open_ranges_2026-12-05.csv) refreshed against the files added since (waves 1-5), and survey 2 of the 187th (open_ranges_survey2_2026-12-05.csv, run wf_7d414440-3af, each list re-checked by a verifier)",
+ "units": [
+  {
+   "wave": 6,
+   "name": "vehw14",
+   "cls": "Vehicle",
+   "holes": [
+    "0x46a71c-0x46b474",
+    "0x46b6f8-0x46c930"
+   ],
+   "addrs": [
+    "0x46a88c",
+    "0x46ab2c",
+    "0x46b6f8"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w14_p.h",
+   "stem": "vehicle_w14",
+   "survey": "recon/notes/reports/survey_veh_a_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/vehicle_m5.cpp",
+    "recon/program/code/vehicle_m4.cpp",
+    "recon/include/vehicle_m5.h",
+    "recon/include/vehicle_m4.h",
+    "recon/include/vehicle_p.h"
+   ],
+   "facts": "Vehicle file A, the event handlers: processEvent 0x46a88c (672 B) dispatches to baseMessageEvent 0x46ab2c (2,376 B) and baseActionEvent 0x46b6f8 (3,544 B); names are the survey's GUESSES. The Herc, Tank and Flyer files already call them, so their signatures stand in vehicle_p.h or in the callers. The survey: needs nothing first."
+  },
+  {
+   "wave": 6,
+   "name": "flyerw14",
+   "cls": "Flyer",
+   "holes": [
+    "0x43ec28-0x43f948",
+    "0x440d30-0x44181c"
+   ],
+   "addrs": [
+    "0x43ec28",
+    "0x440d30"
+   ],
+   "family": "flyer_p.h",
+   "header": "flyer_w14_p.h",
+   "stem": "flyer_w14",
+   "survey": "recon/notes/reports/survey_flyer_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/flyer_vh1.cpp",
+    "recon/program/code/flyer_vi1.cpp",
+    "recon/program/code/flyer_vh.h",
+    "recon/program/code/flyer_vi.h",
+    "recon/include/flyer_p.h",
+    "recon/include/vehicle_p.h",
+    "recon/include/flyer_w8_p.h"
+   ],
+   "facts": "0x440d30 is Flyer::unpackUpdate (2,796 B); packUpdate 0x4409dc and the packet readers are swapped or drafted, so the net layout is known. 0x43ec28 (2,252 B) has no name yet. Tank unpackUpdate 0x435e5c and Herc unpackUpdate 0x4a3c1c are written by other agents of this wave: do not wait for them, the swapped packUpdate twins of Tank and Herc are the guide. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice)."
+  },
+  {
+   "wave": 6,
+   "name": "hercw14",
+   "cls": "Herc",
+   "holes": [
+    "0x4a1c24-0x4a298c",
+    "0x4a3920-0x4a464c"
+   ],
+   "addrs": [
+    "0x4a1c24",
+    "0x4a3c1c"
+   ],
+   "family": "herc_p.h",
+   "header": "herc_w14_p.h",
+   "stem": "herc_w14",
+   "survey": "recon/notes/reports/survey_herc_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/herc_p2.cpp",
+    "recon/include/herc_p.h",
+    "recon/include/vehicle_p.h",
+    "tables/definition_reads_retail.csv"
+   ],
+   "facts": "Herc::initFromDefinition 0x4a1c24 (3,004 B) and Herc::unpackUpdate 0x4a3c1c (2,608 B). Twins exist in Tank and Flyer (tables/definition_reads_retail.csv columns hercBase/TankBase/FlyerBase show the shared definition fields). packUpdate 0x4a3920 has a draft at 97.4% at its stop rule: it is the pair of unpackUpdate, read it, do not rework it."
+  },
+  {
+   "wave": 6,
+   "name": "tankw14",
+   "cls": "Tank",
+   "holes": [
+    "0x4316a4-0x4324f0",
+    "0x435b7c-0x436804"
+   ],
+   "addrs": [
+    "0x4316a4",
+    "0x435e5c"
+   ],
+   "family": "tank_p.h",
+   "header": "tank_w14_p.h",
+   "stem": "tank_w14",
+   "survey": "recon/notes/reports/survey_tank_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/tank_p3.cpp",
+    "recon/include/tank_p.h",
+    "recon/include/tank_w7_p.h",
+    "recon/notes/reports/tankw7_2026-12-05.md"
+   ],
+   "facts": "Tank::unpackUpdate 0x435e5c (2,472 B): packUpdate 0x435b7c (a draft in the same hole, register-only: not yours) and readPacketControlled are near-exact guides. 0x4316a4 (3,204 B) is the last function of the hull-collision chain that the tankw7 run wrote (0x42dafc-0x42e37c, parts tank_w7_p0..p4 and tank_w7_p.h): floating-point code; note for it that every 40-degree site in retail pushes the float-widened double (PROGRESS_LOG 177th, tank_w7_p3). The steering functions 0x4338c8, 0x434bf0, 0x432e54 wait on the Vehicle turn-rate inline (blockers.csv): not in this unit."
+  },
+  {
+   "wave": 6,
+   "name": "weaponw14",
+   "cls": "Weapon",
+   "holes": [
+    "0x498c40-0x499ff4"
+   ],
+   "addrs": [
+    "0x499204",
+    "0x499b0c"
+   ],
+   "family": "Weapon.h",
+   "header": "Weapon_w14_p.h",
+   "stem": "Weapon_w14",
+   "survey": "recon/notes/reports/survey_vcust_weap_2026-12-05.md",
+   "read_first": [
+    "recon/include/Weapon.h",
+    "recon/include/weaponArray_p.h",
+    "recon/program/code/vehicle_w9_p1.cpp",
+    "recon/notes/reports/vehw9_2026-12-05.md"
+   ],
+   "facts": "0x499204 (2,312 B) is declared in Weapon.h as Weapon::sub_499204(Vehicle*, Obj604*, Point3F*, float, int) since the 179th (H-059: retail pushes out, time (float), part; GUESS aimPoint); callers: vehicleAimStep in vehicle_w9_p1.cpp and the aim reticle. 0x499b0c (1,256 B) is unnamed. In the same hole weaponFireDirect 0x498c40 (96.4%) and weaponFireHoming 0x498f78 (83.9%) have drafts: not yours."
+  },
+  {
+   "wave": 6,
+   "name": "projw14",
+   "cls": "Projectile",
+   "holes": [
+    "0x44bfc8-0x44c5e4",
+    "0x44c720-0x44cbd0",
+    "0x44deb0-0x44ed00"
+   ],
+   "addrs": [
+    "0x44bfc8",
+    "0x44c83c",
+    "0x44e54c"
+   ],
+   "family": "projectile_p.h",
+   "header": "projectile_w14_p.h",
+   "stem": "projectile_w14",
+   "survey": "recon/notes/reports/survey_proj_2026-12-05.md",
+   "read_first": [
+    "recon/include/projectile_p.h",
+    "recon/program/code/projectile_ve.h",
+    "recon/program/code/projectile_vf.h",
+    "recon/program/code/projectile_vf2.cpp"
+   ],
+   "facts": "ssApplyRadiusDamage 0x44bfc8 (1,564 B), Projectile::spawnExplosion 0x44c83c (916 B), Projectile::readInitialPacket 0x44e54c (1,972 B; it is the counterpart of the writeInitialPacket draft 0x44deb0 in projectile_vf2.cpp, which holds no readInitialPacket body). Members that projectile_p.h lacks are declared in projectile_ve.h and projectile_vf.h beside the sources (image at +0x228, light at +0x2bc): include those, the merge into projectile_p.h is a header job. 0x44c720 (284 B) is REGISTERS-ONLY and 0x44deb0 has a draft: not yours."
+  },
+  {
+   "wave": 6,
+   "name": "hudbw14",
+   "cls": "SimGui::HudMapView",
+   "holes": [
+    "0x50d6b8-0x50dc4c",
+    "0x50e2a4-0x50e410",
+    "0x5121bc-0x512460",
+    "0x512a88-0x512b64",
+    "0x512b94-0x5134c0"
+   ],
+   "addrs": [
+    "0x50d6b8",
+    "0x50d9b8",
+    "0x50e35c",
+    "0x5121bc",
+    "0x512a88",
+    "0x512b94"
+   ],
+   "family": "hudBase_p.h",
+   "header": "hudBase_w14_p.h",
+   "stem": "simGuiHudBase_w14",
+   "survey": "recon/notes/reports/survey_hudb_2026-12-05.md",
+   "read_first": [
+    "recon/include/hudBase_p.h",
+    "recon/program/code/simGuiHudBase.cpp",
+    "recon/program/code/simGuiHudBase_m7.cpp"
+   ],
+   "facts": "HudMapView: flushMapView 0x512b94 (1,848 B, GUESS), onMouseDown 0x5121bc (396 B), the shutdown helper 0x512a88 (220 B), centerInParent 0x50e35c (180 B), drawIconPlain 0x50d6b8 (768 B) and drawIconBitmap 0x50d9b8 (660 B, GUESSES 0.1). The existing drafts spell the label and icon helpers as free functions with the map first because hudBase_p.h does not declare them as members (a header request open since the 152nd): keep that spelling in YOUR header and list the member declarations under requests. centerInParent is already declared in hudBase_p.h (line 167); the head of simGuiHudBase_x3.cpp names 0x50e35c but the file holds only zoomStep 0x50e154."
+  },
+  {
+   "wave": 7,
+   "name": "vehw15",
+   "cls": "Vehicle",
+   "holes": [
+    "0x46d6c4-0x46f0ac"
+   ],
+   "addrs": [
+    "0x46d6c4",
+    "0x46dad4",
+    "0x46e174"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w15_p.h",
+   "stem": "vehicle_w15",
+   "survey": "recon/notes/reports/survey_veh_a_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/vehicle_m3.cpp",
+    "recon/include/vehicle_m3.h",
+    "recon/include/vehicle_p.h"
+   ],
+   "facts": "Vehicle file A, the inspect and net block: inspectRead 0x46d6c4 (1,040 B), inspectWrite 0x46dad4 (1,696 B), SimNetObject slot 27 0x46e174 (3,420 B). The survey: needs the vehicle_m3.h layout only; inspectWrite's literals (0x6c5e9b) also unblock the exact 0x46fe20, 0x46fe98 and 0x46ff84, so say in the report where its data starts and ends."
+  },
+  {
+   "wave": 7,
+   "name": "flyerw15",
+   "cls": "Flyer",
+   "holes": [
+    "0x4399b4-0x43ab60"
+   ],
+   "addrs": [
+    "0x4399b4",
+    "0x439c6c",
+    "0x43a1a4",
+    "0x43a9f0"
+   ],
+   "family": "flyer_p.h",
+   "header": "flyer_w15_p.h",
+   "stem": "flyer_w15",
+   "survey": "recon/notes/reports/survey_flyer_2026-12-05.md",
+   "read_first": [
+    "recon/include/flyer_p.h",
+    "recon/include/vehicle_p.h",
+    "recon/program/code/flyer_ub.h",
+    "recon/program/code/flyer_rc.h",
+    "recon/include/flyer_w8_p.h"
+   ],
+   "facts": "Four never-written Flyer functions between the helper set 0x4398c0 and flyer_p4c: 0x4399b4 (624 B, SimMovement vfunc 46), 0x439c6c (1,336 B), 0x43a1a4 (2,124 B), 0x43a9f0 (368 B); 0x439c24 (72 B) goes with them. Tank is the twin file (three 1999 files each): sources.py for a matched Tank twin first. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice)."
+  },
+  {
+   "wave": 7,
+   "name": "hercfw15",
+   "cls": "Herc",
+   "holes": [
+    "0x49aacc-0x49ae98",
+    "0x49c5b0-0x49c82c"
+   ],
+   "addrs": [
+    "0x49ab04",
+    "0x49c5b0"
+   ],
+   "family": "herc_p.h",
+   "header": "hercf_w15_p.h",
+   "stem": "hercf_w15",
+   "survey": "recon/notes/reports/survey_hercf_2026-12-05.md",
+   "read_first": [
+    "recon/include/herc_p.h",
+    "recon/include/hercf_w8_p.h",
+    "recon/notes/reports/hercfw8_2026-12-05.md"
+   ],
+   "facts": "Herc::reset 0x49ab04 (668 B, named, never written) and 0x49c5b0 (636 B, the first function after the helper-set copy 0x49c4bc that opens Herc float file 1). The drafts 0x49aacc, 0x49ada0, 0x49adf4 are at their stop rule (findDef): not yours. 0x49d1fc, 0x49feb0, 0x4a11ec wait on the Vehicle turn-rate inline: not in this unit. A comment-only decode of reset stands at recon/program/code/herc_p1.new2.cpp line 350 (no C++ body); compare Tank::reset (tank_p1.cpp line 49). The members at +0xcd0, +0xcdc, +0xce0, +0xcec, +0xd18 and +0xc30 are unnamed pads in herc_p.h: name them in YOUR header and list them under requests."
+  },
+  {
+   "wave": 7,
+   "name": "projw15",
+   "cls": "Projectile",
+   "holes": [
+    "0x44998c-0x44a428",
+    "0x44a8c8-0x44b9ec"
+   ],
+   "addrs": [
+    "0x449b70",
+    "0x44a8c8",
+    "0x44b1fc"
+   ],
+   "family": "projectile_p.h",
+   "header": "projectile_w15_p.h",
+   "stem": "projectile_w15",
+   "needs": "run H (projectile_ve.h merged into projectile_p.h: members for the image at +0x228 and the light at +0x2bc)",
+   "survey": "recon/notes/reports/survey_proj_2026-12-05.md",
+   "read_first": [
+    "recon/include/projectile_p.h",
+    "recon/program/code/projectile_ve.h",
+    "recon/program/code/projectile_vf.h"
+   ],
+   "facts": "Projectile::move 0x449b70 (2,232 B), Projectile::tick 0x44a8c8 (2,356 B) and the terrain/grid collision 0x44b1fc (956 B): never written, capped out of the earlier runs. 0x44998c and 0x44b5b8, 0x44b750 have drafts: not yours. If run H has not merged them yet: projectile_p.h has pads at 0x220-0x29c and 0x2bc-0x3a8; take the image (+0x228) and light (+0x2bc) layout from projectile_ve.h into YOUR header and never include both headers (class Projectile would be defined twice)."
+  },
+  {
+   "wave": 7,
+   "name": "hudbw15",
+   "cls": "SimGui::HudMapView",
+   "holes": [
+    "0x50ff94-0x51157c"
+   ],
+   "addrs": [
+    "0x50ff94",
+    "0x5101bc",
+    "0x5102fc",
+    "0x510840",
+    "0x510df4",
+    "0x510fb8"
+   ],
+   "family": "hudBase_p.h",
+   "header": "hudBase_w15_p.h",
+   "stem": "simGuiHudBase_w15",
+   "needs": "run H (HudMapView member declarations in hudBase_p.h)",
+   "survey": "recon/notes/reports/survey_hudb_2026-12-05.md",
+   "read_first": [
+    "recon/include/hudBase_p.h",
+    "recon/program/code/simGuiHudBase.cpp"
+   ],
+   "facts": "The HudMapView render group: onPreRender 0x50ff94 (552 B), onRender 0x5101bc (320 B) and four unnamed bodies 0x5102fc (1,348 B), 0x510840 (1,460 B), 0x510df4 (452 B), 0x510fb8 (764 B). No draft anywhere; map maths with fields the header must name first."
+  },
+  {
+   "wave": 7,
+   "name": "weaponw15",
+   "cls": "Weapon",
+   "holes": [
+    "0x497d98-0x498080",
+    "0x498188-0x498360"
+   ],
+   "addrs": [
+    "0x497d98",
+    "0x498188",
+    "0x4982f4"
+   ],
+   "family": "Weapon.h",
+   "header": "Weapon_w15_p.h",
+   "stem": "Weapon_w15",
+   "needs": "run H (the ESPluginInstance constructor in Weapon.h, quirk C30; H-035 loadFlashShape)",
+   "survey": "recon/notes/reports/survey_vcust_weap_2026-12-05.md",
+   "read_first": [
+    "recon/include/Weapon.h",
+    "recon/program/code/Weapon_p20.cpp"
+   ],
+   "facts": "Weapon::loadShape 0x497d98 (744 B), Weapon::Weapon(int) 0x498188 (364 B), Weapon::~Weapon 0x4982f4 (108 B).",
+   "hold": "C30 and header first: Weapon::Weapon(int) and ~Weapon in a partial file emit the class vtable and thunks (Weapon_p1 and wg_weapon_b skipped them for that reason: a match is not expected), and loadShape 0x497d98 (744 B) needs the inline ESPluginInstance constructor of run H brief ha; after run H the lead writes loadShape alone"
+  },
+  {
+   "wave": 8,
+   "name": "vehw16",
+   "cls": "Vehicle",
+   "holes": [
+    "0x46f244-0x46fb34",
+    "0x4701c4-0x470894"
+   ],
+   "addrs": [
+    "0x46f30c",
+    "0x4704a4"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w16_p.h",
+   "stem": "vehicle_w16",
+   "survey": "recon/notes/reports/survey_veh_a_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/vehicle_m3.cpp",
+    "recon/program/code/vehicle_m2.cpp",
+    "recon/include/vehicle_m3.h",
+    "recon/include/vehicle_p.h"
+   ],
+   "facts": "Vehicle::setTarget 0x46f30c (1,336 B; it builds events inline and emits communals: say in the report which) and the fire-mask handler 0x4704a4 (1,008 B). 0x46f9c0 and 0x46fd84 have drafts within reach of a spelling round: not yours."
+  },
+  {
+   "wave": 8,
+   "name": "flyerw16",
+   "cls": "Flyer",
+   "holes": [
+    "0x43705c-0x43760c"
+   ],
+   "addrs": [
+    "0x437094",
+    "0x4372fc",
+    "0x43750c"
+   ],
+   "family": "flyer_p.h",
+   "header": "flyer_w16_p.h",
+   "stem": "flyer_w16",
+   "survey": "recon/notes/reports/survey_flyer_2026-12-05.md",
+   "read_first": [
+    "recon/include/flyer_p.h",
+    "recon/include/vehicle_p.h",
+    "recon/program/code/flyer_ub.h",
+    "recon/include/flyer_w8_p.h"
+   ],
+   "facts": "The head of the first Flyer file: 0x437094 (616 B), 0x4372fc (528 B), 0x43750c (256 B). findDef 0x43705c (56 B) is parked at its stop rule (the same puzzle as Tank::findDef): not yours. Tank and Herc heads are the twins. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice)."
+  },
+  {
+   "wave": 8,
+   "name": "turretw16",
+   "cls": "Turret",
+   "holes": [
+    "0x442abc-0x442ee8",
+    "0x4431b0-0x443458",
+    "0x443778-0x443a24",
+    "0x444dd8-0x4453a4",
+    "0x445480-0x445960",
+    "0x445a58-0x445c2c",
+    "0x445c9c-0x4461e0"
+   ],
+   "addrs": [
+    "0x442ac4",
+    "0x442c10",
+    "0x4431b0",
+    "0x443778",
+    "0x443814",
+    "0x444dd8",
+    "0x445480",
+    "0x4455e0",
+    "0x445a58",
+    "0x445c9c"
+   ],
+   "family": "turret_p.h",
+   "header": "turret_w16_p.h",
+   "stem": "turret_w16",
+   "survey": "recon/notes/reports/survey_herc_2026-12-05.md",
+   "read_first": [
+    "recon/include/turret_p.h",
+    "recon/include/turret_w7_p.h",
+    "recon/include/turret_w8_p.h",
+    "recon/notes/reports/turretw7_2026-12-05.md",
+    "recon/notes/reports/turretw8_2026-12-05.md",
+    "recon/notes/reports/survey2_g02_2026-12-05.md"
+   ],
+   "facts": "SECOND CHOICE (a continuation: two capped runs, turretw7 and turretw8, did not reach these; the 177th measured half the yield on continuations). Turret: the constructor Turret::Turret 0x442ac4 with its loop part 0x442c10 (one function in two status rows, 696 B; survey 2: the layout is in turret_p.h, a first draft, not a continuation); sub_4431b0 (680 B), onSimMessageEvent 0x443778 (156 B), onSimDamageEvent 0x443814 (528 B), pickTarget 0x444dd8 (1,484 B; GUESS name in turret_w8_p.h line 139; the status label tick is wrong: Turret::tick is 0x444c78 in turret_z2.cpp, not yours), setTarget(int id) 0x445480 (352 B; GUESS name in turret_w8_p.h line 128), 0x4455e0 (896 B), 0x445a58 (468 B), 0x445c9c (812 B). Several touch the shared string and table pool, so a part may swap only merged with its neighbour: prove with swap_preflight.py and report an unproven line. Tribes turret.cpp is a different class (GameBase): a structural hint only."
+  },
+  {
+   "wave": 9,
+   "name": "vehw17",
+   "cls": "Vehicle",
+   "holes": [
+    "0x468078-0x468690",
+    "0x4688fc-0x468e78",
+    "0x469938-0x46a4fc"
+   ],
+   "addrs": [
+    "0x468078",
+    "0x468950",
+    "0x469938",
+    "0x469fa0"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w17_p.h",
+   "stem": "vehicle_w17",
+   "survey": "recon/notes/reports/survey_veh_a_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/vehicle_m5.cpp",
+    "recon/include/vehicle_m5.h",
+    "recon/include/vehicle_p.h"
+   ],
+   "facts": "WHOLE-ONLY IN EFFECT: the literals 0x6c5c3c-0x6c5cb8 are mid-dword, so the part 0x468078-0x46a71c swaps only when all of it (with 0x4692dc and 0x46a71c) is exact. Vehicle slot 67 0x468078 (1,560 B), buildDamageLookup 0x468950 (1,236 B), tick 0x469938 (1,640 B), the onAdd-like 0x469fa0 (1,372 B). Function-exact results count as second tier until the stretch is whole."
+  },
+  {
+   "wave": 9,
+   "name": "flyerw17",
+   "cls": "Flyer",
+   "holes": [
+    "0x43c410-0x43d630",
+    "0x43d904-0x43e59c"
+   ],
+   "addrs": [
+    "0x43c7d4",
+    "0x43d068",
+    "0x43d904"
+   ],
+   "family": "flyer_p.h",
+   "header": "flyer_w17_p.h",
+   "stem": "flyer_w17",
+   "survey": "recon/notes/reports/survey_flyer_2026-12-05.md",
+   "read_first": [
+    "recon/include/flyer_p.h",
+    "recon/include/flyer_w7_p.h",
+    "recon/include/flyer_w8_p.h",
+    "recon/notes/reports/flyerw7_2026-12-05.md",
+    "recon/notes/reports/flyerw8_2026-12-05.md"
+   ],
+   "facts": "SECOND CHOICE (a continuation: flyerw7 and flyerw8 did not reach these). 0x43c7d4 (1,300 B), 0x43d068 (1,480 B; tick calls it), 0x43d904 (3,224 B; flyer_rc3 calls it). 0x43c410 and 0x43cce8 have drafts from flyerw8 (flyer_w8_p3, flyer_w8_p1): not yours. flyer_w7_p.h already declares sub_43c7d4(int, int, float) (line 152) and sub_43d068() (line 190), GUESSES 0.1: use them, do not declare them again. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice)."
+  },
+  {
+   "wave": 9,
+   "name": "vehw18",
+   "cls": "Vehicle",
+   "holes": [
+    "0x4670c0-0x467d54"
+   ],
+   "addrs": [
+    "0x4670f8",
+    "0x4679ec"
+   ],
+   "family": "vehicle_p.h",
+   "header": "vehicle_w18_p.h",
+   "stem": "vehicle_w18",
+   "hold": "whole-only: the constructor and destructor need the Vector template instances of the file end block; after waves 6-8 show what the Vehicle units yield",
+   "survey": "recon/notes/reports/survey_veh_a_2026-12-05.md",
+   "read_first": [
+    "recon/include/vehicle_p.h"
+   ]
+  },
+  {
+   "wave": 9,
+   "name": "projw16",
+   "cls": "Projectile",
+   "holes": [
+    "0x448810-0x448ab0",
+    "0x448c58-0x448ce8"
+   ],
+   "addrs": [
+    "0x448810",
+    "0x448918",
+    "0x448a18",
+    "0x448c58"
+   ],
+   "family": "projectile_p.h",
+   "header": "projectile_w16_p.h",
+   "stem": "projectile_w16",
+   "hold": "model first: the constructors and the destructor need the C30 model for EH/static state and the ctor declaration H-042",
+   "survey": "recon/notes/reports/survey_proj_2026-12-05.md",
+   "read_first": [
+    "recon/include/projectile_p.h"
+   ]
+  },
+  {
+   "wave": 6,
+   "name": "shapevieww14",
+   "cls": "SimGui::GuiShapeView",
+   "holes": [
+    "0x4ebd6c-0x4ed094"
+   ],
+   "addrs": [
+    "0x4ebd6c"
+   ],
+   "family": "guiShapeView_p.h",
+   "header": "guiShapeView_w14_p.h",
+   "stem": "simGuiShapeView_w14",
+   "tribes": [
+    "tribes/program/code/fearGuiShapeView.cpp"
+   ],
+   "survey": "recon/notes/reports/survey2_g06_2026-12-05.md",
+   "read_first": [
+    "recon/include/guiShapeView_p.h",
+    "recon/program/code/simGuiShapeView.cpp",
+    "recon/program/code/simGuiShapeView_p2.cpp",
+    "recon/notes/reports/shapeview_2026-11-27.md",
+    "recon/notes/reports/b_shapeview_2026-12-03.md"
+   ],
+   "facts": "GuiShapeView::onRender 0x4ebd6c (4,904 B, vtable slot 30): the only function of the class with no body. The survey called it fresh; its verifier found the Tribes twin: FearGui::ShapeView::onRender in tribes/program/code/fearGuiShapeView.cpp (line 267), so this is a BACK-PORT of one function into a part file. It unlocks the class constructor (exact, second tier) and the whole file: say in the report what the whole file still lacks."
+  },
+  {
+   "wave": 6,
+   "name": "matrenderw14",
+   "cls": "TS::MaterialList",
+   "holes": [
+    "0x60d364-0x60e1d4"
+   ],
+   "addrs": [
+    "0x60d364"
+   ],
+   "family": "ts_material.h",
+   "header": "ts_matRender_w14_p.h",
+   "stem": "ts_matRender_w14",
+   "lib": "ts3",
+   "tribes": [
+    "tribes/darkstar/Ts3/code/ts_matRender.cpp"
+   ],
+   "survey": "recon/notes/reports/survey2_g10_2026-12-05.md",
+   "read_first": [
+    "recon/ts3/code/ts_matRender.cpp",
+    "recon/ts3/code/ts_material.cpp",
+    "recon/include/ts_material.h"
+   ],
+   "facts": "The second set of TS material render routines (fnRenderFace bodies, one status row of 3,696 B that holds several functions: split it by the starts retail shows). recon/ts3/code/ts_matRender.cpp is swapped and ends at 0x60d364; ts_material.cpp lines 66-79 hold a comment on this set and 11 matrender*Face extern declarations. Tribes ts_matRender.cpp has the merged routines: retail keeps a second set after the first. A BACK-PORT extension: a new part file after the swapped one, never an edit of it. The matrender block ends at 0x60e19c (ts_material.cpp line 66); the 56 B after it (0x60e19c-0x60e1d4) are a separate piece: say what they are."
+  },
+  {
+   "wave": 6,
+   "name": "navmw14",
+   "cls": "ESNavMarker",
+   "holes": [
+    "0x4899b8-0x48aae8"
+   ],
+   "addrs": [
+    "0x489c84"
+   ],
+   "family": "esNavMarker_p.h",
+   "header": "esNavMarker_w14_p.h",
+   "stem": "esNavMarkerFp_w14",
+   "survey": "recon/notes/reports/survey2_g03_2026-12-05.md",
+   "read_first": [
+    "recon/include/esNavMarker_p.h",
+    "recon/program/code/esNavMarkerFp.cpp",
+    "recon/notes/reports/navm_2026-11-22.md",
+    "recon/notes/reports/b_navmarker_2026-12-03.md"
+   ],
+   "facts": "Footprints::addQuad (GUESS) 0x489c84 (3,684 B): never written; an outline stands as a NOT WRITTEN comment at esNavMarkerFp.cpp line 207. Starsiege-only, no Tribes file (sources.py: 0 lines). Keep the W-023 ESNavMarker stand-in and use the fork names. hercf_w10_p6.cpp line 22 holds a stand-in declaration of Footprints::addQuad (declaration only), and the esNavMarker row of tables/blockers.csv names addQuad as unwritten: the same job, not a block."
+  },
+  {
+   "wave": 7,
+   "name": "vrimgw15",
+   "cls": "VehicleRenderImage",
+   "holes": [
+    "0x4820a8-0x4828c8",
+    "0x482b68-0x483148"
+   ],
+   "addrs": [
+    "0x4820a8",
+    "0x482b68",
+    "0x482e10"
+   ],
+   "family": "vehicleRenderImage_p.h",
+   "header": "vehicleRenderImage_w15_p.h",
+   "stem": "vehicleRenderImage_w15",
+   "survey": "recon/notes/reports/survey2_g03_2026-12-05.md",
+   "read_first": [
+    "recon/include/vehicleRenderImage_p.h",
+    "recon/program/code/vehicleRenderImage_p1.cpp",
+    "recon/program/code/vehicleRenderImage_p2.cpp",
+    "recon/notes/reports/vehiclerende_2026-11-27c.md",
+    "recon/include/vehicle_m.h"
+   ],
+   "facts": "VehicleRenderImage::render 0x4820a8 (2,080 B) and the two ground probes 0x482b68 (680 B; declared as sub_482b68 in vehicle_m.h line 33, the debris lighting coefficient: it may belong to the class, a request) and 0x482e10 (824 B). The earlier run left them as NOT WORKED. vehicleRenderImage_p.h is also included by Weapon_p0, Weapon_p1 and Weapon_p1b: never edit it. Tribes has only the base class (ShadowRenderImage)."
+  },
+  {
+   "wave": 7,
+   "name": "chatplugw15",
+   "cls": "ChatPlugin",
+   "holes": [
+    "0x54e168-0x54ed1c"
+   ],
+   "addrs": [
+    "0x54e1d4"
+   ],
+   "family": "netStats_p.h",
+   "header": "chatPlugin_w15_p.h",
+   "stem": "chatPlugin_w15",
+   "survey": "recon/notes/reports/survey2_g09_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/netStats.cpp",
+    "recon/include/netStats_p.h"
+   ],
+   "facts": "ChatPlugin::consoleCallback 0x54e1d4 (2,888 B): never written; the class is only declared (netStats.cpp line 88, esMain.cpp line 79). No Tribes ChatPlugin (sources.py). It is a console command switch: the fearPlugin and DatPlugin consoleCallback files show the spelling of such a switch (recon/program/code/fearCC/, tools scripts/switch_cases.py); the 1999 scripts name the commands. netStats_p.h is shared by database.cpp, mainMenuDelegate and simGuiButton parts: never edit it."
+  },
+  {
+   "wave": 7,
+   "name": "pilotsumw15",
+   "cls": "SimGui::GuiPilotSummaryCtrl",
+   "holes": [
+    "0x4d9c78-0x4da594"
+   ],
+   "addrs": [
+    "0x4d9cd0"
+   ],
+   "family": "guiSquadController_p.h",
+   "header": "guiPilotSummary_w15_p.h",
+   "stem": "simGuiPilotSummaryCtrl_w15",
+   "survey": "recon/notes/reports/survey2_g05_2026-12-05.md",
+   "read_first": [
+    "recon/include/guiSquadController_p.h",
+    "recon/notes/reports/squadctrl_2026-11-27d.md"
+   ],
+   "facts": "GuiPilotSummaryCtrl 0x4d9cd0 (2,244 B; showPilot/setText, GUESS): only declarations exist (guiSquadController_p.h line 46, recruitDelegate_p.h line 62). Starsiege-only (first build 0.183), no Tribes relative. guiSquadController_p.h is included by guiVehicleSummaryCtrl_p.h, guiMisBriefController_p.h and guiPersTags_p.h: never edit it."
+  },
+  {
+   "wave": 7,
+   "name": "prefpopw15",
+   "cls": "SimGui::HudDlgPrefPopUp",
+   "holes": [
+    "0x528984-0x528fd0",
+    "0x529014-0x529684"
+   ],
+   "addrs": [
+    "0x528acc",
+    "0x529014"
+   ],
+   "family": "hudDlgPref.h",
+   "header": "hudDlgPref_w15_p.h",
+   "stem": "hudDlgPref_w15",
+   "survey": "recon/notes/reports/survey2_g08_2026-12-05.md",
+   "read_first": [
+    "recon/include/hudDlgPref.h",
+    "recon/program/code/hudDlgPref.cpp",
+    "recon/notes/reports/dlgchat_2026-11-28.md",
+    "recon/program/code/optionsDelegate.cpp"
+   ],
+   "facts": "HudDlgPrefPopUp::onAdd 0x528acc (940 B) and slot 65 0x529014 (1,400 B; four dynamic_casts in a row loop): never written. The constructor, onKeyDown and onMessage are drafts in the same group: not yours. The dlgchat report lists the stand-ins needed (HudComboBox ctor 0x513504, RTTI size 0x308; HudButton ctor 0x50a548, size 0x2e4; GuiSlider; GuiScrollCtrl 0x4deb00): check with sources.py what exists before a stand-in. hudDlgPref_p2.cpp (0x528fd0-0x529014) is swapped between your holes. A dynamic_cast target copied from a twin may be wrong: the type descriptor address in retail decides."
+  },
+  {
+   "wave": 7,
+   "name": "sensorw15",
+   "cls": "Sensor",
+   "holes": [
+    "0x54ca0c-0x54d354",
+    "0x54d448-0x54dfc4"
+   ],
+   "addrs": [
+    "0x54cbf0",
+    "0x54d06c",
+    "0x54d448",
+    "0x54d6d0",
+    "0x54d938",
+    "0x54de90"
+   ],
+   "family": "sensor.h",
+   "header": "sensor_w15_p.h",
+   "stem": "sensor_w15",
+   "survey": "recon/notes/reports/survey2_g09_2026-12-05.md",
+   "read_first": [
+    "recon/include/sensor.h",
+    "recon/program/code/simGuiHudBase_vc3.cpp",
+    "recon/program/code/helperSet_54d354.cpp"
+   ],
+   "facts": "Six never-written sensor and timer helpers (3,016 B): timerStep (GUESS) 0x54cbf0 (564 B; extern declarations in herc_p1*, tank_p1, flyer_qc), 0x54d06c (256 B), 0x54d448 (264 B), 0x54d6d0 (436 B), Sensor::sub_54d938 (GUESS, 1,236 B; callers vehicle_m3, simGuiHudBase_vc3), 0x54de90 (260 B). The status label RecordingController is wrong (not_class_runs.csv: out-of-line inline and template code from Vehicle, Turret and the HUD). sensor.h already declares sub_54d938(Vehicle*, char, Point3F, float) (line 19) and the members Blip, contacts +0x24 and queryCopy +0x34; the other five functions have no declaration: they go into YOUR header."
+  },
+  {
+   "wave": 8,
+   "name": "hudbtnw16",
+   "cls": "SimGui::HudButton",
+   "holes": [
+    "0x50a548-0x50aab4"
+   ],
+   "addrs": [
+    "0x50a5b4"
+   ],
+   "family": "guiPersTags_p.h",
+   "header": "hudButton_w16_p.h",
+   "stem": "simGuiHudButton_w16",
+   "lib": "simgui",
+   "survey": "recon/notes/reports/survey2_g08_2026-12-05.md",
+   "read_first": [
+    "recon/simgui/code/simGuiHudButton_x1.cpp",
+    "recon/simgui/code/simGuiHudButton_p1.cpp",
+    "recon/notes/reports/wa_hudbutton_2026-12-03.md",
+    "recon/include/guiPersTags_p.h"
+   ],
+   "facts": "HudButton::onRender (GUESS) 0x50a5b4 (1,280 B; surface vtable calls): never worked (the wa_hudbutton run ran out of time). There is no HudButton header: simGuiHudButton_p1.cpp spells it as a struct on SimpleText and _x1.cpp on ActiveCtrl, and guiPersTags_p.h line 1555 declares the class: decide the base from the RTTI row and the vtable (the evidence goes in your header), and list the layout under requests."
+  },
+  {
+   "wave": 8,
+   "name": "droppodw16",
+   "cls": "DropPod",
+   "holes": [
+    "0x4ad994-0x4add4c"
+   ],
+   "addrs": [
+    "0x4ad994"
+   ],
+   "family": "dropPod_p.h",
+   "header": "dropPod_w16_p.h",
+   "stem": "dropPod_w16",
+   "needs": "run H (the two DropPod constructors in dropPod_p.h: (pos, vehicle) 0x4ad994 and (start, end, vehicle) 0x4adb34)",
+   "survey": "recon/notes/reports/survey2_g04_2026-12-05.md",
+   "read_first": [
+    "recon/program/code/dropPod_p.h",
+    "recon/program/code/fearCC/042_dropPod.inc",
+    "recon/program/code/dropPod_x5.cpp",
+    "recon/notes/reports/wb_droppod_2026-12-03.md"
+   ],
+   "facts": "The DropPod constructor (pos, vehicle) 0x4ad994 (768 B): never written; fearCC/042_dropPod.inc holds only an extern declaration with the header request. getRenderImage 0x4ae2e8 is at its stop rule: not yours."
+  }
+ ],
+ "left_out": [
+  "MainMenuDelegate::loadInputConfig 0x53afb4 (392 B): too small for an agent, a lead item (the key-map pattern is in optionsDelegate.cpp)",
+  "Tank steering 0x4338c8, 0x434bf0, 0x432e54 and Herc float 0x49d1fc, 0x49feb0, 0x4a11ec, 0x4a1624: the Vehicle turn-rate inline (blockers.csv, at its stop rule after 99 spellings)",
+  "ActionCoordinator 0x459be8, 0x45a8e8, 0x45aabc (3,232 B): header first (PlayerManager.h VehicleCreateRequestEvent inline constructor), then a spelling round, no first draft",
+  "Debrief buildScreen 0x542738 and the giant 0x543478: the Campaign layout first (Next item 6)",
+  "whole-only rows of survey 2 (compiler-made static initializers, communal destructors, StaticShape constructor): they count only with their whole file"
+ ],
+ "checked": "wf_a21ffc88-26a (2026-12-05): 6 Sonnet checkers told to refute the 28 items: 26 stand, 2 fixed (turretw16 names, weaponw15 held); 8 fact notes applied; no function already written, no unnamed Tribes file, no header clash inside a wave"
+}

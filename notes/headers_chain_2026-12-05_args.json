@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-05",
+ "briefs": [
+  {
+   "tag": "ha",
+   "deliverable": "the header declarations that the wave 7 units projw15, hudbw15 and weaponw15 wait on: projectile_p.h, hudBase_p.h and Weapon.h",
+   "unlocks": "three first-draft units of wave 7 (11,656 B never written: Projectile move/tick/terrain collision, the HudMapView render group, the Weapon constructor group) and the HudMapView label/icon drafts (1,968 B at 89-99% under -S) cannot be written as members until the headers declare them.",
+   "requests": [
+    "recon/include/projectile_p.h: merge the member declarations that today stand beside the sources in recon/program/code/projectile_ve.h and projectile_vf.h (the image at +0x228, the light at +0x2bc; recon/notes/reports/survey_proj_2026-12-05.md unit 1), so that the sources that include those two keep compiling to the same objects.",
+    "H-032 (projectile_p.h: projDefs as VectorPtr<ProjDef *> as DatPlugin_p.h has it) and H-042 (projectile_p.h: the declaration of the Projectile(int datId, TMat3F *tm, Point3F *vel, int owner) constructor 0x448810).",
+    "recon/include/hudBase_p.h: declare as HudMapView members the functions the drafts spell as free functions with the map first: the render group 0x50ff94, 0x5101bc, 0x5102fc, 0x510840, 0x510df4, 0x510fb8 and labelOverlapOf, placeAllLabels, labelPlace, measureLabel, projectAndPlace, drawIcon, drawAllIcons (GUESSED names; request open since the 152nd; recon/notes/reports/survey_hudb_2026-12-05.md units 1 and 4 with the addresses). Declarations only: the existing free-function drafts are not rewritten in this brief.",
+    "recon/include/Weapon.h: the inline ESPluginInstance constructor that Weapon::Weapon(int) 0x498188, Weapon::loadShape 0x497d98 and Weapon::~Weapon 0x4982f4 need (quirk C30; recon/notes/reports/survey_vcust_weap_2026-12-05.md rows 0x497d98 and 0x498188; report wg_weapon_a), H-035 (Weapon::loadFlashShape 0x497a78; shapeRes/flashRes as Resource<TS::Shape>) and H-045 (WeaponData::hasCooldown +0xd5 and faceCamera +0x119 as int comparisons)."
+   ]
+  },
+  {
+   "tag": "hb",
+   "deliverable": "the header declarations that the wave 8 unit droppodw16 and two blocked drafts wait on: dropPod_p.h, PlayerManager.h, waitRoomDelegate_p.h",
+   "unlocks": "768 B never written (the DropPod constructor) and two stuck drafts (ActionCoordinator::onSimActionEvent 2,560 B, GuiMisBriefController buildLists) name these declarations as their first need.",
+   "requests": [
+    "recon/program/code/dropPod_p.h: declare the two DropPod constructors (pos, vehicle) 0x4ad994 and (start, end, vehicle) 0x4adb34 (the HEADER REQUEST in recon/program/code/fearCC/042_dropPod.inc; recon/notes/reports/survey2_g04_2026-12-05.md).",
+    "recon/include/PlayerManager.h: VehicleCreateRequestEvent's inline constructor must set the address (0x273, 0x800) inside the null check (tables/blockers.csv row actionCoordinator, blocker 0x459be8; recon/notes/reports/survey2_g02_2026-12-05.md).",
+    "recon/include/waitRoomDelegate_p.h: ActiveCtrl gets a public DWORD at +0x1b8, the message tag (guiSlider_p.h calls it `message`); GuiMisBriefController buildLists uses a local TAGSET macro until then (PROGRESS_LOG 186th, header request of the misbrief agent)."
+   ]
+  },
+  {
+   "tag": "hc",
+   "deliverable": "the open rows of tables/header_requests.csv for vehicle_p.h, herc_p.h and guiCompList_p.h",
+   "unlocks": "the Vehicle, Herc and GuiCompList units of waves 7-9 include these headers read-only; each open row is a stand-in a matcher had to write around (0x471854 1,680 B waits on H-037; GuiCompList 0x4e9b0c 3,820 B on H-056).",
+   "requests": [
+    "H-037 (vehicle_p.h: the Damage/ESDamage stand-in replaced by esDamage.h, ShieldState::hit through shieldState.h, Sub04 typed as Damage::Component).",
+    "H-039, H-048, H-054, H-057 (vehicle_p.h: warnEmptySlots and getMountSlot; Damage dump and dumpContains; the flag byte at +0x9b9; ShieldUpdate::read, ShieldState::applyRecord, Axis::sub_4843b0 and the char at +0xb18).",
+    "H-040 (herc_p.h: Herc::unkCc8 at +0xcc8, WeaponArray::updateAll 0x496168, the HercImage members of the sx_herc report).",
+    "H-056 and H-030 (guiCompList_p.h: virtual setSelected(Int32) in slot 66, retail 0x4e9b0c; the buildComponentList parameter names)."
+   ]
+  }
+ ]
+}

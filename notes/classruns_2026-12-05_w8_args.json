@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "vehw16",
+   "what": "Vehicle: the never-written functions 0x46f30c, 0x4704a4 (2344 B)",
+   "range": "0x46f244-0x470894",
+   "limits": "0x46f244-0x470894 (only the holes 0x46f244-0x46fb34, 0x4701c4-0x470894; swapped files lie between them)",
+   "brief": "work/briefs/u_0x46f244/Vehicle.md and work/briefs/u_0x4701c4/Vehicle.md (one brief per hole)",
+   "header": "vehicle_w16_p.h",
+   "stem": "vehicle_w16",
+   "facts": "Vehicle::setTarget 0x46f30c (1,336 B; it builds events inline and emits communals: say in the report which) and the fire-mask handler 0x4704a4 (1,008 B). 0x46f9c0 and 0x46fd84 have drafts within reach of a spelling round: not yours. Open functions of your holes (status table): 0x46f244 (200 B, Vehicle::sub_46f244): has a draft (vehicle_m3.cpp, strict 80%): not yours; 0x46f30c (1336 B, Vehicle::setTarget): YOURS, never written; 0x46f844 (380 B, Vehicle::sub_46f844): has a draft (vehicle_m3.cpp, strict 72.7%): not yours; 0x46f9c0 (372 B, Vehicle::sub_46f9c0): has a draft (vehicle_m3.cpp, strict 45.1%): not yours; 0x4701c4 (84 B, Vehicle::sub_4701c4): has a draft (vehicle_m2.cpp, strict 97.1%): not yours; 0x470218 (652 B, Vehicle::getMountPosition): has a draft (vehicle_m2.cpp, strict 47.7%): not yours; 0x4704a4 (1008 B, Vehicle fire-mask handler): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x46f244-0x46fb34 lies after vehicle_m3b.cpp and before vehicle_m3c.cpp; 0x4701c4-0x470894 lies after vehicle_m3d.cpp and before vehicle_w9_p1.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/veh8_2026-11-21.md, recon/notes/reports/wf_veh_2026-12-03.md, recon/notes/reports/wg_veh_2026-12-03.md, recon/notes/reports/bf_veh_2026-12-03.md, recon/notes/reports/veh7_2026-11-21.md. Survey report of the group: recon/notes/reports/survey_veh_a_2026-12-05.md. Read first: recon/program/code/vehicle_m3.cpp, recon/program/code/vehicle_m2.cpp, recon/include/vehicle_m3.h, recon/include/vehicle_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit vehicle_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "flyerw16",
+   "what": "Flyer: the never-written functions 0x437094, 0x4372fc, 0x43750c (1400 B)",
+   "range": "0x43705c-0x43760c",
+   "limits": "0x43705c-0x43760c",
+   "brief": "work/briefs/u_0x43705c/Flyer.md",
+   "header": "flyer_w16_p.h",
+   "stem": "flyer_w16",
+   "facts": "The head of the first Flyer file: 0x437094 (616 B), 0x4372fc (528 B), 0x43750c (256 B). findDef 0x43705c (56 B) is parked at its stop rule (the same puzzle as Tank::findDef): not yours. Tank and Herc heads are the twins. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice). Open functions of your holes (status table): 0x43705c (56 B): has a draft (flyer_p1a.cpp, strict 38.3%): not yours; 0x437094 (616 B): YOURS, never written; 0x4372fc (528 B): YOURS, never written; 0x43750c (256 B): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x43705c-0x43760c lies after helperSet_436f68.cpp and before SelectionSet_43760c.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/we_flyer_a_2026-12-03.md, recon/notes/reports/wf_flyer_a_2026-12-03.md, recon/notes/reports/wg_flyer_a_2026-12-03.md. Survey report of the group: recon/notes/reports/survey_flyer_2026-12-05.md. Read first: recon/include/flyer_p.h, recon/include/vehicle_p.h, recon/program/code/flyer_ub.h, recon/include/flyer_w8_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit flyer_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "turretw16",
+   "what": "Turret: the never-written functions 0x442ac4, 0x442c10, 0x4431b0, 0x443778, 0x443814, 0x444dd8, 0x445480, 0x4455e0, 0x445a58, 0x445c9c (6072 B)",
+   "range": "0x442abc-0x4461e0",
+   "limits": "0x442abc-0x4461e0 (only the holes 0x442abc-0x442ee8, 0x4431b0-0x443458, 0x443778-0x443a24, 0x444dd8-0x4453a4, 0x445480-0x445960, 0x445a58-0x445c2c, 0x445c9c-0x4461e0; swapped files lie between them)",
+   "brief": "work/briefs/u_0x442abc/Turret.md and work/briefs/u_0x4431b0/Turret.md and work/briefs/u_0x443778/Turret.md and work/briefs/u_0x444dd8/Turret.md and work/briefs/u_0x445480/Turret.md and work/briefs/u_0x445a58/Turret.md and work/briefs/u_0x445c9c/Turret.md (one brief per hole)",
+   "header": "turret_w16_p.h",
+   "stem": "turret_w16",
+   "facts": "SECOND CHOICE (a continuation: two capped runs, turretw7 and turretw8, did not reach these; the 177th measured half the yield on continuations). Turret: the constructor Turret::Turret 0x442ac4 with its loop part 0x442c10 (one function in two status rows, 696 B; survey 2: the layout is in turret_p.h, a first draft, not a continuation); sub_4431b0 (680 B), onSimMessageEvent 0x443778 (156 B), onSimDamageEvent 0x443814 (528 B), pickTarget 0x444dd8 (1,484 B; GUESS name in turret_w8_p.h line 139; the status label tick is wrong: Turret::tick is 0x444c78 in turret_z2.cpp, not yours), setTarget(int id) 0x445480 (352 B; GUESS name in turret_w8_p.h line 128), 0x4455e0 (896 B), 0x445a58 (468 B), 0x445c9c (812 B). Several touch the shared string and table pool, so a part may swap only merged with its neighbour: prove with swap_preflight.py and report an unproven line. Tribes turret.cpp is a different class (GameBase): a structural hint only. Open functions of your holes (status table): 0x442abc (8 B): the text scan names flyer_p4b.cpp flyer_p4b_x1.cpp: look for a draft before writing, not yours if one exists; 0x442ac4 (332 B, Turret::Turret): YOURS, never written; 0x442c10 (364 B, Turret::Turret (loop part)): YOURS, never written; 0x442d7c (164 B, Turret::~Turret): small, goes with the unit if it is cheap; 0x442e20 (200 B, Turret::fnResolve): has a draft (turret_q2.cpp, strict 100%): not yours; 0x4431b0 (680 B, Turret::sub_4431b0): YOURS, never written; 0x443778 (156 B, Turret::onSimMessageEvent): YOURS, never written; 0x443814 (528 B, Turret::onSimDamageEvent): YOURS, never written; 0x444dd8 (1484 B, Turret::tick): YOURS, never written; 0x445480 (352 B): YOURS, never written; 0x4455e0 (896 B): YOURS, never written; 0x445a58 (468 B): YOURS, never written; 0x445c9c (812 B): YOURS, never written; 0x445fc8 (536 B, Turret::loadFireAI): the text scan names turret_w8_p4.cpp: look for a draft before writing, not yours if one exists. Neighbours (swapped, not yours; read them for names and spelling): 0x442abc-0x442ee8 lies after helperSet_4429c8.cpp and before turret_p3a.cpp; 0x4431b0-0x443458 lies after turret_q3.cpp and before turret_p5a.cpp; 0x443778-0x443a24 lies after turret_p4.cpp and before turret_p5b.cpp; 0x444dd8-0x4453a4 lies after turret_p2a.cpp and before EditControlSel_4453a4.cpp; 0x445480-0x445960 lies after turret_w8_p2.cpp and before turret_x13.cpp; 0x445a58-0x445c2c lies after turret_x13.cpp and before turret_x4.cpp; 0x445c9c-0x4461e0 lies after turret_x4.cpp and before turret_w7_p6.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/turret_2026-11-24.md, recon/notes/reports/wd_turret_2026-12-03.md, recon/notes/reports/we_turret_2026-12-03.md, recon/notes/reports/turretw7_2026-12-05.md, recon/notes/reports/turretw8_2026-12-05.md. Survey report of the group: recon/notes/reports/survey_herc_2026-12-05.md. Read first: recon/include/turret_p.h, recon/include/turret_w7_p.h, recon/include/turret_w8_p.h, recon/notes/reports/turretw7_2026-12-05.md, recon/notes/reports/turretw8_2026-12-05.md, recon/notes/reports/survey2_g02_2026-12-05.md. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit turret_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "hudbtnw16",
+   "what": "SimGui::HudButton: the never-written functions 0x50a5b4 (1280 B)",
+   "range": "0x50a548-0x50aab4",
+   "limits": "0x50a548-0x50aab4",
+   "brief": "work/briefs/u_0x50a548/SimGui_HudButton.md",
+   "header": "hudButton_w16_p.h",
+   "stem": "simGuiHudButton_w16",
+   "facts": "HudButton::onRender (GUESS) 0x50a5b4 (1,280 B; surface vtable calls): never worked (the wa_hudbutton run ran out of time). There is no HudButton header: simGuiHudButton_p1.cpp spells it as a struct on SimpleText and _x1.cpp on ActiveCtrl, and guiPersTags_p.h line 1555 declares the class: decide the base from the RTTI row and the vtable (the evidence goes in your header), and list the layout under requests. Open functions of your holes (status table): 0x50a548 (52 B): the text scan names hudManager.cpp simGuiHudButton_x1.cpp: look for a draft before writing, not yours if one exists; 0x50a57c (56 B): the text scan names simGuiHudButton_x1.cpp: look for a draft before writing, not yours if one exists; 0x50a5b4 (1280 B, SimGui::HudButton::onRender (guess)): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x50a548-0x50aab4 lies after helperSet_50a454.cpp and before simGuiHudButton_p1.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/wa_hudbutton_2026-12-03.md. Survey report of the group: recon/notes/reports/survey2_g08_2026-12-05.md. Read first: recon/simgui/code/simGuiHudButton_x1.cpp, recon/simgui/code/simGuiHudButton_p1.cpp, recon/notes/reports/wa_hudbutton_2026-12-03.md, recon/include/guiPersTags_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit guiPersTags_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "simgui",
+   "cap": 60
+  },
+  {
+   "name": "droppodw16",
+   "what": "DropPod: the never-written functions 0x4ad994 (768 B)",
+   "range": "0x4ad994-0x4add4c",
+   "limits": "0x4ad994-0x4add4c",
+   "brief": "work/briefs/u_0x4ad994/DropPod.md",
+   "header": "dropPod_w16_p.h",
+   "stem": "dropPod_w16",
+   "facts": "The DropPod constructor (pos, vehicle) 0x4ad994 (768 B): never written; fearCC/042_dropPod.inc holds only an extern declaration with the header request. getRenderImage 0x4ae2e8 is at its stop rule: not yours. Open functions of your holes (status table): 0x4ad994 (768 B, DropPod ctor (pos, vehicle)): YOURS, never written; 0x4adc94 (128 B): small, goes with the unit if it is cheap; 0x4add14 (56 B): small, goes with the unit if it is cheap. Neighbours (swapped, not yours; read them for names and spelling): 0x4ad994-0x4add4c lies after helperSet_4ad8a0.cpp and before dropPod_x1.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/fearplug_2026-11-26.md, recon/notes/reports/wb_droppod_2026-12-03.md. Survey report of the group: recon/notes/reports/survey2_g04_2026-12-05.md. Read first: recon/program/code/dropPod_p.h, recon/program/code/fearCC/042_dropPod.inc, recon/program/code/dropPod_x5.cpp, recon/notes/reports/wb_droppod_2026-12-03.md. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit dropPod_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  }
+ ]
+}

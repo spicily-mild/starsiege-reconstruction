@@ -1,0 +1,205 @@
+survey,addr,size,name,state,strict_pct,lenient_pct,diff_class,measured,rounds,file,note,verified
+g01,0x402004,720,setupServerManager,draft_diff,97.1,99.6,register,y,,recon/program/code/esMain.cpp,Box3F copy goes through edx where retail uses eax; esMain.cpp whole-file blocker.,y
+g01,0x402fdc,420,,unwritten,,,,,,,Real code in the communal area after the NetStats file. No source home: fresh only with its owner TU.,y
+g01,0x403f0c,644,,not_code,,,none,y,,,"verifier: PROGRESS_LOG 5194 end hint. Descriptor words first, but real code (push esi prologues at 0x403f36, 0x403ffc, 0x40406c) and a ret at 0x40418c; mixed data + communal dtor code in the main-program commun | Type-descriptor block (PROGRESS_LOG 72nd end hint). The first bytes are descriptor words.",y
+g01,0x404190,484,,not_code,,,none,y,,,"verifier: PROGRESS_LOG 5194 end hint 0x404190. Data first, then code prologues at 0x404279 and 0x404367 ending in a ret at 0x404370; mixed. | Type-descriptor block (end hint 0x404190).",y
+g01,0x40454c,1052,SimCameraOrbit::SimCameraOrbit,draft_diff,73.5,80.7,shape,y,,recon/program/code/simCameraOrbit.cpp,The ShellOpenPlugin label is wrong; this is the SimCameraOrbit constructor. Ours is 1104 B against 1052 B retail.,y
+g01,0x4070d0,404,SimCameraOrbit::onSimCameraOrbitEvent,draft_diff,91.1,98.4,unknown,y,,recon/program/code/simCameraOrbit.cpp,Draft not in swaps.,
+g01,0x4075e8,388,,not_code,,,,,,,Type descriptors 0x4075e8-0x40776c (simCameraOrbit.cpp head). The hint mentions are casts naming the descriptor.,y
+g01,0x407a2c,1480,SimNetObject::~SimNetObject,not_code,,,none,y,,,"verifier: simCameraOrbit.cpp:34 and PROGRESS_LOG 3739: 50 B deleting dtor (real code, ~SimNetObject) then 16 type descriptors 0x407a60-0x407ff4. Mostly data; head 50 B is communal code. Mixed: not a 1480 B func | About 52 B deleting dtor, then type descriptors 0x407a60-0x407ff4 (simCameraOrbit.cpp head); the mention is the end-block comment.",y
+g01,0x408150,328,,not_code,,,,,,,Type descriptors 0x408150-0x4085b4; the mention is the head comment.,
+g01,0x408298,796,,not_code,,,none,y,,,"verifier: Inside orbit head's 0x408150-0x4087a8 descriptor block, but listing shows data to about 0x4082fc, then real communal deleting-dtor code from 0x408300 (calls ~AbstractTaggedClass, ends ret near 0x4085b | Same descriptor block.",y
+g01,0x40862c,380,,not_code,,,,,,,Same descriptor block.,
+g01,0x40b5d0,380,SimCameraEasy::onEasyEvent,draft_diff,95.1,99.2,unknown,y,,recon/program/code/simCameraEasy.cpp,"Draft, one step from the lenient match.",
+g01,0x40b8b0,328,SimCameraEasyEvent::unpack,draft_diff,92.9,95.5,shape,y,,recon/program/code/simCameraEasy.cpp,Ours is 320 B against 324 B retail.,
+g01,0x40bba8,672,,not_code,,,none,y,,,"verifier: simCameraEasy.cpp:9: TaggedClass block 0x40b9f8-0x40bed8 (generated). Descriptor words first, then code starts at about 0x40bd65 (create/dump/initFields members of the TaggedClass). Mixed; communal ge | TaggedClass block and descriptor data; the first bytes are descriptor words (simCameraEasy.cpp head: generated).",y
+g01,0x40befc,368,,not_code,,,,,,,Type descriptors 0x40befc-0x40c06c; the mention is the head comment.,
+g01,0x40c11c,756,,not_code,,,none,y,,,"verifier: not_class_runs.csv:7 row 0x40c0d0 (typeinfo and deleting dtors of SimTerrain member classes, simCameraEasy TU communal tail). Listing: data first, real deleting-dtor code from about 0x40c234 to 0x40c2 | Type-descriptor data (not_class_runs.csv row 0x40c0d0).",y
+g01,0x40c4f0,432,TS::RenderItem deleting dtor,unwritten,,,,,,,"A 23 B dtor (twin job11 J11V40c4f0, in second_tier.csv) followed by descriptor data. Communal of the SimCameraEasy TU. The forceScopeHandler.cpp mention is its head comment.",y
+g01,0x40d570,636,ArmorState::sub_40d570,draft_diff,70.5,92.1,register,y,,recon/program/code/vehsys40d560.cpp,The blockers row says 93.9%; measured lower.,y
+g01,0x41ab38,1176,DummyScopeObject::buildScopeAndCameraInfo,draft_diff,40.2,83.1,slot_frame,y,,recon/program/code/playerPacketStream.cpp,Retail keeps this and camInfo in stack slots; the file comment says 61%.,y
+g01,0x41afd0,308,,not_code,,,,,,,Typeid of the preload manager (fearCC 028 inc); generated code and data 0x41afd0-0x41b4a3 per the playerPacketStream.cpp head.,
+g01,0x422974,1384,,unwritten,,,,,,,Compiler-made static initializer of the 20 TaggedClass statics (PlayerManager_pl.cpp head: a not-here list). Counts only with the whole PlayerManager file.,y
+g01,0x422edc,296,,unwritten,,,,,,,"Compiler-made terminator, calls ~AbstractTaggedClass per static; the mention is a list in the head.",y
+g01,0x423004,292,,not_code,,,,,,,ESCSDelegate typeid (020_ban.inc is a caller comment); descriptor data.,
+g01,0x4235dc,280,,not_code,,,,,,,Descriptor data.,
+g01,0x4236f4,288,,not_code,,,,,,,Descriptor data.,
+g01,0x423a9c,648,,not_code,,,,,,,Descriptor data.,y
+g02,0x4254e0,1084,PlayerManager tail type descriptors,not_code,,,,,,recon/program/code/taggedClassGameStatusEvent.cpp,taggedClassGameStatusEvent.cpp:4 head: type descriptor records in code segment; mention only,y
+g02,0x42591c,360,Vector<PingEntry/GameEntry> descriptors,not_code,,,,,,recon/program/code/taggedClassGameStatusEvent.cpp,head line 5 says belongs to other files; strings are type names,y
+g02,0x425a84,288,PlayerManager tail communals,unwritten,,,,,,,"aiManeuver.cpp:5 head comment on bounds; compiler-emitted deleting dtors and descriptors; fresh, no own file",y
+g02,0x442ac4,332,Turret::Turret,unwritten,,,,,,,turret_p.h:4 layout comment only; fresh (Tribes turret.cpp:43 is a different Turret),y
+g02,0x442c10,364,Turret::Turret (loop part),unwritten,,,,,,,same function as 0x442ac4 (0x442ac4-0x442d7c); fresh,y
+g02,0x4475c0,432,DamageChangedEvent dtor / Turret communal tail,unwritten,,,,,,,damagechange report: appears only once Turret::setTarget 0x445480 (unwritten) exists,y
+g02,0x4479b4,1104,SSRenderImage type descriptors,not_code,,,,,,,ssrender_2026-12-03.md: RTTI data,y
+g02,0x44ff7c,968,StaticShape::StaticShape,unwritten,,,,,,,staticShape_p1.cpp:18 'Not written' list; emits vtable (C30); Tribes ctor empty so fresh,y
+g02,0x459750,444,ActionCoordinator::onGameResume,draft_same_shape,100,,none,y,0,recon/program/code/actionCoordinator.cpp,"not in relink: literal pool cuts, whole-file only (blockers row 32)",y
+g02,0x459940,600,ActionCoordinator::processEvent,draft_same_shape,100,,none,y,,recon/program/code/actionCoordinator.cpp,same whole-file reason,y
+g02,0x459be8,2560,ActionCoordinator::onSimActionEvent,draft_diff,88.5,95.2,shape,y,,recon/program/code/actionCoordinator.cpp,2487 B vs 2560; needs VehicleCreateRequestEvent inline ctor in PlayerManager.h,y
+g02,0x45a8e8,372,ActionCoordinator::createCameras,draft_diff,76.1,95.8,slot_frame,y,,recon/program/code/actionCoordinator.cpp,367 B vs 372 B,
+g02,0x45aabc,300,ActionCoordinator::getFade,draft_diff,96.7,96.7,shape,y,,recon/program/code/actionCoordinator_p8.cpp,records say EXACT (swaps line 597 parked); measured DIFF 292 vs 298 B,
+g02,0x45abe8,328,ActionCoordinator::chatFlooded,draft_same_shape,100,,none,y,,recon/program/code/actionCoordinator.cpp,"whole-file only, waits for getFade/data layout",
+g02,0x45b20c,280,HudMtrChatRecieve descriptor + deleting dtor,unwritten,,,,,,,actionCoordinator.cpp:11 head comment on communals; no authored body; fresh with whole file,y
+g02,0x45b710,356,HudMtrCtrl type descriptors,not_code,,,,,,,guiPersTags_p.h:1747 names descriptor records,y
+g02,0x45b8f8,304,HudBaseCtrl/ActiveCtrl deleting dtor + descriptor,unwritten,,,,,,,actionCoordinator.cpp:13 head comment only; communal,y
+g02,0x45bf88,596,DustManager::onSimRenderQueryImage,draft_diff,57.9,92.3,slot_frame,y,2,recon/program/code/dustManager.cpp,at stop rule (blockers row 81); dustManager_p1b.cpp 48.4/86.9,y
+g02,0x460fa8,272,closeNetVolume,draft_same_shape,100,,none,y,,recon/program/code/csDelegate_p2.cpp,"not in relink: literals not contiguous, needs static ctor 0x4610b8 and whole file (blockers row 71); csDelegate.cpp copy DIFF 95.5",
+g02,0x4611b4,820,type descriptor block,not_code,,,,,,,csDelegate.cpp:8 head and csdelegate_2026-11-27f.md,y
+g02,0x464a4c,276,SSTimerSet::FullSet tail,not_code,,,,,,,"not_class_runs.csv row 9: descriptors and communal triple, no function of its own",y
+g02,0x464cac,1216,ESShapeInstance type descriptors,not_code,,,,,,,esshapeinst_2026-11-30.md: not code,y
+g02,0x46516c,752,Damage::onAdd stub + communal tail,not_code,,,,,,recon/program/code/shieldState.cpp,shieldState.cpp:8 comment only; esdamage end-of-TU tail (not_class_runs row 6),y
+g03,0x4658a4,844,ShieldState::hit,draft_diff,97.1,100,register,y,2,recon/program/code/shieldState.cpp,REGISTERS-ONLY; head says functional but no row in tables/functional.csv,y
+g03,0x465e34,820,ShieldState::tick,draft_diff,97.5,100,register,y,2,recon/program/code/shieldState.cpp,REGISTERS-ONLY; tank_p1.cpp:286 only declares sub_465e34; no functional row,
+g03,0x4820a8,2080,VehicleRenderImage::render,unwritten,,,,,,,vehicleRenderImage_p1.cpp head only gives bounds 0x481fc0-0x4820a8; p_h declares render; report says NOT WORKED; fresh,y
+g03,0x482b68,680,sub_482b68,unwritten,,,,,,,"declaration only (vehicle_m.h:33, debris lighting coefficient); fresh",y
+g03,0x482e10,824,,unwritten,,,,,,,only a 'NOT WORKED ground probes' line in vehiclerende report; fresh,y
+g03,0x48868c,1012,ESNavMarker::onSimRenderQueryImage,draft_diff,69.3,96.5,register,y,3,recon/program/code/esNavMarker.cpp,"comment says 83-93%, stale",y
+g03,0x489c84,3684,Footprints::addQuad,unwritten,,,,,,,esNavMarkerFp.cpp:207 is a NOT WRITTEN outline comment; fresh,y
+g03,0x48b694,1976,SimCameraFly::SimCameraFly,draft_diff,99.8,99.8,calls_offsets,y,1,recon/program/code/simCameraFly.cpp,retail repeats FlyLinear ctor lea pair once; also vtable/_DATA overlap with x2,y
+g03,0x48bea4,348,SimCameraFly::processEvent,draft_same_shape,100,,,y,1,recon/program/code/simCameraFly_x1.cpp,"not in relink: CALLS; x1 preflight FAIL, dword 0x6c6f64 shares Camera/camera.sae literals (wb_camfly)",
+g03,0x48c3bc,1420,SimCameraFly::update,draft_diff,56.7,85,shape,y,2,recon/program/code/simCameraFly.cpp,"head says 78%, stale; collision loop reference binding",y
+g03,0x48ca0c,392,sub_48ca0c,draft_diff,93.2,97.7,register,y,2,recon/program/code/simCameraFly.cpp,retail byte compare of recordOnly,
+g03,0x48cbf8,432,SimCameraFly::onSimActionEvent,draft_diff,66.4,90,register,y,4,recon/program/code/simCameraFly.cpp,stop rule reached per wb_camfly,
+g03,0x48cf60,608,FlyLinear::step,draft_same_shape,100,,,y,2,recon/program/code/simCameraFly_x3.cpp,"exact, not in relink; swap blocked/early landing trap (PROGRESS_LOG 6803), preflight PASS in wb_camfly; swap_ready check needed",
+g03,0x48d238,772,FlyAngular::step,draft_diff,66.1,98.5,slot_frame,y,2,recon/program/code/simCameraFly.cpp,"report cites 92.8% with another spelling, committed one measures 66.1",
+g03,0x49045c,264,PosCode::sub_49045c,draft_diff,57.1,93.1,shape,y,1,recon/program/code/simCameraWaypoint2.cpp,retail materialises == as sete/and/test,
+g03,0x49061c,616,PosCode::sub_49061c,draft_diff,73.8,91.8,slot_frame,y,1,recon/program/code/simCameraWaypoint2.cpp,"two int locals, old value read once",
+g04,0x491d64,1512,ESBeam::sub_491d64,draft_diff,67.7,75.3,shape,y,1,recon/program/code/esBeamRenderImage_p16.cpp,compiled 1432 B vs 1512; beam5 pass draft; esBeamRenderImage.cpp:8 'not written' list is stale,y
+g04,0x492f58,536,ESBeam hit explosion,draft_diff,98.4,98.4,order,y,1,recon/program/code/esBeamRenderImage_p11.cpp,"same size and insn count; -S does not move it, so not registers",
+g04,0x493d28,704,ESBeam::unpackUpdate,draft_broken,,,compile_error,y,1,recon/program/code/esBeamRenderImage_p9.cpp,line 33 cannot convert BeamTarget* to BeamVictim*; head figure 86.9 / 96.9 -S is stale,y
+g04,0x49557c,264,WeaponArray::fireGroup,draft_diff,60.5,84.3,register,y,2,recon/program/code/Weapon_p1.cpp,"list label TaggedClass<ESBeam> is wrong; blockers.csv row c137_fgrp, stop rule, registers open",
+g04,0x4a1624,1252,,unwritten,,,,,0,,"hint blocker: hercfw11 report line 14 lists it NOT WRITTEN (turn-rate inline, calls blocked 0x49feb0); label ESPluginInstance is wrong, it is a Herc float handler; model_first",y
+g04,0x4a9c2c,8116,HercPlugin::parseOrder,draft_diff,47.3,88.9,shape,y,1,recon/program/code/hercPlugin2.cpp,compiled 8217 B vs 8114; hercPlugin_p3.cpp holds only a declaration; whole giant,y
+g04,0x4ad2ec,805,Vehicle::OrderRetreat::update,draft_diff,49.4,63.6,shape,y,1,recon/program/code/vehicleOrders.cpp,compiled 908 B vs 805; head says stop rule reached for Retreat,y
+g04,0x4ad994,768,"DropPod ctor (pos, vehicle)",unwritten,,,,,0,,fearCC/042_dropPod.inc:6 is only an extern declaration with a HEADER REQUEST; no twin; fresh,y
+g04,0x4ae2e8,1008,DropPod::getRenderImage,draft_diff,36.6,78.9,slot_frame,y,2,recon/program/code/dropPod_x5.cpp,952 B vs 1008; head records two rounds and a stop rule (retail copies m_dot operands to stack temps),y
+g04,0x4bb9c8,296,SimDebrisCloud type descriptor,not_code,,,,,0,,tables/export_gaps.csv class a type descriptor; rtti_classes_retail.csv SimDebrisCloud; the fearCC/137 mention is a tpid comment,y
+g04,0x4bc330,580,ESShapeInstance::loadSkin,draft_diff,64.6,91.8,slot_frame,y,0,recon/program/code/esShapeInstance.cpp,561 B vs 577,
+g04,0x4bcbac,624,dumpNode + ESShapeInstance::dumpShape,draft_diff,83.9,100,register,y,0,recon/program/code/esShapeInstance.cpp,"row spans two functions: dumpNode (static, no symbol, not measurable) and dumpShape 0x4bcc88 (401 B), measured at 0x4bcc88: strict 83.9, -S 100.0 REGISTERS-ONLY, functional candidate",
+g04,0x4bd0d0,276,sub_4bd0d0,draft_diff,88.1,93.8,order,y,1,recon/program/code/esShapeInstance2.cpp,stop-rule note in file; 276 B vs 274,
+g04,0x4bd2a4,792,sideClear,draft_diff,78.9,99.4,slot_frame,y,1,recon/program/code/esShapeInstance2.cpp,788 B vs 789; -S 99.4 so near; fearCC/006_isSafe.inc and fearPlugin_cc.cpp only call it,
+g05,0x4bf000,520,GuiCanvas drawFrame,draft_diff,94.2,98.4,register,y,3,recon/program/code/guiEnterTextEdit.cpp,stop rule 2026-12-01 (blockers.csv); neighbours p1/p2 swapped,
+g05,0x4c2e64,328,GuiIRCServerFancyList::~GuiIRCServerFancyList,draft_same_shape,100,,none,y,0,recon/program/code/fearGuiIRCHelpControl.cpp,"hint draft is real body; not in relink: only p1 0x4c33e8 swapped, addServer DIFF; fearGuiIRCServerList.cpp head wrongly lists it NOT WORKED",
+g05,0x4c2fac,508,GuiIRCServerFancyList::onAdd,draft_same_shape,100,,none,y,0,recon/program/code/fearGuiIRCHelpControl.cpp,same as dtor; part not placed,
+g05,0x4c32a8,320,GuiIRCServerFancyList::addServer,draft_diff,89.6,99.3,register,y,1,recon/program/code/fearGuiIRCHelpControl.cpp,register allocation stop rule per p1 head,
+g05,0x4c3b28,260,GuiIRCTextEdit::onKeyDown,draft_diff,93.8,93.8,shape,y,1,recon/program/code/FearGuiIRCTextEdit.cpp,not register-only; Tribes tribes/program/code/FearGuiIRCTextEdit.cpp is a relative,
+g05,0x4c4b74,948,GuiIRCListBox::onRender,draft_diff,75,94,slot_frame,y,2,recon/program/code/guiIRCListBox.cpp,blocker: retail builds selection RectI through Point2I stack temporaries,
+g05,0x4c53c8,384,GuiIRCChannelListBox::onRightMouseUp,draft_same_shape,100,,none,y,0,recon/program/code/guiIRCListBox.cpp,"hint vfunc_71 is this function (guiIRCListBox.cpp:157); file not in relink, neighbours 0x4c4a30-0x4c53c8 unstarted, whole-file only",
+g05,0x4c5768,304,GuiTextList::~GuiTextList,draft_diff,40,62.9,shape,y,1,recon/program/code/guiIRCListBox_x1.cpp,208 B code plus 96 B RTTI data; wa_ircview report asks for a virtual dtor declaration in the shared header,
+g05,0x4d6980,732,GuiProfilePack::onRenderCell,draft_diff,82.2,98.3,slot_frame,y,1,recon/program/code/simGuiProfilePack.cpp,"one extra frame slot, stop rule",
+g05,0x4d6fb8,412,GuiButton::GuiButton,draft_diff,51.5,91.1,shape,y,1,recon/program/code/simGuiButton.cpp,"label says ProfilePack; it is the GuiButton ctor (vtable 0x6d5fcc), simGuiButton.cpp:21",
+g05,0x4d78d0,1404,GuiButton::renderStyle7,draft_diff,47.2,79.4,shape,y,0,recon/program/code/simGuiButton.cpp,wa_guibutton report: not worked (budget),y
+g05,0x4d7e4c,1476,GuiButton::renderDefault,draft_diff,54.4,75.3,shape,y,0,recon/program/code/simGuiButton.cpp,same,y
+g05,0x4d8410,960,GuiButton::renderPlain,draft_diff,63.3,89.6,shape,y,0,recon/program/code/simGuiButton.cpp,same,
+g05,0x4d9cd0,2244,GuiPilotSummaryCtrl (showPilot/setText guess),unwritten,,,,,0,,"only declarations (guiSquadController_p.h:46, recruitDelegate_p.h:62); no Tribes relative; fresh",y
+g05,0x4dae0c,520,GuiSquadSummaryCtrl::onWake,draft_diff,99.4,100,register,y,1,recon/program/code/simGuiSquadSummaryCtrl.cpp,-S REGISTERS-ONLY; file head says FUNCTIONAL but no row in tables/functional.csv,
+g05,0x4db52c,960,GuiYNButton::renderYes,draft_diff,86.3,95.9,slot_frame,y,2,recon/program/code/simGuiYNButton.cpp,blocker: retail spills text pointer to a slot,
+g05,0x4db8ec,1000,GuiYNButton::renderNo,draft_diff,79.1,94.7,slot_frame,y,2,recon/program/code/simGuiYNButton.cpp,same,
+g05,0x4dc090,412,GuiComboTextList::onRender,draft_diff,96.2,99,register,y,2,recon/program/code/simGuiCombo.cpp,previous stop rule,
+g05,0x4dc488,1020,GuiComboPopUp::onRender,draft_diff,51,69.7,shape,y,2,recon/program/code/simGuiCombo.cpp,wb_combotext reported 93.3 earlier; now 51.0,y
+g05,0x4dc8fc,320,GuiComboPopUp::onAdd,draft_same_shape,100,,none,y,0,recon/program/code/simGuiCombo.cpp,in no part file; no record states why,
+g05,0x4dcb1c,1344,GuiComboBox::onRender,draft_same_shape,100,,none,y,0,recon/program/code/simGuiCombo_p9.cpp,"p9 parked in swaps.txt:756 (relink text +28/+80, data +304), in second_tier.csv",y
+g05,0x4dd05c,292,GuiComboBox::onAdd,draft_same_shape,100,,none,y,0,recon/program/code/simGuiCombo_p9.cpp,"p9 parked, second_tier",
+g05,0x4dd1d8,372,GuiComboBox::openPopUpCtrl,draft_same_shape,100,,none,y,0,recon/program/code/simGuiCombo_p9.cpp,"p9 parked, second_tier",
+g06,0x4df01c,644,GuiTickerControl::onWake,draft_diff,99.4,99.4,unknown,y,1,recon/program/code/simGuiTicker.cpp,"draft body at simGuiTicker.cpp:73; ticker run 2026-11-26, class-bound",
+g06,0x4df568,652,GuiTickerControl::renderFrame,draft_diff,67.1,94.4,register,y,1,recon/program/code/simGuiTicker.cpp,draft body simGuiTicker.cpp:186,
+g06,0x4dfc38,324,GuiTitleWin::renderSmall,draft_diff,81,92,register,y,1,recon/program/code/simGuiTicker_p1.cpp,draft body simGuiTicker_p1.cpp:48,
+g06,0x4dfd7c,1116,GuiTitleWin::renderLarge,draft_diff,40.2,80.3,shape,y,1,recon/program/code/simGuiTicker_p1.cpp,draft body simGuiTicker_p1.cpp:73,y
+g06,0x4e0824,1848,GuiPreviewWin::onRender,draft_diff,60.9,89,shape,y,1,recon/program/code/simGuiPreviewWin.cpp,draft body simGuiPreviewWin.cpp:18; report previewwin_2026-12-01.md,y
+g06,0x4e2800,736,GuiTextEdit::onRender,draft_diff,54.7,83.2,shape,y,1,recon/program/code/simGuiTextEdit_x3.cpp,draft x3 body,
+g06,0x4e3044,472,GuiTextList::onRender,draft_diff,90.5,95.4,register,y,1,recon/program/code/simGuiTextEdit_x2.cpp,"draft x2 body, not in a part",
+g06,0x4e3c58,848,GuiAddrList::onRender,draft_diff,98,99.8,register,y,2,recon/program/code/simGuiAddrList.cpp,blockers row; body at simGuiAddrList.cpp:44,
+g06,0x4e43a4,348,GuiPlayerList::comparePlayers,draft_diff,98,98.8,order,y,3,recon/program/code/simGuiPlayerList.cpp,186th swarm ~25 spellings; extra reload of b->team; stop rule,
+g06,0x4e4f70,1924,GuiServerList::onAdd,draft_diff,73.4,77,shape,y,3,recon/program/code/simGuiServerList.cpp,stop rule noted at simGuiServerList.cpp:238,y
+g06,0x4e5dfc,1808,GuiServerList::onRenderCell,draft_diff,80.1,88.7,shape,y,2,recon/program/code/simGuiServerList.cpp,first draft at simGuiServerList.cpp:442,y
+g06,0x4e67c4,448,GuiPhoneList::onAdd,draft_same_shape,100,,,y,,recon/program/code/simGuiPhoneList.cpp,not in relink: whole-class file (ctor emits vtables; removeEntry 0x4e6cf4 DIFF in between); only p1/p2 swapped,
+g06,0x4e6af4,512,GuiPhoneList::addEntry,draft_same_shape,100,,,y,,recon/program/code/simGuiPhoneList.cpp,same reason as onAdd; compiled 509 B vs 512 listed,
+g06,0x4eac30,356,GuiShapeView::GuiShapeView,draft_same_shape,100,,,y,,recon/program/code/simGuiShapeView.cpp,second_tier; ctor emits class vtables so waits for onRender and whole class,
+g06,0x4eb630,384,GuiShapeView::loadShape,draft_diff,78.7,94.6,register,y,1,recon/program/code/simGuiShapeView.cpp,"name in edi, register spill; body at simGuiShapeView.cpp:133",
+g06,0x4ebd6c,4904,GuiShapeView::onRender,unwritten,,,,,,,"hint draft is a NOT-written list at simGuiShapeView.cpp:10 and the draft copy; fresh, no Tribes twin",y
+g07,0x4ee3c0,336,GuiPlayerInfoController::loadFields,draft_diff,98,98,shape,y,3,recon/program/code/simGuiPlayerInfoController.cpp,permuter closed in the 161st session after 3 rounds; the hint 'draft' is right,
+g07,0x4ee74c,308,GuiPlayerInfoController::selectPlayer,draft_diff,65.7,97.1,slot_frame,y,1,recon/program/code/simGuiPlayerInfoController.cpp,retail reads manager twice and keeps this in esi; report playerinfoctrl_2026-11-30 lists the variants tried,
+g07,0x4f5584,524,GuiChatRecieve::addMessage,draft_diff,94.7,100,register,y,1,recon/program/code/simGuiChatRecieve_p1.cpp,REGISTERS-ONLY; the same code as HudMtrChatRecieve::addLine (simGuiHudChat.cpp); not in swaps.txt,
+g07,0x4f59f0,324,GuiChatController::onClientAdded,draft_diff,59.2,87.8,slot_frame,y,1,recon/program/code/simGuiChatRecieve_p2.cpp,hint 'blocker': the mention in guiActiveList.cpp:5 is a bounds comment; the body is in simGuiChatRecieve_p2.cpp:74,
+g07,0x4f5c28,772,GuiChatController::onWake,draft_same_shape,100,100,none,y,1,recon/program/code/simGuiChatRecieve_p2.cpp,"parked line in swaps.txt: its literals and the helper 0x4f58cc lie in the object, so it cannot be swapped alone",y
+g07,0x4f5fec,592,GuiChatController::sendChat,draft_same_shape,100,100,none,y,1,recon/program/code/simGuiChatRecieve_p2.cpp,same parked swaps.txt line as onWake,
+g07,0x4f677c,676,GuiActiveArray::onKeyDown,draft_diff,78,99.6,slot_frame,y,0,recon/program/code/guiActiveList.cpp,body at guiActiveList.cpp:185 (slot 51) in the whole draft; no part swapped for it; the mention in simGuiMisBriefController.cpp:5 is a bounds comment,
+g07,0x4f6a20,284,GuiActiveArray::scrollTo,draft_diff,82.8,89.7,register,y,0,recon/program/code/guiActiveList.cpp,body at guiActiveList.cpp:294; the symbol substring scrollTo is ambiguous with GuiActiveList::scrollTo,
+g07,0x4f7804,332,GuiFancyList::GuiFancyList (ctor),draft_same_shape,100,100,none,y,2,recon/simgui/code/simGuiFancyList.cpp,"SAME-SHAPE; the whole file is parked (blockers row simGuiFancyList.cpp: 7 functions differ, literals end mid-dword). The mentions in guiActiveList.cpp and simGuiServerList.cpp are comments",
+g07,0x4fb02c,496,compareServerRows,draft_diff,97.7,97.7,shape,y,0,recon/program/code/guiServerInfo.cpp,qsort callback; guiServerInfo_p2.cpp:13 says it is NOT in that part; body at guiServerInfo.cpp:164,
+g07,0x4fc5fc,376,GuiFireChainController::setVehicle,draft_diff,79.2,98.4,slot_frame,y,1,recon/program/code/simGuiFireChainController.cpp,"at its stop rule in class_runs (recorded -S 96.7%, measured 98.4%)",
+g07,0x4fc83c,1000,GuiFireChainController::onRender,draft_diff,43,84.7,order,y,1,recon/program/code/simGuiFireChainController.cpp,at its stop rule in class_runs (recorded -S 85%),y
+g07,0x4fd294,2024,GuiMisBriefController::buildLists,draft_diff,68.1,90.3,slot_frame,y,1,recon/program/code/simGuiMisBriefController.cpp,frame and register allocation per the class_runs row and the 186th swarm report,y
+g07,0x4fda7c,400,GuiMisBriefController::startBriefing,draft_same_shape,100,100,none,y,1,recon/program/code/simGuiMisBriefController.cpp,"swaps.txt parked row says 'exact, not swapped'; local-array initialisers and literals in the object data, so the file goes in whole",
+g07,0x4ff944,688,GuiTextWrap::onRender,draft_diff,81,97.8,register,y,1,recon/program/code/fearGuiTextFormat.cpp,the one DIFF function of the file; the exact parts are _p1 and _p3,
+g07,0x500bdc,728,GuiEncyEntry::drawFrame,draft_diff,89.7,89.3,shape,y,1,recon/program/code/simGuiEncyEntry.cpp,stop rule per class_runs; same shape as GuiScanxEntry::drawFrame,
+g07,0x501814,728,GuiScanxEntry::drawFrame,draft_diff,89.7,89.3,shape,y,1,recon/program/code/simGuiScanxEntry.cpp,blocker row: the whole file is parked (the ctor stores the vtable),
+g07,0x505960,424,GuiActionList::deleteSelected,draft_diff,98,98.8,shape,y,0,recon/program/code/guiActionList.cpp,body at guiActionList.cpp:626; guiActionList_p1 is swapped but starts at 0x5042a0,
+g07,0x505d30,512,GuiActionList::pairNodes,draft_diff,57.9,97.9,slot_frame,y,0,recon/program/code/guiActionList.cpp,body at guiActionList.cpp:733,
+g07,0x506094,784,GuiActionList::findBindings,draft_diff,90.5,95.9,register,y,0,recon/program/code/guiActionList.cpp,body at guiActionList.cpp:794,y
+g07,0x5063a4,344,findMatchingOption,draft_diff,43.6,77.4,shape,y,0,recon/program/code/guiActionList.cpp,free function at guiActionList.cpp:869,
+g07,0x508104,744,GuiEncyList::onRender,draft_diff,51,85.6,shape,y,1,recon/program/code/simGuiEncyList.cpp,stop rule per class_runs,
+g07,0x509690,540,HudManager::setMode,draft_diff,99.4,99.4,calls_offsets,y,1,recon/program/code/hudManager.cpp,head comment: the headers decide (hudSlot64 takes a bool; inline SimEvent ctor). The hudManager_p4 mention is a comment,
+g07,0x5098ac,412,HudManager::show,draft_diff,95.7,100,register,y,1,recon/program/code/hudManager.cpp,"REGISTERS-ONLY; the head calls it functional, but tables/functional.csv has no row",
+g08,0x50a5b4,1280,SimGui::HudButton::onRender (guess),unwritten,,,,,,,"wa_hudbutton report: 'not worked, large'. Fresh: no Tribes file, no HudButton header (minimal views in recon/simgui/code/simGuiHudButton_x1/x2).",y
+g08,0x50b39c,296,HudBitmapCtrl::loadBitmaps,draft_diff,83.8,97.1,register,y,3,recon/program/code/hudBitmapCtrl.cpp,"bitmapctrl report: block 2 keeps &bmp[1] in ebp, every spelling gives one register.",
+g08,0x50bb84,496,HudMeterCheckBox::onRender,draft_diff,92.5,95.1,register,y,3,recon/program/code/hudMeterCheckBox.cpp,The switch result name is in eax in retail but a register variable in ours (metercheckbo report).,
+g08,0x50be7c,288,HudPalModCtrl::setPalMode,draft_diff,66.7,97.9,register,y,5,recon/program/code/hudPalModCtrl.cpp,"Register choice only (i in eax, n in esi in retail). 4 hand rounds plus 1 permuter round. The recorded 84.7% is a port_file figure.",
+g08,0x526e00,404,HudMtrCommand::HudMtrCommand,draft_same_shape,100,,,y,0,recon/program/code/simGuiHudCommand.cpp,"Symbol is @HudMtrCommand@$bctr. It emits the vtable (C30), so it cannot be swapped alone. The whole file is blocked by onRender and the mid-dword literal.",
+g08,0x526fc8,648,HudMtrCommand::hudSlot65,draft_diff,95.2,99.5,register,y,2,recon/program/code/simGuiHudCommand.cpp,The hudMode reload in the last expression: retail keeps ecx. Variants and permuter reached the stop rule.,
+g08,0x527250,1272,HudMtrCommand::onRender,draft_diff,47.1,76.6,slot_frame,y,2,recon/program/code/simGuiHudCommand.cpp,blockers.csv row. Retail spills sfc/updateRect and keeps font in esi; frame 0x18c vs 0x178. Stop rule. It keeps the whole file out.,y
+g08,0x527894,340,HudMtrCommand::hudSlot76,draft_same_shape,100,,,y,0,recon/program/code/simGuiHudCommand.cpp,"The two $Client::InCommandMenu literals end mid-dword at 0x6df43b, and the whole file is needed (cmd report).",
+g08,0x527b28,288,HudMtrCommand::onActionEvent,draft_diff,86.7,98.3,register,y,5,recon/program/code/simGuiHudCommand.cpp,"ecx/edx for the cached size. Variants A-D plus permuter, stop rule.",
+g08,0x527c7c,732,HudMtrCommand::issueOrder,functional,98,100,register,y,2,recon/program/code/simGuiHudCommand.cpp,"verifier: simGuiHudCommand.cpp:423 HudMtrCommand::issueOrder; try_func strict 98.0% DIFF, -S REGISTERS-ONLY 100% (205 insns both); no row in functional.csv or other tables (grep empty). State is functional cand | -S says REGISTERS-ONLY, so it qualifies as functional, but it is not a row in functional.csv yet.",was draft_diff
+g08,0x5284bc,308,HudDlgChat::onKeyDown,draft_diff,98.5,98.5,order,y,3,recon/program/code/hudDlgChat.cpp,Retail loads the manager before xor ecx; ours loads it last. 3 permuter rounds (73 candidates) gave no gain. The empty inline ctor 0x5285ec is unplaced.,
+g08,0x528984,328,HudDlgPrefPopUp::HudDlgPrefPopUp,draft_same_shape,100,,,y,0,recon/program/code/hudDlgPref.cpp,"Symbol is @HudDlgPrefPopUp@$bctr. It owns the vtable (C30), so it is not a relink line while onAdd and slot 65 are missing.",
+g08,0x528acc,940,HudDlgPrefPopUp::onAdd,unwritten,,,,,,,"hudDlgPref.cpp:6 is only the head-comment layout list, and the dlgchat report says 'NOT WORKED'. It needs stand-ins: HudComboBox ctor 0x513504, HudButton ctor 0x50a548, GuiSlider, SimpleText, ActiveCtrl, GuiScrollCtrl 0x4deb00. Fresh; the key-map code pattern is in optionsDelegate.cpp.",y
+g08,0x528e8c,324,HudDlgPrefPopUp::onMessage (slot 67),draft_diff,75.3,92.8,register,y,1,recon/program/code/hudDlgPref.cpp,msg is in esi and this in ebx in retail; ours has them swapped. Not iterated further.,
+g08,0x529014,1400,HudDlgPrefPopUp slot 65 (hudSlot65),unwritten,,,,,,,hudDlgPref.cpp:6 is only the head-comment layout list. The dlgchat report says 'NOT WORKED': four dynamic_casts in a row loop. Fresh.,y
+g08,0x530598,1168,ProfileDelegate::onMessage,draft_diff,87.8,98,calls_offsets,y,2,recon/program/code/simGui3.cpp,"Compiled 1179 B against retail 1165 B, same instruction count. The ctor 0x5302d4 waits for it (C30). Variants are in recon/program/tools_simgui3/onMessage.txt.",y
+g08,0x536758,280,JoinDelegate::pollMaster,draft_diff,90.4,100,register,y,3,recon/program/code/joinDelegate.cpp,"-S says REGISTERS-ONLY, so it qualifies as functional, but it is not a row in functional.csv yet. cDel is in edi and master in esi, the reverse of ours.",
+g08,0x536870,468,JoinDelegate::preRender,draft_same_shape,100,,,y,0,recon/program/code/joinDelegate_x7.cpp,"The literals start at the unaligned 0x6e372f, and the statics at 0x6e3394 make a two-piece _DATA, so placement asserts (wb_joindel). swap_ready is blocked on data placement only.",
+g08,0x536ad0,536,JoinDelegate::checkSelected,draft_diff,89.7,99.1,slot_frame,y,4,recon/program/code/joinDelegate.cpp,Frame 0x10c vs 0x104. The committed file is 89.7%; a spill-pad variant reached 95.9% in work/wb_joindel/code/w3.cpp.,
+g08,0x537194,400,JoinDelegate::onNewContentControl,draft_same_shape,100,,,y,0,recon/program/code/joinDelegate_ro2.cpp,"Preflight FAIL (wf_join): the literal at 0x6e38a6 is not dword aligned, and joinDelegate_x5's data [0x6e3810,0x6e38b8) overlaps it.",
+g08,0x537324,1256,JoinDelegate::onMessage,draft_diff,96.1,96.7,calls_offsets,y,2,recon/program/code/joinDelegate.cpp,349 vs 350 instructions. The draft is present but unplaced (wb_joindel).,y
+g08,0x5399a4,740,OptionsDelegate::loadVideoDevices,draft_broken,,,,y,2,recon/program/code/optionsDelegate.cpp,"COMPILE-ERROR now: line 738, 'clearServers' is not a member of GuiTextList, in load3DCards of the same file. The record says -S 95.0%, register allocation only.",y
+g08,0x53abc8,448,MainMenuDelegate::preRender,draft_diff,95,98.6,slot_frame,y,8,recon/program/code/mainMenuDelegate.cpp,"Frame -0x20 vs -0x1c: retail takes getCurrentTime into a temp and then uses fsubr. 8 spellings, stop rule.",
+g08,0x53afb4,392,MainMenuDelegate::loadInputConfig,unwritten,,,,,,,"The hint 'named' is only the declaration at mainMenuDelegate_p.h:66, and class_runs says 'not written'. Tribes dlgMainMenu.cpp has no such function. Fresh; the key-map code pattern is in optionsDelegate.cpp.",y
+g09,0x53ea88,312,RecPlayerDelegate::onNewContentControl,draft_same_shape,100,,,y,,recon/program/code/recPlayerDelegate.cpp,"SAME-SHAPE; not swapped: statics and literals mid-dword (class_runs row 32, waitdel report); whole-file step",
+g09,0x53ec98,300,RecPlayerDelegate::onMessage,draft_same_shape,100,,,y,,recon/program/code/recPlayerDelegate.cpp,SAME-SHAPE; same reason,
+g09,0x53edc4,552,RecPlayerDelegate::preRender,draft_same_shape,100,,,y,,recon/program/code/recPlayerDelegate.cpp,SAME-SHAPE; same reason,
+g09,0x53feb4,492,SPMainDelegate::tallyPilotVehicles,draft_diff,42.4,85.4,shape,y,,recon/program/code/spMainDelegate.cpp,compiled 519 B vs retail 492 B; not in p2/p3 swaps,
+g09,0x5400a0,1428,SPMainDelegate::onNewContentControl,draft_diff,93.8,97.9,register,y,,recon/program/code/spMainDelegate.cpp,left by spmain run 2026-11-30,y
+g09,0x540634,292,SPMainDelegate::onDialogPush,draft_diff,64.7,94.5,register,y,,recon/program/code/spMainDelegate.cpp,"draft, lenient 94.5",
+g09,0x5470bc,288,SmkCinDelegate::onNewContentControl,draft_diff,96.7,98.9,order,y,,recon/program/code/smkCinDelegate.cpp,record: loop end load order (smkcin1 report),
+g09,0x54899c,2788,InputConfigDelegate::showPage,draft_diff,77.3,96.9,register,y,,recon/program/code/inputConfigDelegate.cpp,report wa_inputcfgdel: not worked in that run,y
+g09,0x549628,552,InputConfigDelegate::layoutOptionButtons,draft_diff,64.5,89.8,unknown,y,,recon/program/code/inputConfigDelegate.cpp,draft,
+g09,0x549850,1276,InputConfigDelegate::activatePage,draft_diff,73.4,85.1,unknown,y,,recon/program/code/inputConfigDelegate.cpp,draft,y
+g09,0x54b7c8,264,Snowfall::processArguments,draft_diff,98.9,98.9,calls_offsets,y,,recon/program/code/snowfall.cpp,"second_tier.csv lists it as exact but strict is DIFF 98.9; literal sits in p3 end data, whole-file step",
+g09,0x54bf24,940,Snowfall::Image::renderSnow,draft_diff,99.8,99.8,register,y,,recon/program/code/snowfall.cpp,"blockers row: 944 vs 940 B, ebx offset spelling, stop rule",y
+g09,0x54cbf0,564,timerStep (guess),unwritten,,,,,,,"hint draft = extern declarations in herc_p1*.cpp, tank_p1.cpp, flyer_qc.cpp (GUESS 0.2); no body. fresh",y
+g09,0x54d06c,256,,unwritten,,,,,,,mention only in turret_q.h; fresh,y
+g09,0x54d448,264,,unwritten,,,,,,,helperSet_54d354.cpp head only gives its range end; fresh,y
+g09,0x54d6d0,436,,unwritten,,,,,,,no mention anywhere; fresh,y
+g09,0x54d938,1236,Sensor::sub_54d938 (guess),unwritten,,,,,,,"hint draft = sensor.h declaration and caller comments (vehicle_m3, simGuiHudBase_vc3); no body; fresh",y
+g09,0x54de90,260,,unwritten,,,,,,,sensor.h head comment only; fresh,y
+g09,0x54e1d4,2888,ChatPlugin::consoleCallback,unwritten,,,,,,,class only declared in netStats.cpp:88/esMain.cpp:79; no Tribes ChatPlugin (sources.py); fresh,y
+g09,0x550f8c,488,readObjectData (static),draft_diff,,,register,,,recon/program/code/FearDynamicDataPlugin.cpp,"try_func gives NO-SYMBOL for a static; blockers row: readObject 548 B, register choice, stop rule; figure not measured",
+g09,0x551b74,488,datRegistry_newObject,draft_same_shape,100,,,y,,recon/program/code/datRegistry.cpp,"hint file only declares it; body in datRegistry.cpp:86, SAME-SHAPE; whole file not swapped (6 of 8 exact, only datRegistry_p2 in relink)",
+g10,0x5580bc,368,ChatDispatcher::onChannelEvent,draft_diff,97.1,98.7,register,y,2,recon/program/code/chatScheduler.cpp,body at chatScheduler.cpp:258; manager reloaded vs cached; chatsch run 2 rounds,
+g10,0x55822c,576,ChatDispatcher::printChat,draft_diff,71,94.7,slot_frame,y,2,recon/program/code/chatScheduler.cpp,retail spills this to [esp]; stop rule in run,
+g10,0x558490,720,ChatDispatcher::say,draft_diff,89.2,98,register,y,1,recon/program/code/chatScheduler.cpp,"body at :339; register order text/irc; other hint files (SaveGameRest, playerPacketStream, simGuiHudIntDamage) are caller comments",
+g10,0x5589e0,296,sub_5589e0 (ChatScheduler channel clear),draft_diff,95.1,95.9,calls_offsets,y,1,recon/program/code/chatScheduler.cpp,retail calls member Vector dtors with edx=2 then 0; stop rule,
+g10,0x558b9c,912,ChatScheduler::playQueued,draft_diff,74,88.5,slot_frame,y,0,recon/program/code/chatScheduler.cpp,"written from Ghidra, frame 852 vs 912 B, not iterated beyond first compare",
+g10,0x558f2c,1020,ChatScheduler::sub_558f2c,draft_diff,71.5,85.6,slot_frame,y,2,recon/program/code/chatScheduler.cpp,"ev spilled to [esp+4], SimEvent base init via pointer",y
+g10,0x559774,300,,unwritten,,,,y,0,,"static initialiser of the four TaggedClass objects; only the global definitions exist at chatScheduler.cpp:780-783 and mentions in the head (l.11) and p-file externs; compiler-emitted, counts with whole file; run report says NOT WORKED",y
+g10,0x559980,408,,not_code,,,,,0,,"head comment chatScheduler.cpp:12 and chatsch report call 0x559980/0x559b18 type-descriptor blocks (compiler output); evidence from comment only, not from bytes",not verified
+g10,0x5a3e7c,604,ToolPlugin::ListBox::windowProc,draft_same_shape,100,,,y,0,recon/simobjects/code/toolPlugin.cpp,"SAME-SHAPE 603 B; in second_tier.csv; toolPlugin.cpp is parked in swaps.txt l.214 (functional by owner decision, other functions' frames); status table still says unstarted",
+g10,0x60d364,3696,,unwritten,,,,y,0,,"hint 'named' is only ts_material.cpp:66-79 comment and 11 matrender*Face extern decls, no body; Tribes ts_matRender.cpp has the merged routines (backport lead); first set 0x60bd38 is swapped",y
+g10,0x627664,984,Glide::EmitPolyTwoPass,draft_same_shape,99.3,100,register,y,2,recon/gfx/code/glidesfc.cpp,"REGISTERS-ONLY under -S; blockers row says 83% (stale); candidate for a functional row; whole glidesfc not in relink, partials only",
+g10,0x627b80,624,Glide::EmitPoly2pDualTMU,draft_same_shape,98.9,100,register,y,2,recon/gfx/code/glidesfc.cpp,REGISTERS-ONLY under -S; hint is glidesfc_p2.cpp head (AddVertex2pDualTMU ends at this address); candidate for functional row,
+g10,0x6298ac,1240,TextureCache::flushTexture,draft_diff,78,98.5,register,y,3,recon/gfx/code/glidetx_bp1.cpp,Tribes back-port; old TextureCache layout; permuter best -S 99.3%,y
+g10,0x62a008,1020,TextureCache::downloadTranslucentBitmap,draft_diff,98.8,98.8,shape,y,3,recon/gfx/code/glidetx_bp2.cpp,BYTE-stride pointer after inlined findMultiPalette; 3 spellings no change,
+g10,0x62a5c0,724,TextureCache::activate,draft_diff,98.8,99.8,register,y,4,recon/gfx/code/glidetx_bp3.cpp,palIndex edi vs ecx copy; 4 spellings no change,
+g10,0x65e618,3072,SimVolumetric::BoxRenderDmlImage::drawCube,draft_diff,52.4,100,slot_frame,y,3,recon/common/code/simVolumetric2.cpp,"compiled 2832 B vs 3072 B, same 695 insns: dead 0x74 frame block (BitSet16 by value, C33); whole-file-only blocker",y
+g10,0x66c950,1476,CSDelegate::processLists,draft_diff,83.2,95.7,calls_offsets,y,2,recon/sim/code/netCSDelegate_bl1.cpp,"Vector::erase inline spill, idiv divisor in esi, frame 0xdd0 vs 0xdd4; blockers row says 96% (now 95.7)",y

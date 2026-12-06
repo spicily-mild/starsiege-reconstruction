@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-05",
+ "items": [
+  {
+   "name": "vehw17",
+   "what": "Vehicle: the never-written functions 0x468078, 0x468950, 0x469938, 0x469fa0 (5808 B)",
+   "range": "0x468078-0x46a4fc",
+   "limits": "0x468078-0x46a4fc (only the holes 0x468078-0x468690, 0x4688fc-0x468e78, 0x469938-0x46a4fc; swapped files lie between them)",
+   "brief": "work/briefs/u_0x468078/Vehicle.md and work/briefs/u_0x4688fc/Vehicle.md and work/briefs/u_0x469938/Vehicle.md (one brief per hole)",
+   "header": "vehicle_w17_p.h",
+   "stem": "vehicle_w17",
+   "facts": "WHOLE-ONLY IN EFFECT: the literals 0x6c5c3c-0x6c5cb8 are mid-dword, so the part 0x468078-0x46a71c swaps only when all of it (with 0x4692dc and 0x46a71c) is exact. Vehicle slot 67 0x468078 (1,560 B), buildDamageLookup 0x468950 (1,236 B), tick 0x469938 (1,640 B), the onAdd-like 0x469fa0 (1,372 B). Function-exact results count as second tier until the stretch is whole. Open functions of your holes (status table): 0x468078 (1560 B, Vehicle slot 67): YOURS, never written; 0x4688fc (84 B, Vehicle::sub_4688fc): has a draft (vehicle_m5.cpp, strict 51.5%): not yours; 0x468950 (1236 B, Vehicle::buildDamageLookup): YOURS, never written; 0x468e24 (84 B, Vehicle::vfunc_58): has a draft (vehicle_m5.cpp, strict 87.5%): not yours; 0x469938 (1640 B, Vehicle tick): YOURS, never written; 0x469fa0 (1372 B, Vehicle onAdd-like): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x468078-0x468690 lies after vehicle_m5a.cpp and before vehicle_m5e.cpp; 0x4688fc-0x468e78 lies after vehicle_m5e.cpp and before vehicle_m5b.cpp; 0x469938-0x46a4fc lies after vehicle_m5c.cpp and before vehicle_m5g.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/veh10_2026-11-21.md, recon/notes/reports/wf_veh_2026-12-03.md, recon/notes/reports/wg_veh_2026-12-03.md. Survey report of the group: recon/notes/reports/survey_veh_a_2026-12-05.md. Read first: recon/program/code/vehicle_m5.cpp, recon/include/vehicle_m5.h, recon/include/vehicle_p.h. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit vehicle_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  },
+  {
+   "name": "flyerw17",
+   "what": "Flyer: the never-written functions 0x43c7d4, 0x43d068, 0x43d904 (6004 B)",
+   "range": "0x43c410-0x43e59c",
+   "limits": "0x43c410-0x43e59c (only the holes 0x43c410-0x43d630, 0x43d904-0x43e59c; swapped files lie between them)",
+   "brief": "work/briefs/u_0x43c410/Flyer.md and work/briefs/u_0x43d904/Flyer.md (one brief per hole)",
+   "header": "flyer_w17_p.h",
+   "stem": "flyer_w17",
+   "facts": "SECOND CHOICE (a continuation: flyerw7 and flyerw8 did not reach these). 0x43c7d4 (1,300 B), 0x43d068 (1,480 B; tick calls it), 0x43d904 (3,224 B; flyer_rc3 calls it). 0x43c410 and 0x43cce8 have drafts from flyerw8 (flyer_w8_p3, flyer_w8_p1): not yours. flyer_w7_p.h already declares sub_43c7d4(int, int, float) (line 152) and sub_43d068() (line 190), GUESSES 0.1: use them, do not declare them again. The Flyer class is declared once per run (flyer_p.h and the copies flyer_rb.h, flyer_ub.h, flyer_uc.h, flyer_vg.h, flyer_rc.h, flyer_vh.h, flyer_vi.h, flyer_w7_p.h, flyer_w8_p.h): start YOUR header as a copy of the newest, recon/include/flyer_w8_p.h, and never include two of them (the class would be defined twice). Open functions of your holes (status table): 0x43c410 (964 B): the text scan names flyer_w8_p3.cpp: look for a draft before writing, not yours if one exists; 0x43c7d4 (1300 B): YOURS, never written; 0x43cce8 (460 B): the text scan names flyer_w8_p1.cpp: look for a draft before writing, not yours if one exists; 0x43ceb4 (436 B): has a draft (flyer_rc4.cpp, strict 92.2%): not yours; 0x43d068 (1480 B): YOURS, never written; 0x43d904 (3224 B): YOURS, never written. Neighbours (swapped, not yours; read them for names and spelling): 0x43c410-0x43d630 lies after flyer_qb.cpp and before flyer_vh3.cpp; 0x43d904-0x43e59c lies after flyer_vh3.cpp and before flyer_vh2.cpp. Earlier runs over these holes left reports (read the parts on your addresses): recon/notes/reports/flyer_2026-11-26.md, recon/notes/reports/we_flyer_a_2026-12-03.md, recon/notes/reports/we_flyer_b_2026-12-03.md, recon/notes/reports/wf_flyer_a_2026-12-03.md, recon/notes/reports/wf_flyer_b_2026-12-03.md, recon/notes/reports/wg_flyer_a_2026-12-03.md. Survey report of the group: recon/notes/reports/survey_flyer_2026-12-05.md. Read first: recon/include/flyer_p.h, recon/include/flyer_w7_p.h, recon/include/flyer_w8_p.h, recon/notes/reports/flyerw7_2026-12-05.md, recon/notes/reports/flyerw8_2026-12-05.md. FIRST DRAFTS ONLY: write the functions marked YOURS, largest last; a function that has a draft belongs to a later spelling round. Never edit flyer_p.h or another existing header: include it, put new declarations and stand-ins in YOUR header, and list every change you need there under requests (member, offset, the retail evidence). Before a name, a layout or a stand-in: python3 -I scripts/sources.py WORD (recon/, Tribes, the forks, the June 1999 debug build).",
+   "lib": "program",
+   "cap": 60
+  }
+ ]
+}

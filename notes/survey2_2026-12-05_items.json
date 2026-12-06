@@ -1,0 +1,102 @@
+[
+ {
+  "tag": "g01",
+  "title": "PreLoadEvent (3188 B); ShellOpenPlugin (2180 B); SimEvent (1504 B); DummyScopeObject (1484 B); SimNetObject (1480 B)",
+  "list": "work/sv2/g01.csv",
+  "n": 26,
+  "bytes": 15340,
+  "lo": "0x402004",
+  "hi": "0x423d24",
+  "labels": 14
+ },
+ {
+  "tag": "g02",
+  "title": "ActionCoordinator (4604 B); ESShapeInstance (1968 B); Persistent::TaggedClass<GameStatusEvent> (1444 B); StaticShape::SSRenderImage (1104 B); Net::CSDelegate (1092 B)",
+  "list": "work/sv2/g02.csv",
+  "n": 23,
+  "bytes": 14408,
+  "lo": "0x4254e0",
+  "hi": "0x46545c",
+  "labels": 14
+ },
+ {
+  "tag": "g03",
+  "title": "SimCameraFly (5948 B); ESNavMarker+Footprints+Footprints::Image (3684 B); VehicleRenderImage (3584 B); ShieldState (1664 B); ESNavMarker (1012 B)",
+  "list": "work/sv2/g03.csv",
+  "n": 16,
+  "bytes": 16772,
+  "lo": "0x4658a4",
+  "hi": "0x490884",
+  "labels": 6
+ },
+ {
+  "tag": "g04",
+  "title": "HercPlugin (8116 B); ESShapeInstance (2272 B); ESBeamRenderImage+ESBeam (2048 B); Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle: (1573 B); ESPluginInstance (1252 B)",
+  "list": "work/sv2/g04.csv",
+  "n": 14,
+  "bytes": 17533,
+  "lo": "0x491d64",
+  "hi": "0x4bd5bc",
+  "labels": 9
+ },
+ {
+  "tag": "g05",
+  "title": "SimGui::GuiButton (3840 B); SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiCo (3760 B); SimGui::GuiPilotSummaryCtrl (2244 B); SimGui::GuiYNButton (1960 B); SimGui::GuiIRCView+SimGui::GuiIRCListBox+SimGui::GuiIRCPeopl (1636 B)",
+  "list": "work/sv2/g05.csv",
+  "n": 23,
+  "bytes": 17040,
+  "lo": "0x4bf000",
+  "hi": "0x4dd34c",
+  "labels": 9
+ },
+ {
+  "tag": "g06",
+  "title": "SimGui::GuiShapeView (5288 B); SimGui::GuiTickerControl+SimGui::GuiTitleWin (2736 B); SimGui::GuiServerList (1924 B); SimGui::GuiPreviewWin (1848 B); SimGui::GuiServerList::SimGui+SimGui::GuiServerScrollList (1808 B)",
+  "list": "work/sv2/g06.csv",
+  "n": 16,
+  "bytes": 17324,
+  "lo": "0x4df01c",
+  "hi": "0x4ed094",
+  "labels": 10
+ },
+ {
+  "tag": "g07",
+  "title": "SimGui::GuiMisBriefController (2424 B); SimGui::GuiChatRecieve+SimGui::GuiChatController (2212 B); SimGui::GuiActionList::SimGui+SimGui::GuiActionList+SimGui:: (2064 B); SimGui::GuiFireChainController (1376 B); SimGui::GuiActiveArray+SimGui::GuiActiveList (1292 B)",
+  "list": "work/sv2/g07.csv",
+  "n": 24,
+  "bytes": 14348,
+  "lo": "0x4ee3c0",
+  "hi": "0x509a48",
+  "labels": 12
+ },
+ {
+  "tag": "g08",
+  "title": "SimGui::JoinDelegate+SimGui::JoinDelegate::SimGui (2940 B); SimGui::HudMtrTimer+SimGui::HudMtrCommand (2324 B); SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPr (1900 B); SimGui::HudDlgPrefPopUp::SimGui (1400 B); SimGui::HudButton+SimGui::HudForceExitButton (1280 B)",
+  "list": "work/sv2/g08.csv",
+  "n": 24,
+  "bytes": 15032,
+  "lo": "0x50a5b4",
+  "hi": "0x53b13c",
+  "labels": 13
+ },
+ {
+  "tag": "g09",
+  "title": "SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::Sim (4616 B); SimGui::RecordingController (3016 B); ChatPlugin (2888 B); SimGui::SPMainDelegate::SimGui (2212 B); program/code/snowfall.cpp (1204 B)",
+  "list": "work/sv2/g09.csv",
+  "n": 21,
+  "bytes": 16364,
+  "lo": "0x53ea88",
+  "hi": "0x551d5c",
+  "labels": 11
+ },
+ {
+  "tag": "g10",
+  "title": "?gap (6056 B); TS::ResourceTypeTSMaterialList+PointArray (3696 B); ChatScheduler (2936 B); ChatDispatcher (1664 B); Surface+Glide::Surface (1608 B)",
+  "list": "work/sv2/g10.csv",
+  "n": 17,
+  "bytes": 18040,
+  "lo": "0x5580bc",
+  "hi": "0x66cf14",
+  "labels": 7
+ }
+]
