@@ -510,7 +510,7 @@ recon/program/code/herc_qa.cpp,herc_qa.obj,0x49b26c,0x49b5ec,,,1
 recon/program/code/herc_p1b.cpp,herc_p1b.obj,0x49b774,0x49b884,,,1
 recon/program/code/herc_p1c.cpp,herc_p1c.obj,0x49ba00,0x49bae0,,,1
 recon/program/code/herc_p1d.cpp,herc_p1d.obj,0x49be10,0x49be28,,,1
-recon/program/code/herc_p1e.cpp,herc_p1e.obj,0x49c148,0x49c2e0,,,1
+recon/program/code/herc_p1e.cpp,herc_p1e.obj,0x49c148,0x49c3d0,0x6c7abc,0x6c7ac8,1
 recon/program/code/herc_p1f.cpp,herc_p1f.obj,0x49c3d0,0x49c3ec,,,1
 recon/program/code/helperSet_49c4bc.cpp,helperSet_49c4bc.obj,0x49c4bc,0x49c5b0,,,2
 recon/program/code/hercf_w8_p3.cpp,hercf_w8_p3.obj,0x49c82c,0x49caf0,,,1

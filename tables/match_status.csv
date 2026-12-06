@@ -2764,7 +2764,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49be28,Herc::getCollisionSphere,class:Herc,800,unstarted,,0,,,0
 0x49c148,Herc::processQuery,class:Herc,188,matching,100.0,0,,integration-relink,0
 0x49c204,,class:Herc,220,matching,100.0,0,,integration-relink,0
-0x49c2e0,,class:Herc,240,unstarted,,0,,,0
+0x49c2e0,,class:Herc,240,matching,100.0,0,,integration-relink,0
 0x49c3d0,,class:Herc,28,matching,100.0,0,,integration-relink,0
 0x49c3ec,,class:Herc,16,unstarted,,0,,,0
 0x49c3fc,,class:Herc,16,unstarted,,0,,,0

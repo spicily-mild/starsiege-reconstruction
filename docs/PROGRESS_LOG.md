@@ -7507,3 +7507,13 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
   Run files: recon/notes/review_184_workflow.js (the three briefs) and review_184_journal.jsonl (the reviewers' findings with their commands).
   Limits left as they are (HARNESS): `swap_preflight.py` runs an object alone and cannot apply the rule (hudMtrCtrl_p1's line FAILS there
   with an owner overlap that the full placement pass does not have); pinned names are not in KNOWN_AT; a stand-in name for a known address.
+
+## 2026-12-05 (185th): Next item 5, Herc loadSoundAnimEvents placement (lead alone: one blocked placement, one swaps list)
+- Herc::loadSoundAnimEvents 0x49c2e0 (238 B, exact since the 183rd; name a GUESS from the vtable slot, see herc_p.h) placed in herc_p1e
+  (swaps `49c148 6c7abf`). Cause of the 184th failure SHOWN by one relink in `SS_WORK=work/t185` with the line: the 10 unresolved Herc and
+  Vehicle virtuals were referenced from s505.obj, which is herc_qc.obj (its strings name code\herc_qc.cpp). herc_qc keeps a communal
+  `@Herc@3`; without the line the retail vtable 0x6c7ac8 is in delinked block g504 (data 0x6c7860-0x6c7c30), EARLIER in link order than
+  herc_qc, and its public wins; with the line herc_p1e's _DATA ends at 0x6c7ac8 and the vtable goes to g512 (data 0x6c7ac8-0x6c7c30), LATER
+  than herc_qc, and ILINK32 used herc_qc's communal copy (+320 B data, its slots named by real names nobody defines). Fix: pin
+  `@Herc@3 6c7ac8` in `tools/communal_pins.txt` (the later-communal rule drops it from herc_qc); the test relink then passed.
+  Rule for later cases: when a placement moves a vtable's retail block after a swap that keeps the vtable as a communal, pin it.

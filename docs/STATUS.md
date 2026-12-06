@@ -6,10 +6,10 @@
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1348 active, 12 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-05 18:51, 1349 swapped files): PASS, identical outside .reloc
-- from source: 1349 files: 2013830 B = 72.59% of game code, 288587 B = 68.90% of game data from source
-- status table: functions: functional 49, lib 701, matching 12907, unstarted 2409
-- status table: BYTES matching: 2015364 of 2774280 reconstructable (72.645%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-12-05 19:15, 1349 swapped files): PASS, identical outside .reloc
+- from source: 1349 files: 2014068 B = 72.59% of game code, 288599 B = 68.90% of game data from source
+- status table: functions: functional 49, lib 701, matching 12908, unstarted 2408
+- status table: BYTES matching: 2015604 of 2774280 reconstructable (72.653%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-12-01): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-05): recon files 89 functions, 23494 B; twins (same shape) 13 functions, 508 B
 - compile coverage: 307 of 372 Tribes files compile

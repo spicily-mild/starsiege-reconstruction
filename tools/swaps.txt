@@ -389,7 +389,7 @@ recon/program/code/vehicleOrders_p7.cpp 4ac1d4
 recon/program/code/inputConfig.cpp 40c8c0 6b556c
 recon/program/code/herc_p1a.cpp 49aefc
 recon/program/code/herc_p1b.cpp 49b774
-recon/program/code/herc_p1e.cpp 49c148
+recon/program/code/herc_p1e.cpp 49c148 6c7abf
 recon/program/code/herc_p1c.cpp 49ba00
 recon/program/code/herc_p1d.cpp 49be10
 recon/program/code/herc_p1f.cpp 49c3d0

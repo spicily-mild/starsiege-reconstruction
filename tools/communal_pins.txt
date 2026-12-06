@@ -99,3 +99,7 @@
 @$xt$14ESDestroyEvent 47acb0
 @ESDestroyEvent@$bdtr$qqrv 47ad08
 @ESDestroyEvent@3 6c6264
+# 185th: herc_qc.obj (0x49ae98) keeps a communal Herc vtable (12 B head + 77 slots). With Herc::loadSoundAnimEvents in herc_p1e (data to
+# 0x6c7ac8) the retail vtable moves into a delinked block LATER in link order than herc_qc, and ILINK32 took herc_qc's copy (+320 B data,
+# 10 unresolved virtuals, 184th). Tank's @Tank@3 (0x6b9110) is referenced by no swap.
+@Herc@3 6c7ac8
