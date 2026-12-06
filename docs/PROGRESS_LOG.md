@@ -7886,7 +7886,11 @@ it. Nothing reconstructed; the headline stays 73.546% (2040364 B).
   0x54b7c8; all four known, Next item 2), slot 7, register 28, order 33, copies 17, structure 277. Gates after the wiring:
   `draft_classes_gate.py` GATE PASSED (its check b0 now expects the real table to pass with 3 accepted rows), `--functional --check`
   93 rows, 0 failed, 3 accepted. Not wired: `probes/funcdiff_reloc_gate.py` (a finished gate of the 190th).
-- **Not fixed, recorded only (4a):** `probes/rettype_scan.py`'s false conflicts (same-named classes at namespace level); the keep rule of
+- **`probes/rettype_scan.py`** (item 21, by the lead): the two frictions are marked, not removed: flag `class-body-in-N-files?` when the
+  function's class has a body in several files of which two declare the function (29 of the 57 rows: the two return types may belong to
+  two classes of one name, as in twin drafts), and a line that counts every flag (enum-vs-int 12, same-last-name? 6, none 18). The 57
+  rows and their order are unchanged (compared with the table of before); the fixture still gives 6 of 6 and 0 of 2.
+- **Not fixed, recorded only (4a):** the keep rule of
   the delinker for trap 17 (so that check is a warning); recall tests for 7 quirk hunk rules; re-opening the 29 `functional` rows that
   say register or slot with C25/C137; the C25 tie-break, the 19 library functions, the twins' names, the encoding fingerprint (the
   outside review's doubts); `target_sweep.py`'s INCONSISTENT lines against map labels.

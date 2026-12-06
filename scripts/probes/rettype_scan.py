@@ -19,6 +19,12 @@ Output: the CSV (name, params, return_types, n_decls, used_by_exact, places, cla
 Leaves out (counted on the last line): constructors/destructors, no-return-type statements (macros), templates, odd operators
 (operator() and conversions), extern "C", static free functions and anonymous namespaces (internal linkage), declarations inside
 function bodies, pointer-to-function returns, unparseable statements. Does not see macro-declared functions or #define'd types.
+Flags (rows are kept): `same-last-name?` (one nested type written with and without its qualifier), `enum-vs-int (same code)`,
+`unresolved-typedef?`, and since 2026-12-06 (191st) `class-body-in-N-files?`: the function's class has a body in N files and at least two
+of them declare the function, so the two declarations may belong to two classes of one name (a twin or draft that declares the class
+again for itself): compare the two class bodies before changing a signature. It is a note: it does not move a row in the order. The
+last-but-one line counts each flag and the rows without one (2026-12-06: class-body 29, enum-vs-int 12, same-last-name? 6, none 18 of 57;
+the 57 rows and their order are the ones of before the flag; fixture: 6 of 6, 0 of 2).
 Gate (2026-12-06, round 1 of 2, passed; the second round was not needed):
   Truth 1, fixture work/t190/rettype_scan/fixture (8 seeded forms, 6 real conflicts, 2 non-conflicts): 6 of 6 found, 0 of 2 non-conflicts reported.
     python3 -I scripts/probes/rettype_scan.py --root work/t190/rettype_scan/fixture --csv /tmp/fix.csv
@@ -60,7 +66,7 @@ def tokens(s): return re.findall(TOKRE, s)
 
 class Scan:
     def __init__(s):
-        s.decls = []; s.td = {}; s.td_bad = set(); s.types = set(); s.enums = set(); s.bases = {}; s.left = collections.Counter(); s.files = 0
+        s.decls = []; s.td = {}; s.td_bad = set(); s.types = set(); s.enums = set(); s.bases = {}; s.left = collections.Counter(); s.files = 0; s.cdefs = {}; s.cur = ''
 
     # ---- type normalisation
     def subst(s, toks):
@@ -193,7 +199,7 @@ class Scan:
         s.decls.append(dict(name=full, params=','.join(ps), const=const, conv=conv, ret=s.ntype(' '.join(ret), tuple(path)), raw=' '.join(ret), file=f, line=ln(pos), defn=defn))
 
     def run(s, f, rel, text):
-        s.files += 1
+        s.files += 1; s.cur = rel
         t = blank(text); nl = [m.start() for m in re.finditer('\n', t)]
         ln = lambda p: bisect.bisect_left(nl, p) + 1
         scopes = []; path = []; buf = 0; pd = 0; i = 0; n = len(t); body = 0
@@ -219,7 +225,7 @@ class Scan:
                 elif m and '(' not in hh:
                     w2 = re.findall(r'[A-Za-z_]\w*', re.split(r'(?<!:):(?!:)', m.group(2))[0])
                     nm = w2[-1] if w2 else ''
-                    scopes.append(('tmpl' if tmpl else 'class', nm)); path.append(nm); s.types.add('::'.join(path))
+                    scopes.append(('tmpl' if tmpl else 'class', nm)); path.append(nm); s.types.add('::'.join(path)); s.cdefs.setdefault('::'.join(path), set()).add(s.cur)
                     bl = re.split(r'(?<!:):(?!:)', m.group(2), 1)
                     if len(bl) > 1 and nm: s.bases['::'.join(path)] = [re.sub(r'\s+', '', x.split()[-1]) for x in bl[1].split(',') if x.split() and '<' not in x]
                 elif re.match(r'enum\b', hh) and (re.match(r'enum\s+(\w+)', hh) and (s.types.add('::'.join(path + [re.match(r'enum\s+(\w+)', hh).group(1)])), s.enums.add('::'.join(path + [re.match(r'enum\s+(\w+)', hh).group(1)]))) or True) or re.search(r'=\s*$', hh) or '(' not in hh and kind in ('class', 'global', 'ns') and not re.search(r'\)\s*(const)?\s*$', hh):
@@ -307,13 +313,18 @@ def main():
         last = {t.split('::')[-1].rstrip('*&') for t in rts}
         if len({t.replace('const ', '').rstrip('*& ').split('::')[-1] + '*' * t.count('*') for t in rts}) < len(rts) or len(last) < len(rts) and kd == 'ptr-only': flags.append('same-last-name?')
         if rts and all(t in sc.enums or t in ('int', 'unsigned') for t in rts): flags.append('enum-vs-int (same code)')
+        cq = k[0].rsplit('::', 1)[0] if '::' in k[0] else ''                # 2026-12-06 (191st, item 21): a class with a body in several of the row's files
+        cf = sorted(sc2.cdefs.get(cq, ())) if cq else []                     # (a twin or a draft that declares the class again for itself): the two
+        if len(cf) > 1 and len({d['file'] for d in ds} & set(cf)) > 1:      # declarations may be two classes of one name, each right for its file
+            flags.append('class-body-in-%d-files?' % len(cf))
         pl = ['%s:%d' % (d['file'], d['line']) for d in ds]
         places = ' '.join(pl[:6]) + (' +%d more' % (len(pl) - 6) if len(pl) > 6 else '')
         rows.append(dict(name=k[0] + ('/const' if k[3] else '') + (' ' + k[1] if k[1] else ''), params=k[2], return_types=' | '.join(rts), n_decls=len(ds),
                          used_by_exact=used, places=places, cls=cls, kind=kd, flags=' '.join(flags), nt=len(rts)))
     rk = {'A1': 0, 'R': 1, 'A2': 2, 'B': 3}
     kk = {'prim': 0, 'ptr-vs-int': 1, 'ptr-only': 2}
-    rows.sort(key=lambda r: (rk[r['cls']], bool(r['flags']), kk[r['kind']], '/fearCC/' in r['places'], -r['n_decls'], r['name']))
+    rows.sort(key=lambda r: (rk[r['cls']], bool(re.sub(r'class-body-in-\d+-files\?', '', r['flags']).strip()), kk[r['kind']],   # the 191st's flag is a note: it does not move a row (the gate's first 20 stay)
+                              '/fearCC/' in r['places'], -r['n_decls'], r['name']))
     if csvp: os.makedirs(os.path.dirname(os.path.abspath(csvp)), exist_ok=True)
     with open(csvp or os.devnull, 'w', newline='') as fh:
         w = csv.DictWriter(fh, ['name', 'params', 'return_types', 'n_decls', 'used_by_exact', 'places', 'class', 'kind', 'flags'], extrasaction='ignore')
@@ -324,6 +335,9 @@ def main():
     cnt = collections.Counter(r['cls'] for r in rows)
     print('conflicts %d (%s) of %d keys from %d declarations in %d files; swapped files %d, header closure %d; csv %s' % (
         len(rows), ' '.join('%s=%d' % kv for kv in sorted(cnt.items())), nkeys, len(sc.decls), sc.files, len(own), len(seen), csvp or '(none, --root)'))
+    fc = collections.Counter(re.sub(r'\d+', 'N', f) for r in rows for f in (r['flags'].replace('enum-vs-int (same code)', 'enum-vs-int').split() or ['none']))
+    print('flags (a row can carry several; flagged rows are kept, not dropped): %s; rows without a flag: %d' % (
+        ', '.join('%s %d' % kv for kv in sorted(fc.items()) if kv[0] != 'none'), fc['none']))
     print('left out: ' + ('; '.join('%s %d' % kv for kv in sorted(sc.left.items())) or 'nothing') + '; typedef names ambiguous or class-scoped: %d' % len(bad))
 
 if __name__ == '__main__': main()
