@@ -30,67 +30,7 @@ float needleAngle = 0;                // 0x6de30c (drawNeedle turns it by -0.1 p
 ShieldConsts shieldConsts[2];         // retail 0x72a83c (static constructor 0x51ad48; its group of functions is the end of the file)
 // @@BSS-END
 
-// 0x519350
-HudMtrShields::HudMtrShields()
-{
-   setIds.push_back(9);
-   label = 0;
-   dirty = true;
-   lineA.set(0, 0);
-   lineB.set(0, 0);
-   labelA.set(0, 0);
-   labelB.set(0, 0);
-   text[0][0] = 0;
-   text[1][0] = 0;
-   resourceSets[0].tag1 = 0x2711a;
-   resourceSets[0].tag2 = 0x27119;
-   resourceSets[0].tag3 = 0x271a7;
-   resourceSets[0].tag0 = 0x24a46;
-   resourceSets[1].tag1 = 0x2710c;
-   resourceSets[1].tag2 = 0x2710d;
-   resourceSets[1].tag3 = 0x271a6;
-   resourceSets[1].tag0 = 0x24a47;
-   last[2] = 10.0f;
-   last[1] = 10.0f;
-   last[0] = 10.0f;
-   if (!shieldsMade)
-   {
-      shieldConsts[0].radius = 0x1b;
-      shieldConsts[0].width = 0x4a;
-      shieldConsts[0].yAdjust = -7;
-      shieldConsts[0].v0c = 150.0f;
-      shieldConsts[0].f10 = 0x20;
-      shieldConsts[0].f14 = 0xc;
-      shieldConsts[0].f18 = 4;
-      shieldConsts[0].titlePos.x = 0x18;
-      shieldConsts[0].titlePos.y = 0x26;
-      shieldConsts[0].valuePos.x = 0x2e;
-      shieldConsts[0].valuePos.y = 0x2d;
-      shieldConsts[0].angA = 3.6f;
-      shieldConsts[0].angB = 6.15f;
-      shieldConsts[0].tail[0] = 0x10;
-      shieldConsts[0].tail[1] = 6;
-      shieldConsts[0].tail[2] = 7;
-      shieldConsts[0].tail[3] = 2;
-      shieldConsts[1].radius = 0x37;
-      shieldConsts[1].width = 0x94;
-      shieldConsts[1].yAdjust = -14;
-      shieldConsts[1].v0c = 300.0f;
-      shieldConsts[1].f10 = 0x3d;
-      shieldConsts[1].f14 = 0x19;
-      shieldConsts[1].f18 = 8;
-      shieldConsts[1].titlePos.x = 0x30;
-      shieldConsts[1].titlePos.y = 0x4c;
-      shieldConsts[1].valuePos.x = 0x4e;
-      shieldConsts[1].valuePos.y = 0x57;
-      shieldConsts[1].angA = 3.6f;
-      shieldConsts[1].angB = 6.15f;
-      shieldConsts[1].tail[0] = 0x20;
-      shieldConsts[1].tail[1] = 0xc;
-      shieldConsts[1].tail[2] = 0xe;
-      shieldConsts[1].tail[3] = 4;
-   }
-}
+// 0x519350 HudMtrShields: exact since 2026-12-06 (exact under the reloc-exact funcdiff (draft_classes.py, 190th)), moved to simGuiHudShields_p1.cpp
 
 // 0x5195d8 (GUESS 0.2: projects a point of the gauge plane to screen coordinates of the HUD size mode `mode`)
 Point2I HudMtrShields::toScreen(int mode, Point2F pt)

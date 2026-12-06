@@ -1,0 +1,13 @@
+start _Herc_reset__0x49ab04: exact False, same size False, -S 97.5%, raw 94.1%
+round 1: 34 candidates
+  better: chain_assign  exact False same size True -S 96.3 raw 74.6
+  better: split_chain  exact False same size True -S 96.9 raw 93.5
+  left out this round: 3 (totals: compile error 3)
+round 2: 98 candidates
+  not compiled this round (over --max 60): 38 candidates
+  left out this round: 5 (totals: compile error 8)
+round 3: 102 candidates
+  not compiled this round (over --max 60): 42 candidates
+  left out this round: 5 (totals: compile error 13)
+best: split_chain -> exact False same size True -S 96.9 raw 93.5 (start -S 97.5 raw 94.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Herc_reset__0x49ab04/best.cpp.txt
+candidates left out: bcc32 timeout 0, compile error 13, no symbol 0

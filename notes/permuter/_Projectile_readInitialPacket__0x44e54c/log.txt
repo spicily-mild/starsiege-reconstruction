@@ -1,0 +1,14 @@
+start _Projectile_readInitialPacket__0x44e54c: exact False, same size False, -S 97.5%, raw 75.7%
+round 1: 62 candidates
+  not compiled this round (over --max 60): 2 candidates
+  better: hoist_decl  exact False same size False -S 97.8 raw 74.2
+  better: hoist_decl  exact False same size False -S 97.8 raw 75.5
+  left out this round: 4 (totals: compile error 4)
+round 2: 195 candidates
+  not compiled this round (over --max 60): 135 candidates
+  left out this round: 6 (totals: compile error 10)
+round 3: 188 candidates
+  not compiled this round (over --max 60): 128 candidates
+  left out this round: 6 (totals: compile error 16)
+best: hoist_decl -> exact False same size False -S 97.8 raw 75.5 (start -S 97.5 raw 75.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Projectile_readInitialPacket__0x44e54c/best.cpp.txt
+candidates left out: bcc32 timeout 0, compile error 16, no symbol 0

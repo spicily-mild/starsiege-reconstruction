@@ -1,0 +1,98 @@
+{
+   flag20 |= zero;
+   if (src3c != 0 && src3c->f1c != f38)
+   {
+      sub_54de90();
+      f38 = src3c->f1c;
+   }
+   timer.update(dt);
+   if (ref == 0 || (src3c != 0 && src3c->off20 != 0))
+   {
+      contacts.clear();
+      return false;
+   }
+   if (timer || flag20)
+   {
+      SimContainer *root = (SimContainer *) ((SensorHit *) v)->manager->findObject(7);
+      if (root == 0)
+         return false;
+      bool _pc4 = src3c != 0;
+      if (_pc4)
+      {
+         float v2 = src3c->f1c * count40;
+         if (v2 < 1.0f)
+         {
+            int t = (int)(v2 * 50.0f) + 50;
+            if (t < rand() % 100)
+               return true;
+         }
+      }
+      contacts.clear();
+      SimContainerQuery query;
+      query.id = ((SensorHit *) v)->id;
+      query.type = -1;
+      query.mask = 0x20000;
+      query.box.fMin = pos;
+      query.box.fMax = pos;
+      query.box.fMin -= ref->modes[on].range;
+      query.box.fMax += ref->modes[on].range;
+      SimContainerList list;
+      root->findIntersections(query, &list);
+      SensorQuery sq;
+      sq.type = 0x493;
+      sq.g10 = 0.0f;
+      sq.g14 = 0.0f;
+      sq.flags = 0;
+      ((SimObject *) v)->processQuery((SimQuery *) &sq);
+      queryCopy = sq.id;
+      Sensor::Blip blip;                       // the contact being built (0x20 B on the frame at retail ebp-0x90)
+      blip.type = 0;
+      for (int i = 0; i < list.size(); i++)
+      {
+         if (!list[i]->isRemoved())
+         {
+            sub_54d884(list[i], (Point3F *) &blip);
+            blip.type = list[i]->getType();
+            if (!blip.type.test(0x200) || (((SensorHit *) list[i])->f5d4 & 2) != 0)
+            {
+               SimContainer *o = list[i];
+               blip.id = o->getId();
+               if (o->processQuery((SimQuery *) &sq))
+               {
+                  blip.team = sq.id;
+                  Point3F d = pos;
+                  blip.dist = (d -= *(Point3F *) &blip).lenf();
+                  if (blip.type.test(0x4000000))
+                     sq.sig = 10.0f * sq.sig;
+                  if (sub_54d6d0(&sq, &d, blip.dist))
+                  {
+                     if (on == 1)
+                     {
+                        SimCollisionInfo info;
+                        SimContainerQuery lq;
+                        lq.id = 0;
+                        lq.type = 0;
+                        lq.mask = 2;
+                        lq.box.fMin.x = pos.x;
+                        lq.box.fMin.y = pos.y;
+                        lq.box.fMin.z = addf(8.0f, pos.z);
+                        lq.box.fMax.x = blip.x;
+                        lq.box.fMax.y = blip.y;
+                        lq.box.fMax.z = addf(10.0f, blip.z);
+                        if (!root->findLOS(lq, &info, 3))
+                           pushBlip(contacts, blip);
+                     }
+                     else
+                        pushBlip(contacts, blip);
+                  }
+               }
+            }
+         }
+      }
+      gTeam6e720c = queryCopy;
+      if (contacts.size() != 0)
+         m_qsort(contacts.address(), contacts.size(), 0x20, blipCompare);
+   }
+   flag20 = 0;
+   return true;
+}

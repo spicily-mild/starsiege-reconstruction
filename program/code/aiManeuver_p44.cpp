@@ -26,7 +26,7 @@ void Navigator::sub_42af98(bool first)
       float a = tgt.unk8c;
       if (tgt.unk9e)
          a = *(float *)((char *)tgt.target + 0xc88) + a;
-      tgt.pos80.set(m_sin(a) * 85.0f, m_cos(a) * 85.0f, 0.0f);
+      tgt.pos80.set(m_cos(a) * 85.0f, m_sin(a) * 85.0f, 0.0f);   // 2026-12-06: cos first (target_sweep.py: retail calls 0x6ad8b0 _cos, then 0x6ae0a4 _sin; the draft had them swapped, hidden by the masked call targets)
       Point3F w;
       m_mul(tgt.pos80, ((SimMovement *)tgt.target)->getTransform(), &w);
       if (m_distf(w, self.vehicle->getTransform().p) <= goal.unk74)
@@ -42,7 +42,7 @@ void Navigator::sub_42af98(bool first)
          if (tgt.unk9e)
          {
             float a = tgt.unk8c = *(float *)((char *)tgt.target + 0xc88) + tgt.unk8c;
-            tgt.pos80.set(m_sin(a) * 85.0f, m_cos(a) * 85.0f, 0.0f);
+            tgt.pos80.set(m_cos(a) * 85.0f, m_sin(a) * 85.0f, 0.0f);   // 2026-12-06: cos first (target_sweep.py: retail calls 0x6ad8b0 _cos, then 0x6ae0a4 _sin; the draft had them swapped, hidden by the masked call targets)
          }
          return;
       }

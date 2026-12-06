@@ -1,0 +1,11 @@
+start _Herc_sub_49c5b0__0x49c5b0: exact False, same size False, -S 98.4%, raw 93.4%
+round 1: 36 candidates
+  left out this round: 5 (totals: compile error 5)
+round 2: 112 candidates
+  not compiled this round (over --max 60): 52 candidates
+  left out this round: 8 (totals: compile error 13)
+round 3: 113 candidates
+  not compiled this round (over --max 60): 53 candidates
+  left out this round: 9 (totals: compile error 22)
+best: (none) -> exact False same size False -S 98.4 raw 93.4 (start -S 98.4 raw 93.4); body in -
+candidates left out: bcc32 timeout 0, compile error 22, no symbol 0

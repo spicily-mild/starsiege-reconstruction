@@ -71,8 +71,11 @@ void sub_40682c(SimObject *cam, StreamIO *sio)
          Point3F angles;
          sio->read(0xc, &angles);
          clampAround(&c->dist, angles.x, 5.0f);
-         clampAround(&c->azimuth, angles.y, 0.0872665f);
-         clampAround(&c->elevation, angles.z, 0.0872665f);
+         // 2026-12-06 (190th): retail pushes 0x3db2b8c2 = pi/36 (5 degrees) to the last bit at 0x406a03 and 0x406a17; the draft's literal
+         // 0.0872665f gave 0x3db2b8c7 (found when funcdiff stopped masking large immediates). The spelling is a GUESS (0.3): any double
+         // expression equal to pi/36 folds to this float (M_PI / 36, 5 * M_PI / 180); no source names it (sources.py: no deg2rad macro in Tribes).
+         clampAround(&c->azimuth, angles.y, (float) (M_PI / 36.0));
+         clampAround(&c->elevation, angles.z, (float) (M_PI / 36.0));
       }
    }
 }

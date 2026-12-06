@@ -39,7 +39,7 @@ void Navigator::sub_42cb64(bool first)
       if ((e > 0.0f ? e : -e) > 0.06981317f)
       {
          ang += e > 0.0f ? man.unkF8 : -man.unkF8;
-         tgt.pos80.set(m_sin(ang) * man.unkF4, m_cos(ang) * man.unkF4, 0.0f);
+         tgt.pos80.set(m_cos(ang) * man.unkF4, m_sin(ang) * man.unkF4, 0.0f);   // 2026-12-06: cos first (target_sweep.py: retail calls _cos, then _sin)
       }
       else
       {

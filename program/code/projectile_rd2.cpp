@@ -24,6 +24,12 @@ public:
 
 // 0x44998c (header guess kill(int, int); really (SimObject *shooter, int mount): sets the shooter this projectile was fired from, watches it
 // for deletion and caches its position / velocity (when it is a SimMovement, type bit 0x200) or the 0x495 query position)
+// 2026-12-06 (190th, lead, three rounds): 83.8% -> 99.3% strict, same size (481 B). What moved it: `shooter = obj; if (manager) deleteNotify(shooter);`
+// (the stored value is forwarded: retail's `mov eax,esi / mov [ebx+0x3f0],eax ... mov edx,eax`), `shooter->getType() & 0x200` on the member with no
+// named BitSet32 (mov/add and test-before-store, as Herc 0x49c5b0), `ShooterObj *s` declared INSIDE the if, and the inline Point3F::set(0,0,0) for
+// both zeroed points (lea of the member first, three stores through it). LEFT (stop rule): the second query block: retail takes `lea edx,[esp+0x60]`
+// BEFORE the constructor's store of 0x495, ours after it (the first block has retail's order in both). Not moved by: a free inline that returns
+// shooter, a named `SimQuery *pq = &q`, a cast of shooter (variants f, g, h in work/t190/lead/proj). Order inside a block: a `functional` row.
 void Projectile::kill(int a, int b)
 {
    SimObject *obj = (SimObject *)a;
@@ -50,16 +56,14 @@ void Projectile::kill(int a, int b)
       }
       else
       {
-         ShooterObj *s = (ShooterObj *)obj;
-         shooter = s;
+         shooter = obj;
          if (manager)
-            deleteNotify(s);
+            deleteNotify(shooter);
          f404 = b;
          b47d = true;
-         s = (ShooterObj *)shooter;
-         BitSet32 ty = s->getType();
-         if (ty.test(0x200))
+         if (shooter->getType() & 0x200)
          {
+            ShooterObj *s = (ShooterObj *)shooter;
             b3f4 = true;
             p470 = s->getLinearVelocity();
             s->getMountPosition(f404, &p3f8);
@@ -68,13 +72,13 @@ void Projectile::kill(int a, int b)
          else
          {
             b3f4 = false;
-            p470.x = 0.0f; p470.y = 0.0f; p470.z = 0.0f;
+            p470.set(0.0f, 0.0f, 0.0f);
             ShooterQuery495 q;
             if (shooter->processQuery(&q))
                m_mul(q.v50, q.tm, &p464);
             else
             {
-               p464.x = 0.0f; p464.y = 0.0f; p464.z = 0.0f;
+               p464.set(0.0f, 0.0f, 0.0f);
             }
          }
       }

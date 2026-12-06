@@ -9,6 +9,14 @@ extern bool missionStarted;       // 0x6b764c (PlayerManager.cpp)
 extern bool unk6c5b04;            // 0x6c5b04 (tank4 GUESS 0.1)
 extern int  unk6c5b14;            // 0x6c5b14 (tank4 GUESS 0.1: compared with Vehicle +0x214)
 
+// The followed object's +0x48 word is SimObject::type, read through the inline getType() (recon/include/simBase.h:314 `BitSet32 getType() const`; the
+// matched esShapeInstance2 parts use the same inline: the word is copied to a stack temporary). NavTarget is a stand-in (herc_p.h, a Vehicle, GUESS 0.2)
+// that lacks the inline: this view adds it until the headers owner gives NavTarget getType() (request in the 190th log entry).
+// 2026-12-06 (190th): retail fetches nav->target TWICE (reload of +0x2f4, then `mov eax,ecx / add eax,0x48 / mov edx,[eax] / test dh,2 / mov [esp],edx`):
+// no named local for the target, and `getType() & 0x200`, not `.test()` (which gives setne/and/test). With a named `NavTarget *t` Borland keeps nav in eax
+// (93.4%); with the two inline fetches the function is strict SAME-SHAPE (try_func.py, 11 spellings: work/t190/lead/herc, variant j).
+struct NavObj : NavTarget { BitSet32 getType() const { return flags48; } };
+
 void Herc::sub_49c5b0()
 {
    bool hold = false;
@@ -23,9 +31,7 @@ void Herc::sub_49c5b0()
    {
       if (nav->getManeuver() == 7 && unk214 != unk6c5b14)
       {
-         NavTarget *t = ((HercF15 *)this)->followed();
-         BitSet32 fb = t->flags48;
-         if (!(fb.mask() & 0x200) || t->unk214 != unk6c5b14)
+         if (!(((NavObj *)((HercF15 *)this)->followed())->getType() & 0x200) || ((HercF15 *)this)->followed()->unk214 != unk6c5b14)
          {
             hold = true;
             goto done;
