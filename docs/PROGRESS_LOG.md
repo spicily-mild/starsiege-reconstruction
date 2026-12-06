@@ -7504,5 +7504,6 @@ skills, `update-config`, `fewer-permission-prompts`, `workflow-authoring`, the f
      also applied 56 older rows that had gone unapplied), placeholder_names.csv (copyStatusIds, HudStatusList), workarounds.csv W-073 (the
      cast; the header request for simGuiHud.h is its resolution), stale draft comments (simGuiHud.cpp, tank_p1.cpp), the docs/HARNESS.md
      entry, three friction lines in WORK_PACKAGES 4a, exchange note N-086, the swarm_runs rows. The handoff skill had not been run.
+  Run files: recon/notes/review_184_workflow.js (the three briefs) and review_184_journal.jsonl (the reviewers' findings with their commands).
   Limits left as they are (HARNESS): `swap_preflight.py` runs an object alone and cannot apply the rule (hudMtrCtrl_p1's line FAILS there
   with an owner overlap that the full placement pass does not have); pinned names are not in KNOWN_AT; a stand-in name for a known address.
